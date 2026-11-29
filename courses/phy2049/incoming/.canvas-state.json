@@ -1328,11 +1328,11 @@
    "stamp": "2026-11-06T18:37:17Z"
   },
   "assignment:1880074": {
-   "fetched": "2026-11-15",
+   "fetched": "2026-11-29",
    "module": "Week 14 - Lecture - November 16 - 22",
    "name": "Interactive Lesson # 6 Imaging with Lenses and Mirrors Fall 2026",
-   "path": "incoming/2026-wk46/Interactive Lesson _ 6 Imaging with Lenses and Mirrors Fall 2026.html",
-   "stamp": "2026-11-13T19:36:31Z"
+   "path": "incoming/2026-wk48/Interactive Lesson _ 6 Imaging with Lenses and Mirrors Fall 2026.html",
+   "stamp": "2026-11-23T13:51:21Z"
   },
   "assignment:1880075": {
    "fetched": "2026-11-22",
@@ -1882,8 +1882,8 @@
   }
  },
  "last_run": {
-  "date": "2026-11-22",
+  "date": "2026-11-29",
   "source": "modules",
-  "taken": 27
+  "taken": 1
  }
 }
