@@ -1257,6 +1257,20 @@
    "path": "incoming/2026-wk47/Calculus Physics II Lecture Notes Ch 65 Thin Film Optics Fall 2026.pdf",
    "stamp": "2026-11-17T17:58:31Z"
   },
+  "25119103": {
+   "fetched": "2026-12-06",
+   "module": "Week 16 - Lecture - November 30 - December 6",
+   "name": "Class Activity # 8 Physics 2 Fall 2026.pdf",
+   "path": "incoming/2026-wk49/Class Activity _ 8 Physics 2 Fall 2026.pdf",
+   "stamp": "2026-12-02T17:33:03Z"
+  },
+  "25119104": {
+   "fetched": "2026-12-06",
+   "module": "Week 16 - Lecture - November 30 - December 6",
+   "name": "Class Activity # 8 Physics 2 Solutions.pdf",
+   "path": "incoming/2026-wk49/Class Activity _ 8 Physics 2 Solutions.pdf",
+   "stamp": "2026-12-02T17:33:04Z"
+  },
   "25123852": {
    "fetched": "2026-11-22",
    "module": "Week 14 - Lecture - November 16 - 22",
@@ -1284,6 +1298,55 @@
    "name": "Worksheet # 7 UpL Part B Solutions.pdf",
    "path": "incoming/2026-wk47/Worksheet _ 7 UpL Part B Solutions.pdf",
    "stamp": "2026-11-19T15:04:44Z"
+  },
+  "25222117": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 1 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 1 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:30:56Z"
+  },
+  "25222118": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 2 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 2 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:30:57Z"
+  },
+  "25222119": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 3 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 3 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:30:57Z"
+  },
+  "25222126": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 4 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 4 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:31:36Z"
+  },
+  "25222127": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 5 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 5 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:31:37Z"
+  },
+  "25222129": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 6 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 6 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:31:37Z"
+  },
+  "25222130": {
+   "fetched": "2026-12-06",
+   "module": "Final Exam - Wednesday December 9 at 7:00 am",
+   "name": "Exam 7 Physics II Fall 2026 Blank.pdf",
+   "path": "incoming/2026-wk49/Exam 7 Physics II Fall 2026 Blank.pdf",
+   "stamp": "2026-12-02T17:31:38Z"
   },
   "assignment:1880067": {
    "fetched": "2026-10-04",
@@ -1882,8 +1945,8 @@
   }
  },
  "last_run": {
-  "date": "2026-11-29",
+  "date": "2026-12-06",
   "source": "modules",
-  "taken": 1
+  "taken": 9
  }
 }
