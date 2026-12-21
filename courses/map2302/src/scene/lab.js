@@ -1,0 +1,94 @@
+/**
+ * A lab whose solution is its main picture. It runs as soon as it opens, has no second small graph,
+ * and keeps its numerical check off the page: `verify(s, c)` is for labs-check.
+ */
+import { defineLab } from '../labs/define.js';
+import { advance, newRun, rebase } from './run.js';
+
+const id = (lab, key) => `${lab}-${key}`;
+
+/** Sliders as `[key, label, min, max, step, css colour]`, and buttons as `[key, label]`. */
+function controls(spec) {
+  return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${spec.sliders
+    .map(([key, label, lo, hi, step, hue]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}" /></div></label>`)
+    .join('')}<div class="scene-row">${spec.moves === false ? '' : `<button type="button" class="btn" id="${id(spec.id, 'play')}">Pause</button><button type="button" class="btn" id="${id(spec.id, 'slow')}" aria-pressed="false">¼ speed</button>`}${(spec.switches || [])
+    .map(([key, label]) => `<button type="button" class="btn" id="${id(spec.id, key)}" aria-pressed="true">${label}</button>`)
+    .join('')}</div>${spec.note ? `<p class="tiny">${spec.note}</p>` : ''}`;
+}
+
+export function defineScene(spec) {
+  const { scenarios, model } = spec;
+  const el = (key) => document.getElementById(id(spec.id, key));
+  const read = (s, key) => (spec.get ? spec.get(s, key) : s[key]);
+  return defineLab({
+    live: true,
+    orbit: Object.values(spec.scene.views).some((v) => !v.flat),
+    applyScenario(name, s) {
+      const sc = scenarios.find((x) => x.id === name) || scenarios[0];
+      const { id: scenarioId, name: _n, short: _s, run, ...values } = structuredClone(sc);
+      Object.assign(s, values, { scenarioId, run: newRun({ ...spec.run, ...run }), show: s.show || Object.fromEntries((spec.switches || []).map(([k]) => [k, true])) });
+    },
+    defaultState() {
+      const s = {};
+      this.applyScenario(scenarios[0].id, s);
+      return s;
+    },
+    controls: () => controls(spec),
+    bind(api) {
+      for (const [key] of spec.sliders) {
+        el(key).addEventListener('input', (e) => {
+          const s = api.slice();
+          // Mid-motion the body carries on from where it is. Paused, the same release is redrawn.
+          if (model && s.run.playing) rebase(s, model);
+          if (spec.set) spec.set(s, key, Number(e.target.value));
+          else s[key] = Number(e.target.value);
+          s.run.stopAt = null;
+          s.run.touched = true;
+          api.bump(false);
+        });
+      }
+      el('play')?.addEventListener('click', () => {
+        api.toggleSweep();
+      });
+      el('slow')?.addEventListener('click', () => {
+        const { run } = api.slice();
+        run.rate = run.rate === 0.25 ? 1 : 0.25;
+        api.bump(false);
+      });
+      for (const [key] of spec.switches || []) el(key).addEventListener('click', () => api.toggleShow(key));
+    },
+    syncControls(s) {
+      for (const [key] of spec.sliders) {
+        const input = el(key);
+        const value = read(s, key);
+        if (input === document.activeElement && Math.abs(Number(input.value) - value) < 1e-9) continue;
+        if (value < Number(input.min)) input.min = String(value);
+        if (value > Number(input.max)) input.max = String(value);
+        input.value = String(value);
+      }
+      if (el('play')) el('play').textContent = s.run.playing ? 'Pause' : 'Play';
+      el('slow')?.setAttribute('aria-pressed', String(s.run.rate === 0.25));
+      for (const [key] of spec.switches || []) el(key).setAttribute('aria-pressed', String(s.show[key] !== false));
+    },
+    recompute(s, c) {
+      for (const key of Object.keys(c)) delete c[key];
+      Object.assign(c, this.compute(s));
+    },
+    tick: (dt, s) => (model ? advance(s, dt, model) : false),
+    enter(ctx, h) {
+      ctx.grid.group.visible = false;
+      h.stage.group.visible = true;
+    },
+    exit(ctx, h) {
+      h.stage.group.visible = false;
+    },
+    plot: () => null,
+    readout: () => '',
+    ...spec,
+    hint: spec.hint,
+  });
+}
+
+/** A row of the live equation, in its term's colour. */
+export const term = (name, value, color = '') => `<div class="row"><span class="k">${name}</span><span class="v"${color ? ` style="color:${color}"` : ''}>${value}</span></div>`;
+export const total = (name, value) => `<div class="row sum"><span class="k">${name}</span><span class="v">${value}</span></div>`;

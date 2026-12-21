@@ -15,7 +15,7 @@ export default {
  {tag:'A real spring with a chosen body mass',lab:'suspension',scenario:'bump',setup(s){Object.assign(s,{m:300,c:2000,B:.05,duration:.4,t:.8,mode:'bump'});},read:c=>({x:[c.x,.012219022652676919],zeta:[c.zeta,.2518850521508361]})},
  {tag:'Road motion can be amplified',lab:'suspension',scenario:'washboard',setup(s){s.w=Math.sqrt(s.k/s.m);s.t=1;},read:(c,s)=>({gain:[c.amplitude/s.B,2.2226906651726686],x:[c.x,.0391913246661363]})},
  ],
- s9:[{tag:'Charged capacitor, zero initial current',lab:'rlc',scenario:'ring',setup(s){Object.assign(s,{L:.1,R:40,C:1e-5,V:0,q0:5e-5,I0:0,t:.004});},read:c=>({q:[c.q,-.00001922705648599494],I:[c.I,.016086685001990658],energy:[c.energy,.000031423056773445564]})}],
+ s9:[{tag:'Charged capacitor, zero initial current',lab:'rlc',scenario:'ring',setup(s){Object.assign(s,{L:.1,R:40,C:1e-5,V:0,phi:0,x0:5e-5,v0:0,t:.004});},read:c=>({q:[c.q,-.00001922705648599494],I:[c.I,.016086685001990658],energy:[c.energy,.000031423056773445564]})}],
  s11:[
  {tag:'Forcing by sec t',lab:'variation',scenario:'secant',setup(s){Object.assign(s,{y0:0,v0:0,t:1.2});},read:c=>({y:[c.y,.750609]})},
  {tag:'A repeated root and e^t/t',lab:'variation',scenario:'repeated',setup(s){Object.assign(s,{t0:1,y0:0,v0:0,t:2});},read:c=>({y:[c.y,2.85435]})},

@@ -17,6 +17,9 @@ const LIMIT = {
 const onlyAt = process.argv.indexOf('--only');
 const ONLY = onlyAt >= 0 ? process.argv[onlyAt + 1] : '';
 
+/** A scene lab keeps its second method off the page, in verify(). Older labs put the gap in what they compute. */
+const gapOf = (lab, state, computed) => (lab.scene ? lab.verify(state, computed) : computed.gap);
+
 const fails = [];
 let checks = 0;
 let sweeps = 0;
@@ -44,7 +47,12 @@ for (const id of Object.keys(LAB_META)) {
       continue;
     }
     checks++;
-    if (!(computed.gap < limit)) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${limit}`);
+    if (lab.scene && typeof lab.verify !== 'function') {
+      fails.push(`${id}: a scene lab needs verify(), its second method`);
+      break;
+    }
+    const gap = gapOf(lab, state, computed);
+    if (!(gap < limit)) fails.push(`${id}/${sc.id}: gap ${gap} exceeds ${limit}`);
     for (const [key, value] of Object.entries(computed)) {
       if (typeof value === 'number' && !Number.isFinite(value)) fails.push(`${id}/${sc.id}: ${key} is ${value}`);
     }
@@ -63,7 +71,7 @@ for (const id of Object.keys(LAB_META)) {
           break;
         }
         sweeps++;
-        if (!(c.gap < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${c.gap}`);
+        if (!(gapOf(lab, st, c) < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${gapOf(lab, st, c)}`);
         for (const [k, v] of Object.entries(c)) if (typeof v === 'number' && !Number.isFinite(v)) fails.push(`${id}/${sc.id} at ${key} = ${st[key]}: ${k} is ${v}`);
       }
     }
@@ -101,7 +109,8 @@ for (const id of Object.keys(LAB_META)) {
       }
       const computed = {};
       lab.recompute(next, computed, headlessCtx());
-      if (!(computed.gap < limit)) fails.push(`${prompt.id}: after the change, gap ${computed.gap} exceeds ${limit}`);
+      const gap = gapOf(lab, next, computed);
+      if (!(gap < limit)) fails.push(`${prompt.id}: after the change, gap ${gap} exceeds ${limit}`);
     } catch (err) {
       fails.push(`${prompt.id}: ${err.message}`);
     }

@@ -1,18 +1,177 @@
-/** Shows that a circuit has the same second-order operator but charge and current are different states.
- * The charge solution of Lq″+Rq′+q/C=V is checked by RK4 of charge/current and KVL. */
-import { forcedOscillator } from '@flux/subjects/math/oscillator.js';import { integrate } from '@flux/subjects/math/ode.js';import { defineLab } from './define.js';import { slider,bindSlider } from './widgets.js';import { cells,kv } from '../ui/shared.js';import { fig } from '../ui/format.js';import { THREE,C,line,dot,label,cameraFor } from './figure.js';import { enter,exit,animateControl,bindAnimation } from './motion-figure.js';
-const scenarios=[{id:'ring',name:'Charged capacitor rings down',L:.1,R:40,C:1e-5,V:0,w:700,q0:5e-5,I0:0,t:.004},{id:'critical',name:'Critical electrical damping',L:.1,R:200,C:1e-5,V:0,w:700,q0:5e-5,I0:0,t:.004},{id:'drive',name:'Sinusoidal source',L:.1,R:40,C:1e-5,V:5,w:700,q0:0,I0:0,t:.01}];
-const apply=(id,s)=>Object.assign(s,scenarios.find(x=>x.id===id)||scenarios[0],{scenarioId:id,anim:{playing:false},show:{}}),exact=(s,t)=>forcedOscillator(s.L,s.R,1/s.C,s.V,0,s.w,s.q0,s.I0,t);
-export default defineLab({id:'rlc',exam:'u2',title:'Series RLC',hint:'Watch charge and current separately. The capacitor can be charged when current is instantaneously zero.',orbit:false,cameraFor,gapLimit:2e-6,scenarios,
- defaultState(){const s={};apply('ring',s);return s;},applyScenario:apply,
- controls:()=>slider('rl-R','resistance R (Ω)',40,0,400,5)+slider('rl-t','time (s)',.004,0,.03,.00001)+animateControl('rl-play'),
- bind(api){bindSlider('rl-R',(s,v)=>s.R=v,api);bindSlider('rl-t',(s,v)=>s.t=v,api);bindAnimation('rl-play',api);},syncControls(s){document.getElementById('rl-R').value=s.R;document.getElementById('rl-t').max=Math.max(.03,6*Math.PI*Math.sqrt(s.L*s.C),s.t);document.getElementById('rl-t').value=s.t;document.getElementById('rl-play').checked=s.anim.playing;},
- compute(s){const a=exact(s,s.t),n=integrate((t,[q,I])=>[I,(s.V*Math.cos(s.w*t)-s.R*I-q/s.C)/s.L],0,[s.q0,s.I0],s.t,4096).end;return {...a,q:a.x,I:a.v,VC:a.x/s.C,energy:.5*s.L*a.v*a.v+.5*a.x*a.x/s.C,source:s.V*Math.cos(s.w*s.t),numeric:n[0],gap:Math.max(Math.abs(a.x-n[0]),Math.abs(a.v-n[1])/a.wn)/Math.max(1e-8,Math.abs(s.q0),s.C*Math.abs(s.V))};},
- recompute(s,c){Object.assign(c,this.compute(s));},
- init(ctx){const group=new THREE.Group();ctx.scene.add(group);line(group,[[-2.3,-1.2,0],[2.3,-1.2,0],[2.3,-.3,0]],C.ink,false);line(group,[[2.3,.3,0],[2.3,1.2,0],[1.5,1.2,0]],C.ink,false);line(group,[[-2.3,-1.2,0],[-2.3,-.35,0]],C.ink,false);line(group,[[-2.3,.35,0],[-2.3,1.2,0],[-1.5,1.2,0]],C.ink,false);
- line(group,Array.from({length:41},(_,i)=>[-1.5+i/40*1.3,1.2+.16*Math.sin(i/40*8*Math.PI),0]),C.blue,false);line(group,[[-.2,1.2,0],[.1,1.2,0],[.2,1.4,0],[.35,1,0],[.5,1.4,0],[.65,1,0],[.8,1.4,0],[.95,1.2,0],[1.5,1.2,0]],C.gold,false);line(group,[[1.95,.3,0],[2.65,.3,0]],C.blue,false);line(group,[[1.95,-.3,0],[2.65,-.3,0]],C.blue,false);const source=new THREE.Mesh(new THREE.RingGeometry(.34,.37,32),new THREE.MeshBasicMaterial({color:C.ink}));source.position.set(-2.3,0,0);group.add(source);const charge=[];for(let i=0;i<8;i++){charge.push(dot(group,2+i*.08,.38,C.pink));charge.push(dot(group,2+i*.08,-.38,C.blue));}const carrier=dot(group,0,-1.2,C.gold);label(group,'inductor L — resistor R — capacitor C',0,2.2);label(group,'gold: conventional-current marker',0,-1.8);return {group,charge,carrier};},enter,exit,
- syncViews(s,c,ctx){const h=ctx.handle;for(let i=0;i<h.charge.length;i++){h.charge[i].visible=Math.abs(c.VC)>i*.15;h.charge[i].material.color.setHex((i%2===0)===(c.q>0)?C.pink:C.blue);}const phase=((c.q-s.q0)/Math.max(1e-7,Math.abs(s.q0),s.C*Math.abs(s.V))*2)%1;h.carrier.position.x=-2.2+4.4*((phase+1)%1);h.carrier.visible=Math.abs(c.I)>1e-5;},tick(dt,s){if(!s.anim.playing)return false;const end=Math.max(.03,6*Math.PI*Math.sqrt(s.L*s.C));s.t=(s.t+dt*end/10)%end;return true;},
- plot(s){const end=Math.max(.03,6*Math.PI*Math.sqrt(s.L*s.C),s.t),xs=Array.from({length:121},(_,i)=>end*i/120);return {type:'accum',xs,ys:xs.map(t=>exact(s,t).x/s.C),x:s.t,title:'Capacitor voltage (V); time (s)'};},
- law:()=>[String.raw`L q''+R q'+q/C=V(t),\quad I=q'`],liveRows:(s,c)=>kv('L / C',`${fig(s.L)} H / ${fig(s.C*1e6)} µF`)+kv('damping ratio',fig(c.zeta))+kv('RK4 charge',`${fig(c.numeric)} C`),readout:(s,c)=>cells([['charge (µC)',fig(c.q*1e6)],['current (mA)',fig(c.I*1e3)],['capacitor (V)',fig(c.VC)],['time (ms)',fig(s.t*1e3)]]),
- coach:()=>({title:'Current is the derivative of charge',body:'KVL adds inductor, resistor and capacitor voltage drops. Mapping m→L, c→R and k→1/C preserves the operator, not the units. At a charge extremum the current is zero, while electric energy may be largest. Components and source values are teaching inputs; ideal wires, a linear inductor and an ideal capacitor omit parasitic losses and saturation.'}),
+/** Shows that a series circuit is the spring's equation again: charge is the position, current is
+ * the velocity. Closed solution of L q″ + R q′ + q/C = V cos(ωt + φ); verify() steps it by RK4 with
+ * its energy account. */
+import { forcedOscillator } from '@flux/subjects/math/oscillator.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '../scene/stage.js';
+import { PHASE_VIEWS, createPhase, steady } from '../scene/phase.js';
+import { hold, letGo, pace } from '../scene/run.js';
+import { checkMotion } from '../scene/verify.js';
+import { fig } from '../ui/format.js';
+
+const source = (s, t) => s.V * Math.cos(s.w * t + s.phi);
+const model = {
+  exact: (s, t) => forcedOscillator(s.L, s.R, 1 / s.C, s.V * Math.cos(s.phi), -s.V * Math.sin(s.phi), s.w, s.x0, s.v0, t),
+  carry(s, dt) {
+    s.phi = (s.phi + s.w * dt) % (2 * Math.PI);
+  },
+};
+const base = { L: 0.1, R: 40, C: 1e-5, V: 0, w: 700, phi: 0, x0: 5e-5, v0: 0, t: 0.004 };
+const scenarios = [
+  { id: 'ring', short: 'Rings', name: 'A charged capacitor rings down', ...base },
+  { id: 'critical', short: 'Critical', name: 'Critical resistance', ...base, R: 200 },
+  { id: 'drive', short: 'Driven', name: 'A source drives the loop', ...base, V: 5, x0: 0, t: 0.01 },
+  { id: 'ideal', short: 'No R', name: 'No resistance', ...base, R: 0 },
+];
+const REACH = 3;
+const w0 = (s) => 1 / Math.sqrt(s.L * s.C);
+
+const COACH = {
+  ring: { title: 'Charge overshoots', body: 'When the capacitor is empty the current is near its largest. The inductor keeps it flowing, so the plates charge up the other way round.' },
+  critical: { title: 'No ringing', body: 'At R = 2√(L/C) the two roots meet. The charge leaves without swinging past zero.' },
+  over: { title: 'The resistor holds it back', body: 'Both roots are real. The slow one is close to 1/(RC), the time scale of a capacitor and resistor alone.' },
+  drive: { title: 'The source sets the beat', body: 'The ringing from the start dies away. What stays has the source’s frequency.' },
+  none: { title: 'Energy goes back and forth', body: 'With no resistance nothing is lost. Energy moves between the plates and the coil, and the loop closes on itself.' },
+};
+
+/** A small schematic that faces the reader. The charges on the wire have moved by exactly q. */
+function circuit(stage) {
+  const g = stage.add(new THREE.Group());
+  const W = 2.1;
+  const H = 0.75;
+  const ink = (q, color = 0xd8d2cc, width = 2.2) => {
+    const l = fatLine(q.flat(), { color, width });
+    g.add(l);
+    return l;
+  };
+  const hump = Array.from({ length: 65 }, (_, i) => [-0.8 + (1.6 * i) / 64, H + 0.24 * Math.abs(Math.sin((i / 64) * 4 * Math.PI)), 0]);
+  ink([[W, 0.14, 0], [W, H, 0], [0.8, H, 0]]);
+  ink(hump);
+  ink([[-0.8, H, 0], [-W, H, 0], [-W, -H, 0], [-0.7, -H, 0]]);
+  ink([[-0.7, -H, 0], ...[0, 1, 2, 3, 4, 5].map((i) => [-0.58 + i * 0.232, -H + (i % 2 ? -0.2 : 0.2), 0]), [0.7, -H, 0]], M.green);
+  ink([[0.7, -H, 0], [W, -H, 0], [W, -0.14, 0]]);
+  ink([[W - 0.42, 0.14, 0], [W + 0.42, 0.14, 0]], M.blue, 4);
+  ink([[W - 0.42, -0.14, 0], [W + 0.42, -0.14, 0]], M.blue, 4);
+  const ring = ink(Array.from({ length: 49 }, (_, i) => [-W + 0.34 * Math.cos((i * Math.PI) / 24), 0.34 * Math.sin((i * Math.PI) / 24), 0]), M.gold);
+  // Where the charges run: once round the loop from one plate to the other.
+  const path = [[W, -0.14], [W, -H], [-W, -H], [-W, H], [W, H], [W, 0.14]];
+  const legs = path.slice(1).map((p, i) => Math.hypot(p[0] - path[i][0], p[1] - path[i][1]));
+  const length = legs.reduce((a, b) => a + b, 0);
+  const point = (d) => {
+    let i = 0;
+    while (i < legs.length - 1 && d > legs[i]) d -= legs[i++];
+    const f = d / legs[i];
+    return [path[i][0] + f * (path[i + 1][0] - path[i][0]), path[i][1] + f * (path[i + 1][1] - path[i][1])];
+  };
+  const dots = Array.from({ length: 14 }, () => {
+    const o = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 8), new THREE.MeshBasicMaterial({ color: M.yellow }));
+    g.add(o);
+    return o;
+  });
+  const on = (color, x, y, rank, dx = 0) => {
+    const t = stage.tag('', { color, x, y, rank, dx, answer: true });
+    g.add(t);
+    return t;
+  };
+  const volts = { L: on('', 0, H + 0.55, 7), R: on(CSS.green, 0, -H - 0.5, 7), C: on(CSS.blue, W + 0.6, 0, 7, 0.5), V: on(CSS.gold, -W - 0.5, 0, 7, -0.5) };
+  const signs = [0.36, -0.36].map((y) => on('', W - 0.6, y, 6));
+  return {
+    volts,
+    draw({ q, tell, driven, camera, y }) {
+      g.position.set(0, y, 0);
+      g.quaternion.copy(camera.quaternion);
+      dots.forEach((o, i) => {
+        const d = ((i / dots.length + q * 0.12) % 1 + 1) % 1;
+        o.position.set(...point(d * length), 0.02);
+      });
+      ring.visible = driven;
+      for (const [k, text] of Object.entries(tell)) stage.say(volts[k], text);
+      stage.show(volts.V, driven);
+      signs.forEach((o, i) => {
+        stage.say(o, (q > 0) === (i === 0) ? '+' : '−');
+        stage.show(o, Math.abs(q) > 0.25);
+      });
+    },
+  };
+}
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const phase = createPhase(stage, { t: { name: 't', unit: 'ms', times: 1e3 }, x: { name: 'q', unit: 'µC', times: 1e6 }, v: { name: 'I', unit: 'mA', times: 1e3 } });
+  const ball = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.3, 32, 20), new THREE.MeshStandardMaterial({ color: M.blue, roughness: 0.4 })));
+  return {
+    stage, phase, ball,
+    grip: grip(ball, 0.95),
+    stem: stage.add(fatLine([0, 0, 0, 0, 1, 0], { color: M.blue, width: 4 })),
+    loop: circuit(stage),
+    hint: stage.tag('Drag the charge', { cls: 'hint', rank: 9 }),
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'rlc', exam: 'u2', title: 'Series circuit', hint: 'Drag the charge and let go.', gapLimit: 1e-6, scenarios, model,
+  scene: {
+    views: PHASE_VIEWS,
+    hand: {
+      parts: (h) => [{ grip: h.grip, axis: 'y' }],
+      down(s, h) {
+        h.offered = false;
+        hold(s, model);
+      },
+      move(s, h, y) {
+        s.run.target = THREE.MathUtils.clamp(y, -REACH, REACH) * h.phase.scale.x;
+      },
+      up: (s, h) => letGo(s, w0(s), 3.8 * h.phase.scale.x),
+    },
+  },
+  sliders: [
+    ['R', 'Resistance R (Ω)', 0, 400, 5, CSS.green],
+    ['L', 'Inductance L (mH)', 20, 400, 5],
+    ['C', 'Capacitance C (µF)', 2, 40, 0.5, CSS.blue],
+  ],
+  get: (s, key) => Number((key === 'L' ? s.L * 1e3 : key === 'C' ? s.C * 1e6 : s.R).toPrecision(6)),
+  set(s, key, v) {
+    s[key] = key === 'L' ? v / 1e3 : key === 'C' ? v / 1e6 : v;
+  },
+  switches: [['volts', 'Voltages']],
+  note: 'Drag the charge and let go. Drag the empty space to turn the view.',
+  pace: (s) => pace(s, w0(s), 2.2),
+  compute(s) {
+    const r = model.exact(s, s.t);
+    const VC = r.x / s.C;
+    const src = source(s, s.t);
+    return { ...r, q: r.x, I: r.v, VC, VR: s.R * r.v, VL: src - s.R * r.v - VC, source: src };
+  },
+  verify: (s, c) => checkMotion({ m: s.L, c: s.R, k: 1 / s.C, F: (t) => source(s, t), x0: s.x0, v0: s.v0, t: s.t }, c, 4096),
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    if (s.run.fresh) {
+      let size = 0;
+      for (let i = 0; i <= 160; i++) size = Math.max(size, Math.abs(model.exact(s, ((i / 160) * 24) / w0(s)).x));
+      h.phase.setScale(size || 5e-5, w0(s));
+      s.run.fresh = false;
+    }
+    const p = h.phase.draw(s, model, ctx);
+    h.ball.position.set(0, p.y, 0);
+    updateFatLine(h.stem, [0, 0, 0, 0, p.y, 0]);
+    const V = source(s, ctx.t);
+    const VC = p.x / s.C;
+    const VR = s.R * p.v;
+    const step = Math.max(h.phase.goal.x / s.C, 1e-6);
+    const tell = s.run.held ? { L: 'L', R: 'R', C: `q/C ${steady(VC, step)} V`, V: '' } : { L: `L I′ ${steady(V - VR - VC, step)} V`, R: `R I ${steady(VR, step)} V`, C: `q/C ${steady(VC, step)} V`, V: `${steady(V, step)} V` };
+    h.loop.draw({ q: p.y, tell: s.show.volts === false ? { L: 'L', R: 'R', C: 'C', V: 'V' } : tell, driven: s.V !== 0, camera: ctx.camera, y: 5 });
+    h.hint.position.set(0, p.y - 0.85, 0);
+    if (Math.hypot(p.y, p.z) < 0.02 && !s.run.held) h.offered = true;
+    h.stage.show(h.hint, h.offered && !p.alongT && !p.alongV && !ctx.blind);
+    return [{ object: h.ball, r: 0.32 }];
+  },
+  law: (s) => [String.raw`L q''+\textcolor{#83c167}{R q'}+\textcolor{#58c4dd}{q/C}=${s.V ? String.raw`\textcolor{#f0ac5f}{V\cos\omega t}` : '0'}`, String.raw`I=q',\quad \omega_0=1/\sqrt{LC}`],
+  liveRows: (s, c) => {
+    const step = Math.max(Math.abs(s.x0), Math.abs(s.v0) / c.wn, s.C * Math.abs(s.V), 1e-9) / 2;
+    const v = (x) => (s.run.held ? '–' : `${steady(x, step / s.C)} V`);
+    return term('charge q', `${steady(c.q * 1e6, step * 1e6)} µC`, CSS.blue) + term('current I', s.run.held ? '–' : `${steady(c.I * 1e3, step * c.wn * 1e3)} mA`, CSS.green) + term('L I′', v(c.VL)) + term('+ R I', v(c.VR), CSS.green) + term('+ q/C', v(c.VC), CSS.blue) + total(s.V ? 'sum = source' : 'sum', v(c.source)) + term('stored energy', s.run.held ? '–' : `${steady(c.energy * 1e6, (step * step * 1e6) / s.C)} µJ`) + term('damping ratio ζ', fig(c.zeta));
+  },
+  coach: (s, c) => (s.V ? COACH.drive : s.R === 0 ? COACH.none : c.regime === 'critical' ? COACH.critical : c.regime === 'overdamped' ? COACH.over : COACH.ring),
 });

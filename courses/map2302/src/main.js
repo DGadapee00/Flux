@@ -2,6 +2,7 @@ import '@flux/shells/math/styles/main.css';
 import '@flux/shells/math/styles/practice.css';
 import '@flux/shells/math/styles/mobile.css';
 import '@flux/shells/styles/notes.css';
+import './styles/scene.css';
 import { openNotesFromRoute } from '@flux/shells/notes.js';
 import 'katex/dist/katex.min.css';
 import { mountTrackBar } from '@flux/core';
@@ -17,6 +18,9 @@ import { course } from './manifest.js';
 import { applyExample } from './notes/setups.js';
 import { applyProblem } from './problems/simbridge.js';
 import { createScene } from './scene/createScene.js';
+import { createGrab } from './scene/grab.js';
+import { createRig } from './scene/rig.js';
+import { openAt } from './scene/run.js';
 import { createHUD } from './ui/hud.js';
 import { createPractice } from './ui/problems.js';
 
@@ -65,12 +69,72 @@ function publicState() {
   return s;
 }
 
+/** Scene labs (src/scene/): the solution is the picture, so they have their own camera and hand. */
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const viewBar = document.getElementById('views');
+const rig = createRig({
+  camera,
+  controls,
+  onView(name) {
+    for (const b of viewBar.children) b.setAttribute('aria-pressed', String(b.dataset.view === name));
+  },
+});
+viewBar.addEventListener('click', (e) => {
+  if (e.target.dataset.view) rig.go(e.target.dataset.view);
+});
+const blind = () => practiceBlind || workFirst;
+const grab = createGrab({
+  camera,
+  controls,
+  canvas,
+  current: () => {
+    const hand = app.lab?.scene?.hand;
+    if (!hand || blind()) return null;
+    practice?.noteEdit();
+    return { hand, handle: app.handles[app.labId], s: slice() };
+  },
+});
+
+function enterScene(lab) {
+  document.body.classList.toggle('scene-lab', !!lab?.scene);
+  if (!lab?.scene) {
+    rig.leave();
+    return;
+  }
+  const views = Object.entries(lab.scene.views);
+  viewBar.innerHTML = views.map(([id, v]) => `<button type="button" data-view="${id}">${v.label}</button>`).join('');
+  viewBar.classList.toggle('many', views.length > 1);
+}
+function fillChips(lab) {
+  const host = document.getElementById('scene-chips');
+  if (!host) return;
+  host.classList.toggle('long', lab.scenarios.some((x) => x.short.length > 9));
+  host.innerHTML = lab.scenarios.map((x) => `<button type="button" data-scenario="${x.id}">${x.short}</button>`).join('');
+  host.addEventListener('click', (e) => {
+    if (e.target.dataset.scenario) setScenario(e.target.dataset.scenario);
+  });
+}
+function syncChips(s) {
+  for (const b of document.querySelectorAll('#scene-chips button')) b.setAttribute('aria-pressed', String(b.dataset.scenario === s.scenarioId && !s.run.touched));
+}
+/** A scenario starts at its release and runs, or waits there when the device asks for less motion. */
+function startRun(lab, s) {
+  if (!s.run) return;
+  lab.pace?.(s);
+  s.t = 0;
+  s.run.playing = !still.matches;
+}
+
 let camTween = null;
 controls.addEventListener('start', () => {
   camTween = null;
 });
 
 function goCamera(lab) {
+  if (lab?.scene) {
+    if (!rig.view) rig.go();
+    return;
+  }
   const cam = lab?.cameraFor?.(slice()) || lab?.camera;
   if (!cam) return;
   camTween = {
@@ -93,6 +157,10 @@ function stepCamera(dt) {
 }
 
 function resetCamera() {
+  if (app.lab?.scene) {
+    rig.go(Object.keys(app.lab.scene.views)[0]);
+    return;
+  }
   goCamera(app.lab);
 }
 
@@ -103,12 +171,18 @@ function setOrbit(on) {
 function toggleShow(key) {
   const s = slice();
   if (!s.show) s.show = {};
-  s.show[key] = !s.show[key];
+  s.show[key] = s.run ? s.show[key] === false : !s.show[key];
   app.dirty = true;
 }
 
 function toggleSweep() {
   const s = slice();
+  if (s.run) {
+    s.run.playing = !s.run.playing;
+    s.run.stopAt = null;
+    app.dirty = true;
+    return;
+  }
   if (!s.anim) return;
   s.anim.playing = !s.anim.playing;
   if (s.anim.playing) s.anim.i = 0;
@@ -159,6 +233,7 @@ function setScenario(id) {
   if (!lab) return;
   practice?.noteEdit();
   lab.applyScenario?.(id, slice());
+  startRun(lab, slice());
   applyFrame();
   goCamera(lab);
   bump();
@@ -187,6 +262,7 @@ async function setExam(examId, preferredLab) {
   if (app.lab) app.lab.exit(ctx, app.handles[app.labId], slice());
   app.lab = null;
   app.labId = null;
+  enterScene(null);
   pool.hideAll();
   hud.mount(null, exam, { examId: exam.id });
   practice?.onMount({ byProblem: loadingProblem });
@@ -213,15 +289,23 @@ async function setLab(labId) {
     const s = lab.defaultState();
     const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
     if (list[0]) lab.applyScenario?.(list[0].id, s);
+    startRun(lab, s);
     app.slices[labId] = s;
   }
   const s = app.slices[labId];
   s.lab = labId;
   applyFrame();
+  grab.drop();
+  enterScene(lab);
   lab.enter(ctx, app.handles[labId], s);
-  setOrbit(lab.orbit);
+  if (!lab.scene) setOrbit(lab.orbit);
   goCamera(lab);
   hud.mount(lab, examById(app.examId), s);
+  if (lab.scene) {
+    fillChips(lab);
+    placeViews();
+    rig.enter(lab.scene.views);
+  }
   practice?.onMount({ byProblem: loadingProblem });
   writeHash(app.examId, labId, { replace: booting, query: app.query });
   app.dirty = true;
@@ -241,6 +325,10 @@ async function openProblemInApp(inst, { push = true, query = true } = {}) {
     let note = '';
     if (tpl.lab && app.lab?.id === tpl.lab) {
       note = applyProblem(app.lab, slice(), inst);
+      if (slice().run) {
+        app.lab.pace?.(slice());
+        Object.assign(slice().run, { playing: false, touched: true });
+      }
       applyFrame();
       goCamera(app.lab);
       bump();
@@ -273,6 +361,7 @@ const hud = createHUD({
     bump();
   },
   fitView() {
+    if (slice().run) openAt(slice(), { still: still.matches });
     applyFrame();
     goCamera(app.lab);
     bump(false);
@@ -293,6 +382,11 @@ const hud = createHUD({
     return go.then(() => {
       if (!app.lab || app.lab.id !== ex.lab) return;
       applyExample(app.lab, slice(), ex);
+      if (slice().run) {
+        app.lab.pace?.(slice());
+        openAt(slice(), { still: still.matches });
+        slice().run.touched = true;
+      }
       applyFrame();
       goCamera(app.lab);
       bump(false);
@@ -367,10 +461,32 @@ function syncViews() {
     return;
   }
   ctx.handle = app.handles[app.labId];
+  if (lab.scene) {
+    const s = slice();
+    ctx.blind = blind();
+    // A problem not solved yet shows the release, never the state it asks about.
+    ctx.t = ctx.blind ? 0 : s.t;
+    camera.updateMatrixWorld();
+    const avoid = lab.syncViews(s, computed, ctx) || [];
+    ctx.handle.stage.settleTags(camera, rig.free, avoid);
+    return;
+  }
   lab.syncViews(slice(), computed, ctx);
 }
 
 const view = { shift: 0, w: 0, h: 0 };
+/** Centre the view buttons over the space the panels leave. */
+function placeViews() {
+  const free = rig.free;
+  if (canvas.clientWidth <= 720 || free.right <= 1) {
+    viewBar.style.left = '50%';
+    return;
+  }
+  const most = document.getElementById('toggles').getBoundingClientRect().left - 10 - viewBar.offsetWidth / 2;
+  viewBar.style.left = `${Math.min((free.left + free.right) / 2, most)}px`;
+}
+let hudWait = 0;
+
 function stepViewShift() {
   const w = canvas.clientWidth;
   const h = canvas.clientHeight;
@@ -393,12 +509,33 @@ function stepViewShift() {
 
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
+  const lab = app.lab;
+  const s = slice();
+  if (lab?.scene) {
+    ctx.dt = dt;
+    if (!blind() && lab.tick(dt, s, computed, ctx) && (hudWait -= dt) <= 0) app.dirty = true;
+    rig.step(dt);
+    placeViews();
+    recompute();
+    syncViews();
+    // The panels typeset maths, so they follow the motion a dozen times a second.
+    if (app.dirty || s.dirty) {
+      hudWait = 0.08;
+      hud.update(publicState(), computed, lab);
+      syncChips(s);
+      practice.afterUpdate();
+      app.dirty = false;
+      s.dirty = false;
+    }
+    practice.frame();
+    renderer.render(scene, camera);
+    labels.render(scene, camera);
+    requestAnimationFrame(frame);
+    return;
+  }
   stepCamera(dt);
   stepViewShift();
   controls.update();
-
-  const lab = app.lab;
-  const s = slice();
   if (lab?.tick && s.anim) {
     if (lab.tick(dt, s, computed, ctx)) app.dirty = true;
   }
@@ -426,6 +563,7 @@ window.__flux = {
   app,
   camera,
   controls,
+  rig,
   practice,
   courseId: course.id,
 };
