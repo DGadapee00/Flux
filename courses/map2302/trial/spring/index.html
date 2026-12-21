@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mass on a spring: trial lab</title>
+    <meta name="claude:search" content="An interactive 3D physics lab for a differential equations course. Drag a mass on a spring and let go. Its motion draws a curve through time, position and velocity, which turns into the time graph or the phase portrait. Dark, with sliders for mass, damping and stiffness. Also known as a damped harmonic oscillator simulator." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c" aria-label="A mass hanging from a spring, with its motion drawn as a curve in time, position and velocity"></canvas>
+
+      <div id="views" class="bar" role="group" aria-label="View">
+        <button type="button" data-view="space">3D</button>
+        <button type="button" data-view="graph">Time graph</button>
+        <button type="button" data-view="phase">Phase portrait</button>
+      </div>
+
+      <div id="sheet">
+        <section id="law" class="panel">
+          <h1>Mass on a spring</h1>
+          <div id="eq"></div>
+          <dl id="live"></dl>
+          <h2 id="coach-title"></h2>
+          <p id="coach"></p>
+          <div id="sol"></div>
+        </section>
+
+        <section id="setup" class="panel">
+          <div class="field">
+            <span>Damping case</span>
+            <div class="seg" id="presets" role="group" aria-label="Damping case">
+              <button type="button" data-case="none">None</button>
+              <button type="button" data-case="under">Light</button>
+              <button type="button" data-case="critical">Critical</button>
+              <button type="button" data-case="over">Heavy</button>
+            </div>
+          </div>
+          <label class="slider c"><span>Damping c</span><output id="c-out"></output><input id="s-c" type="range" min="0" max="20" step="0.1" /></label>
+          <label class="slider k"><span>Stiffness k</span><output id="k-out"></output><input id="s-k" type="range" min="8" max="32" step="0.5" /></label>
+          <label class="slider m"><span>Mass m</span><output id="m-out"></output><input id="s-m" type="range" min="0.5" max="2" step="0.05" /></label>
+          <div class="row">
+            <button type="button" class="btn" id="play"></button>
+            <button type="button" class="btn" id="slow" aria-pressed="false">¼ speed</button>
+            <button type="button" class="btn" id="forces" aria-pressed="true">Forces</button>
+          </div>
+          <p class="note">Drag the mass and let go, or throw it. Drag the empty space to turn the view.</p>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
