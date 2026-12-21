@@ -91,6 +91,11 @@ for (const [key, set] of Object.entries(NOTES)) {
     if (s.lab && !LAB_META[s.lab]) fail(name, `${s.id}: no lab "${s.lab}"`);
     if (s.lab && exam && !exam.labs.includes(s.lab)) fail(name, `${s.id}: lab "${s.lab}" is not one of ${exam.id}'s labs`);
     for (const ch of s.ch) if (!CHAPTER_ORDER.includes(ch)) fail(name, `${s.id}: no chapter "${ch}"`);
+    for (const id of s.problems || []) {
+      const p = PROBLEMS.find((x) => x.id === id);
+      if (!p) fail(name, `${s.id}: no problem "${id}"`);
+      else if (!s.ch.includes(p.ch)) fail(name, `${s.id}: names ${id}, which is in chapter ${p.ch}, not ${s.ch}`);
+    }
     for (const t of s.topics || []) if (!topics.has(t)) fail(name, `${s.id}: no problem carries the topic "${t}"`);
   }
 
@@ -155,6 +160,19 @@ for (const [exam, bySec] of Object.entries(SETUPS)) {
   for (const sid of Object.keys(bySec)) {
     if (!NOTES[exam]?.sections.some((s) => s.id === sid)) fails.push(`setups: ${exam} ${sid} is not a notes section`);
   }
+}
+
+for (const ch of CHAPTER_ORDER) {
+  if (!Object.values(NOTES).some((set) => set.sections.some((s) => s.ch.includes(ch)))) fails.push(`chapter ${ch}: no notes section teaches it`);
+}
+for (const p of PROBLEMS) {
+  const hit = sectionForProblem(p);
+  if (!hit || hit.set.exam !== p.exam || !hit.section.ch.includes(p.ch)) fails.push(`${p.id}: its notes link leaves chapter ${p.ch}`);
+}
+for (const exam of EXAMS) {
+  const chs = CHAPTER_ORDER.filter((c) => c.startsWith(`${exam.n}.`));
+  const span = `${chs[0]}–${chs.at(-1)}`;
+  if (exam.chapters !== span || NOTES[exam.id].chapters !== span) fails.push(`${exam.id}: chapters read "${exam.chapters}" and "${NOTES[exam.id].chapters}", not "${span}"`);
 }
 
 const covered = PROBLEMS.filter((p) => Object.values(NOTES).some((set) => set.sections.some((s) => s.ch.includes(p.ch))));

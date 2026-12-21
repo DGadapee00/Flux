@@ -3,9 +3,8 @@
 OCW 18.03SC Fall 2011 sets the four-unit sequence. Dalton confirmed Lebl,
 the spine and all four application objects on 1 Nov 2026. All four units are built. `standard: false` until Dalton reviews.
 
-Unit 1 has five labs (including a drawn, animated HARIO coffee server),
-25 original templates, ten computed predictions, and eleven notes sections
-with fifteen lab-linked worked examples. Sources and model limits are in
+Unit 1 has seven labs (including a drawn, animated HARIO coffee server),
+35 original templates, and notes with lab-linked worked examples. Sources and model limits are in
 the notes and PROVENANCE.md. All textbook citations use src/data/textbook.js.
 
 Run `npm run dev -w @flux/map2302` (5184), `npm test -w @flux/map2302`,
@@ -14,6 +13,17 @@ and the root build. For production browser checks, from this course folder run
 The checks cover 380×820 and 1280×800; the PR includes reviewed screenshots.
 `npm run scorecard -- --course map2302 --units` reports built and unbuilt units
 honestly. All course progress participates in the hub backup.
+
+## Practice
+
+The study path is `src/problems/sequence.js`. It splits the four units into 26 chapters (1.1 to 4.5),
+each one topic of 3 to 8 problems, with named stages inside. It is the one place that says which
+chapter a problem is in: the Practice list, the notes buttons and the catalog read it. To add a
+problem, write it in a bank file, put its id on the path, and tag it in `src/problems/principles.js`
+with the principle that decides it.
+
+`npm test` fails when a problem is missing from the path or has no principle, when a solution's last
+step does not state the answer, or when a prompt prints a coefficient of 1 or a zero term.
 
 One unit per stacked PR, based on the previous branch. Never set standard true.
 

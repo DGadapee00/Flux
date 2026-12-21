@@ -12,7 +12,8 @@
  *   6. sim agreement: applyProblem, recompute headless, compare sim.read with get()
  *
  * And the course standard (docs/COURSE-STANDARD.md, section 4):
- *   7. principle tags, where a template has them, name principles in src/problems/principles.js
+ *   7. every template has one deciding principle from src/problems/principles.js, and one place on
+ *      the study path in src/problems/sequence.js, whose chapters hold 3 to 8 problems
  *   8. a `why` on every option of every choice part
  *   9. at least two traps per numeric template, each a value the grader rejects with its own
  *      message in at least 3 of 4 versions (a trap that lands on the answer teaches nothing)
@@ -24,6 +25,7 @@
 import { dimEqual, formatDim, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { LAB_META, EXAMS } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
+import { CHAPTERS, sequenceRank, stageOf } from '../src/problems/sequence.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemsForExam } from '../src/problems/index.js';
 import {
   build,
@@ -40,7 +42,7 @@ import {
 } from '../src/problems/engine.js';
 import { createProgress, memoryStorage, pickSet, INTERVAL_DAYS } from '../src/problems/progress.js';
 import { applyProblem, headlessCtx } from '../src/problems/simbridge.js';
-import { PRINCIPLES } from '../src/problems/principles.js';
+import { PRINCIPLES, PRINCIPLE_TAGS } from '../src/problems/principles.js';
 import { mathProse } from '../src/ui/shared.js';
 
 const args = process.argv.slice(2);
@@ -341,7 +343,50 @@ for (const [s, v] of [
   if (a.length !== n) err('pickSet', `picked ${a.length} of ${n}`);
   if (new Set(a.map((t) => t.id)).size !== a.length) err('pickSet', 'duplicate problem');
   if (a.map((t) => t.id).join() !== b.map((t) => t.id).join()) err('pickSet', 'same seed gave different sets');
-  if (new Set(a.map((t) => t.ch)).size < Math.min(2,new Set(tpls.map(t=>t.ch)).size)) err('pickSet', 'Unit 1 set skipped a chapter');
+  if (new Set(a.map((t) => t.ch)).size < Math.min(n, new Set(tpls.map((t) => t.ch)).size)) err('pickSet', 'Unit 1 set skipped a chapter');
+}
+
+/*
+ * The study path (src/problems/sequence.js) is the one place that says which chapter a problem is in.
+ * Each problem appears once, in a chapter of its own unit. A chapter is one topic: 3 to 8 problems,
+ * so that clean solves in it are evidence about that topic when the worked examples fade.
+ */
+if (!ONLY) {
+  const placed = new Map();
+  for (const c of CHAPTERS) {
+    const ids = c.stages.flatMap(([, list]) => list);
+    if (!c.title) err(`chapter ${c.ch}`, 'no title');
+    if (ids.length < 3 || ids.length > 8) err(`chapter ${c.ch}`, `${ids.length} problems; want 3 to 8`);
+    for (const [name, list] of c.stages) if (!name || !list.length) err(`chapter ${c.ch}`, `stage "${name}" is empty or has no name`);
+    for (const id of ids) {
+      const t = PROBLEMS.find((x) => x.id === id);
+      if (!t) err(`chapter ${c.ch}`, `lists ${id}, which does not exist`);
+      else if (t.exam !== `u${c.ch.split('.')[0]}`) err(id, `chapter ${c.ch} is not in ${t.exam}`);
+      if (placed.has(id)) err(id, `listed twice: ${placed.get(id)} and ${c.ch}`);
+      placed.set(id, c.ch);
+    }
+  }
+  for (const t of PROBLEMS) {
+    if (!placed.has(t.id)) err(t.id, 'not on the study path');
+    else if (t.ch !== placed.get(t.id)) err(t.id, `carries chapter ${t.ch}, but the path has it in ${placed.get(t.id)}`);
+    if (!stageOf(t.id) || !Number.isFinite(sequenceRank(t.id))) err(t.id, 'no stage or rank');
+  }
+  if (CHAPTER_ORDER.join() !== CHAPTERS.map((c) => c.ch).join()) err('chapters', 'CHAPTER_ORDER is not the path order');
+
+  /* Principle tags: a deciding principle on every problem, and every principle decides something. */
+  for (const t of PROBLEMS) {
+    const tags = PRINCIPLE_TAGS[t.id] || [];
+    if (!tags.length) err(t.id, 'no principle tags');
+    if (tags.length > 3 || new Set(tags).size !== tags.length) err(t.id, 'want one primary and at most two different secondary principles');
+    if (t.principles !== PRINCIPLE_TAGS[t.id]) err(t.id, 'principle tags are not on the template');
+  }
+  for (const id of Object.keys(PRINCIPLE_TAGS)) if (!seen.has(id)) err(id, 'principle tags name a problem that does not exist');
+  const tagged = Object.values(PRINCIPLE_TAGS);
+  for (const [id, x] of Object.entries(PRINCIPLES)) {
+    for (const k of ['name', 'statement', 'cue', 'family']) if (!x[k]) err(`principle ${id}`, `no ${k}`);
+    if (!tagged.some((t) => t[0] === id)) err(`principle ${id}`, 'decides no problem');
+    if (tagged.filter((t) => t.includes(id)).length < 2) err(`principle ${id}`, 'on fewer than 2 problems, so it cannot be practised');
+  }
 }
 
 console.log(`${seen.size} templates · ${PROBLEMS.reduce((sum, p) => sum + p.cases.length, 0)} worked cases · ${secondChecks} second-method checks · ${simChecks} sim comparisons`);

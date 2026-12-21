@@ -7,7 +7,7 @@ import { integrate } from '@flux/subjects/math/ode.js';
 import { secantForced,repeatedForced,cauchyEuler,reductionExample,higherOrder,basisFromRoots,wronskian,solveLinear } from '@flux/subjects/math/ode-methods.js';
 import { citation } from '../../data/textbook.js';
 const N=sec=>`Flux notes, Unit 2 §${sec} worked example (derived by hand, checked by RK4)`;
-const base={exam:'u2',ch:'2'};
+const base={exam:'u2'};
 const nc=spec=>problem({...base,kind:'numeric',...spec,src:citation(spec.topics[0])});
 const cc=spec=>problem({...base,kind:'conceptual',...spec,src:citation(spec.topics[0])});
 const part=(id,get,label,traps)=>num(id,get,'',{label,tol:.003,abs:1e-9,traps});

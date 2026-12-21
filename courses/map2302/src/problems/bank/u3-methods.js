@@ -6,7 +6,7 @@ import { simpson } from '@flux/subjects/math/quadrature.js';
 import { transformRules } from '@flux/subjects/math/ode-methods.js';
 import { citation } from '../../data/textbook.js';
 const N=`Flux notes, Unit 3 §12 worked example (derived by hand, checked by quadrature)`;
-const base={exam:'u3',ch:'3'};
+const base={exam:'u3'};
 const nc=spec=>problem({...base,kind:'numeric',...spec,src:citation(spec.topics[0])});
 const cc=spec=>problem({...base,kind:'conceptual',...spec,src:citation(spec.topics[0])});
 const part=(id,get,label,traps)=>num(id,get,'',{label,tol:.003,abs:1e-9,traps});

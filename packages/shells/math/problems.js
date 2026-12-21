@@ -1359,7 +1359,11 @@ export function createPractice(api, bank) {
     setOpen(true);
     renderPanel();
     const el = panel.querySelector(`[data-ch="${ch}"]`);
-    if (el) panel.scrollTop += el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12;
+    if (!el) return;
+    panel.scrollTop += el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12;
+    // On a phone the panel's header sticks to the top and would cover the chapter's name.
+    const covered = panel.querySelector('.pb-head').getBoundingClientRect().bottom - el.getBoundingClientRect().top;
+    if (covered > 0) panel.scrollTop -= covered + 12;
   }
 
   return {

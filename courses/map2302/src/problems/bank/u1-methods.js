@@ -7,7 +7,7 @@ import { G } from '@flux/subjects/mechanics/constants.js';
 import { exactCubic,factorQuadratic,homogeneousRatio,bernoulliSquare,twoTanks,building,linearDrag,quadraticDrag } from '@flux/subjects/math/ode-methods.js';
 import { citation } from '../../data/textbook.js';
 const N=sec=>`Flux notes, Unit 1 §${sec} worked example (derived by hand, checked by RK4)`;
-const base={exam:'u1',ch:'1'};
+const base={exam:'u1'};
 const nc=spec=>problem({...base,kind:'numeric',...spec,src:citation(spec.topics[0])});
 const cc=spec=>problem({...base,kind:'conceptual',...spec,src:citation(spec.topics[0])});
 const part=(id,get,label,traps)=>num(id,get,'',{label,tol:.003,abs:1e-9,traps});

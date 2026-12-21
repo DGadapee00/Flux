@@ -284,9 +284,9 @@ const hud = createHUD({
   examId: () => app.examId,
   explore: (labId) => setLab(labId),
   showLab: (labId) => setLab(labId),
-  practiceChapter(examId) {
+  practiceChapter(examId, ch) {
     const go = examId && examId !== app.examId ? setExam(examId) : Promise.resolve();
-    return go.then(() => practice?.open());
+    return go.then(() => practice?.showChapter(ch, examId || app.examId));
   },
   setupExample(examId, ex) {
     const go = examId && examId !== app.examId ? setExam(examId, ex.lab) : setLab(ex.lab);
