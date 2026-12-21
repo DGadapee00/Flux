@@ -80,7 +80,7 @@ work. A link to a retired lab opens the lab that took over its topic.
 | Harvested fishery (`phase-line`) | Rebuild | Fish stock against time, with the harvest rate as depth. Past the critical harvest, the surface falls away. | Time graph, or equilibria against harvest |
 | Heat through a day (`first-order-response`) | Rebuild. Takes in the building and the cooling lab. | Outdoor and indoor temperature as two turning arrows that trace coils in time. | Time graph, or the two arrows with the lag between them |
 | Level curves (`exact-substitution`) | Rebuild | The function F as a landscape. A solution walks along it at one height. | The map from above, or the landscape |
-| Two tanks (`first-order-models`) | Rebuild around the tanks | Salt in each tank against time. | Time graph, or tank 2 against tank 1 |
+| Two tanks (`first-order-models`) | Rebuild around the tanks | Salt in each tank against time. Drag the salt at the start. | Time graph, or tank 2 against tank 1 |
 | Skydiver (new) | Split from `first-order-models` | Speed and height against time, with the weight and drag arrows. Drag the moment the parachute opens. | Speed graph, or speed against height |
 
 Retired: `euler` and `coffee`. Cooling is the building's equation with a steady outdoor temperature, so
@@ -190,7 +190,28 @@ Unit 2 goes from 23 examples to 22. 14 are situations and 8 are method examples:
 | A repeated complex pair | Loaded beam |
 | Third order with sec t | Archived |
 
-Units 1, 3 and 4 get the same table at the start of their own stage.
+Unit 1 goes from 23 examples to 24. 12 are situations and 12 are method examples:
+
+| Now | Becomes |
+|---|---|
+| An integral is an exact solution; a negative branch; the interval | Stay as method examples |
+| Finite cumulative growth | How long a tank takes to drain |
+| Waiting at zero | The tank is empty: when did it empty? |
+| Resolving decay | Stays as a method example |
+| A ramp has a lag | A thermometer in warming water |
+| A variable coefficient | Stays as a method example |
+| Concentration follows current volume | Dosing a tank while it fills |
+| A reciprocal phasor; gain and transient | Both stay as method examples |
+| Two equilibria can disappear | The fishery, below and above its limit |
+| Half the excess; a new ambient | A steel part cooling: indoors, then moved outdoors |
+| Doubling initial data | Stays as a method example |
+| A potential through the origin | Following one temperature across a plate |
+| A factor of x; the ratio y/x; a Bernoulli pole | Stay as method examples |
+| Salt passes downstream; a building lags the weather | Two rinse tanks; the building |
+| Linear drag from rest | Stays as a method example |
+| A skydiver near terminal speed | The skydiver, and a new one: opening the parachute |
+
+Units 3 and 4 get the same table at the start of their own stage.
 
 ## Practice
 

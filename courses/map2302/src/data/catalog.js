@@ -7,7 +7,7 @@ export const EXAMS = [
     "title": "First-order equations",
     "chapters": chapterSpan(1),
     "date": null,
-    "labs": ["slope-field","euler","phase-line","first-order-response","coffee","exact-substitution","first-order-models"],
+    "labs": ["slope-field","phase-line","first-order-response","exact-substitution","first-order-models","skydiver"],
     "coming": []
   },
   {
@@ -42,8 +42,8 @@ export const LAB_META = {
   'laplace-rules': { id: 'laplace-rules', exam: 'u3', title: 'Transform rules' },
   'higher-order': { id: 'higher-order', exam: 'u2', title: 'Rail on ballast' },
   'cauchy-euler': { id: 'cauchy-euler', exam: 'u2', title: 'Pipe wall' },
-  'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Tanks, buildings and falls' },
-  'exact-substitution': { id: 'exact-substitution', exam: 'u1', title: 'Exact and substitution' },
+  'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Two tanks' },
+  'exact-substitution': { id: 'exact-substitution', exam: 'u1', title: 'Level curves' },
   'clock-pendulum': { id: 'clock-pendulum', exam: 'u4', title: 'Pendulum clock', app: true },
   'limit-cycle': { id: 'limit-cycle', exam: 'u4', title: 'Attracting cycles' },
   linearize: { id: 'linearize', exam: 'u4', title: 'Linearization limits' },
@@ -57,13 +57,13 @@ export const LAB_META = {
   suspension: { id: 'suspension', exam: 'u2', title: 'Car suspension', app: true },
   resonance: { id: 'resonance', exam: 'u2', title: 'Machine on a mount' },
   oscillator: { id: 'oscillator', exam: 'u2', title: 'Mass on a spring' },
-  coffee: { id: 'coffee', exam: 'u1', title: 'Cooling coffee', app: true },
-  'first-order-response': { id: 'first-order-response', exam: 'u1', title: 'First-order response' },
-  'phase-line': { id: 'phase-line', exam: 'u1', title: 'Phase line' },
-  euler: { id: 'euler', exam: 'u1', title: 'Euler steps' },
-  'slope-field': { id: 'slope-field', exam: 'u1', title: 'Slope field' },};
+  skydiver: { id: 'skydiver', exam: 'u1', title: 'Skydiver', app: true },
+  'first-order-response': { id: 'first-order-response', exam: 'u1', title: 'Heat through a day' },
+  'phase-line': { id: 'phase-line', exam: 'u1', title: 'Harvested fishery' },
+  'slope-field': { id: 'slope-field', exam: 'u1', title: 'Slope field' },
+};
 /** Labs that were retired, and the lab that took over the topic. Old links still open something. */
-export const RETIRED = { variation: 'resonance' };
+export const RETIRED = { variation: 'resonance', euler: 'slope-field', coffee: 'first-order-response' };
 export { CHAPTER_TITLES };
 export function examById(id){return EXAMS.find(e=>e.id===id)||EXAMS[0];}
 export function examForLab(){return EXAMS[0];}

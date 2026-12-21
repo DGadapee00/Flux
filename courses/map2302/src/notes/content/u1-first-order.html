@@ -1,12 +1,12 @@
 <header class="top">
  <div class="eyebrow">MAP 2302 · Unit 1 · OCW 18.03SC Fall 2011 Unit I · Lebl §§1.1–1.4, 1.6–1.7, 2.2</div>
  <h1>First-order equations</h1>
- <p class="lede">Calculus finds a rate from a function. Many real problems hand you the rate instead. A cooling cup tells you how fast it loses heat now, not what it will read in ten minutes. This unit turns a rule for the rate into a prediction. Part I says what a solution is, when one exists, and how to find it by formula, by picture and by numerical steps. Part II takes linear equations, which always have a formula, and predicts the response to an input. Part III reads behaviour from signs when no formula helps, then applies the whole unit to a coffee server. Part IV adds the remaining standard methods and models.</p>
+ <p class="lede">Calculus finds a rate from a function. Many real problems hand you the rate instead. A hot part tells you how fast it loses heat now, not how hot it will be in ten minutes. This unit turns a rule for the rate into a prediction. Part I says what a solution is, when one exists, and how to find it by formula, by picture and by numerical steps. Part II takes linear equations, which always have a formula, and predicts the response to an input. Part III reads behaviour from signs when no formula helps, then applies the whole unit to a cooling part. Part IV adds the remaining standard methods and models.</p>
  <div class="legend"><span><i style="background:var(--field)"></i>Worked example</span><span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation / theorem</span><span><i style="background:var(--ok)"></i>Definition</span><span><i style="background:var(--copper)"></i>Common mistake</span><span>Model limits</span></div>
  <nav class="toc" aria-label="Contents">
   <h3>Part I · Local rules and solution intervals</h3><a href="#s1"><span>1</span>What a solution means</a><a href="#s2"><span>2</span>Separation without losing branches</a><a href="#s3"><span>3</span>Fields, existence and uniqueness</a><a href="#s4"><span>4</span>Euler steps and their limits</a>
   <h3>Part II · Linear input and response</h3><a href="#s5"><span>5</span>The integrating factor</a><a href="#s6"><span>6</span>Complex arithmetic and exponentials</a><a href="#s7"><span>7</span>Sinusoids, gain and phase</a>
-  <h3>Part III · Models and qualitative behavior</h3><a href="#s8"><span>8</span>Autonomous equations and stability</a><a href="#s9"><span>9</span>A cooling coffee server</a><a href="#s10"><span>10</span>Linear versus nonlinear</a>
+  <h3>Part III · Models and qualitative behavior</h3><a href="#s8"><span>8</span>Autonomous equations and stability</a><a href="#s9"><span>9</span>Cooling a steel part</a><a href="#s10"><span>10</span>Linear versus nonlinear</a>
   <h3>Part IV · Exact equations, substitutions and models</h3><a href="#s12"><span>11</span>Exact equations</a><a href="#s13"><span>12</span>Substitutions</a><a href="#s14"><span>13</span>Tanks, buildings and falling bodies</a>
   <h3>Reference</h3><a href="#s11"><span>14</span>Formula sheet</a>
  </nav>
@@ -21,7 +21,7 @@
 <p>If the right side depends only on time, integration solves the IVP directly. The fundamental theorem of calculus gives</p>
 \[y(t)=y_0+\int_{t_0}^t f(u)\,du.\]
 <p>Differentiation recovers the equation. At the initial point the integral vanishes, leaving the correct starting value. For \(y'=at^2\), this becomes \(y=y_0+at^3/3\). The integration constant is a datum to determine, not a term to omit.</p>
-<div class="box ex"><span class="tag">Worked example · An integral is an exact solution</span>
+<div class="box ex"><span class="tag">Worked example · Method · An integral is an exact solution</span>
 <p>Solve \(y'=e^{-t^2}\) with \(y(0)=1\). Find \(y(1)\) to six decimals.</p>
 <ol>
 <li><b>Choose the method.</b> The right side depends on \(t\) alone. Integrate both sides from 0 to \(t\): \(y(t)=1+\int_0^te^{-u^2}\,du\).</li>
@@ -41,7 +41,7 @@
 \[\int\frac{dy}{h(y)}=\int g(t)\,dt+C.\]
 <p>First inspect the zeros of \(h\). Each constant root is an equilibrium solution excluded by division. Keep those branches separately. Also keep restrictions introduced by logarithms, inverse functions and denominators.</p>
 <div class="box why"><span class="tag">Derivation · Signed exponential growth</span><p>For \(y'=aty\), the nonzero branch gives \(\ln|y|=at^2/2+C\). Exponentiation initially gives \(|y|=e^C e^{at^2/2}\). The sign belongs to the arbitrary multiplier, so the full family is \(y=D e^{at^2/2}\), with positive, negative and zero \(D\). An absolute value inside a logarithm does not force positive solutions.</p></div>
-<div class="box ex"><span class="tag">Worked example · A negative branch</span>
+<div class="box ex"><span class="tag">Worked example · Method · A negative branch</span>
 <p>Solve \(y'=ty\) with \(y(0)=-2\). Find \(y(1)\).</p>
 <ol>
 <li><b>Check the root.</b> Here \(h(y)=y\), so \(y=0\) is a constant solution. It misses the starting value. For any other solution, divide: \(\frac{dy}{y}=t\,dt\).</li>
@@ -53,7 +53,7 @@
 <p>Check: \(y'=-2te^{t^2/2}=ty\). The curve stays negative because it cannot cross \(y=0\), which is itself a solution. Writing \(\ln y\) in place of \(\ln|y|\) would have lost this branch.</p>
 </div>
 <p>Separation can also reveal finite-time failure. For \(y'=y^2\), nonzero solutions satisfy \(-1/y=t+C\). Initial data gives \(y=y_0/(1-y_0t)\). For positive \(y_0\), the denominator vanishes at \(t=1/y_0\).</p>
-<div class="box ex"><span class="tag">Worked example · The interval is part of the answer</span>
+<div class="box ex"><span class="tag">Worked example · Method · The interval is part of the answer</span>
 <p>Solve \(y'=y^2\) with \(y(0)=2\). Find \(y(1/4)\) and the largest interval on which the solution exists.</p>
 <ol>
 <li><b>Separate.</b> The constant solution \(y=0\) misses the starting value. For \(y\ne0\), \(y^{-2}\,dy=dt\), so \(-\frac1y=t+C\).</li>
@@ -65,18 +65,20 @@
 <p>Check: \(y'=\frac{4}{(1-2t)^2}=y^2\). For \(t>1/2\) the same formula solves the equation again, but it is a different solution. The curve from \((0,2)\) never reaches it.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Dividing by \(y\) or \(y^2\) deletes \(y=0\). Check it in the original equation. Also, excluding a pole does not make the two disconnected sides one solution interval.</p></div>
-<p>A positive derivative does not imply an unbounded future value. For \(y'=k_0y/(a+t)^2\), integrate the logarithmic rate from zero: \(\ln(y/y_0)=k_0[1/a-1/(a+t)]\). Its total accumulated area is finite, so \(y\to y_0e^{k_0/a}\), despite continued positive growth.</p>
-<div class="box ex"><span class="tag">Worked example · Finite cumulative growth</span>
-<p>A quantity grows by \(y'=\frac{k_0y}{(a+t)^2}\) with \(a=2\), \(k_0=4\) and \(y(0)=2\). Find \(y(2)\) and the limit of \(y\) for large \(t\).</p>
+<p>A solution can also reach a constant one in a finite time. The level in a draining tank follows \(h'=-k\sqrt h\). It falls to zero and stops there, although \(h=0\) is itself a solution.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · How long a tank takes to drain</span>
+<p>An upright tank is 1 m across and holds water 1 m deep. A round hole 40 mm across is opened in its base. How deep is the water after 200 s, and when is the tank empty?</p>
 <ol>
-<li><b>Separate.</b> \(\frac{dy}{y}=\frac{4\,dt}{(2+t)^2}\).</li>
-<li><b>Integrate from 0 to \(t\).</b> \(\ln\frac y2=4\left[\frac12-\frac1{2+t}\right]\).</li>
-<li><b>Simplify the exponent.</b> \(4\left[\frac12-\frac1{2+t}\right]=\frac{2t}{2+t}\), so \(y=2e^{2t/(2+t)}\).</li>
-<li><b>Evaluate at \(t=2\).</b> The exponent is \(4/4=1\), so \(y(2)=2e\approx5.43656\).</li>
-<li><b>Take the limit.</b> The exponent approaches 2, so \(y\to2e^2\approx14.7781\).</li>
+<li><b>Find the speed of the jet.</b> Water leaves at \(\sqrt{2gh}\) when the depth is \(h\) (Torricelli’s law). The jet narrows to about 0.65 of the hole’s area.</li>
+<li><b>Balance the volume.</b> The surface falls by what the jet carries away: \(\pi\frac{D^2}4h'=-0.65\,\pi\frac{d^2}4\sqrt{2gh}\). So \(h'=-k\sqrt h\) with \(k=0.65(0.04/1)^2\sqrt{2(9.81)}\approx0.0046066\).</li>
+<li><b>Separate.</b> Away from \(h=0\), \(\frac{dh}{\sqrt h}=-k\,dt\), so \(2\sqrt h=-kt+C\).</li>
+<li><b>Apply the start.</b> \(h(0)=1\) gives \(C=2\), so \(\sqrt h=1-\frac k2t\).</li>
+<li><b>Evaluate at 200 s.</b> \(\sqrt h=1-0.0023033(200)\approx0.53934\), so \(h\approx0.2909\) m.</li>
+<li><b>Find when it is empty.</b> \(\sqrt h=0\) at \(t=2/k=2/0.0046066\approx434.2\) s.</li>
 </ol>
-<p>Check: the derivative of \(\frac{2t}{2+t}\) is \(\frac{4}{(2+t)^2}\), the given relative rate. The slope stays positive forever, yet \(y\) is bounded, because the total area under the relative rate is finite. This is the same structure as OCW's variable natural-growth rate in Unit I, with fresh teaching inputs.</p>
+<p>Check: a quarter of the depth is left when \(\sqrt h=\frac12\), at half the emptying time, 217 s. By 200 s the tank should hold a little more than a quarter, and it does. After 434 s the formula rises again, but the tank stays empty. The formula holds only while there is water. The 0.65 is the usual figure for water and a round hole (<a href="https://en.wikipedia.org/wiki/Torricelli%27s_law">Torricelli’s law</a>).</p>
 </div>
+<p>A positive derivative does not imply an unbounded future value. For \(y'=k_0y/(a+t)^2\), integrate the logarithmic rate from zero: \(\ln(y/y_0)=k_0[1/a-1/(a+t)]\). Its total accumulated area is finite, so \(y\to y_0e^{k_0/a}\), despite continued positive growth.</p>
 <p>Not every separable solution can be solved explicitly for \(y\). An implicit relation is acceptable, with its domain and chosen branch stated. Read: Lebl §§1.1–1.3.</p>
 </section>
 <section class="topic" id="s3"><h2><span class="n">3</span>Fields, existence and uniqueness</h2>
@@ -85,17 +87,17 @@
 <p>For \(y'=t-2y\), an isocline has equation \(y=(t-c)/2\). A horizontal tangent lies on \(y=t/2\), but that sloping line has derivative \(1/2\), not zero. It is not a solution. The nearby line \(y=t/2-1/4\) is a solution, because its derivative and the right side both equal \(1/2\).</p>
 <div class="box why"><span class="tag">Theorem · Local existence and uniqueness</span><p>If \(f\) is continuous in a rectangle around the initial point, a local solution exists. If \(f\) is also locally Lipschitz in \(y\), that local solution is unique. Continuous \(\partial f/\partial y\) on the rectangle is a useful sufficient condition for this second hypothesis.</p></div>
 <p>“Local” matters. The smooth field \(y'=y^2\) has a locally unique solution through every initial point, yet a positive trajectory can blow up. Uniqueness does not imply existence for every future time. Where uniqueness holds, two trajectories cannot pass through the same point and then disagree nearby.</p>
-<div class="box ex"><span class="tag">Worked example · Waiting at zero</span>
-<p>Find solutions of \(y'=2\sqrt{|y|}\) with \(y(0)=0\). Compare their values at \(t=1\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · An empty tank does not say when it emptied</span>
+<p>The same tank follows \(h'=-k\sqrt h\) with \(k=0.0046066\). You find it empty at 400 s. How deep was the water at \(t=0\)?</p>
 <ol>
-<li><b>Try the constant.</b> \(y=0\) gives \(0=0\), so it is a solution. Its value at \(t=1\) is 0.</li>
-<li><b>Separate where \(y>0\).</b> \(\frac{dy}{2\sqrt y}=dt\), so \(\sqrt y=t-\tau\) and \(y=(t-\tau)^2\). A root cannot be negative, so this holds only for \(t\ge\tau\).</li>
-<li><b>Join the two pieces.</b> Stay at zero until a chosen time \(\tau\ge0\), then follow the parabola. At \(t=\tau\) the parabola has value 0 and slope \(2(t-\tau)=0\). Both match the zero piece, so the joined function is differentiable.</li>
-<li><b>Compare at \(t=1\).</b> Leaving at \(\tau=0\) gives \(y(1)=1\). Leaving at \(\tau=1/2\) gives \(y(1)=(1/2)^2=1/4\). Never leaving gives 0.</li>
+<li><b>Try the constant.</b> \(h=0\) gives \(0=0\). The tank may have been empty all along, so \(h(0)=0\) fits.</li>
+<li><b>Separate where there was water.</b> If it ran dry at a time \(\tau\), then \(\sqrt h=\frac k2(\tau-t)\) for \(t\le\tau\), and \(h=0\) after that.</li>
+<li><b>Join the two pieces.</b> At \(t=\tau\) the parabola has height 0 and slope \(-k\sqrt0=0\). Both match the empty tank, so the joined curve is a solution for any \(\tau\le400\).</li>
+<li><b>Compare the starts.</b> If it ran dry only now, \(\tau=400\) and \(h(0)=[0.0023033(400)]^2\approx0.8489\) m. If it ran dry at 200 s, \(h(0)=[0.0023033(200)]^2\approx0.2122\) m.</li>
 </ol>
-<p>One starting value has infinitely many solutions. The theorem is not broken: for \(y>0\), \(\partial f/\partial y=1/\sqrt y\) grows without bound near zero, so the Lipschitz hypothesis fails. The lab draws the zero branch and the departing branch separately, because a solver follows only one.</p>
+<p>Every depth from 0 to 0.849 m fits what you found. One state has many pasts. The theorem is not broken: \(\partial f/\partial h=-\frac{k}{2\sqrt h}\) grows without bound near zero, so the Lipschitz hypothesis fails there. Forward in time the future is certain. An empty tank stays empty.</p>
 </div>
-<p>The root function is continuous but not locally Lipschitz at zero. RK4 started exactly at zero follows the zero branch. That numerical result cannot establish uniqueness or discover every branch. In this scenario the lab pins the initial point at zero so the analytic comparison remains explicit.</p>
+<p>The root function is continuous but not locally Lipschitz at zero. A numerical solver started on the floor follows the empty tank and reports one curve. That cannot establish uniqueness or discover every branch. In the lab, drag the start on to the floor and it draws several of the pasts that fit.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A solver returning one curve is not evidence that an IVP has only one curve. Check the theorem's hypotheses. For \(y'=1/t\) at \(t=0\), the equation itself is not defined there, so even the continuity hypothesis fails.</p></div>
 <p>Read: Lebl §1.2. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/geometric-methods/">OCW geometric methods</a>.</p>
 </section>
@@ -104,7 +106,7 @@
 <p>Use a tangent over one short interval. Taylor expansion gives \(y(t+h)=y(t)+hy'(t)+O(h^2)\). Replacing the derivative by the known slope produces Euler's update:</p>
 \[t_{n+1}=t_n+h,\qquad y_{n+1}=y_n+h f(t_n,y_n).\]
 <p>The omitted local term is order \(h^2\). There are about \(1/h\) steps on a fixed interval. Under smoothness and stability assumptions, these errors accumulate to order \(h\). Thus halving the step approximately halves the endpoint error once the computation is in the resolved regime.</p>
-<div class="box ex"><span class="tag">Worked example · Resolving decay</span>
+<div class="box ex"><span class="tag">Worked example · Method · Resolving decay</span>
 <p>Use Euler's method with 20 steps to estimate \(y(2)\) for \(y'=-y\), \(y(0)=1\). Find the error, then halve the step.</p>
 <ol>
 <li><b>Find the step.</b> \(h=2/20=0.1\).</li>
@@ -113,7 +115,7 @@
 <li><b>Compare with the exact value.</b> \(e^{-2}\approx0.135335\), so the error is \(0.135335-0.121577=0.013758\).</li>
 <li><b>Halve the step.</b> With \(h=0.05\) there are 40 steps, and \(0.95^{40}\approx0.128512\). The error is \(0.135335-0.128512=0.006823\), about half as large.</li>
 </ol>
-<p>Halving \(h\) halves the error, as a first-order method should. Euler lands low because each step keeps the steep slope from its left end while the true curve flattens. In the lab the gold curve is exact and the blue segments are the Euler steps.</p>
+<p>Halving \(h\) halves the error, as a first-order method should. Euler lands low because each step keeps the steep slope from its left end while the true curve flattens. In the lab the yellow curve is exact and the green line is Euler’s.</p>
 </div>
 <p>Stability is a separate question from consistency. For \(y'=-ky\), Euler multiplies each value by \(1-kh\). Its magnitude decays only if \(|1-kh|&lt;1\), which gives \(0&lt;h&lt;2/k\). When \(1&lt;kh&lt;2\), the samples alternate signs while shrinking. At \(kh=2\) they do not decay. Above that boundary they grow.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>The exact stable exponential does not guarantee a stable numerical step. A coarse Euler trajectory can cross zero and grow, even though the exact positive solution does neither.</p></div>
@@ -129,18 +131,18 @@
 <p>Integrate the entire multiplied equation. A definite-integral version handles the initial value cleanly:</p>
 \[y(t)=\frac{\mu(t_0)y_0+\int_{t_0}^t\mu(u)q(u)\,du}{\mu(t)}.\]
 <p>A constant multiplier on \(\mu\) cancels. Choosing a convenient one does not discard solutions. Coefficient singularities still restrict the interval.</p>
-<div class="box ex"><span class="tag">Worked example · A ramp has a lag</span>
-<p>Solve \(y'+2y=t\) with \(y(0)=1\). Find \(y(1)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A thermometer in warming water</span>
+<p>Water is heated from 0 °C at a steady 2 °C per minute. A thermometer in it starts at 0 °C and follows \(y'=0.5\,(2t-y)\), with \(t\) in minutes. What does it read at 6 min, and how far behind is it?</p>
 <ol>
-<li><b>Find the integrating factor.</b> Here \(p=2\), so \(\mu=e^{2t}\) and \((e^{2t}y)'=te^{2t}\).</li>
-<li><b>Integrate by parts.</b> \(\int te^{2t}\,dt=\frac12te^{2t}-\frac14e^{2t}+C\).</li>
-<li><b>Divide by \(\mu\).</b> \(y=\frac t2-\frac14+Ce^{-2t}\). The constant is divided too.</li>
-<li><b>Apply the starting value.</b> \(1=-\frac14+C\), so \(C=\frac54\).</li>
-<li><b>Evaluate.</b> \(y(1)=\frac12-\frac14+\frac54e^{-2}\approx0.419169\).</li>
+<li><b>Put it in standard form.</b> \(y'+0.5y=t\), so \(\mu=e^{0.5t}\) and \((e^{0.5t}y)'=te^{0.5t}\).</li>
+<li><b>Integrate by parts.</b> \(\int te^{0.5t}\,dt=2te^{0.5t}-4e^{0.5t}+C\).</li>
+<li><b>Divide by the factor.</b> \(y=2t-4+Ce^{-0.5t}\). The constant is divided too.</li>
+<li><b>Apply the start.</b> \(0=-4+C\), so \(C=4\).</li>
+<li><b>Evaluate at 6 min.</b> \(y=2(6)-4+4e^{-3}\approx8.199\) °C. The water is at 12 °C, so the reading is about 3.8 °C low.</li>
 </ol>
-<p>Check: \(y'=\frac12-\frac52e^{-2t}\) and \(2y=t-\frac12+\frac52e^{-2t}\). They add to \(t\). The tempting answer \(y=t/2\) only makes the slope zero at one instant. Once the exponential has died, the response is \(\frac12(t-\frac12)\). It follows \(t/2\), late by half a time unit.</p>
+<p>Check: \(y'=2-2e^{-0.5t}\) and \(0.5y=t-2+2e^{-0.5t}\). They add to \(t\). Once the exponential has died, \(y=2(t-2)\). The thermometer then shows what the water was 2 minutes ago, and 2 min is \(1/0.5\). Its own rate sets the delay, not how fast the water warms.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A variable coefficient</span>
+<div class="box ex"><span class="tag">Worked example · Method · A variable coefficient</span>
 <p>Solve \(y'+2ty=e^{t-t^2}\) with \(y(0)=-1\). Find \(y(1)\).</p>
 <ol>
 <li><b>Find the integrating factor.</b> Here \(p=2t\), so \(\mu=e^{\int2t\,dt}=e^{t^2}\).</li>
@@ -155,17 +157,17 @@
 \[V(t)=V_0+(q_{\rm in}-q_{\rm out})t,\qquad m'=q_{\rm in}c_{\rm in}-q_{\rm out}\frac m{V(t)}.\]
 <p>For \(q=q_{\rm in}-q_{\rm out}\ne0\), the integrating factor is \(V^{q_{\rm out}/q}\). Integrating and applying the initial mass yields</p>
 \[m=c_{\rm in}V+(m_0-c_{\rm in}V_0)(V_0/V)^{q_{\rm out}/q}.\]
-<div class="box ex"><span class="tag">Worked example · Concentration follows current volume</span>
-<p>A tank holds \(V_0=60\) L with \(m_0=15\) kg of salt. Brine at 0.2 kg/L enters at 4 L/min. The mixture leaves at 2 L/min. Find the salt and its concentration after 10 min.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Dosing a tank while it fills</span>
+<p>A feed tank holds 60 L of water with 15 kg of salt dissolved in it. Brine at 0.2 kg/L is pumped in at 4 L/min while the mix is drawn off at 2 L/min. How much salt is in the tank after 10 min, and how strong is it?</p>
 <ol>
 <li><b>Find the volume.</b> \(V=60+(4-2)t=60+2t\), so \(V(10)=80\) L.</li>
 <li><b>Write the balance.</b> Salt enters at \(4(0.2)=0.8\) kg/min and leaves at \(2m/V\). So \(m'+\frac{2}{60+2t}m=0.8\).</li>
 <li><b>Find the integrating factor.</b> \(\int\frac{2\,dt}{60+2t}=\ln(60+2t)\), so \(\mu=60+2t=V\) and \((Vm)'=0.8V\).</li>
 <li><b>Integrate from 0 to \(t\).</b> \(Vm-60(15)=0.8(60t+t^2)\).</li>
 <li><b>Evaluate at 10 min.</b> \(80m=900+0.8(700)=1460\), so \(m=1460/80=18.25\) kg.</li>
-<li><b>Divide by the current volume.</b> The concentration is \(18.25/80=0.228125\) kg/L.</li>
+<li><b>Divide by the current volume.</b> The strength is \(18.25/80=0.228125\) kg/L.</li>
 </ol>
-<p>Check: the closed formula gives \(m=0.2(80)+3(60/80)=18.25\) kg. The concentration started at \(15/60=0.25\) kg/L and falls toward the inflow's 0.2 kg/L, as it should. These are teaching inputs, not measurements of a real tank.</p>
+<p>Check: the closed formula gives \(m=0.2(80)+3(60/80)=18.25\) kg. The tank started at \(15/60=0.25\) kg/L and moves toward the brine’s 0.2 kg/L, as it should. Dividing by the first 60 L would report 0.304 kg/L, stronger than anything that ever went in.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Multiply the forcing as well as the left side by the integrating factor. In a mixing balance, use current volume in the outgoing concentration; replacing it with the initial volume solves a different model.</p></div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>The vessel model assumes uniform concentration and prescribed flow rates. It stops before overflow or depletion. Stratification, reaction, density changes and flow variation are absent.</p></div>
@@ -176,7 +178,7 @@
 <p>Write \(z=x+iy\), with \(i^2=-1\). Addition combines components. Multiplication distributes and replaces \(i^2\) by \(-1\). The conjugate is \(\bar z=x-iy\); multiplying by it gives \(z\bar z=x^2+y^2\). This real quantity explains the modulus \(|z|=\sqrt{x^2+y^2}\) and the reciprocal \(1/z=\bar z/|z|^2\), for nonzero \(z\).</p>
 <div class="box why"><span class="tag">Derivation · Euler's identity</span><p>Expand \(e^{i\theta}\) in its power series. Even powers of \(i\) alternate between 1 and −1, producing the cosine series. Odd powers produce \(i\) times the sine series. Therefore \(e^{i\theta}=\cos\theta+i\sin\theta\). Differentiating confirms that this function solves \(z'=iz\), with \(z(0)=1\).</p></div>
 <p>Thus \(z=re^{i\theta}\). Products multiply radii and add angles; reciprocals invert the radius and negate the angle. For integer \(n\), \(z^n=r^n e^{in\theta}\). Arguments differing by \(2\pi\) describe the same nonzero point. A chosen principal argument requires a stated interval and careful quadrants.</p>
-<div class="box ex"><span class="tag">Worked example · A reciprocal phasor</span>
+<div class="box ex"><span class="tag">Worked example · Method · A reciprocal phasor</span>
 <p>Write \(1/(1+i)\) in polar form. Use it to find the gain and the lag of \(y'+y=\cos t\).</p>
 <ol>
 <li><b>Clear the denominator.</b> Multiply above and below by the conjugate: \(\frac{1}{1+i}=\frac{1-i}{(1+i)(1-i)}=\frac{1-i}{2}\).</li>
@@ -195,7 +197,7 @@
 <p>Now solve \(y'+ay=A\cos\omega t\), with \(a&gt;0\). Replace the forcing by \(Ae^{i\omega t}\), and seek a complex response \(Be^{i\omega t}\). Substitution gives \((a+i\omega)B=A\). Take the real part after division:</p>
 \[y_p=\frac{A}{\sqrt{a^2+\omega^2}}\cos(\omega t-\phi),\qquad \phi=\arctan(\omega/a).\]
 <p>The homogeneous solution is \(Ce^{-at}\). Fixing \(y(0)=y_0\) gives \(C=y_0-Aa/(a^2+\omega^2)\). The total response contains both the forced sinusoid and the free transient. Initial conditions affect the transient, not the eventual gain or phase.</p>
-<div class="box ex"><span class="tag">Worked example · Gain and transient are different</span>
+<div class="box ex"><span class="tag">Worked example · Method · Gain and transient are different</span>
 <p>Solve \(y'+y=2\cos t\) with \(y(0)=0\). Compare the steady response with the total response at \(t=2\).</p>
 <ol>
 <li><b>Try both sinusoids.</b> Put \(y_p=\alpha\cos t+\beta\sin t\). Then \(y_p'+y_p=(\alpha+\beta)\cos t+(\beta-\alpha)\sin t\).</li>
@@ -204,72 +206,72 @@
 <li><b>Add the transient.</b> \(y=\cos t+\sin t+Ce^{-t}\). At \(t=0\), \(0=1+C\), so \(C=-1\).</li>
 <li><b>Evaluate at \(t=2\).</b> The steady part is \(\cos2+\sin2\approx0.493151\). The total is \(\cos2+\sin2-e^{-2}\approx0.357815\).</li>
 </ol>
-<p>Check: the gain formula gives \(A/\sqrt{a^2+\omega^2}=2/\sqrt2=\sqrt2\). A different \(y(0)\) changes only \(C\), so it changes the transient and not the gain or the lag. The lab overlays the input and the total response.</p>
+<p>Check: the gain formula gives \(A/\sqrt{a^2+\omega^2}=2/\sqrt2=\sqrt2\). A different \(y(0)\) changes only \(C\), so it changes the transient and not the gain or the lag. The lab draws the input in blue and the total response in yellow.</p>
 </div>
 <p>Gain here is \(G=1/\sqrt{a^2+\omega^2}\). It approaches \(1/a\) at low frequency and approximately \(1/\omega\) at high frequency. Doubling frequency only approximately halves the gain in that latter regime. In a tracking equation \(y'=a(u-y)\), the right-side amplitude is \(a\) times the input amplitude, so the tracking gain has an extra factor \(a\).</p>
 <div class="box out"><span class="tag">What the model leaves out</span><p>This is a linear time-invariant model with constant coefficients. Saturation, delays and coefficients that change with amplitude are absent. A steady periodic approximation also omits the still-decaying initial transient.</p></div>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/exponential-input-gain-and-phase-lag/">OCW exponential input, gain and phase lag</a>.</p>
 </section>
-<div class="part"><div class="eyebrow">Part III</div><h2>Models and qualitative behavior</h2><p>Linear equations have formulas, but most models are nonlinear. Part III asks what you can say without a formula. A phase line shows where a solution heads and whether an equilibrium holds. The coffee server then puts the unit's tools on one real object. The Part ends by naming what linearity buys and what its absence costs.</p></div>
+<div class="part"><div class="eyebrow">Part III</div><h2>Models and qualitative behavior</h2><p>Linear equations have formulas, but most models are nonlinear. Part III asks what you can say without a formula. A phase line shows where a solution heads and whether an equilibrium holds. A cooling steel part then puts the unit's tools on one real object. The Part ends by naming what linearity buys and what its absence costs.</p></div>
 <section class="topic" id="s8"><h2><span class="n">8</span>Autonomous equations and stability</h2>
 <p class="lead-in">When the rule does not depend on time, signs alone predict the long run. A phase line shows which states attract and which repel. That lets you see a harvested population collapse before you solve anything.</p>
 <p>An autonomous equation has the form \(y'=f(y)\). Time does not appear explicitly. A phase line marks the roots of \(f\) and the sign on each interval between them. Positive slope moves the state upward along the line; negative slope moves it downward.</p>
 <p>At an equilibrium \(y_*\), write \(y=y_*+\eta\). Taylor expansion gives \(\eta'=f'(y_*)\eta+O(\eta^2)\). A negative derivative gives local decay of a small perturbation; a positive derivative gives growth. If the derivative vanishes, inspect signs or higher-order terms. The linear term alone gives no verdict.</p>
 <p>Logistic growth has \(f(y)=ry(1-y/K)\). Its equilibria are zero and \(K\). For positive \(r,K\), zero repels positive perturbations and \(K\) attracts positive states. Adding constant harvest gives \(f(y)=ry(1-y/K)-H\).</p>
 <div class="box why"><span class="tag">Derivation · A harvest threshold</span><p>The production parabola reaches its maximum at \(y=K/2\), where production is \(rK/4\). Solving the quadratic balance gives \(y_\pm=K[1\pm\sqrt{1-4H/(rK)}]/2\). Below the threshold there are two roots; the lower repels and the upper attracts. At the threshold they coalesce. Above it there is no real equilibrium.</p></div>
-<div class="box ex"><span class="tag">Worked example · Two equilibria can disappear</span>
-<p>A population follows \(y'=ry(1-y/K)-H\) with \(r=1\), \(K=10\) and harvest \(H=1\). Find the equilibria and their stability. Find \(y(3)\) from \(y(0)=8\). Then raise \(H\) to 3.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · How much can a fishery take?</span>
+<p>A fish stock \(y\), in thousands of tonnes, grows by \(y'=ry(1-y/K)-H\) with \(r=1\) per year, \(K=10\) and a catch of \(H=1\) a year. Where can the stock hold steady? Starting from 8, what is it after 3 years? What if the catch goes up to 3?</p>
 <ol>
-<li><b>Find the equilibria.</b> \(y-\frac{y^2}{10}-1=0\) becomes \(y^2-10y+10=0\). The roots are \(y_-=5-\sqrt{15}\approx1.12702\) and \(y_+=5+\sqrt{15}\approx8.87298\).</li>
-<li><b>Test their stability.</b> \(f'(y)=1-\frac y5\). It is \(\sqrt{15}/5\approx0.775\) at the lower root, which repels. It is \(-\sqrt{15}/5\approx-0.775\) at the upper root, which attracts.</li>
+<li><b>Find the steady levels.</b> \(y-\frac{y^2}{10}-1=0\) becomes \(y^2-10y+10=0\). The roots are \(y_-=5-\sqrt{15}\approx1.12702\) and \(y_+=5+\sqrt{15}\approx8.87298\).</li>
+<li><b>Test each one.</b> \(f'(y)=1-\frac y5\). It is \(\sqrt{15}/5\approx0.775\) at the lower level, so a small stock moves away from it. It is \(-\sqrt{15}/5\approx-0.775\) at the upper level, which pulls the stock back.</li>
 <li><b>Factor and separate.</b> \(y'=\frac1{10}(y-y_-)(y_+-y)\). The ratio \(R=\frac{y_+-y}{y-y_-}\) then obeys \(R'=-\frac{y_+-y_-}{10}R\), with decay rate \(2\sqrt{15}/10\approx0.774597\).</li>
-<li><b>Run the ratio to \(t=3\).</b> \(R(0)=\frac{8.87298-8}{8-1.12702}\approx0.127017\). Then \(R(3)=0.127017e^{-0.774597(3)}\approx0.0124352\).</li>
-<li><b>Return to \(y\).</b> \(y=\frac{y_++Ry_-}{1+R}\), so \(y(3)=\frac{8.87298+0.0124352(1.12702)}{1.0124352}\approx8.77784\).</li>
-<li><b>Raise the harvest.</b> With \(H=3\) the balance is \(y^2-10y+30=0\). Its discriminant is \(100-120=-20\), so there is no equilibrium and every arrow points down.</li>
+<li><b>Run the ratio for 3 years.</b> \(R(0)=\frac{8.87298-8}{8-1.12702}\approx0.127017\). Then \(R(3)=0.127017e^{-0.774597(3)}\approx0.0124352\).</li>
+<li><b>Return to the stock.</b> \(y=\frac{y_++Ry_-}{1+R}\), so \(y(3)=\frac{8.87298+0.0124352(1.12702)}{1.0124352}\approx8.77784\) thousand tonnes.</li>
+<li><b>Raise the catch.</b> With \(H=3\) the balance is \(y^2-10y+30=0\). Its discriminant is \(100-120=-20\), so no level holds steady and the stock falls from any start.</li>
 </ol>
-<p>Check: the largest harvest the population can sustain is \(rK/4=2.5\). A harvest of 1 is below it and 3 is above it. The start at 8 lies between the two roots, so the population climbs toward the upper one and never crosses it.</p>
+<p>Check: the stock grows fastest at \(K/2\), by \(rK/4=2.5\) a year. A catch of 1 is below that and 3 is above it. The lower level is the dangerous one: after a bad year that leaves less than 1.127, a catch of 1 that was safe before empties the sea. The numbers are chosen for teaching. They describe no real stock.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>A positive derivative below an equilibrium does not imply that the trajectory crosses it. Where local uniqueness holds, the equilibrium is a separate solution. A stable root is approached asymptotically.</p></div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>Logistic growth summarizes limited resources with constant r and K. Constant harvest may predict a negative signed state after depletion. That is a model-domain failure, not a negative physical population. Seasonal variation and demographic randomness are absent.</p></div>
 <p>Read: Lebl §1.6. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/first-order-autonomous-differential-equations/">OCW autonomous equations</a>.</p>
 </section>
-<section class="topic" id="s9"><h2><span class="n">9</span>A cooling coffee server</h2>
-<p class="lead-in">The coffee server puts Parts I to III on one object. Separation solves the model, and the phase line says where it settles. A pair of measurements then fixes its one unknown parameter.</p>
-<p>The application lab draws a HARIO XGSR-60-TB glass server and a cup. HARIO publishes overall dimensions of 145 × 121 × 120 mm. Those dimensions identify the object and guide its silhouette. They do not specify a cooling coefficient. The 300 mL fill, temperatures and coefficient in the lab are chosen teaching inputs.</p>
+<section class="topic" id="s9"><h2><span class="n">9</span>Cooling a steel part</h2>
+<p class="lead-in">A hot part puts Parts I to III on one object. Separation solves the model, and the phase line says where it settles. A pair of measurements then fixes its one unknown parameter.</p>
+<p>A part comes out of a hot wash and hangs in still air. Heat leaves through its surface, faster when it is hotter. If heat moves through the metal much faster than it leaves the surface, the whole part has nearly one temperature at a time. Steel in still air is like that. The starting temperature and the cooling constant here are chosen teaching inputs.</p>
 <p>A lumped heat balance is \(mc_pT'=-hA_s(T-T_a)\). If mass, heat capacity, transfer area and effective heat-transfer coefficient are constant, define \(k=hA_s/(mc_p)&gt;0\). Then \(T'=-k(T-T_a)\). Separate the temperature excess \(\theta=T-T_a\) to obtain \(T=T_a+(T_0-T_a)e^{-kt}\).</p>
-<div class="box ex"><span class="tag">Worked example · Half the excess, not half the Celsius value</span>
-<p>Coffee starts at \(T_0=90\) °C in air at \(T_a=20\) °C, with \(k=0.001\) s⁻¹. Find its temperature after 600 s and the time for its excess to halve.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · When is the part cool enough to handle?</span>
+<p>A steel part leaves a hot wash at \(T_0=90\) °C and hangs in a shop at \(T_a=20\) °C. For this part \(k=0.001\) s⁻¹. The shop handles parts at 45 °C or less. How hot is it after 600 s, and when can it be handled?</p>
 <ol>
 <li><b>Work with the excess.</b> Put \(\theta=T-20\). Then \(\theta'=-k\theta\) and \(\theta(0)=90-20=70\).</li>
 <li><b>Solve.</b> \(\theta=70e^{-0.001t}\), so \(T=20+70e^{-0.001t}\).</li>
 <li><b>Evaluate at 600 s.</b> \(kt=0.001(600)=0.6\), so \(T=20+70e^{-0.6}\approx58.4168\) °C.</li>
-<li><b>Find the half-time.</b> Set \(e^{-kt}=\frac12\). Then \(t=\ln2/0.001\approx693.147\) s.</li>
-<li><b>Find the temperature then.</b> \(T=20+70/2=55\) °C.</li>
+<li><b>Set the target.</b> At 45 °C the excess is 25, so \(e^{-0.001t}=\frac{25}{70}\).</li>
+<li><b>Take the logarithm.</b> \(t=1000\ln\frac{70}{25}\approx1029.6\) s, about 17 min.</li>
 </ol>
-<p>Half of 90 °C is 45 °C, which is the wrong target. The excess above the room halves, not the Celsius reading. The starting excess cancels when you solve for the half-time, so doubling it leaves the half-time unchanged in this constant-\(k\) model.</p>
+<p>Check: the excess halves every \(\ln2/0.001\approx693.1\) s, from 70 to 35 to 17.5. The target excess of 25 falls between the first and second halving, and 1029.6 s lies between 693 and 1386 s. Half of 90 is also 45, but that is chance. What halves is the excess over the shop air, not the Celsius reading.</p>
 </div>
-<p>A measured pair of temperatures can fit \(k\). With known ambient and elapsed time, divide the second excess by the first, then take its logarithm. The result is a fitted parameter for those conditions. It is not a manufacturer's retention measurement.</p>
-<p>If ambient changes at \(t_s\), solve in two segments. First compute \(T_s=T_{a1}+(T_0-T_{a1})e^{-kt_s}\). Use \(T_s\) as the next segment's initial value. Temperature stays continuous, while its derivative can jump because the environment changed.</p>
-<div class="box ex"><span class="tag">Worked example · A new ambient changes the equilibrium</span>
-<p>The same coffee starts at 90 °C in 20 °C air with \(k=0.001\) s⁻¹. At 300 s it moves into 10 °C air. Find its temperature at 900 s.</p>
+<p>A measured pair of temperatures can fit \(k\). With known ambient and elapsed time, divide the second excess by the first, then take its logarithm. The result is a fitted parameter for those conditions. A different part, or a fan, needs a new one.</p>
+<p>If the air changes at \(t_s\), solve in two segments. First compute \(T_s=T_{a1}+(T_0-T_{a1})e^{-kt_s}\). Use \(T_s\) as the next segment's initial value. Temperature stays continuous, while its derivative can jump because the environment changed.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Carry it outside to cool</span>
+<p>The same part leaves the wash at 90 °C with \(k=0.001\) s⁻¹. After 300 s in the 20 °C shop it is carried outside, where the air is at 5 °C. When does it reach 45 °C now?</p>
 <ol>
-<li><b>Solve the first segment.</b> At the switch, \(T_s=20+70e^{-0.3}\approx71.8573\) °C.</li>
-<li><b>Carry the state across.</b> The temperature cannot jump, so the second segment starts at \(T_s\). Use a new clock \(u=t-300\).</li>
-<li><b>Solve the second segment.</b> The ambient is now 10 °C, so \(T=10+(T_s-10)e^{-0.001u}\).</li>
-<li><b>Evaluate.</b> At 900 s, \(u=600\), so \(T=10+61.8573e^{-0.6}\approx43.9480\) °C.</li>
-<li><b>Compare the slopes at the switch.</b> The rate goes from \(-0.001(51.8573)\approx-0.0519\) to \(-0.001(61.8573)\approx-0.0619\) °C/s. The slope jumps and the temperature does not.</li>
+<li><b>Solve the first part.</b> At the door, \(T_s=20+70e^{-0.3}\approx71.8573\) °C.</li>
+<li><b>Carry the temperature across.</b> It cannot jump, so the second part starts at \(T_s\). Use a new clock \(u=t-300\).</li>
+<li><b>Solve the second part.</b> The air is now at 5 °C, so \(T=5+(T_s-5)e^{-0.001u}=5+66.8573e^{-0.001u}\).</li>
+<li><b>Set the target.</b> At 45 °C, \(e^{-0.001u}=\frac{40}{66.8573}\), so \(u=1000\ln\frac{66.8573}{40}\approx513.7\) s.</li>
+<li><b>Return to the first clock.</b> \(t=300+513.7=813.7\) s.</li>
 </ol>
-<p>Check: left in the 20 °C air, the coffee would be at \(20+70e^{-0.9}\approx48.4599\) °C. The colder air gives a lower value, as it should. Starting the second exponential from 90 °C would erase the first 300 s.</p>
+<p>Check: left in the shop it took 1029.6 s, so going outside saves about 216 s. The slope at the door goes from \(-0.001(51.8573)\approx-0.0519\) to \(-0.001(66.8573)\approx-0.0669\) °C/s. The slope jumps and the temperature does not. Starting the second exponential from 90 °C would erase the first 300 s. Wind outside would also raise \(k\), which this leaves out.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>The law T=T₀ exp(−kt) in Celsius predicts cooling toward 0 °C. The equilibrium is the actual room temperature. Also, minutes and seconds change the numerical value of k by a factor of 60.</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>Evaporation, wall heat capacity, radiation, internal gradients and separate cup cooling are absent. The pouring animation conserves the chosen liquid volume but illustrates one common temperature. Pouring, exposed area and drafts can change a real fitted k. Overall dimensions alone cannot determine it.</p></div>
-<p>Sources: <a href="https://global.hario.com/product/coffee/server/XGSR.html">HARIO dimensions</a>; cooling method, Lebl §1.3. Another view: OCW Unit I first-order physical models.</p>
+<div class="box out"><span class="tag">What the model leaves out</span><p>The part has one temperature throughout, which fails for a thick part or a poor conductor. Water drying off its surface, radiation and drafts all change the loss, so a real k is fitted, not looked up. A wet part cools faster at first than this says.</p></div>
+<p>Read: Lebl §1.3. Another view: OCW Unit I first-order physical models.</p>
 </section>
 <section class="topic" id="s10"><h2><span class="n">10</span>Linear versus nonlinear</h2>
 <p class="lead-in">Every section so far has depended on whether the equation was linear. This section states what linearity guarantees and what is lost without it. That boundary decides which methods apply in every later unit.</p>
 <p>For a linear operator \(L[y]=y'+p(t)y\), differentiation and multiplication distribute: \(L[ay_1+by_2]=aL[y_1]+bL[y_2]\). Consequently homogeneous solutions can be superposed. For nonzero forcing, adding two solutions doubles the forcing. Instead, add one particular solution to an arbitrary homogeneous solution.</p>
 <p>Variable coefficients do not break linearity. Powers, products or nonlinear functions of the dependent variable do. A nonlinear equation may still be separable, easy to compute or useful as a model. Those are separate properties.</p>
-<div class="box ex"><span class="tag">Worked example · Doubling initial data need not double the trajectory</span>
+<div class="box ex"><span class="tag">Worked example · Method · Doubling initial data need not double the trajectory</span>
 <p>For \(y'=y^2\), compare \(y(1/4)\) from \(y(0)=1\) with \(y(1/4)\) from \(y(0)=2\). Does doubling the start double the answer?</p>
 <ol>
 <li><b>Use the separated solution.</b> Section 2 gives \(y=\frac{y_0}{1-y_0t}\).</li>
@@ -291,20 +293,21 @@
 <div class="box key"><span class="tag">Definition · Exact equation</span><p>The equation is exact on a rectangle when there is a function \(F\) with \(F_x=M\) and \(F_y=N\). Its solutions are the level curves \(F(x,y)=C\).</p></div>
 <div class="box why"><span class="tag">Theorem · The test for exactness</span><p>Let \(M\), \(N\) and their first partial derivatives be continuous on a rectangle. The equation is exact there exactly when \(M_y=N_x\). One direction follows from equal mixed partials: \(F_{xy}=F_{yx}\). For the other, integrate \(M\) in \(x\) and choose the leftover function of \(y\) so that \(F_y=N\). The test guarantees that this leftover depends on \(y\) alone.</p></div>
 <p>To build \(F\), integrate \(M\) with respect to \(x\), holding \(y\) fixed. This gives \(F=\int M\,dx+g(y)\). Differentiate in \(y\) and set the result equal to \(N\). That equation fixes \(g'(y)\). An initial point fixes \(C\).</p>
-<div class="box ex"><span class="tag">Worked example · A potential through the origin</span>
-<p>Solve \((2xy+1)\,dx+(x^2+3y^2)\,dy=0\) with \(y(0)=1\). Find \(y\) at \(x=1.5\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Following one temperature across a plate</span>
+<p>A heated plate has a steady temperature \(T(x,y)\), with \(x\) and \(y\) in decimetres. Sensors show that \(T_x=10x+10y\) and \(T_y=10x-10y+20\). A strip has to be fixed along one temperature, starting at \((0,1)\), where it is 75 °C. Where is the strip at \(x=2\)?</p>
 <ol>
-<li><b>Test for exactness.</b> \(M=2xy+1\) and \(N=x^2+3y^2\). Then \(M_y=2x\) and \(N_x=2x\), so the equation is exact.</li>
-<li><b>Integrate \(M\) in \(x\).</b> \(F=x^2y+x+g(y)\). The leftover can depend on \(y\).</li>
-<li><b>Match \(N\).</b> \(F_y=x^2+g'(y)\) must equal \(x^2+3y^2\). So \(g'=3y^2\), \(g=y^3\) and \(F=x^2y+x+y^3\).</li>
-<li><b>Fix the level.</b> \(F(0,1)=1\), so the solution is \(x^2y+x+y^3=1\).</li>
-<li><b>Put in \(x=1.5\).</b> \(y^3+2.25y+0.5=0\). The left side has slope \(3y^2+2.25>0\), so there is one real root.</li>
-<li><b>Find the root.</b> Try \(y=-0.2\). The left side is \(-0.008-0.45+0.5=0.042\) and its slope is \(3(0.04)+2.25=2.37\). One Newton step gives \(-0.2-0.042/2.37\approx-0.21772\). A second gives \(y\approx-0.217640\).</li>
+<li><b>Write what the strip obeys.</b> The temperature does not change along it, so \(dT=(10x+10y)\,dx+(10x-10y+20)\,dy=0\).</li>
+<li><b>Test for exactness.</b> \(M_y=10\) and \(N_x=10\), so one function \(T\) has both slopes.</li>
+<li><b>Integrate \(M\) in \(x\).</b> \(T=5x^2+10xy+g(y)\). The leftover can depend on \(y\).</li>
+<li><b>Match \(N\).</b> \(T_y=10x+g'(y)\) must equal \(10x-10y+20\). So \(g=-5y^2+20y+c\).</li>
+<li><b>Fix the level.</b> \(T(0,1)=-5+20+c=75\), so \(c=60\). The strip lies on \(5x^2+10xy-5y^2+20y+60=75\).</li>
+<li><b>Put in \(x=2\).</b> \(-5y^2+40y+5=0\), or \(y^2-8y-1=0\). The roots are \(4+\sqrt{17}\approx8.123\) and \(4-\sqrt{17}\approx-0.1231\).</li>
+<li><b>Choose the root.</b> At \(x=0\) the level gives \(y=1\) or \(y=3\). The strip starts at the smaller one and never meets the other, so \(y(2)\approx-0.1231\) dm.</li>
 </ol>
-<p>Check: \(2.25(-0.217640)+1.5+(-0.217640)^3\approx1.00000\), the starting level. RK4 on \(y'=-M/N\) lands on the same value.</p>
+<p>Check: \(T(2,-0.1231)=20-2.462-0.076-2.462+60\approx75.0\) °C. Also \(T_{xx}+T_{yy}=10-10=0\), which a steady temperature in a plain plate has to satisfy. Heat flows straight across the strip, never along it, because the slopes \((T_x,T_y)\) stand at a right angle to a level curve.</p>
 </div>
 <p>An equation that fails the test can become exact after multiplication by a factor \(\mu\). Requiring \((\mu M)_y=(\mu N)_x\) is a partial differential equation for \(\mu\). Two cases reduce to an ordinary one. If \((M_y-N_x)/N\) depends on \(x\) alone, then \(\mu(x)=\exp\int\frac{M_y-N_x}{N}\,dx\). If \((N_x-M_y)/M\) depends on \(y\) alone, then \(\mu(y)=\exp\int\frac{N_x-M_y}{M}\,dy\).</p>
-<div class="box ex"><span class="tag">Worked example · A factor of x</span>
+<div class="box ex"><span class="tag">Worked example · Method · A factor of x</span>
 <p>Solve \((3xy+y^2)\,dx+(x^2+xy)\,dy=0\) with \(y(1)=1\). Find \(y\) at \(x=2\).</p>
 <ol>
 <li><b>Test for exactness.</b> \(M_y=3x+2y\) and \(N_x=2x+y\). They differ by \(x+y\), so the equation is not exact.</li>
@@ -324,7 +327,7 @@
 <p class="lead-in">Exactness covers some nonlinear equations, not all. Others become linear or separable after a change of variable. Two patterns cover most of the cases in this course.</p>
 <p>A substitution trades the unknown for a new one that satisfies an equation already solved. Two patterns recur. Each ends with the same step: undo the substitution and apply the initial value to the original variable.</p>
 <div class="box key"><span class="tag">Definition · Homogeneous equation</span><p>An equation \(y'=G(x,y)\) is homogeneous when \(G\) depends only on the ratio \(y/x\), that is \(G(tx,ty)=G(x,y)\) for \(t>0\). Put \(v=y/x\). Then \(y=vx\), \(y'=v+xv'\), and the equation becomes \(xv'=G(1,v)-v\), which separates.</p></div>
-<div class="box ex"><span class="tag">Worked example · The ratio y/x</span>
+<div class="box ex"><span class="tag">Worked example · Method · The ratio y/x</span>
 <p>Solve \(y'=\frac{x^2+y^2}{xy}\) with \(y(1)=1\). Find \(y(2)\).</p>
 <ol>
 <li><b>Find the pattern.</b> Divide above and below by \(x^2\). With \(v=y/x\), the right side is \(\frac{1+v^2}{v}=\frac1v+v\), a function of the ratio alone.</li>
@@ -338,7 +341,7 @@
 </div>
 <div class="box key"><span class="tag">Definition · Bernoulli equation</span><p>An equation \(y'+P(x)y=Q(x)y^n\) with \(n\ne0,1\) is a Bernoulli equation. Divide by \(y^n\) and put \(w=y^{1-n}\). Then \(w'=(1-n)y^{-n}y'\), and the equation becomes linear: \(w'+(1-n)Pw=(1-n)Q\).</p></div>
 <div class="box why"><span class="tag">Derivation · Why the power 1−n</span><p>After dividing by \(y^n\), the equation reads \(y^{-n}y'+Py^{1-n}=Q\). The first term is \(w'/(1-n)\) for \(w=y^{1-n}\), and the second is \(Pw\). So both terms are linear in \(w\). Any other power would leave a nonlinear term.</p></div>
-<div class="box ex"><span class="tag">Worked example · A Bernoulli pole</span>
+<div class="box ex"><span class="tag">Worked example · Method · A Bernoulli pole</span>
 <p>Solve \(y'+\frac yx=xy^2\) with \(y(1)=1\). Find \(y(1.5)\) and where the solution ends.</p>
 <ol>
 <li><b>Identify the type.</b> This is Bernoulli with \(n=2\). Put \(w=y^{1-2}=1/y\), so \(w'=-y'/y^2\). Dividing drops \(y=0\), which misses the starting value.</li>
@@ -360,8 +363,8 @@
 <p>In a compartment model, each well-mixed tank loses solute at its outflow rate times its concentration. Tank 1 starts with \(a_0\) kg of salt and receives fresh water at \(q\) L/min. It drains into tank 2, which drains at the same rate. With \(k_1=q/V_1\) and \(k_2=q/V_2\),</p>
 \[a'=-k_1a,\qquad b'=k_1a-k_2b.\]
 <p>The first equation decays on its own. Its solution feeds the second as a known input. An integrating factor gives \(b=b_0e^{-k_2t}+k_1a_0\,(e^{-k_1t}-e^{-k_2t})/(k_2-k_1)\) when \(k_1\ne k_2\). With \(b_0=0\), tank 2 peaks when \(b'=0\), at \(t^*=\ln(k_1/k_2)/(k_1-k_2)\).</p>
-<div class="box ex"><span class="tag">Worked example · Salt passes downstream</span>
-<p>Tank 1 holds \(V_1=100\) L with \(a_0=20\) kg of salt. Fresh water enters it at \(q=5\) L/min. It drains into tank 2, which holds \(V_2=50\) L and starts fresh. Find the salt in tank 2 at 12 min and at its peak.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Two rinse tanks</span>
+<p>A rinse line has two tanks. Tank 1 holds \(V_1=100\) L with \(a_0=20\) kg of salt washed off a batch of parts. Fresh water enters it at \(q=5\) L/min. It runs over into tank 2, which holds \(V_2=50\) L, starts clean and drains at the same rate. How much salt is in tank 2 after 12 min, and when is it saltiest?</p>
 <ol>
 <li><b>Find the rates.</b> \(k_1=5/100=0.05\) and \(k_2=5/50=0.1\) per minute.</li>
 <li><b>Solve tank 1.</b> \(a'=-0.05a\), so \(a=20e^{-0.05t}\).</li>
@@ -370,13 +373,13 @@
 <li><b>Evaluate at 12 min.</b> \(b=20(e^{-0.6}-e^{-1.2})\approx4.95235\) kg.</li>
 <li><b>Find the peak.</b> \(b'=0\) needs \(0.05e^{-0.05t}=0.1e^{-0.1t}\), so \(e^{0.05t}=2\). Then \(t^*=\ln2/0.05\approx13.8629\) min and \(b=20(\frac12-\frac14)=5\) kg.</li>
 </ol>
-<p>Check at the peak: tank 1 still holds 10 kg, so \(0.05(10)=0.5\) kg/min flows in. Tank 2 loses \(0.1(5)=0.5\) kg/min. The two rates match, which is what a peak means.</p>
+<p>Check at the peak: tank 1 still holds 10 kg, so \(0.05(10)=0.5\) kg/min runs in. Tank 2 loses \(0.1(5)=0.5\) kg/min. The two rates match, which is what a peak means.</p>
 </div>
 <p>A building gains and loses heat through its walls. Newton's law of cooling says the loss rate is proportional to the indoor-outdoor difference. Let the outdoor temperature follow a daily cycle, \(M(t)=M_0-B\cos\omega t\) with \(\omega=2\pi/24\) per hour, and let a furnace add heat at a constant rate \(H\) in °C per hour. Then</p>
 \[T'=K\,(M(t)-T)+H.\]
 <div class="box why"><span class="tag">Derivation · The steady daily cycle</span><p>The equation is linear with constant coefficient \(K\). The constant inputs give a steady level \(M_0+H/K\). The cosine input gives a sinusoid of the same frequency, with gain \(1/\sqrt{1+(\omega/K)^2}\) and lag \(\arctan(\omega/K)\), as in section 7. A term \(Ce^{-Kt}\) matches the initial temperature and dies out.</p></div>
-<div class="box ex"><span class="tag">Worked example · A building lags the weather</span>
-<p>A building has \(K=0.2\) per hour and a furnace that adds \(H=2\) °C per hour. The outdoor temperature is \(10-8\cos\omega t\) °C with a 24 h period. Indoors, \(T(0)=15\) °C. Find the steady cycle and \(T\) at 30 h.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A building lags the weather</span>
+<p>A building loses heat at \(K=0.2\) per hour, and its furnace adds \(H=2\) °C per hour. The outdoor temperature is \(10-8\cos\omega t\) °C with a 24 h period. Indoors, \(T(0)=15\) °C. Find the steady cycle and \(T\) at 30 h.</p>
 <ol>
 <li><b>Find the mean.</b> \(M_0+H/K=10+2/0.2=20\) °C.</li>
 <li><b>Find the swing.</b> \(\omega=2\pi/24\approx0.2618\) per hour, so \(\omega/K\approx0.2618/0.2=1.309\). The indoor swing is \(\frac{8}{\sqrt{1+1.309^2}}\approx4.857\) °C.</li>
@@ -389,7 +392,7 @@
 <p>A falling body balances gravity against air resistance. Take downward as positive. For slow, small objects, drag is close to linear, \(bv\). For a person or a ball, it is closer to quadratic, \(cv^2\):</p>
 \[mv'=mg-bv,\qquad mv'=mg-cv^2.\]
 <p>The linear model is a first-order linear equation. Its speed approaches \(v_t=mg/b\) with time constant \(m/b\). The quadratic model is separable. Partial fractions in \(v\) give \(v=v_t\tanh(gt/v_t)\) from rest, with \(v_t=\sqrt{mg/c}\). Distance is the integral of speed: \(x=(v_t^2/g)\ln\cosh(gt/v_t)\).</p>
-<div class="box ex"><span class="tag">Worked example · Linear drag from rest</span>
+<div class="box ex"><span class="tag">Worked example · Method · Linear drag from rest</span>
 <p>A 2 kg body falls from rest with linear drag, \(b=0.5\) kg/s and \(g=9.81\) m/s². Find its speed and the distance fallen after 4 s.</p>
 <ol>
 <li><b>Write the force balance.</b> With downward positive, \(2v'=2(9.81)-0.5v\), so \(v'+0.25v=9.81\).</li>
@@ -400,7 +403,7 @@
 </ol>
 <p>Check: with no drag the body would reach \(9.81(4)=39.24\) m/s and fall \(\frac12(9.81)(4)^2=78.48\) m. Drag must lower both, and it does. One time constant brings the body to about 63% of terminal speed.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A skydiver near terminal speed</span>
+<div class="box ex"><span class="tag">Worked example · Situation · A skydiver near terminal speed</span>
 <p>An 80 kg skydiver falls from rest with quadratic drag, \(c=0.25\) kg/m and \(g=9.81\) m/s². Find the speed and the distance fallen after 6 s.</p>
 <ol>
 <li><b>Find the terminal speed.</b> \(mg=cv_t^2\) gives \(v_t=\sqrt{80(9.81)/0.25}\approx56.03\) m/s.</li>
@@ -411,13 +414,27 @@
 </ol>
 <p>Check: with no drag the speed would be \(9.81(6)=58.86\) m/s, already above terminal speed. Drag cannot be ignored here. The distance is less than the drag-free \(\frac12(9.81)(6)^2=176.58\) m.</p>
 </div>
+<p>When the parachute opens, \(c\) becomes much larger and the body is suddenly above its new terminal speed. The same separation then has \(u=v/v_t>1\), and the hyperbolic cotangent takes the place of the tangent:</p>
+\[v=v_t\coth\!\left(\frac{gt}{v_t}+\operatorname{artanh}\frac{v_t}{v_0}\right),\qquad v_0>v_t.\]
+<div class="box ex"><span class="tag">Worked example · Situation · Opening the parachute</span>
+<p>After 12 s of free fall the same skydiver moves at 54.377 m/s. The parachute raises the drag constant to \(c=23\) kg/m. Suppose it opens in no time. Find the new terminal speed, the speed 1 s later and the pull at the moment it opens.</p>
+<ol>
+<li><b>Find the new terminal speed.</b> \(v_t=\sqrt{80(9.81)/23}\approx5.8414\) m/s.</li>
+<li><b>Place the start.</b> \(v_0/v_t=54.377/5.8414\approx9.309\). It is above 1, so use the form with \(\coth\).</li>
+<li><b>Find the starting angle.</b> \(\operatorname{artanh}(5.8414/54.377)\approx0.10784\).</li>
+<li><b>Move on by 1 s.</b> \(gt/v_t=9.81/5.8414\approx1.67940\), and \(1.67940+0.10784=1.78724\).</li>
+<li><b>Evaluate.</b> \(v=5.8414/\tanh(1.78724)\approx6.178\) m/s.</li>
+<li><b>Find the pull.</b> At the opening, drag is \(cv_0^2=23(54.377)^2\approx68008\) N. The weight is \(80(9.81)=784.8\) N, so the pull is about 86.7 times the weight.</li>
+</ol>
+<p>Check: one second is several time constants under the canopy, so the speed should already be close to 5.84 m/s, and it is. Nobody could take a pull of 87 times their weight. Real canopies are built to fill slowly for this reason (<a href="https://en.wikipedia.org/wiki/Parachute">Parachute</a>, on the slider). In the lab, let the canopy fill over 3 s and the hardest pull drops to about 6.5 times the weight. The 23 kg/m is chosen to land at 5.8 m/s, the rate of descent given for the <a href="https://en.wikipedia.org/wiki/T-11_parachute">T-11 parachute</a>.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Choose one positive direction and keep it. With downward positive, gravity is \(+mg\) and drag on a falling body is negative. For a body thrown upward, quadratic drag must be written \(-cv|v|\) so that it always opposes the motion.</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>Each tank is assumed perfectly mixed. The building has one temperature and a constant loss rate, with no wind, sun or thermal mass in the walls. Drag coefficients change with speed and body position. These are teaching inputs, not measurements.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>Each tank is assumed perfectly mixed. The building has one temperature and a constant loss rate, with no wind, sun or thermal mass in the walls. Drag coefficients change with speed and body position. A canopy takes a few seconds to fill. These are teaching inputs, not measurements.</p></div>
 <p>Read: Lebl §1.4. UNF schedule: §§3.2–3.4.</p>
 </section>
 <div class="part"><div class="eyebrow">Reference</div><h2>Relations derived above</h2></div>
 <section class="topic" id="s11"><h2><span class="n">14</span>Formula sheet</h2>
 <p>Check the hypotheses and units before selecting a relation.</p>
-<ul><li>Accumulation: \(y=y_0+\int_{t_0}^t f(u)\,du\).</li><li>Separation: keep roots of \(h(y)\) before using \(\int dy/h(y)=\int g(t)dt+C\).</li><li>Linear IVP: \(\mu=e^{\int p\,dt}\), \(y=[\mu(t_0)y_0+\int_{t_0}^t\mu q\,du]/\mu(t)\).</li><li>Euler: \(y_{n+1}=y_n+h f(t_n,y_n)\); for decay \(y'=-ky\), require \(0&lt;kh&lt;2\) for decaying samples.</li><li>Complex arithmetic: \(e^{i\theta}=\cos\theta+i\sin\theta\); \(1/z=\bar z/|z|^2\).</li><li>First-order forced response: \(G=1/\sqrt{a^2+\omega^2}\), positive lag \(\arctan(\omega/a)\), plus a free term \(Ce^{-at}\).</li><li>Cooling: \(T=T_a+(T_0-T_a)e^{-kt}\), excess half-time \(\ln2/k\).</li><li>Autonomous stability: inspect signs of \(f\); a nonzero \(f'(y_*)\) gives the local linear verdict.</li><li>Exact: if \(M_y=N_x\), solutions satisfy \(F=C\) with \(F_x=M\), \(F_y=N\). Factor \(\mu(x)=e^{\int(M_y-N_x)/N\,dx}\) or \(\mu(y)=e^{\int(N_x-M_y)/M\,dy}\).</li><li>Substitutions: \(v=y/x\) for \(y'=G(y/x)\); \(w=y^{1-n}\) for \(y'+Py=Qy^n\).</li><li>Models: two tanks \(t^*=\ln(k_1/k_2)/(k_1-k_2)\); building swing \(B/\sqrt{1+(\omega/K)^2}\); terminal speeds \(mg/b\) and \(\sqrt{mg/c}\).</li></ul>
+<ul><li>Accumulation: \(y=y_0+\int_{t_0}^t f(u)\,du\).</li><li>Separation: keep roots of \(h(y)\) before using \(\int dy/h(y)=\int g(t)dt+C\).</li><li>Linear IVP: \(\mu=e^{\int p\,dt}\), \(y=[\mu(t_0)y_0+\int_{t_0}^t\mu q\,du]/\mu(t)\).</li><li>Euler: \(y_{n+1}=y_n+h f(t_n,y_n)\); for decay \(y'=-ky\), require \(0&lt;kh&lt;2\) for decaying samples.</li><li>Complex arithmetic: \(e^{i\theta}=\cos\theta+i\sin\theta\); \(1/z=\bar z/|z|^2\).</li><li>First-order forced response: \(G=1/\sqrt{a^2+\omega^2}\), positive lag \(\arctan(\omega/a)\), plus a free term \(Ce^{-at}\).</li><li>Cooling: \(T=T_a+(T_0-T_a)e^{-kt}\), excess half-time \(\ln2/k\).</li><li>Autonomous stability: inspect signs of \(f\); a nonzero \(f'(y_*)\) gives the local linear verdict.</li><li>Exact: if \(M_y=N_x\), solutions satisfy \(F=C\) with \(F_x=M\), \(F_y=N\). Factor \(\mu(x)=e^{\int(M_y-N_x)/N\,dx}\) or \(\mu(y)=e^{\int(N_x-M_y)/M\,dy}\).</li><li>Substitutions: \(v=y/x\) for \(y'=G(y/x)\); \(w=y^{1-n}\) for \(y'+Py=Qy^n\).</li><li>Models: two tanks \(t^*=\ln(k_1/k_2)/(k_1-k_2)\); building swing \(B/\sqrt{1+(\omega/K)^2}\); terminal speeds \(mg/b\) and \(\sqrt{mg/c}\). Quadratic drag gives a tanh below terminal speed and a coth above it.</li></ul>
 </section>
 </main>

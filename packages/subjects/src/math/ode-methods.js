@@ -97,13 +97,16 @@ export function linearDrag(m, b, g, v0, t) {
   return { v: vt + (v0 - vt) * e, x: vt * t + tau * (v0 - vt) * (1 - e), vt, tau };
 }
 
-/** Falling with quadratic drag: m v′=mg−cv², 0≤v₀<v_t. Separation gives a tanh with v_t=√(mg/c). */
+/** Falling with quadratic drag: m v′=mg−cv². Separation gives v_t tanh from below terminal speed
+ * v_t=√(mg/c), and v_t coth from above it, which is what happens when a parachute opens. */
 export function quadraticDrag(m, c, g, v0, t) {
-  const vt = Math.sqrt((m * g) / c);
-  if (!(v0 >= 0 && v0 < vt)) throw new RangeError('Initial speed must be below terminal speed');
-  const a = Math.atanh(v0 / vt), u = (g * t) / vt + a;
-  const lncosh = (z) => Math.abs(z) + Math.log1p(Math.exp(-2 * Math.abs(z))) - Math.LN2;
-  return { v: vt * Math.tanh(u), x: ((vt * vt) / g) * (lncosh(u) - lncosh(a)), vt };
+  if (!(v0 >= 0)) throw new RangeError('The body has to be falling');
+  const vt = Math.sqrt((m * g) / c), r = v0 / vt;
+  if (Math.abs(r - 1) < 1e-12) return { v: vt, x: vt * t, vt };
+  const a = Math.atanh(r < 1 ? r : 1 / r), u = (g * t) / vt + a;
+  // ln cosh and ln sinh, written so that neither overflows.
+  const lnc = (z) => z + Math.log1p((r < 1 ? 1 : -1) * Math.exp(-2 * z)) - Math.LN2;
+  return { v: r < 1 ? vt * Math.tanh(u) : vt / Math.tanh(u), x: ((vt * vt) / g) * (lnc(u) - lnc(a)), vt };
 }
 
 /* ---------- Second-order methods ---------- */

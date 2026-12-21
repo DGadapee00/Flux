@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { freeOscillator } from '@flux/subjects/math/oscillator.js';
+import { clock } from '../src/scene/clock.js';
+import { roundTicks } from '../src/scene/window.js';
 import { advance, at, hold, letGo, newRun, niceStep, openAt, rebase } from '../src/scene/run.js';
 
 const model = { exact: (s, t) => freeOscillator(s.m, s.c, s.k, s.x0, s.v0, t) };
@@ -59,4 +61,31 @@ test('a throw too large for the picture is cut to size, in the same direction', 
   letGo(s, 4, 0.25);
   near(Math.hypot(s.x0, s.v0 / 4), 0.25);
   near(s.v0 / s.x0, 1.6 / 0.3);
+});
+
+test('a clock runs from the start to the end of the window, stops there, and starts again', () => {
+  const c = clock({ end: () => 12, watch: 4 });
+  const s = { t0: 2, t: 2, run: newRun() };
+  c.pace(s);
+  for (let i = 0; i < 120; i++) c.tick(1 / 60, s);
+  near(s.t, 7, 1e-6);
+  for (let i = 0; i < 300; i++) c.tick(1 / 60, s);
+  assert.equal(s.t, 12);
+  assert.equal(s.run.playing, false);
+  s.run.playing = true;
+  c.replay(s);
+  assert.equal(s.t, 2);
+});
+test('a clock opened at an example stops at the example', () => {
+  const c = clock({ end: () => 12, watch: 4 });
+  const s = { t0: 0, t: 7.5, run: newRun() };
+  c.pace(s);
+  openAt(s);
+  for (let i = 0; i < 600; i++) c.tick(1 / 60, s);
+  assert.equal(s.t, 7.5);
+});
+test('ticks are round numbers inside the window', () => {
+  assert.deepEqual(roundTicks(0, 12, 6).list, [0, 2, 4, 6, 8, 10, 12]);
+  assert.deepEqual(roundTicks(-1.2, 3.1, 5).list, [-1, 0, 1, 2, 3]);
+  assert.deepEqual(roundTicks(0, 0.35, 4).list, [0, 0.1, 0.2, 0.3]);
 });

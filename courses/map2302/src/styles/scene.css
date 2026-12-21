@@ -25,6 +25,7 @@ body.scene-lab .law .law-row + .law-row .katex { font-size: 1.05em; }
 
 .tag { font-family: var(--serif); font-size: 15px; color: var(--text); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px -1px 0 #000; font-variant-numeric: tabular-nums; transition: opacity .2s; }
 .tag.name { font-family: var(--math); font-style: italic; font-size: 19px; }
+.tag .unit { font: 500 11px var(--font); color: var(--text-muted); }
 .tag.tick { font: 11px var(--font); color: var(--text-muted); }
 .tag.part { font: 500 12px var(--font); color: var(--text-muted); }
 .tag.hint { font: 500 13px var(--font); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 999px; padding: 6px 12px; text-shadow: none; }

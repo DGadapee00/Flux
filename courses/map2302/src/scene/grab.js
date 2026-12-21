@@ -1,5 +1,6 @@
 /**
- * The hand. A lab's `hand` lists what can be held; each part moves along one axis of the scene.
+ * The hand. A lab's `hand` lists what can be held; each part moves along one axis of the scene, or
+ * with two axes, such as 'xy' or 'xz', over the plane they span. Then `move` gets both, as { x, y }.
  * A press on anything else turns the view.
  */
 import * as THREE from 'three';
@@ -27,6 +28,14 @@ export function createGrab({ camera, controls, canvas, current }) {
   /** Where along the part's axis the pointer is nearest. */
   function along(e, part) {
     aim(e);
+    if (part.axis.length === 2) {
+      const [a, b] = part.axis;
+      const n = 'xyz'.replace(a, '').replace(b, '');
+      const { origin, direction } = ray.ray;
+      if (Math.abs(direction[n]) < 0.05) return null; // the plane is edge on
+      const f = (held.from[n] - origin[n]) / direction[n];
+      return { [a]: origin[a] + f * direction[a], [b]: origin[b] + f * direction[b] };
+    }
     const u = AXES[part.axis];
     const { origin, direction: d } = ray.ray;
     const b = u.dot(d);
@@ -44,6 +53,7 @@ export function createGrab({ camera, controls, canvas, current }) {
     got.part.grip.getWorldPosition(pos);
     held = { ...got, id: e.pointerId, from: pos.clone(), offset: 0 };
     held.offset = along(e, got.part) ?? 0;
+    if (typeof held.offset === 'object') for (const k in held.offset) held.offset[k] -= pos[k];
     got.hand.down(got.s, got.handle, got.part);
     canvas.style.cursor = 'grabbing';
   }, true);
@@ -55,7 +65,7 @@ export function createGrab({ camera, controls, canvas, current }) {
     if (e.pointerId !== held.id) return;
     const d = along(e, held.part);
     if (d == null) return;
-    const value = held.from[held.part.axis] + d - held.offset;
+    const value = typeof d === 'object' ? Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v - (held.offset[k] || 0)])) : held.from[held.part.axis] + d - (held.offset || 0);
     held.hand.move(held.s, held.handle, value, held.part);
   });
   function end(e) {

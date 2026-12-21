@@ -1,37 +1,41 @@
+/** Each example opens in the lab that shows it and runs up to the time in the question.
+ * Method examples are bare equations for exam practice. */
+const at = (tag, lab, scenario, values, read) => ({ tag, lab, scenario, setup: (s) => Object.assign(s, structuredClone(values)), read });
 export default {
- s1:[{tag:'An integral is an exact solution',lab:'slope-field',scenario:'gaussian',setup(s){s.probe={x:0,y:1,z:0};s.t=1;},read:c=>({y:[c.y,1.746824132812427]})}],
- s2:[
- {tag:'Finite cumulative growth',lab:'slope-field',scenario:'finite-growth',setup(s){Object.assign(s,{a:2,b:4,t:2,probe:{x:0,y:2,z:0}});},read:c=>({y:[c.y,5.43656365691809]})},
- {tag:'A negative branch',lab:'slope-field',scenario:'separate',setup(s){s.probe={x:0,y:-2,z:0};s.a=1;s.t=1;},read:c=>({y:[c.y,-3.2974425414002564]})},
- {tag:'The interval is part of the answer',lab:'slope-field',scenario:'blowup',setup(s){s.probe={x:0,y:2,z:0};s.t=.25;},read:c=>({y:[c.y,4]})},
- ],
- s3:[{tag:'Waiting at zero',lab:'slope-field',scenario:'nonunique',setup(s){s.wait=0;s.t=1;},read:c=>({zero:[c.y,0],departed:[c.departed,1]})}],
- s4:[{tag:'Resolving decay',lab:'euler',scenario:'decay',setup(s){Object.assign(s,{a:-1,y0:1,t:2,n:20});},read:c=>({euler:[c.euler,.12157665459056928],exact:[c.exact,.1353352832366127]})}],
- s5:[
- {tag:'A ramp has a lag',lab:'slope-field',scenario:'affine',setup(s){Object.assign(s,{a:2,b:1,t:1,probe:{x:0,y:1,z:0}});},read:c=>({y:[c.y,.4191691040457659]})},
- {tag:'A variable coefficient',lab:'slope-field',scenario:'variable',setup(s){s.probe={x:0,y:-1,z:0};s.t=1;},read:c=>({y:[c.y,.26424111765711533]})},
- {tag:'Concentration follows current volume',lab:'slope-field',scenario:'mixing',setup(s){s.probe={x:0,y:15,z:0};s.t=10;s.mix={V0:60,qin:4,qout:2,ci:.2};},read:c=>({mass:[c.y,18.25]})},
- ],
- s6:[{tag:'A reciprocal phasor',lab:'first-order-response',scenario:'slow',setup(s){Object.assign(s,{a:1,A:1,w:1,y0:0,t:8});},read:c=>({gain:[c.gain,.7071067811865475],lag:[c.phase,.7853981633974483]})}],
- s7:[{tag:'Gain and transient are different',lab:'first-order-response',scenario:'slow',setup(s){Object.assign(s,{a:1,A:2,w:1,y0:0,t:2});},read:c=>({amplitude:[c.amp,1.414213562373095],total:[c.y,.3578153070419266]})}],
- s8:[{tag:'Two equilibria can disappear',lab:'phase-line',scenario:'harvest',setup(s){Object.assign(s,{r:1,K:10,H:1,y0:8,t:3});},read:c=>({lower:[c.roots[0],1.127016653792583],upper:[c.roots[1],8.872983346207416],y:[c.y,8.777844058722009]})}],
- s9:[
- {tag:'Half the excess, not half the Celsius value',lab:'coffee',scenario:'room',setup(s){Object.assign(s,{T0:90,Ta:20,Ta2:20,k:.001,t:600,switchAt:300});},read:c=>({T:[c.T,58.41681452658185],half:[c.half,693.1471805599452]})},
- {tag:'A new ambient changes the equilibrium',lab:'coffee',scenario:'switch',setup(s){Object.assign(s,{T0:90,Ta:20,Ta2:10,k:.001,t:900,switchAt:300});},read:c=>({T:[c.T,43.9479925427822]})},
- ],
- s10:[{tag:'Doubling initial data need not double the trajectory',lab:'slope-field',scenario:'blowup',setup(s){s.probe={x:0,y:2,z:0};s.t=.25;},read:c=>({y:[c.y,4]})}],
- s12:[
- {tag:'A potential through the origin',lab:'exact-substitution',scenario:'exact',setup(s){Object.assign(s,{x0:0,y0:1,x:1.5});},read:c=>({y:[c.y,-.21764],level:[c.C,1]})},
- {tag:'A factor of x',lab:'exact-substitution',scenario:'factor',setup(s){Object.assign(s,{x0:1,y0:1,x:2});},read:c=>({y:[c.y,.179449],level:[c.C,1.5]})},
- ],
- s13:[
- {tag:'The ratio y/x',lab:'exact-substitution',scenario:'homogeneous',setup(s){Object.assign(s,{x0:1,y0:1,x:2});},read:c=>({y:[c.y,3.08953]})},
- {tag:'A Bernoulli pole',lab:'exact-substitution',scenario:'bernoulli',setup(s){Object.assign(s,{x0:1,y0:1,x:1.5});},read:c=>({y:[c.y,4/3],pole:[c.pole,2]})},
- ],
- s14:[
- {tag:'Salt passes downstream',lab:'first-order-models',scenario:'tanks',setup(s){Object.assign(s,{q:5,V1:100,V2:50,a0:20,b0:0,t:12});},read:c=>({tank2:[c.y,4.95235],peak:[c.peak,13.8629]})},
- {tag:'A building lags the weather',lab:'first-order-models',scenario:'building',setup(s){Object.assign(s,{K:.2,M0:10,B:8,H:2,T0:15,t:30});},read:c=>({T:[c.y,16.136],swing:[c.swing,4.857],lag:[c.lag,3.51],mean:[c.mean,20]})},
- {tag:'Linear drag from rest',lab:'first-order-models',scenario:'linear',setup(s){Object.assign(s,{m:2,b:.5,v0:0,t:4});},read:c=>({v:[c.y,24.80],x:[c.y2,57.74],vt:[c.vt,39.24]})},
- {tag:'A skydiver near terminal speed',lab:'first-order-models',scenario:'quadratic',setup(s){Object.assign(s,{m:80,c:.25,v0:0,t:6});},read:c=>({v:[c.y,43.8],vt:[c.vt,56.03],x:[c.y2,151]})},
- ],
+  s1: [at('An integral is an exact solution', 'slope-field', 'gaussian', { y0: 1, t: 1 }, (c) => ({ y: [c.y, 1.746824] }))],
+  s2: [
+    at('A negative branch', 'slope-field', 'separate', { a: 1, y0: -2, t: 1 }, (c) => ({ y: [c.y, -3.29744] })),
+    at('The interval is part of the answer', 'slope-field', 'blowup', { y0: 2, t: 0.25 }, (c) => ({ y: [c.y, 4], pole: [c.pole, 0.5] })),
+    at('How long a tank takes to drain', 'slope-field', 'drain', { y0: 1, d: 0.04, D: 1, t: 200 }, (c) => ({ h: [c.y, 0.2909], empty: [c.empty, 434.2] })),
+  ],
+  s3: [at('An empty tank does not say when it emptied', 'slope-field', 'drain', { y0: 0, t0: 400, d: 0.04, D: 1, t: 500 }, (c) => ({ now: [c.y, 0], most: [c.most, 0.8489] }))],
+  s4: [at('Resolving decay', 'slope-field', 'decay', { a: -1, y0: 1, t: 2, h: 0.1 }, (c) => ({ euler: [c.euler, 0.121577], exact: [c.y, 0.135335], error: [c.error, 0.013758], half: [c.fineError, 0.006823] }))],
+  s5: [
+    at('A thermometer in warming water', 'slope-field', 'lag', { a: 0.5, b: 1, y0: 0, t: 6 }, (c) => ({ y: [c.y, 8.199], water: [c.target, 12], late: [c.late, 2] })),
+    at('A variable coefficient', 'slope-field', 'variable', { y0: -1, t: 1 }, (c) => ({ y: [c.y, 0.264241] })),
+    at('Dosing a tank while it fills', 'slope-field', 'mixing', { y0: 15, t: 10, mix: { V0: 60, qin: 4, qout: 2, ci: 0.2 } }, (c) => ({ mass: [c.y, 18.25], strength: [c.strength, 0.228125] })),
+  ],
+  s6: [at('A reciprocal phasor', 'first-order-response', 'slow', { a: 1, A: 1, w: 1, y0: 0, t: 8 }, (c) => ({ gain: [c.gain, 0.707107], lag: [c.phase, 0.785398] }))],
+  s7: [at('Gain and transient are different', 'first-order-response', 'slow', { a: 1, A: 2, w: 1, y0: 0, t: 2 }, (c) => ({ amplitude: [c.amp, 1.41421], total: [c.y, 0.357815] }))],
+  s8: [at('How much can a fishery take?', 'phase-line', 'harvest', { r: 1, K: 10, H: 1, y0: 8, t: 3 }, (c) => ({ lower: [c.lower, 1.12702], upper: [c.upper, 8.87298], y: [c.y, 8.77784], limit: [c.critical, 2.5] }))],
+  s9: [
+    at('When is the part cool enough to handle?', 'first-order-response', 'cool', { y0: 90, Ta: 20, Ta2: 20, a: 0.001, target: 45, t: 600 }, (c) => ({ T: [c.T, 58.4168], half: [c.half, 693.1], when: [c.when, 1029.6] })),
+    at('Carry it outside to cool', 'first-order-response', 'switch', { y0: 90, Ta: 20, Ta2: 5, a: 0.001, move: 300, target: 45, t: 813.7 }, (c) => ({ T: [c.T, 45], when: [c.when, 813.7] })),
+  ],
+  s10: [at('Doubling initial data need not double the trajectory', 'slope-field', 'blowup', { y0: 2, t: 0.25 }, (c) => ({ y: [c.y, 4] }))],
+  s12: [
+    at('Following one temperature across a plate', 'exact-substitution', 'plate', { x0: 0, y0: 1, t0: 0, t: 2 }, (c) => ({ y: [c.y, -0.1231], T: [c.C, 75] })),
+    at('A factor of x', 'exact-substitution', 'factor', { x0: 1, y0: 1, t0: 1, t: 2 }, (c) => ({ y: [c.y, 0.179449], level: [c.C, 1.5] })),
+  ],
+  s13: [
+    at('The ratio y/x', 'slope-field', 'ratio', { t0: 1, y0: 1, t: 2 }, (c) => ({ y: [c.y, 3.08953] })),
+    at('A Bernoulli pole', 'slope-field', 'bernoulli', { t0: 1, y0: 1, t: 1.5 }, (c) => ({ y: [c.y, 4 / 3], pole: [c.pole, 2] })),
+  ],
+  s14: [
+    at('Two rinse tanks', 'first-order-models', 'tanks', { q: 5, V1: 100, V2: 50, a0: 20, b0: 0, t: 12 }, (c) => ({ tank2: [c.y, 4.95235], peak: [c.peak, 13.8629], most: [c.top, 5] })),
+    at('A building lags the weather', 'first-order-response', 'heated', { a: 0.2, M0: 10, B: 8, H: 2, y0: 15, t: 30 }, (c) => ({ T: [c.y, 16.136], swing: [c.swing, 4.857], lag: [c.lag, 3.508], mean: [c.mean, 20] })),
+    at('Linear drag from rest', 'skydiver', 'linear', { m: 2, b: 0.5, v0: 0, t: 4 }, (c) => ({ v: [c.v, 24.80], x: [c.x, 57.74], vt: [c.vt, 39.24] })),
+    at('A skydiver near terminal speed', 'skydiver', 'free', { m: 80, c: 0.25, v0: 0, t: 6 }, (c) => ({ v: [c.v, 43.81], vt: [c.vt, 56.03], x: [c.x, 151.3] })),
+    at('Opening the parachute', 'skydiver', 'sudden', { open: 12, over: 0, canopy: 23, t: 13 }, (c) => ({ start: [c.vOpen, 54.377], vt: [c.vCanopy, 5.8414], v: [c.v, 6.178], pull: [c.jolt, 86.7] })),
+  ],
 };

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { integrate } from '../src/math/ode.js';
+import { harvestStock, integrate } from '../src/math/ode.js';
 import { simpson } from '../src/math/quadrature.js';
 import {
   exactCubic, factorQuadratic, homogeneousRatio, bernoulliSquare, twoTanks, building, linearDrag, quadraticDrag,
@@ -42,6 +42,11 @@ test('tanks, building and drag closed forms match RK4', () => {
   close(ld.v, ln[1]); close(ld.x, ln[0]);
   const qd = quadraticDrag(80, 0.25, 9.81, 10, 6), qn = rk((t, [x, v]) => [v, 9.81 - 0.25 * v * v / 80], 0, [0, 10], 6);
   close(qd.v, qn[1]); close(qd.x, qn[0]);
+  // Faster than terminal speed, as when a parachute opens, and exactly at it.
+  const op = quadraticDrag(80, 23, 9.81, 55, 3), on = rk((t, [x, v]) => [v, 9.81 - 23 * v * v / 80], 0, [0, 55], 3, 40000);
+  close(op.v, on[1], 1e-6); close(op.x, on[0], 1e-6);
+  const vt = Math.sqrt(80 * 9.81 / 23), hold = quadraticDrag(80, 23, 9.81, vt, 3);
+  close(hold.v, vt, 1e-12); close(hold.x, 3 * vt, 1e-12);
 });
 
 test('variation of parameters closed forms match RK4', () => {
@@ -92,4 +97,20 @@ test('transform rules match direct quadrature of the Laplace integral', () => {
     for (let i = 1; i < cuts.length; i++) num += simpson((t) => Math.exp(-s * t) * r.f(t, p), cuts[i - 1], cuts[i], 1e-11);
     close(r.F(s, p), num, 1e-6);
   }
+});
+
+test('a harvested stock follows RK4 and runs out at the right time', () => {
+  const step = (r, K, H) => (t, y) => r * y * (1 - y / K) - H;
+  // Below, at and above the largest harvest; from above, between and below the equilibria.
+  for (const [r, K, H, y0, t] of [[1, 10, 1, 8, 3], [1, 10, 1, 1, 1.5], [1, 10, 2.5, 8, 4], [1, 10, 2.5, 4, 1], [1, 10, 3, 9, 4], [0.8, 12, 0, 1, 5], [1, 10, 1, 12, 2]]) {
+    close(harvestStock(r, K, H, y0, t).y, rk(step(r, K, H), 0, y0, t), 1e-7);
+  }
+  for (const [r, K, H, y0] of [[1, 10, 1, 1], [1, 10, 2.5, 4], [1, 10, 3, 9]]) {
+    const { gone } = harvestStock(r, K, H, y0, 0);
+    close(rk(step(r, K, H), 0, y0, gone, 8000), 0, 1e-6);
+    assert.equal(harvestStock(r, K, H, y0, gone + 1).y, 0);
+  }
+  assert.equal(harvestStock(1, 10, 1, 8, 3).gone, Infinity);
+  assert.equal(harvestStock(1, 10, 0, 1, 3).gone, Infinity);
+  assert.equal(harvestStock(1, 10, 1, 0, 3).y, 0);
 });

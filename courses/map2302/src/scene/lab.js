@@ -27,7 +27,7 @@ export function defineScene(spec) {
     applyScenario(name, s) {
       const sc = scenarios.find((x) => x.id === name) || scenarios[0];
       const { id: scenarioId, name: _n, short: _s, run, ...values } = structuredClone(sc);
-      Object.assign(s, values, { scenarioId, run: newRun({ ...spec.run, ...run }), show: s.show || Object.fromEntries((spec.switches || []).map(([k]) => [k, true])) });
+      Object.assign(s, values, { scenarioId, run: newRun({ ...spec.run, ...run }), show: values.show || s.show || Object.fromEntries((spec.switches || []).map(([k]) => [k, true])) });
     },
     defaultState() {
       const s = {};

@@ -21,10 +21,9 @@ const loaders = {
   suspension: () => import('./suspension.js'),
   resonance: () => import('./resonance.js'),
   oscillator: () => import('./oscillator.js'),
-  coffee: () => import('./coffee.js'),
+  skydiver: () => import('./skydiver.js'),
   'first-order-response': () => import('./first-order-response.js'),
   'phase-line': () => import('./phase-line.js'),
-  euler: () => import('./euler.js'),
   'slope-field': () => import('./slope-field.js'),
 };
 

@@ -51,6 +51,19 @@ export function harvestSolution(r,K,H,y0,t){
  else{const v=Math.sqrt(-a/b),q=Math.atan(z0/v);limit=(q+Math.PI/2)/(b*v);t=Math.min(t,.8*limit);z=v*Math.tan(q-b*v*t);}
  return {y:z+K/2,t};
 }
+/** A stock that cannot go below zero: y′=ry(1−y/K)−H while there is any, then none. `gone` is
+ * when it runs out. With z=y−K/2 the equation is z′=a−bz², a=rK/4−H, b=r/K. */
+export function harvestStock(r,K,H,y0,t){
+ const a=r*K/4-H,b=r/K,z0=y0-K/2,end=-K/2;let z,gone=Infinity;
+ if(y0<=0)return {y:0,gone:H>0?0:Infinity};
+ if(Math.abs(a)<1e-12){z=()=>z0/(1+b*z0*t);if(z0<0)gone=(z0/end-1)/(b*z0);}
+ else if(a>0){
+  const v=Math.sqrt(a/b),R0=(z0-v)/(z0+v);
+  if(Math.abs(z0+v)<1e-12)z=()=>-v;
+  else{z=()=>{const R=R0*Math.exp(-2*b*v*t);return v*(1+R)/(1-R);};if(z0<-v&&end+v<0)gone=Math.log(R0*(end+v)/(end-v))/(2*b*v);}
+ }else{const v=Math.sqrt(-a/b),q=Math.atan(z0/v);z=()=>v*Math.tan(q-b*v*t);gone=(q-Math.atan(end/v))/(b*v);}
+ return {y:t>=gone?0:Math.max(0,z()+K/2),gone};
+}
 /** Integrate k0/(a+t)^2: the accumulated logarithmic growth is finite as t→∞. */
 export function finiteGrowth(a,k0,y0,t,t0=0){
  if(a+t0<=0||a+t<=0)throw new RangeError('Stay on the interval t>−a');
