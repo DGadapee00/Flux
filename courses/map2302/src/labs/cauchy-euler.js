@@ -241,8 +241,9 @@ export default defineScene({
     const now = (r) => text(floor + grown * (kind.at(s, r) - floor));
     stage.say(h.tags.inner, now(s.a));
     stage.say(h.tags.outer, now(s.b));
-    const narrow = innerWidth < 600; // a phone has no room beside the wall for the radius as well
-    stage.say(h.tags.probe, narrow ? now(s.r) : `${now(s.r)} at ${fig(s.r * 1e3)} mm`);
+    const narrow = innerWidth < 600;
+    // Below this width the panels leave no room beside the wall for the radius as well.
+    stage.say(h.tags.probe, innerWidth < 1240 ? now(s.r) : `${now(s.r)} at ${fig(s.r * 1e3)} mm`);
     h.tags.inner.position.set(R(s.a) - 0.9, height(s.a) + 0.1, 0);
     h.tags.outer.position.set(OUT + 0.35, height(s.b) + 0.4, 0);
     h.tags.probe.position.set(R(s.r) + 1.35, height(s.r) + 0.35, 0);

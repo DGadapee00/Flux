@@ -24,7 +24,8 @@ let seen = 0;
 
 /** In the page: labels that touch each other or a panel. */
 const touching = () => {
-  const shown = (e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && Number(getComputedStyle(e).opacity) > 0.05 && e.textContent.trim();
+  // A label on its way out fades for a fifth of a second. Only the ones meant to be read count.
+  const shown = (e) => e.dataset.on === '1' && e.getClientRects().length && e.textContent.trim();
   const box = (e) => { const r = e.getBoundingClientRect(); return { x0: r.left + 1, x1: r.right - 1, y0: r.top + 2, y1: r.bottom - 2, name: e.textContent.trim().slice(0, 30) }; };
   const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
   const tags = [...document.querySelectorAll('.tag')].filter(shown).map(box);
@@ -71,7 +72,11 @@ async function check({ width, unit, id, lab }) {
       seen++;
     }
     // Without this the blind check below could pass by finding nothing to look at.
-    if (!answers) say('no answer label ever shows');
+    // Some readings come and go: a shock pushes only while the wheel climbs. Watch a run from the start.
+    if (!answers) {
+      await page.click(`#scene-chips [data-scenario="${lab.scenarios[0].id}"]`);
+      await page.waitForSelector('.tag[data-answer][data-on="1"]', { timeout: 6000 }).catch(() => say('no answer label ever shows'));
+    }
     const problem = problemsForLab(id).find((p) => p.sim);
     if (problem) {
       await open(page, `${unit}/${id}?p=${problem.id}&s=3`, id);

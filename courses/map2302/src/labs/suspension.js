@@ -215,11 +215,12 @@ export default defineScene({
     const K = s.k * (p.r - now.x);
     const C = s.c * (p.v - now.v);
     const newton = 1.6 / (s.k * h.goal * 1.2);
+    // On a phone the colour says which force it is. The word would not fit beside the body.
     const push = (f, F, dx, name) => {
       if (s.show.forces === false) return f.hide();
       from.set(dx, y + (F > 0 ? 0.5 : -0.5), 0.5);
       side.set(Math.sign(dx) * 1.35, 0, 0);
-      f.set(from, F > 0 ? UP : DOWN, Math.min(2.2, Math.abs(F) * newton), `${name} ${steady(Math.abs(F) / 1e3, (s.k * h.goal) / 3e3)} kN`, side);
+      f.set(from, F > 0 ? UP : DOWN, Math.min(2.2, Math.abs(F) * newton), `${innerWidth < 600 ? '' : `${name} `}${steady(Math.abs(F) / 1e3, (s.k * h.goal) / 3e3)} kN`, side);
     };
     push(h.k, K, -0.6, 'spring');
     push(h.c, C, 0.6, 'shock');
