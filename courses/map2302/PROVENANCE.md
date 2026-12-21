@@ -16,12 +16,16 @@ not another real course. No source wording, problem statements, figures or PDFs 
    numbers are recorded, in `src/data/syllabus.js`, with our own short titles. No text,
    problems or figures from the book, and no class dates, are copied.
 4. The UNF supplement (Unit 1 §§11–13, Unit 2 §§10–13, Unit 3 §12, and the labs
-   exact-substitution, first-order-models, variation, cauchy-euler, higher-order and
+   exact-substitution, first-order-models, cauchy-euler, higher-order and
    laplace-rules) was written fresh. Its worked examples were derived by hand and each is
    checked by RK4 or quadrature. Its problem cases reproduce those notes examples, not printed
    source answers. The Lebl section numbers it cites (§§1.4, 1.5, 1.8, 2.1, 2.3, 2.5, 6.1)
    have not been opened against the book yet: the session that wrote them had no network
    access to jirka.org. Confirm them before setting a `checked` date.
+
+5. The Unit 2 situations of December 2026 are our own: the washing machine, the door, the pipe wall,
+   the rail and the loaded beam. Their masses, stiffnesses, pressures and loads are chosen inputs in
+   ordinary engineering ranges, not data from a product or a standard.
 
 Application data sources and their assumptions are in the spine: HARIO server
 external dimensions, Eibach ERS spring rate, NIST WWVB carrier, Parliament clock facts.

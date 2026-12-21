@@ -30,6 +30,7 @@ export function createStage(ctx) {
     // Practice hides labels with numbers in them. An axis tick is a scale, not an answer, so it stays.
     el.className = `tag ${cls}${cls === 'tick' ? ' axis-label' : ''}`;
     el.textContent = text;
+    if (answer) el.dataset.answer = '1';
     if (color) el.style.color = color;
     const o = new CSS2DObject(el);
     o.position.set(x, y, z);

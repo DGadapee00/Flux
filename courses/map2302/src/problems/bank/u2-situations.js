@@ -106,7 +106,7 @@ export default [
         ['exp', String.raw`$Ce^{-at}$`, 'The constant part of the force needs a constant in the trial.'],
         ['t', String.raw`$A+Cte^{-at}$`, 'The factor t belongs only when −a is a root of p. Here p(−a) is not zero.'],
       ], () => 'both'),
-      part('A', ($) => (1000 * $.F) / 40000, 'A (mm)', [[($) => (1000 * $.F) / $.p * 1.5, 'Put the constant into the equation: only kA is left.'], [($) => $.F / 40000, 'That is in metres. The question asks for millimetres.']]),
+      part('A', ($) => (1000 * $.F) / 40000, 'A (mm)', [[($) => ($.sgn < 0 ? -1 : 2) * (1000 * $.F) / 40000, ($) => ($.sgn < 0 ? 'The minus sign belongs to the exponential part of the force.' : 'That is the size at the start. A answers the part that stays.')], [($) => $.F / 40000, 'That is in metres. The question asks for millimetres.']]),
       part('C', ($) => (1000 * $.sgn * $.F) / $.p, 'C (mm)', [[($) => (-1000 * $.sgn * $.F) / $.p, 'Check the sign of the exponential part of the force.'], [($) => (1000 * $.sgn * $.F) / (64 * $.a ** 2 + 320 * $.a + 40000), 'The rate is −a, so the damping term is −ca.'], [($) => (1000 * $.sgn * $.F) / 40000, 'Dividing by k works only for the constant part. Divide by p(−a) here.']]),
     ],
     hints: ['Split the force into a constant and an exponential.', 'For an input at rate r the response is the input divided by p(r). The constant has r=0.'],
@@ -130,7 +130,7 @@ export default [
     id: 'u2.spin-speed', title: 'A washing machine at three speeds', topics: ['frequency-response'], lab: 'resonance', level: 2,
     vars: { c: range(160, 480, 160), F: range(40, 120, 20), speed: choice(['wash', 'washes'], ['middle', 'passes through the middle of its run-up'], ['spin', 'spins']) },
     derive: ($) => ({ w: SPEED[$.speed] }),
-    text: (T, $) => `A 64 kg washing machine stands on a mount with k=40000 N/m and c=${T.c} N s/m. When it ${T.speed}, the drum turns at ${SPEED[$.speed]} rad/s and pushes with ${T.F} cos(${SPEED[$.speed]}t) N. How does the machine move against the push, and how large is the steady shake in millimetres?`,
+    text: (T, $) => `A 64 kg washing machine stands on a mount with k=40000 N/m and c=${T.c} N s/m. When it ${T.speed}, the drum turns at ${SPEED[$.speed]} rad/s and pushes with ${T.F} cos(${SPEED[$.speed]}t) N. How does the machine move compared with the push, and how large is the steady shake in millimetres?`,
     parts: [
       pick('phase', 'timing', [
         ['with', 'Nearly in step with the push', 'Below the natural frequency the spring term wins, so the lag is small.'],
@@ -234,7 +234,13 @@ export default [
   nc({
     id: 'u2.cauchy-euler', title: 'Through a pipe wall by powers of r', topics: ['cauchy-euler'], lab: 'cauchy-euler', level: 2,
     vars: { a: range(20, 60, 20), thick: choice([1.5, '1.5'], [2, '2']), ya: range(16, 24, 2), yb: range(4, 10, 2), kind: choice(['heat', 'temperature'], ['stretch', 'outward stretch']) },
-    derive: ($) => { const heat = $.kind === 'heat', s = heat ? 10 : 1; return { b: $.a * $.thick, r: 1.25 * $.a, ya: s * $.ya, yb: s * $.yb }; },
+    derive: ($) => {
+      const b = $.a * $.thick, r = 1.25 * $.a;
+      if ($.kind === 'heat') return { b, r, ya: 10 * $.ya, yb: 10 * $.yb };
+      // A steel pipe under 2ya MPa, as the lab has it. The faces are given to 0.01 µm, as measured.
+      const p = 2 * $.ya, u = (x) => Number(((1000 * p * $.a ** 2 * (0.7 * x + (1.3 * b * b) / x)) / (2e5 * (b * b - $.a ** 2))).toFixed(2));
+      return { b, r, p, ya: u($.a), yb: u(b) };
+    },
     text: (T, $) => ($.kind === 'heat'
       ? `The inside face of a pipe, at r=${T.a} mm, is kept at ${$.ya} °C. The outside face, at r=${$.b} mm, is at ${$.yb} °C. The temperature obeys r²T″+rT′=0. Choose the general solution. Then find T at r=${$.r} mm.`
       : `Under pressure, the inside face of a pipe at r=${T.a} mm moves out by ${$.ya} µm. The outside face at r=${$.b} mm moves out by ${$.yb} µm. The movement obeys r²u″+ru′−u=0. Choose the general solution. Then find u at r=${$.r} mm, in µm.`),
@@ -252,7 +258,7 @@ export default [
     hints: ['Put rⁿ into the equation. Each term becomes a multiple of rⁿ.', 'A double root brings ln r. Then fit the two constants to the two faces.'],
     steps: ($, f) => { const w = wall($); return $.kind === 'heat' ? [
       String.raw`With $T=r^n$: $n(n-1)+n=n^2=0$, a double root. So $T=C_1+C_2\ln r$.`,
-      String.raw`Measure from the inside: $T=${f($.ya)}+C_2\ln(r/${f($.a)})$. The outside face gives $C_2=(${f($.yb)}-${f($.ya)})/\ln ${f($.b / $.a)}$, which is ${f(w.C)}.`,
+      String.raw`Measure from the inside: $T=${f($.ya)}+C_2\ln(r/${f($.a)})$. The outside face gives $C_2\ln ${f($.b / $.a)}=${f($.yb)}-${f($.ya)}$, so $C_2=${f(w.C)}$.`,
       String.raw`$T=${f($.ya)}+(${f(w.C)})(${f(log($.r / $.a))})=${f(w.y)}$ °C.`,
     ] : [
       String.raw`With $u=r^n$: $n(n-1)+n-1=n^2-1=0$, so $n=1$ or $n=-1$ and $u=C_1r+C_2/r$.`,
@@ -265,7 +271,7 @@ export default [
       const [p0, p1] = [go(0, $.b), go(1, $.b)];
       return { form: $.kind, y: go(($.yb - p0) / (p1 - p0), $.r) };
     },
-    sim: { scenario: 'heat', setup(s, $) { Object.assign(s, { a: $.a / 1000, b: $.b / 1000, r: $.r / 1000 }, $.kind === 'heat' ? { Ti: $.ya, To: $.yb } : {}); }, read: (c, s, $) => ($.kind === 'heat' ? { y: c.T } : {}) },
+    sim: { scenario: 'heat', setup(s, $) { Object.assign(s, { a: $.a / 1000, b: $.b / 1000, r: $.r / 1000 }, $.kind === 'heat' ? { Ti: $.ya, To: $.yb } : { mode: 'stretch', scenarioId: 'stretch', p: 1e6 * $.p }); }, read: (c, s, $) => ({ y: $.kind === 'heat' ? c.T : 1e6 * c.u }) },
     cases: [check({ a: 40, thick: 2, ya: 24, yb: 6, kind: 'heat' }, { y: 182.0529 })],
   }),
 

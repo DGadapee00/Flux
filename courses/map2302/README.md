@@ -55,15 +55,41 @@ value needs `\approx`.
 
 One unit per stacked PR, based on the previous branch. Never set standard true.
 
-Unit 2 adds four drawn/animated labs, including the Eibach-spring quarter-car,
-46 templates (33% conceptual), eight predictions and eleven checked notes setups.
+## Units being rebuilt
+
+The course is being rebuilt one unit at a time, by the design in
+`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Unit 2 is done and waits for the
+owner's review. What it replaced is in `docs/history/map2302-refactor-2026-12/`.
+
+Unit 2 has six scene labs, 52 templates, twelve predictions and 22 worked examples. 14 of those are
+situations and 8 are bare methods for the exam. The tag of each example says which. Every situation
+opens in a lab.
+
+### Scene labs
+
+A scene lab draws its solution as the main picture. The shared parts are in `src/scene/`:
+
+| File | What it does |
+|---|---|
+| `lab.js` | `defineScene`: the controls, the chips and the live rows |
+| `run.js` | Play, pause, quarter speed, hold and let go |
+| `stage.js` | Labels that never overlap, planes, curves and force arrows |
+| `rig.js`, `grab.js` | The named views and the hand |
+| `phase.js`, `pushes.js` | A curve in time, position and velocity. Any force as a row of pushes |
+| `verify.js` | The second method, for the tests only |
+
+`labs-check` fails a scene lab that has no `verify`. `scripts/scene-checks.mjs` opens each one in a
+browser: it moves, it pauses, no labels touch, a problem hides its answer, and reduced motion holds.
+
+A retired lab goes in `RETIRED` in `src/data/catalog.js`, with the lab that took over its topic. An
+old link then opens that lab.
 
 Unit 3: four labs, a cited 60 kHz radio-clock tuner, eight predictions, 38 templates
 (26% conceptual), and eleven notes examples that open in labs. Owner student review remains.
 
 UNF supplement: the UNF MAP 2302 schedule (Nagle, Saff and Snider, 9th ed.) is mapped section
 by section in `src/data/syllabus.js`, and `spine.test.mjs` fails if any section loses its notes, lab
-or problems. Six labs and eight notes sections fill what the OCW spine leaves out: exact equations,
+or problems. Five labs and eight notes sections fill what the OCW spine leaves out: exact equations,
 substitutions, tanks, buildings and drag (Unit 1); variation of parameters, Cauchy–Euler and
 reduction of order, higher-order equations and annihilators (Unit 2); and transform rules (Unit 3).
 

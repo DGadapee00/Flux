@@ -241,7 +241,8 @@ export default defineScene({
     const now = (r) => text(floor + grown * (kind.at(s, r) - floor));
     stage.say(h.tags.inner, now(s.a));
     stage.say(h.tags.outer, now(s.b));
-    stage.say(h.tags.probe, `${now(s.r)} at ${fig(s.r * 1e3)} mm`);
+    const narrow = innerWidth < 600; // a phone has no room beside the wall for the radius as well
+    stage.say(h.tags.probe, narrow ? now(s.r) : `${now(s.r)} at ${fig(s.r * 1e3)} mm`);
     h.tags.inner.position.set(R(s.a) - 0.9, height(s.a) + 0.1, 0);
     h.tags.outer.position.set(OUT + 0.35, height(s.b) + 0.4, 0);
     h.tags.probe.position.set(R(s.r) + 1.35, height(s.r) + 0.35, 0);
@@ -255,7 +256,7 @@ export default defineScene({
       o.position.set(R(r / 1e3), BASE - (side || above ? 0.8 : 0.75), above ? 0.3 : 0.05);
       stage.show(o, r <= s.b * 1001);
     });
-    h.hint.position.set(R(s.a), height(s.a) + 0.85, 0);
+    h.hint.position.set(R(s.a) + (narrow ? 0.3 : 0), height(s.a) + (narrow ? 1.3 : 0.85), 0);
     stage.show(h.hint, h.offered && !ctx.blind && !above);
     return [];
   },

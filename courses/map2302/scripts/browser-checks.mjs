@@ -13,4 +13,5 @@ const server=http.createServer((req,res)=>{
  res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');fs.createReadStream(file).pipe(res);
 });
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-try{const status=await new Promise(resolve=>{const child=spawn(process.execPath,['scripts/layout.mjs'],{stdio:'inherit',env:{...process.env,LAYOUT_URL:`http://127.0.0.1:${server.address().port}/`}});child.on('exit',resolve);child.on('error',()=>resolve(1));});if(status!==0)process.exitCode=1;}finally{server.close();}
+const run=(script)=>new Promise(resolve=>{const child=spawn(process.execPath,[script],{stdio:'inherit',env:{...process.env,LAYOUT_URL:`http://127.0.0.1:${server.address().port}/`}});child.on('exit',resolve);child.on('error',()=>resolve(1));});
+try{for(const script of ['scripts/layout.mjs','scripts/scene-checks.mjs'])if(await run(script)!==0)process.exitCode=1;}finally{server.close();}

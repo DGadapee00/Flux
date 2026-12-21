@@ -11,3 +11,6 @@ From the repo root:
 
 - `node node_modules/vite/bin/vite.js courses/map2302/trial/spring --config courses/map2302/trial/spring/vite.config.js`
 - `node --test courses/map2302/trial/spring/physics.test.mjs`
+
+Archived on 21 December 2026. The lab is now `courses/map2302/src/labs/oscillator.js`. The paths above
+are the old ones.
