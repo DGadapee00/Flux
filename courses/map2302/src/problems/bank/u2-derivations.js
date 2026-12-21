@@ -225,7 +225,6 @@ export default [
     id: 'u2.derive-cauchy',
     title: 'Derive the logarithm in a Cauchy–Euler equation',
     topics: ['cauchy-euler'],
-    lab: 'cauchy-euler',
     level: 3,
     vars: { b: choice([-3, '−3'], [3, '3'], [5, '5']), r: range(0.5, 3, 0.5), A: range(1, 3, 1), B: range(1, 4, 1), x: range(1.5, 2.5, 0.5) },
     derive: ($) => {
@@ -257,7 +256,6 @@ export default [
       const y = solve2((x, u, v) => -($.b * x * v + $.c * u) / x ** 2, $.A, $.B, $.x, 1)[0];
       return { ind: op($.r), m: bisect((r) => slope(op, r, 1e-2), -6.3, 6.1), y, yx: y };
     },
-    sim: { scenario: 'distinct', setup(s, $) { Object.assign(s, { a: $.b, b: $.c, x0: 1, y0: $.A, v0: $.B, x: $.x }); }, read: (c) => ({ yx: c.y }) },
     cases: [worked({ b: 3, r: 1, A: 1, B: 1, x: 2 }, { yx: 1.193147 })],
   }),
 

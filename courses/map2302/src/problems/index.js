@@ -4,6 +4,7 @@ import u3 from './bank/u3.js';
 import u4 from './bank/u4.js';
 import u1m from './bank/u1-methods.js';
 import u2m from './bank/u2-methods.js';
+import u2s from './bank/u2-situations.js';
 import u3m from './bank/u3-methods.js';
 import u1d from './bank/u1-derivations.js';
 import u2d from './bank/u2-derivations.js';
@@ -13,7 +14,7 @@ import { applyPrincipleTags } from '@flux/shells/practice/principles.js';
 import { PRINCIPLE_TAGS } from './principles.js';
 import { chapterOf } from './sequence.js';
 // The *-derivations banks ask for formulas in order. The *-methods banks are the UNF supplement (exact equations through transform rules).
-export const PROBLEMS = [...u1,...u1m,...u1d,...u2,...u2m,...u2d,...u3,...u3m,...u3d,...u4,...u4d];
+export const PROBLEMS = [...u1,...u1m,...u1d,...u2,...u2m,...u2s,...u2d,...u3,...u3m,...u3d,...u4,...u4d];
 // The study path says which chapter a problem is in, and principles.js which idea decides it.
 for (const t of PROBLEMS) t.ch = chapterOf(t.id);
 applyPrincipleTags(PROBLEMS, PRINCIPLE_TAGS);

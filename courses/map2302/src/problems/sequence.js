@@ -56,21 +56,21 @@ export const CHAPTERS = [
   { ch: '2.1', title: 'Characteristic roots and initial data', stages: [
     ['The free oscillator', ['u2.natural-frequency']],
     ['Roots decide the motion', ['u2.regime', 'u2.two-data']],
-    ['Solve from the roots', ['u2.real-roots', 'u2.repeated-growth']],
+    ['Solve from the roots', ['u2.real-roots', 'u2.repeated-growth', 'u2.spring-release']],
     ['Derive the formulas', ['u2.derive-two-roots']],
   ] },
   { ch: '2.2', title: 'Damped oscillation', stages: [
     ['Amplitude and envelope', ['u2.initial-amplitude', 'u2.underdamped', 'u2.decay-fit']],
-    ['Critical damping', ['u2.critical', 'u2.critical-fast', 'u2.critical-crossing']],
+    ['Critical damping', ['u2.door-closer', 'u2.critical', 'u2.critical-fast', 'u2.critical-crossing']],
     ['Derive the formulas', ['u2.derive-decrement']],
   ] },
   { ch: '2.3', title: 'Exponential response and trial solutions', stages: [
     ['Choose the trial', ['u2.trial-form', 'u2.guess-sine']],
-    ['Find its coefficients', ['u2.exponential-input', 'u2.polynomial']],
+    ['Find its coefficients', ['u2.exponential-input', 'u2.polynomial', 'u2.machine-start']],
     ['Derive the formulas', ['u2.derive-response']],
   ] },
   { ch: '2.4', title: 'Gain, phase and resonance', stages: [
-    ['Response at one frequency', ['u2.signed-harmonic', 'u2.damped-gain']],
+    ['Response at one frequency', ['u2.signed-harmonic', 'u2.damped-gain', 'u2.spin-speed']],
     ['Which frequency is which', ['u2.three-frequencies', 'u2.peak-frequency']],
     ['At and near resonance', ['u2.resonance-kind', 'u2.beats']],
     ['Derive the formulas', ['u2.derive-peak']],
@@ -82,16 +82,16 @@ export const CHAPTERS = [
   ] },
   { ch: '2.6', title: 'Variation of parameters', stages: [
     ['When to use it', ['u2.method-choice', 'u2.vop-formula']],
-    ['Carry it out', ['u2.vop-secant', 'u2.vop-repeated']],
+    ['Carry it out', ['u2.write-kernel', 'u2.push-response']],
     ['Derive the formulas', ['u2.derive-vop']],
   ] },
   { ch: '2.7', title: 'Cauchy–Euler equations and reduction of order', stages: [
-    ['The indicial equation', ['u2.indicial-case', 'u2.cauchy-euler']],
+    ['The indicial equation', ['u2.indicial-case', 'u2.wall-profile', 'u2.cauchy-euler']],
     ['A second solution from the first', ['u2.reduction']],
     ['Derive the formulas', ['u2.derive-cauchy']],
   ] },
   { ch: '2.8', title: 'Higher-order equations and annihilators', stages: [
-    ['Order n', ['u2.order-count', 'u2.third-order', 'u2.abel']],
+    ['Order n', ['u2.order-count', 'u2.third-order', 'u2.abel', 'u2.rail-wheel']],
     ['Annihilators', ['u2.annihilate', 'u2.annihilator-trial', 'u2.annihilator-ivp']],
     ['Derive the formulas', ['u2.derive-third']],
   ] },
