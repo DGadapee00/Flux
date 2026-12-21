@@ -103,6 +103,8 @@ function veilNode(el) {
  * @param {string} bank.homeId Unit selected in the list before one is open.
  * @param {(id: string) => number} [bank.sequenceRank] Study order inside a chapter. Bank order without it.
  * @param {(id: string) => { name: string, index: number }|null} [bank.stageOf] The stage heading a problem sits under.
+ * @param {[string, string][]} [bank.paletteFns] Extra formula keys as [label, text to insert], such as ['sin', 'sin()'].
+ * @param {string} [bank.symbolHelp] The line under a formula box, as HTML. It names the greek letters this course can type.
  */
 export function createPractice(api, bank) {
   const {
@@ -697,7 +699,9 @@ export function createPractice(api, bank) {
       chip('()', '(', ' op', 1),
       chip(')', ')', ' op'),
     ];
-    return `<div class="pb-pal">${vars.join('')}${consts.join('')}<span class="pb-pal-gap"></span>${ops.join('')}</div>`;
+    // The functions a course's formulas use, each with the caret left inside its brackets.
+    const fns = (bank.paletteFns || []).map(([show, ins]) => chip(ins, show, ' op fn', 1));
+    return `<div class="pb-pal">${vars.join('')}${consts.join('')}<span class="pb-pal-gap"></span>${ops.join('')}${fns.join('')}</div>`;
   }
 
   function parseMessage(part, value) {
@@ -705,7 +709,7 @@ export function createPractice(api, bank) {
     try {
       compile(value, part.vars, part.alias);
     } catch (err) {
-      if (constantOfIntegration(value, part.vars)) return { cls: 'bad', html: esc(NO_PLUS_C) };
+      if (constantOfIntegration(value, part.vars)) return { cls: 'bad', html: esc(part.noPlusC ?? NO_PLUS_C) };
       return { cls: 'bad', html: esc(err.message) };
     }
     const s = api.slice?.();
@@ -746,7 +750,7 @@ export function createPractice(api, bank) {
     const label = prose(partLabel(part, r, cur.tpl.parts.length));
     const review = cur.mode === 'review';
     const graded = !res ? '' : res.empty ? (review ? 'No answer given.' : 'Answer this part.') : res.correct ? '' : res.feedback || (review || cur.finished ? 'Incorrect.' : 'Not yet — try again.');
-    const fb = graded === NO_PLUS_C ? '' : graded;
+    const fb = graded === (part.noPlusC ?? NO_PLUS_C) ? '' : graded;
     const mark = !res || res.empty ? '' : res.correct ? '✓' : '✗';
     const labSlot = `<div class="pb-labval" data-lab-part="${esc(part.id)}"></div>`;
 
@@ -755,7 +759,7 @@ export function createPractice(api, bank) {
       const val = cur.inputs[part.id] ?? '';
       const held = sym ? null : pendingSymbol(cur, i);
       const help = sym
-        ? `<div class="pb-symhelp">Tap to insert, or type — <code>λ</code> and <code>lam</code> both work. <code>/</code> makes a fraction.</div>`
+        ? `<div class="pb-symhelp">${bank.symbolHelp || 'Tap to insert, or type — <code>λ</code> and <code>lam</code> both work. <code>/</code> makes a fraction.'}</div>`
         : '';
       const palette = sym ? paletteHTML(part, i) : locked ? '' : loop.numPadHTML(i, held);
       const preview = sym ? `<div class="pb-preview" data-preview="${i}">${previewHTML(part, val)}</div>` : '';

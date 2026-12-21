@@ -21,21 +21,24 @@
  *  11. no broken wording: unit or zero coefficients ("1y", "0s"), a power of one ("t^1"), doubled
  *      signs, or an answer box called only "requested value"
  *  12. a third of each unit conceptual (the standard asks 25%), and 60% of the bank varied by structure
+ *  13. a derivation problem in every chapter. It asks for two or more formulas in order. Each formula has
+ *      a value from second(), found by another route, and a trap for a wrong formula. Every symbol in it
+ *      changes between versions (g apart), so no slip hides behind a fixed number. The solution writes the formula
+ *      out, and every symbolic step of the solution holds at the version's numbers
+ *  14. in every unit, at least one derivation with an argument to write out and compare with a rubric
  */
-import { dimEqual, formatDim, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { LAB_META, EXAMS } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { CHAPTERS, sequenceRank, stageOf } from '../src/problems/sequence.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemsForExam } from '../src/problems/index.js';
 import {
   build,
-  dimensionOf,
   evalSymbolic,
+  exprToTex,
   expected,
   grade,
   gradeSymbolic,
   instance,
-  parseExpr,
   parseNumber,
   render,
   withinTol,
@@ -44,6 +47,7 @@ import { createProgress, memoryStorage, pickSet, INTERVAL_DAYS } from '../src/pr
 import { applyProblem, headlessCtx } from '../src/problems/simbridge.js';
 import { PRINCIPLES, PRINCIPLE_TAGS } from '../src/problems/principles.js';
 import { mathProse } from '../src/ui/shared.js';
+import { algebra, chains, texValue } from './tex-arith.mjs';
 
 const args = process.argv.slice(2);
 const opt = (name, dflt) => {
@@ -94,7 +98,7 @@ function checkFinish(tpl, inst, label) {
 const BROKEN = [
   [/(^|[^\d.^\w])1(?:[xytsI](?![a-z\d])| [xyt](?![a-z\d])|\\?(?:cos|sin|exp)|e\^| (?:cos|sin|exp)\()/, 'a coefficient of 1 is printed'],
   [/(^|[^\d.^\w])0(?:[xyts](?![a-z\d])|\\?(?:cos|sin|exp)|e\^| (?:cos|sin|exp)\()/, 'a zero term is printed'],
-  [/(?<!\\int_\S*)\^\{?1\}?(?![\d./])/, 'a power of 1 is printed'],
+  [/(?<!\\int_\S*)\^(?:\{1\}|1(?![\d./]))/, 'a power of 1 is printed'],
   [/[+−-]\s*[+−-]/, 'two signs in a row'],
 ];
 const VAGUE = /^(requested\b.*|inferred parameter|state|total state|value|conclusion|constant quantity)$/i;
@@ -119,14 +123,6 @@ function checkAnswers(tpl, inst, label) {
       const a = evalSymbolic(p, inst.$);
       const b = p.get(inst.$);
       if (!(Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)))) err(tpl.id, `${label} symbolic ${p.id}: key gives ${a}, get() gives ${b}`);
-      if (p.unit && p.units) {
-        try {
-          const got = dimensionOf(parseExpr(p.expr, p.vars, p.alias), p.units);
-          if (!dimEqual(got, parseUnit(p.unit))) err(tpl.id, `symbolic ${p.id}: the key is in ${formatDim(got)}, but the part says ${p.unit}`);
-        } catch (e) {
-          err(tpl.id, `symbolic ${p.id}: units — ${e.message}`);
-        }
-      }
     }
   }
 }
@@ -144,19 +140,48 @@ function checkSecond(tpl, inst, label) {
     return;
   }
   for (const part of tpl.parts) {
-    if (part.kind === 'symbolic') continue;
+    if (part.kind === 'self' || (part.kind === 'symbolic' && tpl.kind !== 'derivation')) continue;
     if (!(part.id in got)) {
       err(tpl.id, `${label} second() has no ${part.id}`);
       continue;
     }
     secondChecks++;
     const want = expected(part, inst.$);
-    if (part.kind === 'choice') {
+    if (part.kind === 'symbolic') {
+      const value = part.get(inst.$);
+      if (!(Math.abs(got[part.id] - value) <= 1e-4 * Math.abs(value) + 1e-9)) err(tpl.id, `${label} second ${part.id}: ${got[part.id]} vs ${value}`);
+    } else if (part.kind === 'choice') {
       if (got[part.id] !== want) err(tpl.id, `${label} second ${part.id}: ${got[part.id]} vs ${want}`);
     } else if (!Number.isFinite(got[part.id]) || Math.abs(got[part.id] - want) > 1e-4 * Math.max(1, Math.abs(want))) {
       err(tpl.id, `${label} second ${part.id}: ${got[part.id]} vs ${want}`);
     }
   }
+}
+
+/** The version's symbols as TeX prints them, with their values, for reading the formulas in a solution. */
+const texSymbols = (tpl, $) => Object.fromEntries(tpl.parts.filter((p) => p.kind === 'symbolic').flatMap((p) => p.vars).map((v) => [exprToTex(v, [v]).replace(/_\{(\w)\}/g, '_$1'), $[v]]));
+
+/** The solution writes out every formula it asked for, and its symbolic steps hold. */
+function checkFormulas(tpl, inst, label) {
+  const values = texSymbols(tpl, inst.$);
+  const math = render(inst).steps.flatMap((s) => [...s.matchAll(/\$([^$]+)\$/g)].map((m) => m[1]));
+  for (const tex of math) for (const w of algebra(tex, values).wrong) err(tpl.id, `${label} solution: ${w}`);
+  const written = math.flatMap(chains).flat().filter((side) => texValue(side.tex) === null).map((side) => texValue(side.tex, values)).filter((v) => v !== null);
+  for (const p of tpl.parts.filter((q) => q.kind === 'symbolic')) {
+    const want = p.get(inst.$);
+    if (!written.some((v) => Math.abs(v - want) <= 1e-9 * Math.max(1, Math.abs(want)))) err(tpl.id, `${label}: no step of the solution writes out ${p.id} = ${exprToTex(expected(p, inst.$), p.vars, p.alias)}`);
+  }
+}
+
+/** A derivation asks for a chain of formulas, and knows a wrong turn for each one. */
+function checkDerivation(tpl) {
+  const formulas = tpl.parts.filter((p) => p.kind === 'symbolic');
+  if (formulas.length < 2) err(tpl.id, `${formulas.length} formula part(s); a derivation asks for at least 2`);
+  for (const p of formulas) if (!p.traps?.length) err(tpl.id, `formula ${p.id} has no trap`);
+  for (const p of tpl.parts) if (!p.label) err(tpl.id, `part ${p.id} has no label`);
+  for (const p of tpl.parts.filter((q) => q.kind === 'self')) if (!p.rubric) err(tpl.id, `the written part ${p.id} has no rubric`);
+  const drawn = Array.from({ length: 12 }, (_, i) => instance(tpl, i + 1).$);
+  for (const v of new Set(formulas.flatMap((p) => p.vars))) if (v !== 'g' && new Set(drawn.map(($) => $[v])).size < 2) err(tpl.id, `the symbol ${v} has the same value in every version`);
 }
 
 async function checkSim(tpl, inst, label) {
@@ -239,6 +264,8 @@ for (const tpl of PROBLEMS) {
     if (n < 2) err(tpl.id, `${n} trap(s) on its numeric parts; want at least 2`);
   }
 
+  if (tpl.kind === 'derivation') checkDerivation(tpl);
+
   for (const c of tpl.cases) {
     let inst;
     try {
@@ -282,6 +309,7 @@ for (const tpl of PROBLEMS) {
     }
     checkAnswers(tpl, inst, `seed ${seed}`);
     checkFinish(tpl, inst, `seed ${seed}`);
+    checkFormulas(tpl, inst, `seed ${seed}`);
     checkWording(tpl, inst);
     checkWhy(tpl, inst);
     checkTraps(tpl, inst);
@@ -292,8 +320,19 @@ for (const tpl of PROBLEMS) {
     }
     if (seed <= 3) {
       for (const p of tpl.parts.filter((q) => q.kind === 'symbolic')) {
-        if (!gradeSymbolic(p, p.expr).correct) err(tpl.id, `grader rejects its own key for ${p.id}`);
-        if (gradeSymbolic(p, `(${p.expr})*1.1`).correct) err(tpl.id, `grader accepts a wrong answer for ${p.id}`);
+        const key = expected(p, inst.$);
+        if (!gradeSymbolic(p, key, inst.$).correct) err(tpl.id, `grader rejects its own key for ${p.id}`);
+        if (gradeSymbolic(p, `(${key})*1.1`, inst.$).correct) err(tpl.id, `grader accepts a wrong answer for ${p.id}`);
+        for (const [trap, msg] of p.traps || []) {
+          let r;
+          try {
+            r = gradeSymbolic(p, typeof trap === 'function' ? trap(inst.$) : trap, inst.$);
+          } catch (e) {
+            err(tpl.id, `trap "${msg}" of ${p.id}: ${e.message}`);
+            continue;
+          }
+          if (r.correct || r.feedback !== msg) err(tpl.id, `the trap "${msg}" of ${p.id} gives ${r.correct ? 'a right answer' : `"${r.feedback}"`}`);
+        }
       }
     }
     checkSecond(tpl, inst, `seed ${seed}`);
@@ -314,6 +353,7 @@ if (!ONLY) {
     const tpls = problemsForExam(exam.id);
     if(!tpls.length && !exam.labs.length)continue; // Planned units are measured as empty, not asserted built.
     const share = tpls.filter(conceptual).length / Math.max(1, tpls.length);
+    if (!tpls.some((t) => t.kind === 'derivation' && t.parts.some((p) => p.kind === 'self'))) err(exam.id, 'no derivation asks for a written argument');
     if (share < 0.25) err(exam.id, `${Math.round(share * 100)}% conceptual; the standard asks at least 25%`);
   }
   const varied = PROBLEMS.filter(structural).length / PROBLEMS.length;
@@ -367,6 +407,7 @@ if (!ONLY) {
     const ids = c.stages.flatMap(([, list]) => list);
     if (!c.title) err(`chapter ${c.ch}`, 'no title');
     if (ids.length < 3 || ids.length > 8) err(`chapter ${c.ch}`, `${ids.length} problems; want 3 to 8`);
+    if (!ids.some((id) => PROBLEMS.find((t) => t.id === id)?.kind === 'derivation')) err(`chapter ${c.ch}`, 'no derivation problem');
     for (const [name, list] of c.stages) if (!name || !list.length) err(`chapter ${c.ch}`, `stage "${name}" is empty or has no name`);
     for (const id of ids) {
       const t = PROBLEMS.find((x) => x.id === id);
@@ -389,6 +430,8 @@ if (!ONLY) {
     if (!tags.length) err(t.id, 'no principle tags');
     if (tags.length > 3 || new Set(tags).size !== tags.length) err(t.id, 'want one primary and at most two different secondary principles');
     if (t.principles !== PRINCIPLE_TAGS[t.id]) err(t.id, 'principle tags are not on the template');
+    // The worked example for a new chapter prints the formula, which is the same at any numbers.
+    if (t.parts.some((p) => p.kind === 'symbolic') && t.guided !== false) err(t.id, 'asks for a formula, so it needs guided: false');
   }
   for (const id of Object.keys(PRINCIPLE_TAGS)) if (!seen.has(id)) err(id, 'principle tags name a problem that does not exist');
   const tagged = Object.values(PRINCIPLE_TAGS);

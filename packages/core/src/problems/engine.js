@@ -833,6 +833,27 @@ export function createEngine(options = {}) {
     return { ok: false, text: units.formatDim(got), want: part.unit };
   }
 
+  /** True when two formulas agree at every one of the points, to 1e-6 of their typical size. */
+  function sameFormula(want, got, scopes) {
+    const a = scopes.map(want);
+    const typical = Math.sqrt(a.reduce((sum, x) => sum + (Number.isFinite(x) ? x * x : 0), 0) / scopes.length);
+    return scopes.every((sc, n) => Math.abs(a[n] - got(sc)) <= 1e-6 * Math.max(Math.abs(a[n]), typical));
+  }
+
+  /** The message of the first trap formula the wrong answer equals, or ''. */
+  function symbolicTrap(part, got, scopes, $) {
+    for (const [trap, msg] of part.traps || []) {
+      const f = compile(typeof trap === 'function' ? trap($) : trap, part.vars, part.alias);
+      if (sameFormula(f, got, scopes)) return typeof msg === 'function' ? msg($) : msg;
+    }
+    return '';
+  }
+
+  /**
+   * Compare a typed formula with the key at eight seeded points. Each symbol is drawn from 0.3 to 3,
+   * or from `part.sample[name]` when the formula is real only over part of that range. `part.traps`
+   * is a list of [wrong formula, message].
+   */
   function gradeSymbolic(part, input, $) {
     let want;
     let got;
@@ -847,13 +868,18 @@ export function createEngine(options = {}) {
       got = compile(input, part.vars, part.alias);
     } catch (e) {
       if (constantOfIntegration(input, part.vars)) {
-        return { correct: false, feedback: NO_PLUS_C };
+        return { correct: false, feedback: part.noPlusC ?? NO_PLUS_C };
       }
       return { correct: false, feedback: e.message };
     }
     const r = rng(12345);
     const scopes = [];
-    for (let n = 0; n < 8; n++) scopes.push(Object.fromEntries(part.vars.map((v) => [v, 0.3 + 2.7 * r()])));
+    for (let n = 0; n < 8; n++) {
+      scopes.push(Object.fromEntries(part.vars.map((v) => {
+        const [lo, hi] = part.sample?.[v] ?? [0.3, 3];
+        return [v, lo + (hi - lo) * r()];
+      })));
+    }
     let sum = 0;
     const wants = [];
     for (const sc of scopes) {
@@ -877,7 +903,7 @@ export function createEngine(options = {}) {
       }
       if (!Number.isFinite(b)) return { correct: false, feedback: 'Expression is undefined for some values.' };
       const tol = 1e-6 * Math.max(Math.abs(a), typical);
-      if (Math.abs(a - b) > tol) return { correct: false, feedback: '' };
+      if (Math.abs(a - b) > tol) return { correct: false, feedback: symbolicTrap(part, got, scopes, $) };
     }
     return { correct: true, feedback: '' };
   }

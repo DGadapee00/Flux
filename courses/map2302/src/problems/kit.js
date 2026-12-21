@@ -30,17 +30,26 @@ export const mc = (id, options, correct, o = {}) => ({
   label: o.label ?? null,
 });
 
+/**
+ * A formula answer. `vars` lists the symbols it may use, as names or as the keys of an object. `expr` is the key, or a function of the
+ * version. `get` gives its value for the version's numbers. `traps` is a list of
+ * [wrong formula, message]. `sample` narrows a symbol's range when the formula needs it to be real.
+ */
 export const sym = (id, expr, vars, get, o = {}) => ({
   id,
   kind: 'symbolic',
   expr,
-  vars: Object.keys(vars),
-  units: vars,
-  unit: o.unit ?? null,
+  vars: Array.isArray(vars) ? vars : Object.keys(vars),
   get,
   alias: o.alias ?? {},
   label: o.label ?? null,
+  noPlusC: o.noPlusC ?? 'The starting value fixes the constant. Write the formula with no C in it.',
+  ...(o.traps ? { traps: o.traps } : {}),
+  ...(o.sample ? { sample: o.sample } : {}),
 });
+
+/** An argument the student writes on paper and compares with a rubric. */
+export const self = (id, label, rubric) => ({ id, kind: 'self', label, rubric });
 
 export function problem(spec) {
   return {

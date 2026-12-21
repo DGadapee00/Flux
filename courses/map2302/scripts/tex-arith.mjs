@@ -1,19 +1,34 @@
 /**
  * Recomputes the arithmetic printed in the notes.
- * texValue reads one TeX expression as a number, or null when it holds a symbol.
+ * texValue reads one TeX expression as a number, or null when it holds a symbol without a value.
  * arithmetic compares the numeric sides of every = and ≈ chain in a formula.
+ * algebra compares the sides that hold symbols, at given values of those symbols.
  */
 const FN = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, arctan: Math.atan, ln: Math.log, exp: Math.exp };
 const SPACE = /\\(?:left|right|[bB]igg?[lr]?|displaystyle)(?![A-Za-z])|\\[,;:! ]|~|\{,\}/g;
 const CLOSE = { '(': ')', '[': ']' };
 
-const clean = (tex) => tex.replace(/\\(?:text|mathrm)\{[^{}]*\}/g, ' ').replace(SPACE, ' ');
+const clean = (tex) => tex.replace(/\\(?:text|mathrm)\{[^{}]*\}/g, ' ').replace(SPACE, ' ').replace(/_\{(\w)\}/g, '_$1');
 
 class Symbolic extends Error {}
 
-/** A recursive-descent reader over the characters of a formula. It throws at the first symbol. */
+/**
+ * A recursive-descent reader over the characters of a formula. `values` gives symbols their numbers,
+ * keyed as TeX prints them: k, y_0, \omega. It throws at the first symbol without one.
+ */
 class Reader {
-  constructor(tex) { this.s = tex; this.i = 0; }
+  constructor(tex, values = {}) {
+    this.s = tex;
+    this.i = 0;
+    this.values = values;
+    this.names = Object.keys(values).sort((a, b) => b.length - a.length);
+  }
+  /** The symbol that starts here, when it has a value. y is not read out of y_0, nor \in out of \infty. */
+  symbol() {
+    this.peek();
+    const rest = this.s.slice(this.i);
+    return this.names.find((n) => rest.startsWith(n) && !/^_/.test(rest.slice(n.length)) && !(/[A-Za-z]$/.test(n) && n[0] === '\\' && /^[A-Za-z]/.test(rest.slice(n.length)))) ?? '';
+  }
   peek() { while (/\s/.test(this.s[this.i] ?? '')) this.i++; return this.s[this.i] ?? ''; }
   take(ch) { if (this.peek() !== ch) throw new Symbolic(ch); this.i++; }
   command() { return this.peek() === '\\' ? this.s.slice(this.i).match(/^\\([A-Za-z]+)/)?.[1] ?? '?' : ''; }
@@ -51,12 +66,14 @@ class Reader {
     const c = this.peek();
     if (c === '{') { this.i++; const v = this.sum(); this.take('}'); return v; }
     if (/\d/.test(c)) { this.i++; return Number(c); }
-    if (c === '\\') return this.atom();
+    if (c === '\\' || this.symbol()) return this.atom();
     throw new Symbolic(c);
   }
 
   atom() {
     const c = this.peek();
+    const name = this.symbol();
+    if (name) { this.i += name.length; return this.values[name]; }
     const number = this.s.slice(this.i).match(/^\d+(?:\.\d+)?/);
     if (number) { this.i += number[0].length; return Number(number[0]); }
     if (CLOSE[c]) { this.i++; const v = this.sum(); this.take(CLOSE[c]); return v; }
@@ -79,14 +96,14 @@ class Reader {
     else {
       // Without brackets the argument is the run of numbers, roots, fractions and π that follows.
       x = this.atom();
-      while (/\d/.test(this.peek()) || /^([dt]?frac|sqrt|pi)$/.test(this.command())) x *= this.atom();
+      while (/\d/.test(this.peek()) || this.symbol() || /^([dt]?frac|sqrt|pi)$/.test(this.command())) x *= this.atom();
     }
     return FN[cmd](x) ** exponent;
   }
 }
 
-export function texValue(tex) {
-  const r = new Reader(clean(tex));
+export function texValue(tex, values) {
+  const r = new Reader(clean(tex), values);
   try {
     const v = r.sum();
     return r.peek() === '' && Number.isFinite(v) ? v : null;
@@ -154,6 +171,28 @@ export function arithmetic(tex) {
       }
       prev = { tex: side.tex, value };
       rel = '';
+    }
+  }
+  return { compared, wrong };
+}
+
+/**
+ * Every pair of neighbouring sides that both hold symbols, compared at the symbols' values. A bare
+ * symbol is a name for the quantity, such as u in u = f(t), so it is not compared.
+ */
+export function algebra(tex, values) {
+  const wrong = [];
+  let compared = 0;
+  for (const chain of chains(tex)) {
+    let prev = null;
+    for (const side of chain) {
+      const value = texValue(side.tex, values);
+      if (value === null || texValue(side.tex) !== null || side.tex.trim() in values) continue;
+      if (prev && side.rel === '=') {
+        compared++;
+        if (Math.abs(value - prev.value) > 1e-9 * Math.max(1, Math.abs(value))) wrong.push(`${prev.tex.trim()} = ${side.tex.trim()} does not hold: ${prev.value} against ${value}`);
+      }
+      prev = { tex: side.tex, value };
     }
   }
   return { compared, wrong };

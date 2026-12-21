@@ -262,6 +262,12 @@
   font-size: var(--fs-ui, 13px);
 }
 
+/* A long section title wraps instead of pushing the panel sideways. */
+.linkish.pb-notes {
+  white-space: normal;
+  text-align: left;
+}
+
 .pb-labbtn {
   margin-left: auto;
   font-size: var(--fs-meta, 11.5px);

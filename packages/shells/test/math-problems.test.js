@@ -101,3 +101,34 @@ test('the notes send a reader to one chapter of a unit, past any filter or open 
   assert.ok(panel.querySelector('[data-ch="2"]'));
   assert.equal(panel.querySelector('[data-ch="1"]'), null);
 });
+
+/** The fixture's formula problem, open, with the panel options and the formula part changed as asked. */
+function formula(bankExtra = {}, partExtra = {}) {
+  const was = fullBank();
+  const swap = (p) => (p?.id === 'f.1.formula' ? { ...p, parts: p.parts.map((x) => (x.kind === 'symbolic' ? { ...x, ...partExtra } : x)) } : p);
+  const { practice, panel } = course({ PROBLEMS: was.PROBLEMS.map(swap), problemsForExam: (id) => was.problemsForExam(id).map(swap), problemById: (id) => swap(was.problemById(id)), ...bankExtra });
+  practice.open();
+  panel.querySelector('[data-open="f.1.formula"]').click();
+  return panel;
+}
+
+test('a course can add function keys and its own help line to the formula box', () => {
+  const panel = formula({ paletteFns: [['e^', 'e^()'], ['sin', 'sin()']], symbolHelp: 'Type w for omega.' });
+  const keys = panel.querySelectorAll('.pb-key.fn');
+  assert.deepEqual(keys.map((k) => [k.textContent, k.dataset.ins, k.dataset.back]), [['e^', 'e^()', '1'], ['sin', 'sin()', '1']]);
+  assert.equal(panel.querySelector('.pb-symhelp').textContent, 'Type w for omega.');
+});
+
+test('a course that adds neither keeps the formula box it had', () => {
+  const panel = formula();
+  assert.equal(panel.querySelectorAll('.pb-key.fn').length, 0);
+  assert.match(panel.querySelector('.pb-symhelp').textContent, /Tap to insert/);
+});
+
+test('a typed +C gets the words the part gives it', () => {
+  const panel = formula({}, { noPlusC: 'No constant here.' });
+  const box = panel.querySelector('[data-input="0"]');
+  box.value = 'a*t+C';
+  panel.dispatchEvent({ type: 'input', target: box });
+  assert.equal(panel.querySelector('[data-parse="0"]').textContent, 'No constant here.');
+});

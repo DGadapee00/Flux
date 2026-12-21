@@ -16,6 +16,9 @@
  * numeric and derivation problems take part: a worked example of a multiple-choice question with
  * other numbers would all but give its answer away. A template with no `kind` counts as numeric
  * when it has a numeric or symbolic part.
+ *
+ * A template with `guided: false` gets no help either. Set it where the answer is a formula: the
+ * formula is the same at any numbers, so the worked example would give it away.
  */
 
 const GUIDED_KINDS = new Set(['numeric', 'derivation']);
@@ -46,7 +49,7 @@ export function createFading({ instance, render }) {
 
   /** What help this attempt gets. `again` marks "same problem, new numbers" right after its solution. */
   function guidanceFor(tpl, progress, { templates, seed, steps, again = false }) {
-    if (again || !guidedKind(tpl) || !steps) return null;
+    if (again || tpl.guided === false || !guidedKind(tpl) || !steps) return null;
     if (solvedRight(progress.get(tpl.id))) return null;
     const skill = chapterSkill(templates, progress, tpl.ch);
     if (skill === 0) {

@@ -211,3 +211,30 @@ test('a trap names its mistake, and a part with traps still hears about sign, po
   assert.equal(grade(part, $, '12').feedback, 'Off by a factor of 2.');
   assert.equal(grade(part, $, '7.5').feedback, '');
 });
+
+test('a wrong formula that matches a trap hears about that mistake', () => {
+  const { grade } = createEngine();
+  const part = {
+    id: 'y', kind: 'symbolic', vars: ['k', 't'], expr: 'exp(-k*t)',
+    traps: [['exp(k*t)', 'That grows.'], [($) => ($.half ? 'exp(-k*t/2)' : '1-k*t'), 'That is another curve.']],
+  };
+  assert.equal(grade(part, {}, 'exp(-t*k)').correct, true);
+  assert.equal(grade(part, {}, '1/exp(-k*t)').feedback, 'That grows.', 'the trap is matched as a formula, not as text');
+  assert.equal(grade(part, { half: true }, 'exp(-k*t/2)').feedback, 'That is another curve.', 'a trap may depend on the version');
+  assert.equal(grade(part, {}, 'k+t').feedback, '');
+});
+
+test('a part can say which values its symbols take while a formula is compared', () => {
+  const { gradeSymbolic } = createEngine();
+  const part = { kind: 'symbolic', vars: ['k', 'p'], expr: 'sqrt(k-p^2)', sample: { k: [10, 12] } };
+  assert.equal(gradeSymbolic({ ...part, sample: undefined }, 'sqrt(k-p^2)').correct, false, 'over 0.3 to 3 the root is not real');
+  assert.equal(gradeSymbolic(part, 'sqrt(k-p*p)').correct, true);
+  assert.equal(gradeSymbolic(part, 'sqrt(k+p^2)').correct, false);
+});
+
+test('a part can word its own answer to a typed +C', () => {
+  const { gradeSymbolic } = createEngine();
+  const part = { kind: 'symbolic', vars: ['x'], expr: 'x^2' };
+  assert.equal(gradeSymbolic(part, 'x^2+C').feedback, NO_PLUS_C);
+  assert.equal(gradeSymbolic({ ...part, noPlusC: 'The start value fixes C.' }, 'x^2+C').feedback, 'The start value fixes C.');
+});

@@ -8,7 +8,7 @@ export default {
  {id:'s4',n:4,title:'Euler steps and their limits',lab:'euler',ch:['1.2'],topics:['euler']},
  {id:'s5',n:5,title:'The integrating factor',lab:'slope-field',ch:['1.3'],topics:['integrating-factor']},
  {id:'s6',n:6,title:'Complex arithmetic and exponentials',lab:'first-order-response',ch:['1.4'],topics:['complex-response'],problems:['u1.complex-power']},
- {id:'s7',n:7,title:'Sinusoids, gain and phase',lab:'first-order-response',ch:['1.4'],topics:['complex-response'],problems:['u1.sinusoid','u1.gain','u1.phase-transient']},
+ {id:'s7',n:7,title:'Sinusoids, gain and phase',lab:'first-order-response',ch:['1.4'],topics:['complex-response'],problems:['u1.derive-gain','u1.sinusoid','u1.gain','u1.phase-transient']},
  {id:'s8',n:8,title:'Autonomous equations and stability',lab:'phase-line',ch:['1.5'],topics:['phase-line']},
  {id:'s9',n:9,title:'A cooling coffee server',lab:'coffee',ch:['1.5'],topics:['separation'],problems:['u1.cooling-temperature','u1.cooling-time','u1.cooling-fit','u1.cooling-model']},
  {id:'s10',n:10,title:'Linear versus nonlinear',lab:'slope-field',ch:['1.3'],topics:['integrating-factor'],problems:['u1.linear-superposition','u1.classify']},

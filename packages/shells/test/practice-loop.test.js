@@ -47,6 +47,16 @@ test('fading: an example first, then fewer worked steps, then none', () => {
   assert.equal(fading.guidanceFor(byId('f.1.which'), makeProgress(), { templates: PROBLEMS, seed: 5, steps: 2 }), null, 'never for a choice problem');
 });
 
+test('fading: a template with guided: false gets no example, and solving it still counts', () => {
+  const fading = createFading(engine);
+  const cold = { ...byId('f.1.formula'), guided: false };
+  const list = PROBLEMS.map((p) => (p.id === cold.id ? cold : p));
+  const progress = makeProgress();
+  assert.equal(fading.guidanceFor(cold, progress, { templates: list, seed: 5, steps: 3 }), null, 'its example would hold the formula it asks for');
+  progress.record(cold.id, { correct: true, clean: true });
+  assert.equal(fading.guidanceFor(byId('f.1.force'), progress, { templates: list, seed: 5, steps: 3 }).level, 'faded');
+});
+
 test('coaching: hints continue the ladder, and each wrong option gets its why', () => {
   const t = byId('f.1.which');
   assert.equal(t.hints.length, 3);

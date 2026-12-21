@@ -5,7 +5,7 @@ export default {exam:'u2',title:'Second-order linear equations',chapters:'2.1–
 {id:'s4',n:4,title:'Gain and phase lag',lab:'resonance',ch:['2.4'],topics:['frequency-response'],problems:['u2.damped-gain','u2.signed-harmonic']},
 {id:'s5',n:5,title:'Undetermined coefficients',lab:'resonance',ch:['2.3'],topics:['undetermined'],problems:['u2.polynomial','u2.guess-sine']},
 {id:'s6',n:6,title:'Linear operators and time invariance',lab:'resonance',ch:['2.3'],topics:['exponential-response']},
-{id:'s7',n:7,title:'Pure and practical resonance',lab:'resonance',ch:['2.4'],topics:['frequency-response'],problems:['u2.peak-frequency','u2.beats','u2.resonance-kind','u2.three-frequencies']},
+{id:'s7',n:7,title:'Pure and practical resonance',lab:'resonance',ch:['2.4'],topics:['frequency-response'],problems:['u2.derive-peak','u2.peak-frequency','u2.beats','u2.resonance-kind','u2.three-frequencies']},
 {id:'s8',n:8,title:'A car suspension',lab:'suspension',ch:['2.5'],topics:['vibrations'],problems:['u2.real-spring','u2.base-input']},
 {id:'s9',n:9,title:'The series RLC circuit',lab:'rlc',ch:['2.5'],topics:['rlc']},
 {id:'s11',n:10,title:'Variation of parameters',lab:'variation',ch:['2.6'],topics:['variation-parameters']},

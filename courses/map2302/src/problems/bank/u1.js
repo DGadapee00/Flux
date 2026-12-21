@@ -28,7 +28,7 @@ export default [
  vars:{a:range(1,4,1),y0:range(1,3,1),t:range(.5,1.5,.25)},
  text:(T,$)=>`A dimensionless response begins at y(0)=${T.y0}. Its derivative is ${lin([$.a,'t²'])}. Write y(t) as a formula in y0=y(0), a and t, where a is the coefficient of t². Then find y(${T.t}).`,
  parts:[sym('formula','y0+a*t^3/3',{y0:'',a:'',t:''},$=>$.y0+$.a*$.t**3/3,{label:'y(t) as a formula'}),part('y',$=>$.y0+$.a*$.t**3/3,'y at the requested point',[[ $=>$.a*$.t**3/3,'Lost initial value: add y₀ after integrating.'],[$=>$.y0+$.a*$.t**3,'Missing antiderivative divisor: ∫t²dt=t³/3.']])],
- hints: COACHING['u1.accumulate'].hints,steps:($,f)=>[String.raw`Integration gives $y=a t^3/3+C$. At zero, $C=y_0$.`,String.raw`Here $a=${f($.a)}$ and $a t^3/3=${f($.a*$.t**3/3)}$, so $y(${f($.t)})=${f($.y0)}+${f($.a*$.t**3/3)}=${f($.y0+$.a*$.t**3/3)}$.`],
+ hints: COACHING['u1.accumulate'].hints,steps:($,f)=>[String.raw`Integration gives $y=a t^3/3+C$. At zero, $C=y_0$. So $y=y_0+a t^3/3$.`,String.raw`Here $a=${f($.a)}$ and $a t^3/3=${f($.a*$.t**3/3)}$, so $y(${f($.t)})=${f($.y0)}+${f($.a*$.t**3/3)}=${f($.y0+$.a*$.t**3/3)}$.`],
  second:$=>({y:integrate(t=>$.a*t*t,0,$.y0,$.t).end}),sim:{scenario:'polynomial',setup(s,$){Object.assign(s,{a:$.a,t:$.t,probe:{x:0,y:$.y0,z:0}});},read:c=>({y:c.y})},
  cases:[sourceCase(L('1.1.1'),{a:3,y0:0,t:1},{y:1})]}),
  nc({id:'u1.integral',title:'A solution need not have an elementary antiderivative',topics:['integral-solutions'],lab:'slope-field',

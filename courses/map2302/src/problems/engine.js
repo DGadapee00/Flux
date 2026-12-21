@@ -4,6 +4,7 @@
  */
 import { createEngine } from '@flux/core';
 import { G, G_FT } from '@flux/subjects/mechanics/constants.js';
+import { GLYPHS, GREEK, TEX } from './palette.js';
 import {
   CONST_DIMS,
   ZERO,
@@ -17,8 +18,10 @@ import {
 } from '@flux/subjects/mechanics/units.js';
 
 const engine = createEngine({
-  consts: { pi: Math.PI, g: G, gft: G_FT },
-  greek: { 'π': 'pi', 'θ': 'th', 'ρ': 'rho' },
+  consts: { pi: Math.PI, e: Math.E, g: G, gft: G_FT },
+  greek: GREEK,
+  glyph: GLYPHS,
+  texSym: TEX,
   units: { ZERO, CONST_DIMS, parseUnit, formatDim, dimEqual, isDimensionless, dimMul, dimDiv, dimScale },
   prose: 'none',
   steps: 'sig',

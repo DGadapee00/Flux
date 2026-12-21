@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { arithmetic, texValue } from './tex-arith.mjs';
+import { algebra, arithmetic, texValue } from './tex-arith.mjs';
 
 const close = (tex, want) => assert.ok(Math.abs(texValue(tex) - want) < 1e-9, `${tex} read as ${texValue(tex)}, not ${want}`);
 
@@ -32,4 +32,24 @@ test('compares the sides of a chain', () => {
   assert.equal(arithmetic(String.raw`0.9^{20}\approx0.121577`).wrong.length, 0);
   assert.equal(arithmetic(String.raw`0.9^{20}\approx0.121677`).wrong.length, 1, 'a coarse input does not excuse a wrong result');
   assert.equal(arithmetic(String.raw`0.000106\approx0.02/188.496`).wrong.length, 0, 'the result may come first');
+});
+
+test('a formula with symbols has a value once each symbol has one', () => {
+  const at = { k: 2, t: 0.5, y_0: 3, '\\omega': 4, '\\omega_0': 5 };
+  const near = (tex, want) => assert.ok(Math.abs(texValue(tex, at) - want) < 1e-12, `${tex} gives ${texValue(tex, at)}`);
+  near(String.raw`y_0e^{-kt}`, 3 * Math.exp(-1));
+  near(String.raw`\dfrac{y_{0}}{1-ky_0t}`, -1.5);
+  near(String.raw`\sin\omega t`, Math.sin(2));
+  near(String.raw`\cos\omega_0t+\ln k`, Math.cos(2.5) + Math.log(2));
+  near(String.raw`k^t`, Math.SQRT2);
+  assert.equal(texValue(String.raw`y_1e^{-kt}`, at), null, 'a symbol without a value');
+  assert.equal(texValue('kt'), null, 'no values given');
+});
+
+test('algebra compares the sides that hold symbols and names the step that breaks', () => {
+  const at = { a: 2, b: 3 };
+  assert.deepEqual(algebra('(a+b)^2=a^2+2ab+b^2', at), { compared: 1, wrong: [] });
+  assert.equal(algebra('(a+b)^2=a^2+b^2', at).wrong.length, 1);
+  assert.deepEqual(algebra('ab=6.01', at), { compared: 0, wrong: [] }, 'a printed figure is arithmetic, not algebra');
+  assert.deepEqual(algebra('a=2b=6', at), { compared: 0, wrong: [] }, 'a bare symbol names the quantity, which may stand at another time');
 });
