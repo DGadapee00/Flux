@@ -11,9 +11,9 @@ import u1 from './setups/u1.js';
 import u2 from './setups/u2.js';
 export const SETUPS = {u1,u2,u3,u4};
 
-/** An example's tag as the notes write it, without "Worked example · ". */
+/** An example's title as the notes write it, without "Worked example · " and without its kind. */
 export function exampleTag(tagText) {
-  return tagText.replace(/^\s*Worked examples?\s*(·\s*)?/, '').trim();
+  return tagText.replace(/^\s*Worked examples?\s*(·\s*)?((Situation|Method)\s*·\s*)?/, '').trim();
 }
 
 /** Index of each tag's setup, or −1 when that example has no lab setup. */

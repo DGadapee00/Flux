@@ -6,7 +6,6 @@ const loaders = {
   'laplace-rules': () => import('./laplace-rules.js'),
   'higher-order': () => import('./higher-order.js'),
   'cauchy-euler': () => import('./cauchy-euler.js'),
-  variation: () => import('./variation.js'),
   'first-order-models': () => import('./first-order-models.js'),
   'exact-substitution': () => import('./exact-substitution.js'),
   'clock-pendulum': () => import('./clock-pendulum.js'),

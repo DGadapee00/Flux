@@ -50,6 +50,9 @@ const numbersIn = (html) => [
 /** A reading is printed when a number matches it within 1%, in its SI unit or in milli, micro or kilo. */
 const prints = (numbers, want) => want === 0 || numbers.some((n) => [1, 1e3, 1e6, 1e-3].some((k) => Math.abs(Math.abs(n) - Math.abs(want * k)) <= 0.01 * Math.abs(want * k)));
 
+/** Units rebuilt to the December 2026 lab and example rules (docs/superpowers/specs/2026-12-21-map2302-refactor-design.md). */
+const REBUILT = new Set(['u2']);
+
 let sections = 0;
 let examples = 0;
 let sums = 0;
@@ -113,6 +116,22 @@ for (const [key, set] of Object.entries(NOTES)) {
       sums += compared;
       for (const w of wrong) fail(name, `${who}: ${w}`);
     }
+  }
+
+  // A rebuilt unit says which examples are situations and which are bare methods for the exam.
+  if (REBUILT.has(key)) {
+    const kinds = { Situation: 0, Method: 0 };
+    for (const sec of html.matchAll(/<section class="topic" id="([^"]+)">([\s\S]*?)<\/section>/g)) {
+      const tags = [...sec[2].matchAll(EXAMPLE)].map((m) => text(m[1]));
+      const hits = matchExamples(set.exam, sec[1], tags);
+      tags.forEach((tag, i) => {
+        const kind = tag.match(/^Worked example · (Situation|Method) · /)?.[1];
+        if (!kind) fail(name, `example "${tag}": its tag says neither Situation nor Method`);
+        else kinds[kind]++;
+        if (kind === 'Situation' && hits[i] < 0) fail(name, `example "${tag}": a situation has to open in a lab`);
+      });
+    }
+    if (kinds.Situation < kinds.Method) fail(name, `${kinds.Situation} situations against ${kinds.Method} method examples: at least half have to be situations`);
   }
 
   for (const s of set.sections) {

@@ -16,7 +16,7 @@ export const EXAMS = [
     "title": "Second-order linear equations",
     "chapters": chapterSpan(2),
     "date": null,
-    "labs": ["oscillator","resonance","suspension","rlc","variation","cauchy-euler","higher-order"],
+    "labs": ["oscillator","resonance","suspension","rlc","cauchy-euler","higher-order"],
     "coming": []
   },
   {
@@ -42,7 +42,6 @@ export const LAB_META = {
   'laplace-rules': { id: 'laplace-rules', exam: 'u3', title: 'Transform rules' },
   'higher-order': { id: 'higher-order', exam: 'u2', title: 'Rail on ballast' },
   'cauchy-euler': { id: 'cauchy-euler', exam: 'u2', title: 'Pipe wall' },
-  variation: { id: 'variation', exam: 'u2', title: 'Variation of parameters' },
   'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Tanks, buildings and falls' },
   'exact-substitution': { id: 'exact-substitution', exam: 'u1', title: 'Exact and substitution' },
   'clock-pendulum': { id: 'clock-pendulum', exam: 'u4', title: 'Pendulum clock', app: true },
@@ -63,6 +62,8 @@ export const LAB_META = {
   'phase-line': { id: 'phase-line', exam: 'u1', title: 'Phase line' },
   euler: { id: 'euler', exam: 'u1', title: 'Euler steps' },
   'slope-field': { id: 'slope-field', exam: 'u1', title: 'Slope field' },};
+/** Labs that were retired, and the lab that took over the topic. Old links still open something. */
+export const RETIRED = { variation: 'resonance' };
 export { CHAPTER_TITLES };
 export function examById(id){return EXAMS.find(e=>e.id===id)||EXAMS[0];}
 export function examForLab(){return EXAMS[0];}

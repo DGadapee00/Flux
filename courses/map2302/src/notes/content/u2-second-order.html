@@ -12,16 +12,16 @@
 <p>First set forcing to zero. Try \(x=e^{rt}\). Both derivatives preserve the exponential, so substitution leaves \((mr^2+cr+k)e^{rt}=0\). The exponential never vanishes. Its coefficient, the characteristic polynomial, must therefore vanish.</p>
 <div class="box why"><span class="tag">Derivation · Independent modes</span><p>Distinct roots give \(e^{r_1t}\) and \(e^{r_2t}\). Their Wronskian is \((r_2-r_1)e^{(r_1+r_2)t}\), which is nonzero. Thus their coefficients can satisfy two independent initial data. At a repeated root, the two exponentials coincide. The difference quotient \([e^{(r+\epsilon)t}-e^{rt}]/\epsilon\) tends to \(te^{rt}\). This supplies the missing independent mode.</p></div>
 <p>Complex conjugate roots \(a\pm ib\) become real functions \(e^{at}\cos bt\) and \(e^{at}\sin bt\). The real part controls growth or decay; the imaginary part controls oscillation. Positive real parts give growth, even when the equation is linear. A passive mass–spring–damper has positive mass/stiffness and nonnegative damping, but an abstract linear equation need not satisfy those physical restrictions.</p>
-<div class="box ex"><span class="tag">Worked example · Two data select two weights</span>
-<p>Solve \(x''+4x=0\) with \(x(0)=1\) m and \(v(0)=2\) m/s. Find \(x\) and \(v\) at \(t=1\) s.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A mass pulled and pushed</span>
+<p>A 2 kg mass hangs on a spring of 50 N/m. You lift it 6 cm above rest and let go with an upward push of 0.4 m/s. Ignore damping. How far does it swing, and where is it after 0.3 s?</p>
 <ol>
-<li><b>Find the modes.</b> \(r^2+4=0\) gives \(r=\pm2i\). The real modes are \(\cos2t\) and \(\sin2t\).</li>
-<li><b>Write the family.</b> \(x=A\cos2t+B\sin2t\), so \(v=-2A\sin2t+2B\cos2t\).</li>
-<li><b>Apply both data.</b> \(x(0)=A=1\) and \(v(0)=2B=2\), so \(A=B=1\).</li>
-<li><b>Evaluate the position.</b> \(x(1)=\cos2+\sin2\approx0.493151\) m.</li>
-<li><b>Evaluate the velocity.</b> \(v(1)=-2\sin2+2\cos2\approx-2.65089\) m/s.</li>
+<li><b>Find the modes.</b> \(2r^2+50=0\) gives \(r=\pm5i\). The real modes are \(\cos5t\) and \(\sin5t\).</li>
+<li><b>Write the family.</b> \(x=A\cos5t+B\sin5t\), so \(v=-5A\sin5t+5B\cos5t\).</li>
+<li><b>Apply both data.</b> In centimetres, \(x(0)=A=6\). In centimetres per second, \(v(0)=5B=40\), so \(B=8\).</li>
+<li><b>Read the swing.</b> The two modes add to one cosine of height \(\sqrt{6^2+8^2}=10\) cm.</li>
+<li><b>Evaluate at 0.3 s.</b> \(5t=1.5\), so \(x=6\cos1.5+8\sin1.5\approx8.40438\) cm. Also \(v=-30\sin1.5+40\cos1.5\approx-27.0954\) cm/s.</li>
 </ol>
-<p>Check: there is no damping, so \(\frac12v^2+2x^2\) must stay constant. At the start it is \(\frac12(2)^2+2(1)^2=4\). At 1 s it is \(\frac12(-2.65089)^2+2(0.493151)^2\approx4.00000\). The value \(x(0)=1\) alone would fix \(A\) and leave \(B\) free.</p>
+<p>The mass goes 4 cm higher than where you let go, because of the push. Check with energy per kilogram: \(\frac12v^2+\frac12(25)x^2\) is \(\frac12(40)^2+\frac12(25)(6)^2=1250\) at the start and \(\frac12(27.0954)^2+\frac12(25)(8.40438)^2\approx1250\) at 0.3 s. The height of 6 cm alone would fix \(A\) and leave \(B\) free.</p>
 </div>
 <p>The same exponential idea works for higher constant-coefficient orders. Each characteristic root of multiplicity \(s\) contributes \(e^{rt},te^{rt},\ldots,t^{s-1}e^{rt}\). A real equation combines conjugate roots into real sine-cosine pairs. Its order counts independent initial data.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A repeated root does not leave only one arbitrary constant. Repeating the same exponential twice gives dependent functions, so use the t-multiplied mode.</p></div>
@@ -31,30 +31,30 @@
 <p class="lead-in">The roots say which shapes are possible. Damping decides which one you get: a ringing decay, a single return or a slow creep. The energy balance shows where the motion goes. Together they let you fit a damper from a recorded decay.</p>
 <p>For positive \(m,k\), define \(\omega_n=\sqrt{k/m}\), \(\alpha=c/(2m)\) and \(\zeta=\alpha/\omega_n\). Completing the square gives \((r+\alpha)^2=\alpha^2-\omega_n^2\). The discriminant separates three free-response structures.</p>
 <p>If \(0\le\zeta&lt;1\), the damped frequency is \(\omega_d=\sqrt{\omega_n^2-\alpha^2}\), and the response is a decaying sinusoid. If \(\zeta=1\), it is \((A+Bt)e^{-\alpha t}\). If \(\zeta&gt;1\), it contains two real decay rates. These are statements about the basis, not the signs of every possible trajectory.</p>
-<div class="box ex"><span class="tag">Worked example · Extra damping can leave more displacement</span>
-<p>A mass \(m=1\) kg on a spring \(k=4\) N/m is released at rest from \(x_0=1\) m. Compare \(x(1)\) for critical damping with \(x(1)\) for \(c=8\) N s/m.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The door that creeps shut</span>
+<p>A 20 kg sliding door is pulled shut by a spring of 80 N/m and slowed by a damper. It is let go 1 m open. Compare critical damping with a damper twice as strong. Which one shuts the door sooner?</p>
 <ol>
-<li><b>Find critical damping.</b> \(c=2\sqrt{mk}=2\sqrt4=4\) N s/m.</li>
-<li><b>Solve the critical case.</b> \(r^2+4r+4=0\) gives \(r=-2\) twice, so \(x=(A+Bt)e^{-2t}\). The data give \(A=1\) and \(B-2A=0\), so \(x=(1+2t)e^{-2t}\) and \(x(1)=3e^{-2}\approx0.406006\) m.</li>
-<li><b>Find the roots for \(c=8\).</b> \(r^2+8r+4=0\) gives \(r_1=-4+\sqrt{12}\approx-0.535898\) and \(r_2=-4-\sqrt{12}\approx-7.46410\).</li>
-<li><b>Fit the weights.</b> \(A+B=1\) and \(r_1A+r_2B=0\). So \(A=\frac{r_2}{r_2-r_1}=\frac{-7.46410}{-7.46410+0.535898}\approx1.07735\) and \(B=1-1.07735=-0.07735\).</li>
-<li><b>Evaluate.</b> \(x(1)=1.07735e^{-0.535898}-0.07735e^{-7.46410}\approx0.630360\) m.</li>
+<li><b>Find critical damping.</b> \(c=2\sqrt{mk}=2\sqrt{20(80)}=80\) N s/m. The stronger damper is 160 N s/m.</li>
+<li><b>Solve the critical case.</b> Divide by 20: \(r^2+4r+4=0\) gives \(r=-2\) twice, so \(x=(A+Bt)e^{-2t}\). The data give \(A=1\) and \(B-2A=0\), so \(x=(1+2t)e^{-2t}\).</li>
+<li><b>Find the roots for 160.</b> \(r^2+8r+4=0\) gives \(r_1=-4+\sqrt{12}\approx-0.535898\) and \(r_2=-4-\sqrt{12}\approx-7.46410\).</li>
+<li><b>Fit the weights.</b> \(A+B=1\) and \(r_1A+r_2B=0\). So \(A=\frac{-7.46410}{-7.46410+0.535898}\approx1.07735\) and \(B=1-1.07735=-0.07735\).</li>
+<li><b>Compare after 1 s.</b> The critical door is at \(3e^{-2}\approx0.406006\) m. The other is at \(1.07735e^{-0.535898}-0.07735e^{-7.46410}\approx0.630360\) m.</li>
+<li><b>Find when each is 1 cm from shut.</b> The critical door needs about 3.32 s. For the other, only the slow mode is left: \(t=\frac{\ln(107.735)}{0.535898}\approx8.732\) s.</li>
 </ol>
-<p>The larger damper leaves the mass farther out after 1 s. Its slow mode decays at 0.536 per second, while the critical case decays at 2 per second. For this release, the extra damping has slowed the return.</p>
+<p>The stronger damper takes more than twice as long. Its slow mode fades at 0.536 per second, against 2 per second at critical damping. A door that creeps shut has too much damping, not too little.</p>
 </div>
-<p>“Critical damping returns fastest” needs a criterion and initial conditions. A critically damped response may cross equilibrium if its initial velocity points inward strongly enough. For the preceding mass and spring with \(v_0=-4\) m/s, the response is \((1-2t)e^{-2t}\), which crosses at \(t=0.5\) s.</p>
+<p>“Critical damping returns fastest” needs a criterion and initial conditions. A critically damped response may cross equilibrium if its initial velocity points inward strongly enough. Push the critically damped door of the last example shut at 4 m/s. Its motion is \((1-2t)e^{-2t}\), which crosses at \(t=0.5\) s.</p>
 <div class="box why"><span class="tag">Derivation · Where energy goes</span><p>For a fixed base, mechanical energy is \(E=mv^2/2+kx^2/2\). Differentiate and use \(mv'=-cv-kx\): \(E'=v(mv'+kx)=-cv^2\). A passive damper removes energy, even while spring and kinetic energy trade. Integrating gives \(E(t)+\int_0^t cv^2du=E(0)\).</p></div>
-<div class="box ex"><span class="tag">Worked example · Energy need not fall at a constant rate</span>
-<p>Take \(m=1\) kg, \(c=1\) N s/m, \(k=4\) N/m, \(x_0=1\) m and \(v_0=0\). Find the energy at 0 and at 1 s. Is the loss rate constant?</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Measuring damping from a ring-down</span>
+<p>You pull a 3 kg machine part 8.0 mm aside and let go. A sensor counts ten full swings in 4.00 s. By then the peaks are 2.0 mm high. Find the damper \(c\) and the stiffness \(k\), and the energy lost.</p>
 <ol>
-<li><b>Find the roots.</b> \(r^2+r+4=0\) gives \(\alpha=0.5\) and \(\omega_d=\sqrt{4-0.25}\approx1.93649\).</li>
-<li><b>Fit the data.</b> \(x=e^{-t/2}(\cos\omega_dt+B\sin\omega_dt)\). Zero velocity needs \(\omega_dB=0.5\), so \(B=0.5/1.93649\approx0.258199\).</li>
-<li><b>Differentiate.</b> The cosine terms cancel and \(v=-\frac{4}{\omega_d}e^{-t/2}\sin\omega_dt\).</li>
-<li><b>Evaluate at 1 s.</b> With \(\cos\omega_d\approx-0.357599\) and \(\sin\omega_d\approx0.933875\), \(x\approx e^{-0.5}(-0.357599+0.258199(0.933875))\approx-0.0706446\) m. Also \(v\approx-\frac{4}{1.93649}e^{-0.5}(0.933875)\approx-1.17000\) m/s.</li>
-<li><b>Find both energies.</b> \(E(0)=\frac12(4)(1)^2=2\) J. \(E(1)\approx\frac12(1.17000)^2+\frac12(4)(0.0706446)^2\approx0.694432\) J.</li>
-<li><b>Compare the loss rates.</b> \(E'=-cv^2\). It is 0 at release and about \(-1.17^2\approx-1.37\) J/s at 1 s.</li>
+<li><b>Read the decay rate.</b> Peaks one swing apart sit on \(e^{-\alpha t}\). So \(e^{-4\alpha}=\frac{2.0}{8.0}\) and \(\alpha=\frac{\ln4}{4}\approx0.346574\) per second.</li>
+<li><b>Turn it into a damper.</b> \(c=2m\alpha=2(3)(0.346574)\approx2.07944\) N s/m.</li>
+<li><b>Read the frequency.</b> Ten swings in 4 s give \(\omega_d=\frac{10(2\pi)}{4}\approx15.7080\) rad/s.</li>
+<li><b>Find the stiffness.</b> \(\omega_n^2=\omega_d^2+\alpha^2=15.7080^2+0.346574^2\approx246.861\), so \(k=3(246.861)\approx740.58\) N/m.</li>
+<li><b>Compare the energies.</b> At a peak all the energy is in the spring. At the start \(\frac12(740.58)(0.008)^2\approx0.0236986\) J. After 4 s \(\frac12(740.58)(0.002)^2\approx0.00148116\) J.</li>
 </ol>
-<p>The damper has removed \(2-0.694432=1.305568\) J. The loss rate depends on \(v^2\). It is zero at every turning point and largest where the mass moves fastest, so the energy falls in stages.</p>
+<p>A quarter of the height is a sixteenth of the energy. The damping ratio is \(0.346574/15.7118\approx0.0221\), so the damper shifts the frequency by only 0.02%. That is why a count of swings gives the stiffness so well. The loss is not steady: \(E'=-cv^2\) is zero at every peak.</p>
 </div>
 <p>For underdamped peaks one full damped period apart, the sinusoid has the same phase. Their ratio is \(e^{-\alpha\Delta t}\), so \(\alpha=-\ln(x_{n+1}/x_n)/\Delta t\) and \(c=2m\alpha\). Use peaks with matching signs; adjacent positive and negative extrema are only half a cycle apart.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>Natural frequency, damped free frequency and the forced displacement-gain peak are different quantities. Damping changes the latter two in different ways.</p></div>
@@ -66,7 +66,7 @@
 <p class="lead-in">Free modes describe settling. A forcing term keeps the system moving. An exponential input is the easiest case, because differentiation keeps its shape. One division gives the response, and the failure of that division marks resonance.</p>
 <p>Let \(D\) denote differentiation and \(p(D)=mD^2+cD+k\). Since \(D e^{rt}=re^{rt}\), applying the operator gives \(p(D)e^{rt}=p(r)e^{rt}\). For forcing \(Fe^{rt}\), a particular solution is \(Fe^{rt}/p(r)\), provided \(p(r)\ne0\).</p>
 <p>If the forcing rate is a root, that division fails. It does not imply zero response. The product rule gives \(p(D)[te^{rt}]=[tp(r)+p'(r)]e^{rt}\). At a simple root use \(Ft e^{rt}/p'(r)\). At a double root both \(p(r)\) and \(p'(r)\) vanish; differentiating the product relation again gives \(Ft^2e^{rt}/p''(r)\). Here \(p''=2m\).</p>
-<div class="box ex"><span class="tag">Worked example · Resonance need not be oscillatory</span>
+<div class="box ex"><span class="tag">Worked example · Method · Resonance at a repeated root</span>
 <p>Solve \(x''+2x'+x=e^{-t}\) from rest at \(x=0\). Find \(x(2)\).</p>
 <ol>
 <li><b>Test the forcing rate.</b> \(p(r)=r^2+2r+1=(r+1)^2\), so \(p(-1)=0\). Dividing by \(p(-1)\) is impossible.</li>
@@ -86,17 +86,17 @@
 <p>For forcing \(F\cos\omega t\), solve first with \(Fe^{i\omega t}\). The complex amplitude is \(X=F/[k-m\omega^2+ic\omega]\). The stiffness and inertial terms have opposite signs because two differentiations of a sinusoid contribute \(-\omega^2\).</p>
 \[A=\frac{F}{\sqrt{(k-m\omega^2)^2+c^2\omega^2}},\qquad \phi=\operatorname{atan2}(c\omega,k-m\omega^2).\]
 <p>The real particular response is \(A\cos(\omega t-\phi)\). With positive damping and frequency, the lag lies between zero and π. At \(\omega_n\), the real denominator vanishes, so lag is π/2. Above it, the real part is negative; ordinary arctangent without quadrant information gives the wrong lag.</p>
-<div class="box ex"><span class="tag">Worked example · A periodic response plus a transient</span>
-<p>Take \(m=1\), \(c=1\), \(k=4\) in SI units, driven by \(2\cos t\) N from rest at \(x=0\). Find the steady amplitude and lag, then the total \(x(2)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A washing machine at one speed</span>
+<p>A 64 kg machine stands on a mount with \(k=40000\) N/m and \(c=320\) N s/m. At this speed its drum pushes with \(80\cos30t\) N. Find the steady shake and its lag. Then find \(x\) half a second after a start from rest.</p>
 <ol>
-<li><b>Find the complex amplitude.</b> \(k-m\omega^2=4-1=3\) and \(c\omega=1\), so \(X=\frac{2}{3+i}=\frac{2(3-i)}{10}=0.6-0.2i\).</li>
-<li><b>Read the amplitude and lag.</b> \(|X|=2/\sqrt{3^2+1^2}=2/\sqrt{10}\approx0.632456\) m and \(\phi=\arctan(1/3)\approx0.321751\) rad.</li>
-<li><b>Take the real part.</b> \(x_p=0.6\cos t+0.2\sin t\). At 2 s, \(0.6\cos2+0.2\sin2\approx-0.0678286\) m.</li>
-<li><b>Fit the transient.</b> Add \(e^{-t/2}(C\cos\omega_dt+D\sin\omega_dt)\) with \(\omega_d=\sqrt{4-0.25}\approx1.93649\). Zero position gives \(C=-0.6\). Zero velocity gives \(0.2-0.5C+\omega_dD=0\), so \(D=-0.5/1.93649\approx-0.258199\).</li>
-<li><b>Evaluate the transient.</b> At 2 s, \(\omega_dt\approx3.87298\). The transient is \(e^{-1}(-0.6\cos3.87298-0.258199\sin3.87298)\approx0.227717\) m.</li>
-<li><b>Add the parts.</b> \(x(2)\approx-0.0678286+0.227717\approx0.159889\) m.</li>
+<li><b>Compare the terms.</b> \(k-m\omega^2=40000-64(30)^2=-17600\) and \(c\omega=320(30)=9600\), both in N/m. The mass term wins, so the drive is above \(\omega_n=25\) rad/s.</li>
+<li><b>Find the steady size.</b> \(A=\frac{80}{\sqrt{17600^2+9600^2}}=\frac{80}{20047.94}\approx0.00399043\) m, about 4 mm.</li>
+<li><b>Find the lag.</b> The real part is negative, so \(\phi=\pi-\arctan\frac{9600}{17600}\approx2.64225\) rad. The machine moves almost opposite to the push.</li>
+<li><b>Write the steady motion.</b> In millimetres, \(x_p=-3.50318\cos30t+1.91083\sin30t\). At 0.5 s this is \(-3.50318\cos15+1.91083\sin15\approx3.90392\).</li>
+<li><b>Fit the start.</b> Add \(e^{-2.5t}(C\cos\omega_dt+D\sin\omega_dt)\) with \(\omega_d=\sqrt{625-6.25}\approx24.8747\). Zero position gives \(C=3.50318\). Zero velocity gives \(D=\frac{2.5(3.50318)-30(1.91083)}{24.8747}\approx-1.95246\).</li>
+<li><b>Add the parts.</b> At 0.5 s the start still leaves \(e^{-1.25}(3.50318\cos12.4373-1.95246\sin12.4373)\approx1.0673\) mm. So \(x\approx3.90392+1.0673\approx4.9712\) mm.</li>
 </ol>
-<p>At 2 s the transient is larger than the steady part and has the opposite sign. It fades as \(e^{-t/2}\), so by 12 s it has shrunk by \(e^{-6}\approx0.0025\). Quoting only the steady value at 2 s would give the wrong sign.</p>
+<p>The machine passes the steady size on its way up to speed. The extra part fades as \(e^{-2.5t}\), so after 2 s less than 1% of it is left. The steady size is what you feel through the floor.</p>
 </div>
 <p>Gain depends on the declared input. Under force excitation it is displacement per unit force. If the right side is \(kA\cos\omega t\) and the input is a displacement A, the displacement gain has an additional numerator k. Moving a spring end and applying a force are different input conventions.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A negative cosine coefficient is a phase reversal, not a negative amplitude. Also, do not silently drop a numerator such as k when the defined input is a spring-end displacement.</p></div>
@@ -106,7 +106,7 @@
 <p class="lead-in">Sections 3 and 4 needed an exponential or a sinusoid. A ramp, or a load that grows with time, needs another route. When the forcing's derivatives stay in a small family, you can guess the form of the response and solve for its numbers.</p>
 <p>The method works when differentiation keeps the forcing inside a finite-dimensional family: polynomials, exponentials, sinusoids, or products of them. Guess the entire family and solve its coefficient equations. For a quadratic forcing, include a constant and linear term as well as the quadratic term, because derivatives feed lower powers.</p>
 <p>For \(mx''+cx'+kx=F_2t^2+F_1t+F_0\), try \(x_p=At^2+Bt+C\). Matching descending powers gives \(kA=F_2\), \(2cA+kB=F_1\), \(2mA+cB+kC=F_0\), assuming \(k\ne0\). The equations are triangular.</p>
-<div class="box ex"><span class="tag">Worked example · The second derivative reaches the constant equation</span>
+<div class="box ex"><span class="tag">Worked example · Method · The second derivative reaches the constant equation</span>
 <p>Find a polynomial solution of \(x''+4x=2t^2+t+3\), and its value at \(t=1\) s.</p>
 <ol>
 <li><b>Choose the family.</b> The forcing is quadratic, so try \(x_p=At^2+Bt+C\) with all three terms.</li>
@@ -125,16 +125,15 @@
 <p class="lead-in">The last three sections each handled one kind of input. Real inputs are sums. Linearity says you can solve each piece and add. Time invariance says a delayed input gives a delayed response. Unit 3 builds on both.</p>
 <div class="box key"><span class="tag">Definition · Linear time-invariant system</span><p>A linear operator distributes over sums and constant multiples. A constant-coefficient differential operator is also time invariant: shifting a function in time shifts its derivatives without changing coefficients.</p></div>
 <p>If \(Lx_1=F_1\) and \(Lx_2=F_2\), then \(L(ax_1+bx_2)=aF_1+bF_2\). Thus a sum of inputs gives a sum of responses when the initial conditions are combined consistently. For a single fixed forcing, the general solution is one particular response plus the homogeneous family.</p>
-<div class="box ex"><span class="tag">Worked example · Scale the entire zero-state response</span>
-<p>For \(m=1\), \(c=1\), \(k=4\) driven by \(F\cos t\), compare \(x(2)\) for \(F=1\) and \(F=2\). Do it from rest at zero, then for a release at rest from \(x_0=1\) m.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Twice the unbalance</span>
+<p>Take the washing machine of section 4 at 30 rad/s. A heavier wash doubles the push from 80 to 160 N. Does \(x(0.5)\) double? Try it from rest, then with the machine held 5 mm up and let go.</p>
 <ol>
-<li><b>Solve for \(F=1\) from rest at zero.</b> Halve every coefficient of the section 4 example: \(x=0.3\cos t+0.1\sin t+e^{-t/2}(-0.3\cos\omega_dt-0.129099\sin\omega_dt)\). At 2 s this is \(0.0799444\) m.</li>
-<li><b>Double the force.</b> All four coefficients double, so \(x(2)=2(0.0799444)\approx0.159889\) m.</li>
-<li><b>Say why.</b> \(L[2x_1]=2L[x_1]=2\cos t\). The function \(2x_1\) also starts from zero position and zero velocity. So it is the solution for \(F=2\).</li>
-<li><b>Now release from 1 m.</b> The free motion adds \(e^{-t/2}(\cos\omega_dt+0.258199\sin\omega_dt)\), which is about \(-0.337234\) m at 2 s. It does not depend on \(F\).</li>
-<li><b>Compare again.</b> \(F=1\) gives \(0.079944-0.337234=-0.257290\) m. \(F=2\) gives \(0.159889-0.337234=-0.177345\) m, which is not double.</li>
+<li><b>Start from the known answer.</b> From rest with 80 N, \(x(0.5)=4.9712\) mm.</li>
+<li><b>Double the push.</b> \(L[2x_1]=2L[x_1]\), and \(2x_1\) also starts from rest. So it is the answer for 160 N, and \(x(0.5)=2(4.9712)=9.9424\) mm.</li>
+<li><b>Find the free part.</b> Held 5 mm up, the machine adds \(5e^{-2.5t}(\cos\omega_dt+\frac{2.5}{\omega_d}\sin\omega_dt)\). At 0.5 s that is \(5e^{-1.25}(0.991687-0.100504(0.128670))\approx1.4021\) mm. The push is not in it.</li>
+<li><b>Compare again.</b> With 80 N the total is \(4.9712+1.4021=6.3733\) mm. With 160 N it is \(9.9424+1.4021=11.3445\) mm. Twice the first would be 12.7466.</li>
 </ol>
-<p>Doubling the force doubles the response only from a zero initial state. The forced term and its initial correction both scale. Free motion that was already present does not.</p>
+<p>Twice the push gives twice the shake only when the machine starts from rest. What was already moving does not scale. Once it has faded, the steady shake is exactly double again.</p>
 </div>
 <p>Time invariance also requires care with the starting state. A delayed input applied to a system at rest gives a delayed zero-state response. It does not delay free motion that was already present. This distinction becomes explicit in convolution and transfer functions in Unit 3.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>Adding two solutions of the same nonzero forced equation doubles the forcing. The sum is not generally another solution of the original equation with its original initial data.</p></div>
@@ -143,16 +142,16 @@
 <section class="topic" id="s7"><h2><span class="n">7</span>Pure and practical resonance</h2>
 <p class="lead-in">The gain has a peak, and with no damping it has no ceiling. This section separates those two cases. It tells you when a driving frequency is dangerous and where the peak sits once damping is present.</p>
 <p>Without damping, forcing at \(\omega=\omega_n\) hits a characteristic root. The resonant particular solution for cosine force is \(Ft\sin(\omega_nt)/(2m\omega_n)\). Its envelope grows linearly. There is no finite fixed-amplitude steady sinusoid to report.</p>
-<div class="box ex"><span class="tag">Worked example · A growing envelope can have a small sampled value</span>
-<p>Take \(m=1\), \(c=0\), \(k=4\), driven by \(\cos2t\) from rest at zero. Find \(x(3)\) and compare it with the envelope.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The mount with its damper gone</span>
+<p>The damper on the mount of section 4 has failed, so \(c=0\). The drum runs at 25 rad/s and pushes with \(80\cos25t\) N. The machine starts at rest. When does the shake reach the 20 mm of clearance?</p>
 <ol>
-<li><b>Compare the frequencies.</b> \(\omega_n=\sqrt{4/1}=2\), the same as the drive. The trial \(\cos2t\) solves the homogeneous equation, so it fails.</li>
-<li><b>Use the resonant form.</b> \(x=\frac{Ft\sin\omega_nt}{2m\omega_n}=\frac14t\sin2t\).</li>
-<li><b>Verify it.</b> \(x''=\cos2t-t\sin2t\) and \(4x=t\sin2t\). They add to \(\cos2t\). Position and velocity are both zero at \(t=0\).</li>
-<li><b>Evaluate.</b> \(x(3)=\frac34\sin6\approx-0.209562\) m.</li>
-<li><b>Find the envelope.</b> Its magnitude is \(t/4\), so at 3 s it is \(3/4=0.75\) m.</li>
+<li><b>Compare the frequencies.</b> \(\omega_n=\sqrt{40000/64}=25\) rad/s, the same as the drive. The trial \(\cos25t\) solves the homogeneous equation, so it fails.</li>
+<li><b>Use the resonant form.</b> \(x=\frac{Ft\sin\omega_nt}{2m\omega_n}=\frac{80}{2(64)(25)}t\sin25t=0.025t\sin25t\) m.</li>
+<li><b>Read the size.</b> The size is \(25t\) mm, with \(t\) in seconds. It grows by \(25(\frac{2\pi}{25})\approx6.283\) mm on every turn.</li>
+<li><b>Find the time.</b> \(25t=20\) gives \(t=0.8\) s, after \(\frac{25(0.8)}{2\pi}\approx3.18\) turns.</li>
+<li><b>Take one sample.</b> At 0.75 s, \(x=18.75\sin18.75\approx-1.86359\) mm.</li>
 </ol>
-<p>The sampled value is small because \(\sin6\approx-0.279415\) at that instant. The envelope keeps growing by 0.25 m each second. A small displacement at one phase does not mean that resonance has stopped building energy.</p>
+<p>The machine hits its stops in under a second. The sample at 0.75 s is small because \(\sin18.75\approx-0.0993915\), not because the shake is small: its size there is 18.75 mm. One reading cannot show that resonance is building.</p>
 </div>
 <p>With positive damping, minimize the squared denominator \(D=(k-m\omega^2)^2+c^2\omega^2\). Differentiating with respect to \(u=\omega^2\) gives \(-2m(k-mu)+c^2=0\). The interior displacement peak is therefore</p>
 \[\omega_r=\sqrt{k/m-c^2/(2m^2)}.\]
@@ -168,7 +167,7 @@
 \[mx''=-k(x-r)-c(x'-r'),\qquad mx''+cx'+kx=kr+cr'.\]
 <p>The right side is not just kr. A fast road change acts through relative velocity too. For a sinusoidal road, complex displacement transmissibility is \(H=(k+ic\omega)/(k-m\omega^2+ic\omega)\). It can exceed one near the body mode. A stiffer spring or a larger damping coefficient does not improve isolation at every frequency.</p>
 <p><a href="https://eibach.com/product/0600.250.0300">Eibach's 0600.250.0300 table</a> specifies a linear spring rate of 300 lbf/in, free length 6 in and inside diameter 2.5 in. Conversion gives about 52,538.1 N/m. Sprung mass, damping and road shape are chosen model inputs. These are not measured vehicle or shock-absorber specifications.</p>
-<div class="box ex"><span class="tag">Worked example · A real spring with a chosen body mass</span>
+<div class="box ex"><span class="tag">Worked example · Situation · A real spring with a chosen body mass</span>
 <p>The cited spring, \(k=52538.1\) N/m, carries \(m=300\) kg with \(c=2000\) N s/m. The road bump is \(r=0.05\sin^2(\pi t/0.4)\) m for 0.4 s, then zero. The body starts at rest. Find its position at 0.8 s.</p>
 <ol>
 <li><b>Find the constants.</b> \(\omega_n=\sqrt{52538.1/300}\approx13.2335\) rad/s and \(\alpha=\frac{2000}{2(300)}\approx3.33333\) s⁻¹. So \(\zeta=3.33333/13.2335\approx0.251885\) and \(\omega_d=\sqrt{13.2335^2-3.33333^2}\approx12.8069\) rad/s.</li>
@@ -181,7 +180,7 @@
 <p>The road is flat again at 0.4 s, but the body is still about 12 mm above equilibrium at 0.8 s. It carried position and velocity out of the bump and rings at \(\omega_d\). RK4 on the relative-motion equation agrees. The spring rate is the maker's. The mass, damping and bump are chosen inputs.</p>
 </div>
 <p>The squared-sine bump has continuous displacement and velocity at its endpoints. During it, kr+cr′ is a constant plus a sine-cosine pair. Solve those components and continue freely after the bump. RK4 checks the original relative-motion equation independently.</p>
-<div class="box ex"><span class="tag">Worked example · Road motion can be amplified</span>
+<div class="box ex"><span class="tag">Worked example · Situation · Road motion can be amplified</span>
 <p>Keep \(k=52538.1\) N/m, \(m=300\) kg and \(c=2000\) N s/m. The road is \(0.02\cos\omega_nt\) m. The body starts at rest at zero. Find the steady body-to-road ratio and the total position at 1 s.</p>
 <ol>
 <li><b>Simplify at \(\omega_n\).</b> There \(k-m\omega_n^2=0\), so \(H=\frac{k+ic\omega_n}{ic\omega_n}=1-i\frac{k}{c\omega_n}\).</li>
@@ -202,7 +201,7 @@
 \[Lq''+Rq'+q/C=V(t).\]
 <p>Thus \(m\leftrightarrow L\), \(c\leftrightarrow R\), \(k\leftrightarrow1/C\). The mathematical operator is the same, while physical units and energy meanings differ. The undamped natural frequency is \(1/\sqrt{LC}\); critical resistance is \(2\sqrt{L/C}\).</p>
 <div class="box why"><span class="tag">Derivation · Electrical energy balance</span><p>Electric and magnetic energy sum to \(E=q^2/(2C)+LI^2/2\). Differentiate: \(E'=I(q/C+LI')=VI-RI^2\). With no source, resistance removes energy while charge and current exchange storage between the capacitor and inductor.</p></div>
-<div class="box ex"><span class="tag">Worked example · Charged capacitor, zero initial current</span>
+<div class="box ex"><span class="tag">Worked example · Situation · Charged capacitor, zero initial current</span>
 <p>A series circuit has \(L=0.1\) H, \(C=10\) µF and \(R=40\) Ω, with no source. The capacitor starts at 5 V with zero current. Find the charge, the current and the energy at 4 ms.</p>
 <ol>
 <li><b>Find the starting charge.</b> \(q_0=CV=10(5)=50\) µC.</li>
@@ -228,7 +227,7 @@
 <div class="box why"><span class="tag">Derivation · Two conditions for two functions</span><p>Two unknown functions allow one free condition. Choose \(u_1'y_1+u_2'y_2=0\). Then \(y_p'=u_1y_1'+u_2y_2'\) has no \(u'\) terms, and \(y_p''=u_1y_1''+u_2y_2''+u_1'y_1'+u_2'y_2'\). Substitute into the equation. The \(u_1\) and \(u_2\) terms cancel because \(y_1\), \(y_2\) are homogeneous solutions. What remains is \(u_1'y_1'+u_2'y_2'=f\). Cramer's rule on the two conditions gives</p>
 \[u_1'=-\frac{y_2f}{W},\qquad u_2'=\frac{y_1f}{W}.\]</div>
 <p>The Wronskian of two independent solutions is never zero on the interval, so these quotients exist. Constants of integration in \(u_1\), \(u_2\) add homogeneous solutions. They can be dropped and restored when the initial values are applied.</p>
-<div class="box ex"><span class="tag">Worked example · Forcing by sec t</span>
+<div class="box ex"><span class="tag">Worked example · Method · Forcing by sec t</span>
 <p>Solve \(y''+y=\sec t\) on \(|t|&lt;\pi/2\) with \(y(0)=y'(0)=0\). Find \(y(1.2)\).</p>
 <ol>
 <li><b>Find the homogeneous pair.</b> \(y_1=\cos t\) and \(y_2=\sin t\). Then \(W=\cos^2t+\sin^2t=1\). The equation is in standard form, so \(f=\sec t\).</li>
@@ -240,7 +239,7 @@
 </ol>
 <p>Check: \(y_p''=\cos t-t\sin t-\cos t\ln(\cos t)+\frac{\sin^2t}{\cos t}\). Adding \(y_p\) leaves \(\frac{\cos^2t+\sin^2t}{\cos t}=\sec t\). No finite trial could have found this, because the derivatives of \(\sec t\) never close into a finite family.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A repeated root and e^t/t</span>
+<div class="box ex"><span class="tag">Worked example · Method · A repeated root and e^t/t</span>
 <p>Solve \(y''-2y'+y=\frac{e^t}{t}\) for \(t>0\) with \(y(1)=y'(1)=0\). Find \(y(2)\).</p>
 <ol>
 <li><b>Find the homogeneous pair.</b> \((r-1)^2=0\), so \(y_1=e^t\) and \(y_2=te^t\). Then \(W=e^t(1+t)e^t-e^t\,te^t=e^{2t}\).</li>
@@ -252,15 +251,19 @@
 </ol>
 <p>Check at \(t=1\): the equation gives \(y''=2y'-y+e=e\), which is positive. The curve leaves zero upward, as the positive value at \(t=2\) needs. A nonzero starting time changes nothing in the method. Only the fitting point moves.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · An answer left as an integral</span>
-<p>Solve \(y''+y=\frac{1}{1+t^2}\) with \(y(0)=y'(0)=0\). Find \(y(4)\).</p>
+<p>For a mass on a spring the formula has a picture. Use the free motions \(e^{-\alpha t}\cos\omega_dt\) and \(e^{-\alpha t}\sin\omega_dt\), put the two integrals together, and the result is one integral:</p>
+\[x(t)=\int_0^t h(t-\tau)\,f(\tau)\,d\tau,\qquad h(t)=\frac{1}{m\omega_d}e^{-\alpha t}\sin\omega_dt.\]
+<p>Here \(h\) is the free motion after a unit push. A force \(f\) acting for a short time \(\Delta\tau\) gives the mass a speed \(f\Delta\tau/m\), and what follows is \(f\Delta\tau\,h(t-\tau)\). The integral adds up what every push has left.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The mount under a recorded force</span>
+<p>A sensor records the force on the mount of section 4 every 25 ms, in the middle of each step. It reads 100, 300 and 200 N, then nothing. The machine starts at rest. Estimate \(x\) at 0.1 s.</p>
 <ol>
-<li><b>Find the rates.</b> With \(\cos t\), \(\sin t\) and \(W=1\), \(u_1'=-\frac{\sin t}{1+t^2}\) and \(u_2'=\frac{\cos t}{1+t^2}\).</li>
-<li><b>Integrate from 0.</b> No elementary antiderivative exists, so keep definite integrals. Starting both at 0 makes \(y(0)=y'(0)=0\).</li>
-<li><b>Combine them.</b> \(y=\int_0^t\frac{\sin t\cos\tau-\cos t\sin\tau}{1+\tau^2}\,d\tau=\int_0^t\frac{\sin(t-\tau)}{1+\tau^2}\,d\tau\).</li>
-<li><b>Evaluate by quadrature.</b> \(\int_0^4\frac{\cos\tau\,d\tau}{1+\tau^2}\approx0.554350\) and \(\int_0^4\frac{\sin\tau\,d\tau}{1+\tau^2}\approx0.692399\). So \(y(4)\approx0.554350\sin4-0.692399\cos4\approx0.03305\).</li>
+<li><b>Choose the method.</b> The force is a list, not a formula, so there is no trial. The integral needs only values of \(f\).</li>
+<li><b>Write the free motion after a push.</b> \(h(t)=\frac{e^{-2.5t}\sin24.8747t}{64(24.8747)}\) metres for each newton second.</li>
+<li><b>Find how old each push is.</b> The readings are at 0.0125, 0.0375 and 0.0625 s. At 0.1 s they are 0.0875, 0.0625 and 0.0375 s old.</li>
+<li><b>Find what each one has left.</b> \(100(0.025)h(0.0875)\approx1.03733\) mm, \(300(0.025)h(0.0625)\approx4.02911\) mm and \(200(0.025)h(0.0375)\approx2.29716\) mm.</li>
+<li><b>Add them.</b> \(x(0.1)\approx1.03733+4.02911+2.29716=7.36360\) mm.</li>
 </ol>
-<p>The integral is a complete answer, because it gives \(y\) at any \(t\) to any accuracy. RK4 on the original equation agrees at \(t=4\). The two large parts nearly cancel, so the integrals need several digits to give a few good ones in \(y\).</p>
+<p>Joining the readings with straight lines and integrating exactly gives 6.93996 mm, so three pushes are 6% off. More readings bring the two together. An answer left as an integral is a complete answer: it gives \(x\) at any time, for any force you can record.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>The formulas assume the coefficient of \(y''\) is 1. For \(t^2y''+\dots=g(t)\), divide first, so the forcing is \(g/t^2\). Also keep the order: \(u_1'\) carries \(-y_2\), and \(u_2'\) carries \(+y_1\).</p></div>
 <p>Read: Lebl §2.5. UNF schedule: §4.6.</p>
@@ -268,30 +271,34 @@
 <section class="topic" id="s12"><h2><span class="n">11</span>Cauchy–Euler equations and reduction of order</h2>
 <p class="lead-in">Every equation so far had constant coefficients. Some problems, such as radial heat flow, give coefficients that are powers of position. The Cauchy–Euler equation is the case you can solve exactly. Reduction of order then builds a second solution from a known one.</p>
 <div class="box why"><span class="tag">Theorem · Variable-coefficient linear IVPs</span><p>If \(p\), \(q\) and \(f\) are continuous on an open interval \(I\) containing \(t_0\), then \(y''+py'+qy=f\) with \(y(t_0)=y_0\), \(y'(t_0)=v_0\) has exactly one solution, and it exists on all of \(I\). A point where a coefficient is undefined bounds the interval.</p></div>
+<p>Round things give such equations. Take a pipe wall at distance \(r\) from the axis. The same heat crosses every circle, and a circle's length grows with \(r\). So \(rT'\) is constant, which is \(r^2T''+rT'=0\). The outward stretch \(u\) of a wall under pressure obeys \(r^2u''+ru'-u=0\).</p>
 <p>A Cauchy–Euler equation has coefficients that are powers matching the derivative order: \(x^2y''+axy'+by=0\). Each term keeps the degree of \(x^r\), so try \(y=x^r\) on \(x&gt;0\). Since \(x^2(x^r)''=r(r-1)x^r\) and \(x(x^r)'=rx^r\), the equation becomes the indicial equation</p>
 \[r^2+(a-1)r+b=0.\]
 <div class="box why"><span class="tag">Derivation · The logarithmic change of variable</span><p>Put \(x=e^s\) and \(Y(s)=y(e^s)\). Then \(xy'=Y'\) and \(x^2y''=Y''-Y'\). The equation becomes \(Y''+(a-1)Y'+bY=0\), with constant coefficients. Its solutions \(e^{rs}\), \(se^{rs}\) and \(e^{\alpha s}\cos\beta s\) become \(x^r\), \(x^r\ln x\) and \(x^\alpha\cos(\beta\ln x)\).</p></div>
-<div class="box ex"><span class="tag">Worked example · Distinct indicial roots</span>
-<p>Solve \(x^2y''-2xy'+2y=0\) on \(x>0\) with \(y(1)=1\) and \(y'(1)=0\). Find \(y(3)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Stress in a pipe under pressure</span>
+<p>A steel pipe has an inside radius of 40 mm and an outside radius of 80 mm. It holds a pressure of 40 MPa. Find the stress around the wall at both faces, and how far the inside face moves out. Take \(E=200000\) MPa and \(\nu=0.3\).</p>
 <ol>
-<li><b>Try a power.</b> \(y=x^r\) gives \(r(r-1)-2r+2=0\), so \(r^2-3r+2=(r-1)(r-2)=0\).</li>
-<li><b>Write the family.</b> \(r=1\) and \(r=2\), so \(y=Ax+Bx^2\) and \(y'=A+2Bx\).</li>
-<li><b>Apply the data.</b> \(A+B=1\) and \(A+2B=0\). Subtracting gives \(B=-1\), then \(A=2\).</li>
-<li><b>Evaluate.</b> \(y=2x-x^2\), so \(y(3)=2(3)-3^2=-3\).</li>
+<li><b>Try a power.</b> In \(r^2u''+ru'-u=0\) put \(u=r^n\): \(n(n-1)+n-1=n^2-1=0\), so \(n=1\) or \(n=-1\).</li>
+<li><b>Write the family.</b> \(u=C_1r+C_2/r\). The stretches are \(u'\) along the radius and \(u/r\) around the circle.</li>
+<li><b>Turn stretch into stress.</b> Hooke's law gives a stress of \(P-Q/r^2\) through the wall and \(P+Q/r^2\) around it. Here \(P=\frac{EC_1}{1-\nu}\) and \(Q=\frac{EC_2}{1+\nu}\).</li>
+<li><b>Apply the two faces.</b> Outside, nothing pushes: \(P-\frac{Q}{80^2}=0\). Inside, \(P-\frac{Q}{40^2}=-40\). Subtracting gives \(Q=\frac{40}{1/1600-1/6400}\approx85333.3\) N, and \(P=\frac{85333.3}{6400}\approx13.3333\) MPa.</li>
+<li><b>Read the stress around the wall.</b> Inside it is \(13.3333+\frac{85333.3}{1600}\approx66.6667\) MPa. Outside it is \(13.3333+\frac{85333.3}{6400}\approx26.6667\) MPa.</li>
+<li><b>Read the stretch.</b> \(u(40)=\frac{0.7(13.3333)(40)+1.3(85333.3)/40}{200000}\approx0.0157333\) mm, about 16 µm.</li>
 </ol>
-<p>Check: \(x^2(-2)-2x(2-2x)+2(2x-x^2)=0\) for every \(x\). The exponents come from the indicial equation \(r^2+(a-1)r+b=0\). Using \(r^2+ar+b\) instead is a common slip that gives the wrong powers.</p>
+<p>The inside face carries 2.5 times the stress of the outside face. That comes from the root \(-1\): its share fades as \(1/r^2\). Metal added on the outside sits where the stress is lowest, so it helps less and less.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A repeated indicial root</span>
-<p>Solve \(x^2y''-xy'+y=0\) on \(x>0\) with \(y(1)=1\) and \(y'(1)=0\). Find \(y(3)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Temperature through a pipe wall</span>
+<p>The same pipe carries fluid that keeps its inside face at 300 °C. Water keeps the outside at 60 °C. Find the temperature in the middle of the wall, at 60 mm. Where is it 180 °C?</p>
 <ol>
-<li><b>Try a power.</b> \(r(r-1)-r+1=0\), so \(r^2-2r+1=(r-1)^2=0\) and \(r=1\) twice.</li>
-<li><b>Find the second solution.</b> With \(s=\ln x\), a double root gives \(e^s\) and \(se^s\). These are \(x\) and \(x\ln x\).</li>
-<li><b>Apply the data.</b> \(y=x(A+B\ln x)\) and \(y'=A+B\ln x+B\). At \(x=1\), \(A=1\) and \(A+B=0\), so \(B=-1\).</li>
-<li><b>Evaluate.</b> \(y=x(1-\ln x)\), so \(y(3)=3(1-\ln3)\approx-0.295837\).</li>
+<li><b>Try a power.</b> In \(r^2T''+rT'=0\) put \(T=r^n\): \(n(n-1)+n=n^2=0\). The root 0 is double.</li>
+<li><b>Find the second solution.</b> With \(s=\ln r\), a double root gives \(e^{0s}\) and \(se^{0s}\). These are \(1\) and \(\ln r\).</li>
+<li><b>Apply the two faces.</b> Measure from the inside: \(T=300+C\ln(r/40)\). At 80 mm, \(300+C\ln2=60\), so \(C=\frac{60-300}{\ln2}\approx-346.247\) °C.</li>
+<li><b>Evaluate at 60 mm.</b> \(T=300-346.247\ln1.5\approx159.609\) °C.</li>
+<li><b>Find 180 °C.</b> Half of the drop needs half of the logarithm: \(\ln(r/40)=\frac12\ln2\). So \(r=40\sqrt2\approx56.5685\) mm.</li>
 </ol>
-<p>Check: \(y'=-\ln x\) and \(y''=-\frac1x\). Then \(x^2y''-xy'+y=-x+x\ln x+x-x\ln x=0\). The extra factor is \(\ln x\), not \(x\), because the constant-coefficient variable is \(\ln x\).</p>
+<p>A flat wall would be at 180 °C in the middle. The pipe is 20 °C cooler there, because the temperature falls fastest near the inside, where the circles are short. The extra factor from a double root is \(\ln r\), not \(r\), because the constant-coefficient variable is \(\ln r\).</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · Complex indicial roots</span>
+<div class="box ex"><span class="tag">Worked example · Method · Complex indicial roots</span>
 <p>Solve \(x^2y''+xy'+4y=0\) on \(x>0\) with \(y(1)=1\) and \(y'(1)=0\). Find \(y(3)\).</p>
 <ol>
 <li><b>Try a power.</b> \(r(r-1)+r+4=r^2+4=0\), so \(r=\pm2i\).</li>
@@ -303,7 +310,7 @@
 </div>
 <p>Reduction of order builds a second solution from a known one. Put \(y=u\,y_1\) into \(y''+py'+qy=0\). The terms in \(u\) cancel because \(y_1\) is a solution, leaving a first-order equation for \(w=u'\):</p>
 \[y_1w'+(2y_1'+py_1)w=0\quad\Rightarrow\quad y_2=y_1\int\frac{e^{-\int p\,dx}}{y_1^2}\,dx.\]
-<div class="box ex"><span class="tag">Worked example · A second solution from e^x</span>
+<div class="box ex"><span class="tag">Worked example · Method · A second solution from e^x</span>
 <p>The equation \(xy''-(x+1)y'+y=0\) has the solution \(y_1=e^x\). Find a second one on \(x>0\). Then fit \(y(1)=2\), \(y'(1)=1\) and find \(y(2.5)\).</p>
 <ol>
 <li><b>Check the given solution.</b> \(xe^x-(x+1)e^x+e^x=0\).</li>
@@ -324,7 +331,7 @@
 <div class="box why"><span class="tag">Theorem · Existence, uniqueness and fundamental sets</span><p>With continuous coefficients on \(I\), n initial values \(y(t_0),\dots,y^{(n-1)}(t_0)\) fix exactly one solution on \(I\). The homogeneous equation has n solutions \(y_1,\dots,y_n\) whose Wronskian, the determinant of the matrix of their derivatives up to order \(n-1\), is nonzero. Every homogeneous solution is a combination of them. Abel's formula says \(W(t)=W(t_0)\exp\left(-\int_{t_0}^tp_{n-1}\right)\), so \(W\) is either never zero or always zero on \(I\).</p></div>
 <div class="box key"><span class="tag">Definition · Linear independence</span><p>Functions \(y_1,\dots,y_n\) are linearly independent on \(I\) when \(c_1y_1+\dots+c_ny_n=0\) on all of \(I\) forces every \(c_i=0\). A nonzero Wronskian at one point proves independence. For solutions of one linear equation, a zero Wronskian proves dependence.</p></div>
 <p>With constant coefficients, \(y=e^{rt}\) reduces the equation to the characteristic polynomial \(p(r)=0\). A real root of multiplicity m gives \(e^{rt},te^{rt},\dots,t^{m-1}e^{rt}\). A complex pair \(\alpha\pm i\beta\) of multiplicity m gives \(t^ke^{\alpha t}\cos\beta t\) and \(t^ke^{\alpha t}\sin\beta t\) for \(k&lt;m\). These n functions are independent.</p>
-<div class="box ex"><span class="tag">Worked example · Three real roots</span>
+<div class="box ex"><span class="tag">Worked example · Method · Three real roots</span>
 <p>Solve \(y'''+6y''+11y'+6y=0\) with \(y(0)=1\) and \(y'(0)=y''(0)=0\). Find \(y(3)\) and the Wronskian.</p>
 <ol>
 <li><b>Find a first root.</b> \(p(r)=r^3+6r^2+11r+6\). Trying \(r=-1\) gives \(-1+6-11+6=0\).</li>
@@ -336,28 +343,30 @@
 </ol>
 <p>Check: \(y'(0)=-3+6-3=0\) and \(y''(0)=3-12+9=0\). The Wronskian is never zero, so these three modes can fit any three initial values.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A real root and a complex pair</span>
-<p>Solve \((D+1)(D^2+2D+5)y=0\) with \(y(0)=1\) and \(y'(0)=y''(0)=0\). Find \(y(3)\) and the Wronskian.</p>
+<p>Beams and rails give the order-four case. A beam of stiffness \(EI\) that sinks by \(y(x)\) under a load \(q\) per metre obeys \(EIy^{(4)}=q\). A rail also rests on ballast, which pushes back in proportion to \(y\). Away from the wheels that gives \(EIy^{(4)}+ky=0\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A rail under a wheel</span>
+<p>A wheel presses on a long rail with 100 kN. The rail has \(EI=6.4\) MN m² and the ballast pushes back with \(k=40\) MN/m for each metre of rail. How far does the rail sink, and where does it lift?</p>
 <ol>
-<li><b>Find the roots.</b> The factors give \(r=-1\) and \(r=-1\pm2i\). Expanded, the equation is \(y'''+3y''+7y'+5y=0\).</li>
-<li><b>Factor out the shared decay.</b> \(y=e^{-t}z\) with \(z=A+B\cos2t+C\sin2t\).</li>
-<li><b>Move the data to \(z\).</b> \(y'=e^{-t}(z'-z)\) and \(y''=e^{-t}(z''-2z'+z)\). So \(z(0)=1\), \(z'(0)=1\) and \(z''(0)=1\).</li>
-<li><b>Solve for the constants.</b> \(2C=1\) gives \(C=\frac12\). \(-4B=1\) gives \(B=-\frac14\). \(A+B=1\) gives \(A=\frac54\).</li>
-<li><b>Evaluate.</b> \(y(3)=e^{-3}(\frac54-\frac14\cos6+\frac12\sin6)\approx0.043327\).</li>
-<li><b>Find the Wronskian.</b> The shared factor \(e^{-t}\) is 1 at \(t=0\) and leaves the determinant unchanged there. So \(W(0)=\left|\begin{smallmatrix}1&1&0\\0&0&2\\0&-4&0\end{smallmatrix}\right|=8\), and Abel gives \(W=8e^{-3t}\).</li>
+<li><b>Find the roots.</b> \(6.4r^4+40=0\), so \(r^4=-6.25\). Write it as \(r^4=-4\beta^4\) with \(\beta^4=1.5625\) and \(\beta=\sqrt{1.25}\approx1.11803\) per metre. The four roots are \(\pm\beta\pm i\beta\).</li>
+<li><b>Drop two of them.</b> Far from the wheel the rail must come back to rest. For \(x&gt;0\) that leaves \(y=e^{-\beta x}(A\cos\beta x+B\sin\beta x)\).</li>
+<li><b>Use the slope at the wheel.</b> The bend is the same on both sides, so \(y'(0)=\beta(B-A)=0\) and \(B=A\).</li>
+<li><b>Use the load.</b> Each side carries half of it: \(EIy'''(0)=4\beta^3AEI=\frac P2\).</li>
+<li><b>Find the sink.</b> With \(\beta^3\approx1.39754\), \(A=\frac{P}{8\beta^3EI}=\frac{100000}{8(1.39754)(6400000)}\approx0.00139755\) m, about 1.4 mm.</li>
+<li><b>Find the lift.</b> \(y'=-2A\beta e^{-\beta x}\sin\beta x\) is next zero at \(x=\frac{\pi}{\beta}\approx2.80993\) m. There \(y=-Ae^{-\pi}\approx-0.0000603932\) m.</li>
 </ol>
-<p>Check: \(y(0)=\frac54-\frac14=1\). All three modes decay at the same rate, so the oscillation stays visible for as long as anything does. The real parts of the roots add to \(-1-1-1=-3\), the exponent in Abel's formula.</p>
+<p>The rail sinks 1.4 mm under the wheel and lifts 0.06 mm about 2.8 m away. Four constants needed four conditions: two at infinity, one slope and one load. The equation is linear, so for several wheels you add the bends.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · A repeated complex pair</span>
-<p>Solve \((D^2+1)^2y=0\) with \(y(0)=0\), \(y'(0)=1\) and \(y''(0)=y'''(0)=0\). Find \(y(6)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A loaded beam</span>
+<p>A beam 3 m long is fixed in a wall and carries 2 kN on each metre. Its stiffness is \(EI=2\) MN m². How far does its tip drop, and what moment must the wall hold?</p>
 <ol>
-<li><b>Count the roots.</b> \(r=\pm i\), each twice. That is four roots, so there are four modes: \(\cos t\), \(\sin t\), \(t\cos t\) and \(t\sin t\).</li>
-<li><b>Write the family.</b> \(y=A\cos t+B\sin t+Ct\cos t+Dt\sin t\). \(y(0)=0\) gives \(A=0\).</li>
-<li><b>Take derivatives at zero.</b> For \(\sin t\), the first three are \(1,0,-1\). For \(t\cos t\), they are \(1,0,-3\). For \(t\sin t\), they are \(0,2,0\).</li>
-<li><b>Apply the data.</b> \(B+C=1\), \(2D=0\) and \(-B-3C=0\). Adding the first and the last gives \(-2C=1\). So \(C=-\frac12\), \(B=\frac32\) and \(D=0\).</li>
-<li><b>Evaluate.</b> \(y=\frac32\sin t-\frac12t\cos t\), so \(y(6)=\frac32\sin6-3\cos6\approx-3.29963\).</li>
+<li><b>Count the roots.</b> \(EIy^{(4)}=q\) has the characteristic equation \(r^4=0\): the root 0, four times. The modes are \(1,x,x^2,x^3\).</li>
+<li><b>Find a particular solution.</b> A constant load already sits on the root 0, so the trial is \(Cx^4\). \(24C\,EI=q\) gives \(C=\frac{q}{24EI}\).</li>
+<li><b>Apply the wall.</b> \(y(0)=y'(0)=0\) removes \(1\) and \(x\).</li>
+<li><b>Apply the free tip.</b> No shear and no moment at \(x=L\): \(y'''(L)=y''(L)=0\). So \(EIy=\frac{q}{24}(x^4-4Lx^3+6L^2x^2)\).</li>
+<li><b>Evaluate the tip.</b> \(y(L)=\frac{qL^4}{8EI}=\frac{2000(3)^4}{8(2000000)}=0.010125\) m.</li>
+<li><b>Evaluate the moment.</b> \(EIy''(0)=\frac{qL^2}{2}=\frac{2000(3)^2}{2}=9000\) N m.</li>
 </ol>
-<p>Check: \(y'=\frac32\cos t-\frac12\cos t+\frac12t\sin t\), which is 1 at \(t=0\). The factor \(t\) makes the amplitude grow like \(t/2\), although every root has zero real part. Repetition causes the growth.</p>
+<p>The tip drops about 10 mm. Check the moment without calculus: the load is 6 kN and acts 1.5 m from the wall, and \(6(1.5)=9\) kN m. The length counts to the fourth power, so a beam twice as long drops 16 times as far.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>An nth-order problem needs n initial values and n basis functions. Count roots with multiplicity, and count a complex pair as two. A double complex pair gives four functions, not two.</p></div>
 <p>Read: Lebl §2.3. UNF schedule: §§6.1–6.2.</p>
@@ -367,7 +376,7 @@
 <p>An annihilator of \(f\) is a constant-coefficient operator \(A(D)\) with \(A(D)f=0\). It turns a guess into a derivation. Apply \(A\) to both sides of \(L(D)y=f\). Then \(A(D)L(D)y=0\) is homogeneous, and its basis contains every possible particular solution.</p>
 <div class="box key"><span class="tag">Definition · Standard annihilators</span><p>\(D^{m+1}\) annihilates polynomials of degree m. \((D-a)^{m+1}\) annihilates \(t^me^{at}\). \((D^2-2\alpha D+\alpha^2+\beta^2)^{m+1}\) annihilates \(t^me^{\alpha t}\cos\beta t\) and \(t^me^{\alpha t}\sin\beta t\). The annihilator of a sum is the product of the annihilators.</p></div>
 <div class="box why"><span class="tag">Derivation · Why the trial has those terms</span><p>Solutions of \(A(D)L(D)y=0\) come from the roots of \(L\) and the roots of \(A\). Those from \(L\) alone solve the homogeneous equation and contribute nothing to \(f\). Drop them. The rest is the trial. When a root of \(A\) is also a root of \(L\), multiplicities add, which is where the extra factors of \(t\) come from.</p></div>
-<div class="box ex"><span class="tag">Worked example · A polynomial and an exponential</span>
+<div class="box ex"><span class="tag">Worked example · Method · A polynomial and an exponential</span>
 <p>Solve \(y'''+y'=2t+3e^{-t}\) with \(y(0)=y'(0)=y''(0)=0\). Find \(y(3)\).</p>
 <ol>
 <li><b>Find the roots of \(L\).</b> \(L=D(D^2+1)\) has roots \(0,\pm i\).</li>
@@ -380,17 +389,6 @@
 <p>The forcing \(2t\) suggests the trial \(At+B\). That fails, because constants already solve the homogeneous equation. The annihilator supplies the extra factor of \(t\) without guessing.</p>
 </div>
 <p>For forcing with no annihilator, use variation of parameters. With n basis solutions, set \(y_p=\sum u_iy_i\) and impose \(\sum u_i'y_i^{(k)}=0\) for \(k&lt;n-1\) and \(\sum u_i'y_i^{(n-1)}=f\). Cramer's rule gives \(u_i'=fW_i/W\), where \(W_i\) is \(W\) with column i replaced by \((0,\dots,0,1)\). For constant coefficients the result is a single integral, \(y_p=\int_0^tg(t-\tau)f(\tau)\,d\tau\), where \(g\) solves the homogeneous equation with \(g(0)=\dots=g^{(n-2)}(0)=0\) and \(g^{(n-1)}(0)=1\).</p>
-<div class="box ex"><span class="tag">Worked example · Third order with sec t</span>
-<p>Solve \(y'''+y'=\sec t\) with \(y(0)=y'(0)=y''(0)=0\). Find \(y(1.2)\).</p>
-<ol>
-<li><b>Find \(g\).</b> The homogeneous solutions are \(1\), \(\cos t\) and \(\sin t\). The combination with \(g(0)=g'(0)=0\) and \(g''(0)=1\) is \(g=1-\cos t\).</li>
-<li><b>Write the integral.</b> \(y=\int_0^t[1-\cos(t-\tau)]\sec\tau\,d\tau\).</li>
-<li><b>Expand the cosine.</b> \(\cos(t-\tau)\sec\tau=\cos t+\sin t\tan\tau\).</li>
-<li><b>Integrate each part.</b> \(\int_0^t\sec\tau\,d\tau=\ln(\sec t+\tan t)\) and \(\int_0^t\tan\tau\,d\tau=-\ln(\cos t)\). So \(y=\ln(\sec t+\tan t)-t\cos t+\sin t\ln(\cos t)\).</li>
-<li><b>Evaluate.</b> At \(t=1.2\) the three terms give \(1.673699-0.434829-0.946135=0.292735\).</li>
-</ol>
-<p>Check with determinants: for the basis \(1,\cos t,\sin t\), \(W=1\). Then \(u_1'=\sec t\), \(u_2'=-1\) and \(u_3'=-\tan t\). Integrating these and combining gives the same three terms.</p>
-</div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Forgetting the overlap with \(L\)'s roots gives a trial that solves the homogeneous equation, and matching coefficients then fails. Also, \(\sec t\), \(\tan t\), \(\ln t\) and \(1/t\) have no constant-coefficient annihilator.</p></div>
 <p>Read: Lebl §2.3 and §2.5. UNF schedule: §§6.3–6.4.</p>
 </section>
