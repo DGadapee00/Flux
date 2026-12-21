@@ -343,6 +343,16 @@ for (const [s, v] of [
   if (a.length !== n) err('pickSet', `picked ${a.length} of ${n}`);
   if (new Set(a.map((t) => t.id)).size !== a.length) err('pickSet', 'duplicate problem');
   if (a.map((t) => t.id).join() !== b.map((t) => t.id).join()) err('pickSet', 'same seed gave different sets');
+  // The cumulative final is 8 problems from the whole bank. It must reach every unit, whatever the seed.
+  for (let seed = 1; seed <= 400; seed++) {
+    const final = pickSet(PROBLEMS, progress, { n: 8, seed });
+    const units = new Set(final.map((t) => t.exam));
+    if (units.size !== EXAMS.length) {
+      err('pickSet', `cumulative final with seed ${seed} covers only ${[...units].join(', ')}`);
+      break;
+    }
+    if (final.some((t, i) => i && CHAPTER_ORDER.indexOf(final[i - 1].ch) > CHAPTER_ORDER.indexOf(t.ch))) err('pickSet', `seed ${seed}: the final is not in chapter order`);
+  }
   if (new Set(a.map((t) => t.ch)).size < Math.min(n, new Set(tpls.map((t) => t.ch)).size)) err('pickSet', 'Unit 1 set skipped a chapter');
 }
 
