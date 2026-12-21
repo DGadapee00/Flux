@@ -86,9 +86,9 @@ export default defineScene({
     },
   },
   sliders: [
-    ['c', 'Damping c (N s/m)', 0, 20, 0.1, CSS.green],
-    ['k', 'Stiffness k (N/m)', 4, 32, 0.5, CSS.blue],
-    ['m', 'Mass m (kg)', 0.5, 2, 0.05],
+    ['c', 'Damping c (N s/m)', [0, 20, 0.1], CSS.green],
+    ['k', 'Stiffness k (N/m)', [4, 32, 0.5], CSS.blue],
+    ['m', 'Mass m (kg)', [0.5, 2, 0.05]],
   ],
   switches: [['forces', 'Forces']],
   note: 'Drag the mass and let go, or throw it. Drag the empty space to turn the view.',

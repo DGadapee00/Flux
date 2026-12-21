@@ -126,9 +126,9 @@ export default defineScene({
     },
   },
   sliders: [
-    ['R', 'Resistance R (Ω)', 0, 400, 5, CSS.green],
-    ['L', 'Inductance L (mH)', 20, 400, 5],
-    ['C', 'Capacitance C (µF)', 2, 40, 0.5, CSS.blue],
+    ['R', 'Resistance R (Ω)', [0, 400, 5], CSS.green],
+    ['L', 'Inductance L (mH)', [20, 400, 5]],
+    ['C', 'Capacitance C (µF)', [2, 40, 0.5], CSS.blue],
   ],
   get: (s, key) => Number((key === 'L' ? s.L * 1e3 : key === 'C' ? s.C * 1e6 : s.R).toPrecision(6)),
   set(s, key, v) {

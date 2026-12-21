@@ -40,8 +40,8 @@ export const EXAMS = [
 ];
 export const LAB_META = {
   'laplace-rules': { id: 'laplace-rules', exam: 'u3', title: 'Transform rules' },
-  'higher-order': { id: 'higher-order', exam: 'u2', title: 'Higher-order equations' },
-  'cauchy-euler': { id: 'cauchy-euler', exam: 'u2', title: 'Cauchy–Euler equations' },
+  'higher-order': { id: 'higher-order', exam: 'u2', title: 'Rail on ballast' },
+  'cauchy-euler': { id: 'cauchy-euler', exam: 'u2', title: 'Pipe wall' },
   variation: { id: 'variation', exam: 'u2', title: 'Variation of parameters' },
   'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Tanks, buildings and falls' },
   'exact-substitution': { id: 'exact-substitution', exam: 'u1', title: 'Exact and substitution' },
@@ -56,7 +56,7 @@ export const LAB_META = {
   fourier: { id: 'fourier', exam: 'u3', title: 'Fourier synthesis' },
   rlc: { id: 'rlc', exam: 'u2', title: 'Series circuit' },
   suspension: { id: 'suspension', exam: 'u2', title: 'Car suspension', app: true },
-  resonance: { id: 'resonance', exam: 'u2', title: 'Forced response' },
+  resonance: { id: 'resonance', exam: 'u2', title: 'Machine on a mount' },
   oscillator: { id: 'oscillator', exam: 'u2', title: 'Mass on a spring' },
   coffee: { id: 'coffee', exam: 'u1', title: 'Cooling coffee', app: true },
   'first-order-response': { id: 'first-order-response', exam: 'u1', title: 'First-order response' },

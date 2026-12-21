@@ -13,6 +13,7 @@ body.scene-lab #lab-controls { display: grid; gap: 12px; }
 body.scene-lab .practice-stat { white-space: normal; }
 .scene-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px; }
 .scene-chips.long { grid-template-columns: repeat(2, 1fr); }
+.scene-chips.three { grid-template-columns: repeat(3, 1fr); }
 .scene-chips button, .scene-row .btn { min-height: 34px; padding: 2px 4px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: transparent; color: var(--text-muted); font: 500 12px/1.2 var(--font); cursor: pointer; }
 .scene-chips button:hover, .scene-row .btn:hover { color: var(--text); border-color: var(--border-hover); }
 .scene-chips button[aria-pressed='true'], .scene-row .btn[aria-pressed='true'] { color: var(--text); background: var(--accent-soft); border-color: rgba(88, 196, 221, 0.55); }

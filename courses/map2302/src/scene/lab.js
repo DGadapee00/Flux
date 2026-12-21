@@ -7,9 +7,10 @@ import { advance, newRun, rebase } from './run.js';
 
 const id = (lab, key) => `${lab}-${key}`;
 
-/** Sliders as `[key, label, min, max, step, css colour]`, and buttons as `[key, label]`. */
+/** Sliders as `[key, label, [min, max, step], css colour]`, where the range may be a function of the state, and buttons as `[key, label]`. */
 function controls(spec) {
   return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${spec.sliders
+    .map(([key, label, range, hue]) => [key, label, ...(typeof range === 'function' ? [0, 1, 0.01] : range), hue])
     .map(([key, label, lo, hi, step, hue]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}" /></div></label>`)
     .join('')}<div class="scene-row">${spec.moves === false ? '' : `<button type="button" class="btn" id="${id(spec.id, 'play')}">Pause</button><button type="button" class="btn" id="${id(spec.id, 'slow')}" aria-pressed="false">¼ speed</button>`}${(spec.switches || [])
     .map(([key, label]) => `<button type="button" class="btn" id="${id(spec.id, key)}" aria-pressed="true">${label}</button>`)
@@ -22,7 +23,7 @@ export function defineScene(spec) {
   const read = (s, key) => (spec.get ? spec.get(s, key) : s[key]);
   return defineLab({
     live: true,
-    orbit: Object.values(spec.scene.views).some((v) => !v.flat),
+    orbit: typeof spec.scene.views === 'function' || Object.values(spec.scene.views).some((v) => !v.flat),
     applyScenario(name, s) {
       const sc = scenarios.find((x) => x.id === name) || scenarios[0];
       const { id: scenarioId, name: _n, short: _s, run, ...values } = structuredClone(sc);
@@ -39,7 +40,7 @@ export function defineScene(spec) {
         el(key).addEventListener('input', (e) => {
           const s = api.slice();
           // Mid-motion the body carries on from where it is. Paused, the same release is redrawn.
-          if (model && s.run.playing) rebase(s, model);
+          if (model && s.run.playing && !spec.fixed?.(s)) rebase(s, model);
           if (spec.set) spec.set(s, key, Number(e.target.value));
           else s[key] = Number(e.target.value);
           s.run.stopAt = null;
@@ -58,8 +59,14 @@ export function defineScene(spec) {
       for (const [key] of spec.switches || []) el(key).addEventListener('click', () => api.toggleShow(key));
     },
     syncControls(s) {
-      for (const [key] of spec.sliders) {
+      for (const [key, , range] of spec.sliders) {
         const input = el(key);
+        const on = !spec.hidden?.(s, key);
+        el(`${key}-field`).hidden = !on;
+        if (typeof range === 'function') {
+          const [min, max, step] = range(s).map(String);
+          if (input.max !== max || input.min !== min || input.step !== step) Object.assign(input, { min, max, step });
+        }
         const value = read(s, key);
         if (input === document.activeElement && Math.abs(Number(input.value) - value) < 1e-9) continue;
         if (value < Number(input.min)) input.min = String(value);

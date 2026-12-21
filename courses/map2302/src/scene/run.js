@@ -99,11 +99,12 @@ export function advance(s, dt, model) {
 /** Run up to the time already in the slice and pause there: how a worked example opens. */
 export function openAt(s, { still = false, watch = 3 } = {}) {
   const run = s.run;
-  if (still || !(s.t > 0)) return Object.assign(run, { playing: false, stopAt: null });
+  const start = s.t0 || 0;
+  if (still || !(s.t > start)) return Object.assign(run, { playing: false, stopAt: null });
   run.stopAt = s.t;
-  run.rate = Math.max(1, s.t / (watch * run.speed));
+  run.rate = Math.max(1, (s.t - start) / (watch * run.speed));
   run.playing = true;
-  s.t = 0;
+  s.t = start;
   return run;
 }
 

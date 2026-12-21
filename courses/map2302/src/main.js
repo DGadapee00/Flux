@@ -101,15 +101,26 @@ function enterScene(lab) {
     rig.leave();
     return;
   }
-  const views = Object.entries(lab.scene.views);
-  viewBar.innerHTML = views.map(([id, v]) => `<button type="button" data-view="${id}">${v.label}</button>`).join('');
-  viewBar.classList.toggle('many', views.length > 1);
+  views = null;
+}
+/** A lab with two pictures names its views for the one that is showing. */
+let views = null;
+function syncSceneViews(lab, s) {
+  const next = typeof lab.scene.views === 'function' ? lab.scene.views(s) : lab.scene.views;
+  if (next === views) return;
+  views = next;
+  const list = Object.entries(views);
+  viewBar.innerHTML = list.map(([id, v]) => `<button type="button" data-view="${id}">${v.label}</button>`).join('');
+  viewBar.classList.toggle('many', list.length > 1);
+  placeViews();
+  rig.enter(views);
 }
 function fillChips(lab) {
   const host = document.getElementById('scene-chips');
   if (!host) return;
-  host.classList.toggle('long', lab.scenarios.some((x) => x.short.length > 9));
-  host.innerHTML = lab.scenarios.map((x) => `<button type="button" data-scenario="${x.id}">${x.short}</button>`).join('');
+  host.classList.toggle('long', lab.scenarios.some((x) => x.short?.length > 9));
+  host.classList.toggle('three', lab.scenarios.filter((x) => x.short).length === 3);
+  host.innerHTML = lab.scenarios.filter((x) => x.short).map((x) => `<button type="button" data-scenario="${x.id}">${x.short}</button>`).join('');
   host.addEventListener('click', (e) => {
     if (e.target.dataset.scenario) setScenario(e.target.dataset.scenario);
   });
@@ -121,8 +132,9 @@ function syncChips(s) {
 function startRun(lab, s) {
   if (!s.run) return;
   lab.pace?.(s);
-  s.t = 0;
+  s.t = s.t0 || 0;
   s.run.playing = !still.matches;
+  if (s.run.playing) lab.begin?.(s);
 }
 
 let camTween = null;
@@ -158,7 +170,7 @@ function stepCamera(dt) {
 
 function resetCamera() {
   if (app.lab?.scene) {
-    rig.go(Object.keys(app.lab.scene.views)[0]);
+    rig.go();
     return;
   }
   goCamera(app.lab);
@@ -179,6 +191,7 @@ function toggleSweep() {
   const s = slice();
   if (s.run) {
     s.run.playing = !s.run.playing;
+    if (s.run.playing) app.lab.replay?.(s);
     s.run.stopAt = null;
     app.dirty = true;
     return;
@@ -303,8 +316,7 @@ async function setLab(labId) {
   hud.mount(lab, examById(app.examId), s);
   if (lab.scene) {
     fillChips(lab);
-    placeViews();
-    rig.enter(lab.scene.views);
+    syncSceneViews(lab, s);
   }
   practice?.onMount({ byProblem: loadingProblem });
   writeHash(app.examId, labId, { replace: booting, query: app.query });
@@ -465,7 +477,7 @@ function syncViews() {
     const s = slice();
     ctx.blind = blind();
     // A problem not solved yet shows the release, never the state it asks about.
-    ctx.t = ctx.blind ? 0 : s.t;
+    ctx.t = ctx.blind ? s.t0 || 0 : s.t;
     camera.updateMatrixWorld();
     const avoid = lab.syncViews(s, computed, ctx) || [];
     ctx.handle.stage.settleTags(camera, rig.free, avoid);
@@ -513,6 +525,8 @@ function frame() {
   const s = slice();
   if (lab?.scene) {
     ctx.dt = dt;
+    syncSceneViews(lab, s);
+    if (grab.held) app.dirty = true;
     if (!blind() && lab.tick(dt, s, computed, ctx) && (hudWait -= dt) <= 0) app.dirty = true;
     rig.step(dt);
     placeViews();
