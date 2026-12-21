@@ -261,6 +261,28 @@ body.problem-blind .problems {
   color: var(--text);
 }
 
+/* A stage of a chapter's study order (a course's src/problems/sequence.js). */
+.pb-stage {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 10px 0 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.pb-stage-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  font-size: 11px;
+}
+
 .pb-ch-count {
   font-size: 11px;
   color: var(--text-dim);

@@ -13,6 +13,7 @@
  */
 import { NO_PLUS_C, constantOfIntegration } from '@flux/core';
 import { mathProse, tex } from './shared.js';
+import { closeNotesTab } from '../notes.js';
 import { createLoop } from '../practice/loop.js';
 
 const EXAM_MINUTES = 50;
@@ -100,6 +101,8 @@ function veilNode(el) {
  * @param {object} api
  * @param {object} bank
  * @param {string} bank.homeId Unit selected in the list before one is open.
+ * @param {(id: string) => number} [bank.sequenceRank] Study order inside a chapter. Bank order without it.
+ * @param {(id: string) => { name: string, index: number }|null} [bank.stageOf] The stage heading a problem sits under.
  */
 export function createPractice(api, bank) {
   const {
@@ -125,6 +128,8 @@ export function createPractice(api, bank) {
     examById,
     LAB_META,
     homeId,
+    sequenceRank = () => 0,
+    stageOf = () => null,
   } = bank;
 
   /** What a numeric/choice value looks like to the student (display units, option labels). */
@@ -538,7 +543,7 @@ export function createPractice(api, bank) {
   }
 
   function orderByChapter(tpls) {
-    return [...tpls].sort((a, b) => CHAPTER_ORDER.indexOf(a.ch) - CHAPTER_ORDER.indexOf(b.ch));
+    return [...tpls].sort((a, b) => CHAPTER_ORDER.indexOf(a.ch) - CHAPTER_ORDER.indexOf(b.ch) || sequenceRank(a.id) - sequenceRank(b.id));
   }
 
   // ------------------------------------------------------------------ rendering
@@ -595,6 +600,13 @@ export function createPractice(api, bank) {
             </button>`;
     };
 
+    /** A heading where a new stage of the study order starts. */
+    const stageHTML = (t, before) => {
+      const stage = stageOf(t.id);
+      if (!stage || stage.name === (before && stageOf(before.id)?.name)) return '';
+      return `<div class="pb-stage"><span class="pb-stage-n">${stage.index + 1}</span>${esc(stage.name)}</div>`;
+    };
+
     const byPrinciple = loop.on.principles && st.filter.group === 'principle';
     const groups = byPrinciple ? loop.principleGroups(tpls, all, itemHTML) : [];
     for (const ch of byPrinciple ? [] : CHAPTER_ORDER) {
@@ -609,7 +621,7 @@ export function createPractice(api, bank) {
           <span class="pb-ch-meter" title="${cm}% mastery"><i style="width:${cm}%"></i></span>
           <span class="pb-ch-count">${cc.mastered}/${cc.total}</span>
         </div>
-        ${inCh.map((t) => itemHTML(t)).join('')}
+        ${inCh.map((t, i) => stageHTML(t, inCh[i - 1]) + itemHTML(t)).join('')}
       </section>`);
     }
 
@@ -1328,14 +1340,34 @@ export function createPractice(api, bank) {
   }
 
   function toggle() {
-    if (st.open) close();
-    else open();
+    // Notes cover the practice panel. The Practice button and P then bring practice forward.
+    const covered = closeNotesTab();
+    if (st.open && !covered) close();
+    else if (!st.open) open();
+  }
+
+  /** From the notes: this unit's list, grouped by chapter, scrolled to the chapter asked for. */
+  function showChapter(ch, examId) {
+    if (inExamView()) {
+      open();
+      return;
+    }
+    if (st.cur?.mode === 'practice') leaveProblem({ push: false });
+    st.view = 'list';
+    st.listExam = examId || api.examId();
+    st.filter = { kind: 'all', lab: false, group: 'chapter' };
+    setOpen(true);
+    renderPanel();
+    const el = panel.querySelector(`[data-ch="${ch}"]`);
+    if (el) panel.scrollTop += el.getBoundingClientRect().top - panel.getBoundingClientRect().top - 12;
   }
 
   return {
     toggle,
     open,
     close,
+    showChapter,
+    isOpen: () => st.open,
     escape() {
       const a = document.activeElement;
       if (a && panel.contains(a) && a.matches('input')) {

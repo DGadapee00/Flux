@@ -1,5 +1,15 @@
 import { createNotes } from '@flux/core';
 
+/** The Notes tab on this page. A page has one HUD, so one Notes tab. */
+let mounted = null;
+
+/** Close the Notes tab if it is open. Returns whether it was. */
+export function closeNotesTab() {
+  if (!mounted?.isOpen()) return false;
+  mounted.close();
+  return true;
+}
+
 /**
  * Notes tab, shared by the math and engineering HUDs. Shown only when the course passes `notes`
  * (the manifest has notes). A course that passes none gets null, and the header is untouched.
@@ -11,6 +21,7 @@ import { createNotes } from '@flux/core';
  * @returns {ReturnType<typeof createNotes>|null}
  */
 export function mountNotesTab(api, notesDeps) {
+  mounted = null;
   if (!notesDeps || typeof notesDeps.notesForExam !== 'function') return null;
 
   const practice = document.getElementById('btn-practice');
@@ -58,6 +69,7 @@ export function mountNotesTab(api, notesDeps) {
     notesDeps,
   );
   btn.addEventListener('click', () => notes.toggle());
+  mounted = notes;
   return notes;
 }
 
