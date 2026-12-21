@@ -4,6 +4,8 @@
  * Section ids and titles match. Labs, chapters, and topics exist.
  * Every setup matches one worked example, and the lab agrees within 2%.
  * Every \( \) and \[ \] typesets.
+ * Every worked example poses its problem, works it in at least three numbered steps and closes with
+ * a check or a lesson. Its printed arithmetic is recomputed, and it prints the numbers its lab reads.
  * Every section but the formula sheet has a worked example. The file has PHY 2049's structure:
  * header.top with a legend and a toc, and sections grouped into parts (DECISIONS.md, D32).
  * No word count (D16), and no fixed box recipe (D32).
@@ -18,6 +20,7 @@ import { NOTES, sectionForProblem } from '../src/notes/index.js';
 import { SETUPS, applyExample, matchExamples, setupsFor } from '../src/notes/setups.js';
 import { CHAPTER_ORDER, PROBLEMS } from '../src/problems/index.js';
 import { headlessCtx } from '../src/problems/simbridge.js';
+import { arithmetic, chains, texValue } from './tex-arith.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // The registry is one file per unit (src/notes/units/), each loading its own HTML.
@@ -36,7 +39,20 @@ const unescape = (s) => s
   .replace(/&amp;/g, '&');
 const text = (html) => unescape(html.replace(/<[^>]+>/g, '')).replace(/\s+/g, ' ').trim();
 
+const MATH = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g;
+const mathIn = (html) => [...html.matchAll(MATH)].map((m) => unescape(m[1] ?? m[2]));
+const EXAMPLE = /<div class="box ex"><span class="tag">([\s\S]*?)<\/span>([\s\S]*?)<\/div>/g;
+/** Every number an example prints, as a figure or as arithmetic such as 4/3. */
+const numbersIn = (html) => [
+  ...[...unescape(html).matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0])),
+  ...mathIn(html).flatMap((tex) => chains(tex).flat()).map((side) => texValue(side.tex)).filter(Number.isFinite),
+];
+/** A reading is printed when a number matches it within 1%, in its SI unit or in milli, micro or kilo. */
+const prints = (numbers, want) => want === 0 || numbers.some((n) => [1, 1e3, 1e6, 1e-3].some((k) => Math.abs(Math.abs(n) - Math.abs(want * k)) <= 0.01 * Math.abs(want * k)));
+
 let sections = 0;
+let examples = 0;
+let sums = 0;
 let formulas = 0;
 let shown = 0;
 let readings = 0;
@@ -86,6 +102,19 @@ for (const [key, set] of Object.entries(NOTES)) {
     if (!/<div class="box ex">/.test(sec)) fail(name, `${s.id}: no worked example`);
   }
 
+  for (const [, tagHtml, inner] of html.matchAll(EXAMPLE)) {
+    examples++;
+    const who = `example "${text(tagHtml).replace(/^Worked example · /, '')}"`;
+    const shape = inner.trim().match(/^<p>[\s\S]*?<\/p>\s*<ol>([\s\S]*?)<\/ol>\s*<p>[\s\S]*<\/p>$/);
+    if (!shape) fail(name, `${who}: not a problem, numbered steps and a closing line`);
+    else if ((shape[1].match(/<li>/g) || []).length < 3) fail(name, `${who}: fewer than three steps`);
+    for (const tex of mathIn(inner)) {
+      const { compared, wrong } = arithmetic(tex);
+      sums += compared;
+      for (const w of wrong) fail(name, `${who}: ${w}`);
+    }
+  }
+
   for (const s of set.sections) {
     sections++;
     if (s.lab && !LAB_META[s.lab]) fail(name, `${s.id}: no lab "${s.lab}"`);
@@ -103,7 +132,8 @@ for (const [key, set] of Object.entries(NOTES)) {
     const list = setupsFor(set.exam, s.id);
     if (!list.length) continue;
     const sec = html.match(new RegExp(`<section class="topic" id="${s.id}">([\\s\\S]*?)</section>`))?.[1] || '';
-    const tags = [...sec.matchAll(/<div class="box ex"><span class="tag">([\s\S]*?)<\/span>/g)].map((m) => text(m[1]));
+    const boxes = [...sec.matchAll(EXAMPLE)];
+    const tags = boxes.map((m) => text(m[1]));
     const hits = matchExamples(set.exam, s.id, tags);
     list.forEach((ex, i) => {
       const who = `${s.id} example "${ex.tag ?? `#${ex.n}`}"`;
@@ -130,10 +160,12 @@ for (const [key, set] of Object.entries(NOTES)) {
         continue;
       }
       shown++;
+      const printed = numbersIn(boxes[hits.indexOf(list.indexOf(ex))]?.[2] || '');
       for (const [k, [got, want]] of Object.entries(ex.read(computed, state) || {})) {
         readings++;
         const ok = Number.isFinite(got) && (want === 0 ? Math.abs(got) < 1e-6 : Math.abs(got - want) <= 0.02 * Math.abs(want));
         if (!ok) fail(name, `${who}: the lab reads ${k} = ${got}, the notes say ${want}`);
+        if (!prints(printed, want)) fail(name, `${who}: the example never prints ${k} = ${want}, which its lab reads`);
       }
     }
   }
@@ -182,4 +214,4 @@ if (fails.length) {
   console.error(`notes: ${fails.length} problem(s)\n  ${fails.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`notes: ${Object.keys(NOTES).length} sets (${Object.entries(words).map(([k, n]) => `${k} ${n}`).join(', ')} words) · ${sections} sections · ${formulas} formulas typeset · ${linked.length}/${covered.length} problems link to a section · ${shown} worked examples shown in a lab (${readings} readings)`);
+console.log(`notes: ${Object.keys(NOTES).length} sets (${Object.entries(words).map(([k, n]) => `${k} ${n}`).join(', ')} words) · ${sections} sections · ${formulas} formulas typeset · ${linked.length}/${covered.length} problems link to a section · ${examples} worked examples (${sums} sums recomputed) · ${shown} shown in a lab (${readings} readings)`);

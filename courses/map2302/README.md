@@ -25,6 +25,16 @@ with the principle that decides it.
 `npm test` fails when a problem is missing from the path or has no principle, when a solution's last
 step does not state the answer, or when a prompt prints a coefficient of 1 or a zero term.
 
+## Worked examples in the notes
+
+Each `box ex` has the same shape: a paragraph that poses the problem, an `<ol>` of at least three
+steps that each open with a bold action, and a closing paragraph with a check or the lesson. The tag
+links the example to its lab setup in `src/notes/setups/`, so keep the tag when you edit the text.
+
+`npm test` fails when an example loses that shape, or no longer prints a number its lab reads. It
+also recomputes the printed arithmetic (`scripts/tex-arith.mjs`). An `=` must hold exactly. A rounded
+value needs `\approx`.
+
 One unit per stacked PR, based on the previous branch. Never set standard true.
 
 Unit 2 adds four drawn/animated labs, including the Eibach-spring quarter-car,
