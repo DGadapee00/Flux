@@ -37,7 +37,11 @@ export default [
   parts:[part('C',$=>1+$.y0+$.y0**3,'level C',[[ $=>1+$.y0,'Dropped g(y): integrating M in x leaves a function of y to find from N.'],[$=>1+2*$.y0+$.y0**3,'Double counting: ∫M dx and ∫N dy share the x²y term once, not twice.']]),
    part('y',exactY,'y at the end point',[[ $=>(1+$.y0+$.y0**3-$.x)/($.x*$.x),'Missing y³ in F: solve x²y+x+y³=C, not x²y+x=C.'],[$=>$.y0,'The level is constant along the curve; y itself changes.']])],
   hints:['Integrate M=2xy+1 in x and add g(y).','Differentiate in y and match N to find g. Then F(x,y)=C gives a cubic in y with one real root.'],
-  steps:($,f)=>[String.raw`$F=x^2y+x+y^3$ and $C=F(1,${f($.y0)})=${f(1+$.y0+$.y0**3)}$.`,`Solve ${f($.x*$.x)}y+${f($.x)}+y³=${f(1+$.y0+$.y0**3)} for its real root: y=${f(exactY($))}.`],
+  steps:($,f)=>{const C=1+$.y0+$.y0**3;return [
+   String.raw`$M_y=2x=N_x$, so the form is exact. Integrate $M$ in $x$: $F=x^2y+x+g(y)$.`,
+   String.raw`Match $F_y=x^2+g'(y)$ to $N=x^2+3y^2$: $g=y^3$.`,
+   String.raw`$C=F(1,${f($.y0)})=${f(C)}$. On $x=${f($.x)}$ the curve is $y^3+${f($.x**2)}y+${f($.x)}=${f(C)}$.`,
+   `This cubic rises with y, so it has one real root. C = ${f(C)} and y = ${f(exactY($))}.`];},
   second:$=>({C:simpson(x=>exactCubic.M(x,0),0,1)+simpson(y=>exactCubic.N(1,y),0,$.y0),y:integrate((x,y)=>-exactCubic.M(x,y)/exactCubic.N(x,y),1,$.y0,$.x,2048).end}),
   sim:{scenario:'exact',setup(s,$){Object.assign(s,{x0:1,y0:$.y0,x:$.x});},read:c=>({C:c.C,y:c.y})},
   cases:[cs(N('11'),{y0:1,x:2,order:'level'},{C:3,y:exactCubic.solve(1,1,2)})]}),
@@ -46,26 +50,37 @@ export default [
   text:T=>`The equation (3xy+y²)dx+(x²+xy)dy=0 has y(1)=${T.y0}. Make it exact ${T.route} and find y(${T.x}).`,
   parts:[part('y',$=>factorQuadratic.solve(1,$.y0,$.x),'y at the end point',[[ $=>{const a=$.x,b=1.5*$.x*$.x,c=-(1.5*$.y0+$.y0*$.y0);return (-b+Math.sqrt(b*b-4*a*c))/(2*a);},'No factor: x y²+1.5x²y is not a potential for the original form, since M_y≠N_x.'],[$=>{const C=factorQuadratic.F(1,$.y0);return (-($.x**3)-Math.sqrt($.x**6+2*$.x*$.x*C))/($.x*$.x);},'Wrong branch: the root must pass through the initial point.']])],
   hints:['(M_y−N_x)/N=1/x, so μ=x.','After multiplying, integrate to F=x³y+x²y²/2 and solve the quadratic in y.'],
-  steps:($,f)=>[String.raw`With $\mu=x$, $F=x^3y+x^2y^2/2$ and $C=1+${f($.y0)}^2/2\cdot1=${f(factorQuadratic.F(1,$.y0))}$.`,`Quadratic formula, positive branch: y=${f(factorQuadratic.solve(1,$.y0,$.x))}.`],
+  steps:($,f)=>{const C=factorQuadratic.F(1,$.y0),b=$.x**3,a=$.x**2/2;return [
+   String.raw`$(M_y-N_x)/N=(x+y)/(x^2+xy)=1/x$, so $\mu=x$.`,
+   String.raw`After multiplying, $F=x^3y+x^2y^2/2$ and $C=F(1,${f($.y0)})=${f(C)}$.`,
+   String.raw`At $x=${f($.x)}$: $${f(a)}y^2+${f(b)}y-${f(C)}=0$. Take the root that starts from the positive value $y(1)$.`,
+   String.raw`$y=\dfrac{-${f(b)}+\sqrt{${f(b*b+4*a*C)}}}{${f(2*a)}}$, so $y=${f((-b+Math.sqrt(b*b+4*a*C))/(2*a))}$.`];},
   second:$=>({y:integrate((x,y)=>-factorQuadratic.M(x,y)/factorQuadratic.N(x,y),1,$.y0,$.x,2048).end}),
   sim:{scenario:'factor',setup(s,$){Object.assign(s,{x0:1,y0:$.y0,x:$.x});},read:c=>({y:c.y})},
   cases:[cs(N('11'),{y0:1,x:2,route:'mu'},{y:.179449})]}),
  nc({id:'u1.homogeneous',title:'Put v=y/x and separate',topics:['substitution'],lab:'exact-substitution',level:2,
   vars:{y0:range(1,2,.5),x:range(1.5,3,.5),ask:choice(['y','y'],['v','the ratio v=y/x'])},
   text:T=>`Solve y′=(x²+y²)/(xy) with y(1)=${T.y0}. Report ${T.ask} at x=${T.x}.`,
-  parts:[part('r',$=>{const y=homogeneousRatio.solve(1,$.y0,$.x);return $.ask==='y'?y:y/$.x;},'requested value',[[ $=>{const y=$.x*Math.sqrt((1+$.y0**2)*$.x*$.x-1);return $.ask==='y'?y:y/$.x;},'Missing v term: y=vx gives y′=v+xv′, not xv′.'],[$=>{const v=Math.sqrt($.y0**2+2*Math.log($.x));return $.ask==='y'?v:v*$.x;},$=>$.ask==='y'?'Undo the substitution: y=vx, not v.':'v is y/x; this value is y.']])],
+  parts:[part('r',$=>{const y=homogeneousRatio.solve(1,$.y0,$.x);return $.ask==='y'?y:y/$.x;},T=>`${T.ask} at x=${T.x}`,[[ $=>{const y=$.x*Math.sqrt((1+$.y0**2)*$.x*$.x-1);return $.ask==='y'?y:y/$.x;},'Missing v term: y=vx gives y′=v+xv′, not xv′.'],[$=>{const v=Math.sqrt($.y0**2+2*Math.log($.x));return $.ask==='y'?v:v*$.x;},$=>$.ask==='y'?'Undo the substitution: y=vx, not v.':'v is y/x; this value is y.']])],
   hints:['Write the right side as v+1/v with v=y/x.','Use y′=v+xv′, separate v dv=dx/x, and apply v(1)=y₀.'],
-  steps:($,f)=>[String.raw`$xv'=1/v$, so $v^2=${f($.y0**2)}+2\ln x$.`,`At x=${f($.x)}, v=${f(homogeneousRatio.solve(1,$.y0,$.x)/$.x)} and y=${f(homogeneousRatio.solve(1,$.y0,$.x))}.`],
+  steps:($,f)=>{const v=Math.sqrt($.y0**2+2*Math.log($.x));return [
+   String.raw`Put $y=vx$, so $y'=v+xv'$. The right side is $v+1/v$, which leaves $xv'=1/v$.`,
+   String.raw`Separate: $v\,dv=dx/x$, so $v^2=${f($.y0**2)}+2\ln x$.`,
+   String.raw`At $x=${f($.x)}$, $v=${f(v)}$${$.ask==='y'?String.raw`, and $y=vx=${f(v*$.x)}$`:''}.`];},
   second:$=>{const y=integrate(homogeneousRatio.f,1,$.y0,$.x,2048).end;return {r:$.ask==='y'?y:y/$.x};},
   sim:{scenario:'homogeneous',setup(s,$){Object.assign(s,{x0:1,y0:$.y0,x:$.x});},read:(c,s,$)=>({r:$.ask==='y'?c.y:c.v})},
   cases:[cs(N('12'),{y0:1,x:2,ask:'y'},{r:3.08953})]}),
  nc({id:'u1.bernoulli',title:'w=1/y makes a Bernoulli equation linear',topics:['substitution'],lab:'exact-substitution',level:2,
   vars:{y0:range(.5,1.5,.25),x:range(1.2,1.6,.2),ask:choice(['y','the value y(x)'],['pole','the x where the solution blows up'])},
   text:T=>`Solve y′+y/x=xy² with y(1)=${T.y0}. Find ${T.ask}${T.ask==='the value y(x)'?` at x=${T.x}`:''}.`,
-  parts:[part('r',$=>$.ask==='y'?bernoulliSquare.solve(1,$.y0,$.x):bernoulliSquare.pole(1,$.y0),'requested value',[[ $=>$.ask==='y'?$.x*(1/$.y0+1-$.x):1/$.y0,$=>$.ask==='y'?'This is w=1/y. Invert it to get y.':'K=1/(x₀y₀)+x₀; the x₀ term is missing.'],[$=>{if($.ask==='y'){const D=1/$.y0+1/3;return $.x/(D-$.x**3/3);}return (1/$.y0+1)/2;},$=>$.ask==='y'?'Sign error: with w=1/y the equation is w′−w/x=−x.':'K/2 is where w peaks, not where it reaches zero.']])],
+  parts:[part('r',$=>$.ask==='y'?bernoulliSquare.solve(1,$.y0,$.x):bernoulliSquare.pole(1,$.y0),(T,$)=>$.ask==='y'?`y(${T.x})`:'blow-up point x',[[ $=>$.ask==='y'?$.x*(1/$.y0+1-$.x):1/$.y0,$=>$.ask==='y'?'This is w=1/y. Invert it to get y.':'K=1/(x₀y₀)+x₀; the x₀ term is missing.'],[$=>{if($.ask==='y'){const D=1/$.y0+1/3;return $.x/(D-$.x**3/3);}return (1/$.y0+1)/2;},$=>$.ask==='y'?'Sign error: with w=1/y the equation is w′−w/x=−x.':'K/2 is where w peaks, not where it reaches zero.']])],
   valid:$=>$.x<bernoulliSquare.pole(1,$.y0)-.15,
   hints:['Divide by y² and put w=1/y.','Solve w′−w/x=−x with the factor 1/x, then invert.'],
-  steps:($,f)=>[String.raw`$(w/x)'=-1$, so $w=x(K-x)$ with $K=${f(bernoulliSquare.pole(1,$.y0))}$.`,`y=1/(x(K−x)); it blows up at x=K.`],
+  steps:($,f)=>{const K=1+1/$.y0;return [
+   String.raw`Divide by $y^2$ and put $w=1/y$: $w'-w/x=-x$.`,
+   String.raw`The factor $1/x$ gives $(w/x)'=-1$, so $w=x(K-x)$. From $w(1)=${f(1/$.y0)}$, $K=${f(K)}$.`,
+   $.ask==='y'?String.raw`$y=\dfrac{1}{x(K-x)}$, so $y(${f($.x)})=1/${f($.x*(K-$.x))}=${f(1/($.x*(K-$.x)))}$.`
+    :String.raw`$y=1/w$ blows up where $w=0$, at $x=K=${f(K)}$.`];},
   second:$=>{if($.ask==='y')return {r:integrate(bernoulliSquare.f,1,$.y0,$.x,2048).end};
    // The pole of y is the zero of w=1/y. Integrate w′=w/x−x by RK4 and bisect on its sign.
    const w=x=>integrate((u,w)=>w/u-u,1,1/$.y0,x,1024).end;let lo=1,hi=4;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(w(m)>0)lo=m;else hi=m;}return {r:(lo+hi)/2};},
@@ -86,10 +101,15 @@ export default [
   cases:[cs(N('12'),{eq:'b'},{sub:'w'})]}),
  nc({id:'u1.two-tanks',title:'Salt flows from one tank into the next',topics:['first-order-models'],lab:'first-order-models',level:2,
   vars:{q:range(2,6,1),V1:range(80,120,20),V2:range(40,60,10),a0:range(10,30,10),t:range(5,20,5),ask:choice(['salt','salt in tank 2 (kg) at the given time'],['peak','time (min) when tank 2 holds the most salt'])},
-  text:T=>`Tank 1 holds ${T.V1} L with ${T.a0} kg of salt; tank 2 holds ${T.V2} L of fresh water. Fresh water enters tank 1 at ${T.q} L/min, tank 1 drains into tank 2 at that rate, and tank 2 drains at that rate. Find the ${T.ask}${T.ask.startsWith('salt')?` at ${T.t} min`:''}.`,
-  parts:[part('r',$=>{const r=twoTanks($.q,$.V1,$.V2,$.a0,0,$.t);return $.ask==='salt'?r.b:r.peak;},'requested value',[[ $=>{const r=twoTanks($.q,$.V1,$.V2,$.a0,0,$.t);return $.ask==='salt'?r.a:1/r.k1;},$=>$.ask==='salt'?'This is tank 1. Tank 2 gains what tank 1 loses.':'1/k₁ is tank 1’s time constant, not the peak of tank 2.'],[$=>{const k1=$.q/$.V1,k2=$.q/$.V2;return $.ask==='salt'?k1*$.a0*$.t*Math.exp(-k1*$.t):Math.log(k2/k1)/(k1-k2);},$=>$.ask==='salt'?'Both tanks have their own rate: k₂=q/V₂, not q/V₁.':'Sign error: t*=ln(k₁/k₂)/(k₁−k₂) is positive.']])],
+  text:(T,$)=>`Tank 1 holds ${T.V1} L with ${T.a0} kg of salt. Tank 2 holds ${T.V2} L of fresh water. Fresh water enters tank 1 at ${T.q} L/min, tank 1 drains into tank 2 at that rate, and tank 2 drains at that rate. ${$.ask==='salt'?`Find the salt in tank 2 after ${T.t} min.`:'Find the time when tank 2 holds the most salt.'}`,
+  parts:[part('r',$=>{const r=twoTanks($.q,$.V1,$.V2,$.a0,0,$.t);return $.ask==='salt'?r.b:r.peak;},(T,$)=>$.ask==='salt'?'salt in tank 2 (kg)':'time of the peak (min)',[[ $=>{const r=twoTanks($.q,$.V1,$.V2,$.a0,0,$.t);return $.ask==='salt'?r.a:1/r.k1;},$=>$.ask==='salt'?'This is tank 1. Tank 2 gains what tank 1 loses.':'1/k₁ is tank 1’s time constant, not the peak of tank 2.'],[$=>{const k1=$.q/$.V1,k2=$.q/$.V2;return $.ask==='salt'?k1*$.a0*$.t*Math.exp(-k1*$.t):Math.log(k2/k1)/(k1-k2);},$=>$.ask==='salt'?'Both tanks have their own rate: k₂=q/V₂, not q/V₁.':'Sign error: t*=ln(k₁/k₂)/(k₁−k₂) is positive.']])],
   hints:['Write a′=−k₁a and b′=k₁a−k₂b with k=q/V.','Solve a first, then use it as the input to b. For the peak, set b′=0.'],
-  steps:($,f)=>{const r=twoTanks($.q,$.V1,$.V2,$.a0,0,$.t);return [`k₁=${f(r.k1)}, k₂=${f(r.k2)} per min.`,String.raw`$b=k_1a_0(e^{-k_1t}-e^{-k_2t})/(k_2-k_1)$; peak at $\ln(k_1/k_2)/(k_1-k_2)=${f(r.peak)}$ min.`];},
+  steps:($,f)=>{const k1=$.q/$.V1,k2=$.q/$.V2;return [
+   String.raw`$a'=-k_1a$ and $b'=k_1a-k_2b$, with $k_1=q/V_1=${f(k1)}$ and $k_2=q/V_2=${f(k2)}$ per min.`,
+   String.raw`Tank 1 empties on its own: $a=${f($.a0)}e^{-k_1t}$.`,
+   String.raw`Use that as the input to tank 2: $b=\dfrac{k_1a_0}{k_2-k_1}(e^{-k_1t}-e^{-k_2t})$.`,
+   $.ask==='salt'?String.raw`At $t=${f($.t)}$: $b=${f(k1*$.a0/(k2-k1))}(${f(Math.exp(-k1*$.t))}-${f(Math.exp(-k2*$.t))})$, so $b=${f(k1*$.a0/(k2-k1)*(Math.exp(-k1*$.t)-Math.exp(-k2*$.t)))}$ kg.`
+    :String.raw`Set $b'=0$: $k_1e^{-k_1t}=k_2e^{-k_2t}$, so $t=\dfrac{\ln(k_2/k_1)}{k_2-k_1}=${f(Math.log(k2/k1)/(k2-k1))}$ min.`];},
   second:$=>{if($.ask==='salt')return {r:integrate((t,[a,b])=>[-$.q*a/$.V1,$.q*a/$.V1-$.q*b/$.V2],0,[$.a0,0],$.t,2048).end[1]};
    // The peak is where b′=k₁a−k₂b changes sign; bisect on RK4 values.
    const db=t=>{const [a,b]=integrate((u,[a,b])=>[-$.q*a/$.V1,$.q*a/$.V1-$.q*b/$.V2],0,[$.a0,0],t,1024).end;return $.q*a/$.V1-$.q*b/$.V2;};let lo=0.01,hi=200;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(db(m)>0)lo=m;else hi=m;}return {r:(lo+hi)/2};},
@@ -98,9 +118,16 @@ export default [
  nc({id:'u1.building',title:'A building on a daily temperature cycle',topics:['first-order-models'],lab:'first-order-models',level:2,
   vars:{K:range(.1,.4,.1),M0:range(5,15,5),B:range(4,10,2),H:range(1,3,1),ask:choice(['mean','mean indoor temperature (°C)'],['swing','indoor daily swing amplitude (°C)'],['lag','time lag behind the outdoors (h)'])},
   text:T=>`Outdoors follows M=${T.M0}−${T.B} cos(πt/12) °C, t in hours. The building loses heat at K=${T.K} per hour and a furnace adds ${T.H} °C per hour. Once the start-up transient has died out, find the ${T.ask}.`,
-  parts:[part('r',$=>{const r=building($.K,$.M0,$.B,$.H,W,0,0);return $.ask==='mean'?r.mean:$.ask==='swing'?r.swing:r.lag;},'requested value',[[ $=>$.ask==='mean'?$.M0+$.H:$.ask==='swing'?$.B:Math.atan(W/$.K),$=>$.ask==='mean'?'The furnace raises the level by H/K, not H.':$.ask==='swing'?'The walls attenuate the outdoor swing by 1/√(1+(ω/K)²).':'atan(ω/K) is a phase in radians; divide by ω for hours.'],[$=>$.ask==='mean'?$.M0:$.ask==='swing'?$.B/(1+(W/$.K)**2):Math.atan($.K/W)/W,$=>$.ask==='mean'?'The furnace term H is missing.':$.ask==='swing'?'Gain needs a square root: 1/√(1+(ω/K)²).':'The lag angle is atan(ω/K), not atan(K/ω).']])],
+  parts:[part('r',$=>{const r=building($.K,$.M0,$.B,$.H,W,0,0);return $.ask==='mean'?r.mean:$.ask==='swing'?r.swing:r.lag;},T=>T.ask,[[ $=>$.ask==='mean'?$.M0+$.H:$.ask==='swing'?$.B:Math.atan(W/$.K),$=>$.ask==='mean'?'The furnace raises the level by H/K, not H.':$.ask==='swing'?'The walls attenuate the outdoor swing by 1/√(1+(ω/K)²).':'atan(ω/K) is a phase in radians; divide by ω for hours.'],[$=>$.ask==='mean'?$.M0:$.ask==='swing'?$.B/(1+(W/$.K)**2):Math.atan($.K/W)/W,$=>$.ask==='mean'?'The furnace term H is missing.':$.ask==='swing'?'Gain needs a square root: 1/√(1+(ω/K)²).':'The lag angle is atan(ω/K), not atan(K/ω).']])],
   hints:['Write T′=K(M−T)+H, a linear equation with constant coefficient K.','Constant inputs set the mean; the cosine input gives gain 1/√(1+(ω/K)²) and phase atan(ω/K).'],
-  steps:($,f)=>{const r=building($.K,$.M0,$.B,$.H,W,0,0);return [`ω=π/12 per hour and ω/K=${f(W/$.K)}.`,`Mean ${f(r.mean)} °C, swing ${f(r.swing)} °C, lag ${f(r.lag)} h.`];},
+  steps:($,f)=>{const g=W/$.K;return [
+   String.raw`$T'=K(M-T)+H$, with $\omega=\pi/12$ per hour and $\omega/K=${f(g)}$.`,
+   $.ask==='mean'?String.raw`Average over a day. The cosine averages to zero, so $0=K(M_0-\bar T)+H$.`
+    :$.ask==='swing'?String.raw`The walls act as a first-order filter with gain $1/\sqrt{1+(\omega/K)^2}=${f(1/Math.hypot(1,g))}$.`
+    :String.raw`The indoor phase lag is $\operatorname{atan}(\omega/K)=${f(Math.atan(g))}$ rad.`,
+   $.ask==='mean'?String.raw`$\bar T=M_0+H/K=${f($.M0)}+${f($.H/$.K)}=${f($.M0+$.H/$.K)}$ °C.`
+    :$.ask==='swing'?String.raw`Swing: $${f($.B)}\times${f(1/Math.hypot(1,g))}=${f($.B/Math.hypot(1,g))}$ °C.`
+    :String.raw`Divide by $\omega=${f(W)}$ to get hours: lag $=${f(Math.atan(g)/W)}$ h.`];},
   second:$=>{// Run RK4 for ten days, then project the last day onto 1, cos ωt and sin ωt.
    const f=(t,T)=>$.K*($.M0-$.B*Math.cos(W*t)-T)+$.H,start=integrate(f,0,$.M0+$.H/$.K,216,8192).end,day=integrate(f,216,start,240,2400);
    let mean=0,P=0,Q=0;for(let i=1;i<day.ts.length;i++){const h=day.ts[i]-day.ts[i-1],g=k=>[day.ys[k],day.ys[k]*Math.cos(W*day.ts[k]),day.ys[k]*Math.sin(W*day.ts[k])];const a=g(i-1),b=g(i);mean+=h*(a[0]+b[0])/48;P+=h*(a[1]+b[1])/24;Q+=h*(a[2]+b[2])/24;}
@@ -110,11 +137,14 @@ export default [
   cases:[cs(N('13'),{K:.2,M0:10,B:8,H:2,ask:'swing'},{r:4.857})]}),
  nc({id:'u1.drag',title:'Gravity against drag',topics:['first-order-models'],lab:'first-order-models',level:2,
   vars:{model:choice(['linear','linear drag bv'],['quadratic','quadratic drag cv²']),m:range(2,6,2),k:range(.2,.6,.2),t:range(2,6,2)},
-  text:T=>`A ${T.m} kg body falls from rest with ${T.model}, coefficient ${T.k} (kg/s for bv, kg/m for cv²). Use g=9.81 m/s². Find its terminal speed and its speed after ${T.t} s.`,
+  text:(T,$)=>`A ${T.m} kg body falls from rest with ${T.model}, where ${$.model==='linear'?`b=${T.k} kg/s`:`c=${T.k} kg/m`}. Use g=9.81 m/s². Find its terminal speed and its speed after ${T.t} s.`,
   parts:[part('vt',$=>$.model==='linear'?$.m*G/$.k:Math.sqrt($.m*G/$.k),'terminal speed (m/s)',[[ $=>$.model==='linear'?$.m*G*$.k:$.m*G/$.k,$=>$.model==='linear'?'Terminal speed balances mg=bv, so v=mg/b.':'Quadratic drag needs a square root: v=√(mg/c).'],[$=>$.model==='linear'?$.k/($.m*G):$.k/($.m*G),'Inverted ratio: drag balances weight at v_t, so v_t grows with m.']]),
    part('v',$=>$.model==='linear'?linearDrag($.m,$.k,G,0,$.t).v:quadraticDrag($.m,$.k,G,0,$.t).v,'speed at the given time (m/s)',[[ $=>G*$.t,'Drag is missing: g t is free fall.'],[$=>$.model==='linear'?$.m*G/$.k*Math.exp(-$.k*$.t/$.m):Math.sqrt($.m*G/$.k)*Math.tanh($.t),$=>$.model==='linear'?'From rest the speed is v_t(1−e^(−bt/m)), which starts at zero.':'The tanh argument is g t/v_t, not t.']])],
   hints:['Set v′=0 to find the terminal speed.','Linear drag: integrating factor. Quadratic drag: separate and use partial fractions, which gives tanh.'],
-  steps:($,f)=>[`v_t=${f($.model==='linear'?$.m*G/$.k:Math.sqrt($.m*G/$.k))} m/s.`,`v(${f($.t)})=${f($.model==='linear'?linearDrag($.m,$.k,G,0,$.t).v:quadraticDrag($.m,$.k,G,0,$.t).v)} m/s.`],
+  steps:($,f)=>{const L=$.model==='linear',vt=L?$.m*G/$.k:Math.sqrt($.m*G/$.k),v=L?vt*(1-Math.exp(-$.k*$.t/$.m)):vt*Math.tanh(G*$.t/vt);return [
+   L?String.raw`$mv'=mg-bv$. At terminal speed $v'=0$, so $v_t=mg/b$.`:String.raw`$mv'=mg-cv^2$. At terminal speed $v'=0$, so $v_t=\sqrt{mg/c}$.`,
+   L?String.raw`From rest, $v=v_t(1-e^{-bt/m})$.`:String.raw`Separate and use partial fractions. From rest, $v=v_t\tanh(gt/v_t)$.`,
+   String.raw`$v_t=${f(vt)}$ m/s, and $v(${f($.t)})=${f(v)}$ m/s.`];},
   second:$=>{const drag=$.model==='linear'?v=>$.k*v:v=>$.k*v*v,v=integrate((t,v)=>G-drag(v)/$.m,0,0,$.t,2048).end,vt=integrate((t,v)=>G-drag(v)/$.m,0,0,400*$.m/$.k,20000).end;return {vt,v};},
   sim:{scenario:'linear',setup(s,$){Object.assign(s,{model:$.model,m:$.m,b:$.k,c:$.k,v0:0,t:$.t});},read:c=>({vt:c.vt,v:c.y})},
   cases:[cs(N('13'),{model:'linear',m:2,k:.5,t:4},{vt:39.24,v:24.80})]}),

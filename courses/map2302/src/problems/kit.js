@@ -58,3 +58,25 @@ export function problem(spec) {
 }
 
 export const kase = (src, v, want, o = {}) => ({ src, v, want, note: o.note ?? null });
+
+/** A given number as it reads in a prompt: up to six figures and a true minus sign. */
+const given = (x) => String(Number(x.toPrecision(6))).replace('-', '−');
+
+/**
+ * A sum with clean coefficients, for prompts and for TeX. `lin([3, 'x″'], [1, 'x′'], [0, 'x'], [-2, ''])`
+ * reads 3x″+x′−2: a coefficient of 1 is not printed and a zero term drops out.
+ */
+export const lin = (...terms) => {
+  const kept = terms.filter(([c]) => c !== 0);
+  if (!kept.length) return '0';
+  return kept.map(([c, name], i) => {
+    const size = Math.abs(c) === 1 && name ? name : given(Math.abs(c)) + name;
+    return (c < 0 ? '−' : i ? '+' : '') + size;
+  }).join('');
+};
+
+/** A 2×2 matrix [a, b, c, d] in TeX. */
+export const mat = ([a, b, c, d]) => String.raw`\begin{pmatrix}${given(a)}&${given(b)}\\${given(c)}&${given(d)}\end{pmatrix}`;
+
+/** A printed number, in brackets when it is negative or a power of ten, so it can follow an operator. */
+export const par = (s) => (/^[-−]|×/.test(s) ? `(${s})` : s);

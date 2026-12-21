@@ -16,7 +16,10 @@
  *   8. a `why` on every option of every choice part
  *   9. at least two traps per numeric template, each a value the grader rejects with its own
  *      message in at least 3 of 4 versions (a trap that lands on the answer teaches nothing)
- *  10. a third of each unit conceptual (the standard asks 25%), and 60% of the bank varied by structure
+ *  10. the last step of a solution states every numeric answer, as "= value"
+ *  11. no broken wording: unit or zero coefficients ("1y", "0s"), a power of one ("t^1"), doubled
+ *      signs, or an answer box called only "requested value"
+ *  12. a third of each unit conceptual (the standard asks 25%), and 60% of the bank varied by structure
  */
 import { dimEqual, formatDim, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { LAB_META, EXAMS } from '../src/data/catalog.js';
@@ -64,8 +67,41 @@ function checkRender(tpl, inst) {
   const blob = strings.join('\n');
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
   for (const s of strings) {
-    if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
+    // An unknown command such as \\pmi raises no error: KaTeX prints its name in red.
+    if (/katex-error|#cc0000/.test(mathProse(s))) err(tpl.id, `KaTeX cannot parse this: ${s}`);
   }
+}
+
+/** Every number the text sets equal to something: "y = −1.2 × 10⁻³" gives −0.0012. */
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+function statedValues(s) {
+  const plain = s.replace(/−/g, '-').replace(/⁻/g, '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => SUPERSCRIPT.indexOf(c));
+  return [...plain.matchAll(/[=≈]\s*(-?\d+(?:\.\d+)?)(?:\s*×\s*10(-?\d+))?(?!\.\d|[\d(^/*]|\s*[×+\-·]|\s?[A-Za-z]+\()/g)].map((m) => Number(m[1]) * 10 ** Number(m[2] || 0));
+}
+
+/** A solution ends on its answer: the last step states each numeric part's value. */
+function checkFinish(tpl, inst, label) {
+  const steps = render(inst).steps;
+  const said = statedValues(steps[steps.length - 1] || '');
+  for (const p of tpl.parts.filter((q) => q.kind === 'numeric')) {
+    const want = expected(p, inst.$) / (p.scale ?? 1);
+    if (!said.some((v) => Math.abs(v - want) <= 0.0051 * Math.abs(want) + 1e-12)) err(tpl.id, `${label}: the last step does not state ${p.id} = ${want.toPrecision(4)}: ${steps[steps.length - 1]}`);
+  }
+}
+
+const BROKEN = [
+  [/(^|[^\d.^\w])1(?:[xytsI](?![a-z\d])| [xyt](?![a-z\d])|\\?(?:cos|sin|exp)|e\^| (?:cos|sin|exp)\()/, 'a coefficient of 1 is printed'],
+  [/(^|[^\d.^\w])0(?:[xyts](?![a-z\d])|\\?(?:cos|sin|exp)|e\^| (?:cos|sin|exp)\()/, 'a zero term is printed'],
+  [/(?<!\\int_\S*)\^\{?1\}?(?![\d./])/, 'a power of 1 is printed'],
+  [/[+−-]\s*[+−-]/, 'two signs in a row'],
+];
+const VAGUE = /^(requested\b.*|inferred parameter|state|total state|value|conclusion|constant quantity)$/i;
+function checkWording(tpl, inst) {
+  const r = render(inst);
+  for (const s of [r.text, ...r.steps, ...r.hints, ...r.parts.map((p) => p.label || '')]) {
+    for (const [re, why] of BROKEN) if (re.test(s)) err(tpl.id, `${why}: ${s}`);
+  }
+  for (const p of r.parts) if (p.kind === 'numeric' && (!p.label || VAGUE.test(p.label))) err(tpl.id, `the answer box says only "${p.label}"`);
 }
 
 function checkAnswers(tpl, inst, label) {
@@ -243,6 +279,8 @@ for (const tpl of PROBLEMS) {
       break;
     }
     checkAnswers(tpl, inst, `seed ${seed}`);
+    checkFinish(tpl, inst, `seed ${seed}`);
+    checkWording(tpl, inst);
     checkWhy(tpl, inst);
     checkTraps(tpl, inst);
     try {
