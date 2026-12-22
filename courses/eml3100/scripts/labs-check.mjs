@@ -5,6 +5,7 @@
  * Each lab has two or three predict-first prompts, and the lab's own numbers give `expect`.
  * draw() stays in the browser (smoke.mjs). This only calls recompute.
  */
+import { readFileSync } from 'node:fs';
 import { choices, outcomes, run } from '@flux/shells/engineering/predict.js';
 import { LAB_META } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
@@ -28,6 +29,10 @@ function finite(id, computed) {
     if (typeof value === 'number' && !Number.isFinite(value)) fails.push(`${id}: ${key} is ${value}`);
   }
 }
+
+// A key written twice in the predictions file drops the first list without a word.
+const written = [...readFileSync(new URL('../src/labs/predictions.js', import.meta.url), 'utf8').matchAll(/^  '?([\w-]+)'?: \[/gm)].map((m) => m[1]);
+for (const [i, id] of written.entries()) if (written.indexOf(id) !== i) fails.push(`${id}: predictions.js has two lists for this lab`);
 
 for (const id of Object.keys(LAB_META)) {
   const lab = await loadLab(id);
