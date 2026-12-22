@@ -72,7 +72,7 @@ function solveDensity(P, T, p, lo, hi) {
 export const airReal = (() => {
   const c = { terms: AIR_TERMS, R: 8.31451 / 0.02896546, Tr: 132.6312, rhor: 10447.7 * 0.02896546 };
   const P = pressureOf(c);
-  return { R: c.R, Tc: 132.5306, pc: 3.786e6, tp: (T, p) => ({ T, p, v: 1 / solveDensity(P, T, p, 1e-9, 1000) }) };
+  return { R: c.R, Tc: 132.5306, pc: 3.786e6, tp: (T, p) => ({ T, p, v: 1 / solveDensity(P, T, p, 1e-9, 1000) }), pOf: (T, v) => P(T, 1 / v).p };
 })();
 
 export const r134aRaw = (() => {

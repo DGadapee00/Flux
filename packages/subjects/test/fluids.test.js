@@ -111,3 +111,27 @@ test('phases and paths', () => {
   close(along(path, 'q', path[200].q).T, path[200].T, 1e-12, 'along');
   close(simpson((x) => x * x, 0, 3), 9, 1e-12, 'simpson');
 });
+
+// Argon from CoolProp 8.1 (Tegeler, Span and Wagner), T_c 150.687 K, p_c 4.863 MPa.
+test('the generalized chart follows argon', async () => {
+  const { chartZ, boilingPr } = await import('../src/thermo/lee-kesler.js');
+  for (const [t, p, Z] of ARGON) close(chartZ(t, p), Z, 0.02, `Z ${t} ${p}`);
+  close(boilingPr(0.8), 0.257097, 0.03, 'boiling');
+  close(chartZ(1, 1, 'g'), 0.29, 0.08, 'critical');
+});
+const ARGON = [[0.85, 0.1, 0.94443], [0.85, 0.4, 0.06699], [0.85, 1.5, 0.23937], [0.85, 4, 0.59858], [0.85, 8, 1.12643], [1.05, 0.1, 0.97066], [1.05, 0.4, 0.87453], [1.05, 1.5, 0.30838], [1.05, 4, 0.58044], [1.05, 8, 1.02628], [1.2, 0.1, 0.98056], [1.2, 0.4, 0.91990], [1.2, 1.5, 0.66433], [1.2, 4, 0.61596], [1.2, 8, 0.99310], [1.6, 0.1, 0.99262], [1.6, 0.4, 0.97078], [1.6, 1.5, 0.89786], [1.6, 4, 0.83233], [1.6, 8, 1.00587], [2.2, 0.1, 0.99834], [2.2, 0.4, 0.99371], [2.2, 1.5, 0.98156], [2.2, 4, 0.98646], [2.2, 8, 1.08074]];
+
+test('the standard atmosphere is hydrostatic', async () => {
+  const { ISA, isaPressureAt, isaTemperature } = await import('../src/thermo/atmosphere.js');
+  for (const z of [500, 1609.344, 3000, 8848]) close(isaPressureAt(z), ISA.p0 * Math.exp(-simpson((y) => 9.80665 / (ISA.R * isaTemperature(y)), 0, z)), 1e-9, `at ${z} m`);
+});
+
+test('a rigid tank leaves the dome exactly where the saturated volume equals its own', () => {
+  for (const [fl, v, side] of [[WATER, 0.0015, 'f'], [WATER, 0.3396, 'g'], [R134A, 0.36e-3 / 0.34, 'f']]) {
+    const list = isochore(fl, v, 293.15, fl === WATER ? 800 : 380, { top: 1e8 });
+    const last = list.filter((r) => r.x !== undefined).at(-1);
+    assert.equal(last.x, side === 'g' ? 1 : 0);
+    assert.ok(Math.abs(fl.sat(last.T)[side].v / v - 1) < 1e-8, `${fl.id}: v = ${fl.sat(last.T)[side].v}, want ${v}`);
+    for (let i = 1; i < list.length; i++) assert.ok(list[i].T > list[i - 1].T && list[i].u >= list[i - 1].u);
+  }
+});

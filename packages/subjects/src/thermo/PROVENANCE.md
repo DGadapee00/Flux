@@ -57,3 +57,7 @@ reactant enthalpies (`test/thermo.test.js`). Course problems use the library's â
   straight line. No problem uses a state there.
 - `index.js` still refuses region 3. The problem banks draw their versions from the states it covers, and
   widening it would change versions that students have already saved.
+- **The generalized chart** (`lee-kesler.js`) is the simple fluid of Lee and Kesler, AIChE J. 21, 510 (1975),
+  with the vapour-pressure line from the same paper. The test holds it to argon from CoolProp within 3%.
+- **The standard atmosphere** (`atmosphere.js`) is the layer below 11 km. The test integrates
+  dp/p = âˆ’g dz/(RT) and must agree.

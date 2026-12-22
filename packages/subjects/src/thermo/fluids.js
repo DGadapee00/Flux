@@ -20,13 +20,27 @@ import { region3 } from './region3.js';
 const KEYS = ['v', 'u', 'h', 's'];
 const blend = (r, x) => ({ T: r.T, p: r.p, x, ...Object.fromEntries(KEYS.map((k) => [k, r.f[k] + x * (r.g[k] - r.f[k])])) });
 
-/** Bisection for an increasing f. */
-function rise(f, want, lo, hi, n = 80) {
+/** Where an increasing f reaches `want`: false position, with a bisection whenever that stalls. */
+function rise(f, want, lo, hi) {
   let [a, b] = [lo, hi];
-  for (let i = 0; i < n && b - a > 1e-14 * Math.abs(b); i++) {
-    const m = (a + b) / 2;
-    if (f(m) < want) a = m;
-    else b = m;
+  let [fa, fb] = [f(a) - want, f(b) - want];
+  if (fa >= 0) return a;
+  if (fb <= 0) return b;
+  for (let i = 0; i < 120 && b - a > 4e-15 * Math.abs(b); i++) {
+    const width = b - a;
+    for (const m of [b - (fb * (b - a)) / (fb - fa), b - (fb * (b - a)) / (fb - fa) + 1e-12 * width]) {
+      if (!(m > a && m < b)) continue;
+      const fm = f(m) - want;
+      if (fm === 0) return m;
+      if (fm < 0) [a, fa] = [m, fm];
+      else [b, fb] = [m, fm];
+    }
+    if (b - a > width / 2) {
+      const m = (a + b) / 2;
+      const fm = f(m) - want;
+      if (fm < 0) [a, fa] = [m, fm];
+      else [b, fb] = [m, fm];
+    }
   }
   return (a + b) / 2;
 }
@@ -187,6 +201,19 @@ export function isochore(fl, v, T0, T1, { top = 5e7, n = 480 } = {}) {
   const list = [];
   for (const T of span(T0, T1, n)) {
     const r = fl.tv(T, v);
+    const was = list.at(-1);
+    // The step that leaves the dome does not land on its edge. Find the edge and put it in.
+    if (was?.x !== undefined && r.x === undefined) {
+      const side = was.x > 0.5 ? 'g' : 'f';
+      let [a, b] = [was.T, Math.min(T, fl.Tc)];
+      for (let i = 0; i < 60; i++) {
+        const m = (a + b) / 2;
+        if (side === 'g' ? fl.sat(m).g.v > v : fl.sat(m).f.v < v) a = m;
+        else b = m;
+      }
+      const edge = { ...blend(fl.sat(a), side === 'g' ? 1 : 0), v };
+      if (edge.T > was.T && edge.T < T) list.push(edge);
+    }
     if (r.p > top) break;
     list.push(r);
   }
