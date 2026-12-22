@@ -9,34 +9,44 @@
 <div class="box why"><span class="tag">Derivation · Projection selects one coefficient</span><p>Multiply the expansion by \(\cos(m\pi t/L)\) and integrate from −L to L. Product-to-sum identities make every cross-frequency integral vanish. The matching cosine squared integrates to L, so its coefficient is the original function's projection divided by L. The same argument gives sine coefficients. The constant has squared norm 2L, accounting for the conventional half factor.</p>
 \[f\sim a_0/2+\sum_{n\ge1}(a_n\cos(n\pi t/L)+b_n\sin(n\pi t/L)),\quad a_n=\frac1L\int_{-L}^{L}f\cos(n\pi t/L)dt,\quad b_n=\frac1L\int_{-L}^{L}f\sin(n\pi t/L)dt.\]</div>
 <p>An odd function has zero cosine coefficients, including its mean. An even function has zero sine coefficients. Symmetry removes an entire family before integration. It does not imply that the remaining coefficients are positive.</p>
-<div class="box ex"><span class="tag">Worked example · A square wave from rotating harmonics</span>
-<p>A wave with period \(2\pi\) is −1 for \(-\pi&lt;t&lt;0\) and +1 for \(0&lt;t&lt;\pi\). Find its Fourier series. Then add the harmonics up to \(n=9\) at \(t=\pi/2\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The frequencies inside a motor drive</span>
+<p>A motor drive makes its output by switching. It holds +24 V for 10 ms, then −24 V for 10 ms, and repeats. Which sinusoids is the motor being fed, and how large are they? What do the ones up to the ninth add up to, half way through the +24 V spell?</p>
 <ol>
-<li><b>Set the period.</b> \(2L=2\pi\), so \(L=\pi\) and harmonic \(n\) has angular frequency \(n\).</li>
-<li><b>Use symmetry.</b> The wave is odd, so every \(a_n\) is zero, including the mean.</li>
-<li><b>Integrate the sine products.</b> Both halves contribute equally: \(b_n=\frac2\pi\int_0^\pi\sin nt\,dt=\frac{2[1-(-1)^n]}{n\pi}\).</li>
-<li><b>Read the pattern.</b> Even harmonics vanish. Odd ones have \(b_n=\frac{4}{n\pi}\). So \(b_1=4/\pi\approx1.27324\) and \(b_3=\frac{4}{3\pi}\approx0.424413\).</li>
-<li><b>Add the terms at \(\pi/2\).</b> There \(\sin(n\pi/2)\) alternates \(+1,-1\) over odd \(n\). So \(f_9(\pi/2)=\frac4\pi\left(1-\frac13+\frac15-\frac17+\frac19\right)\approx1.06305\).</li>
+<li><b>Set the period.</b> \(2L=0.02\) s, so \(L=0.01\) s. The fundamental is \(1/0.02=50\) Hz, and harmonic \(n\) is at \(50n\) Hz.</li>
+<li><b>Use symmetry.</b> Put \(t=0\) at the jump up. The wave is odd, so every \(a_n\) is zero, including the mean.</li>
+<li><b>Integrate the sine products.</b> Both halves contribute equally: \(b_n=\frac{2}{L}\int_0^L24\sin\frac{n\pi t}{L}\,dt=\frac{48[1-(-1)^n]}{n\pi}\).</li>
+<li><b>Read the pattern.</b> Even harmonics vanish. Odd ones have \(b_n=\frac{96}{n\pi}\). So \(b_1=96/\pi\approx30.5577\) V at 50 Hz, \(b_3=\frac{96}{3\pi}\approx10.1859\) V at 150 Hz and \(b_5=\frac{96}{5\pi}\approx6.1115\) V at 250 Hz.</li>
+<li><b>Add them at 5 ms.</b> There \(\sin(n\pi/2)\) alternates \(+1,-1\) over odd \(n\). The sum is \(\frac{96}{\pi}\left(1-\frac13+\frac15-\frac17+\frac19\right)\approx25.5133\) V.</li>
 </ol>
-<p>Check: the full alternating sum is \(\pi/4\), so the whole series gives exactly 1 at \(\pi/2\). Five terms miss the plateau by about 6%. In the lab, each retained term is one rotating vector and the drawing adds them.</p>
+<p>Check: the full alternating sum is \(\pi/4\), so the whole series gives exactly 24 V there. Five terms miss it by about 6%. The fundamental alone is larger than 24 V, and the others cut it back to a flat top. The motor turns with the 50 Hz part. The rest is what you hear it hum.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A sawtooth</span>
+<p>Let \(f(t)=t/\pi\) on \(-\pi&lt;t&lt;\pi\), repeated with period \(2\pi\). Find its Fourier series. Add the terms up to \(n=6\) at \(t=\pi/2\).</p>
+<ol>
+<li><b>Use symmetry.</b> \(f\) is odd, so \(a_n=0\). Here \(L=\pi\), so harmonic \(n\) has angular frequency \(n\).</li>
+<li><b>Integrate by parts.</b> \(b_n=\frac{2}{\pi^2}\int_0^\pi t\sin nt\,dt=\frac{2}{\pi^2}\left[-\frac{t\cos nt}{n}+\frac{\sin nt}{n^2}\right]_0^\pi\).</li>
+<li><b>Use the end values.</b> \(\sin n\pi=0\) and \(\cos n\pi=(-1)^n\), so \(b_n=\frac{2(-1)^{n+1}}{n\pi}\). Every harmonic is present, with signs that alternate.</li>
+<li><b>Evaluate.</b> At \(\pi/2\) the even terms are zero. The sum is \(\frac2\pi\left(1-\frac13+\frac15\right)\approx0.551737\).</li>
+</ol>
+<p>Check: the whole series gives \(\frac2\pi\cdot\frac\pi4=\frac12\), which is \(f(\pi/2)\). At \(t=\pi\) every sine is zero, and 0 is the average of the two sides of the jump, 1 and −1.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>The average is a0/2, not a0. Also distinguish angular frequency nπ/L from n/(2L) cycles per second. Calling L the full period doubles every frequency.</p></div>
 <p>Read: Lebl §4.2. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/fourier-series-basics/">OCW Fourier basics</a>.</p></section>
 <section class="topic" id="s2"><h2><span class="n">2</span>Convergence and operations</h2>
 <p class="lead-in">A series helps only if it adds up to the function. This section says where it converges, what happens at a jump, and when you may integrate or differentiate term by term. Those rules tell you how far to trust a truncated sum.</p>
 <div class="box key"><span class="tag">Theorem · Piecewise-smooth convergence</span><p>For a piecewise-smooth periodic function, the series converges to the function at continuous points and to the average of one-sided limits at a jump. This does not promise uniform convergence across a jump.</p></div>
-<p>Changing one assigned point leaves coefficient integrals unchanged. Consequently the series cannot recover an arbitrary assigned value there. Near a jump, extra harmonics narrow the oscillatory region. Its limiting overshoot remains about 8.95% of the jump height. For a jump from −1 to 1, that means a peak near 1.179, not 1.0895.</p>
+<p>Changing one assigned point leaves coefficient integrals unchanged. Consequently the series cannot recover an arbitrary assigned value there. Near a jump, extra harmonics narrow the oscillatory region. Its limiting overshoot remains about 8.95% of the jump height. For a jump from −1 to 1, that means a peak near 1.179, not 1.0895. For the 24 V drive it is about 28.3 V.</p>
 <p>Integration divides each nonconstant harmonic by its frequency. The mean contributes a linear term. Differentiation multiplies by frequency and can destroy convergence. Termwise differentiation needs stronger hypotheses; a square wave's derivative includes impulses at jumps.</p>
-<div class="box ex"><span class="tag">Worked example · A corner is not a jump</span>
-<p>Extend \(f(t)=|t|\) on \(-1&lt;t&lt;1\) with period 2. Find its Fourier series. Then add the harmonics up to \(n=9\) at \(t=0.4\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The current is smoother than the voltage</span>
+<p>The same drive feeds a coil of 0.12 H. The voltage sets how fast the current changes, \(i'=V/0.12\), so the current climbs and falls in straight lines between 0 and 2 A. Put \(t=0\) at a low point. Find the harmonics of the current, then add those up to \(n=9\) at 4 ms.</p>
 <ol>
-<li><b>Use symmetry.</b> Here \(L=1\). The wave is even, so \(b_n=0\).</li>
-<li><b>Find the mean.</b> \(\frac{a_0}{2}=\frac12\int_{-1}^{1}|t|\,dt=\frac12\).</li>
-<li><b>Integrate by parts.</b> \(a_n=2\int_0^1t\cos n\pi t\,dt\). The boundary term has \(\sin n\pi=0\). What is left is \(a_n=\frac{2[(-1)^n-1]}{(n\pi)^2}\).</li>
-<li><b>Read the pattern.</b> Even harmonics vanish. Odd ones have \(a_n=-\frac{4}{(n\pi)^2}\), so \(a_1=-4/\pi^2\approx-0.405285\) and \(a_3=-\frac{4}{(3\pi)^2}\approx-0.045032\).</li>
-<li><b>Add the terms at 0.4.</b> Multiply each \(a_n\) by \(\cos(0.4n\pi)\). The sum is \(0.5-0.125240+0.036431-0.016211+0.006691-0.001546=0.400125\).</li>
+<li><b>Write one period.</b> The slope is \(24/0.12=200\) A/s, and \(200(0.01)=2\) A in half a period. So \(i=200|t|\) for \(|t|&lt;0.01\) s.</li>
+<li><b>Use symmetry and find the mean.</b> The wave is even, so \(b_n=0\). The mean is \(\frac{a_0}{2}=1\) A.</li>
+<li><b>Integrate by parts.</b> \(a_n=\frac{2}{L}\int_0^L200t\cos\frac{n\pi t}{L}\,dt\) with \(L=0.01\). The end terms have \(\sin n\pi=0\). What is left is \(a_n=\frac{4[(-1)^n-1]}{(n\pi)^2}\).</li>
+<li><b>Read the pattern.</b> Even harmonics vanish. Odd ones have \(a_n=-\frac{8}{(n\pi)^2}\), so \(a_1=-8/\pi^2\approx-0.810569\) A and \(a_3=-\frac{8}{(3\pi)^2}\approx-0.090063\) A.</li>
+<li><b>Add the terms at 4 ms.</b> Multiply each \(a_n\) by \(\cos(0.4n\pi)\). The sum is \(1-0.250480+0.072863-0.032423+0.013383-0.003092\approx0.800251\) A.</li>
 </ol>
-<p>The error at 0.4 is about 0.0001 with only five cosines. The coefficients fall as \(1/n^2\), against \(1/n\) for the square wave. A corner in the slope is not a jump in the value, so the fixed overshoot does not appear.</p>
+<p>Check: the true current at 4 ms is \(200(0.004)=0.8\) A. Five cosines already give it to a few parts in ten thousand. The third harmonic was a third of the fundamental in the voltage. In the current it is a ninth. The coil divides each harmonic by its frequency, which turns a jump into a corner, and a corner does not overshoot.</p>
 </div>
 <p>A half-range sine series means an odd periodic extension from [0,L]. A cosine series means an even extension. The same interior formula can produce different endpoint behaviour through those different extensions. Select the extension from the boundary or modelling question; do not silently change it.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>Pointwise convergence does not automatically permit termwise differentiation. A finite sum can be differentiated, but its derivative need not converge to an ordinary function representing the original derivative at a jump.</p></div>
@@ -46,16 +56,16 @@
 <p class="lead-in">Now the payoff of Part I. Each harmonic passes through the system with its own gain, and linearity adds the outputs. A drive whose fundamental is safe can still resonate through a higher harmonic.</p>
 <p>For a finite Fourier input, linearity lets us solve one harmonic at a time. At frequency ω the complex force-to-position gain is \(1/(k-m\omega^2+ic\omega)\). Multiply each input phasor by this gain, then add the real responses. Include each homogeneous correction if zero initial data are required.</p>
 <p>For an infinite expansion, convergence and regularity must justify the limiting response. A stable damped system strongly attenuates high force harmonics. An undamped system is different: any nonzero harmonic matching its natural frequency creates a secular term. Avoiding resonance at the fundamental alone is insufficient.</p>
-<div class="box ex"><span class="tag">Worked example · The third harmonic matters</span>
-<p>Drive \(x''+0.5x'+9x=f_9(t)\) from rest at zero, where \(f_9\) is the square-wave sum of section 1. Find which harmonic dominates the steady motion, then \(x(2)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A slow shake that finds the resonance</span>
+<p>A 64 kg machine stands on a mount with \(k=40000\) N/m and \(c=320\) N s/m. A slide inside it pushes with +80 N, then −80 N, changing over every 0.375 s. That is far slower than the mount’s own rate. Which frequency does the machine move at most?</p>
 <ol>
-<li><b>List the inputs.</b> \(b_n=\frac{4}{n\pi}\) for \(n=1,3,5,7,9\).</li>
-<li><b>Find each gain.</b> \(G_n=\frac{1}{\sqrt{(9-n^2)^2+(0.5n)^2}}\). So \(G_1=\frac{1}{\sqrt{8^2+0.5^2}}\approx0.124757\) and \(G_3=\frac{1}{1.5}\approx0.666667\).</li>
-<li><b>Compare the outputs.</b> \(b_1G_1\approx1.27324(0.124757)\approx0.158846\) and \(b_3G_3\approx0.424413(0.666667)\approx0.282942\). The third harmonic enters at a third of the size and leaves larger, because \(\omega_n=3\).</li>
-<li><b>Start harmonic 3 from rest.</b> At exact resonance the lag is \(\pi/2\), so \(x_p=-0.282942\cos3t\). The correction is \(e^{-t/4}(0.282942\cos\omega_dt+0.023661\sin\omega_dt)\), with \(\omega_d=\sqrt{9-0.0625}\approx2.98957\). At 2 s the two add to \(-0.112228\).</li>
-<li><b>Do the same for the others and add.</b> \(x(2)\approx0.163493-0.112228+0.007138-0.006221+0.000388=0.052570\).</li>
+<li><b>Compare the rates.</b> \(\omega_0=\sqrt{40000/64}=25\) rad/s. The push repeats every 0.75 s, so its fundamental is \(2\pi/0.75\approx8.3776\) rad/s.</li>
+<li><b>Split the push.</b> It is a square wave of height 80 N, so \(F_n=\frac{320}{n\pi}\) for odd \(n\). \(F_1\approx101.859\) N and \(F_3\approx33.9531\) N.</li>
+<li><b>Find the gain at the fundamental.</b> \(k-m\omega^2=40000-64(8.3776)^2\approx35508.3\) and \(c\omega=320(8.3776)\approx2680.8\). So \(G_1=\frac{1}{\sqrt{35508.3^2+2680.8^2}}\approx2.8083\times10^{-5}\) m/N.</li>
+<li><b>Find the gain at the third harmonic.</b> \(3(8.3776)\approx25.133\) rad/s, almost exactly \(\omega_0\). Now \(k-m\omega^2\approx-425.5\) and \(c\omega\approx8042.5\), so \(G_3=\frac{1}{\sqrt{425.5^2+8042.5^2}}\approx1.24166\times10^{-4}\) m/N.</li>
+<li><b>Multiply.</b> Harmonic 1 moves the machine \(101.859(2.8083\times10^{-5})\approx0.0028605\) m, or 2.86 mm. Harmonic 3 moves it \(33.9531(1.24166\times10^{-4})\approx0.0042158\) m, or 4.22 mm.</li>
 </ol>
-<p>The fundamental, at 1 rad/s, is well below the natural frequency of 3 rad/s. Checking it alone would miss the resonance. Damping keeps the third harmonic bounded. The lab integrates the summed force independently and gets the same \(x(2)\).</p>
+<p>The third harmonic comes in at a third of the size and goes out larger. Someone who compared only the 0.75 s repeat with the mount would call it safe. A steady 80 N would move the machine \(80/40000=0.002\) m, or 2 mm. Harmonic 5 gives 0.28 mm, and the rest less. In the lab, stand the harmonics side by side and see which one lines up with the peak of the mount.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>Harmonic superposition requires linear coefficients. Saturation, impacts and amplitude-dependent stiffness generate new frequencies and invalidate simple independent-harmonic addition.</p></div>
 <p>Read: Lebl §4.5. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/odes-with-periodic-input-resonance/">OCW periodic input and resonance</a>.</p></section>
@@ -65,16 +75,17 @@
 <p>The unit step u(t−d) switches from zero to one at d. Its isolated point value usually has no effect on an ordinary integral. An impulse δ(t−d) has unit area concentrated at d; it has no ordinary finite height. Its defining sampling rule is \(\int f(t)\delta(t-d)dt=f(d)\) for a continuous multiplier.</p>
 <p>The generalized derivative of u(t−d) is δ(t−d). A jump of height J contributes Jδ to the derivative. A continuous ramp \((t-d)u(t-d)\) has derivative u(t−d), because its delta coefficient contains the vanishing factor t−d. Differentiate piecewise formulas with their jumps included.</p>
 <div class="box why"><span class="tag">Derivation · Mechanical impulse jump</span><p>Integrate \(mx''+cx'+kx=J\delta(t-d)\) across a shrinking interval. For bounded position and finite one-sided velocities, the damping and spring integrals vanish. The acceleration integral gives \(m[v(d^+)-v(d^-)]=J\). Position remains continuous; a position jump would introduce a derivative of delta.</p></div>
-<div class="box ex"><span class="tag">Worked example · The mass does not teleport</span>
-<p>A 2 kg mass on a spring and damper rests at equilibrium. At \(t=1\) s it receives an impulse of 3 N s. Find its position and velocity immediately afterward.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · One tap with a hammer</span>
+<p>To find out how a machine shakes, engineers hit it once and record what follows. The 64 kg machine is at rest on its mount, \(k=40000\) N/m and \(c=320\) N s/m. At 0.2 s a hammer gives it 16 N s. Find its position and velocity right after the tap, and how far it then moves.</p>
 <ol>
-<li><b>Write the model.</b> \(2x''+cx'+kx=3\,\delta(t-1)\), with \(x=0\) and \(v=0\) before the impulse.</li>
-<li><b>Integrate across the instant.</b> Integrate every term from \(1^-\) to \(1^+\). The right side gives the area, 3 N s.</li>
-<li><b>Drop the finite terms.</b> The spring term integrates a bounded force over zero width, so it gives 0. The damper term gives \(c\,\Delta x\), which is 0 because the position is continuous.</li>
-<li><b>Keep the acceleration term.</b> \(2\,\Delta v=3\), so \(\Delta v=3/2=1.5\) m/s.</li>
-<li><b>State the new start.</b> \(x(1^+)=0\) and \(v(1^+)=1.5\) m/s. After that the forcing is zero, and the spring and damper govern the motion.</li>
+<li><b>Write the model.</b> \(64x''+320x'+40000x=16\,\delta(t-0.2)\), at rest before the tap.</li>
+<li><b>Integrate across the instant.</b> Integrate every term from just before 0.2 s to just after. The right side gives the area, 16 N s.</li>
+<li><b>Drop the finite terms.</b> The spring term is a bounded force over no time, so it gives 0. The damper term gives \(c\,\Delta x\), which is 0 because the position is continuous.</li>
+<li><b>Keep the acceleration term.</b> \(64\,\Delta v=16\), so \(\Delta v=16/64=0.25\) m/s. The position is still 0.</li>
+<li><b>Follow the free motion.</b> With \(w=t-0.2\), \(x=\frac{0.25}{\omega_d}e^{-2.5w}\sin\omega_dw\) and \(\omega_d=\sqrt{25^2-2.5^2}\approx24.8747\) rad/s.</li>
+<li><b>Find the first peak.</b> \(v=0\) when \(\tan\omega_dw=\omega_d/2.5\), so \(w\approx0.05912\) s. There \(x\approx0.008626\) m, or 8.63 mm.</li>
 </ol>
-<p>Check the units: \(\text{N s}/\text{kg}\) is m/s. A jump in position would put a derivative of \(\delta\) into \(x''\), and nothing on the right side could balance it. The lab uses the right-hand values at the impact instant.</p>
+<p>Check: with no damping the peak would be \(0.25/25=0.01\) m, or 10 mm. Damping has to make it smaller. The tap is over before the machine has moved, yet everything after it depends on that one number, 0.25 m/s. In the lab the green line is the jump.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>A step height is a force; an impulse weight is force times time. A finite force step changes acceleration without a velocity jump. An ideal force impulse changes velocity, not position.</p></div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>A real impact lasts a finite time. The impulse approximation preserves its integrated momentum change, not its contact-force history, deformation or peak stress.</p></div>
@@ -83,16 +94,17 @@
 <p class="lead-in">Each system has one response to an impulse and one to a step. Find those once and you know how it reacts to any sudden event. A finite pulse is then two steps, one up and one down.</p>
 <p>The impulse response h vanishes before input arrival. For a second-order operator, solve the homogeneous equation afterward with x(0⁺)=0 and v(0⁺)=1/m. This separates the singular forcing from an ordinary post-impact IVP.</p>
 <p>Integrating an impulse in time produces a step. Under zero preinitial data, the step response is therefore \(S(t)=\int_0^t h(v)dv\). A delayed force F u(t−d) gives F S(t−d)u(t−d). A finite pulse subtracts the same step response delayed to its switch-off time.</p>
-<div class="box ex"><span class="tag">Worked example · A step response takes time</span>
-<p>Solve \(x''+x'+4x=u(t-1)\) from rest at zero. Find \(x\) and \(v\) at \(t=2\) s.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Putting a load on the mount</span>
+<p>A 400 N push comes on to the same machine at 0.2 s and stays. It was at rest. Where does it settle, how far does it overshoot, and how long does it take?</p>
 <ol>
-<li><b>Use elapsed time.</b> Nothing happens before 1 s. Put \(w=t-1\), so \(t=2\) is \(w=1\).</li>
-<li><b>Find the impulse response.</b> The roots are \(-\frac12\pm i\omega_d\) with \(\omega_d=\frac{\sqrt{15}}{2}\approx1.93649\). The start \(h(0)=0\), \(h'(0)=1\) gives \(h=\frac{e^{-w/2}\sin\omega_dw}{\omega_d}\).</li>
-<li><b>Integrate it for the step response.</b> \(S(w)=\int_0^wh=\frac14\left[1-e^{-w/2}\left(\cos\omega_dw+\frac{0.5}{\omega_d}\sin\omega_dw\right)\right]\).</li>
-<li><b>Evaluate the position.</b> The decaying part is \(e^{-0.5}(\cos1.93649+0.258199\sin1.93649)\approx-0.070643\). So \(x(2)=S(1)\approx\frac14(1+0.070643)\approx0.267661\) m.</li>
-<li><b>Evaluate the velocity.</b> \(v=S'=h\), so \(v(2)\approx\frac{e^{-0.5}\sin1.93649}{1.93649}\approx0.292500\) m/s.</li>
+<li><b>Use elapsed time.</b> Nothing happens before 0.2 s. Put \(w=t-0.2\).</li>
+<li><b>Start from the impulse response.</b> \(h(w)=\frac{1}{64\omega_d}e^{-2.5w}\sin\omega_dw\) with \(\omega_d\approx24.8747\) rad/s.</li>
+<li><b>Integrate it for the step response.</b> \(S(w)=\int_0^wh=\frac{1}{40000}\left[1-e^{-2.5w}\left(\cos\omega_dw+\frac{2.5}{\omega_d}\sin\omega_dw\right)\right]\).</li>
+<li><b>Find where it settles.</b> \(x\to\frac{400}{40000}=0.01\) m, or 10 mm.</li>
+<li><b>Find the highest point.</b> The velocity is \(400h\), which is next zero at \(\omega_dw=\pi\), so \(w=\pi/24.8747\approx0.126297\) s. There the cosine is −1, and \(x=0.01(1+e^{-2.5(0.126297)})\approx0.0172925\) m, or 17.3 mm.</li>
+<li><b>Find how long it rings.</b> The swing about 10 mm shrinks as \(e^{-2.5w}\). It is below 2% after about \(4/2.5=1.6\) s.</li>
 </ol>
-<p>Check: \(S(0)=0\), and \(S\) settles at the static value \(\frac14\) m. At 2 s the mass is already past \(\frac14\) and still moving outward, so it overshoots. A step changes the force at once, but the position and velocity need time to respond.</p>
+<p>Check: \(S(0)=0\) and \(h(0)=0\), so the machine leaves gently although the force arrives at once. With no damping it would reach twice the settled value, 20 mm. The same 400 N put on slowly would never pass 10 mm.</p>
 </div>
 <p>An existing free response must be added on its original time coordinate. Delaying the input does not freeze a mass already displaced from equilibrium.</p>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/unit-step-and-unit-impulse-response/">OCW unit step and impulse response</a>.</p></section>
@@ -100,18 +112,28 @@
 <p class="lead-in">Any input can be sliced into many small impulses. Each slice produces a scaled, delayed copy of the impulse response. Convolution adds them all. So the impulse response alone predicts the output for any input.</p>
 <div class="box why"><span class="tag">Derivation · Sum shifted impulse responses</span><p>An input slice arriving near τ has area f(τ)dτ. Its later contribution is h(t−τ)f(τ)dτ. Adding all slices gives \((h*f)(t)=\int_0^t h(t-\tau)f(\tau)d\tau\). Substituting v=t−τ proves commutativity. The same output can be viewed by input arrival time or response age.</p></div>
 <p>Convolving with δ returns the original causal function. Convolving with the constant 1 takes its running integral. These are different identities: “unit impulse” and “unit-height constant” do not mean the same operation.</p>
-<div class="box ex"><span class="tag">Worked example · A capacitor remembers an earlier pulse</span>
-<p>An ideal RC circuit obeys \(V_C'+2V_C=2V_{in}\) and starts uncharged. The input is 3 V from 0.5 s to 1.5 s and zero otherwise. Find \(V_C(2)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A probe that is always late</span>
+<p>A temperature probe follows the air at \(y'=0.25(f-y)\), with \(t\) in seconds. A gust 40 °C warmer than the room passes it from 2 s to 8 s. What does the probe say at 10 s, when the gust has been gone for 2 s?</p>
 <ol>
-<li><b>Find the impulse response.</b> \(h(t)=2e^{-2t}\) for \(t\ge0\).</li>
-<li><b>Set up the convolution.</b> \(V_C(2)=\int_0^2h(2-\tau)V_{in}(\tau)\,d\tau\). The input is nonzero only on the pulse, so the limits become 0.5 and 1.5.</li>
-<li><b>Substitute.</b> \(V_C(2)=\int_{0.5}^{1.5}2e^{-2(2-\tau)}(3)\,d\tau=6e^{-4}\int_{0.5}^{1.5}e^{2\tau}\,d\tau\).</li>
-<li><b>Integrate.</b> \(6e^{-4}\cdot\frac12(e^3-e^1)=3(e^{-1}-e^{-3})\approx0.954277\) V.</li>
+<li><b>Find the impulse response.</b> \(h(t)=0.25e^{-0.25t}\) for \(t\ge0\). A moment of warm air counts for less the longer ago it was.</li>
+<li><b>Set up the convolution.</b> \(y(10)=\int_0^{10}h(10-\tau)f(\tau)\,d\tau\). The air is warm only during the gust, so the limits become 2 and 8.</li>
+<li><b>Substitute.</b> \(y(10)=\int_2^8 0.25e^{-0.25(10-\tau)}(40)\,d\tau=10e^{-2.5}\int_2^8e^{0.25\tau}\,d\tau\).</li>
+<li><b>Integrate.</b> \(10e^{-2.5}\cdot4(e^2-e^{0.5})=40(e^{-0.5}-e^{-2})\approx18.8478\) °C.</li>
 </ol>
-<p>Check in two stages. Charging for 1 s reaches \(3(1-e^{-2})\approx2.59399\) V at 1.5 s. Decaying for 0.5 s multiplies it by \(e^{-1}\), and \(3(1-e^{-2})e^{-1}\approx0.954277\) V. The input is zero at 2 s, but the output is still positive.</p>
+<p>Check in two stages. Warming for 6 s reaches \(40(1-e^{-1.5})\approx31.0748\) °C at 8 s. Cooling for 2 s multiplies that by \(e^{-0.5}\), and \(31.0748e^{-0.5}\approx18.8478\) °C. The air is back to normal, but the probe is not. In the lab, turn to “What it remembers”: the shaded area times 0.25 is the reading.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A convolution by hand</span>
+<p>Find \(t*e^{-t}\) from the integral. Then check it with transforms.</p>
+<ol>
+<li><b>Choose which one to shift.</b> \((t*e^{-t})=\int_0^t\tau e^{-(t-\tau)}\,d\tau\). Shift the exponential, because \(e^{-t}\) then comes out of the integral.</li>
+<li><b>Take out the constant.</b> \(e^{-t}\int_0^t\tau e^\tau\,d\tau\).</li>
+<li><b>Integrate by parts.</b> \(\int_0^t\tau e^\tau\,d\tau=(t-1)e^t+1\).</li>
+<li><b>Multiply back.</b> \(t*e^{-t}=t-1+e^{-t}\).</li>
+</ol>
+<p>Check with transforms: \(\frac{1}{s^2}\cdot\frac{1}{s+1}=\frac{1}{s^2}-\frac1s+\frac{1}{s+1}\), whose inverse is \(t-1+e^{-t}\). At \(t=0\) it is 0, as every convolution of ordinary functions must be.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Convolution is not h(t)f(t). It integrates shifted products over the input history. After a source turns off, stored state can keep producing output.</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>The RC example assumes constant ideal components, no leakage and a source without internal impedance. Its chosen RC product is a teaching input, not a measured component specification.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>The probe has one rate, 0.25 per second, whatever the air does. A real probe responds faster in moving air than in still air. The rate is chosen, not measured.</p></div>
 <p>Read: Lebl §6.3. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/convolution/">OCW convolution</a>.</p></section>
 <div class="part"><div class="eyebrow">Part III</div><h2>Transform methods</h2><p>Convolution works, but its integrals are slow by hand. The Laplace transform turns derivatives into multiplication by s and convolution into a product. A differential equation with its initial data becomes one algebraic equation. Part III builds the transform and inverts it. It then uses it on initial-value problems, transfer functions and a radio-clock tuner.</p></div>
 <section class="topic" id="s7"><h2><span class="n">7</span>The Laplace transform</h2>
@@ -119,16 +141,17 @@
 <div class="box key"><span class="tag">Definition · A weighted causal integral</span><p>For suitable f, \(F(s)=\int_0^\infty e^{-st}f(t)dt\). Piecewise continuity and exponential order provide a sufficient region of convergence for ordinary inputs. Impulses extend the definition through their sampling rule.</p></div>
 <p>Integrating exp[−(s+a)t] gives \(\mathcal L\{e^{-at}\}=1/(s+a)\), requiring Re(s+a)&gt;0. Integration by parts gives \(\mathcal L\{t\}=1/s^2\); repeating it yields \(\mathcal L\{t^n\}=n!/s^{n+1}\). For a complex sinusoid, the same integral gives 1/(s−iω). Its real and imaginary parts are s/(s²+ω²) and ω/(s²+ω²), the cosine and sine pairs for real s&gt;0.</p>
 <p>Changing variables t=v+d shows \(\mathcal L\{u(t-d)f(t-d)\}=e^{-sd}F(s)\). Multiplication by exp(−at) instead replaces s by s+a. These are different operations.</p>
-<div class="box ex"><span class="tag">Worked example · A transformed RC step</span>
-<p>The same circuit, \(V_C'+2V_C=2V_{in}\), starts uncharged. A 3 V step arrives at 0.5 s and stays. Use the Laplace transform to find \(V_C(2)\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A heater that comes on late</span>
+<p>A room loses heat at 5% a minute. On its own, the heater would warm it by 3 °C a minute. With \(y\) the temperature above the outside, \(y'+0.05y=3\) while the heater is on. The room starts at the outside temperature and the timer switches the heater on at 10 min. When is it 30 °C warmer, and how warm is it at 35 min?</p>
 <ol>
-<li><b>Transform both sides.</b> The input is \(3u(t-0.5)\), so \((s+2)V_C(s)=\frac{6e^{-0.5s}}{s}\).</li>
-<li><b>Solve for the output.</b> \(V_C(s)=e^{-0.5s}\cdot\frac{6}{s(s+2)}\).</li>
-<li><b>Split the rational part.</b> \(\frac{6}{s(s+2)}=\frac3s-\frac{3}{s+2}\). Its inverse is \(3(1-e^{-2t})\).</li>
-<li><b>Apply the delay.</b> The factor \(e^{-0.5s}\) replaces \(t\) by \(t-0.5\) and switches the result on then: \(V_C=3[1-e^{-2(t-0.5)}]u(t-0.5)\).</li>
-<li><b>Evaluate.</b> \(V_C(2)=3(1-e^{-3})\approx2.85064\) V.</li>
+<li><b>Write one equation for all times.</b> \(y'+0.05y=3u(t-10)\), with \(y(0)=0\).</li>
+<li><b>Transform both sides.</b> \((s+0.05)Y=\frac{3e^{-10s}}{s}\), so \(Y=e^{-10s}\cdot\frac{3}{s(s+0.05)}\).</li>
+<li><b>Split the rational part.</b> \(\frac{3}{s(s+0.05)}=\frac{60}{s}-\frac{60}{s+0.05}\). Its inverse is \(60(1-e^{-0.05t})\).</li>
+<li><b>Apply the delay.</b> The factor \(e^{-10s}\) replaces \(t\) by \(t-10\) and starts it then: \(y=60[1-e^{-0.05(t-10)}]u(t-10)\).</li>
+<li><b>Find when it is 30 °C.</b> \(e^{-0.05(t-10)}=\frac12\), so \(t=10+\ln2/0.05\approx23.8629\) min.</li>
+<li><b>Evaluate at 35 min.</b> \(y=60(1-e^{-1.25})\approx42.8097\) °C.</li>
 </ol>
-<p>Check: the waveform is 0 at 0.5 s and approaches 3 V. Switching the undelayed curve on at 0.5 s would give \(3(1-e^{-4})\approx2.94505\) V, and would make the capacitor's voltage jump.</p>
+<p>Check: \(y\) is 0 at 10 min and heads for \(3/0.05=60\) °C, where the loss matches the heater. A common slip is to cut the undelayed curve at 10 min. That gives \(60(1-e^{-1.75})\approx49.5736\) °C at 35 min, and it would have the room jump to 24 °C the moment the heater came on.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>The transform of u(t−d)f(t−d) uses the same F(s) times exp(−sd). For u(t−d)f(t), first rewrite the waveform in elapsed time. Gating and shifting a waveform are not identical.</p></div>
 <p>For a periodic causal input of period P, split the defining integral into periods. Each later period contributes the first period integral times exp(−ksP). Summing that geometric series gives \(F(s)=\int_0^P e^{-st}f(t)dt/[1-e^{-sP}]\) where the sum converges. This is another representation of the periodic inputs studied earlier.</p>
@@ -137,7 +160,7 @@
 <p class="lead-in">Solving in s leaves a rational function. To get back to time, split it into simple fractions whose inverses you know. The poles you find are the modes of Unit 2 in a new notation.</p>
 <p>For distinct real poles, decompose a proper rational transform into simple fractions. Multiplying by s+a before substituting s=−a gives the residue at that pole. At a repeated pole of order r, include every power from 1/(s+a) through 1/(s+a)ʳ. Their inverses are polynomial times exponential, with factorial denominators.</p>
 <p>For an irreducible quadratic, complete the square. A denominator \((s+a)^2+b^2\) pairs with a shifted-s numerator for cosine and a b numerator for sine. A general linear numerator must be split between those two pairs. Do polynomial division first if the transform is improper; polynomial pieces can represent impulses or their derivatives.</p>
-<div class="box ex"><span class="tag">Worked example · Two poles with opposite residues</span>
+<div class="box ex"><span class="tag">Worked example · Method · Two poles with opposite residues</span>
 <p>Invert \(X(s)=\frac{1}{(s+1)(s+3)}\). Find \(x(1)\) and the initial-value problem it solves.</p>
 <ol>
 <li><b>Write the split.</b> \(\frac{1}{(s+1)(s+3)}=\frac{A}{s+1}+\frac{B}{s+3}\).</li>
@@ -155,7 +178,7 @@
 <p>Integration by parts gives \(\mathcal L\{x'\}=sX-x(0)\). Apply it again to obtain \(\mathcal L\{x''\}=s^2X-sx_0-v_0\). For ordinary initial-value problems these are right-hand initial data; an impulse at the origin instead requires a consistent preinitial convention and explicit jump.</p>
 \[(ms^2+cs+k)X=U+m(sx_0+v_0)+cx_0.\]
 <p>The initial terms move to the right with positive signs. Divide by the characteristic polynomial only after collecting them. A finite pulse contributes \(F(e^{-ds}-e^{-(d+T)s})/s\). Invert its two shifted step terms, then add the free response without shifting its clock.</p>
-<div class="box ex"><span class="tag">Worked example · Delayed input does not delay existing motion</span>
+<div class="box ex"><span class="tag">Worked example · Method · Delayed input does not delay existing motion</span>
 <p>Solve \(x''+x'+4x=u(t-1)\) with \(x(0)=1\) m and \(v(0)=0\). Find \(x\) and \(v\) at \(t=0.5\) s.</p>
 <ol>
 <li><b>Transform with the data.</b> \((s^2X-s)+(sX-1)+4X=\frac{e^{-s}}{s}\).</li>
@@ -164,7 +187,19 @@
 <li><b>Gate the second part.</b> The factor \(e^{-s}\) keeps it at zero until 1 s. At 0.5 s it adds nothing.</li>
 <li><b>Evaluate.</b> \(\omega_dt\approx0.968246\). So \(x\approx e^{-0.25}(\cos0.968246+0.258199\sin0.968246)\approx0.607055\) m and \(v=-\frac{4}{\omega_d}e^{-t/2}\sin\omega_dt\approx-\frac{4}{1.93649}e^{-0.25}\sin0.968246\approx-1.32538\) m/s.</li>
 </ol>
-<p>After 1 s the answer is \(x_{\rm free}(t)+S(t-1)\), with \(S\) the step response. Only the second term uses \(t-1\). Replacing every \(t\) with \(t-1\) would erase the motion that was already there. The level-3 practice problem adds a later switch-off too.</p>
+<p>After 1 s the answer is \(x_{\rm free}(t)+S(t-1)\), with \(S\) the step response. Only the second term uses \(t-1\). Replacing every \(t\) with \(t-1\) would erase the motion that was already there.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Starting a motor, then loading it</span>
+<p>A motor's drive speeds it up at 300 rad/s², and friction slows it at \(2\omega\). It starts from rest. At 2 s it takes up a load that slows it by a further 100 rad/s². How fast is it turning at 3 s, and where does it settle?</p>
+<ol>
+<li><b>Write one equation.</b> \(\omega'+2\omega=300-100u(t-2)\), with \(\omega(0)=0\).</li>
+<li><b>Transform.</b> \((s+2)\Omega=\frac{300}{s}-\frac{100e^{-2s}}{s}\).</li>
+<li><b>Split once, use it twice.</b> \(\frac{1}{s(s+2)}=\frac12\left(\frac1s-\frac{1}{s+2}\right)\).</li>
+<li><b>Invert.</b> \(\omega=150(1-e^{-2t})-50(1-e^{-2(t-2)})u(t-2)\).</li>
+<li><b>Evaluate at 3 s.</b> \(150(1-e^{-6})\approx149.628\) and \(50(1-e^{-2})\approx43.2332\). So \(\omega\approx149.628-43.2332\approx106.395\) rad/s.</li>
+<li><b>Find where it settles.</b> \(150-50=100\) rad/s.</li>
+</ol>
+<p>Check at 2 s: the second term is 0, so the speed does not jump. Its slope does, by −100 rad/s². The settled value agrees with the balance \(2\omega=300-100\). The load has its own clock, but the same time constant, 0.5 s, because the motor is the same motor.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>A transfer function does not encode nonzero initial displacement or velocity. Retain both derivative-transform terms and keep them separate from delayed forcing.</p></div>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/laplace-transform-solving-initial-value-problems/">OCW Laplace IVPs</a>; Lebl §6.2.</p></section>
@@ -172,7 +207,8 @@
 <p class="lead-in">Set the initial state to zero, and the ratio of output to input depends only on the system. That ratio is the transfer function. Its poles give the modes, and its values on the imaginary axis give the gain and phase of Unit 2. One function now sums up the whole system.</p>
 <p>With zero initial state, \(H(s)=X/U=1/p(s)\). The inverse transform h is the impulse response. Multiplication of transforms corresponds to convolution: inserting the two defining integrals and changing their order converts the triangular history region into the product F(s)H(s). Thus \(x=h*f\), Green's formula for this causal linear problem.</p>
 <p>A simple pole r produces an exponential mode exp(rt). A repeated pole produces polynomial factors. For a stable system, evaluating H(iω) gives the steady sinusoidal gain and phase. Poles near the imaginary axis can produce narrow frequency peaks and long transients. Evaluate possible cancellations before identifying visible modes from a rational response.</p>
-<div class="box ex"><span class="tag">Worked example · A critically damped pulse</span>
+<p>The Radio tuner lab draws this for the machine on its mount, \(H=\frac{k}{ms^2+cs+k}\). Its poles stand at \(-2.5\pm24.8747i\). Drag them back and the peak of the tuning curve sinks. Drag them together and they meet on the real axis, which is critical damping.</p>
+<div class="box ex"><span class="tag">Worked example · Method · A critically damped pulse</span>
 <p>Solve \(x''+2x'+x=u(t-0.5)-u(t-1.5)\) from rest at zero. Find \(x(2)\).</p>
 <ol>
 <li><b>Find the transfer function.</b> \(H(s)=\frac{1}{s^2+2s+1}=\frac{1}{(s+1)^2}\), a double pole at −1.</li>
@@ -187,27 +223,28 @@
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/transfer-system-and-weight-functions-greens-formula/">OCW transfer functions and Green's formula</a>, then <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/poles-amplitude-response-connection-to-erf/">poles and exponential response</a>.</p></section>
 <section class="topic" id="s11"><h2><span class="n">11</span>A radio-clock tuner</h2>
 <p class="lead-in">A radio clock must pick one station out of every signal in the air. A series RLC circuit tuned to 60 kHz does that. The transfer function says how sharp the tuning is. The step and impulse ideas say how long the circuit rings after the signal changes.</p>
-<p><a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb">NIST identifies WWVB's carrier as 60 kHz</a>. The lab draws an antenna, coil, resistor, capacitor and clock. It models a chosen series RLC tuning stage, not a complete receiver or a particular commercial product.</p>
+<p><a href="https://www.nist.gov/pml/time-and-frequency-division/time-distribution/radio-station-wwvb">NIST identifies WWVB's carrier as 60 kHz</a>. The lab draws the size of \(H(s)\) as a landscape, with a peak at each pole. The tuning curve runs along its front edge, where \(s=i\omega\). It models a chosen series RLC tuning stage, not a complete receiver or a particular product.</p>
 <p>The charge equation is \(Lq''+Rq'+q/C=V_0\cos(2\pi f_ct)\). Choose L=0.01 H and compute \(C=1/[(2\pi f_c)^2L]\approx703.619\) pF. Choose R≈188.496 Ω and an illustrative coupled voltage of 1 mV. These choices give Q=20 and envelope decay time \(2L/R\approx0.106103\) ms.</p>
-<div class="box ex"><span class="tag">Worked example · Narrow tuning has a transient cost</span>
-<p>The tuner has \(L=0.01\) H, \(C=703.619\) pF and \(R=188.496\) Ω, tuned to 60 kHz. Find \(Q\) and the envelope decay time. Then halve \(R\). Then, separately, raise \(L\) by 20%.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Sharp tuning is slow tuning</span>
+<p>The tuner has \(L=0.01\) H, \(C=703.619\) pF and \(R=188.496\) Ω. How much more does it respond to 60 kHz than to a station at 66 kHz? How long does it ring? What does a quarter of the resistance change, and what does a coil 20% larger change?</p>
 <ol>
-<li><b>Find the baseline \(Q\).</b> \(Q=\frac{\omega_0L}{R}\), with \(\omega_0L=2\pi(60000)(0.01)\approx3769.91\) Ω. So \(Q\approx3769.91/188.496\approx20.0000\).</li>
-<li><b>Find the baseline decay time.</b> \(2L/R=0.02/188.496\approx0.000106103\) s, or 0.106103 ms.</li>
-<li><b>Halve \(R\).</b> \(R\) divides both formulas, so both double. \(Q\approx40\) and the decay time is \(2(0.106103)=0.212206\) ms.</li>
-<li><b>Raise \(L\) instead.</b> \(f_0=\frac{1}{2\pi\sqrt{LC}}\) varies as \(1/\sqrt L\). The tuned frequency falls to \(60/\sqrt{1.2}\approx54.7723\) kHz.</li>
+<li><b>Find \(Q\).</b> \(\omega_0L=2\pi(60000)(0.01)\approx3769.91\) Ω, so \(Q=3769.91/188.496\approx20\). At 60 kHz the capacitor voltage is 20 times the signal.</li>
+<li><b>Find the gain at 66 kHz.</b> With \(r=66/60=1.1\), \(|H|=\frac{1}{\sqrt{(1-r^2)^2+(r/Q)^2}}=\frac{1}{\sqrt{0.21^2+0.055^2}}\approx4.6066\). The wanted station is \(20/4.6066\approx4.3416\) times larger.</li>
+<li><b>Find the ringing time.</b> The poles are at \(-\frac{R}{2L}\pm i\omega_d\). The ringing fades in \(2L/R=0.02/188.496\approx0.000106103\) s, or 0.106103 ms.</li>
+<li><b>Take a quarter of \(R\).</b> \(Q\) becomes 80, and the ratio is about 16.8. The ringing time also becomes four times longer, 0.424413 ms.</li>
+<li><b>Raise \(L\) instead.</b> \(f_0=\frac{1}{2\pi\sqrt{LC}}\) varies as \(1/\sqrt L\). The tuner moves to \(60/\sqrt{1.2}\approx54.7723\) kHz.</li>
 </ol>
-<p>Check in cycles: 0.106103 ms at 60 kHz is \(60(0.106103)\approx6.366\) cycles, which equals \(Q/\pi=20/\pi\approx6.366\). A more selective circuit rings for more cycles, so it settles more slowly. Changing \(L\) does something else: it moves the station.</p>
+<p>Check in cycles: 0.106103 ms at 60 kHz is \(60(0.106103)\approx6.366\) cycles, which equals \(20/\pi\approx6.366\). A tuner that picks its station better needs more cycles to do it. Lowering \(R\) moves the pole toward the imaginary axis. Changing \(L\) moves it along, and loses the station.</p>
 </div>
 <p>To check a switched carrier, retain RF phase. Turning the cosine off at T subtracts a delayed sinusoid with coefficients \(V_0\cos(\omega T)\) and \(-V_0\sin(\omega T)\) in local elapsed time. The lab's RK4 step resolves at least 256 samples per carrier cycle. Refined integration checks the phase rather than only a slowly varying envelope.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A sharper resonance does not imply a faster transient. Also, changing L at fixed C changes the tuning frequency. A carrier-tuning model is not a time decoder.</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>Antenna coupling/calibration, amplifier noise, rectification, decoding, propagation and WWVB's complete modulation protocol are absent. The chosen switch-off test is a response experiment. The animated clock hand is illustrative, not a decoded time output.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>Antenna coupling/calibration, amplifier noise, rectification, decoding, propagation and WWVB's complete modulation protocol are absent. The chosen switch-off test is a response experiment.</p></div>
 <p class="bridge">Unit 4 replaces a single dependent variable with a state vector. The same modes and initial-data ideas become matrix geometry.</p></section>
 <section class="topic" id="s13"><h2><span class="n">12</span>More transform rules</h2>
 <p class="lead-in">The basic table covers most forcing terms. Some inputs need more: a forcing multiplied by t, a delayed parabola or a repeating wave. This section derives five rules from the defining integral, so you can extend the table yourself.</p>
 <p>Every rule in a transform table comes from the defining integral \(F(s)=\int_0^\infty e^{-st}f(t)\,dt\). Five rules cover most of the table. Each says what one operation on \(f\) does to \(F\).</p>
 <div class="box why"><span class="tag">Derivation · Multiplying by t</span><p>Differentiate under the integral sign: \(F'(s)=\int_0^\infty(-t)e^{-st}f(t)\,dt\). So \(\mathcal L\{tf\}=-F'(s)\), and repeating, \(\mathcal L\{t^nf\}=(-1)^nF^{(n)}(s)\). Starting from \(\mathcal L\{1\}=1/s\), this gives \(\mathcal L\{t^n\}=n!/s^{n+1}\).</p></div>
-<div class="box ex"><span class="tag">Worked example · The transform of t sin 2t</span>
+<div class="box ex"><span class="tag">Worked example · Method · The transform of t sin 2t</span>
 <p>Find \(\mathcal L\{t\sin2t\}\) and its value at \(s=1.5\).</p>
 <ol>
 <li><b>Start without the \(t\).</b> \(F(s)=\mathcal L\{\sin2t\}=\frac{2}{s^2+4}\).</li>
@@ -218,7 +255,7 @@
 <p>Direct quadrature of \(\int_0^\infty e^{-1.5t}\,t\sin2t\,dt\) gives the same value. Check the size for large \(s\): near \(t=0\), \(t\sin2t\approx2t^2\), whose transform is \(4/s^3\). The answer also tends to \(4/s^3\).</p>
 </div>
 <p>The first shift rule moves \(s\). Since \(e^{at}e^{-st}=e^{-(s-a)t}\), \(\mathcal L\{e^{at}f\}=F(s-a)\) for \(s&gt;a\). Together with the t rule, \(\mathcal L\{t^ne^{at}\}=n!/(s-a)^{n+1}\).</p>
-<div class="box ex"><span class="tag">Worked example · A power times a decay</span>
+<div class="box ex"><span class="tag">Worked example · Method · A power times a decay</span>
 <p>Find \(\mathcal L\{t^3e^{-t/2}\}\) and its value at \(s=1\).</p>
 <ol>
 <li><b>Start without the exponential.</b> \(\mathcal L\{t^3\}=\frac{3!}{s^4}=\frac{6}{s^4}\).</li>
@@ -229,7 +266,7 @@
 <p>Check the sign of the shift. A decay makes the integral smaller, so the answer must be below the undamped value \(6/1^4=6\). Using \(s-\frac12\) would give \(6/0.5^4=96\), which is larger and must be wrong.</p>
 </div>
 <p>The second shift rule moves \(t\). For \(c\ge0\), \(\mathcal L\{u(t-c)g(t-c)\}=e^{-cs}G(s)\). Substitute \(\tau=t-c\) in the integral: the factor \(e^{-cs}\) comes out, and the rest is \(G\).</p>
-<div class="box ex"><span class="tag">Worked example · A delayed parabola</span>
+<div class="box ex"><span class="tag">Worked example · Method · A delayed parabola</span>
 <p>Find the transform of \(u(t-1)(t-1)^2\) and its value at \(s=2\).</p>
 <ol>
 <li><b>Match the pattern.</b> The function is \(u(t-c)\,g(t-c)\) with \(c=1\) and \(g(t)=t^2\).</li>
@@ -241,15 +278,16 @@
 </div>
 <div class="box why"><span class="tag">Theorem · Periodic functions</span><p>If \(f(t+T)=f(t)\), split the integral into periods. Each period after the first repeats the first, scaled by \(e^{-skT}\). Summing the geometric series gives</p>
 \[\mathcal L\{f\}=\frac{1}{1-e^{-sT}}\int_0^Te^{-st}f(t)\,dt,\qquad s&gt;0.\]</div>
-<div class="box ex"><span class="tag">Worked example · A square wave</span>
-<p>Let \(f=1\) on the first half of each period \(T=2\) and 0 on the second half. Find its transform and the value at \(s=1\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A heater on a timer</span>
+<p>The room of section 7 has its heater on a timer: 10 min on, 10 min off, over and over. Again \(y'+0.05y\) equals 3 while it is on and 0 while it is off. Find the transform of the heating. Between what temperatures does the room end up?</p>
 <ol>
-<li><b>Integrate over one period.</b> Only \(0&lt;t&lt;1\) contributes: \(\int_0^1e^{-st}\,dt=\frac{1-e^{-s}}{s}\).</li>
-<li><b>Apply the periodic rule.</b> Divide by \(1-e^{-2s}\): \(F(s)=\frac{1-e^{-s}}{s(1-e^{-2s})}\).</li>
-<li><b>Factor and cancel.</b> \(1-e^{-2s}=(1-e^{-s})(1+e^{-s})\), so \(F(s)=\frac{1}{s(1+e^{-s})}\).</li>
-<li><b>Evaluate.</b> \(F(1)=\frac{1}{1+e^{-1}}\approx0.731059\).</li>
+<li><b>Integrate over one period.</b> The period is 20 min and only the first 10 count: \(\int_0^{10}3e^{-st}\,dt=\frac{3(1-e^{-10s})}{s}\).</li>
+<li><b>Apply the periodic rule.</b> Divide by \(1-e^{-20s}=(1-e^{-10s})(1+e^{-10s})\). The heating has the transform \(\frac{3}{s(1+e^{-10s})}\).</li>
+<li><b>Divide by the room.</b> \(Y=\frac{1}{s+0.05}\cdot\frac{3}{s(1+e^{-10s})}\). Expanding \(\frac{1}{1+e^{-10s}}=1-e^{-10s}+e^{-20s}-\cdots\) gives one delayed copy of \(60(1-e^{-0.05t})\) for every switch.</li>
+<li><b>Ask for a repeating answer.</b> Once settled, the room climbs from \(y_1\) to \(y_2\) in 10 min and falls back in 10 min. With \(q=e^{-0.5}\approx0.606531\), \(y_2=60-(60-y_1)q\) and \(y_1=y_2q\).</li>
+<li><b>Solve the pair.</b> \(y_2=\frac{60(1-q)}{1-q^2}=\frac{60}{1+q}\approx37.3476\) °C, and \(y_1=37.3476(0.606531)\approx22.6524\) °C.</li>
 </ol>
-<p>Check with steps: the wave switches on at 0, off at 1, on at 2 and so on. That gives \(\frac1s(1-e^{-s}+e^{-2s}-\cdots)=\frac{1}{s(1+e^{-s})}\). A constant 1 would give \(1/s=1\) at \(s=1\). The wave is on for half of the time, weighted toward the start, so its value is between 0.5 and 1.</p>
+<p>Check: the heater is on half the time, so the average should be half of 60 °C. The middle of the two limits is \(\frac{37.3476+22.6524}{2}=30\) °C. The first spell reaches only \(60(1-e^{-0.5})\approx23.6082\) °C. The rest is built up from what earlier spells left behind.</p>
 </div>
 <p>Two more rules complete the table. Dividing by \(t\) integrates in \(s\): \(\mathcal L\{f/t\}=\int_s^\infty F(\sigma)\,d\sigma\), when \(f(t)/t\) has a limit at 0. Integrating in \(t\) divides by \(s\): \(\mathcal L\{\int_0^tf\}=F(s)/s\).</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>\(u(t-c)\,t^2\) is not \(e^{-cs}\cdot2/s^3\). Rewrite the function in \(t-c\) first: \(t^2=(t-c)^2+2c(t-c)+c^2\). Also, \(\mathcal L\{tf\}\) is \(-F'(s)\), not \(F(s)/s\); the second is the rule for integrating in \(t\).</p></div>

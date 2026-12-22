@@ -51,7 +51,7 @@ const numbersIn = (html) => [
 const prints = (numbers, want) => want === 0 || numbers.some((n) => [1, 1e3, 1e6, 1e-3].some((k) => Math.abs(Math.abs(n) - Math.abs(want * k)) <= 0.01 * Math.abs(want * k)));
 
 /** Units rebuilt to the December 2026 lab and example rules (docs/superpowers/specs/2026-12-21-map2302-refactor-design.md). */
-const REBUILT = new Set(['u1', 'u2']);
+const REBUILT = new Set(['u1', 'u2', 'u3']);
 
 let sections = 0;
 let examples = 0;
