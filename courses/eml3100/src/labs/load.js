@@ -18,6 +18,7 @@ const loaders = {
   ts: () => import('./ts.js'),
   efficiency: () => import('./efficiency.js'),
   wall: () => import('./wall.js'),
+  equilibrium: () => import('./equilibrium.js'),
 };
 
 const labs = createLabLoader(loaders);

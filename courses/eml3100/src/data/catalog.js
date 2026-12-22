@@ -47,7 +47,7 @@ export const EXAMS = [
     title: 'Entropy',
     chapters: '6',
     date: 'Yan Ch 6',
-    labs: ['ts', 'efficiency', 'wall'],
+    labs: ['equilibrium', 'ts', 'efficiency', 'wall'],
     coming: [],
   },
 ];
@@ -66,9 +66,10 @@ export const LAB_META = {
   claims: { id: 'claims', exam: 'u4', title: 'Possible or not' },
   ac: { id: 'ac', exam: 'u4', title: 'Heat pump' },
   brayton: { id: 'brayton', exam: 'u4', title: 'Gas turbine' },
-  ts: { id: 'ts', exam: 'u5', title: 'Temperature and entropy' },
-  efficiency: { id: 'efficiency', exam: 'u5', title: 'Isentropic efficiency' },
-  wall: { id: 'wall', exam: 'u5', title: 'Heat through a wall', app: true },
+  equilibrium: { id: 'equilibrium', exam: 'u5', title: 'Coming to rest' },
+  ts: { id: 'ts', exam: 'u5', title: 'Heat as an area' },
+  efficiency: { id: 'efficiency', exam: 'u5', title: 'Real machines' },
+  wall: { id: 'wall', exam: 'u5', title: 'Heat through a wall' },
 };
 
 /** Labs that were folded into another. A saved link opens the lab that took over. */

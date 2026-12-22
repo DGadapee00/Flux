@@ -1,394 +1,175 @@
-import { J_PER_BTU, K_PER_R, M_PER_FT } from '@flux/subjects/convert.js';
-import { fromC, reservoirGeneration, toC, toF } from '@flux/subjects/thermo';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, chart, clip, dot, fit, line, note, panes, stage } from './diagram.js';
-import { defineLab } from './define.js';
-import { bindSlider, leavesOut, slider } from './widgets.js';
-
 /**
- * Shows that heat crossing a wall from a warm room to cold air generates entropy, and that the
- * generation shrinks as the two temperatures approach each other.
+ * Shows where the entropy of a heat loss is made. The top graph is the temperature through a wall. The one
+ * below is the entropy that travels with the heat, Q over T. The heat is the same at every depth and the
+ * temperature falls, so the entropy grows on the way. What it gains is the entropy generated.
  *
- * Cited: US DOE, from the 2021 IECC, climate zone 4 except marine. An uninsulated attic ceiling
- * is R-60. An uninsulated 2×4 wood-frame wall is met by R-20 plus R-5 continuous insulation,
- * or by R-13 plus R-10 continuous, or by R-20 continuous alone.
+ * R-values are from the US DOE, for climate zone 4 except marine, from the 2021 IECC: an attic ceiling is
+ * R-60, and a wood-frame wall is met by R-20 with R-5 outside it, by R-13 with R-10, or by R-20 outside.
  * https://www.energy.gov/cmei/buildings/articles/energy-efficient-home-improvement-credit-insulation-and-air-sealing
- * The indoor temperature, the outdoor temperature and the area are assumed.
+ * The temperatures and areas are chosen, and so is everything about the furnace.
+ * verify() adds the entropy made in each of 400 thin slices.
  */
+import { J_PER_BTU, K_PER_R, M_PER_FT } from '@flux/subjects/convert.js';
+import { fromC, reservoirGeneration, toC } from '@flux/subjects/thermo';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { num } from '../scene/units.js';
+
+const { abs, ceil, max, min, round } = Math;
 
 /** R in h·ft²·°F/Btu, returned as m²·K/W, from the exact foot, Btu and rankine. */
-export function rIpToSi(rIp) {
-  return rIp * M_PER_FT ** 2 * K_PER_R * 3600 / J_PER_BTU;
-}
+export const rIpToSi = (rIp) => (rIp * M_PER_FT ** 2 * K_PER_R * 3600) / J_PER_BTU;
 
-const OUT = 'The R-value is a layer sum. Studs, plates and a window are a parallel path with a lower R, so the real heat loss is larger. Air leaks through the same wall and carry enthalpy the conduction model never sees. The outdoor temperature also moves through the day, and the wall itself stores heat while it does.';
-
-const LAYERS = {
-  ceiling: 60,
-  wall: 25,
-  fill: 23,
-  board: 20,
-};
-
-const SCENARIOS = [
-  { id: 'ceiling', name: 'Attic ceiling, R-60', layer: 'ceiling', Tin: fromC(21), Tout: fromC(0), area: 80 },
-  { id: 'wall', name: 'Wood-frame wall, R-20 + R-5', layer: 'wall', Tin: fromC(21), Tout: fromC(0), area: 40 },
-  { id: 'mild', name: 'The same wall on a milder day', layer: 'wall', Tin: fromC(21), Tout: fromC(10), area: 40 },
+const LAYERS = { ceiling: 60, wall: 25, fill: 23, board: 20, furnace: 0.5 / rIpToSi(1) };
+const scenarios = [
+  { id: 'wall', short: 'House wall', name: 'A wood-frame wall, R-20 and R-5', layer: 'wall', Tin: fromC(21), Tout: fromC(0), area: 40 },
+  { id: 'ceiling', short: 'Attic ceiling', name: 'An attic ceiling, R-60', layer: 'ceiling', Tin: fromC(21), Tout: fromC(0), area: 80 },
+  { id: 'mild', short: 'A milder day', name: 'The same wall on a milder day', layer: 'wall', Tin: fromC(21), Tout: fromC(10), area: 40 },
+  { id: 'furnace', short: 'Furnace door', name: 'A furnace door, 0.5 m²·K/W', layer: 'furnace', Tin: fromC(900), Tout: fromC(60), area: 2 },
 ];
+const hot = (s) => s.layer === 'furnace';
+const WATCH = 6;
+const time = clock({ end: () => WATCH, watch: WATCH });
+const N = 160;
+const EDGE = 0.22;
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, {
-    scenarioId: sc.id, layer: sc.layer, Tin: sc.Tin, Tout: sc.Tout, area: sc.area,
-  });
+function build(ctx) {
+  const stage = createStage(ctx);
+  const x = { name: '', bare: true, n: 5, at: [-4.5, 4.5] };
+  const top = createWindow(stage, { x: { ...x }, y: { name: 'T', unit: '°C', n: 4, at: [0.35, 3.1] } });
+  const low = createWindow(stage, { x: { ...x }, y: { name: 'entropy flow Q/T', unit: 'W/K', n: 3, at: [-2.9, -0.75] } });
+  const plate = stage.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: M.gold, transparent: true, opacity: 0.09, depthWrite: false })));
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3));
+  g.setIndex(Array.from({ length: N - 1 }, (_, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat());
+  const grown = stage.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: M.red, transparent: true, opacity: 0.45, side: THREE.DoubleSide, depthWrite: false })), true);
+  grown.frustumCulled = false;
+  const line = (color, width, opacity, answer = true, points = 2) => stage.add(fatLine(new Array(3 * points).fill(0), { color, width, opacity }), answer);
+  const knob = stage.bead(0.15, M.blue, false);
+  const [heat, flow] = [createTrace(stage, 240), createTrace(stage, 240, M.red)];
+  return {
+    stage, top, low, plate, grown, knob, heat, flow,
+    base: line(M.white, 1.6, 0.6), link: line(M.white, 1.2, 0.35), given: line(M.yellow, 2.6, 0.8, false, 4),
+    grips: { knob: grip(knob, 0.55), heat: grip(heat.dot, 0.5), flow: grip(flow.dot, 0.5) },
+    tags: {
+      room: stage.tag('', { cls: 'part', color: CSS.red, rank: 8, given: true }),
+      out: stage.tag('', { cls: 'part', color: CSS.blue, rank: 8, given: true }),
+      wall: stage.tag('through the wall', { cls: 'tick', rank: 4 }),
+      here: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 7, answer: true }),
+      in: stage.tag('', { cls: 'part', rank: 7, answer: true }),
+      leave: stage.tag('', { cls: 'part', color: CSS.red, rank: 7, answer: true }),
+      made: stage.tag('', { cls: 'live', color: CSS.red, rank: 9, answer: true }),
+      hint: stage.tag('Drag the outside', { cls: 'hint', rank: 8 }),
+    },
+    offered: true,
+  };
 }
+const deg = (T) => `${String(Number(toC(T).toFixed(1))).replace('-', '−')} °C`;
+const perK = (v) => `${num(v)} W/K`;
 
-const rel = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-9);
+export default defineScene({
+  id: 'wall', exam: 'u5', title: 'Heat through a wall', hint: 'Drag the outside temperature.', gapLimit: 1e-5, scenarios,
+  scene: {
+    views: { graph: { label: 'Through the wall', flat: true, dir: [0, 0, 1], at: [-0.2, 0.05, 0], w: 5.5, h: 3.9 } },
+    hand: {
+      parts: (h) => [{ grip: h.grips.knob, axis: 'y', part: 'Tout' }, { grip: h.grips.heat, axis: 'x', part: 't' }, { grip: h.grips.flow, axis: 'x', part: 't' }],
+      down(s, h) { h.offered = false; Object.assign(s.run, { playing: false, stopAt: null, touched: true }); },
+      move(s, h, v, { part }) {
+        if (part === 't') s.t = WATCH * min(1, max(0, h.top.inv('x', v)));
+        else { const step = hot(s) ? 5 : 0.5; s.Tout = fromC(round(min(toC(s.Tin) - 2, max(hot(s) ? 20 : -30, h.top.inv('y', v))) / step) * step); }
+      },
+    },
+  },
+  sliders: [
+    ['Tout', 'Outside (°C)', (s) => (hot(s) ? [20, 300, 5] : [-30, 18, 0.5]), CSS.blue],
+    ['Tin', 'Inside (°C)', (s) => (hot(s) ? [310, 1200, 10] : [19, 30, 0.5]), CSS.red],
+    ['area', 'Area (m²)', (s) => (hot(s) ? [0.5, 6, 0.1] : [10, 200, 1])],
+  ],
+  get: (s, key) => Number((key === 'area' ? s.area : toC(s[key])).toFixed(2)),
+  set(s, key, value) { s[key] = key === 'area' ? value : fromC(value); },
+  note: 'Drag the blue dot. Drag a yellow or red dot through the wall.',
+  ...time,
+  sweep: (s) => (hot(s) ? { key: 'Tout', lo: fromC(20), hi: fromC(300) } : { key: 'Tout', lo: fromC(-10), hi: s.Tin - 2 }),
+  compute(s) {
+    const Tout = min(s.Tout, s.Tin - 0.5);
+    const [rIp, rSi] = [LAYERS[s.layer], rIpToSi(LAYERS[s.layer])];
+    const q = (s.area * (s.Tin - Tout)) / rSi;
+    const sgen = reservoirGeneration(q, s.Tin, Tout);
+    const share = min(1, max(0, (s.t ?? WATCH) / WATCH));
+    const here = s.Tin + share * (Tout - s.Tin);
+    return { Tin: s.Tin, Tout, rIp, rSi, area: s.area, q, qIp: (q * 3600) / J_PER_BTU, sIn: q / s.Tin, sOut: q / Tout, sgen, sgenR: (sgen * 3600 * K_PER_R) / J_PER_BTU, lost: Tout * sgen, share, here, flow: q / here };
+  },
+  verify(s, c) {
+    // Each thin slice takes the heat in at one temperature and lets it out at a lower one.
+    const n = 400;
+    const step = (c.Tin - c.Tout) / n;
+    const q = c.area / c.rSi * step * n;
+    let made = 0;
+    for (let i = 0; i < n; i++) { const T = c.Tin - (i + 0.5) * step; made += (q * step) / (T * T); }
+    // What an ideal engine would have made of the same heat.
+    const work = q * (1 - c.Tout / c.Tin);
+    return max(abs(q / c.q - 1), abs(made / c.sgen - 1), abs(work / c.lost - 1));
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, top, low, tags } = h;
+    const now = { x: [-EDGE, 1 + EDGE] };
+    top.fit({ ...now, y: hot(s) ? [0, ceil((toC(s.Tin) * 1.12) / 200) * 200] : [-32, 32] });
+    // The scale starts at zero. It moves in steps, so the lines move and the frame does not.
+    const [most, step] = [c.sOut * 1.3, 10 ** Math.floor(Math.log10(c.sOut * 1.3))];
+    low.fit({ ...now, y: [0, [1, 2, 5, 10].find((k) => k * step >= most) * step] });
+    top.face(ctx);
+    low.face(ctx);
+    const T = (u) => c.Tin + min(1, max(0, u)) * (c.Tout - c.Tin);
+    const spots = Array.from({ length: 241 }, (_, i) => -EDGE + ((1 + 2 * EDGE) * i) / 240);
+    const f = ((ctx.blind ? 0 : c.share) + EDGE) / (1 + 2 * EDGE);
+    h.heat.draw(spots.map((u) => [top.X(u), top.Y(toC(T(u))), 0.03]), f * 240);
+    // A problem gives both temperatures, so practice keeps their line and hides the entropy.
+    updateFatLine(h.given, [-EDGE, 0, 1, 1 + EDGE].flatMap((u) => [top.X(u), top.Y(toC(T(u))), 0.02]));
+    h.given.visible = !!ctx.blind;
+    h.flow.draw(spots.map((u) => [low.X(u), low.Y(c.q / T(u)), 0.03]), f * 240);
+    const p = h.grown.geometry.attributes.position;
+    for (let i = 0; i < N; i++) { const u = (i / (N - 1)) * (1 + EDGE); const x = low.X(u); p.setXYZ(2 * i, x, low.Y(c.sIn), 0); p.setXYZ(2 * i + 1, x, low.Y(c.q / T(u)), 0); }
+    p.needsUpdate = true;
+    updateFatLine(h.base, [low.X(0), low.Y(c.sIn), 0.01, low.at.x[1], low.Y(c.sIn), 0.01]);
+    const xh = top.X(c.share);
+    updateFatLine(h.link, [xh, top.Y(toC(c.here)), 0.01, xh, low.Y(c.flow), 0.01]);
+    h.link.visible = !ctx.blind && c.share > 0 && c.share < 1;
+    h.plate.scale.set(top.X(1) - top.X(0), top.at.y[1] - low.at.y[0], 1);
+    h.plate.position.set(0, (top.at.y[1] + low.at.y[0]) / 2, -0.05);
+    h.knob.position.set(top.at.x[1], top.Y(toC(c.Tout)), 0.06);
 
-export default defineLab({
-  id: 'wall',
-  exam: 'u5',
-  title: 'Heat through a wall',
-  hint: 'A temperature difference pushes heat through the wall, and that heat generates entropy in the two rooms.',
-  gapLimit: 1e-9,
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = { t: 0 };
-    apply('wall', s);
-    return s;
+    const [L, R] = [top.at.x[0], top.at.x[1]];
+    stage.say(tags.room, `${hot(s) ? 'furnace' : 'room'} ${deg(c.Tin)}`);
+    tags.room.position.set(L + 0.75, top.Y(toC(c.Tin)) + (top.Y(toC(c.Tin)) > 2.7 ? -0.35 : 0.33), 0);
+    stage.say(tags.out, `outside ${deg(c.Tout)}`);
+    tags.out.position.set(R - 0.75, top.Y(toC(c.Tout)) + (top.Y(toC(c.Tout)) < 0.9 ? 0.4 : -0.38), 0);
+    tags.wall.position.set(0, -0.12, 0);
+    stage.say(tags.here, `${deg(c.here)}, ${perK(c.flow)}`);
+    tags.here.position.set(xh + 0.2, top.Y(toC(c.here)) + 0.42, 0);
+    stage.show(tags.here, c.share > 0.14 && c.share < 0.86);
+    stage.say(tags.in, `in ${perK(c.sIn)}`);
+    tags.in.position.set(L + 0.85, low.Y(c.sIn) + 0.3, 0);
+    stage.say(tags.leave, `out ${perK(c.sOut)}`);
+    tags.leave.position.set(R - 0.85, low.Y(c.sOut) + 0.32, 0);
+    stage.say(tags.made, `made on the way ${perK(c.sgen)}`);
+    const high = low.Y(c.sIn) - low.at.y[0] > 0.8;
+    tags.made.position.set(high ? 0.9 : -1.4, high ? low.Y(c.sIn) - 0.42 : low.at.y[1] - 0.4, 0);
+    tags.hint.position.set(R - 1.9, top.Y(toC(c.Tout)) + 0.75, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
-  tick(dt, state) {
-    state.t = (state.t || 0) + dt;
-    return true;
+  law: () => [String.raw`\dot Q=\dfrac{A(T_H-T_L)}{R}`, String.raw`\dot S_{\text{gen}}=\dfrac{\dot Q}{T_L}-\dfrac{\dot Q}{T_H}`],
+  liveRows: (s, c) => term('heat Q', `${num(c.q)} W`) + term('R', `${num(c.rSi)} m²·K/W`) + term('entropy in, Q/T_H', perK(c.sIn)) + term('entropy out, Q/T_L', perK(c.sOut), CSS.red)
+    + term('work an ideal engine would get', `${num(c.lost)} W`) + total('entropy made', perK(c.sgen)),
+  coach(s, c) {
+    if (hot(s)) return { title: 'The same heat, worth much less', body: `At ${deg(c.Tin)} this heat could have run an engine, for ${num(c.lost)} W of its ${num(c.q)} W. At ${deg(c.Tout)} it is only warm air. The energy is all still there. Its entropy is ${num(c.sOut / c.sIn)} times larger.` };
+    if (s.layer === 'ceiling') return { title: 'Insulation cuts both', body: `Twice the wall's area, and still less heat: ${num(c.q)} W. The two temperatures are the same as for the wall, so the entropy made falls in the same ratio as the heat. The code asks for more in a ceiling.` };
+    if (c.Tin - c.Tout < 13) return { title: 'Close temperatures, little entropy', body: `Halve the difference and the heat halves. Each joule also makes about half as much entropy, so the total is near a quarter: ${perK(c.sgen)}. Small differences are gentle, and that is why good heat exchangers are large.` };
+    return { title: 'Nothing is lost but the use of it', body: `${num(c.q)} W goes in and ${num(c.q)} W comes out. Yet the entropy grows from ${perK(c.sIn)} to ${perK(c.sOut)}, all of it inside the wall. An ideal engine between the same two temperatures would have made ${num(c.lost)} W from this heat.` };
   },
-  applyScenario: apply,
-  sweep(state) {
-    return { key: 'Tout', lo: fromC(-10), hi: state.Tin - 2 };
-  },
-  controls() {
-    return `${slider('wl-out', 'outdoor temperature (°C)', 0, -10, 18, 1)}
-      ${slider('wl-area', 'area (m²)', 40, 10, 120, 5)}
-      <p class="tiny">Cited: DOE, from the 2021 IECC, climate zone 4 except marine. Ceiling R-60 for an uninsulated attic. Wall options for an uninsulated 2×4 frame: R-20 + R-5 continuous, R-13 + R-10 continuous, or R-20 continuous. Assumed: 21 °C indoors, and the areas above.</p>`;
-  },
-  bind(api) {
-    bindSlider('wl-out', (s, v) => { s.Tout = fromC(v); }, api);
-    bindSlider('wl-area', (s, v) => { s.area = v; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (!el || document.activeElement === el) return;
-      el.value = String(Number(val.toPrecision(5)));
-    };
-    set('wl-out', toC(state.Tout));
-    set('wl-area', state.area);
-  },
-  compute(state) {
-    const Tin = state.Tin;
-    const Tout = Math.min(state.Tout, Tin - 0.5);
-    const area = Math.min(Math.max(state.area, 1), 200);
-    const rIp = LAYERS[state.layer] || 25;
-    const rSi = rIpToSi(rIp);
-    const q = (area * (Tin - Tout)) / rSi;
-    const areaFt = area / M_PER_FT ** 2;
-    const dTf = (Tin - Tout) / K_PER_R;
-    const qIp = (areaFt * dTf / rIp) * (J_PER_BTU / 3600);
-    const sgen = reservoirGeneration(q, Tin, Tout);
-    const tinR = toF(Tin) + 459.67;
-    const toutR = toF(Tout) + 459.67;
-    const sgenR = q * (1 / (toutR * K_PER_R) - 1 / (tinR * K_PER_R));
-    return {
-      Tin, Tout, area, rIp, rSi, q, qIp, sgen, sgenR,
-      lost: Tin * sgen,
-      gap: Math.max(rel(q, qIp), rel(sgen, sgenR)),
-    };
-  },
-  draw(canvas, state, c) {
-    const lo = -10;
-    const hi = 18;
-    const samples = [];
-    let peak = 1;
-    for (let i = 0; i <= 40; i++) {
-      const tC = lo + ((hi - lo) * i) / 40;
-      const Tout = fromC(tC);
-      const q = (c.area * (c.Tin - Tout)) / c.rSi;
-      samples.push([tC, q]);
-      peak = Math.max(peak, q);
-    }
-    const B = stage(canvas);
-    const tall = B.free.y1 - B.free.y0;
-    const [machine, plot] = panes(B.free, tall < 280 ? 0.56 : 0.62);
-    drawHouse(B.ctx, machine, state, c);
-    const plotH = plot.y1 - plot.y0;
-    const P = chart(B.ctx, plot, { lo, hi }, { lo: 0, hi: peak * 1.15 }, {
-      left: plotH < 120 ? 44 : 52, right: 10, top: plotH < 120 ? 16 : 22, bottom: 40,
-    });
-    clip(B.ctx, plot);
-    const boxH = P.box.y1 - P.box.y0;
-    axes(P, { xLabel: 'outdoor °C', yLabel: '', yCount: boxH < 72 ? 0 : boxH < 140 ? 3 : 5 });
-    B.ctx.font = '13px Inter, system-ui, sans-serif';
-    B.ctx.fillStyle = C.muted;
-    B.ctx.textAlign = 'left';
-    B.ctx.textBaseline = 'top';
-    B.ctx.fillText('heat loss (W)', P.box.x0, plot.y0 + 3);
-    line(P, samples, { color: C.teal, width: 2 });
-    dot(P, toC(c.Tout), c.q, { color: C.yellow, r: 5 });
-    note(P, `R-${c.rIp}`, lo + 4, peak * 0.72, { color: C.teal });
-    B.ctx.restore();
-  },
-  law: () => [String.raw`\dot Q = A\,\Delta T / R`, String.raw`\dot S_\mathrm{gen} = \dot Q(1/T_L - 1/T_H)`],
-  liveRows(state, c) {
-    return [
-      kv('R, SI', `${fig(c.rSi)} m²·K/W`),
-      kv('heat, from R in SI', `${fig(c.q)} W`),
-      kv('heat, from R in IP', `${fig(c.qIp)} W`),
-      kv('S_gen', `${fig(c.sgen)} W/K`),
-      kv('S_gen from rankine', `${fig(c.sgenR)} W/K`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['R', `R-${c.rIp}`],
-      ['Q', `${fig(c.q)} W`],
-      ['S_gen', `${fig(c.sgen)} W/K`],
-      ['lost work', `${fig(c.lost)} W`],
-    ]);
-  },
-  coach: leavesOut(OUT, (state, c) => ({
-    title: c.Tout < fromC(5) ? 'A cold day makes more entropy' : 'A smaller difference wastes less',
-    body: String.raw`R-${c.rIp} is ${fig(c.rSi)} m²·K/W. Across ${fig(c.area)} m² the heat loss is ${fig(c.q)} W. That heat leaves ${fig(toC(c.Tin))} °C and arrives at ${fig(toC(c.Tout))} °C, generating ${fig(c.sgen)} W/K. The work that generation makes unavailable, against the room, is ${fig(c.lost)} W.`,
-  })),
 });
-
-function drawHouse(ctx, rect, state, c) {
-  clip(ctx, rect);
-  const S = fit(ctx, rect, { x0: -2.6, x1: 2.7, y0: -0.2, y1: 2.2 }, 8);
-  const t = state.t || 0;
-  const outC = toC(c.Tout);
-  const cold = Math.max(0, Math.min(1, (toC(c.Tin) - outC) / 31));
-  const flow = Math.max(0, Math.min(1, c.q / 650));
-  if (state.layer === 'ceiling') drawCeiling(S, t, cold, flow, c);
-  else drawWall(S, t, cold, flow, c);
-  ctx.restore();
-}
-
-function drawWall(S, t, cold, flow, c) {
-  const { ctx, X, Y } = S;
-  wash(S, 0.5, -0.2, 2.2, 2.15, alpha(C.blue, 0.05 + 0.3 * cold));
-  wash(S, -2.5, 0, 1.7, 1.7, alpha(C.gold, 0.07));
-  wash(S, -2.5, 0, 1.7, 1.7, alpha(C.red, 0.05));
-  rule(S, -2.45, -0.85, 0);
-  rule(S, 0.55, 2.55, 0);
-
-  block(S, -0.84, 0, 0.14, 1.72, alpha(C.text, 0.28), alpha(C.text, 0.55));
-  block(S, -0.7, 0.08, 1.02, 1.56, alpha(C.pink, 0.38), null);
-  batts(S, -0.66, 0.28, 0.16, 1.6);
-  for (const x of [-0.7, -0.22, 0.22]) block(S, x, 0, 0.1, 1.72, alpha(C.gold, 0.55), alpha(C.gold, 0.85));
-  block(S, -0.7, 0, 1.02, 0.1, alpha(C.gold, 0.6), null);
-  block(S, -0.7, 1.62, 1.02, 0.1, alpha(C.gold, 0.6), null);
-  block(S, 0.32, 0, 0.12, 1.72, alpha(C.text, 0.2), alpha(C.text, 0.4));
-  siding(S, 0.44, 0.16, 1.72);
-
-  if (cold > 0.4) snow(S, t, cold);
-  drift(S, t, flow, 'right');
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'bottom';
-  ctx.font = '600 15px Inter, system-ui, sans-serif';
-  ctx.fillStyle = C.gold;
-  ctx.fillText(`${fig(toC(c.Tin))} °C inside`, X(-2.4), Y(2.02));
-  ctx.textAlign = 'right';
-  ctx.fillStyle = cold > 0.4 ? C.blue : C.teal;
-  ctx.fillText(`${fig(toC(c.Tout))} °C outside`, X(2.5), Y(2.02));
-  pill(S, -1.55, 1.15, `${fig(c.q)} W`, C.yellow);
-  pill(S, -0.15, 0.9, `R-${c.rIp}`, C.pink);
-  ctx.font = '13px Inter, system-ui, sans-serif';
-  ctx.fillStyle = C.muted;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`${fig(c.area)} m²`, X(-1.55), Y(0.42));
-}
-
-function drawCeiling(S, t, cold, flow, c) {
-  const { ctx, X, Y } = S;
-  ctx.fillStyle = alpha(C.blue, 0.06 + 0.28 * cold);
-  ctx.beginPath();
-  ctx.moveTo(X(-2.35), Y(1.15));
-  ctx.lineTo(X(0), Y(2.05));
-  ctx.lineTo(X(2.35), Y(1.15));
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = alpha(C.text, 0.65);
-  ctx.lineWidth = 2;
-  ctx.stroke();
-
-  wash(S, -2.2, 0, 4.4, 0.58, alpha(C.gold, 0.08));
-  wash(S, -2.2, 0, 4.4, 0.58, alpha(C.red, 0.05));
-  rule(S, -2.2, 2.2, 0);
-  block(S, -2.15, 0.58, 4.3, 0.1, alpha(C.text, 0.28), alpha(C.text, 0.5));
-  block(S, -2.15, 0.68, 4.3, 0.55, alpha(C.pink, 0.4), null);
-  for (const x of [-1.7, -0.7, 0.3, 1.3]) block(S, x, 0.68, 0.1, 0.55, alpha(C.gold, 0.55), alpha(C.gold, 0.8));
-  batts(S, -2.05, 2.05, 0.74, 1.16);
-
-  if (cold > 0.4) snow(S, t, cold, true);
-  drift(S, t, flow, 'up');
-
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'bottom';
-  ctx.font = '600 15px Inter, system-ui, sans-serif';
-  ctx.fillStyle = C.gold;
-  ctx.fillText(`${fig(toC(c.Tin))} °C inside`, X(-2.15), Y(0.48));
-  ctx.textAlign = 'center';
-  ctx.fillStyle = cold > 0.4 ? C.blue : C.teal;
-  ctx.fillText(`${fig(toC(c.Tout))} °C attic`, X(0), Y(1.72));
-  pill(S, -1.3, 0.28, `${fig(c.q)} W`, C.yellow);
-  pill(S, 0.5, 0.95, `R-${c.rIp}`, C.pink);
-  ctx.font = '13px Inter, system-ui, sans-serif';
-  ctx.fillStyle = C.muted;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(`${fig(c.area)} m²`, X(0.15), Y(0.28));
-}
-
-function wash(S, x, y, w, h, fill) {
-  const { ctx, X, Y, k } = S;
-  ctx.fillStyle = fill;
-  ctx.fillRect(X(x), Y(y + h), w * k, h * k);
-}
-
-function rule(S, x0, x1, y) {
-  const { ctx, X, Y } = S;
-  ctx.strokeStyle = alpha(C.text, 0.4);
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(X(x0), Y(y));
-  ctx.lineTo(X(x1), Y(y));
-  ctx.stroke();
-}
-
-function block(S, x, y, w, h, fill, stroke) {
-  const { ctx, X, Y, k } = S;
-  ctx.fillStyle = fill;
-  ctx.fillRect(X(x), Y(y + h), w * k, h * k);
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(X(x), Y(y + h), w * k, h * k);
-  }
-}
-
-function batts(S, x0, x1, y0, y1) {
-  const { ctx, X, Y } = S;
-  ctx.strokeStyle = alpha(C.pink, 0.75);
-  ctx.lineWidth = 1.25;
-  const bays = 4;
-  for (let b = 0; b < bays; b++) {
-    const mid = x0 + ((x1 - x0) * (b + 0.5)) / bays;
-    const amp = (x1 - x0) / bays * 0.18;
-    ctx.beginPath();
-    for (let i = 0; i <= 14; i++) {
-      const y = y0 + ((y1 - y0) * i) / 14;
-      const x = mid + Math.sin(i * 1.15 + b) * amp;
-      if (i === 0) ctx.moveTo(X(x), Y(y));
-      else ctx.lineTo(X(x), Y(y));
-    }
-    ctx.stroke();
-  }
-}
-
-function siding(S, x, w, h) {
-  const { ctx, X, Y, k } = S;
-  ctx.fillStyle = alpha(C.text, 0.1);
-  ctx.fillRect(X(x), Y(h), w * k, h * k);
-  ctx.strokeStyle = alpha(C.text, 0.45);
-  ctx.lineWidth = 1;
-  for (let y = 0.08; y < h; y += 0.14) {
-    ctx.beginPath();
-    ctx.moveTo(X(x), Y(y));
-    ctx.lineTo(X(x + w), Y(y));
-    ctx.stroke();
-  }
-}
-
-function snow(S, t, cold, attic = false) {
-  const { ctx, X, Y, k } = S;
-  const n = 5 + Math.round(cold * 6);
-  for (let i = 0; i < n; i++) {
-    const phase = (t * (0.08 + cold * 0.12) + i / n) % 1;
-    const x = attic ? -1.4 + (i * 0.41) % 2.8 : 0.85 + (i * 0.29) % 1.5;
-    const y = (attic ? 1.62 : 1.65) - phase * (attic ? 0.32 : 1.4);
-    if (attic && y > 2.02 - Math.abs(x) * 0.38) continue;
-    ctx.fillStyle = alpha(C.text, 0.35 + 0.5 * (1 - phase));
-    ctx.beginPath();
-    ctx.arc(X(x), Y(y), (0.025 + (i % 2) * 0.012) * k, 0, 2 * Math.PI);
-    ctx.fill();
-  }
-}
-
-function drift(S, t, flow, dir) {
-  const n = 1 + Math.round(flow * 9);
-  const speed = 0.12 + flow * 0.4;
-  const len = 0.2 + flow * 0.2;
-  for (let i = 0; i < n; i++) {
-    const phase = (t * speed + i / n) % 1;
-    const fade = 0.72 + 0.28 * Math.sin(phase * Math.PI);
-    if (dir === 'right') {
-      const x = -2.15 + phase * 3.5;
-      const y = 0.32 + (i % 4) * 0.32;
-      arrow(S, x, y, len, C.yellow, fade, 'right');
-    } else {
-      const x = -1.5 + (i % 5) * 0.7;
-      const y = 0.12 + phase * 1.35;
-      arrow(S, x, y, len, C.yellow, fade, 'up');
-    }
-  }
-}
-
-function arrow(S, x, y, len, color, a, dir) {
-  const { ctx, X, Y, k } = S;
-  ctx.strokeStyle = alpha(color, a);
-  ctx.fillStyle = alpha(color, a);
-  ctx.lineWidth = Math.max(1.5, 0.035 * k);
-  ctx.lineCap = 'round';
-  const head = 0.09;
-  ctx.beginPath();
-  if (dir === 'right') {
-    ctx.moveTo(X(x), Y(y));
-    ctx.lineTo(X(x + len), Y(y));
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(X(x + len + 0.02), Y(y));
-    ctx.lineTo(X(x + len - head), Y(y + head * 0.6));
-    ctx.lineTo(X(x + len - head), Y(y - head * 0.6));
-  } else {
-    ctx.moveTo(X(x), Y(y));
-    ctx.lineTo(X(x), Y(y + len));
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(X(x), Y(y + len + 0.02));
-    ctx.lineTo(X(x - head * 0.6), Y(y + len - head));
-    ctx.lineTo(X(x + head * 0.6), Y(y + len - head));
-  }
-  ctx.closePath();
-  ctx.fill();
-}
-
-function pill(S, x, y, text, color) {
-  const { ctx, X, Y } = S;
-  ctx.font = '600 13px Inter, system-ui, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  const w = ctx.measureText(text).width;
-  const px = X(x);
-  const py = Y(y);
-  ctx.fillStyle = alpha(C.bg, 0.82);
-  ctx.beginPath();
-  ctx.roundRect(px - w / 2 - 7, py - 10, w + 14, 20, 4);
-  ctx.fill();
-  ctx.strokeStyle = alpha(color, 0.95);
-  ctx.lineWidth = 1.5;
-  ctx.stroke();
-  ctx.fillStyle = color;
-  ctx.fillText(text, px, py);
-}

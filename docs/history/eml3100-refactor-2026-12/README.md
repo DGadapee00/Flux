@@ -41,3 +41,12 @@ What each rebuilt unit replaced. The design is
 | `unit-4/ac.js` | An air conditioner at its rating point, with an assumed EER of 11. It is now one side of the heat pump lab, which uses a published machine |
 | `unit-4/u4-second-law.html`, `unit-4/u4-setups.js` | The notes with the old worked examples, and their lab setups |
 | `unit-4/u4-predictions.js` | The predictions for the three old labs |
+
+## Unit 5
+
+| File | What it was |
+|---|---|
+| `unit-5/ts.js`, `unit-5/efficiency.js`, `unit-5/wall.js` | The labs before they became scenes. `wall` took the lost work against the room's temperature. It now uses the outdoor temperature, which is where the heat ends |
+| `unit-5/u5-entropy.html`, `unit-5/u5-setups.js` | The notes with the old worked examples, and their lab setups |
+| `unit-5/u5-predictions.js` | The predictions for the three old labs |
+| `unit-5/ch6entropy.js` | The old problems. `u5.6.exit`, `u5.6.sign` and `u5.6.reversible` described cases that their questions did not use, and were replaced |
