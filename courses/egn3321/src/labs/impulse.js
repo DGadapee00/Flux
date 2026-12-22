@@ -1,282 +1,296 @@
-import { impulse, impulseRamp } from '@flux/subjects/mechanics/momentum.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, chartIn, dot, hidden, label, line, poly, sceneIn, seg, vec } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, advance } from './motion.js';
-import { bindSlider, showField, slider } from './widgets.js';
-
-const SCENARIOS = [
-  {
-    id: 'pair',
-    name: 'Equal areas',
-    mass: 2,
-    v0: 0,
-    f1: 100,
-    s1: 0,
-    t1: 0.4,
-    f2: 40,
-    t2: 1,
-  },
-  {
-    id: 'short',
-    name: 'A short pulse',
-    mass: 2,
-    v0: 0,
-    f1: 400,
-    s1: 0,
-    t1: 0.1,
-    f2: 20,
-    t2: 1,
-  },
-  {
-    id: 'ramp',
-    name: 'A rising force',
-    mass: 4,
-    v0: 0,
-    f1: 10,
-    s1: 30,
-    t1: 2,
-    f2: 0,
-    t2: 0,
-  },
-];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  state.scenarioId = sc.id;
-  state.mass = sc.mass;
-  state.v0 = sc.v0;
-  state.f1 = sc.f1;
-  state.s1 = sc.s1;
-  state.t1 = sc.t1;
-  state.f2 = sc.f2;
-  state.t2 = sc.t2;
-  state.t = 0;
-  state.anim = { playing: false };
-  state.show = { play: false };
-}
-
 /**
- * Linear impulse and momentum (Hibbeler §15.1): a force on a block, as two pieces in time. Shows that
- * the change in speed is the area under F–t, whatever the shape: a short hard push and a long gentle
- * one with the same area give the same Δv. Play runs the push on the block, with the area filling in
- * and the speed rising by it.
+ * Shows that the area under a push is all that changes a body's motion. Take the top of the push and squash it:
+ * it grows tall and brief, and its area, the impulse, stays the same. So does the speed it leaves. For a head in
+ * a helmet that is the whole design: the fall fixes the area, and the liner can only make it longer and lower.
  *
- * Recompute: each piece's area in closed form. Check: m dv/dt = F integrated by the midpoint rule.
+ * compute() adds the areas in closed form. verify() marches m dv/dt = ΣF with RK4 and never uses an area.
  */
+import { G } from '@flux/subjects/mechanics/constants.js';
+import { minDuration } from '@flux/subjects/mechanics/impact-pulse.js';
+import { hitRun, hitTime, march, pushRun, squash } from '@flux/subjects/mechanics/pulse-run.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock, runOn } from '@flux/shells/scene/clock.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { niceStep } from '@flux/shells/scene/run.js';
+import { CSS, M, THREE, createStage, grip, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
+import { WHITE, createArea, createRuler, take } from '../scene/parts.js';
+import { createLines, put, v3 } from '../scene/bodies.js';
+import { fig } from '../ui/format.js';
 
-const forceAt = (state, t) => (t < 0 ? 0 : t <= state.t1 ? state.f1 + state.s1 * t : t <= state.t1 + state.t2 ? state.f2 : 0);
-/** The speed and position at t, by the areas so far. */
-function stateAt(state, t) {
-  const m = Math.max(state.mass, 1e-9);
-  const a1 = Math.min(Math.max(t, 0), state.t1);
-  const a2 = Math.min(Math.max(t - state.t1, 0), state.t2);
-  const J = state.f1 * a1 + 0.5 * state.s1 * a1 * a1 + state.f2 * a2;
-  return { v: state.v0 + J / m, J };
-}
+const { PI, abs, max, min, round, sign, sqrt } = Math;
+const LIMIT = 300; // g, the peak a helmet must stay under (16 CFR 1203)
+const FOAM = 25; // mm of liner, our choice
+const N = 260;
+const push = { kind: 'push', v0: 0, s1: 0, t: 0, t0: 0 };
+const hit = { kind: 'hit', mass: 5, h: 1.96, t: 0, t0: -0.002 };
+const scenarios = [
+  { id: 'pair', short: 'Two pushes', name: 'Two pushes on a cart, one hard and one long', ...push, mass: 2, f1: 100, t1: 0.4, f2: 40, t2: 1, room: [2, 230] },
+  { id: 'ramp', short: 'A push that builds', name: 'A push that builds, then the brakes', ...push, mass: 4, v0: 1, f1: 10, s1: 30, t1: 2, f2: -20, t2: 1, room: [4.2, 150] },
+  { id: 'short', short: 'A kick', name: 'A kick, then a long light push', ...push, mass: 2, f1: 400, t1: 0.1, f2: 20, t2: 1, room: [1.6, 460] },
+  { id: 'ball', short: 'A bounce', name: 'A tennis ball dropped 2 m on to a floor', ...hit, mass: 0.058, h: 2, tau: 5, e: 0.73, shape: 'half-sine' },
+  { id: 'cpsc', short: 'In a helmet', name: 'A head in a helmet falls 2 m on to steel', ...hit, tau: 6, e: 0.1, shape: 'half-sine' },
+  { id: 'bare', short: 'No helmet', name: 'The same fall with no helmet', ...hit, tau: 1, e: 0.5, shape: 'half-sine' },
+];
+const isHit = (s) => s.kind === 'hit';
+const isBall = (s) => s.scenarioId === 'ball';
+const pushOf = (s) => pushRun({ m: s.mass, v0: s.v0, f1: s.f1, s1: s.s1, t1: s.t1, f2: s.f2, t2: s.t2 });
+const specOf = (s) => ({ m: s.mass, v0: sqrt(2 * G * s.h), e: s.e, tau: s.tau / 1000, shape: s.shape, g: G });
+const runOf = (s) => (isHit(s) ? hitRun(specOf(s)) : pushOf(s));
+const end = (s) => (isHit(s) ? max(0.01, 1.35e-3 * s.tau) : 1.2 * (s.t1 + s.t2));
+const time = clock({ end });
+const pace = (s) => { const T = end(s) - s.t0; s.run.speed = isHit(s) ? T / 6 : watchSpeed(T, 4, 8); };
 
-/** Midpoint integration of m dv/dt = F, split at the break so each piece is linear. */
-function integratedSpeed(state) {
-  if (!(state.mass > 0)) return state.v0;
-  const steps = 2000;
-  let v = state.v0;
-  const legs = [
-    [0, state.t1, (t) => state.f1 + state.s1 * t],
-    [state.t1, state.t1 + state.t2, () => state.f2],
-  ];
-  for (const [t0, t1, force] of legs) {
-    if (!(t1 > t0)) continue;
-    const dt = (t1 - t0) / steps;
-    for (let i = 0; i < steps; i++) {
-      const t = t0 + (i + 0.5) * dt;
-      v += (force(t) / state.mass) * dt;
-    }
-  }
-  return v;
-}
+/** Where the graph sits: under the track, or beside the falling head. */
+const PLACE = { push: { x: [-4.5, 4.7], y: [-3.05, 1.2] }, hit: { x: [-1.55, 4.7], y: [-3.05, 2.75] } };
+const AXES = { ball: { x: { unit: 'ms', times: 1000 }, y: { unit: 'N', times: 1 } }, push: { x: { unit: 's', times: 1 }, y: { unit: 'N', times: 1 } }, hit: { x: { unit: 'ms', times: 1000 }, y: { unit: 'kN', times: 1e-3 } } };
+const TRACK = 2.55;
+const HEAD = { x: -4.05, floor: -1.7, r: 1.2, K: 1.2 / 85 }; // an 85 mm radius, and K scene units a millimetre
+const BALL = { ...HEAD, K: 1.2 / 33 }; // a tennis ball, 33 mm
 
-function areas(state) {
-  const j1 = impulseRamp(state.f1, state.s1, 0, state.t1);
-  const j2 = impulse(state.f2, state.t2);
-  const J = j1 + j2;
-  const dv = J / state.mass;
-  return { j1, j2, J, dv, v: state.v0 + dv };
-}
-
-function graph(state) {
-  const tmax = Math.max(state.t1 + state.t2, 0.2);
-  const samples = [0, state.f1, state.f1 + state.s1 * state.t1, state.f2];
-  const hi = Math.max(1, ...samples);
-  const lo = Math.min(0, ...samples);
-  const span = Math.max(hi - lo, 1);
-  const mapX = (t) => -2.15 + (t / tmax) * 4.3;
-  const mapY = (F) => -1.05 + ((F - lo) / span) * 2.45;
-  const pts = [];
-  const n = 24;
-  for (let i = 0; i <= n; i++) {
-    const t = state.t1 * (i / n);
-    pts.push({ x: mapX(t), y: mapY(state.f1 + state.s1 * t) });
-  }
-  if (state.t2 > 0) {
-    pts.push({ x: mapX(state.t1), y: mapY(state.f2) });
-    pts.push({ x: mapX(state.t1 + state.t2), y: mapY(state.f2) });
-  }
-  const y0 = mapY(0);
+function build(ctx) {
+  const stage = createStage(ctx);
+  const win = createWindow(stage, { x: { name: 'time', unit: 's', at: [...PLACE.push.x] }, y: { name: 'force', unit: 'N', at: [...PLACE.push.y] } });
+  const area = (opacity) => createArea(stage, { n: N, color: M.green, opacity });
+  const tops = [0, 1].map(() => {
+    const o = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })), true);
+    o.renderOrder = 8;
+    return Object.assign(o, { hold: grip(o, 0.5) });
+  });
+  const trace = createTrace(stage, N + 1, M.green);
+  const part = (rank, more = {}) => stage.tag('', { cls: 'part', rank, answer: true, ...more });
   return {
-    pts,
-    axis: [{ x: mapX(0), y: y0 }, { x: mapX(tmax), y: y0 }],
-    upright: [{ x: mapX(0), y: mapY(lo) }, { x: mapX(0), y: mapY(hi) }],
-    brk: [{ x: mapX(state.t1), y: y0 }, { x: mapX(state.t1), y: mapY(hi) }],
+    stage, win, tops, trace, dot: grip(trace.dot, 0.4),
+    ruler: createRuler(stage, { x: [-4.1, 4.3], y: TRACK, name: 's', unit: 'm' }),
+    cart: stage.add(new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.42, 0.4), steel())),
+    head: stage.add(new THREE.Mesh(new THREE.SphereGeometry(HEAD.r, 56, 40), steel())),
+    foam: createArea(stage, { n: 120, color: 0x9a938a, opacity: 0.85, answer: false }),
+    floor: createLines(stage, { width: 5, opacity: 0.9 }),
+    past: area(0.5), ahead: area(0.14),
+    // In a problem the pushes are given and their area is asked, so their outline stays.
+    given: createLines(stage, { color: M.green, width: 2.4, opacity: 0.8, most: 300 }),
+    was: createLines(stage, { width: 1.8, opacity: 0.55, answer: true, most: 300 }),
+    limit: createLines(stage, { color: M.red, width: 1.8, opacity: 0.8 }),
+    F: stage.force(M.green, CSS.green, 9), W: stage.force(M.blue, CSS.blue, 5), v: stage.force(M.white, WHITE, 8),
+    tags: {
+      areas: [0, 1].map(() => part(9, { color: CSS.green })), sizes: [0, 1].map(() => part(7, { color: CSS.green, answer: false, given: true })),
+      limit: stage.tag(`limit ${LIMIT} g`, { cls: 'part', color: CSS.red, rank: 6, given: true }),
+      crush: part(8), hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    axes: 'push', offered: true,
   };
 }
+const force = (F) => (abs(F) >= 1000 ? `${fig(F / 1000)} kN` : `${fig(F)} N`).replace('-', '−');
+const seconds = (t) => (t < 0.0995 ? `${fig(t * 1000)} ms` : `${fig(t)} s`);
+const signedNs = (J) => `${fig(J).replace('-', '−')} N·s`;
 
-export default defineLab({
-  id: 'impulse',
-  exam: 'u4',
-  title: 'Impulse',
-  app: false,
-  gapLimit: 1e-3,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  sweep: () => ({ key: 'f1', lo: 0, hi: 500 }),
-  hint: 'Two shapes with the same area give the same change in speed.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('pair', s);
-    return s;
+export default defineScene({
+  id: 'impulse', exam: 'u4', title: 'Impulse', hint: 'Drag the top of the push up or down.', gapLimit: 1e-6, scenarios,
+  scene: {
+    views: { push: { label: 'Force and time', flat: true, dir: [0, 0, 1], at: [0, -0.2, 0], w: 5.6, h: 4.1 } },
+    hand: {
+      parts: (h) => [...h.tops.map((k, i) => ({ grip: k.hold, axis: 'y', top: i })), { grip: h.dot, axis: 'x', scrub: true }],
+      down(s, h, { scrub }) { take(s, h); h.squashed = !scrub; if (!scrub) { h.ghost = h.curve; h.grab = { f1: s.f1, s1: s.s1, t1: s.t1, f2: s.f2, t2: s.t2 }; } },
+      move(s, h, at, { top, scrub }) {
+        const { win } = h;
+        if (scrub) { s.t = min(end(s), max(s.t0, win.inv('x', at))); return; }
+        const F = win.inv('y', at);
+        if (isHit(s)) {
+          s.tau = min(15, max(0.5, round(hitTime(specOf(s), max(F, 2 * s.mass * G)) * 1e4) / 10));
+        } else {
+          // One piece as it was when it was taken: its height by k, its time by 1/k, so its area cannot change.
+          const was = h.grab;
+          const now = top ? was.f2 : was.f1 + 0.5 * was.s1 * was.t1;
+          const step = niceStep(win.goal.y[1] / 90);
+          const most = win.goal.x[1] / 1.25 - (top ? was.t1 : was.t2);
+          const least = abs(now) * (top ? was.t2 : was.t1) / max(most, 0.05);
+          const size = min(0.94 * (now > 0 ? win.goal.y[1] : -win.goal.y[0]), max(step, least, round((F * sign(now)) / step) * step));
+          const k = size / abs(now);
+          const w = squash(top ? { f1: was.f2, t1: was.t2 } : was, k);
+          const near = (x) => Number(x.toPrecision(4));
+          if (top) Object.assign(s, { f2: near(w.f1), t2: near(w.t1) }); else Object.assign(s, { f1: near(w.f1), s1: near(w.s1), t1: near(w.t1) });
+        }
+        s.t = end(s);
+      },
+      up(s, h) { h.held = false; h.ghost = null; if (h.squashed) { pace(s); runOn(s); } h.squashed = false; },
+    },
   },
-  applyScenario: apply,
-  controls() {
-    return `
-      ${slider('im-mass', 'mass (kg)', 2, 0.5, 8, 0.1)}
-      ${slider('im-v0', 'v₀ (m/s)', 0, -4, 8, 0.1)}
-      ${slider('im-f1', 'F₁ (N)', 100, 0, 500, 1)}
-      ${slider('im-t1', 't₁ (s)', 0.4, 0.05, 3, 0.05)}
-      ${slider('im-s1', 'slope (N/s)', 0, -20, 80, 1)}
-      ${slider('im-f2', 'F₂ (N)', 40, 0, 200, 1)}
-      ${slider('im-t2', 't₂ (s)', 1, 0, 3, 0.05)}
-      <p class="tiny">Gold is the first piece of the force, teal the second; their shaded areas are the impulses. White is the block's speed. Play runs the push.</p>`;
-  },
-  bind(api) {
-    bindSlider('im-mass', (s, v) => { s.mass = v; }, api);
-    bindSlider('im-v0', (s, v) => { s.v0 = v; }, api);
-    bindSlider('im-f1', (s, v) => { s.f1 = v; }, api);
-    bindSlider('im-t1', (s, v) => { s.t1 = v; }, api);
-    bindSlider('im-s1', (s, v) => { s.s1 = v; }, api);
-    bindSlider('im-f2', (s, v) => { s.f2 = v; }, api);
-    bindSlider('im-t2', (s, v) => { s.t2 = v; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    set('im-mass', state.mass);
-    set('im-v0', state.v0);
-    set('im-f1', state.f1);
-    set('im-t1', state.t1);
-    set('im-s1', state.s1);
-    set('im-f2', state.f2);
-    set('im-t2', state.t2);
-    const ramp = state.scenarioId === 'ramp';
-    showField('im-s1', ramp);
-    showField('im-f2', !ramp);
-    showField('im-t2', !ramp);
-  },
-  tick(dt, state) {
-    return advance(state, dt, { lo: 0, hi: Math.max(state.t1 + state.t2, 0.2) * 1.2, rate: 0.5 });
-  },
-  compute(state) {
-    if (!(state.mass > 0)) return { j1: 0, j2: 0, J: 0, dv: 0, v: state.v0 || 0, gap: 0 };
-    const row = areas(state);
-    const speed = integratedSpeed(state);
-    return { ...row, gap: Math.abs(row.v - speed) / Math.max(1, Math.abs(row.v)) };
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const T = Math.max(state.t1 + state.t2, 0.2) * 1.2;
-    const t = Math.min(Math.max(Number(state.t) || 0, 0), T);
-    const now = stateAt(state, t);
-    const H = B.free.y1 - B.free.y0;
-    const trackRect = { ...B.free, y1: B.free.y0 + Math.min(120, 0.24 * H) };
-    // The block, pushed by the force, carrying its speed.
-    const S = sceneIn(B, trackRect, { x0: -0.2, x1: 4.2, y0: -0.12, y1: 0.75 });
-    seg(S, [-0.2, 0], [4.2, 0], { color: C.dim, width: 2 });
-    const xb = 0.3 + (3.4 * t) / T;
-    poly(S, [[xb - 0.2, 0], [xb + 0.2, 0], [xb + 0.2, 0.32], [xb - 0.2, 0.32]], { fill: alpha(C.blue, 0.35), stroke: C.blue, width: 1.5 });
-    const Fnow = forceAt(state, t);
-    const Fmax = Math.max(1, state.f1, state.f1 + state.s1 * state.t1, state.f2);
-    if (Fnow > 1e-9) vec(S, [xb - 0.2 - (0.5 * Fnow) / Fmax, 0.16], [Fnow, 0], (0.5 * S.k) / Fmax, { color: t <= state.t1 ? C.gold : C.teal, label: 'F' });
-    const vMax = Math.max(1, Math.abs(c.v), Math.abs(state.v0));
-    if (Math.abs(now.v) > 1e-9) vec(S, [xb, 0.45], [now.v, 0], (0.9 * S.k) / vMax, { color: C.text, label: veiled ? 'v' : `${fig(now.v)} m/s` });
-    if (veiled) return;
-
-    const rest = { ...B.free, y0: trackRect.y1 };
-    const mid = (rest.y0 + rest.y1) / 2;
-    // F–t: each piece's area shaded up to the cursor.
-    const Ftop = Fmax * 1.15;
-    const P1 = chartIn(B, { ...rest, y1: mid }, { lo: 0, hi: T }, { lo: Math.min(0, state.f1 + state.s1 * state.t1) * 1.1, hi: Ftop });
-    axes(P1, { xLabel: '', yLabel: 'force F (N)' });
-    const piece1 = Array.from({ length: 31 }, (_, i) => {
-      const u = (state.t1 * i) / 30;
-      return [u, state.f1 + state.s1 * u];
-    });
-    const filled1 = piece1.filter((q) => q[0] <= t + 1e-9);
-    if (filled1.length > 1) poly(P1, [[0, 0], ...filled1, [filled1[filled1.length - 1][0], 0]], { fill: alpha(C.gold, 0.3), stroke: null });
-    if (state.t2 > 0 && t > state.t1) poly(P1, [[state.t1, 0], [state.t1, state.f2], [Math.min(t, state.t1 + state.t2), state.f2], [Math.min(t, state.t1 + state.t2), 0]], { fill: alpha(C.teal, 0.3), stroke: null });
-    line(P1, piece1, { color: C.gold, width: 2.5 });
-    if (state.t2 > 0) line(P1, [[state.t1, state.f2], [state.t1 + state.t2, state.f2]], { color: C.teal, width: 2.5 });
-    line(P1, [[t, 0], [t, Ftop]], { color: alpha(C.yellow, 0.5), width: 1, dash: [4, 4] });
-    label(P1, `J₁ = ${fig(c.j1)} N·s`, [state.t1 / 2, Ftop * 0.92], { color: C.gold });
-    if (state.t2 > 0) label(P1, `J₂ = ${fig(c.j2)} N·s`, [state.t1 + state.t2 / 2, Ftop * 0.92], { color: C.teal });
-    // v–t: the speed rises by exactly the area so far.
-    const vs = Array.from({ length: 61 }, (_, i) => {
-      const u = (T * i) / 60;
-      return [u, stateAt(state, u).v];
-    });
-    const vlo = Math.min(0, ...vs.map((q) => q[1])) * 1.1;
-    const vhi = Math.max(0.5, ...vs.map((q) => q[1])) * 1.1;
-    const P2 = chartIn(B, { ...rest, y0: mid }, { lo: 0, hi: T }, { lo: vlo, hi: vhi });
-    axes(P2, { xLabel: 'time (s)', yLabel: 'speed v (m/s)' });
-    line(P2, vs, { color: C.text, width: 2.5 });
-    dot(P2, t, now.v, { color: C.yellow, r: 5 });
-  },
-  law() {
-    return [
-      String.raw`\int F\,dt=m\Delta v`,
-      String.raw`J=J_1+J_2`,
-    ];
-  },
-  liveRows(state, c) {
-    return [
-      kv('$J_1$', `${fig(c.j1)} N·s`),
-      kv('$J_2$', `${fig(c.j2)} N·s`),
-      kv('$\\Delta v$', `${fig(c.dv)} m/s`),
-      kv('$v$', `${fig(c.v)} m/s`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['J₁', `${fig(c.j1)} N·s`],
-      ['J₂', `${fig(c.j2)} N·s`],
-      ['Δv', `${fig(c.dv)} m/s`],
-      ['speed', `${fig(c.v)} m/s`],
-    ]);
-  },
-  coach(state, c) {
-    const same = Math.abs(c.j1 - c.j2) <= 0.02 * Math.max(1, Math.abs(c.j1));
-    if (same) {
-      return {
-        title: 'The two shapes share one change in speed',
-        body: String.raw`Each area is ${fig(c.j1)} N·s. Together they change the speed by ${fig(c.dv)} m/s.`,
-      };
-    }
+  sliders: [
+    ['mass', 'Mass (kg)', (s) => (isBall(s) ? [0.02, 0.6, 0.002] : isHit(s) ? [3, 7, 0.1] : [0.5, 10, 0.5])],
+    ['v0', 'Speed before (m/s)', [-10, 20, 0.5]],
+    ['f1', 'First force (N)', (s) => [0, s.room[1], 1], CSS.green], ['t1', 'for (s)', (s) => [0.05, s.room[0] / 1.25, 0.01], CSS.green], ['s1', 'building at (N/s)', [0, 60, 1], CSS.green],
+    ['f2', 'Second force (N)', (s) => [-s.room[1] / 2, s.room[1], 1], CSS.green], ['t2', 'for (s) ', (s) => [0, s.room[0] / 1.25, 0.01], CSS.green],
+    ['tau', 'The stop lasts (ms)', [0.5, 15, 0.1], CSS.green], ['h', 'Height of the fall (m)', [0.5, 4, 0.01]], ['e', 'Rebound e', [0, 0.8, 0.05]],
+  ],
+  hidden: (s, key) => (key === 'mass' ? false : ['tau', 'h', 'e'].includes(key) ? !isHit(s) : isHit(s) || (key === 's1' && !s.s1)),
+  note: 'Green is the push, and its area is the impulse. Squashing a push keeps its area.',
+  ...time,
+  pace,
+  sweep: () => ({ key: 'mass', lo: 1, hi: 10 }),
+  compute(s) {
+    const q = runOf(s);
+    const T = end(s);
+    const t = min(max(s.t, s.t0), T);
+    const now = q.at(t);
+    const live = { t, tEnd: T, F: now.F, area: now.J, vNow: now.v, x: now.x };
+    if (!isHit(s)) return { ...live, j1: q.J1, j2: q.J2, J: q.J, dv: q.J / s.mass, v: s.v0 + q.J / s.mass, tPush: q.T };
+    const w = specOf(s);
+    const W = s.mass * G;
+    const [gPeak, gMean] = [q.peak / W, q.mean / W];
     return {
-      title: 'The area sets the change in speed',
-      body: String.raw`The first area is ${fig(c.j1)} N·s. The second is ${fig(c.j2)} N·s. The speed changes by ${fig(c.dv)} m/s.`,
+      ...live, v0: w.v0, J: q.J, Fpk: q.peak, Fmean: q.mean, gPeak, gMean, crush: q.crush, tCrush: q.tCrush * 1000, dv: (1 + s.e) * w.v0, v: s.e * w.v0,
+      tauMin: minDuration({ ...w, limitG: LIMIT }) * 1000, pass: gPeak <= LIMIT, W,
     };
+  },
+  verify(s, c) {
+    const q = runOf(s);
+    const [v0, W] = isHit(s) ? [-c.v0, s.mass * G] : [s.v0, 0];
+    if (c.t <= 0) return 0;
+    const cut = isHit(s) ? [s.tau / 1000] : [s.t1, s.t1 + s.t2];
+    const inside = isHit(s) ? min(c.t, s.tau / 1000) : c.t;
+    const n = march((t) => (q.at(t).F - W) / s.mass, { v0, t1: inside, cuts: cut, steps: 1000 });
+    const p = q.at(inside);
+    const scale = abs(v0) + abs(c.J) / s.mass;
+    return max(abs(n.v - p.v) / scale, abs(n.x - p.x) / (scale * inside));
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, win, tags } = h;
+    const heads = isHit(s);
+    const q = runOf(s);
+    const T = c.tEnd;
+    const t = ctx.blind ? s.t0 : c.t;
+    const room = heads ? [T, max(isBall(s) ? 720 * c.J : 18000, 1.14 * c.Fpk)] : [max(s.room[0], T), max(s.room[1], 1.15 * max(s.f1 + s.s1 * s.t1, s.f2, 0))];
+    const axes = isBall(s) ? 'ball' : s.kind;
+    const swap = h.axes !== axes;
+    if (swap) {
+      h.axes = axes;
+      for (const k of ['x', 'y']) win.at[k].splice(0, 2, ...PLACE[s.kind][k]);
+      win.label(AXES[axes]);
+    }
+    const low = heads ? 0 : min(0, 1.35 * s.f2);
+    win.fit({ x: [s.t0, room[0]], y: [low, h.held ? max(win.goal.y[1], room[1]) : room[1]] }, swap || !h.seen);
+    h.seen = true;
+    win.face(ctx);
+    const { X, Y } = win;
+
+    // The push against time: bright where it has acted, faint where it has yet to.
+    const cuts = heads ? [s.t0, 0, s.tau / 1000, T] : [0, s.t1, s.t1 + s.t2, T];
+    const F = (u) => q.at(u).F;
+    const edge = 1e-7 * T;
+    const pts = cuts.slice(1).flatMap((b, i) => Array.from({ length: 87 }, (_, j) => { const u = cuts[i] + edge + ((b - cuts[i] - 2 * edge) * j) / 86; return [u, F(u)]; })).filter(([u]) => u >= s.t0);
+    const drawn = (list) => list.map(([u, f]) => [X(u), Y(f), 0.03]);
+    h.curve = pts;
+    let i = pts.findIndex(([u]) => u >= t);
+    if (i < 0) i = pts.length - 1;
+    h.trace.draw(drawn(pts), i);
+    const fill = (o, a, b) => o.draw((f) => { const [u, g] = pts[a + round(f * (b - a))]; return [X(u), Y(0), Y(g), 0.01]; });
+    fill(h.past, 0, i);
+    fill(h.ahead, i, pts.length - 1);
+    h.given.draw(ctx.blind && !heads ? drawn(pts) : [[0, -60], [0, -61]]);
+    h.was.draw(...(h.ghost ? [drawn(h.ghost)] : [[[0, -60], [0, -61]]]));
+
+    // The tops to hold, each push's size and its area.
+    const peakAt = heads ? [[s.tau / 2000, c.Fpk]] : [[s.t1 / 2, s.f1 + 0.5 * s.s1 * s.t1], [s.t1 + s.t2 / 2, s.f2]];
+    h.tops.forEach((o, k) => {
+      const p = peakAt[k];
+      const on = !!p && p[1] !== 0 && (k === 0 || s.t2 > 0);
+      o.visible = o.hold.visible = on;
+      const [size, sum] = [tags.sizes[k], tags.areas[k]];
+      stage.show(size, on && !(heads && ctx.blind));
+      stage.show(sum, on);
+      if (!on) return;
+      const [x, y] = [X(p[0]), Y(p[1])];
+      const up = sign(p[1]);
+      o.position.set(x, y, 0.08);
+      const wide = (heads ? s.tau / 1000 : k ? s.t2 : s.t1) * (X(1) - X(0));
+      const span = heads ? s.tau / 1000 : k ? s.t2 : s.t1;
+      stage.say(size, heads ? (isBall(s) ? force(p[1]) : `${force(p[1])}, ${fig(c.gPeak)} g`) : `${force(p[1])} for ${seconds(span)}`);
+      stage.say(sum, signedNs(heads ? c.J : k ? c.j2 : c.j1));
+      size.position.set(heads ? min(x + 0.2, 3.6) : x + (wide < 1.7 && !k ? max(0, 0.95 - wide / 2) : 0), y + up * 0.36, 0.1);
+      // Inside the push when it fits there, beside it when it does not.
+      const inside = wide > 1.15 && abs(y - Y(0)) > 0.5;
+      sum.position.set(inside ? x : x + wide / 2 + 0.62, inside ? (y + Y(0)) / 2 : Y(0) + up * max(0.24, 0.45 * abs(y - Y(0))), 0.1);
+    });
+
+    // The body.
+    h.cart.visible = !heads;
+    h.head.visible = heads;
+    const bare = s.scenarioId === 'bare' || isBall(s);
+    h.foam.mesh.visible = heads && !bare;
+    const now = q.at(t);
+    if (heads) {
+      h.ruler.hide();
+      const foam = bare ? 0 : max(FOAM, 1000 * c.crush + 2);
+      const { K, r, x, floor } = isBall(s) ? BALL : HEAD;
+      const y = floor + r + K * (foam + 1000 * now.x);
+      // A ball flattens on the floor. A head does not: its liner does.
+      const flat = isBall(s) ? min(0, 500 * K * now.x) : 0;
+      h.head.position.set(x, y - flat, -r);
+      h.head.scale.set(1 - 0.4 * (flat / r), 1 + flat / r, 1);
+      const R = r + K * foam;
+      h.foam.draw((f) => { const u = (2 * f - 1) * R; return [x + u, max(floor, y - sqrt(max(0, R * R - u * u))), y - sqrt(max(0, r * r - u * u)), 0.05]; });
+      h.floor.draw([[x - 1.45, floor - 0.03], [x + 1.45, floor - 0.03]]);
+      const L = 1.5 / max(c.Fpk, 1);
+      put(h.F, v3(x, max(floor, y - r) + 0.1, 0.5), PI / 2, now.F, L, force(now.F), v3(0.75, 0.1, 0));
+      const V = (0.95 * abs(now.v)) / c.v0;
+      put(h.v, v3(x, y + r + 0.15 + (now.v < 0 ? V : 0), 0.5), now.v < 0 ? -PI / 2 : PI / 2, abs(now.v), 0.95 / c.v0, `${steady(abs(now.v), c.v0)} m/s`, v3(0.72, now.v < 0 ? 0.4 * V : -0.2 * V, 0));
+      h.W.hide();
+      const top = min(room[1], LIMIT * c.W);
+      if (isBall(s)) h.limit.draw([[0, -60], [0, -61]]);
+      else h.limit.draw(...Array.from({ length: 26 }, (_, j) => [[X(s.t0 + ((room[0] - s.t0) * j) / 26), Y(top)], [X(s.t0 + ((room[0] - s.t0) * (j + 0.55)) / 26), Y(top)]]));
+      tags.limit.position.set(3.9, Y(top) + 0.24, 0);
+      const mm = 1000 * c.crush;
+      const deep = foam > FOAM + 1e-9;
+      stage.say(tags.crush, foam ? (deep ? `needs ${fig(mm)} mm of foam` : `${fig(mm)} mm to stop`) : `${fig(mm)} mm to ${isBall(s) ? 'turn round' : 'stop'}`);
+      tags.crush.element.style.color = deep ? CSS.red : '';
+      tags.crush.position.set(x, floor - 0.38, 0);
+    } else {
+      h.floor.draw([[0, -60], [0, -61]]);
+      h.limit.draw([[0, -60], [0, -61]]);
+      const xs = Array.from({ length: 60 }, (_, j) => q.at((T * j) / 59).x);
+      const [a, b] = [min(0, ...xs), max(0, ...xs)];
+      const pad = 0.09 * (b - a || 1);
+      h.ruler.fit(a - (a < 0 ? pad : 0), b + pad);
+      const x = h.ruler.X(now.x);
+      const y = TRACK + 0.24;
+      h.cart.position.set(x, y, 0);
+      const vMax = max(abs(s.v0), abs(s.v0 + c.j1 / s.mass), abs(c.v), 0.1);
+      const dir = now.F >= 0 ? 1 : -1;
+      const L = (0.9 * abs(now.F)) / max(abs(s.f1 + s.s1 * s.t1), abs(s.f2), 1e-9);
+      if (L > 0.14) h.F.set(v3(x - dir * (0.38 + L), y, 0.4), v3(dir, 0, 0), L, force(now.F), dir > 0 ? v3(-0.45 * L, 0.36, 0) : v3(0.25 * L + 0.48, 0, 0)); else h.F.hide();
+      if (abs(now.v) > 0.01 * vMax) put(h.v, v3(x, y + 0.62, 0.4), now.v >= 0 ? 0 : PI, abs(now.v), 1.1 / vMax, `${steady(now.v, vMax)} m/s`, v3(0.25 * sign(now.v), 0.32, 0)); else h.v.hide();
+      h.W.hide();
+    }
+    stage.show(tags.limit, heads && !isBall(s));
+    stage.show(tags.crush, heads);
+    stage.say(tags.hint, heads ? 'Pull the top down' : 'Drag the top');
+    const [hx, hy] = [X(peakAt[0][0]), Y(peakAt[0][1])];
+    tags.hint.position.set(hx + (heads ? 0.2 : 0.3), hy + 0.8, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
+  },
+  law: (s) => (isHit(s)
+    ? [String.raw`\textcolor{#83c167}{\int F\,dt}=m(1+e)v_0+mg\tau`, String.raw`v_0=\sqrt{2gh}`]
+    : [String.raw`mv_1+\textcolor{#83c167}{\int F\,dt}=mv_2`]),
+  liveRows(s, c) {
+    if (isBall(s)) return term('speed down', `${fig(c.v0)} m/s`) + term('speed up', `${fig(c.v)} m/s`) + term('push now', force(c.F), CSS.green) + term('average', force(c.Fmean)) + term('peak', force(c.Fpk)) + total('impulse', signedNs(c.J));
+    if (isHit(s)) return term('speed at the steel', `${fig(c.v0)} m/s`) + term('push now', force(c.F), CSS.green) + term('average', `${fig(c.gMean)} g`) + term('peak', `${fig(c.gPeak)} g`) + term('shortest stop that passes', `${fig(c.tauMin)} ms`) + total('impulse', signedNs(c.J));
+    return term('m v before', signedNs(s.mass * s.v0)) + term('area so far', signedNs(c.area), CSS.green) + term('m v now', signedNs(s.mass * c.vNow)) + total('speed at the end', `${fig(c.v).replace('-', '−')} m/s`);
+  },
+  coach(s, c) {
+    if (isBall(s)) return { title: 'Down and back up', body: `The floor takes away ${fig(c.v0)} m/s and gives back ${fig(c.v)} m/s, so the change is the sum, ${fig(c.dv)} m/s. A firmer ball does it in less time and hits harder, for the same impulse.` };
+    if (isHit(s)) {
+      if (s.scenarioId === 'bare' && s.tau < 2.5) return { title: 'The same fall, stopped in no time', body: `Steel on steel lasts about ${fig(s.tau)} ms. The impulse is ${signedNs(c.J)} and there is little time to give it in, so the push peaks at ${fig(c.gPeak)} g.` };
+      const deep = 1000 * c.crush > FOAM;
+      if (!c.pass) return { title: 'Too short a stop', body: `The peak is ${fig(c.gPeak)} g, over the limit of ${LIMIT} g. The impulse is set by the fall. A stop of ${fig(c.tauMin)} ms or more would pass.` };
+      return deep
+        ? { title: 'Gentle, and too thick', body: `A longer stop needs more room. This one takes ${fig(1000 * c.crush)} mm of foam. Lower peaks cost thickness, and a helmet has little to spare.` }
+        : { title: 'The liner buys time', body: `The fall sets the area at ${signedNs(c.J)}. Foam cannot change it. It spreads it over ${fig(s.tau)} ms, so the peak is ${fig(c.gPeak)} g, and it needs ${fig(1000 * c.crush)} mm to do it.` };
+    }
+    if (s.f2 < 0) return { title: 'Area below the line takes speed away', body: `The first push gives ${signedNs(c.j1)}. The second acts backward and its area counts as ${signedNs(c.j2)}. The sum over the mass is the change of speed, ${fig(c.dv).replace('-', '−')} m/s.` };
+    return { title: 'The area is what counts', body: `${signedNs(c.j1)} and ${signedNs(c.j2)}. Each adds its area over the mass to the speed, ${fig(c.j1 / s.mass)} and ${fig(c.j2 / s.mass)} m/s. How hard and how long do not matter on their own.` };
   },
 });

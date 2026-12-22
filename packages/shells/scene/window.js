@@ -59,7 +59,7 @@ export function createWindow(stage, axes) {
     names[k].userData.w = 0;
   };
   keys.forEach(title);
-  const [y0, y1] = at.y;
+  // `at` is read live, so a lab may move the window when its scenario changes, then call `label`.
   // The wall a flat window is drawn on, and the far wall of a deep one.
   let [zNear, zFar] = [Math.max(...at.z), Math.min(...at.z)];
   let drawn = '';
@@ -82,7 +82,7 @@ export function createWindow(stage, axes) {
     const fill = (pair, a, b, map) => pair.forEach(([line], i) => setFatSegments(line, [...L[a][i].flatMap((u) => [...map(u, at[b][0]), ...map(u, at[b][1])]), ...L[b][i].flatMap((u) => [...map(at[a][0], u), ...map(at[a][1], u)])]));
     fill(planes.wall, 'x', 'y', (a, b) => [a, b, zFar]);
     if (axes.z) {
-      fill(planes.floor, 'x', 'z', (a, b) => [a, y0, b]);
+      fill(planes.floor, 'x', 'z', (a, b) => [a, at.y[0], b]);
       fill(planes.face, 'z', 'y', (a, b) => [0, b, a]);
     }
     for (const k of keys) {
@@ -160,7 +160,7 @@ export function createWindow(stage, axes) {
     }
     const [yx, yz] = best;
     const out = above ? 0 : 0.32;
-    const place = turned ? { x: (u) => [u, y0, at.z[0] - 0.4], y: (u) => [yx, u, yz], z: (u) => [at.x[0] - 0.35, y0, u] } : { x: (u) => [u, y0 - out, zx + (above ? 0.35 : 0)], y: (u) => [yx - right.x * 0.42, u, yz - right.z * 0.42], z: (u) => [xz - (above ? 0.42 : 0), y0 - out, u] };
+    const place = turned ? { x: (u) => [u, at.y[0], at.z[0] - 0.4], y: (u) => [yx, u, yz], z: (u) => [at.x[0] - 0.35, at.y[0], u] } : { x: (u) => [u, at.y[0] - out, zx + (above ? 0.35 : 0)], y: (u) => [yx - right.x * 0.42, u, yz - right.z * 0.42], z: (u) => [xz - (above ? 0.42 : 0), at.y[0] - out, u] };
     const on = { x: !end, y: !above, z: !!axes.z && !front };
     for (const k of keys) {
       for (const o of ticks[k]) {
@@ -171,13 +171,13 @@ export function createWindow(stage, axes) {
       stage.show(names[k], on[k]);
     }
     const mid = (k) => (at[k][0] + at[k][1]) / 2;
-    names.x.position.set(...(turned ? [at.x[1] + 0.4, y0, at.z[0]] : above ? [mid('x'), y0, zx + 0.8] : [mid('x'), y0 - 0.78, zx]));
-    names.y.position.set(yx, y1 + 0.42, yz);
-    if (names.z) names.z.position.set(...(turned ? [at.x[0] - 0.8, y0, mid('z')] : above ? [xz, y0, zFar - 0.45] : [xz, y0 - 0.78, mid('z')]));
+    names.x.position.set(...(turned ? [at.x[1] + 0.4, at.y[0], at.z[0]] : above ? [mid('x'), at.y[0], zx + 0.8] : [mid('x'), at.y[0] - 0.78, zx]));
+    names.y.position.set(yx, at.y[1] + 0.42, yz);
+    if (names.z) names.z.position.set(...(turned ? [at.x[0] - 0.8, at.y[0], mid('z')] : above ? [xz, at.y[0], zFar - 0.45] : [xz, at.y[0] - 0.78, mid('z')]));
     setFatSegments(frame, [
-      ...(end ? [] : turned ? [at.x[0], y0, at.z[0], at.x[1], y0, at.z[0]] : [at.x[0], y0, zx, at.x[1], y0, zx]),
-      ...(above ? [] : [yx, y0, yz, yx, y1, yz]),
-      ...(axes.z && !front ? (turned ? [at.x[0], y0, at.z[0], at.x[0], y0, at.z[1]] : [xz, y0, at.z[0], xz, y0, at.z[1]]) : []),
+      ...(end ? [] : turned ? [at.x[0], at.y[0], at.z[0], at.x[1], at.y[0], at.z[0]] : [at.x[0], at.y[0], zx, at.x[1], at.y[0], zx]),
+      ...(above ? [] : [yx, at.y[0], yz, yx, at.y[1], yz]),
+      ...(axes.z && !front ? (turned ? [at.x[0], at.y[0], at.z[0], at.x[0], at.y[0], at.z[1]] : [xz, at.y[0], at.z[0], xz, at.y[0], at.z[1]]) : []),
     ]);
     return { front, end, above, turned, right, looking, moved, still: keys.every((k) => range[k][0] === goal[k][0] && range[k][1] === goal[k][1]) };
   }

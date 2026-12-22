@@ -31,7 +31,7 @@ export const EXAMS = [
     title: 'Impulse and momentum',
     chapters: '15',
     date: 'Ch 15',
-    labs: ['impulse', 'impact', 'rocket', 'helmet'],
+    labs: ['impulse', 'impact', 'rocket'],
     coming: [],
   },
   {
@@ -97,7 +97,6 @@ export const LAB_META = {
   impulse: { id: 'impulse', exam: 'u4', title: 'Impulse' },
   impact: { id: 'impact', exam: 'u4', title: 'Impact' },
   rocket: { id: 'rocket', exam: 'u4', title: 'Rocket' },
-  helmet: { id: 'helmet', exam: 'u4', title: 'Helmet', app: true },
   ic: { id: 'ic', exam: 'u5', title: 'Centre' },
   'slider-crank': { id: 'slider-crank', exam: 'u5', title: 'Slider-crank' },
   coriolis: { id: 'coriolis', exam: 'u5', title: 'Coriolis' },
@@ -119,7 +118,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

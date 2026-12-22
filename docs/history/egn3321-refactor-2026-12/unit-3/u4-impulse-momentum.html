@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Impulse and momentum</title>
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">EGN 3321 · Dynamics · Unit 3 · Hibbeler Ch 15</p>
+  <h1>Impulse and momentum</h1>
+  <p class="lede">Unit 3 went from one position to another. This unit goes from one time to another. Integrating Newton's law over time gives impulse and momentum. That handles forces too brief to measure, such as a bat on a ball or a crash. Part I derives the principle and the conservation of momentum. Part II applies them to collisions, with a coefficient of restitution. Part III takes moments to get angular momentum, lets the mass change for a rocket, then opens up a collision to test a bicycle helmet.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key</span>
+    <span><i style="background:transparent;outline:1px dashed var(--text-muted)"></i>What the model leaves out</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Impulse and momentum</h3>
+    <a href="#s1"><span>01</span>Principle of linear impulse and momentum</a>
+    <a href="#s2"><span>02</span>Conservation of momentum</a>
+    <h3>Part II · Collisions</h3>
+    <a href="#s3"><span>03</span>Impact</a>
+    <a href="#s4"><span>04</span>Oblique impact</a>
+    <h3>Part III · Angular momentum, rockets and a helmet</h3>
+    <a href="#s5"><span>05</span>Angular momentum</a>
+    <a href="#s6"><span>06</span>A rocket</a>
+    <a href="#s7"><span>07</span>Application: a bicycle helmet</a>
+    <h3>Reference</h3>
+    <a href="#s8"><span>08</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Impulse and momentum</h2>
+  <p>Some forces act too briefly to measure. A bat meets a ball for about a millisecond. Part I trades the force for its area over time, the impulse. When no outside impulse acts, momentum is conserved, which solves a recoil or a jump from a boat with no force at all.</p>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">01</span>Principle of linear impulse and momentum</h2>
+<p class="lead-in">Unit 3 integrated force over distance. Integrating over time instead gives impulse. When you know how long a force acts but not where the body goes, impulse gives the change in velocity directly.</p>
+<p>The impulse of a force is the area under its graph of force against time. That area equals the change in momentum.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Start from \(F = ma\), with \(a = dv/dt\). Multiply by \(dt\) and integrate both sides over time. The left side is the area. The right side is \(mv_2 - mv_1\). In vector form each component works the same way: \(\int \vec F\,dt = m\vec v_2 - m\vec v_1\).</p>
+</div>
+\[
+\int F\,dt = m\Delta v.
+\]
+<p>Impulse and momentum integrate the force over time. Work and energy, in Unit 4, integrate it over distance. Use impulse when the time is given or asked for, or when the force is a short, sharp blow whose distance is unknown.</p>
+<div class="box ex"><span class="tag">Worked example · equal areas</span>
+<p>A 2 kg particle starts at rest. A 100 N force acts for 0.4 s. Then 40 N acts for 1 s. Each area is 40 N·s. The speed becomes 40 m/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a short pulse</span>
+<p>The same mass starts at rest. A 400 N force acts for 0.1 s, which is still 40 N·s. Then 20 N acts for 1 s and adds 20 N·s. The speed becomes 30 m/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a force that ramps up</span>
+<p>A force \(F = 20t\) N acts on a 2 kg body at rest for 3 s. The impulse is the triangle under the graph: \(\int_0^3 20t\,dt = 10t^2\big|_0^3 = 90\) N·s. The speed becomes 45 m/s. A constant force with the same peak, 60 N, would have given twice that.</p>
+</div>
+<p>The average force over a contact is the impulse divided by the contact time. Directions matter: a rebound reverses the velocity, so the change is the sum of the two speeds.</p>
+<div class="box ex"><span class="tag">Worked example · a ball off a wall</span>
+<p>A 0.15 kg ball hits a wall at 20 m/s and rebounds at 15 m/s. Take the rebound as positive. The change in velocity is \(15 - (-20) = 35\) m/s, so the impulse is \(0.15 \times 35 = 5.25\) N·s. Over a 5 ms contact the average force is 1050 N, about 700 times the ball's weight.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a bat in feet</span>
+<p>A 0.32 lb baseball arrives at 90 mph and leaves the bat at 110 mph the other way. Its mass is \(0.32/32.2 = 0.00994\) slug. The velocity change is 200 mph, or 293 ft/s. The impulse is 2.92 lb·s. Over a 0.7 ms contact, the average force is 4160 lb.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The impulse is the area, not the height of the force. A short spike and a long push with the same area give the same change in speed. And in a rebound the speeds add: writing \(20 - 15\) instead of \(15 + 20\) undercounts the impulse sevenfold. Hibbeler §15.1.</p>
+</div>
+<p>In the Impulse lab, reshape the force pulses while keeping their areas. The final speed does not move.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The body is a particle, and \(F\) is the net force along the line. The model leaves out a force missing from the area, and any rotation of a finite body. During a 5 ms blow, the weight's impulse is only 0.007 N·s, so non-impulsive forces like it are usually dropped. That is a choice, and it fails for long contacts.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-1-momentum-and-impulse/" target="_blank" rel="noopener">15.1 Momentum and Impulse</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/" target="_blank" rel="noopener">15.3 Worked Example - Bouncing Ball</a>.</p>
+</section>
+<section class="topic" id="s2">
+<h2><span class="n">02</span>Conservation of momentum</h2>
+<p class="lead-in">Add the impulse equations of two bodies that push on each other. Their internal impulses cancel. If nothing outside acts, the total momentum stays fixed, so you can find a recoil speed without knowing the force.</p>
+<p>Internal impulses between parts of a system cancel in pairs. If the external impulse is zero, the total momentum stays constant.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Write the impulse equation for each body and add them. By Newton's third law, the force of A on B and of B on A are equal and opposite at every instant, so their impulses cancel. What is left is the external impulse on the system. If that is zero, the total momentum at the end equals the total at the start.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a gun recoil</span>
+<p>A 0.02 kg bullet leaves a 4 kg gun at 400 m/s. The gun was at rest. The recoil speed is 2 m/s. The two momenta sum to zero.</p>
+<p>Kinetic energy is not conserved. The bullet carries 1600 J and the gun 8 J. The 1608 J came from the powder. Momentum shares the impulse equally. Energy goes mostly to the lighter body.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a jump from a boat</span>
+<p>A 70 kg person stands in a 30 kg boat at rest. The person jumps off the back at 2 m/s horizontally. The water's horizontal force is small over the jump, so momentum is kept: \(70(2) = 30v\), and the boat moves forward at 4.67 m/s. The lighter boat gets the larger speed.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a block slides onto a cart</span>
+<p>A 5 kg block slides at 4 m/s onto a 20 kg cart at rest on smooth wheels. Friction between them, with \(\mu_k = 0.3\), is internal to the pair, so their total momentum is kept. They end at a common speed: \(5(4) = 25v\), so \(v = 0.8\) m/s.</p>
+<p>Impulse on each body separately gives the time. Friction is \(0.3(5)(9.81) = 14.7\) N. It slows the block at 2.94 m/s² and speeds the cart at 0.736 m/s². They match after \(4/(2.94 + 0.736) = 1.09\) s. Kinetic energy falls from 40 J to 8 J. The missing 32 J is friction times the 2.17 m the block slid relative to the cart.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Do not drop an external impulse and still claim conservation. Internal impulses cancel. An outside force acting over a time does not. A sprinter pushing off the ground is not a recoil problem: the ground's push is external. Hibbeler §15.3.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>For two bodies with no outside impulse, \(m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2\). Conservation can hold in one direction and fail in another.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Recoil here leaves out the powder gas. It leaves the muzzle faster than the bullet, and for a rifle it carries roughly a third of the recoil momentum. The boat ignores water drag during the jump.</p>
+</div>
+<p class="bridge">Impulse and momentum give the speeds after a push. A collision is a push too short to measure, so Part II uses momentum and a coefficient of restitution in place of the force.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/16-1-conservation-of-momentum/" target="_blank" rel="noopener">16.1 Conservation of Momentum</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/18-2-set-up-a-recoil-problem/" target="_blank" rel="noopener">18.2 Set up a Recoil Problem</a>.</p>
+</section>
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Collisions</h2>
+  <p>The payoff of Part II is a full prediction: both speeds after a crash, a bounce or a glancing hit, and how much kinetic energy the impact took. Direct impact comes first. Oblique impact reuses it along the line of contact.</p>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">03</span>Impact</h2>
+<p class="lead-in">A collision is the extreme case: a huge force for a tiny time. Momentum still holds, but it gives one equation for two unknown speeds. The coefficient of restitution supplies the second, so you can predict both speeds after impact.</p>
+<p>The line of impact is the normal. Restitution sets the separation speed along that line. Momentum along the line is conserved for every value of \(e\).</p>
+<div class="box why"><span class="tag">Why</span>
+<p>The collision is short, so the outside impulse is left out and momentum along the line is kept. Restitution sets the separation speed. Kinetic energy returns in full only when \(e = 1\).</p>
+<p>Solving the two equations together gives each final velocity. With \(M = m_1 + m_2\) and \(w = u_1 - u_2\), the closing speed:</p>
+\[
+\begin{aligned}
+v_1 &= \frac{m_1 u_1 + m_2 u_2 - m_2 e w}{M},\\
+v_2 &= \frac{m_1 u_1 + m_2 u_2 + m_1 e w}{M}.
+\end{aligned}
+\]
+</div>
+\[
+v_{n2} - v_{n1} = e(u_{n1} - u_{n2}).
+\]
+<div class="box ex"><span class="tag">Worked example · a direct collision</span>
+<p>Two 1 kg bodies meet along a line. One moves at 4 m/s. The other is at rest. \(e = 0.5\). They leave at 1 m/s and 3 m/s. The kinetic energy lost is 3 J.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · they stick</span>
+<p>A 1 kg body at 8 m/s hits a 3 kg body at rest. \(e = 0\). Both leave at 2 m/s. The collision loses 24 J.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a head-on meeting</span>
+<p>A 2 kg body at 3 m/s meets a 1 kg body coming the other way at 1 m/s. \(e = 0.8\). The closing speed is 4 m/s. The formulas give \(v_1 = (5 - 3.2)/3 = 0.6\) m/s and \(v_2 = (5 + 6.4)/3 = 3.8\) m/s. Momentum before and after is 5 kg·m/s. The separation speed is 3.2 m/s, which is 0.8 of 4.</p>
+</div>
+<div class="box why"><span class="tag">Why</span>
+<p>The energy lost has a closed form. Work in the frame moving with the centre of mass, where the total momentum is zero. There each body's speed is scaled by \(e\), so the kinetic energy is scaled by \(e^2\). The loss is</p>
+\[
+\Delta T = \tfrac12\,\frac{m_1 m_2}{m_1 + m_2}\,(1 - e^2)\,w^2.
+\]
+<p>For the head-on case, \(\tfrac12(2/3)(0.36)(16) = 1.92\) J. For the two examples above it gives 3 J and 24 J again.</p>
+</div>
+<p>Two special cases follow from the formulas. Equal masses with \(e = 1\) exchange velocities: \(v_1 = u_2\) and \(v_2 = u_1\). That is why a row of steel balls passes one swing down the line. With \(e = 0\), both leave at the centre-of-mass speed, \((m_1 u_1 + m_2 u_2)/M\).</p>
+<p>Restitution can be measured with a drop. A ball dropped from 2 m reaches the floor at 6.26 m/s. If it bounces to 1.28 m, it left at 5.01 m/s. The floor does not move, so \(e = 5.01/6.26 = 0.8\). In general, \(e = \sqrt{h_2/h_1}\).</p>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Conserving kinetic energy in a collision that is not elastic. When the 1 kg body sticks to the 3 kg body, energy gives \(\tfrac12(1)(8^2) = \tfrac12(4)v^2\), so 4 m/s. Momentum gives 2 m/s, the true value. Momentum holds for every \(e\); kinetic energy only for \(e = 1\). Hibbeler §15.4.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Reversing the restitution equation. Separation is \(v_2 - v_1\); approach is \(u_1 - u_2\). In the direct collision, writing \(v_2 - v_1 = -e(4)\) gives 3 m/s for the striker and 1 m/s for the target. The striker would pass through the body ahead of it.</p>
+</div>
+<p>In the Impact lab, slide \(e\) from 0 to 1. The final velocities move, the total momentum does not, and the lost energy falls to zero.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The impact is treated as instantaneous, so outside impulses during the collision are neglected. Deformation of the bodies is summed up by \(e\), not drawn. Real \(e\) depends on the impact speed and the temperature. A single number is a fit, not a law.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/26-1-momentum-in-collisions/" target="_blank" rel="noopener">26.1 Momentum in Collisions</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/27-2-relative-velocity-in-1d/" target="_blank" rel="noopener">27.2 Relative Velocity in 1D</a>.</p>
+</section>
+<section class="topic" id="s4">
+<h2><span class="n">04</span>Oblique impact</h2>
+<p class="lead-in">Real collisions are rarely head-on. In an oblique impact, split the velocities along and across the contact. The normal parts are a direct impact from section 3. The tangent parts carry through unchanged.</p>
+<p>Split each velocity into a normal part and a tangent part. The normal parts follow the direct-impact equations. The tangent parts stay as they were.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>A smooth face has no tangent impulse, so each tangent velocity is unchanged. The normal velocities are a direct impact, with the same \(e\) and the same momentum balance.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the tangent is unchanged</span>
+<p>Two 2 kg bodies collide. One approaches at 4 m/s, 30° from the normal. The other is at rest on the normal. \(e = 1\). The tangent part stays 2 m/s. The normal parts exchange, so the second body leaves at 3.46 m/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a bounce off a smooth floor</span>
+<p>A ball hits a smooth floor at 10 m/s, 30° from the vertical. \(e = 0.6\). The normal part, 8.66 m/s, comes back at \(0.6 \times 8.66 = 5.20\) m/s. The tangent part, 5 m/s, is unchanged. The ball leaves at \(\sqrt{5.20^2 + 5^2} = 7.21\) m/s, at 43.9° from the vertical. It comes off flatter than it went in.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · two pucks, partly elastic</span>
+<p>Puck A, 1 kg, slides at 3 m/s and strikes puck B, 1 kg and at rest, with A's velocity 45° from the line of centres. \(e = 0.5\). Along the line, A brings 2.12 m/s. The direct-impact formulas give A 0.530 m/s and B 1.59 m/s along the line. A keeps its 2.12 m/s tangent part, so it leaves at 2.19 m/s, 76° from the line. B leaves along the line. The two paths are no longer at right angles, as they would be with \(e = 1\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Do not multiply the tangent velocity by \(e\). Restitution acts only along the line of impact. Scaling the whole velocity by 0.6 would send the floor ball off at 6 m/s and 30°. Hibbeler §15.4.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The faces are smooth, so there is no tangent impulse. A rough collision would change the tangent speeds, and set a ball spinning. That model is left out, as is any rotation the impact gives the bodies.</p>
+</div>
+<p class="bridge">Part II kept the mass fixed and the motion on a line. Part III takes moments about a point, and then lets the mass leave. Last, it opens up a collision to see the force inside it.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/27-6-2d-collisions/" target="_blank" rel="noopener">27.6 2D Collisions</a>.</p>
+</section>
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>Angular momentum, rockets and a helmet</h2>
+  <p>Angular momentum explains why a puck on a shortening string speeds up. The rocket equation gives the speed a stage can reach from its mass ratio. The helmet shows how spreading one impulse over more time lowers the peak force on a head.</p>
+</div>
+
+<section class="topic" id="s5">
+<h2><span class="n">05</span>Angular momentum</h2>
+<p class="lead-in">Linear momentum ignores where a force acts. Take moments about a point, and you get angular momentum. It is conserved when no outside moment acts, which is why a body on a shortening string speeds up.</p>
+<p>The angular momentum of a particle about a point is \(\mathbf{r} \times m\mathbf{v}\). The moment arm is measured from that point to the particle.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Angular momentum about a point is \(\mathbf{r}\times m\mathbf{v}\). In the plane the cross product has one component, \(m(xv_y - yv_x)\).</p>
+<p>Differentiate it: \(\dot{\mathbf{H}} = \dot{\mathbf{r}}\times m\mathbf{v} + \mathbf{r}\times m\dot{\mathbf{v}}\). The first term is \(\mathbf{v}\times m\mathbf{v} = 0\). The second is \(\mathbf{r}\times\mathbf{F}\), the moment. So the moment about a fixed point is the rate of change of angular momentum about it. If the moment is zero, \(\mathbf{H}\) is constant.</p>
+</div>
+\[
+L_z = m(xv_y - yv_x), \qquad \sum M_O = \dot H_O.
+\]
+<div class="box ex"><span class="tag">Worked example · a particle passing a point</span>
+<p>A 2 kg particle is at (0.4, −0.3) m. Its velocity is (1, 3) m/s. The angular momentum about the origin is 3 kg·m²/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · pulling a string through a hole</span>
+<p>A 0.2 kg puck circles on a smooth table at 2 m/s, on a string 0.5 m long that passes down through a hole at the centre. The string is pulled until the radius is 0.25 m. The string's force points at the hole, so its moment about the hole is zero. Then \(rv\) is constant, and the speed becomes \(0.5(2)/0.25 = 4\) m/s.</p>
+<p>The kinetic energy rises from 0.4 J to 1.6 J. The 1.2 J difference is the work done pulling the string: momentum about the hole is conserved, energy is not.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · an angular impulse</span>
+<p>A 0.5 kg particle sits at the end of a light 1.2 m arm, pivoted at the other end, on a horizontal table. A motor at the pivot applies a 2 N·m moment for 3 s. The angular impulse is 6 N·m·s, which equals the change in \(H = mrv\). From rest, \(v = 6/(0.5 \times 1.2) = 10\) m/s.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Writing \(\mathbf{v}\times\mathbf{r}\). The order sets the sign. For the passing particle it gives \(-3\) kg·m²/s, the wrong sense of turning. The position comes first: \(\mathbf{r}\times m\mathbf{v}\). Hibbeler §15.5.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using \(|\mathbf{r}|\) as the moment arm. The arm is the perpendicular distance from the point to the line of the velocity. For the passing particle, \(|\mathbf{r}| = 0.5\) m, but the arm is \(H/(mv) = 3/(2 \times 3.16) = 0.474\) m. Only when \(\mathbf{v}\) is square to \(\mathbf{r}\), as on a circle, are the two the same.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/32-1-angular-momentum-for-a-point-particle/" target="_blank" rel="noopener">32.1 Angular Momentum for a Point Particle</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-1-torque-causes-angular-momentum-to-change-point-particle/" target="_blank" rel="noopener">34.1 Torque Causes Angular Momentum to Change - Point Particle</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-torque/" target="_blank" rel="noopener">Lecture 3, Angular Momentum and Torque</a>.</p>
+</section>
+<section class="topic" id="s6">
+<h2><span class="n">06</span>A rocket</h2>
+<p class="lead-in">Every system so far kept its mass. A rocket throws mass backward to push itself forward. Momentum applied to rocket and exhaust together gives the thrust and the speed a burn can deliver.</p>
+<p>A rocket loses mass. Thrust is the burn rate times the exhaust speed relative to the rocket. Gravity subtracts \(g\) times the burn time.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Over a short time \(dt\), a rocket of mass \(m\) at speed \(v\) throws back a mass \(-dm\) at speed \(v_e\) relative to itself. Apply impulse and momentum to the whole system, rocket plus ejected gas. The only outside force is the weight. The momentum balance reduces to</p>
+\[
+m\,dv = -v_e\,dm - mg\,dt.
+\]
+<p>Divide by \(m\) and integrate from \(m_0\) to \(m_f\). The first term gives \(v_e\ln(m_0/m_f)\). The second gives \(-gt_b\).</p>
+</div>
+\[
+\Delta v = v_e \ln(m_0/m_f) - g t_b.
+\]
+<div class="box ex"><span class="tag">Worked example · a coasting burn</span>
+<p>A rocket burns from 200 kg to 80 kg. The exhaust speed is 1500 m/s and the burn rate is 40 kg/s. With no gravity, \(\Delta v\) is 1374 m/s. The mass ratio is 2.5. The burn lasts 3 s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the same mass burned</span>
+<p>The same 120 kg leaves a heavier rocket, from 400 kg down to 280 kg, at the same rate and exhaust speed. The ratio is 1.429. \(\Delta v\) falls to 535 m/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · gravity during the burn</span>
+<p>The first rocket burns the same way with \(g = 9.81\) m/s². The speed gain is 1345 m/s. Gravity took \(9.81 \times 3 = 29.4\) m/s during the burn.</p>
+</div>
+<p>The logarithm sets a hard limit. To reach \(\Delta v = 2v_e\), the mass ratio must be \(e^2 = 7.39\). Nearly 87% of the rocket must be propellant. That is why launch vehicles drop empty stages.</p>
+<div class="box ex"><span class="tag">Worked example · a stage in feet</span>
+<p>A stage with exhaust speed 8000 ft/s burns to a third of its starting mass, in space. \(\Delta v = 8000\ln 3 = 8790\) ft/s. The units of \(\Delta v\) are the units of \(v_e\). The logarithm has none, so no conversion is needed.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>\(\Delta v\) is \(v_e\) times the log of the mass ratio, minus \(g t_b\). It is not \(v_e\) times the burned mass divided by \(m_0\). For the first rocket, that wrong form gives 900 m/s instead of 1374 m/s. Hibbeler §15.9.</p>
+</div>
+<p>In the Rocket lab, the coast, heavy, and gravity scenarios are the three examples above. The lab integrates the momentum balance step by step and matches the logarithm.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The exhaust speed and the burn rate are constant, the burn is vertical, and drag is left out. Gravity is taken as constant over the short burn. A real ascent also turns over as it climbs, which changes the gravity loss from \(gt_b\) to \(g\sin\gamma\) integrated over the burn.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-1-rocket-problem-1-set-up-the-problem/" target="_blank" rel="noopener">19.1 Rocket Problem 1 - Set up the Problem</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/19-6-rocket-problem-6-solution-for-no-external-forces/" target="_blank" rel="noopener">19.6 Rocket Problem 6 - Solution for No External Forces</a>.</p>
+</section>
+<section class="topic" id="s7">
+<h2><span class="n">07</span>Application: a bicycle helmet</h2>
+<p class="lead-in">The earlier sections used impulse to skip the force. A helmet designer needs the force, because its peak decides injury. The drop fixes the impulse. The liner decides how long it takes, and so how high the peak is.</p>
+<p>Every bicycle helmet sold in the US passes a drop test, 16 CFR 1203. The helmet sits on a 5.0 kg headform. It falls onto a flat steel anvil at 6.2 m/s, about a 2 m drop. A helmet fails if the headform's peak acceleration passes 300 g.</p>
+<p>The drop fixes the momentum the anvil must remove. The liner cannot change it. The liner chooses only how long the anvil takes, and how the force is spread over that time.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Take up as positive. The headform lands at \(-v_0\), with \(v_0 = \sqrt{2gh}\), and leaves at \(+e\,v_0\). During the pulse of length \(\tau\), the anvil pushes up and the weight pulls down:</p>
+\[
+\int_0^\tau F\,dt - mg\tau = m(1 + e)\,v_0 .
+\]
+<p>For a half-sine pulse, \(F = F_{pk}\sin(\pi t/\tau)\), and its area is \(2F_{pk}\tau/\pi\). For a flat pulse, the area is \(F_{pk}\tau\). Write the area as \(kF_{pk}\tau\), with \(k = 2/\pi\) or 1. The peak acceleration in g is \(F_{pk}/(mg)\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the CPSC drop</span>
+<p>The headform falls 1.96 m, so \(v_0 = \sqrt{2(9.81)(1.96)} = 6.20\) m/s. The liner gives a 6 ms half-sine pulse, and the headform rebounds at \(e = 0.1\).</p>
+<p>The anvil's impulse is \(5(1.1)(6.20) + 5(9.81)(0.006) = 34.1 + 0.29 = 34.4\) N·s. The weight adds under 1%. The mean force is \(34.4/0.006 = 5730\) N, or 117 g. The half-sine peaks \(\pi/2\) higher: 9010 N, or 184 g. The helmet passes.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · no helmet</span>
+<p>Drop the bare headform from the same height. Steel on a hard headform gives a pulse near 1 ms, and a livelier rebound, \(e = 0.5\). These two numbers are illustrative.</p>
+<p>The impulse grows to \(5(1.5)(6.20) + 0.05 = 46.6\) N·s, because the bounce asks for more momentum. Spread over a sixth of the time, the peak is \((\pi/2)(46.6/0.001)/49.05 = 1490\) g. That is five times the limit.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · an ideal liner</span>
+<p>Keep the CPSC drop, but give the liner a flat 6 ms pulse. The impulse is still 34.4 N·s. Now the peak equals the mean: 117 g, down 36% from the half-sine.</p>
+<p>The liner crushes about the same depth either way. The lab finds 16.9 mm for the flat pulse and 17.2 mm for the half-sine. A good foam holds a steady force as it crushes, and spends its depth evenly.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the shortest pulse that passes</span>
+<p>How short may the CPSC pulse be? Set \(F_{pk} = 300\,mg\) in the impulse equation and solve for \(\tau\):</p>
+\[
+\tau_{min} = \frac{(1 + e)\,v_0}{g\,(300k - 1)} .
+\]
+<p>For the half-sine, \(\tau_{min} = 1.1(6.20)/(9.81(190.99 - 1)) = 3.66\) ms. For a flat pulse, \(1.1(6.20)/(9.81 \times 299) = 2.33\) ms. A flatter pulse passes in less time, and so in a thinner liner.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Impulse over time is the mean force, not the peak. For the CPSC drop, 117 g is the mean; the half-sine's peak is 184 g. The test limits the peak, so use \(F_{pk} = J/(k\tau)\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The anvil reverses the headform; it does not only stop it. The momentum change is \(m(1 + e)v_0\). Leaving out the rebound gives 31.3 N·s for the CPSC drop instead of 34.4 N·s, 9% low.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>The drop sets the impulse. The liner sets the time and the shape. The peak is the impulse over \(k\tau\), so a longer, flatter pulse means a lower peak.</p>
+</div>
+<p>In the Helmet lab, the three scenarios are the first three examples. Sweep the pulse length and watch the impulse hold while the peak falls under the 300 g line.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The pulse shape is fixed. Real foam stiffens as it compacts, so its force climbs at the end of the crush. A liner too thin for the drop bottoms out with a spike. The headform is rigid and falls straight. Real tests also use hemispherical and kerbstone anvils, after hot, cold and wet conditioning. Rotation of the head, and of the brain inside it, is left out.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-1-momentum-and-impulse/" target="_blank" rel="noopener">15.1 Momentum and Impulse</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/" target="_blank" rel="noopener">15.3 Worked Example - Bouncing Ball</a>.</p>
+</section>
+<section class="topic" id="s8">
+<h2><span class="n">08</span>Formula sheet</h2>
+<ul>
+<li>\(\int F\,dt = m\Delta v\). The impulse is the area. Average force is impulse over contact time.</li>
+<li>If the external impulse is zero, the total momentum is constant.</li>
+<li>Direct impact: momentum along the line, and \(v_2 - v_1 = e(u_1 - u_2)\).</li>
+<li>Energy lost: \(\tfrac12\,m_1 m_2/(m_1 + m_2)\,(1 - e^2)(u_1 - u_2)^2\). Drop test: \(e = \sqrt{h_2/h_1}\).</li>
+<li>Oblique impact: the tangent components stay as they were.</li>
+<li>\(L_z = m(xv_y - yv_x)\). \(\sum M_O = \dot H_O\).</li>
+<li>Rocket: \(\Delta v = v_e\ln(m_0/m_f) - gt_b\), with \(t_b = (m_0 - m_f)/\dot m\).</li>
+<li>Drop on an anvil: \(\int F\,dt - mg\tau = m(1 + e)v_0\). The area is \(kF_{pk}\tau\), \(k = 2/\pi\) for a half-sine, 1 for a flat pulse.</li>
+<li>This unit uses \(g = 9.81\) m/s², or \(32.2\) ft/s². The slug is the US mass.</li>
+<li>Steady flow, §15.8, stays out.</li>
+</ul>
+<p>Steady flow of a fluid stream stays out. Drag on the rocket, and a burn rate that changes, stay out of the formulas above.</p>
+</section>
+</main>
+<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 15, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view. Every worked answer was recomputed.</footer>
+</body>
+</html>

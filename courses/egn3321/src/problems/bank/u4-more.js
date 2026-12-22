@@ -1,6 +1,6 @@
 /**
  * Impulse and momentum (id u4, Unit 3), beyond the numeric drills: four conceptual questions, each wrong option with its own
- * reason, and the unit's application, a bicycle helmet's drop test (the `helmet` lab, 16 CFR 1203).
+ * reason, and the unit's application, a bicycle helmet's drop test (the `impulse` lab, 16 CFR 1203).
  */
 import { collide1D, rocketDeltaV } from '@flux/subjects/mechanics/momentum.js';
 import { minDuration, stopPulse, stopPulseNumeric } from '@flux/subjects/mechanics/impact-pulse.js';
@@ -233,7 +233,7 @@ const more = [
     title: 'Application: a helmet’s drop test',
     exam: 'u4',
     ch: '15',
-    lab: 'helmet',
+    lab: 'impulse',
     src: 'Hibbeler §15.1',
     topics: ['impulse'],
     // Structure: the peak of a given pulse, or the shortest pulse that passes; the pulse is a half-sine or flat.

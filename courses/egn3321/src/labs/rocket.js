@@ -1,240 +1,215 @@
-import { G } from '@flux/subjects/mechanics/constants.js';
-import { rocketDeltaV } from '@flux/subjects/mechanics/momentum.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, chartIn, dot, hidden, label, line, poly, sceneIn, seg, split, vec } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, advance } from './motion.js';
-import { bindSlider, slider, leavesOut } from './widgets.js';
-
-const SCENARIOS = [
-  {
-    id: 'coast',
-    name: 'Coast, no gravity',
-    m0: 200,
-    mf: 80,
-    ve: 1500,
-    mdot: 40,
-    g: 0,
-  },
-  {
-    id: 'heavy',
-    name: 'Same mass burned',
-    m0: 400,
-    mf: 280,
-    ve: 1500,
-    mdot: 40,
-    g: 0,
-  },
-  {
-    id: 'gravity',
-    name: 'Burn in gravity',
-    m0: 200,
-    mf: 80,
-    ve: 1500,
-    mdot: 40,
-    g: G,
-  },
-];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  state.scenarioId = sc.id;
-  state.m0 = sc.m0;
-  state.mf = sc.mf;
-  state.ve = sc.ve;
-  state.mdot = sc.mdot;
-  state.g = sc.g;
-  state.t = 0;
-  state.anim = { playing: false };
-  state.show = { play: false };
-}
-
 /**
- * A rocket burning its propellant (Hibbeler §15.9). Shows that the speed it gains follows the mass
- * ratio m₀/m_f, not the mass burned, so the same 120 kg burned from a heavier rocket gives less, and
- * that in gravity a slow burn loses g t_b. Play runs the burn: the propellant drains, the speed climbs
- * along v_e ln(m₀/m) − g t.
+ * Shows a rocket's speed against the propellant it has burned. The tank stands over the graph on the same scale,
+ * so it empties exactly as the curve runs. The curve bends up: the same thrust pushes less and less mass. Drop
+ * the empty part of the tank on the way and it bends up sooner. Drag the divider to choose where.
  *
- * Recompute: the rocket equation. Check: m dv/dt = ṁ v_e − m g integrated by the midpoint rule.
+ * compute() uses the rocket equation for each burn. verify() steps m dv = (ṁ v_e − m g) dt and takes no logarithm.
  */
+import { bestSplit, burnByMarch, rocketRun } from '@flux/subjects/mechanics/staging.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock, runOn } from '@flux/shells/scene/clock.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { CSS, M, THREE, createStage, grip, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { WHITE, ladder, take } from '../scene/parts.js';
+import { createLines, put, v3 } from '../scene/bodies.js';
+import { fig } from '../ui/format.js';
 
-function clamped(state) {
-  const m0 = Math.max(Number(state.m0) || 0, 1);
-  let mf = Number(state.mf);
-  if (!(mf > 0)) mf = 0.5;
-  if (mf > m0 - 0.5) mf = m0 - 0.5;
-  const mdot = Math.max(Number(state.mdot) || 0, 0.5);
-  const ve = Number(state.ve) || 0;
-  const g = Number.isFinite(state.g) ? state.g : 0;
-  return { m0, mf, ve, mdot, g };
+const { PI, abs, max, min, round } = Math;
+const N = 240;
+const base = { m0: 200, mf: 80, ve: 1500, mdot: 40, g: 0, load: 20, split: null, t: 0 };
+const scenarios = [
+  { id: 'stage', short: 'Drop a tank', name: 'Burn, drop an empty tank, burn again', ...base, split: 0.5 },
+  { id: 'coast', short: 'One tank', name: 'One tank, far from any planet', ...base },
+  { id: 'heavy', short: 'More dead weight', name: 'The same propellant in a heavier rocket', ...base, m0: 400, mf: 280 },
+  { id: 'gravity', short: 'Straight up', name: 'The one tank, climbing straight up', ...base, g: 9.81 },
+];
+const run = (s) => rocketRun({ m0: s.m0, mf: s.mf, load: min(s.load, s.mf), split: s.split, ve: s.ve, mdot: s.mdot, g: s.g });
+const end = (s) => run(s).T;
+const time = clock({ end, watch: 7 });
+const [LEFT, RIGHT] = [-4.15, 3.3];
+const [DECK, HALF] = [2.45, 0.44];
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const win = createWindow(stage, { x: { name: 'propellant burned', unit: 'kg', at: [LEFT, RIGHT] }, y: { name: 'speed', unit: 'm/s', at: [-3.05, 1] } });
+  const tube = (r, color, opacity = 1) => {
+    const o = stage.add(new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 40, 1), new THREE.MeshStandardMaterial({ color, roughness: 0.5, metalness: 0.2, transparent: opacity < 1, opacity, depthWrite: opacity === 1 })));
+    o.rotation.z = PI / 2;
+    return o;
+  };
+  const shells = [0, 1].map(() => tube(HALF, 0xc9c3bd, 0.24));
+  const fuel = [0, 1].map(() => tube(HALF - 0.07, 0xe0a83c));
+  const bell = () => { const o = stage.add(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.27, 0.34, 32, 1, true), Object.assign(steel(), { side: THREE.DoubleSide }))); o.rotation.z = -PI / 2; return o; };
+  const nose = stage.add(new THREE.Mesh(new THREE.ConeGeometry(HALF, 0.95, 40), steel()));
+  nose.rotation.z = -PI / 2;
+  const jet = stage.add(new THREE.Mesh(new THREE.ConeGeometry(0.2, 1, 28, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd9a0, transparent: true, opacity: 0.55, depthWrite: false })));
+  jet.rotation.z = PI / 2;
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.13, 24, 16), new THREE.MeshBasicMaterial({ color: M.yellow })));
+  knob.renderOrder = 9;
+  const trace = createTrace(stage, N + 1, M.white);
+  const tag = (rank, more = {}) => stage.tag('', { cls: 'part', rank, ...more });
+  return {
+    stage, win, shells, fuel, bells: [bell(), bell()], nose, jet, knob, cut: grip(knob, 0.55), trace, dot: grip(trace.dot, 0.45),
+    divider: createLines(stage, { color: M.yellow, width: 2, opacity: 0.8 }), plain: createLines(stage, { width: 2, opacity: 0.4, answer: true, most: 120 }),
+    thrust: stage.force(M.green, CSS.green, 7), W: stage.force(M.blue, CSS.blue, 7),
+    tags: {
+      drop: tag(8, { given: true, color: CSS.yellow }), load: tag(5, { given: true }), up: tag(5, { given: true }), mass: tag(6, { answer: true }),
+      end: stage.tag('', { cls: 'live', rank: 9, answer: true }), plain: tag(6, { answer: true }), now: tag(7, { answer: true, color: WHITE }), hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
+const kg = (m) => `${fig(m)} kg`;
+const kN = (F) => (F >= 1000 ? `${fig(F / 1000)} kN` : `${fig(F)} N`);
 
-/** Midpoint integration of m dv/dt = ṁ ve − m g. */
-function integrated(spec) {
-  const steps = 4000;
-  const tb = (spec.m0 - spec.mf) / spec.mdot;
-  const dt = tb / steps;
-  let m = spec.m0;
-  let speed = 0;
-  for (let i = 0; i < steps; i++) {
-    const mid = m - 0.5 * spec.mdot * dt;
-    speed += (spec.mdot * spec.ve / mid - spec.g) * dt;
-    m -= spec.mdot * dt;
-  }
-  return speed;
-}
-
-/** What the real device has that the model ignores (D30). */
-const OUT = String.raw`The exhaust speed and the burn rate are constant. A real engine's thrust grows as the outside pressure falls, so its exhaust speed differs between the ground and a vacuum. Drag, which is largest low and slow, is left out, and so is the turn from vertical toward horizontal flight, which changes the gravity loss from $g t_b$ to the sum of $g\sin\gamma$ over the burn, with $\gamma$ the climb angle above horizontal. Gravity is taken as constant over the burn.`;
-
-export default defineLab({
-  id: 'rocket',
-  exam: 'u4',
-  title: 'Rocket',
-  app: false,
-  gapLimit: 1e-3,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  sweep: () => ({ key: 'mdot', lo: 5, hi: 80 }),
-  hint: 'Δv follows the mass ratio, not the mass burned.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('coast', s);
-    return s;
+export default defineScene({
+  id: 'rocket', exam: 'u4', title: 'Rocket', hint: 'Drag the yellow divider along the tank.', gapLimit: 1e-4, scenarios,
+  scene: {
+    views: { side: { label: 'The rocket and its speed', flat: true, dir: [0, 0, 1], at: [0, -0.25, 0], w: 5.5, h: 4 } },
+    hand: {
+      parts: (h) => [{ grip: h.cut, axis: 'x', cut: true }, { grip: h.dot, axis: 'x' }],
+      down(s, h, { cut }) { take(s, h); h.cutting = cut; },
+      move(s, h, at, { cut }) {
+        const { fuel } = run(s);
+        const b = h.win.inv('x', at);
+        if (cut) { s.split = min(0.96, max(0.04, round((b / fuel) * 100) / 100)); s.t = end(s); } else s.t = min(fuel, max(0, b)) / s.mdot;
+      },
+      up(s, h) { h.held = false; if (h.cutting) { time.pace(s); runOn(s); } h.cutting = false; },
+    },
   },
-  applyScenario: apply,
-  controls() {
-    return `
-      ${slider('rk-m0', 'm₀ (kg)', 200, 40, 800, 10)}
-      ${slider('rk-mf', 'm_f (kg)', 80, 10, 700, 10)}
-      ${slider('rk-ve', 'v_e (m/s)', 1500, 200, 3000, 10)}
-      ${slider('rk-mdot', 'ṁ (kg/s)', 40, 5, 80, 1)}
-      <p class="tiny">Gold is the thrust, ṁ v_e, and the flame. Grey is the weight, shown only when the scenario includes gravity. The teal fill is the propellant left. Play runs the burn.</p>`;
+  sliders: [
+    ['split', 'Propellant in the first tank (share)', [0.04, 0.96, 0.01], CSS.yellow],
+    ['m0', 'Mass at the start (kg)', [100, 800, 10]], ['mf', 'Mass with the tanks empty (kg)', (s) => [min(30, s.mf), s.m0 - 10, 5]], ['load', 'Load in the nose (kg)', (s) => [5, s.mf, 5]],
+    ['ve', 'Exhaust speed (m/s)', [500, 4500, 50]], ['mdot', 'Burn rate (kg/s)', [5, 100, 1]], ['g', 'Gravity (m/s²)', [0, 12, 0.01], CSS.blue],
+  ],
+  set(s, key, v) {
+    s[key] = v;
+    if (key === 'm0') s.mf = min(s.mf, v - 10);
+    s.load = min(s.load, s.mf);
   },
-  bind(api) {
-    bindSlider('rk-m0', (s, v) => { s.m0 = v; }, api);
-    bindSlider('rk-mf', (s, v) => { s.mf = v; }, api);
-    bindSlider('rk-ve', (s, v) => { s.ve = v; }, api);
-    bindSlider('rk-mdot', (s, v) => { s.mdot = v; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    set('rk-m0', state.m0);
-    set('rk-mf', state.mf);
-    set('rk-ve', state.ve);
-    set('rk-mdot', state.mdot);
-  },
-  tick(dt, state) {
-    const spec = clamped(state);
-    const tb = (spec.m0 - spec.mf) / spec.mdot;
-    // The whole burn in about four seconds, whatever its length, with a pause at burnout.
-    return advance(state, dt, { lo: 0, hi: tb * 1.2, rate: tb / 4 });
-  },
-  compute(state) {
-    const spec = clamped(state);
-    const row = rocketDeltaV({ ...spec, v0: 0 });
-    const speed = integrated(spec);
+  hidden: (s, key) => (key === 'split' || key === 'load' ? s.split == null : key === 'g' ? s.scenarioId !== 'gravity' : false),
+  note: 'The tank lies over the graph on one scale. Where the gold ends, the dot is.',
+  ...time,
+  sweep: () => ({ key: 'mf', lo: 40, hi: 180 }),
+  compute(s) {
+    const q = run(s);
+    const t = min(max(s.t, 0), q.T);
+    const now = q.at(t * s.mdot);
     return {
-      spec,
-      dv: row.dv,
-      tb: row.tb,
-      burned: row.burned,
-      ratio: row.ratio,
-      speed: row.speed,
-      gap: Math.abs(row.dv - speed) / Math.max(1, Math.abs(row.dv)),
+      t, tb: q.T, tEnd: q.T, dv: q.dv, ideal: q.ideal, lost: q.lost, burned: q.fuel, ratio: s.m0 / s.mf, speed: now.v, mass: now.m, stage: now.stage, thrust: s.mdot * s.ve, a: (s.mdot * s.ve) / now.m - s.g,
+      dropped: q.dropped, first: q.first, dv1: q.stages[0].gain, dv2: q.stages[1]?.gain ?? null, one: rocketRun({ ...s, split: null }).dv, lifts: s.mdot * s.ve > s.m0 * s.g,
     };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [left, right] = veiled ? [B.free, null] : split(B.free, 0.42);
-    const { m0, mf, ve, mdot, g } = c.spec;
-    const tb = c.tb;
-    const t = Math.min(Math.max(Number(state.t) || 0, 0), tb);
-    const m = m0 - mdot * t;
-    const vAt = (u) => ve * Math.log(m0 / (m0 - mdot * u)) - g * u;
-    // The rocket: its body, the propellant left as a fill, the flame while it burns.
-    const S = sceneIn(B, left, { x0: -1.4, x1: 1.4, y0: -1.9, y1: 1.9 });
-    const body = [[0, 1.55], [-0.28, 1.05], [-0.28, -0.48], [0.28, -0.48], [0.28, 1.05]];
-    const share = (m - mf) / Math.max(m0 - mf, 1e-9);
-    const top = -0.48 + 1.45 * share;
-    poly(S, [[-0.26, -0.46], [0.26, -0.46], [0.26, top], [-0.26, top]], { fill: alpha(C.teal, 0.45), stroke: null });
-    poly(S, body, { fill: null, stroke: C.text, width: 2 });
-    poly(S, [[-0.28, -0.28], [-0.55, -0.6], [-0.28, -0.48]], { fill: alpha(C.text, 0.3), stroke: C.text, width: 1.5 });
-    poly(S, [[0.28, -0.28], [0.55, -0.6], [0.28, -0.48]], { fill: alpha(C.text, 0.3), stroke: C.text, width: 1.5 });
-    if (t < tb) {
-      const fl = Math.min(1.1, 0.3 + mdot / 70);
-      poly(S, [[-0.13, -0.48], [0, -0.48 - fl], [0.13, -0.48]], { fill: alpha(C.gold, 0.6), stroke: C.gold, width: 1.5 });
-    }
-    const thrust = t < tb ? mdot * ve : 0;
-    const W = m * g;
-    const k = (1.1 * S.k) / Math.max(mdot * ve, W, 1);
-    if (thrust > 0) vec(S, [0.55, 0.2], [0, thrust], k, { color: C.gold, label: veiled ? 'thrust' : `${fig(thrust / 1000)} kN` });
-    if (g > 0) vec(S, [-0.55, 0.2], [0, -W], k, { color: C.dim, label: veiled ? 'mg' : `${fig(W / 1000)} kN` });
-    if (!veiled) label(S, `m = ${fig(m)} kg`, [0, -1.75], { color: C.muted });
-    if (veiled) return;
+  verify(s, c) {
+    const v = burnByMarch({ m0: s.m0, mf: s.mf, load: min(s.load, s.mf), split: s.split, ve: s.ve, mdot: s.mdot, g: s.g });
+    return abs(v - c.dv) / max(1, c.ideal);
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, win, tags } = h;
+    const q = run(s);
+    const t = ctx.blind ? 0 : c.t;
+    const b = t * s.mdot;
+    const two = s.split != null;
+    const best = two ? rocketRun({ ...s, split: bestSplit({ ...s }) }).dv : 0;
+    win.fit({ x: [0, q.fuel], y: [min(0, 1.1 * min(q.at(0.3 * q.fuel).v, q.dv)), ctx.blind ? ladder(1.3 * max(c.dv, 1)) : 1.12 * max(c.dv, c.one, best, 1)] });
+    win.face(ctx);
+    const { X, Y } = win;
+    const pts = Array.from({ length: N + 1 }, (_, i) => q.at((q.fuel * i) / N)).map((p, i) => [X((q.fuel * i) / N), Y(p.v), 0.05]);
+    h.trace.draw(pts, (b / q.fuel) * N);
+    const alone = rocketRun({ ...s, split: null });
+    h.plain.draw(two ? Array.from({ length: 81 }, (_, i) => [X((q.fuel * i) / 80), Y(alone.at((q.fuel * i) / 80).v), 0.02]) : [[0, -60], [0, -61]]);
 
-    // Speed through the burn, and the line it would follow with no gravity.
-    const n = 60;
-    const pts = Array.from({ length: n + 1 }, (_, i) => [(tb * i) / n, vAt((tb * i) / n)]);
-    const ideal = Array.from({ length: n + 1 }, (_, i) => [(tb * i) / n, ve * Math.log(m0 / (m0 - (mdot * tb * i) / n))]);
-    const hi = Math.max(1, ...ideal.map((q) => q[1])) * 1.12;
-    const lo = Math.min(0, ...pts.map((q) => q[1]));
-    const P = chartIn(B, right, { lo: 0, hi: tb }, { lo, hi });
-    axes(P, { xLabel: 'time in the burn (s)', yLabel: 'speed (m/s)' });
-    if (g > 0) {
-      line(P, ideal, { color: alpha(C.text, 0.4), width: 1.5, dash: [5, 4] });
-      label(P, 'no gravity', ideal[n], { color: C.muted, align: 'right', dy: -8 });
-      seg(P, [tb, vAt(tb)], [tb, ideal[n][1]], { color: C.pink, width: 1.5 });
-      label(P, `g t_b = ${fig(g * tb)} m/s`, [tb, (vAt(tb) + ideal[n][1]) / 2], { color: C.pink, align: 'right', dx: -6 });
-    }
-    line(P, pts, { color: C.gold, width: 2.5 });
-    dot(P, t, vAt(t), { color: C.yellow, r: 5 });
-  },
-  law() {
-    return [
-      String.raw`\Delta v=v_e\ln(m_0/m_f)-gt_b`,
-      String.raw`t_b=(m_0-m_f)/\dot{m}`,
-    ];
-  },
-  liveRows(state, c) {
-    return [
-      kv('$\\Delta v$', `${fig(c.dv)} m/s`),
-      kv('burned', `${fig(c.burned)} kg`),
-      kv('$m_0/m_f$', fig(c.ratio)),
-      kv('$t_b$', `${fig(c.tb)} s`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['Δv', `${fig(c.dv)} m/s`],
-      ['burned', `${fig(c.burned)} kg`],
-      ['ratio', fig(c.ratio)],
-      ['time', `${fig(c.tb)} s`],
-    ]);
-  },
-  coach: leavesOut(OUT, (state, c) => {
-    if (state.g > 0) {
-      return {
-        title: 'Gravity takes g times the burn time',
-        body: String.raw`The mass ratio is ${fig(c.ratio)}. $\Delta v = ${fig(c.dv)}\ \mathrm{m/s}$ after subtracting $g t_b$.`,
-      };
-    }
-    const preset = state.scenarioId === 'heavy' && Math.abs(c.burned - 120) < 1 && state.m0 > 300;
-    if (preset) {
-      return {
-        title: 'The same mass burned is a smaller ratio',
-        body: String.raw`${fig(c.burned)} kg leaves. The ratio is ${fig(c.ratio)}, so $\Delta v$ is ${fig(c.dv)}\ \mathrm{m/s}.`,
-      };
-    }
-    return {
-      title: 'The speed grows with the mass ratio',
-      body: String.raw`$\Delta v = v_e\ln(m_0/m_f) = ${fig(c.dv)}\ \mathrm{m/s}$. The ratio is ${fig(c.ratio)}.`,
+    // The rocket. Its tank spans the graph, and what has burned is empty from the engine end.
+    const at = X(b);
+    const cuts = two ? [LEFT, X(q.first), RIGHT] : [LEFT, RIGHT];
+    const span = (o, x0, x1, y = DECK, turn = 0) => {
+      o.visible = x1 - x0 > 1e-3;
+      if (!o.visible) return;
+      o.scale.y = x1 - x0;
+      o.position.set((x0 + x1) / 2, y, 0);
+      o.rotation.z = PI / 2 + turn;
     };
-  }),
+    const gone = two && b >= q.first ? min(1, (t - q.first / s.mdot) / (0.22 * q.T)) : 0;
+    const away = 1.5 * gone;
+    const fall = 0.5 * gone;
+    [0, 1].forEach((k) => {
+      const live = k + 1 < cuts.length;
+      const off = k === 0 && two ? [away, fall] : [0, 0];
+      const pad = two && k === 0 ? 0.03 : 0;
+      span(h.shells[k], live ? cuts[k] - off[0] : 0, live ? cuts[k + 1] - pad - off[0] : 0, DECK - off[1]);
+      h.shells[k].material.opacity = 0.24 * (k === 0 && two ? 1 - gone : 1);
+      span(h.fuel[k], live ? max(cuts[k], at) + 0.02 : 0, live ? cuts[k + 1] - 0.05 : 0);
+      const e = h.bells[k];
+      e.visible = live && !(k === 0 && gone >= 1) && (k === 0 || b >= q.first);
+      if (live) e.position.set(cuts[k] - 0.17 - off[0], DECK - off[1], 0);
+      e.material.transparent = true;
+      e.material.opacity = k === 0 && two ? 1 - gone : 1;
+    });
+    h.shells[0].visible = h.shells[0].visible && gone < 1;
+    h.nose.position.set(RIGHT + 0.475, DECK, 0);
+    const tail = cuts[c.stage && t > 0 ? 1 : 0] - 0.34;
+    const burning = t > 0 && t < q.T * (1 - 1e-9);
+    h.jet.visible = burning;
+    h.jet.scale.y = 0.75;
+    h.jet.position.set(tail - 0.375, DECK, -0.1);
+
+    // Forces on the rocket, at the nose. The thrust never changes.
+    const L = 0.95 / max(c.thrust, s.m0 * s.g);
+    if (t < q.T * (1 - 1e-9)) put(h.thrust, v3(RIGHT + 0.98, DECK, 0.6), 0, c.thrust, L, kN(c.thrust), v3(-0.2, 0.36, 0)); else h.thrust.hide();
+    if (s.g > 0) put(h.W, v3(RIGHT + 0.2, DECK, 0.6), PI, q.at(b).m * s.g, L, kN(q.at(b).m * s.g), v3(0, 0.34, 0)); else h.W.hide();
+    stage.say(tags.up, 'up is this way →');
+    tags.up.position.set(RIGHT - 1.1, DECK + 0.86, 0);
+    stage.show(tags.up, s.g > 0);
+    stage.say(tags.mass, `${steady(q.at(b).m, s.m0)} kg now`);
+    tags.mass.position.set(min(RIGHT - 0.7, max(at, cuts[c.stage && t > 0 ? 1 : 0]) + 0.9), DECK - 0.72, 0);
+    stage.say(tags.load, `${kg(s.load)} load`);
+    tags.load.position.set(RIGHT + 0.35, DECK - 0.72, 0);
+    stage.show(tags.load, two);
+
+    // Where the first tank ends.
+    h.knob.visible = h.cut.visible = two;
+    if (two) {
+      const x = X(q.first);
+      h.divider.draw([[x, DECK - 0.55, 0.5], [x, DECK + 0.62, 0.5]], ...Array.from({ length: 14 }, (_, i) => { const y0 = win.at.y[0]; const d = (DECK - 0.55 - y0) / 14; return [[x, y0 + i * d, 0], [x, y0 + (i + 0.5) * d, 0]]; }));
+      h.knob.position.set(x, DECK + 0.62, 0.55);
+      stage.say(tags.drop, gone > 0 ? `${kg(c.dropped)} of empty tank dropped` : `drop ${kg(c.dropped)} here`);
+      tags.drop.position.set(min(2.6, max(-2.9, x)), DECK + 0.98, 0);
+    } else h.divider.draw([[0, -60], [0, -61]]);
+    stage.show(tags.drop, two);
+
+    const done = t >= q.T * (1 - 1e-9);
+    stage.say(tags.end, `${fig(c.dv).replace('-', '−')} m/s`);
+    tags.end.position.set(RIGHT + 0.72, Y(c.dv) + (two && abs(Y(c.dv) - Y(c.one)) < 0.4 ? 0.2 : 0), 0);
+    stage.show(tags.end, done);
+    stage.say(tags.plain, `one tank ${fig(c.one)}`);
+    tags.plain.position.set(RIGHT + 0.72, Y(c.one) - (abs(Y(c.dv) - Y(c.one)) < 0.4 ? 0.2 : 0), 0);
+    stage.show(tags.plain, two);
+    stage.say(tags.now, `${steady(q.at(b).v, max(c.dv, 1))} m/s`);
+    tags.now.position.set(max(LEFT + 0.75, X(b) - 0.75), Y(q.at(b).v) + 0.24, 0);
+    stage.show(tags.now, !done && t > 0.03 * q.T);
+    stage.say(tags.hint, two ? 'Drag the yellow dot' : 'Drag the white dot');
+    const hint = two ? [min(2.4, max(-2.6, X(q.first))), DECK + 1.4] : [X(b) - 0.9, Y(q.at(b).v) + 0.7];
+    tags.hint.position.set(max(-3.2, hint[0]), hint[1], 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && (two || done));
+    return [];
+  },
+  law: (s) => (s.split != null
+    ? [String.raw`\Delta v=v_e\ln\frac{m_0}{m_1}+v_e\ln\frac{m_2}{m_3}`]
+    : [String.raw`\Delta v=v_e\ln\frac{m_0}{m_f}${s.g > 0 ? String.raw`-\textcolor{#58c4dd}{g\,t_b}` : ''}`, String.raw`\textcolor{#83c167}{\text{thrust}}=\dot m\,v_e`]),
+  liveRows: (s, c) => term('mass now', kg(c.mass)) + term('speed now', `${fig(c.speed)} m/s`) + term('gaining', `${fig(c.a)} m/s²`)
+    + (s.split != null ? term('first burn', `${fig(c.dv1)} m/s`) + term('second burn', `${fig(c.dv2)} m/s`) : term('mass ratio', fig(c.ratio)))
+    + (s.g > 0 ? term('lost to gravity', `${fig(c.lost)} m/s`, CSS.blue) : '') + total('speed gained', `${fig(c.dv)} m/s`),
+  coach(s, c) {
+    if (!c.lifts) return { title: 'It does not lift off', body: `The thrust is ${kN(c.thrust)} and the rocket weighs ${kN(s.m0 * s.g)}. It has to burn faster or start lighter.` };
+    if (s.split != null) return c.dv > c.one
+      ? { title: 'Leave the empty tank behind', body: `Once the first part is empty, its metal has nothing left to hold. Dropping ${kg(c.dropped)} of it adds ${fig(c.dv - c.one)} m/s to the ${fig(c.one)} m/s one tank would give. Drop too early or too late and it helps less.` }
+      : { title: 'No gain', body: 'There is no empty metal to drop.' };
+    if (s.g > 0) return { title: 'Gravity charges by the second', body: `The burn lasts ${fig(c.tb)} s, so the weight takes ${fig(c.lost)} m/s. A faster burn pays less. The climb is drawn on its side.` };
+    if (s.scenarioId === 'heavy') return { title: 'The same propellant, far less speed', body: `The engine and the propellant have not changed. The mass ratio has, from 2.5 to ${fig(c.ratio)}, and the speed goes with its logarithm.` };
+    return { title: 'The last kilograms count most', body: `The thrust stays at ${kN(c.thrust)} while the mass falls from ${kg(s.m0)} to ${kg(s.mf)}. So the curve bends up, and the end of the burn gives more speed than the start.` };
+  },
 });

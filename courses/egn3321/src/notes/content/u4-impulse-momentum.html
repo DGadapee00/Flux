@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EGN 3321 · Dynamics · Unit 3 · Hibbeler Ch 15</p>
   <h1>Impulse and momentum</h1>
-  <p class="lede">Unit 3 went from one position to another. This unit goes from one time to another. Integrating Newton's law over time gives impulse and momentum. That handles forces too brief to measure, such as a bat on a ball or a crash. Part I derives the principle and the conservation of momentum. Part II applies them to collisions, with a coefficient of restitution. Part III takes moments to get angular momentum, lets the mass change for a rocket, then opens up a collision to test a bicycle helmet.</p>
+  <p class="lede">Unit 2 took a motion one instant at a time. This unit goes from one time to another in a single step. Integrating Newton's law over time gives impulse and momentum. That handles forces too brief to measure, such as a bat on a ball or a crash. Part I derives the principle and the conservation of momentum. Part II applies them to collisions, with a coefficient of restitution. Part III takes moments to get angular momentum, lets the mass change for a rocket, then opens up a collision to test a bicycle helmet.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -40,7 +40,7 @@
 
 <section class="topic" id="s1">
 <h2><span class="n">01</span>Principle of linear impulse and momentum</h2>
-<p class="lead-in">Unit 3 integrated force over distance. Integrating over time instead gives impulse. When you know how long a force acts but not where the body goes, impulse gives the change in velocity directly.</p>
+<p class="lead-in">Newton's law gives the acceleration at one instant. Integrate it over time and you get impulse. When you know how long a force acts but not where the body goes, impulse gives the change in velocity directly.</p>
 <p>The impulse of a force is the area under its graph of force against time. That area equals the change in momentum.</p>
 <div class="box why"><span class="tag">Why</span>
 <p>Start from \(F = ma\), with \(a = dv/dt\). Multiply by \(dt\) and integrate both sides over time. The left side is the area. The right side is \(mv_2 - mv_1\). In vector form each component works the same way: \(\int \vec F\,dt = m\vec v_2 - m\vec v_1\).</p>
@@ -68,7 +68,7 @@
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The impulse is the area, not the height of the force. A short spike and a long push with the same area give the same change in speed. And in a rebound the speeds add: writing \(20 - 15\) instead of \(15 + 20\) undercounts the impulse sevenfold. Hibbeler §15.1.</p>
 </div>
-<p>In the Impulse lab, reshape the force pulses while keeping their areas. The final speed does not move.</p>
+<p>In the Impulse lab, take the top of a push and squash it. It grows tall and brief, its area stays, and the cart leaves at the same speed.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The body is a particle, and \(F\) is the net force along the line. The model leaves out a force missing from the area, and any rotation of a finite body. During a 5 ms blow, the weight's impulse is only 0.007 N·s, so non-impulsive forces like it are usually dropped. That is a choice, and it fails for long contacts.</p>
 </div>
@@ -151,7 +151,7 @@ v_{n2} - v_{n1} = e(u_{n1} - u_{n2}).
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Reversing the restitution equation. Separation is \(v_2 - v_1\); approach is \(u_1 - u_2\). In the direct collision, writing \(v_2 - v_1 = -e(4)\) gives 3 m/s for the striker and 1 m/s for the target. The striker would pass through the body ahead of it.</p>
 </div>
-<p>In the Impact lab, slide \(e\) from 0 to 1. The final velocities move, the total momentum does not, and the lost energy falls to zero.</p>
+<p>In the Impact lab, slide \(e\) from 0 to 1. The two speeds after the hit change. The yellow marks of the mass centre do not, and the energy lost falls to zero.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The impact is treated as instantaneous, so outside impulses during the collision are neglected. Deformation of the bodies is summed up by \(e\), not drawn. Real \(e\) depends on the impact speed and the temperature. A single number is a fit, not a law.</p>
 </div>
@@ -247,7 +247,14 @@ m\,dv = -v_e\,dm - mg\,dt.
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>\(\Delta v\) is \(v_e\) times the log of the mass ratio, minus \(g t_b\). It is not \(v_e\) times the burned mass divided by \(m_0\). For the first rocket, that wrong form gives 900 m/s instead of 1374 m/s. Hibbeler §15.9.</p>
 </div>
-<p>In the Rocket lab, the coast, heavy, and gravity scenarios are the three examples above. The lab integrates the momentum balance step by step and matches the logarithm.</p>
+<div class="box ex"><span class="tag">Worked example · dropping the empty tank</span>
+<p>Take the first rocket. Its 80 kg at burnout is 20 kg of load and 60 kg of empty tank. Split the tank in two halves, and drop the first when it runs dry. The first burn goes from 200 kg to 140 kg and gives \(1500\ln(200/140) = 535\) m/s. Then 30 kg of metal is dropped, which changes no speed.</p>
+<p>The second burn goes from 110 kg to 50 kg and gives \(1500\ln(110/50) = 1183\) m/s. The total is 1718 m/s, against 1374 m/s with one tank and the same propellant.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using one logarithm across a dropped stage. Mass that is dropped gives no thrust. Write one \(v_e\ln(\text{before}/\text{after})\) for each burn, and change the mass between them.</p>
+</div>
+<p>In the Rocket lab, the tank lies over the graph on the same scale, so it empties as the curve runs. Drag the yellow divider to choose where the first tank ends. The best place is past the middle.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The exhaust speed and the burn rate are constant, the burn is vertical, and drag is left out. Gravity is taken as constant over the short burn. A real ascent also turns over as it climbs, which changes the gravity loss from \(gt_b\) to \(g\sin\gamma\) integrated over the burn.</p>
 </div>
@@ -275,7 +282,7 @@ m\,dv = -v_e\,dm - mg\,dt.
 </div>
 <div class="box ex"><span class="tag">Worked example · an ideal liner</span>
 <p>Keep the CPSC drop, but give the liner a flat 6 ms pulse. The impulse is still 34.4 N·s. Now the peak equals the mean: 117 g, down 36% from the half-sine.</p>
-<p>The liner crushes about the same depth either way. The lab finds 16.9 mm for the flat pulse and 17.2 mm for the half-sine. A good foam holds a steady force as it crushes, and spends its depth evenly.</p>
+<p>The liner crushes about the same depth either way. Stepping the motion through the pulse gives 16.9 mm for the flat pulse and 17.2 mm for the half-sine. A good foam holds a steady force as it crushes, and spends its depth evenly.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the shortest pulse that passes</span>
 <p>How short may the CPSC pulse be? Set \(F_{pk} = 300\,mg\) in the impulse equation and solve for \(\tau\):</p>
@@ -293,7 +300,7 @@ m\,dv = -v_e\,dm - mg\,dt.
 <div class="box key"><span class="tag">Key</span>
 <p>The drop sets the impulse. The liner sets the time and the shape. The peak is the impulse over \(k\tau\), so a longer, flatter pulse means a lower peak.</p>
 </div>
-<p>In the Helmet lab, the three scenarios are the first three examples. Sweep the pulse length and watch the impulse hold while the peak falls under the 300 g line.</p>
+<p>In the Impulse lab, open the helmet and pull the top of the push down. The area holds, the peak falls away from the 300 g line, and the foam it needs grows.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The pulse shape is fixed. Real foam stiffens as it compacts, so its force climbs at the end of the crush. A liner too thin for the drop bottoms out with a spike. The headform is rigid and falls straight. Real tests also use hemispherical and kerbstone anvils, after hot, cold and wet conditioning. Rotation of the head, and of the brain inside it, is left out.</p>
 </div>
@@ -308,7 +315,7 @@ m\,dv = -v_e\,dm - mg\,dt.
 <li>Energy lost: \(\tfrac12\,m_1 m_2/(m_1 + m_2)\,(1 - e^2)(u_1 - u_2)^2\). Drop test: \(e = \sqrt{h_2/h_1}\).</li>
 <li>Oblique impact: the tangent components stay as they were.</li>
 <li>\(L_z = m(xv_y - yv_x)\). \(\sum M_O = \dot H_O\).</li>
-<li>Rocket: \(\Delta v = v_e\ln(m_0/m_f) - gt_b\), with \(t_b = (m_0 - m_f)/\dot m\).</li>
+<li>Rocket: \(\Delta v = v_e\ln(m_0/m_f) - gt_b\), with \(t_b = (m_0 - m_f)/\dot m\). One logarithm for each stage.</li>
 <li>Drop on an anvil: \(\int F\,dt - mg\tau = m(1 + e)v_0\). The area is \(kF_{pk}\tau\), \(k = 2/\pi\) for a half-sine, 1 for a flat pulse.</li>
 <li>This unit uses \(g = 9.81\) m/s², or \(32.2\) ft/s². The slug is the US mass.</li>
 <li>Steady flow, §15.8, stays out.</li>

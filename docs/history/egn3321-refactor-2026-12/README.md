@@ -29,3 +29,13 @@ What each rebuilt part replaced. The design is
 | `unit-2/highway.js` | The highway curve as its own lab. It is now a case of Banked curve |
 | `unit-2/u2-force-acceleration.html`, `unit-2/u2-setups.js` | The notes with the highway as a section and a part of its own, and their lab setups |
 | `unit-2/u2-predictions.js` | All of the course's predictions before the Unit 2 labs changed |
+
+## Unit 3
+
+| File | What it was |
+|---|---|
+| `unit-3/impulse.js` | Two force pulses with sliders and a second graph of speed. The lab is now one push you squash |
+| `unit-3/helmet.js` | The bicycle helmet as its own lab. It is now two cases of Impulse. Old links to it open Impulse |
+| `unit-3/impact.js`, `unit-3/rocket.js` | The labs before they became scenes. The rocket had one tank |
+| `unit-3/u4-impulse-momentum.html`, `unit-3/u4-setups.js` | The notes before the dropped tank, and their lab setups |
+| `unit-3/u4-predictions.js` | All of the course's predictions before the Unit 3 labs changed |

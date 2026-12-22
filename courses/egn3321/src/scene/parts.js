@@ -65,11 +65,19 @@ export function createRuler(stage, { x: [a, b], y, name, unit, most = 9 }) {
   return {
     X, line,
     get range() { return range; },
+    /** Put the whole track away, for a scenario that has none. */
+    hide() {
+      line.visible = marks.visible = false;
+      drawn = '';
+      for (const o of [title, ...ticks]) stage.show(o, false);
+    },
     fit(lo, hi) {
       range = [lo, hi];
       const key = `${lo},${hi}`;
       if (key === drawn) return;
       drawn = key;
+      line.visible = marks.visible = true;
+      stage.show(title, true);
       const { list } = roundTicks(lo, hi, 6);
       setFatSegments(marks, list.flatMap((s) => [X(s), y - 0.07, 0, X(s), y + 0.07, 0]));
       ticks.forEach((o, i) => {
