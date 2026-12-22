@@ -23,12 +23,12 @@ body.scene-lab .eq-live .row.sum { border-top: 1px solid var(--border); padding-
 body.scene-lab .law .katex { font-size: 1.25em; }
 body.scene-lab .law .law-row + .law-row .katex { font-size: 1.05em; }
 
-.tag { font-family: var(--serif); font-size: 15px; color: var(--text); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px -1px 0 #000; font-variant-numeric: tabular-nums; transition: opacity .2s; }
-.tag.name { font-family: var(--math); font-style: italic; font-size: 19px; }
-.tag .unit { font: 500 11px var(--font); color: var(--text-muted); }
-.tag.tick { font: 11px var(--font); color: var(--text-muted); }
-.tag.part { font: 500 12px var(--font); color: var(--text-muted); }
-.tag.hint { font: 500 13px var(--font); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 999px; padding: 6px 12px; text-shadow: none; }
+div.tag { font-family: var(--serif); font-size: 15px; color: var(--text); white-space: nowrap; pointer-events: none; text-shadow: 0 0 3px #000, 0 0 3px #000, 1px 1px 0 #000, -1px -1px 0 #000; font-variant-numeric: tabular-nums; transition: opacity .2s; }
+div.tag.name { font-family: var(--math); font-style: italic; font-size: 19px; }
+div.tag .unit { font: 500 11px var(--font); color: var(--text-muted); }
+div.tag.tick { font: 11px var(--font); color: var(--text-muted); }
+div.tag.part { font: 500 12px var(--font); color: var(--text-muted); }
+div.tag.hint { font: 500 13px var(--font); background: var(--panel); border: 1px solid var(--border-hover); border-radius: 999px; padding: 6px 12px; text-shadow: none; }
 
 @media (min-width: 721px) {
   body.scene-lab .brand { min-width: 0; width: 316px; }
@@ -40,7 +40,7 @@ body.scene-lab .law .law-row + .law-row .katex { font-size: 1.05em; }
   body.scene-lab .controls { max-height: 30dvh; }
   #views { top: calc(var(--below-brand, 150px) - 12px + 56px); }
   #views button { min-height: 36px; padding: 6px 12px; }
-  .tag { font-size: 13px; }
+  div.tag { font-size: 13px; }
   .scene-chips button, .scene-row .btn { min-height: 44px; }
   body.practice-open #views, body.notes-open #views, body.practice-open #label-layer { display: none; }
 }

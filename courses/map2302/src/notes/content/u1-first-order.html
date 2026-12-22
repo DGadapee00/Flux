@@ -257,7 +257,7 @@
 <ol>
 <li><b>Solve the first part.</b> At the door, \(T_s=20+70e^{-0.3}\approx71.8573\) °C.</li>
 <li><b>Carry the temperature across.</b> It cannot jump, so the second part starts at \(T_s\). Use a new clock \(u=t-300\).</li>
-<li><b>Solve the second part.</b> The air is now at 5 °C, so \(T=5+(T_s-5)e^{-0.001u}=5+66.8573e^{-0.001u}\).</li>
+<li><b>Solve the second part.</b> The air is now at 5 °C, so \(T=5+66.8573e^{-0.001u}\) from \(T_s-5=66.8573\).</li>
 <li><b>Set the target.</b> At 45 °C, \(e^{-0.001u}=\frac{40}{66.8573}\), so \(u=1000\ln\frac{66.8573}{40}\approx513.7\) s.</li>
 <li><b>Return to the first clock.</b> \(t=300+513.7=813.7\) s.</li>
 </ol>
@@ -368,7 +368,7 @@
 <ol>
 <li><b>Find the rates.</b> \(k_1=5/100=0.05\) and \(k_2=5/50=0.1\) per minute.</li>
 <li><b>Solve tank 1.</b> \(a'=-0.05a\), so \(a=20e^{-0.05t}\).</li>
-<li><b>Feed it to tank 2.</b> \(b'+0.1b=0.05a=e^{-0.05t}\).</li>
+<li><b>Feed it to tank 2.</b> \(b'+0.1b=0.05a\), and \(0.05a=e^{-0.05t}\).</li>
 <li><b>Use an integrating factor.</b> \((e^{0.1t}b)'=e^{0.05t}\). With \(b(0)=0\), \(e^{0.1t}b=20(e^{0.05t}-1)\), so \(b=20(e^{-0.05t}-e^{-0.1t})\).</li>
 <li><b>Evaluate at 12 min.</b> \(b=20(e^{-0.6}-e^{-1.2})\approx4.95235\) kg.</li>
 <li><b>Find the peak.</b> \(b'=0\) needs \(0.05e^{-0.05t}=0.1e^{-0.1t}\), so \(e^{0.05t}=2\). Then \(t^*=\ln2/0.05\approx13.8629\) min and \(b=20(\frac12-\frac14)=5\) kg.</li>
