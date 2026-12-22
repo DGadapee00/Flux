@@ -16,7 +16,7 @@ import { niceStep } from '@flux/shells/scene/run.js';
 import { CSS, M, THREE, createStage, fatLine, grip, steel, updateFatLine } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
-import { PURPLE, createArea, createLink, ladder, take } from '../scene/parts.js';
+import { PURPLE, createArea, createLink, ladder, take } from '@flux/shells/scene/parts.js';
 import { fig } from '../ui/format.js';
 
 const { abs, max, min, round } = Math;

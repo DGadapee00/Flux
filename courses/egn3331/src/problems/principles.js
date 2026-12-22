@@ -153,6 +153,12 @@ export const PRINCIPLE_TAGS = {
   'u1.1.margin': ['design'],
   'u1.1.lug': ['design', 'avg-stress'],
   'u1.1.which-area': ['avg-stress'],
+  'u1.1.moving-load': ['sections', 'avg-stress'],
+  'u1.1.crossing': ['sections'],
+  'u1.1.best-scarf': ['transform', 'design'],
+  'u1.1.clamp': ['sections'],
+  'u1.1.punch': ['avg-stress'],
+  'u1.1.bolts': ['design', 'avg-stress'],
   // Unit 2
   'u2.2.normal-strain': ['hooke'],
   'u2.2.hooke': ['hooke'],

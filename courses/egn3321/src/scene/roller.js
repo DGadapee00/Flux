@@ -4,7 +4,7 @@
  * sliding block. No sums: the lab gives the place, the size and the turn.
  */
 import { M, THREE, iron, steel } from '@flux/shells/scene/stage.js';
-import { arc, createLines } from './bodies.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
 
 const { PI, abs, cos, max, min, sin, sqrt } = Math;
 export const nameOf = (k) => (k === 0 ? 'sliding block' : abs(k - 0.4) < 1e-9 ? 'ball' : abs(k - 0.5) < 1e-9 ? 'solid disk' : k === 1 ? 'hoop' : k > 0.5 ? 'ring' : 'heavy hub');

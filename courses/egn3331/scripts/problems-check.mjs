@@ -57,9 +57,9 @@ function checkRender(tpl, inst) {
   const blob = strings.join('\n');
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
   for (const s of strings) if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
-  const whys = tpl.parts.flatMap((p) => [...(p.options || []).map((o) => o.why), ...(p.traps || []).map(([, msg]) => msg)].filter(Boolean));
+  const whys = tpl.parts.flatMap((p) => [...(p.options || []).map((o) => (typeof o.why === 'function' ? o.why(inst.$) : o.why)), ...(p.traps || []).map(([, msg]) => msg)].filter(Boolean));
   for (const s of [...strings, ...whys]) {
-    const words = s.replace(/\$[^$]*\$/g, ' ');
+    const words = String(s).replace(/\$[^$]*\$/g, ' ');
     if (/[$\\]/.test(words)) err(tpl.id, `TeX outside its dollar signs: ${s}`);
     if (/\w[\^]|\b(theta|omega|alpha|pi|sqrt|cdot)\b|∂/i.test(words) || /(\b[a-zA-Z]{0,2}[A-Zhrd]|\bt)[²³⁴]|\b(squared|cubed|times [A-Z]{1,2}) over\b|\bsquared times\b|[A-Za-z]\/\d|(?<![A-Za-z\d])\d{1,2}[A-Z]{1,2}\b/.test(words)) err(tpl.id, `math outside its dollar signs: ${s}`);
     if (/(?<![\\a-z])(Delta|sigma|theta|tau|varepsilon|frac|sqrt|cdot)\b/.test(s)) err(tpl.id, `TeX without its backslash: ${s}`);

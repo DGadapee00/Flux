@@ -9,7 +9,7 @@ import {
   eigen2, factorOfSafety, fixedFixed, fixedFixedByStiffness, hitchSides,
   hooke3, hooke3Deviator, hookeStrain, hookeStress, hoopFromSplit, sphereFromCap,
   inclined, inclinedByCut, lateralStrain, normalStrain, permanentSet, pinSegments, pinShear,
-  principal2, rambergOsgood, rambergStress, requiredArea, requiredDiameter, resilience, shearModulus,
+  principal2, rambergOsgood, rambergStress, requiredArea, requiredDiameter, resilience, scarfLimits, shearModulus,
   flexureStress, rectSection, teeSection, flexureFibers, rectFibersReduced, simpleBendingStress,
   flexureBalance, rectBands, teeBands,
   bandQ, rectShear, iSection, iBands, boxSection, boxBands, stackedBoards,
@@ -86,6 +86,13 @@ console.log('Inclined plane');
   // The two segments carry equal and opposite internal force on the cut.
   const cut = inclinedByCut(P, A, 35);
   approx(Math.hypot(cut.N, cut.V), P, 1e-12, 'N and V on the cut recombine into P');
+
+  // A glued joint at its largest load reaches one allowable and stays inside the other.
+  for (const th of [10, 35, 60]) {
+    const s = scarfLimits(A, th, 8e6, 5e6);
+    const at = inclined(s.P, A, th);
+    approx(Math.max(at.sigma / 8e6, at.tau / 5e6), 1, 1e-12, `a glued joint at ${th}° is at its first limit`);
+  }
 }
 
 console.log('Transformation');

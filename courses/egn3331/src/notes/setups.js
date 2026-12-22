@@ -26,19 +26,37 @@ export const SETUPS = {
         scenario: 'tension',
         read: (c) => ({ sigma: [c.sigma / 1e6, 75.0], tau: [c.tau / 1e6, 43.3], area: [c.areaCut * 1e6, 230.9] }),
       },
+      {
+        tag: 'a scarf joint',
+        lab: 'cut',
+        scenario: 'scarf',
+        read: (c) => ({ P: [c.Pglue / 1e3, 4.62] }),
+      },
+      {
+        tag: 'the best angle for the glue',
+        lab: 'cut',
+        scenario: 'glue',
+        read: (c) => ({ theta: [c.meet, 32.01], P: [c.Pmeet / 1e3, 4.45], square: [c.Psquare / 1e3, 3.2] }),
+      },
     ],
     s4: [
       {
         tag: "the lab's truss",
         lab: 'truss-stress',
         scenario: 'even',
-        read: (c) => ({ BC: [c.stresses.BC / 1e6, 83.33], FD: [c.stresses.FD / 1e6, -117.9], section: [c.section.BC / 1e3, 33.33] }),
+        read: (c) => ({ BC: [c.stresses.BC / 1e6, 83.33], FD: [c.stresses.FD / 1e6, -117.9], BC_force: [c.forces.BC / 1e3, 33.33] }),
       },
       {
         tag: 'a thin web',
         lab: 'truss-stress',
         scenario: 'thin-web',
         read: (c) => ({ CF: [c.stresses.CF / 1e6, 133.3], Fmax: [c.Fmax / 1e3, 47.14] }),
+      },
+      {
+        tag: 'the diagonal changes sides',
+        lab: 'truss-stress',
+        scenario: 'at-b',
+        read: (c) => ({ A: [c.Ay / 1e3, 40.0], BF: [c.forces.BF / 1e3, 28.28], stress: [c.stresses.BF / 1e6, 70.71] }),
       },
     ],
     s5: [
@@ -58,13 +76,13 @@ export const SETUPS = {
     s6: [
       {
         tag: 'the 1/2 in shackle',
-        lab: 'shackle',
+        lab: 'pins',
         scenario: 'wll',
         read: (c) => ({ tau: [c.tauKsi, 7.06] }),
       },
       {
         tag: 'the proof load',
-        lab: 'shackle',
+        lab: 'pins',
         scenario: 'proof',
         read: (c) => ({ tau: [c.tauKsi, 14.12] }),
       },

@@ -15,8 +15,8 @@ import { niceStep } from '@flux/shells/scene/run.js';
 import { CSS, M, THREE, createStage, grip, steel } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
-import { WHITE, createArea, createRuler, take } from '../scene/parts.js';
-import { createLines, put, v3 } from '../scene/bodies.js';
+import { WHITE, createArea, createRuler, take } from '@flux/shells/scene/parts.js';
+import { createLines, put, v3 } from '@flux/shells/scene/bodies.js';
 import { fig } from '../ui/format.js';
 
 const { PI, abs, max, min, round, sign, sqrt } = Math;

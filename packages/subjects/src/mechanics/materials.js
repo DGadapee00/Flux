@@ -41,6 +41,17 @@ export function inclinedByCut(P, A, thetaDeg) {
   return { sigma: N / area, tau: V / area, area, N, V };
 }
 
+/**
+ * A bar glued on that plane, with an allowable tension sa and shear ta in the glue. Each stress gives its own
+ * largest load, and the joint carries the smaller. On the square cut the glue carries no shear.
+ */
+export function scarfLimits(A, thetaDeg, sa, ta) {
+  const t = thetaDeg * DEG;
+  const Psig = (sa * A) / Math.cos(t) ** 2;
+  const Ptau = Math.abs(Math.sin(t)) < 1e-9 ? Infinity : (ta * A) / (Math.sin(t) * Math.cos(t));
+  return { Psig, Ptau, P: Math.min(Psig, Ptau), governs: Psig <= Ptau ? 'normal' : 'shear' };
+}
+
 /** Plane-stress transformation to axes turned θ counterclockwise. */
 export function transform(sx, sy, txy, thetaDeg) {
   const t = thetaDeg * DEG;

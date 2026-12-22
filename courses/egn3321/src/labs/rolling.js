@@ -12,8 +12,8 @@ import { clock, runOn } from '@flux/shells/scene/clock.js';
 import { signed, steady } from '@flux/shells/scene/number.js';
 import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scene/stage.js';
 import { defineScene, term, total } from '../scene/lab.js';
-import { PURPLE, WHITE, createLink, take } from '../scene/parts.js';
-import { createLines, v3 } from '../scene/bodies.js';
+import { PURPLE, WHITE, createLink, take } from '@flux/shells/scene/parts.js';
+import { createLines, v3 } from '@flux/shells/scene/bodies.js';
 import { solidGear } from '../scene/gears.js';
 import { fig } from '../ui/format.js';
 

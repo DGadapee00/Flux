@@ -10,10 +10,10 @@
   <h1>Stress</h1>
   <p class="lede">Statics finds the forces on a body. Mechanics of materials asks what those forces do inside it. The first answer is stress: force per unit area, on a chosen plane, at a chosen point. These notes cut bodies open, find the internal loads, and turn them into normal and shear stress in bars, trusses and pinned joints. A catalog shackle puts the pin equation on a rated part. They end with the factor of safety, which turns a stress into a design. Every number is computed by the course's library and checked a second way.</p>
   <div class="legend">
-    <span><i class="swatch" style="background: var(--gold)"></i>Normal stress</span>
-    <span><i class="swatch" style="background: var(--teal)"></i>Shear stress</span>
-    <span><i class="swatch" style="background: #d147bd"></i>The load</span>
-    <span><i class="swatch" style="background: #f4d345"></i>The cut</span>
+    <span><i class="swatch" style="background: #fc6255"></i>Tension</span>
+    <span><i class="swatch" style="background: #58c4dd"></i>Compression</span>
+    <span><i class="swatch" style="background: #83c167"></i>Shear</span>
+    <span><i class="swatch" style="background: #f4d345"></i>The load</span>
   </div>
   <nav class="toc">
     <a href="#s1"><span>01</span>Internal loads</a>
@@ -163,6 +163,16 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 \]
 <p>The joint holds 4.62 kN, and the shear governs. The slanted joint has more glue area than a square butt joint. It takes the load mostly as shear, which this glue handles less well.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · the best angle for the glue</span>
+<p>Keep the bar and the glue, and choose the angle. A steeper cut lowers \(\sigma\), so the tension limit allows more load. It raises \(\tau\) up to 45°, so the shear limit allows less. The best angle is where the two limits meet. There \(\sigma = 8\) MPa and \(\tau = 5\) MPa together, and their ratio does not hold the load:</p>
+\[
+\begin{aligned} \frac{\tau}{\sigma} = \frac{\sin\theta\cos\theta}{\cos^2\theta} = \tan\theta &= \frac{5}{8} \\ \theta &= 32.01^\circ \end{aligned}
+\]
+\[
+P = \frac{8 \times 400}{\cos^2 32.01^\circ} = 4.45\ \text{kN}
+\]
+<p>A square joint would hold \(8 \times 400 = 3.2\) kN, so this slant is worth 39% more. Past 45° the shear falls again. That is how the 60° cut reaches 4.62 kN, but it needs a longer glue line: its face is 800 mm² against 472 mm².</p>
+</div>
 <div class="box key"><span class="tag">The rule</span>
 <p>The stress depends on the plane. For a bar in tension, \(\sigma\) peaks on the cross-section and \(\tau\) peaks at 45°, with half the size.</p>
 </div>
@@ -182,9 +192,10 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 <p>A statically determinate truss has as many equilibrium equations as unknowns: two per joint, against the member forces and three reactions. The equations hold the geometry and the loads, and nothing else. The areas and the material never appear. So the forces are fixed before a single member is sized, and changing an area changes only that member's stress.</p>
 <p>An indeterminate truss has more members than the equations can solve. Its forces depend on the members' stiffness, \(EA/L\). <span data-unit="u3">Unit 3</span> treats that case.</p>
 </div>
-<p>The lab's truss is a three-panel Pratt truss. Panels are 2 m wide and the truss is 2 m deep. A, B, C and D run along the bottom; E sits above B and F above C. It is pinned at A, rests on a roller at D, and carries P at B and 2P at C.</p>
+<p>The lab's truss is a three-panel Pratt truss. Panels are 2 m wide and the truss is 2 m deep. A, B, C and D run along the bottom; E sits above B and F above C. It is pinned at A and rests on a roller at D. One load hangs from the bottom chord and can slide along it.</p>
+<p>Between two joints the load reaches the truss through the piece of chord it hangs from. The two joints beside it share it, as the ends of a short beam would. The nearer joint takes more.</p>
 <div class="box ex"><span class="tag">Worked example · the lab's truss</span>
-<p>Take P = 20 kN and every area 400 mm². Moments about A give \(6D_y = 2(20) + 4(40)\), so \(D_y = 33.33\) kN and \(A_y = 26.67\) kN.</p>
+<p>The load is 60 kN and every area is 400 mm². It hangs two thirds of the way from B to C, so C takes 40 kN and B takes 20 kN. Moments about A give \(6D_y = 2(20) + 4(40)\), so \(D_y = 33.33\) kN and \(A_y = 26.67\) kN.</p>
 <p>Cut through BC, BF and EF, and keep the left part. Members EF and BF both pass through F, so sum moments about F. The lever arms about F are 4 m for \(A_y\), 2 m for the load at B, and 2 m for BC:</p>
 \[
 -4(26.67) + 2(20) + 2F_{BC} = 0
@@ -198,6 +209,14 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 \sigma_{CF} = \frac{40\,000}{300} = 133.3\ \text{MPa}
 \]
 <p>CF is now the most stressed member, though it does not carry the most force. Stress, not force, decides which member yields first.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the diagonal changes sides</span>
+<p>Put the 60 kN at B. Moments about D give \(A_y = 60 \times 4/6 = 40\) kN. Cut through BC, BF and EF and keep the left part. BC and EF are level, so only BF can balance the vertical forces:</p>
+\[
+\begin{aligned} 40 - 60 + F_{BF}\sin 45^\circ &= 0 \\ F_{BF} &= 28.28\ \text{kN} \end{aligned}
+\]
+<p>BF is in tension, at \(28\,280/400 = 70.71\) MPa. Now move the load to C. The left part carries no load, and \(A_y = 60 \times 2/6 = 20\) kN. So \(F_{BF} = -20\sqrt{2} = -28.28\) kN, the same size in compression.</p>
+<p>The load at B and the load at C ask opposite things of one bar. A truss under a load that moves is checked with the load in each place.</p>
 </div>
 <div class="box key"><span class="tag">The rule</span>
 <p>Solve the truss for its forces, by joints or by sections. Then divide each force by its own member's area. Compare stresses, never forces, to find the critical member.</p>
@@ -299,11 +318,11 @@ A = \frac{\pi(0.63)^2}{4} = 0.3117\ \text{in}^2
 A_{\min} = \frac{F\,\mathrm{FS}}{\sigma_{\text{fail}}}
 \]
 <div class="box ex"><span class="tag">Worked example · sizing the chords</span>
-<p>In the lab's truss with P = 20 kN, every chord is to have the same area. The steel yields at 250 MPa, and FS = 2. The largest chord force is FD's 47.14 kN.</p>
+<p>In the lab's truss, with 20 kN on B and 40 kN on C, every chord is to have the same area. The steel yields at 250 MPa, and FS = 2. The largest chord force is FD's 47.14 kN.</p>
 \[
 A_{\min} = \frac{47\,140 \times 2}{250} = 377.1\ \text{mm}^2
 \]
-<p>Every other chord carries less force, so it has a larger factor of safety at that area.</p>
+<p>Every other chord carries less force, so it has a larger factor of safety at that area. This is for the load in that one place. With all 60 kN at C, FD carries 56.57 kN and needs 452.5 mm².</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a pin in kip and inches</span>
 <p>A clevis pin carries 6 kip in double shear. The pin's steel fails in shear at 30 ksi, and FS = 2. The allowable shear stress is 15 ksi. Each plane carries 3 kip, so each needs \(3/15 = 0.2\ \text{in}^2\).</p>
@@ -343,6 +362,9 @@ d = \sqrt{\frac{4(0.2)}{\pi}} = 0.505\ \text{in}
 \]
 \[
 \tau_{\max} = \frac{P}{2A}\quad (\theta = 45^\circ)
+\]
+\[
+\tan\theta = \frac{\tau_{\text{allow}}}{\sigma_{\text{allow}}}\quad (\text{glue, both limits})
 \]
 \[
 \tau_{\text{avg}} = \frac{V}{A},\quad V = \frac{P}{n}\ \ (n\ \text{planes})

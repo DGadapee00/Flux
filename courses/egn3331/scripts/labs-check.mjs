@@ -3,7 +3,7 @@
  * Each lab, on every scenario: the closed form and the second method agree (`gap`).
  * Each scenario's slider is swept end to end, and every stop must compute.
  * Each lab has two or three predict-first prompts, and the lab's own numbers give `expect`.
- * draw() stays in the browser (smoke.mjs). This only calls recompute.
+ * The drawing stays in the browser (scene-checks.mjs and smoke.mjs). This only calls recompute.
  */
 import { choices, outcomes, run } from '@flux/shells/engineering/predict.js';
 import { LAB_META } from '../src/data/catalog.js';
@@ -11,10 +11,6 @@ import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
 const LIMIT = {
-  cut: 1e-9,
-  'truss-stress': 1e-9,
-  pins: 1e-12,
-  shackle: 1e-12,
   'tension-test': 1e-6,
   poisson: 1e-9,
   brace: 1e-9,
@@ -74,7 +70,9 @@ function finite(id, computed) {
 
 for (const id of Object.keys(LAB_META)) {
   const lab = await loadLab(id);
-  if (lab.kind !== 'plot2d') fails.push(`${id}: kind ${lab.kind}, want plot2d`);
+  // A scene lab states its own limit and keeps its second method in verify, out of the picture's way.
+  const limit = lab.gapLimit ?? LIMIT[id];
+  const gapOf = (s, c) => (lab.verify ? lab.verify(s, c) : c.gap);
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   if (!list.length) fails.push(`${id}: no scenarios`);
   for (const sc of list) {
@@ -88,7 +86,7 @@ for (const id of Object.keys(LAB_META)) {
       continue;
     }
     checks++;
-    if (!(computed.gap < LIMIT[id])) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${LIMIT[id]}`);
+    if (!(gapOf(state, computed) < limit)) fails.push(`${id}/${sc.id}: gap ${gapOf(state, computed)} exceeds ${limit}`);
     finite(`${id}/${sc.id}`, computed);
 
     // The slider, end to end.
@@ -110,7 +108,7 @@ for (const id of Object.keys(LAB_META)) {
         break;
       }
       sweeps++;
-      if (!(c.gap < LIMIT[id])) fails.push(`${id}/${sc.id}: ${key} = ${s[key]} gives gap ${c.gap}`);
+      if (!(gapOf(s, c) < limit)) fails.push(`${id}/${sc.id}: ${key} = ${s[key]} gives gap ${gapOf(s, c)}`);
       finite(`${id}/${sc.id} at ${key} = ${s[key]}`, c);
     }
   }
@@ -148,7 +146,7 @@ for (const id of Object.keys(LAB_META)) {
       }
       const computed = {};
       lab.recompute(next, computed);
-      if (!(computed.gap < LIMIT[id])) fails.push(`${prompt.id}: after the change, gap ${computed.gap} exceeds ${LIMIT[id]}`);
+      if (!(gapOf(next, computed) < limit)) fails.push(`${prompt.id}: after the change, gap ${gapOf(next, computed)} exceeds ${limit}`);
     } catch (err) {
       fails.push(`${prompt.id}: ${err.message}`);
     }

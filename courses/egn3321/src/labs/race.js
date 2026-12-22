@@ -17,8 +17,8 @@ import { steady } from '@flux/shells/scene/number.js';
 import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total } from '../scene/lab.js';
-import { WHITE, createLink, take } from '../scene/parts.js';
-import { createLines } from '../scene/bodies.js';
+import { WHITE, createLink, take } from '@flux/shells/scene/parts.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
 import { createRoller, nameOf } from '../scene/roller.js';
 import { fig } from '../ui/format.js';
 

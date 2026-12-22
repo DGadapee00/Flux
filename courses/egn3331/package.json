@@ -10,6 +10,8 @@
     "preview": "vite preview --host 127.0.0.1 --port 4182 --strictPort",
     "test": "node scripts/tex-check.mjs && node scripts/problems-check.mjs && node scripts/labs-check.mjs && node scripts/notes-check.mjs && node --test scripts/route.test.mjs scripts/textbook.test.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "scenes": "node scripts/scene-checks.mjs",
+    "layout": "node scripts/layout.mjs",
     "deploy": "node -e \"console.error('This copy ships with the hub. From the repo root: npm run deploy'); process.exit(1)\""
   },
   "dependencies": {
@@ -17,7 +19,8 @@
     "@flux/shells": "*",
     "@flux/tracks": "*",
     "@flux/subjects": "*",
-    "katex": "^0.16.47"
+    "katex": "^0.16.47",
+    "three": "^0.172.0"
   },
   "devDependencies": {
     "vite": "^6.0.0"

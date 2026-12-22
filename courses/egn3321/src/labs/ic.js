@@ -15,8 +15,8 @@ import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scen
 import { createWindow, roundTicks } from '@flux/shells/scene/window.js';
 import { createCone } from '../scene/cone.js';
 import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
-import { WHITE, createArea, createLink, ladder, take } from '../scene/parts.js';
-import { createLines, v3 } from '../scene/bodies.js';
+import { WHITE, createArea, createLink, ladder, take } from '@flux/shells/scene/parts.js';
+import { createLines, v3 } from '@flux/shells/scene/bodies.js';
 import { fig } from '../ui/format.js';
 
 const { PI, abs, atan2, hypot, max, min, round } = Math;

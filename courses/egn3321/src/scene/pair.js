@@ -3,8 +3,8 @@
  * at the mass centre and I α about it. Both show the body as it stands now. No sums: a lab gives every number.
  */
 import { CSS, M } from '@flux/shells/scene/stage.js';
-import { PURPLE } from './parts.js';
-import { arc, createLines, v3 } from './bodies.js';
+import { PURPLE } from '@flux/shells/scene/parts.js';
+import { arc, createLines, v3 } from '@flux/shells/scene/bodies.js';
 
 const { PI, abs, hypot, max } = Math;
 const APART = 2.15;

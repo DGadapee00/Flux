@@ -14,8 +14,8 @@ import { clock, runOn } from '@flux/shells/scene/clock.js';
 import { steady } from '@flux/shells/scene/number.js';
 import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
 import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
-import { PURPLE, WHITE, createLink, take } from '../scene/parts.js';
-import { arc, createBlock, createFlashes, createLines, createRope, createWheel, flashEvery, put, scaleFor, sizeOf, v3 } from '../scene/bodies.js';
+import { PURPLE, WHITE, createLink, take } from '@flux/shells/scene/parts.js';
+import { arc, createBlock, createFlashes, createLines, createRope, createWheel, flashEvery, put, scaleFor, sizeOf, v3 } from '@flux/shells/scene/bodies.js';
 import { fig } from '../ui/format.js';
 
 const { PI, abs, max, min, round, sign } = Math;

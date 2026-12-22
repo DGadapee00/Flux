@@ -5,9 +5,9 @@
  * Colours across the unit: weight blue, the surface's push green, friction and drag red, a rope's pull gold,
  * m a purple, velocity white.
  */
-import { M, THREE, fatSegments, iron, steel } from '@flux/shells/scene/stage.js';
+import { M, THREE, fatSegments, iron, steel } from './stage.js';
 import { setFatSegments } from '@flux/core/scene3d/manim.js';
-import { niceStep } from '@flux/shells/scene/run.js';
+import { niceStep } from './run.js';
 
 export const v3 = (...q) => new THREE.Vector3(...q);
 

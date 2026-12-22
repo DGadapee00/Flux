@@ -169,4 +169,4 @@ screenshots that are looked at.
 
 1. **The unit order.** It replaces an order the owner confirmed in October.
 2. **Twelve application labs go.** Their facts stay.
-3. **Coverage stays as it is.** It has not been checked against the spring syllabus.
+3. **Coverage stays as it is.** There is no syllabus for the summer term yet. Check it when one arrives.

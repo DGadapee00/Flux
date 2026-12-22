@@ -12,8 +12,8 @@ import { steady } from '@flux/shells/scene/number.js';
 import { CSS, M, THREE, createStage, grip, steel } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total } from '../scene/lab.js';
-import { WHITE, ladder, take } from '../scene/parts.js';
-import { createLines, put, v3 } from '../scene/bodies.js';
+import { WHITE, ladder, take } from '@flux/shells/scene/parts.js';
+import { createLines, put, v3 } from '@flux/shells/scene/bodies.js';
 import { fig } from '../ui/format.js';
 
 const { PI, abs, max, min, round } = Math;

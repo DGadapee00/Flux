@@ -14,7 +14,7 @@
   <body>
     <div id="app">
       <canvas id="c"></canvas>
-      <div id="label-layer" aria-hidden="true"></div>
+      <div class="hud panel" id="views" role="group" aria-label="View"></div>
 
       <header class="hud panel brand" id="brand">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
@@ -66,7 +66,10 @@
           <span class="hint" id="setup-hint">Move a slider</span>
         </div>
 
-        <div id="predict" class="predict" hidden></div>
+        <details id="predict-fold" open>
+          <summary>Predict first</summary>
+          <div id="predict" class="predict" hidden></div>
+        </details>
 
         <label class="field">
           <span>Scenario</span>
@@ -84,7 +87,7 @@
 
       <div class="hud hint-bar" id="hint-bar">
         <span id="hint-orbit" hidden></span>
-        <span id="hint-action">Move a slider. The drawing follows.</span>
+        <span id="hint-action">Move a slider. The picture follows.</span>
         <span class="sep">·</span>
         <span id="hint-plane" hidden></span>
         <span>1–9 labs · [ ] units · N notes · P practice</span>

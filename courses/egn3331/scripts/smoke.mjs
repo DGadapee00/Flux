@@ -2,19 +2,23 @@
 /**
  * Browser smoke for EGN 3331, against the dev server on 5182 (or SMOKE_URL).
  *
- * At 1280×800 and 380×820, for every lab and scenario (and on a phone with the Explain sheet
+ * At 1280×800 and 380×820, for every flat lab and scenario (and on a phone with the Explain sheet
  * open and shut): no page error, the plot canvas shows and has drawn, the diagram's box is clear
  * of every panel, and the page does not scroll sideways. Then the shared layout check (readout
  * bar against the panels), the notes for each unit (KaTeX, equation width, Escape, a worked
- * example shown in its lab), and the practice panel opening a problem in its lab.
+ * example shown in its lab), and the practice panel opening a problem in its lab. Scene labs are
+ * driven by scene-checks.mjs. `UNITS=u1,u2` limits it to those units, so that parts can run side by side.
  */
 import { checkLayout } from '@flux/shells/engineering/layout-check.mjs';
 import { EXAMS } from '../src/data/catalog.js';
 import { COURSE } from '../src/engine/router.js';
+import { loadLab } from '../src/labs/load.js';
 import { NOTES } from '../src/notes/index.js';
 import { chromium } from './playwright.mjs';
 
 const BASE = process.env.SMOKE_URL || 'http://localhost:5182/';
+const ONLY = process.env.UNITS?.split(',');
+const UNITS = EXAMS.filter((e) => !ONLY || ONLY.includes(e.id));
 const SIZES = [[1280, 800], [380, 820]];
 const fails = [];
 const browser = await chromium.launch({ headless: true });
@@ -63,11 +67,15 @@ function look() {
   };
 }
 
+// Scene labs have no plot canvas. scene-checks.mjs drives them.
+const scenes = new Set();
+for (const id of UNITS.flatMap((e) => e.labs)) if ((await loadLab(id)).scene) scenes.add(id);
+
 let views = 0;
 for (const [w, h] of SIZES) {
   await page.setViewportSize({ width: w, height: h });
-  for (const exam of EXAMS) {
-    for (const lab of exam.labs) {
+  for (const exam of UNITS) {
+    for (const lab of exam.labs.filter((id) => !scenes.has(id))) {
       await go(`#/${COURSE}/${exam.id}/${lab}`, lab);
       const scenarios = await page.evaluate(() => [...document.querySelectorAll('#scenario option')].map((o) => o.value));
       for (const sc of scenarios) {
@@ -92,14 +100,14 @@ for (const [w, h] of SIZES) {
 }
 
 // The readout bar against the panels, from the engineering shell.
-const routes = EXAMS.flatMap((e) => e.labs.map((lab) => `#/${COURSE}/${e.id}/${lab}`));
+const routes = UNITS.flatMap((e) => e.labs.filter((lab) => !scenes.has(lab)).map((lab) => `#/${COURSE}/${e.id}/${lab}`));
 const layout = await checkLayout({ chromium, base: BASE, routes });
 fails.push(...layout.fails);
 
 // Notes: each unit at both sizes.
 for (const [w, h] of SIZES) {
   await page.setViewportSize({ width: w, height: h });
-  for (const exam of Object.keys(NOTES)) {
+  for (const exam of UNITS.map((e) => e.id).filter((id) => NOTES[id])) {
     const lab = EXAMS.find((e) => e.id === exam).labs[0];
     await go(`#/${COURSE}/${exam}/${lab}`, lab);
     await page.keyboard.press('n');
@@ -130,13 +138,15 @@ for (const [w, h] of SIZES) {
 }
 
 // Practice: a problem with a lab opens in that lab with the problem's numbers.
-await page.setViewportSize({ width: 1280, height: 800 });
-await go(`#/${COURSE}/u1/cut?p=u1.1.inclined&s=0`, 'cut');
-await page.waitForFunction(() => Math.abs((window.__flux?.computed?.tau ?? NaN) - 43.30127018922193e6) < 1, null, { timeout: 10000 }).catch(() => {
-  fails.push('practice: u1.1.inclined case did not set the cut lab to τ = 43.3 MPa');
-});
-const practiceOpen = await page.evaluate(() => !document.getElementById('problems').hidden);
-if (!practiceOpen) fails.push('practice: the problem panel did not open from the link');
+if (UNITS.some((e) => e.id === 'u1')) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await go(`#/${COURSE}/u1/cut?p=u1.1.inclined&s=0`, 'cut');
+  await page.waitForFunction(() => Math.abs((window.__flux?.computed?.tau ?? NaN) - 43.30127018922193e6) < 1, null, { timeout: 10000 }).catch(() => {
+    fails.push('practice: u1.1.inclined case did not set the cut lab to τ = 43.3 MPa');
+  });
+  const practiceOpen = await page.evaluate(() => !document.getElementById('problems').hidden);
+  if (!practiceOpen) fails.push('practice: the problem panel did not open from the link');
+}
 
 await browser.close();
 for (const e of errors) fails.push(`page error: ${e}`);
@@ -144,4 +154,4 @@ if (fails.length) {
   console.error(`smoke: ${fails.length} problem(s)\n  ${fails.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`smoke: ${views} lab views at 1280×800 and 380×820 · layout ${layout.views} views · notes for ${Object.keys(NOTES).length} units at both sizes · practice opens a problem in its lab · no page errors`);
+console.log(`smoke: ${views} lab views at 1280×800 and 380×820 · layout ${layout.views} views · notes for ${UNITS.length} units at both sizes · practice opens a problem in its lab · no page errors`);

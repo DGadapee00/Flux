@@ -2,10 +2,10 @@
  * Parts the motion labs share: an arrow you can hold by its tip, a ruler for motion along a line, a
  * filled area, and the four arrows' placing. No sums: a lab gives every number.
  */
-import { M, THREE, fatLine, fatSegments, grip, updateFatLine } from '@flux/shells/scene/stage.js';
+import { M, THREE, fatLine, fatSegments, grip, updateFatLine } from './stage.js';
 import { setFatSegments } from '@flux/core/scene3d/manim.js';
-import { signed } from '@flux/shells/scene/number.js';
-import { roundTicks } from '@flux/shells/scene/window.js';
+import { signed } from './number.js';
+import { roundTicks } from './window.js';
 
 export const PURPLE = '#b58bc8';
 export const WHITE = 'var(--text)';

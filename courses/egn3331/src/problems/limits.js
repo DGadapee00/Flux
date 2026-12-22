@@ -33,6 +33,8 @@ const strut = (L, K = 1, h = 0.02) => rectColumn(L, 0.0012 / h, h, E, YIELD, K).
 const rail = (dT) => (29e6 * PA_PER_PSI * 11.7e-6 * Math.abs(dT)) / YIELD;
 /** The lab's truss under P and 2P: the end post carries the most in the chords, the hanger CF in the web. */
 const truss = (P, Ac, Aw) => Math.max(pull((5 * Math.SQRT2 * P) / 3, Ac), pull(2 * P, Aw));
+/** The same truss with one load W anywhere on it: the end posts are worst with W at B or C, and so are the verticals. */
+const crossing = (W, Ac, Aw) => Math.max(pull((2 * Math.SQRT2 * W) / 3, Ac), pull(W, Aw));
 const tee = (M) => {
   const s = teeSection(0.12, 0.012, 0.012, 0.1);
   return (Math.abs(M) * Math.max(Math.abs(s.topY), Math.abs(s.botY))) / s.I / YIELD;
@@ -55,6 +57,8 @@ export const USE = {
   'u1.1.plane': ($) => pull($.P, $.A),
   'u1.1.planes': ($) => shear(pinShear($.P, $.d, 1)),
   'u1.1.area-force': ($) => 2 * truss($.P, $.Ac, $.Ac),
+  'u1.1.moving-load': ($) => crossing($.W, 400e-6, $.Aw),
+  'u1.1.crossing': ($) => crossing($.W, 400e-6, 400e-6),
   'u1.1.margin': ($) => ($.change === 'load' ? 2 : 1) * pull(30e3, circleArea($.d)),
   'u2.2.hooke': ($) => pull($.P, circleArea($.d)),
   'u2.2.brace-english': ($) => pull($.P, circleArea(0.75 * M_PER_IN)),
@@ -156,6 +160,10 @@ export const NO_LIMIT = {
   'u1.1.pin-joint': 'the answer is the largest load the pin allows',
   'u1.1.pin-diameter-english': 'the answer is the diameter that meets the strength',
   'u1.1.shackle': 'a fraction of the catalog load',
+  'u1.1.best-scarf': 'the answer is the largest load the glue allows',
+  'u1.1.clamp': 'no section is given',
+  'u1.1.punch': 'the plate is meant to shear, and the punch is tool steel',
+  'u1.1.bolts': 'the answer is the number of bolts the limits need',
   'u2.3.fatigue': 'a stress next to a stated fatigue limit',
   'u3.4.short-side': 'no section is given',
   'u3.4.notch': 'the peak at a crack tip is the point of the question',

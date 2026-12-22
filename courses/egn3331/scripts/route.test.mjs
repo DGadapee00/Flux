@@ -35,3 +35,11 @@ test('a bare lab id finds its unit, and every unit opens on its first lab', () =
     assert.equal(route.labId, exam.labs[0]);
   }
 });
+
+test('the shackle is now a case of Pins, and its old links open Pins', () => {
+  for (const hash of [`#/${COURSE}/u1/shackle`, '#/u1/shackle?p=u1.1.shackle&s=0', `#/${COURSE}/shackle`]) {
+    const route = parseRoute(hash);
+    assert.equal(route.examId, 'u1');
+    assert.equal(route.labId, 'pins');
+  }
+});

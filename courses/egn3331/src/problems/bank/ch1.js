@@ -5,11 +5,11 @@
  * pin's segments, a bisection on the allowable, or the same numbers worked in other units.
  */
 import { M_PER_IN, N_PER_LBF, PA_PER_PSI } from '@flux/subjects/convert.js';
-import { axialStress, circleArea, inclined, pinSegments, pinShear, requiredArea, transform } from '@flux/subjects/mechanics/materials.js';
+import { axialStress, bearing, circleArea, inclined, pinSegments, pinShear, requiredArea, scarfLimits, transform } from '@flux/subjects/mechanics/materials.js';
 import { SIZES, shackleLoad } from '../../data/shackle.js';
 import { internalAt } from '@flux/subjects/mechanics/sections.js';
-import { memberTable } from '../../labs/truss-stress.js';
-import { modes } from '../../labs/pins.js';
+import { TWO_JOINTS, memberTable } from '../../labs/truss-stress.js';
+import { modes, shackleState } from '../../labs/pins.js';
 import { methodOfSections, solveTruss } from '@flux/subjects/mechanics/truss.js';
 import { choice, cite, kase, mc, num, problem, range } from '../kit.js';
 
@@ -19,6 +19,13 @@ const MM = 1e-3;
 const MM2 = 1e-6;
 const KIP = 1e3 * N_PER_LBF;
 const KSI = 1e3 * PA_PER_PSI;
+
+/** The lab hangs one load of 3P. Two thirds of the way from B to C it puts P on B and 2P on C. */
+function hang(s, P) {
+  s.W = 3 * P;
+  s.x = TWO_JOINTS;
+}
+const HANG = ($) => `The lab hangs ${Number((3 * $.P / KN).toPrecision(4))} kN two thirds of the way from B to C. That puts one third of it on B and two thirds on C.`;
 
 /** The lab's truss: 2 m panels, 2 m deep, P at B and 2P at C, pinned at A and on a roller at D. */
 const J = {
@@ -103,16 +110,11 @@ function shackleTau(size, frac, planes, diameterIn) {
 }
 
 /** The two ways a glued scarf joint can fail, as the largest load each allows. */
-function scarf($) {
-  const t = ($.th * Math.PI) / 180;
-  const Psig = ($.sa * $.A) / Math.cos(t) ** 2;
-  const Ptau = ($.ta * $.A) / (Math.sin(t) * Math.cos(t));
-  return { Psig, Ptau, P: Math.min(Psig, Ptau), governs: Psig < Ptau ? 'normal' : 'shear' };
-}
+const scarf = ($) => scarfLimits($.A, $.th, $.sa, $.ta);
 
 /** A pinned clevis joint's allowable load, and which mode reaches its allowable first. */
 function clevis($) {
-  const list = modes({ P: 1, d: $.d, t: $.t, tc: $.tc, planes: 2, tauAllow: $.ta, bearAllow: $.ba });
+  const list = modes({ P: 1, d: $.d, tb: $.t, tc: $.tc, planes: 2, tauAllow: $.ta, bearAllow: $.ba });
   const worst = list.reduce((a, m) => (m.use > a.use ? m : a), list[0]);
   return { P: 1 / worst.use, governs: worst.id, list };
 }
@@ -222,7 +224,7 @@ const ch1 = [
     vars: {
       P: range(5, 60, 1, 'kN', KN),
       A: range(100, 800, 10, 'mm²', MM2),
-      th: range(5, 80, 5, '°'),
+      th: range(20, 65, 1, '°'),
     },
     valid: ($) => {
       const c = Math.cos(($.th * Math.PI) / 180);
@@ -283,13 +285,13 @@ const ch1 = [
     title: 'A glued scarf joint',
     exam: 'u1',
     ch: '1',
-    lab: null,
+    lab: 'cut',
     src: cite('inclined-plane'),
     topics: ['inclined-plane', 'factor-of-safety'],
     variety: ['goal'],
     vars: {
       A: range(200, 1000, 50, 'mm²', MM2),
-      th: range(20, 70, 5, '°'),
+      th: range(20, 65, 5, '°'),
       sa: range(4, 12, 0.5, 'MPa', MPA),
       ta: range(3, 8, 0.5, 'MPa', MPA),
     },
@@ -321,8 +323,8 @@ const ch1 = [
     steps: ($, sig) => {
       const s = scarf($);
       return [
-        String.raw`$P_\sigma = \sigma_a A/\cos^2\theta = ${sig(s.Psig / KN)}$ kN.`,
-        String.raw`$P_\tau = \tau_a A/(\sin\theta\cos\theta) = ${sig(s.Ptau / KN)}$ kN.`,
+        String.raw`$P_\sigma = \sigma_a A/\cos^2\theta = ${sig(($.sa * $.A) / KN)}/\cos^2 ${$.th}^\circ = ${sig(s.Psig / KN)}$ kN.`,
+        String.raw`$P_\tau = \tau_a A/(\sin\theta\cos\theta) = ${sig(($.ta * $.A) / KN)}/(\sin ${$.th}^\circ\cos ${$.th}^\circ) = ${sig(s.Ptau / KN)}$ kN.`,
         String.raw`The smaller governs: $P = ${sig(s.P / KN)}$ kN, set by the ${s.governs} stress.`,
       ];
     },
@@ -333,6 +335,13 @@ const ch1 = [
       const Ps = largest(okSig, 0, 1e7);
       const Pt = largest(okTau, 0, 1e7);
       return { P: Math.min(Ps, Pt) / KN, governs: Ps < Pt ? 'normal' : 'shear' };
+    },
+    sim: {
+      scenario: 'glue',
+      setup(s, $) {
+        Object.assign(s, { A: $.A, theta: $.th, sa: $.sa, ta: $.ta, asks: 'P' });
+      },
+      read: (c) => ({ P: c.Pglue, governs: c.governs }),
     },
     cases: [kase(cite('inclined-plane'), { A: 400, th: 60, sa: 8, ta: 5 }, { P: 4.618802153517006, governs: 'shear' })],
   }),
@@ -460,9 +469,10 @@ const ch1 = [
     sim: {
       scenario: 'even',
       setup(s, $) {
-        s.P = $.P;
+        hang(s, $.P);
         s.Ac = $.Ac;
         s.Aw = $.Aw;
+        return HANG($);
       },
       read: (c, s, $) => ({ sigma: c.stresses[$.m] }),
     },
@@ -514,9 +524,10 @@ const ch1 = [
     sim: {
       scenario: 'even',
       setup(s, $) {
-        s.P = $.P;
+        hang(s, $.P);
         s.sY = $.sY;
         s.FS = $.FS;
+        return HANG($);
       },
       read: (c) => ({ A: c.AcNeed }),
     },
@@ -634,7 +645,7 @@ const ch1 = [
     sim: {
       scenario: 'double',
       setup(s, $) {
-        Object.assign(s, { d: $.d, t: $.t, tc: $.tc, tauAllow: $.ta, bearAllow: $.ba, planes: 2 });
+        Object.assign(s, { d: $.d, tb: $.t, tc: $.tc, tauAllow: $.ta, bearAllow: $.ba, planes: 2, asks: 'P' });
       },
       read: (c) => ({ P: c.Pallow, governs: c.governs }),
     },
@@ -807,8 +818,8 @@ const ch1 = [
     text: (T) => String.raw`A pin of diameter $${T.d}$ mm carries $${T.P}$ kN in ${T.joint}. Compare its average shear stress with a pin of the same size that is sheared on one plane only.`,
     parts: [
       mc('tau', [
-        ['same', 'the same shear stress', 'A lap joint shears the pin on one plane, the same count as the comparison pin.'],
-        ['half', 'half the shear stress', 'A clevis crosses two gaps. Each plane carries half the load of a single plane.'],
+        ['same', 'the same shear stress', ($) => ($.joint === 'lap' ? 'A lap joint shears the pin on one plane, the same count as the comparison pin.' : 'The clevis has a gap on each side of the bar. The comparison pin has one.')],
+        ['half', 'half the shear stress', ($) => ($.joint === 'clevis' ? 'A clevis crosses two gaps. Each plane carries half the load of a single plane.' : 'The lap joint has one gap, so nothing shares the load.')],
         ['double', 'twice the shear stress', 'A second plane shares the load. It does not raise the stress.'],
         ['zero', 'no shear stress', 'The pin still carries the load across each gap between the plates.'],
       ], ($) => shearClass($.joint), { label: 'shear stress' }),
@@ -862,14 +873,14 @@ const ch1 = [
     text: (T) => String.raw`The lab's Pratt truss has 2 m panels and is 2 m deep. It carries $${T.P}$ kN down at B and twice that at C, and every member starts at $${T.Ac}\ \mathrm{mm^2}$. You ${T.change}. What happens to the member forces, and to the stresses?`,
     parts: [
       mc('force', [
-        ['same', 'The forces stay the same.', 'A determinate truss gets its forces from equilibrium. Member areas never enter, so halving them leaves every force.'],
-        ['double', 'The forces double.', 'Member forces scale with the joint loads. Doubling both loads doubles every force.'],
-        ['half', 'The forces fall to half.', 'Neither change reduces a force. Areas are absent from equilibrium, and a larger load raises the forces.'],
+        ['same', 'The forces stay the same.', ($) => ($.change === 'area' ? 'The forces come from equilibrium. The areas never enter it, so halving them leaves every force.' : 'The forces balance the loads. Double the loads and the forces cannot stay.')],
+        ['double', 'The forces double.', ($) => ($.change === 'load' ? 'The forces are in proportion to the loads. Double both loads and every force doubles.' : 'The loads did not change. An area is not in the joint equations, so no force moves.')],
+        ['half', 'The forces fall to half.', ($) => ($.change === 'area' ? 'Half the area gives half the metal, not half the force. The loads still have to be carried.' : 'Larger loads need larger forces to balance them.')],
       ], ($) => trussChange($).force, { label: 'forces' }),
       mc('stress', [
-        ['same', 'The stresses stay the same.', 'Stress is force over area. A change in the force or in the area changes the stress.'],
-        ['double', 'The stresses double.', 'Halving the area at a fixed force doubles the stress. Doubling the force at a fixed area does the same.'],
-        ['half', 'The stresses fall to half.', 'Both changes raise the stress. Neither cuts it.'],
+        ['same', 'The stresses stay the same.', ($) => ($.change === 'area' ? 'The same force now crosses half the area, so the stress changes.' : 'Twice the force crosses the same area, so the stress changes.')],
+        ['double', 'The stresses double.', ($) => ($.change === 'area' ? 'The same force on half the area is twice the stress.' : 'Twice the force on the same area is twice the stress.')],
+        ['half', 'The stresses fall to half.', ($) => ($.change === 'area' ? 'The area is on the bottom of F/A. Halving it raises the stress.' : 'The force is on the top of F/A. Doubling it raises the stress.')],
       ], ($) => trussChange($).stress, { label: 'stresses' }),
     ],
     hints: [
@@ -885,15 +896,9 @@ const ch1 = [
     sim: {
       scenario: 'even',
       setup(s, $) {
-        s.P = $.P;
-        s.Ac = $.Ac;
-        s.Aw = $.Ac;
-        if ($.change === 'area') {
-          s.Ac = $.Ac / 2;
-          s.Aw = $.Ac / 2;
-        } else {
-          s.P = 2 * $.P;
-        }
+        hang(s, $.change === 'load' ? 2 * $.P : $.P);
+        s.Ac = $.change === 'area' ? $.Ac / 2 : $.Ac;
+        s.Aw = s.Ac;
       },
       read: (c, s, $) => {
         const baseF = sectionForce($.P, 'BC');
@@ -915,7 +920,7 @@ const ch1 = [
     title: 'Shear in a catalog shackle pin',
     exam: 'u1',
     ch: '1',
-    lab: 'shackle',
+    lab: 'pins',
     src: cite('shear-stress'),
     topics: ['shear-stress', 'english'],
     variety: ['units'],
@@ -925,7 +930,7 @@ const ch1 = [
     },
     text: (T, $) => {
       const row = SIZES[$.size];
-      return String.raw`A Crosby G-209 screw-pin anchor shackle, stock ${row.stock}, has a nominal size of ${T.size} in. The catalog lists a working load of ${row.wll} t, a jaw opening of ${row.jaw} in and a pin diameter of ${row.d} in. Take 2200 lbf for each catalog tonne. The shackle carries $${T.frac}$ of that working load, and the pin is in double shear in the bow. Find the average shear stress in the pin, in ksi.`;
+      return String.raw`A Crosby G-209 screw-pin anchor shackle, stock ${row.stock}, has a nominal size of ${T.size} in. The catalog lists a working load of ${row.wll} t, a jaw opening of ${row.jaw} in and a pin diameter of ${row.d} in. Take 2200 lbf for each catalog tonne. The shackle carries ${$.frac === 1 ? 'the whole of' : String.raw`$${T.frac}$ of`} that working load, and the pin is in double shear in the bow. Find the average shear stress in the pin, in ksi.`;
     },
     parts: [num('tau', ($) => shackleTau($.size, $.frac, 2), 'ksi', {
       scale: KSI,
@@ -959,11 +964,7 @@ const ch1 = [
     sim: {
       scenario: 'wll',
       setup(s, $) {
-        const row = SIZES[$.size];
-        s.P = shackleLoad($.size, $.frac);
-        s.d = row.d;
-        s.jaw = row.jaw;
-        s.planes = 2;
+        Object.assign(s, shackleState($.size, $.frac));
       },
       read: (c) => ({ tau: c.tau }),
     },
@@ -988,10 +989,10 @@ const ch1 = [
     text: (T) => String.raw`A round rod of diameter $${T.d}$ mm carries 30 kN in tension and yields at 250 MPa. You ${T.change}. What happens to the factor of safety against yield?`,
     parts: [
       mc('FS', [
-        ['half', 'It falls to half.', 'Doubling the load doubles the stress, so the factor of safety falls to half.'],
-        ['double', 'It doubles.', 'Doubling the diameter multiplies the area by four, not by two.'],
-        ['four', 'It rises by a factor of four.', 'Area follows the square of the diameter. Doubling the diameter multiplies the area, and the factor of safety, by four.'],
-        ['same', 'It stays the same.', 'The working stress changes in both cases, so the factor of safety changes.'],
+        ['half', 'It falls to half.', ($) => ($.change === 'load' ? 'Doubling the load doubles the stress, so the factor of safety falls to half.' : 'A thicker rod has less stress in it, so the margin grows.')],
+        ['double', 'It doubles.', ($) => ($.change === 'diameter' ? 'Doubling the diameter multiplies the area by four, not by two.' : 'More load leaves less margin, not more.')],
+        ['four', 'It rises by a factor of four.', ($) => ($.change === 'diameter' ? 'Area follows the square of the diameter. Doubling the diameter multiplies the area, and the factor of safety, by four.' : 'More load leaves less margin, not more.')],
+        ['same', 'It stays the same.', ($) => ($.change === 'load' ? 'Twice the load on the same rod is twice the stress, so the margin changes.' : 'The same load on a larger area is a smaller stress, so the margin changes.')],
       ], ($) => marginClass($.change), { label: 'factor of safety' }),
     ],
     hints: [
@@ -1147,6 +1148,369 @@ const ch1 = [
       kase(cite('bearing'), { sit: 'bearing', d: 12 }, { area: 'rect' }),
       kase(cite('shear-stress'), { sit: 'punch', d: 12 }, { area: 'cyl' }),
     ],
+  }),
+
+  problem({
+    id: 'u1.1.moving-load',
+    title: 'A load part way along a truss',
+    exam: 'u1',
+    ch: '1',
+    lab: 'truss-stress',
+    src: cite('trusses'),
+    topics: ['trusses', 'normal-stress'],
+    variety: ['position'],
+    level: 3,
+    vars: {
+      W: range(20, 90, 5, 'kN', KN),
+      x: range(2.2, 3.8, 0.1, 'm'),
+      Aw: range(300, 700, 50, 'mm²', MM2),
+    },
+    derive: ($) => {
+      const onC = ($.W * ($.x - 2)) / 2;
+      const Ay = $.W * (1 - $.x / 6);
+      return { onC, onB: $.W - onC, Ay, F: Math.SQRT2 * ($.W - onC - Ay) };
+    },
+    valid: ($) => Math.abs($.x - 3) > 0.15,
+    text: (T) => String.raw`The Pratt truss in the lab has 2 m panels and is 2 m deep: A, B, C, D along the bottom, E above B and F above C. It is pinned at A and rests on a roller at D. A load of $${T.W}$ kN hangs from the bottom chord between B and C, $${T.x}$ m from A. The chord hands it to B and C, the nearer joint taking more. The diagonal BF has area $${T.Aw}\ \mathrm{mm^2}$. Find the stress in BF, positive in tension.`,
+    parts: [num('sigma', ($) => $.F / $.Aw, 'MPa', {
+      scale: MPA,
+      label: 'stress in BF',
+      traps: [
+        [($) => -$.F / $.Aw, 'The size is right. Check which way BF has to push or pull joint B.'],
+        [($) => $.F / Math.SQRT2 / $.Aw, 'That is the vertical part of the force. BF is at 45°, so its force is √2 times that.'],
+        [($) => (-Math.SQRT2 * $.Ay) / $.Aw, 'The share of the load that lands on B was left off the left piece.'],
+      ],
+    })],
+    hints: [
+      'First split the load between B and C, as a short beam from B to C would.',
+      'Cut through BC, BF and EF and keep the left part. BC and EF are level, so only BF can balance a vertical force.',
+    ],
+    steps: ($, sig) => [
+      String.raw`The load is $${sig($.x - 2)}$ m past B, so C takes $${sig($.W / KN)}(${sig($.x - 2)})/2 = ${sig($.onC / KN)}$ kN and B takes $${sig($.onB / KN)}$ kN.`,
+      String.raw`Moments about D: $A_y = ${sig($.W / KN)}(6 - ${sig($.x)})/6 = ${sig($.Ay / KN)}$ kN.`,
+      String.raw`Left part, vertical: $A_y - ${sig($.onB / KN)} + F_{BF}\sin 45^\circ = 0$, so $F_{BF} = \sqrt{2}\,(${sig($.onB / KN)} - ${sig($.Ay / KN)}) = ${sig($.F / KN)}$ kN, in ${$.F > 0 ? 'tension' : 'compression'}.`,
+      String.raw`$\sigma = F_{BF}/A = ${sig($.F / $.Aw / MPA)}$ MPa.`,
+    ],
+    // Every joint of the truss at once.
+    second: ($) => ({ sigma: memberTable({ W: $.W, x: $.x, Ac: 1, Aw: $.Aw }).rows.find((r) => r.name === 'BF').sigma / MPA }),
+    sim: {
+      scenario: 'even',
+      setup(s, $) {
+        Object.assign(s, { W: $.W, x: $.x, Aw: $.Aw, asks: 'share' });
+      },
+      read: (c) => ({ sigma: c.stresses.BF }),
+    },
+    cases: [kase(cite('trusses'), { W: 60, x: 2.5, Aw: 400 }, { sigma: 35.35533905932738 })],
+  }),
+
+  problem({
+    id: 'u1.1.crossing',
+    title: 'Pulled, then pressed',
+    exam: 'u1',
+    ch: '1',
+    lab: 'truss-stress',
+    src: cite('trusses'),
+    kind: 'conceptual',
+    topics: ['trusses'],
+    variety: ['position'],
+    level: 2,
+    vars: {
+      bar: choice(['BF', 'the diagonal BF'], ['EF', 'the top chord EF'], ['BC', 'the bottom chord BC']),
+      W: range(20, 90, 2, 'kN', KN),
+    },
+    text: (T) => String.raw`The lab's Pratt truss is pinned at A and rests on a roller at D. B and C are the bottom joints between them, E is above B and F is above C. A load of $${T.W}$ kN rolls along the bottom chord, from joint B to joint C. What happens to the force in ${T.bar}?`,
+    parts: [
+      mc('force', [
+        ['pulled', 'It is in tension all the way.', ($) => ($.bar === 'BC' ? 'The truss sags, so its bottom chord is stretched wherever the load stands.' : $.bar === 'EF' ? 'A sagging truss shortens along its top.' : 'Try the load at C. Then the left part has only the reaction at A pushing up.')],
+        ['pressed', 'It is in compression all the way.', ($) => ($.bar === 'EF' ? 'The truss sags, so its top chord is squeezed wherever the load stands.' : $.bar === 'BC' ? 'A sagging truss stretches along its bottom.' : 'Try the load at B. Then it pushes the left part down harder than the reaction lifts it.')],
+        ['both', 'It changes from one to the other.', ($) => ($.bar === 'BF' ? 'At B the load pushes the left part down, and BF pulls up on it. At C the reaction at A lifts the left part, and BF presses it down.' : 'The chords balance the moment, and a load between the supports always bends the truss the same way.')],
+      ], ($) => ({ BF: 'both', EF: 'pressed', BC: 'pulled' }[$.bar]), { label: 'force' }),
+    ],
+    hints: [
+      'Cut through BC, BF and EF and keep the left part. Which of the three can balance a vertical force, and which balance a moment?',
+      'Compare two places for the load: at B, on the part you kept, and at C, off it.',
+    ],
+    steps: ($) => [
+      {
+        BF: 'Only the diagonal can balance a vertical force on the left part. With the load at B, the load pushes that part down harder than the reaction lifts it, so BF pulls up. With the load at C, only the reaction acts on it, so BF presses down.',
+        EF: 'Take moments about B for the left part. The reaction at A turns it one way for every place of the load, so EF always pushes back.',
+        BC: 'Take moments about F for the left part. The truss sags for every place of the load, so BC always pulls.',
+      }[$.bar],
+    ],
+    second: ($) => {
+      const f = (x) => memberTable({ W: $.W, x, Ac: 1, Aw: 1 }).rows.find((r) => r.name === $.bar).F;
+      const [b, c] = [f(2), f(4)];
+      return { force: b * c < 0 ? 'both' : b > 0 ? 'pulled' : 'pressed' };
+    },
+    sim: {
+      scenario: 'even',
+      setup(s, $) {
+        Object.assign(s, { W: $.W, x: 2, pick: $.bar });
+      },
+      read: (c, s, $) => {
+        const end = memberTable({ ...s, x: 4 }).rows.find((r) => r.name === $.bar).F;
+        return { force: c.forces[$.bar] * end < 0 ? 'both' : end > 0 ? 'pulled' : 'pressed' };
+      },
+    },
+    cases: [
+      kase(cite('trusses'), { bar: 'BF', W: 60 }, { force: 'both' }),
+      kase(cite('trusses'), { bar: 'EF', W: 60 }, { force: 'pressed' }),
+      kase(cite('trusses'), { bar: 'BC', W: 60 }, { force: 'pulled' }),
+    ],
+  }),
+
+  problem({
+    id: 'u1.1.best-scarf',
+    title: 'The best angle for a glued joint',
+    exam: 'u1',
+    ch: '1',
+    lab: 'cut',
+    src: cite('inclined-plane'),
+    topics: ['inclined-plane', 'factor-of-safety'],
+    variety: ['goal'],
+    level: 3,
+    vars: {
+      A: range(200, 1000, 50, 'mm²', MM2),
+      sa: range(6, 14, 0.5, 'MPa', MPA),
+      ta: range(3, 9, 0.5, 'MPa', MPA),
+    },
+    derive: ($) => ({ th: (Math.atan2($.ta, $.sa) * 180) / Math.PI }),
+    valid: ($) => $.ta < 0.85 * $.sa && $.ta > 0.35 * $.sa,
+    text: (T) => String.raw`A bar of area $${T.A}\ \mathrm{mm^2}$ is glued on a slanted cut and pulled. The glue allows $${T.sa}$ MPa in tension and $${T.ta}$ MPa in shear. The cut is to be less than $45^\circ$ from square. Find the angle at which both limits are reached together, and the load the joint then carries.`,
+    parts: [
+      num('th', ($) => $.th, '°', {
+        label: 'angle of the cut',
+        traps: [
+          [($) => 90 - $.th, 'The ratio is upside down. The part of the load along the cut grows with the angle.'],
+          [($) => (Math.asin($.ta / $.sa) * 180) / Math.PI, 'Divide the two stresses: sin θ over cos θ is tan θ, not sin θ.'],
+        ],
+      }),
+      num('P', ($) => $.sa * $.A * (1 + ($.ta / $.sa) ** 2), 'kN', {
+        scale: KN,
+        label: 'load',
+        traps: [
+          [($) => $.sa * $.A, 'That is what a square joint carries. The slanted face is larger.'],
+          [($) => $.sa * $.A * Math.sqrt(1 + ($.ta / $.sa) ** 2), 'The angle counts twice: the face grows and the part across it shrinks.'],
+        ],
+      }),
+    ],
+    hints: [
+      String.raw`On the cut $\sigma = (P/A)\cos^2\theta$ and $\tau = (P/A)\sin\theta\cos\theta$. Look at their ratio.`,
+      String.raw`The load cancels from $\tau/\sigma$. Set that ratio to the ratio of the two allowables.`,
+    ],
+    steps: ($, sig) => [
+      String.raw`$\tau/\sigma = \tan\theta$, and both limits together need $\tan\theta = ${sig($.ta / MPA)}/${sig($.sa / MPA)}$, so $\theta = ${sig($.th)}^\circ$.`,
+      String.raw`$P = \sigma_a A/\cos^2\theta = ${sig(($.sa * $.A) / KN)}/\cos^2 ${sig($.th)}^\circ = ${sig(($.sa * $.A * (1 + ($.ta / $.sa) ** 2)) / KN)}$ kN.`,
+      String.raw`A square joint carries $\sigma_a A = ${sig(($.sa * $.A) / KN)}$ kN, so the slant is worth ${sig(100 * ($.ta / $.sa) ** 2)}% more.`,
+    ],
+    // Search from 0° to 45° for the angle that carries the most.
+    second: ($) => {
+      let [lo, hi] = [0, 45];
+      for (let i = 0; i < 200; i++) {
+        const m = (lo + hi) / 2;
+        const s = scarfLimits($.A, m, $.sa, $.ta);
+        if (s.Psig < s.Ptau) lo = m;
+        else hi = m;
+      }
+      return { th: lo, P: scarfLimits($.A, lo, $.sa, $.ta).P / KN };
+    },
+    sim: {
+      scenario: 'glue',
+      setup(s, $) {
+        Object.assign(s, { A: $.A, sa: $.sa, ta: $.ta, theta: 0, asks: 'P' });
+      },
+      read: (c) => ({ th: c.meet, P: c.Pmeet }),
+    },
+    cases: [kase(cite('inclined-plane'), { A: 400, sa: 8, ta: 5 }, { th: 32.005383208083494, P: 4.45 })],
+  }),
+
+  problem({
+    id: 'u1.1.clamp',
+    title: 'Inside a C-clamp',
+    exam: 'u1',
+    ch: '1',
+    lab: null,
+    src: cite('internal-loads'),
+    topics: ['internal-loads'],
+    variety: ['configuration'],
+    level: 2,
+    vars: {
+      F: range(0.5, 6, 0.25, 'kN', KN),
+      e: range(40, 160, 5, 'mm', MM),
+      ask: choice(['back', 'the straight back of the frame, on a cut square to it'], ['arm', 'the upper arm, on a cut square to it']),
+      a: range(0.3, 0.7, 0.1, ''),
+    },
+    valid: ($) => Math.abs($.a - 0.5) > 0.05,
+    text: (T, $, sig) => ($.ask === 'back'
+      ? String.raw`A C-clamp squeezes a part with $${T.F}$ kN. The screw's line is $${T.e}$ mm from the middle of the frame's straight back, and parallel to it. Find the sizes of the normal force, the shear force and the bending moment on a square cut through the back.`
+      : String.raw`A C-clamp squeezes a part with $${T.F}$ kN. The screw's line is $${T.e}$ mm from the middle of the frame's straight back. The upper arm is square to the screw. Find the sizes of the normal force, the shear force and the bending moment on a square cut through that arm, $${sig(($.a * $.e) / MM)}$ mm from the screw's line.`),
+    parts: [
+      num('N', ($) => ($.ask === 'back' ? $.F : 0), 'kN', {
+        scale: KN,
+        label: 'normal force',
+        traps: [[($) => ($.ask === 'back' ? 0 : $.F), 'Look at which way the cut faces. The normal force stands square to the cut.']],
+      }),
+      num('V', ($) => ($.ask === 'back' ? 0 : $.F), 'kN', {
+        scale: KN,
+        label: 'shear force',
+        traps: [[($) => ($.ask === 'back' ? $.F : 0), 'Look at which way the cut faces. The shear force lies along the cut.']],
+      }),
+      num('M', ($) => $.F * ($.ask === 'back' ? $.e : $.a * $.e), 'N·m', {
+        label: 'bending moment',
+        traps: [[($) => $.F * ($.ask === 'back' ? 0 : $.e), 'The arm of the moment runs from the screw\'s line to the cut, not to the back.']],
+      }),
+    ],
+    hints: [
+      'Keep the piece between the cut and the screw. The part pushes back on the screw with the clamping force, and that is the only load on it.',
+      'One force on the piece needs an equal and opposite one on the cut, and a moment to stop the pair from turning it.',
+    ],
+    steps: ($, sig) => {
+      const arm = $.ask === 'back' ? $.e : $.a * $.e;
+      return [
+        `The part pushes the screw's end with ${sig($.F / KN)} kN. The cut must supply the same force the other way.`,
+        $.ask === 'back' ? `The back runs along that force, so on its cut the force is normal: $N = ${sig($.F / KN)}$ kN and $V = 0$. The back is in tension.` : `The arm is square to that force, so on its cut the force is shear: $V = ${sig($.F / KN)}$ kN and $N = 0$.`,
+        String.raw`$M = F$ times the distance to the cut $= ${sig($.F)} \times ${sig(arm)} = ${sig($.F * arm)}$ N·m.`,
+      ];
+    },
+    // The other piece: the lower arm and the anvil, with its own force the other way.
+    second: ($) => {
+      const cut = $.ask === 'back' ? [0, 0] : [(1 - $.a) * $.e, 1];
+      const n = $.ask === 'back' ? [0, 1] : [1, 0];
+      const R = [0, $.F];
+      const M = Math.abs(($.e - cut[0]) * R[1]);
+      return { N: Math.abs(R[0] * n[0] + R[1] * n[1]) / KN, V: Math.abs(R[0] * n[1] - R[1] * n[0]) / KN, M };
+    },
+    cases: [
+      kase(cite('internal-loads'), { F: 2, e: 100, ask: 'back', a: 0.4 }, { N: 2, V: 0, M: 200 }),
+      kase(cite('internal-loads'), { F: 2, e: 100, ask: 'arm', a: 0.4 }, { N: 0, V: 2, M: 80 }),
+    ],
+  }),
+
+  problem({
+    id: 'u1.1.punch',
+    title: 'Punching a hole',
+    exam: 'u1',
+    ch: '1',
+    lab: null,
+    src: cite('shear-stress'),
+    topics: ['shear-stress', 'normal-stress'],
+    variety: ['configuration'],
+    level: 2,
+    vars: {
+      d: range(10, 40, 1, 'mm', MM),
+      t: range(3, 12, 1, 'mm', MM),
+      ts: range(240, 400, 20, 'MPa', MPA),
+    },
+    valid: ($) => $.t <= 0.6 * $.d && $.t >= 0.12 * $.d && Math.abs((4 * $.t) / $.d - 1) > 0.1,
+    text: (T) => String.raw`A press punches a round hole of diameter $${T.d}$ mm in a steel plate $${T.t}$ mm thick. The steel shears through at $${T.ts}$ MPa. Find the force the press needs, and the average compressive stress in the punch.`,
+    parts: [
+      num('F', ($) => $.ts * Math.PI * $.d * $.t, 'kN', {
+        scale: KN,
+        label: 'force',
+        traps: [
+          [($) => $.ts * circleArea($.d), 'That is the area of the hole. The metal shears around the rim of the slug.'],
+          [($) => $.ts * $.d * $.t, 'That is a flat rectangle. The sheared face wraps all the way round.'],
+        ],
+      }),
+      num('s', ($) => (4 * $.ts * $.t) / $.d, 'MPa', {
+        scale: MPA,
+        label: 'stress in the punch',
+        traps: [
+          [($) => $.ts, 'The punch and the slug share a force, not an area.'],
+          [($) => ($.ts * $.t) / $.d, 'The 4 in the area of a circle was dropped.'],
+        ],
+      }),
+    ],
+    hints: [
+      'Picture the slug that comes out. Which of its faces was torn from the plate?',
+      'The torn face is a short cylinder, once round the hole and as tall as the plate. The punch carries the same force on its round end.',
+    ],
+    steps: ($, sig) => {
+      const area = Math.PI * $.d * $.t;
+      return [
+        String.raw`The torn face: $\pi d\,t = \pi(${sig($.d / MM)})(${sig($.t / MM)}) = ${sig(area / MM2)}\ \mathrm{mm^2}$.`,
+        String.raw`$F = ${sig($.ts / MPA)} \times ${sig(area / MM2)} = ${sig(($.ts * area) / KN)}$ kN.`,
+        String.raw`The punch's end is $\pi d^2/4 = ${sig(circleArea($.d) / MM2)}\ \mathrm{mm^2}$, so its stress is $${sig(($.ts * area) / circleArea($.d) / MPA)}$ MPa.`,
+      ];
+    },
+    // The rim cut into 720 small strips.
+    second: ($) => {
+      const n = 720;
+      let F = 0;
+      for (let i = 0; i < n; i++) F += $.ts * $.t * (($.d / 2) * ((2 * Math.PI) / n));
+      return { F: F / KN, s: F / ((Math.PI * $.d ** 2) / 4) / MPA };
+    },
+    cases: [kase(cite('shear-stress'), { d: 20, t: 8, ts: 300 }, { F: 150.79644737231007, s: 480 })],
+  }),
+
+  problem({
+    id: 'u1.1.bolts',
+    title: 'How many bolts?',
+    exam: 'u1',
+    ch: '1',
+    lab: 'pins',
+    src: cite('bearing'),
+    topics: ['shear-stress', 'bearing', 'factor-of-safety'],
+    variety: ['goal'],
+    level: 3,
+    vars: {
+      P: range(60, 400, 10, 'kN', KN),
+      d: choice([12e-3, '12'], [16e-3, '16'], [20e-3, '20']),
+      t: range(6, 16, 1, 'mm', MM),
+      planes: choice([1, 'laps one other plate'], [2, 'sits between two other plates, each as thick as it is']),
+      ta: range(80, 140, 10, 'MPa', MPA),
+      ba: range(180, 300, 20, 'MPa', MPA),
+    },
+    derive: ($) => {
+      const shear = $.planes * $.ta * circleArea($.d);
+      const bear = $.ba * $.d * $.t;
+      const one = Math.min(shear, bear);
+      return { shear, bear, one, n: Math.ceil($.P / one - 1e-9) };
+    },
+    valid: ($) => $.n >= 2 && $.n <= 10 && Math.abs($.shear / $.bear - 1) > 0.08 && $.P / $.one > $.n - 0.95 && $.P / $.one < $.n - 0.05 && Math.ceil($.P / Math.max($.shear, $.bear)) !== $.n,
+    text: (T) => String.raw`A steel bar $${T.t}$ mm thick carries $${T.P}$ kN. It ${T.planes}, and is held by bolts of diameter $${T.d}$ mm. The bolts may carry $${T.ta}$ MPa in shear, and the plates $${T.ba}$ MPa in bearing. The bolts share the load equally. Find what one bolt may carry, and how many bolts the joint needs.`,
+    parts: [
+      num('one', ($) => $.one, 'kN', {
+        scale: KN,
+        label: 'load on one bolt',
+        traps: [
+          [($) => Math.max($.shear, $.bear), 'That is the larger of the two limits. The joint fails at the smaller.'],
+          [($) => $.shear + $.bear, 'Shear and bearing do not add. The same load has to pass both.'],
+        ],
+      }),
+      num('n', ($) => $.n, '', {
+        label: 'number of bolts',
+        tol: 0.001,
+        traps: [
+          [($) => $.n - 1, 'That many bolts carry a little less than the load. Round up.'],
+        ],
+      }),
+    ],
+    hints: [
+      'Find what one bolt can carry in shear, counting its planes, and what the bar can press on it.',
+      'The smaller of the two is what one bolt may carry. Divide the load by it and round up to a whole bolt.',
+    ],
+    steps: ($, sig) => [
+      String.raw`Shear, on ${$.planes === 2 ? 'two planes' : 'one plane'}: $${$.planes === 2 ? '2 \\times ' : ''}${sig($.ta / MPA)} \times ${sig(circleArea($.d) / MM2)}\ \mathrm{mm^2} = ${sig($.shear / KN)}$ kN.`,
+      String.raw`Bearing on the bar: $${sig($.ba / MPA)} \times ${sig($.d / MM)} \times ${sig($.t / MM)} = ${sig($.bear / KN)}$ kN.`,
+      String.raw`One bolt may carry $${sig($.one / KN)}$ kN. $${sig($.P / KN)}/${sig($.one / KN)} = ${sig($.P / $.one)}$, so the joint needs ${$.n} bolts.`,
+    ],
+    // Add bolts one at a time until neither stress is over its allowable.
+    second: ($) => {
+      let n = 1;
+      while (pinShear($.P / n, $.d, $.planes) > $.ta || bearing($.P / n, $.d, $.t) > $.ba) n++;
+      return { one: largest((P) => pinShear(P, $.d, $.planes) <= $.ta && bearing(P, $.d, $.t) <= $.ba, 0, 1e7) / KN, n };
+    },
+    sim: {
+      scenario: 'double',
+      setup(s, $) {
+        // One bolt, with an equal share of the load.
+        Object.assign(s, { d: $.d, tb: $.t, tc: $.t, planes: $.planes, tauAllow: $.ta, bearAllow: $.ba, P: $.P / $.n, asks: 'P' });
+        return 'The lab shows one bolt of the joint.';
+      },
+      read: (c) => ({ one: c.Pallow }),
+    },
+    cases: [kase(cite('bearing'), { P: 90, d: 16e-3, t: 8, planes: 1, ta: 100, ba: 200 }, { one: 20.106192982974676, n: 5 })],
   }),
 
 ];

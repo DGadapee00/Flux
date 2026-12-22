@@ -2,11 +2,16 @@ import '@flux/shells/engineering/styles/main.css';
 import '@flux/shells/engineering/styles/practice.css';
 import '@flux/shells/engineering/styles/stage.css';
 import '@flux/shells/styles/notes.css';
+import '@flux/shells/styles/scene.css';
 import { openNotesFromRoute } from '@flux/shells/notes.js';
 import 'katex/dist/katex.min.css';
 import './styles.css';
 import { mountTrackBar } from '@flux/core';
+import { createScene } from '@flux/core/scene3d/createScene.js';
+import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import { createStage } from '@flux/shells/engineering/stage.js';
+import { createSceneHost } from '@flux/shells/scene/host.js';
+import { openAt } from '@flux/shells/scene/run.js';
 import { examById, examForLab } from './data/catalog.js';
 import { neighborExam, parseHash, problemQuery, writeHash } from './engine/router.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
@@ -18,14 +23,22 @@ import { createPractice } from './ui/problems.js';
 
 mountTrackBar(document.getElementById('brand'));
 
-/** The labs are plot2d: the stage hides this canvas and draws on its own. */
+/**
+ * Every lab here is a scene (src/scene/) and draws on the three.js canvas. The shell's stage also takes a flat
+ * lab, which hides that canvas and draws on the stage's own.
+ */
 const canvas = document.getElementById('c');
+const { renderer, scene, camera, controls, labels, grid } = createScene(canvas);
+grid.group.visible = false;
+camera.layers.enable(ANSWER_LAYER);
+const ctx = { scene, camera, controls, grid, renderer };
 const stage = createStage(canvas);
 
 const app = {
   examId: 'u1',
-  labId: 'phase',
+  labId: 'cut',
   lab: null,
+  handles: {},
   slices: {},
   gen: 0,
   dirty: true,
@@ -52,6 +65,62 @@ function publicState() {
   return s;
 }
 
+let practiceBlind = false;
+let workFirst = false;
+const blind = () => practiceBlind || workFirst;
+const host = createSceneHost({
+  canvas,
+  camera,
+  controls,
+  viewBar: document.getElementById('views'),
+  current: () => ({ lab: app.lab, handle: app.handles[app.labId], s: slice() }),
+  blind,
+  touched: () => practice?.noteEdit(),
+  setScenario: (id) => setScenario(id),
+});
+const { rig, grab, still } = host;
+
+const workBtn = document.getElementById('btn-work-first');
+function applyBlind() {
+  if (blind()) camera.layers.disable(ANSWER_LAYER);
+  else camera.layers.enable(ANSWER_LAYER);
+  document.body.classList.toggle('work-first', workFirst);
+  workBtn.setAttribute('aria-pressed', String(workFirst));
+  workBtn.textContent = workFirst ? 'Reveal answers' : 'Work it first';
+  app.dirty = true;
+}
+function toggleWorkFirst() {
+  if (!app.lab?.scene) return;
+  workFirst = !workFirst;
+  applyBlind();
+}
+workBtn.addEventListener('click', toggleWorkFirst);
+
+/** The clock of a scene lab. A flat lab may keep a quantity of its own under the same name. */
+const clockOf = (s, lab = app.lab) => (lab?.scene ? s.run : null);
+
+/** Pause or play. At the end of a scene's run, Play starts it again. A flat lab's play wraps by itself. */
+function toggleRun() {
+  const s = slice();
+  if (!clockOf(s)) {
+    if (s.anim) s.anim.playing = !s.anim.playing;
+    app.dirty = true;
+    return;
+  }
+  s.run.playing = !s.run.playing;
+  if (s.run.playing) app.lab.replay?.(s);
+  s.run.stopAt = null;
+  app.dirty = true;
+}
+/** A worked example or a prediction runs up to its state and stops there. */
+function showState() {
+  const s = slice();
+  if (!clockOf(s)) return;
+  app.lab.pace?.(s);
+  openAt(s, { still: still.matches });
+  app.lab.seek?.(s);
+}
+
 const sheetBtn = document.getElementById('btn-sheet');
 sheetBtn?.addEventListener('click', () => {
   const on = document.body.classList.toggle('sheet-explain');
@@ -65,6 +134,8 @@ function setScenario(id) {
   if (!lab) return;
   practice?.noteEdit();
   lab.applyScenario?.(id, slice());
+  if (lab.scene) host.start(lab, slice());
+  if (lab.scene && !rig.view) rig.go();
   bump();
 }
 
@@ -84,12 +155,18 @@ async function setExam(examId, preferredLab) {
   await loadExamLabs(exam.labs);
   const id = preferredLab && exam.labs.includes(preferredLab) ? preferredLab : exam.labs[0];
   if (id) return setLab(id);
+  leaveLab();
   app.lab = null;
   app.labId = null;
+  host.enter(null);
   hud.mount(null, exam, { examId: exam.id });
   practice?.onMount({ byProblem: loadingProblem });
   writeHash(exam.id, '', { replace: booting, query: app.query });
   app.dirty = true;
+}
+
+function leaveLab() {
+  if (app.lab?.scene) app.lab.exit(ctx, app.handles[app.labId], slice());
 }
 
 async function setLab(labId) {
@@ -100,6 +177,10 @@ async function setLab(labId) {
   await loadExamLabs(exam.labs);
   const lab = await loadLab(labId);
   if (!lab || my !== app.gen) return;
+  leaveLab();
+  // Work it first belongs to the lab it was pressed in.
+  workFirst = false;
+  applyBlind();
   app.examId = lab.exam || exam.id;
   app.labId = labId;
   app.lab = lab;
@@ -107,10 +188,25 @@ async function setLab(labId) {
     const s = lab.defaultState();
     const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
     if (list[0]) lab.applyScenario?.(list[0].id, s);
+    if (lab.scene) host.start(lab, s);
     app.slices[labId] = s;
   }
   slice().lab = labId;
+  grab.drop();
+  host.enter(lab);
+  // The scene and its vessel come first on the page, so there the predictions start folded.
+  document.getElementById('predict-fold').open = !lab.scene;
+  canvas.hidden = !lab.scene;
+  stage.plot.hidden = !!lab.scene;
+  if (lab.scene) {
+    app.handles[labId] ||= lab.init(ctx);
+    lab.enter(ctx, app.handles[labId], slice());
+  }
   hud.mount(lab, examById(app.examId), slice());
+  if (lab.scene) {
+    host.fillChips(lab);
+    host.syncViews(lab, slice());
+  }
   practice?.onMount({ byProblem: loadingProblem });
   writeHash(app.examId, labId, { replace: booting, query: app.query });
   app.dirty = true;
@@ -130,6 +226,10 @@ async function openProblemInApp(inst, { push = true, query = true } = {}) {
     let note = '';
     if (tpl.lab && app.lab?.id === tpl.lab) {
       note = applyProblem(app.lab, slice(), inst);
+      if (clockOf(slice())) {
+        app.lab.pace?.(slice());
+        Object.assign(slice().run, { playing: false, touched: true });
+      }
       bump();
     }
     writeHash(app.examId, app.labId, { replace: !push, query: app.query });
@@ -145,20 +245,21 @@ const hud = createHUD({
   setScenario,
   setLabIndex,
   shiftExam,
-  resetCamera: () => {},
+  resetCamera: () => app.lab?.scene && rig.go(),
   toggleShow(key) {
     const s = slice();
-    s.show = { ...(s.show || {}), [key]: !s.show?.[key] };
+    s.show = { ...(s.show || {}), [key]: clockOf(s) ? s.show?.[key] === false : !s.show?.[key] };
     bump(false);
   },
-  // Space plays or pauses a lab that moves (labs/motion.js keeps the clock in the state).
-  toggleSweep() {
-    const s = slice();
-    if (!s.anim) return;
-    s.anim.playing = !s.anim.playing;
-    bump(false);
+  toggleSweep: toggleRun,
+  handleKey(e) {
+    if (!app.lab) return;
+    if (e.key === 'w' || e.key === 'W') toggleWorkFirst();
+    if (e.key === ' ' && (clockOf(slice()) || slice().anim) && !/BUTTON|INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
+      e.preventDefault();
+      toggleRun();
+    }
   },
-  handleKey: () => {},
   togglePractice: () => practice.toggle(),
   escape: () => practice.escape(),
   bump,
@@ -167,7 +268,10 @@ const hud = createHUD({
   deleteSelected: () => {},
   setChargeQ: () => {},
   setCoord: () => bump(),
-  fitView: () => bump(false),
+  fitView() {
+    showState();
+    bump(false);
+  },
   selectCharge: () => {},
   examId: () => app.examId,
   explore: (labId) => setLab(labId),
@@ -181,6 +285,9 @@ const hud = createHUD({
     return go.then(() => {
       if (!app.lab || app.lab.id !== ex.lab) return;
       applyExample(app.lab, slice(), ex);
+      showState();
+      if (clockOf(slice())) slice().run.touched = true;
+      if (app.lab.scene && !rig.view) rig.go();
       bump(false);
     });
   },
@@ -196,13 +303,16 @@ practice = createPractice({
     app.query = '';
     writeHash(app.examId, app.labId, { replace: !push });
   },
-  setSceneBlind: () => {},
+  setSceneBlind(on) {
+    practiceBlind = on;
+    applyBlind();
+  },
   labId: () => app.labId,
   examId: () => app.examId,
   setExam: (id) => setExam(id),
   slice,
   computed,
-  labelLayer: document.getElementById('label-layer'),
+  labelLayer: labels.domElement,
 });
 
 function followUrl() {
@@ -220,8 +330,9 @@ window.addEventListener('popstate', followUrl);
 function recompute() {
   const lab = app.lab;
   if (!lab) return;
+  ctx.handle = app.handles[app.labId];
   for (const key of Object.keys(computed)) delete computed[key];
-  lab.recompute(slice(), computed);
+  lab.recompute(slice(), computed, ctx);
   computed.coach = lab.coach(slice(), computed);
 }
 
@@ -244,18 +355,49 @@ function layoutChanged(now) {
 }
 
 function draw() {
-  const lab = app.lab;
-  if (!lab) return;
-  stage.show(lab, slice());
+  if (app.lab) stage.show(app.lab, slice());
+}
+
+/** One frame of a scene lab. The panels typeset maths, so they follow the motion a dozen times a second. */
+let hudWait = 0;
+function sceneFrame(lab, s, dt) {
+  ctx.dt = dt;
+  host.syncViews(lab, s);
+  if (grab.held) app.dirty = true;
+  if (!blind() && lab.tick(dt, s, computed, ctx) && (hudWait -= dt) <= 0) app.dirty = true;
+  rig.step(dt);
+  host.place();
+  recompute();
+  // A problem not solved yet shows the start, never the state it asks about.
+  ctx.blind = blind();
+  ctx.t = ctx.blind ? s.t0 || 0 : s.t;
+  ctx.free = rig.free;
+  camera.updateMatrixWorld();
+  const avoid = lab.syncViews(s, computed, ctx) || [];
+  ctx.handle.stage.settleTags(camera, rig.free, avoid);
+  if (app.dirty || s.dirty) {
+    hudWait = 0.08;
+    hud.update(publicState(), computed, lab);
+    host.syncChips(s);
+    practice.afterUpdate();
+    app.dirty = false;
+    s.dirty = false;
+  }
+  practice.frame();
+  renderer.render(scene, camera);
+  labels.render(scene, camera);
 }
 
 let lastFrame = 0;
 function frame(now = 0) {
   const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 0;
   lastFrame = now;
-  const lab = app.lab;
-  const s = lab ? slice() : null;
-  if (lab?.tick && s?.anim && dt > 0 && lab.tick(dt, s, computed)) app.dirty = true;
+  if (app.lab?.scene) {
+    sceneFrame(app.lab, slice(), dt);
+    requestAnimationFrame(frame);
+    return;
+  }
+  if (typeof app.lab?.tick === 'function' && slice().anim && dt > 0 && app.lab.tick(dt, slice(), computed)) app.dirty = true;
   const relayout = layoutChanged(now);
   if (app.dirty) {
     recompute();
@@ -273,6 +415,7 @@ window.addEventListener('resize', () => {
 });
 
 window.__flux = {
+  camera,
   get state() {
     return publicState();
   },
@@ -280,6 +423,7 @@ window.__flux = {
   app,
   practice,
   stage,
+  rig,
   courseId: course.id,
 };
 

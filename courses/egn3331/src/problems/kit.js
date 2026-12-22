@@ -47,6 +47,18 @@ export const sym = (id, expr, vars, get, o = {}) => ({
   label: o.label ?? null,
 });
 
+/** The solution of a concept question opens with the right option. Its steps then say why. */
+export function answerFirst(tpl) {
+  if (tpl.kind !== 'conceptual' || !tpl.parts.every((q) => q.kind === 'choice' && !q.multi)) return tpl;
+  const read = (x, ...args) => (typeof x === 'function' ? x(...args) : x);
+  const steps = ($, sig, T) => {
+    const names = tpl.parts.map((q) => read(read(q.options, $).find((o) => o.value === read(q.correct, $)).label, T, $).replace(/\.$/, ''));
+    const first = names.length === 1 ? `The answer: ${names[0]}.` : `The answers: ${names.map((n, i) => `${tpl.parts[i].label}, ${n}`).join('; ')}.`;
+    return [first, ...tpl.steps($, sig, T)];
+  };
+  return { ...tpl, steps };
+}
+
 /** "A 80 kg" reads "an 80 kg". A number takes "an" before 8, 11 and 18, in text or in `$…$`. */
 export const articles = (s) => s.replace(/\b([Aa]) (?=\$?(?:8|1[18](?!\d)))/g, '$1n ');
 

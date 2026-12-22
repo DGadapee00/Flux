@@ -51,9 +51,22 @@ export const PREDICTIONS = {
   ],
   'truss-stress': [
     {
+      id: 'ts-cross',
+      scenario: 'at-b',
+      ask: 'The load hangs at joint B, and the diagonal BF is pulled. Move the load to joint C.',
+      apply(s) { s.x = 4; },
+      watch: [
+        watch('size', 'the size of the stress in BF', (c) => Math.abs(c.diagonal)),
+        watch('pressed', 'is BF now pressed instead of pulled?', (c) => c.diagonal < 0, { mode: 'bool' }),
+      ],
+      mode: 'dir',
+      expect: { size: 'same', pressed: true },
+      why: 'BF is the only bar of the middle panel that can carry a vertical force. With the load at B, A holds up 40 kN and the load pushes down 60 kN, so BF pulls up 20 kN. With the load at C, A holds up 20 kN and nothing pushes back, so BF presses down 20 kN.',
+    },
+    {
       id: 'ts-web',
       scenario: 'even',
-      ask: 'Every member has 400 mm². Thin the web (the verticals and the diagonal) to 300 mm².',
+      ask: 'The load stands still between B and C, and every bar has 400 mm². Thin the web (the verticals and the diagonal) to 300 mm².',
       apply(s) { s.Aw = 300e-6; },
       watch: [
         watch('Fmax', 'the largest member force', (c) => c.Fmax),
@@ -80,6 +93,19 @@ export const PREDICTIONS = {
   ],
   pins: [
     {
+      id: 'sh-proof',
+      scenario: 'wll',
+      ask: 'This is a 1/2 in shackle at its working load, 4400 lbf. Raise the load to the proof load, twice that.',
+      apply(s) { s.P *= 2; },
+      watch: [
+        watch('tau', 'the shear stress in the pin', (c) => c.tau),
+        watch('planes', 'the number of cuts across the pin', (c) => c.planes),
+      ],
+      mode: 'factor',
+      expect: { tau: 2, planes: 1 },
+      why: 'The pin and the number of cuts stay as they were, so the stress follows the load: 7.06 ksi becomes 14.12 ksi.',
+    },
+    {
       id: 'pin-double',
       scenario: 'single',
       ask: 'Replace the lap joint with a clevis, so the pin is cut on two planes.',
@@ -100,7 +126,7 @@ export const PREDICTIONS = {
       id: 'pin-thin',
       scenario: 'double',
       ask: 'Keep the clevis, but make the bar 5 mm thick instead of 12 mm.',
-      apply(s) { s.t = 5e-3; },
+      apply(s) { s.tb = 5e-3; },
       watch: [
         watch('bearingGoverns', 'does bearing now govern?', (c) => c.bearingGoverns, { mode: 'bool' }),
         watch('FS', 'the factor of safety', (c) => c.FS),
@@ -108,44 +134,6 @@ export const PREDICTIONS = {
       mode: 'dir',
       expect: { bearingGoverns: true, FS: 'smaller' },
       why: 'The pin\'s shear does not change: 44.2 MPa, 0.44 of its allowable. The bar\'s bearing stress rises to $10\\ \\mathrm{kN}/(12 \\times 5\\ \\mathrm{mm^2}) = 167$ MPa, 0.83 of its allowable. The factor of safety falls from 2.26 to 1.20.',
-    },
-  ],
-  shackle: [
-    {
-      id: 'sh-proof',
-      scenario: 'wll',
-      ask: 'Raise the load from the working load to the proof load, twice that.',
-      apply(s) { s.P = 8800; },
-      watch: [
-        watch('tau', 'the shear stress in the pin', (c) => c.tau),
-        watch('planes', 'the number of shear planes', (c) => c.planes),
-      ],
-      mode: 'factor',
-      expect: { tau: 2, planes: 1 },
-      why: 'Average shear follows the load. 7.06 ksi at 4400 lbf becomes 14.12 ksi at 8800 lbf.',
-    },
-    {
-      id: 'sh-one',
-      scenario: 'wll',
-      ask: 'Count the pin on one shear plane instead of two.',
-      apply(s) { s.planes = 1; },
-      watch: [
-        watch('tau', 'the shear stress in the pin', (c) => c.tau),
-        watch('planes', 'the number of shear planes', (c) => c.planes),
-      ],
-      mode: 'factor',
-      expect: { tau: 2, planes: 0.5 },
-      why: 'One plane carries the whole 4400 lbf. The stress doubles, from 7.06 ksi to 14.12 ksi.',
-    },
-    {
-      id: 'sh-jaw',
-      scenario: 'wll',
-      ask: 'Open the jaw from 0.81 in to 1.25 in. Keep the pin and the load.',
-      apply(s) { s.jaw = 1.25; },
-      watch: [watch('tau', 'the shear stress in the pin', (c) => c.tau)],
-      mode: 'dir',
-      expect: { tau: 'same' },
-      why: 'The jaw opening is not in the shear formula. The pin area and the load are unchanged, so the stress stays 7.06 ksi.',
     },
   ],
   'tension-test': [

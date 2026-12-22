@@ -13,8 +13,8 @@ import { createWindow, roundTicks } from '@flux/shells/scene/window.js';
 import { WALK, axisTo, half, xAt } from '../scene/axis.js';
 import { createBowl } from '../scene/bowl.js';
 import { defineScene, term, total } from '../scene/lab.js';
-import { createLink, take } from '../scene/parts.js';
-import { createLines } from '../scene/bodies.js';
+import { createLink, take } from '@flux/shells/scene/parts.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
 import { fig } from '../ui/format.js';
 
 const { PI, abs, cos, max, min, round, sin } = Math;
