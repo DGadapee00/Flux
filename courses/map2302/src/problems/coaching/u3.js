@@ -119,7 +119,7 @@ export default {
   "u3.gibbs": {
     "hints": [
       "Check whether the function itself jumps.",
-      "Separate the width of a ringing region from its maximum height."
+      "The width of the ringing and its height are two questions."
     ]
   },
   "u3.series-operation": {
@@ -131,30 +131,30 @@ export default {
   "u3.step-vs-impulse": {
     "hints": [
       "Integrate the equation over a shrinking interval around the input change.",
-      "Compare a finite-height step’s area with an impulse’s finite area."
+      "What is the area under a step in a tiny time? And under an impulse?"
     ]
   },
   "u3.transfer-state": {
     "hints": [
-      "Write the derivative-transform rules before solving.",
-      "Check whether the initial-data terms vanish."
+      "Write out the transforms of x′ and x″.",
+      "Are the terms with x(0) and x′(0) zero?"
     ]
   },
   "u3.convolution-unit": {
     "hints": [
       "Use the convolution definition.",
-      "For δ apply the sampling rule; for 1 retain the full integral."
+      "For δ, use its sampling rule. For 1, the integral stays."
     ]
   },
   "u3.poles": {
     "hints": [
       "Apply cover-up at the pole.",
-      "A zero numerator at a simple pole cancels its residue."
+      "If the numerator is zero there, so is the coefficient."
     ]
   },
   "u3.periodic-resonance": {
     "hints": [
-      "Compare every nonzero forcing harmonic with the natural frequency.",
+      "Compare each frequency in the drive with the natural frequency.",
       "A resonant term has a growing time factor that free motion cannot remove."
     ]
   }

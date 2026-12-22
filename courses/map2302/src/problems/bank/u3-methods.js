@@ -16,7 +16,7 @@ const own=(v,want)=>kase('Flux check value: the closed form, checked by quadratu
 const laplace=(f,s,abscissa=0,breaks=[])=>{const end=60/(s-abscissa),cuts=[0,...breaks.filter(x=>x>0&&x<end),end];let sum=0;for(let i=1;i<cuts.length;i++)sum+=simpson(t=>Math.exp(-s*t)*f(t),cuts[i-1],cuts[i],1e-11);return sum;};
 const fact=n=>n<2?1:n*fact(n-1);
 export default [
- nc({id:'u3.t-rule',title:'Multiplying by t differentiates in s',topics:['laplace-rules'],level:2,
+ nc({id:'u3.t-rule',title:'Transform t times a sinusoid',topics:['laplace-rules'],level:2,
   vars:{b:range(1,3,1),s:range(1,3,1),kind:choice(['sin','t sin(bt)'],['cos','t cos(bt)'])},
   text:T=>`Use L{tf}=−F′(s) to find the transform of ${T.kind} with b=${T.b}, evaluated at s=${T.s}.`,
   parts:[part('F',$=>$.kind==='sin'?2*$.b*$.s/($.s**2+$.b**2)**2:($.s**2-$.b**2)/($.s**2+$.b**2)**2,'F(s)',[[ $=>$.kind==='sin'?$.b/($.s**2+$.b**2)/$.s:$.s/($.s**2+$.b**2)/$.s,'F(s)/s is the rule for integrating in t, not for multiplying by t.'],[$=>$.kind==='sin'?-2*$.b*$.s/($.s**2+$.b**2)**2:-($.s**2-$.b**2)/($.s**2+$.b**2)**2,'Sign: L{tf}=−F′(s), and F′ is negative here, so the answer is positive.']])],
@@ -28,7 +28,7 @@ export default [
    String.raw`At $s=${f(s)}$: $F=${f(kind==='sin'?2*b*s:s*s-b*b)}/${f(D)}=${f((kind==='sin'?2*b*s:s*s-b*b)/D)}$.`];},
   second:$=>({F:laplace(t=>t*($.kind==='sin'?Math.sin($.b*t):Math.cos($.b*t)),$.s)}),
   cases:[cs({b:2,s:1.5,kind:'sin'},{F:.1536})]}),
- nc({id:'u3.power-shift',title:'Powers of t with an exponential factor',topics:['laplace-rules'],level:2,
+ nc({id:'u3.power-shift',title:'Transform a power times an exponential',topics:['laplace-rules'],level:2,
   vars:{n:range(1,3,1),a:range(-2,-1,1),s:range(3,5,1),form:choice(['prod','tⁿe^(at)'],['shift','the s-shift of n!/s^(n+1)'])},
   text:(T,$)=>`Find the Laplace transform of ${['','t','t²','t³'][$.n]}e^(${lin([$.a,'t'])}) and evaluate it at s=${T.s}.`,
   parts:[part('F',$=>fact($.n)/($.s-$.a)**($.n+1),'F(s)',[[ $=>fact($.n)/$.s**($.n+1),'The exponential shifts s to s−a; the shift is missing.'],[$=>fact($.n)/($.s+$.a)**($.n+1),'Shift direction: e^(at) replaces s by s−a, not s+a.']])],

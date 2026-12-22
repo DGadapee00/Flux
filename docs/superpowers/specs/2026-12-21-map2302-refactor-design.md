@@ -1,6 +1,7 @@
 # MAP 2302 refactor: the solution is the scene
 
-Status: written for the owner's approval. Nothing here is built except the trial lab.
+Status: built. The owner approved it on 21 Dec 2026, and all four stages were done by 22 Dec 2026. The
+text below is the design as it was approved.
 
 ## Why
 

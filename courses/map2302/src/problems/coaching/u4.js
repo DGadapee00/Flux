@@ -67,14 +67,14 @@ export default {
   },
   "u4.pendulum-period": {
     "hints": [
-      "Use the conservative energy integral rather than the linearised equation.",
+      "Use the conservative energy integral rather than the linearized equation.",
       "Substitute sin(θ/2)=sin(A/2)sin φ to remove the turning-point singularity."
     ]
   },
   "u4.repeated-basis": {
     "hints": [
-      "Compute the nullspace of A−λI.",
-      "Distinguish algebraic root multiplicity from eigenspace dimension."
+      "Solve (A−λI)v=0.",
+      "A double root does not promise two eigenvectors."
     ]
   },
   "u4.trace-det": {
@@ -86,25 +86,25 @@ export default {
   "u4.zero-roots": {
     "hints": [
       "Compute I+tA when A²=0.",
-      "The zero matrix and a nonzero nilpotent matrix share eigenvalues but not flow."
+      "Two matrices can share their eigenvalues and still move points differently."
     ]
   },
   "u4.fundamental": {
     "hints": [
-      "Check the desired initial value of exp(At).",
-      "A constant right factor preserves the fundamental-matrix equation."
+      "What is e^(At) at t=0?",
+      "Differentiate Φ(t)C, with C a constant matrix."
     ]
   },
   "u4.chaos-scope": {
     "hints": [
-      "Count autonomous state dimensions, including a drive phase.",
-      "Separate “can occur” from “must occur”."
+      "Count the variables. A drive that depends on t adds one.",
+      "“Can” and “must” are different claims."
     ]
   },
   "u4.clock-model": {
     "hints": [
-      "Distinguish a beat from an oscillation.",
-      "A physical pendulum’s inertia and centre of mass determine its effective length."
+      "A beat is half of a full swing.",
+      "The model has all its mass at one point. A real pendulum does not."
     ]
   }
 };

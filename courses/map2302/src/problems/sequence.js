@@ -26,7 +26,7 @@ export const CHAPTERS = [
     ['Derive the formulas', ['u1.derive-euler']],
   ] },
   { ch: '1.3', title: 'Linear equations', stages: [
-    ['Recognise a linear equation', ['u1.classify', 'u1.linear-superposition']],
+    ['Recognize a linear equation', ['u1.classify', 'u1.linear-superposition']],
     ['The integrating factor', ['u1.affine', 'u1.variable-factor']],
     ['Application: dosing a tank', ['u1.mixing']],
     ['Derive the formulas', ['u1.derive-ramp']],

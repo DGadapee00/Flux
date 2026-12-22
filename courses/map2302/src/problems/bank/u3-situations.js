@@ -3,7 +3,7 @@
 import { rcConvolution } from '@flux/subjects/math/causal-response.js';
 import { integrate } from '@flux/subjects/math/ode.js';
 import { simpson } from '@flux/subjects/math/quadrature.js';
-import { problem, range, choice, kase, lin, num, par } from '../kit.js';
+import { problem, range, choice, kase, lin, num, par, an } from '../kit.js';
 import { citation } from '../../data/textbook.js';
 
 const { LN2, PI, abs, cos, exp, hypot, log, round, sin, sqrt, tanh } = Math;
@@ -155,7 +155,7 @@ export default [
       return { ...all, sizes, amp: sizes[($.hit - 1) / 2] };
     },
     valid: ($) => [1, 3, 5, 7].every((n) => n === $.hit || swing($, n) < 0.8 * $.amp),
-    text: (T, $) => `A ${T.m} kg machine stands on a mount with k=${$.k} N/m and c=${$.c} N s/m. A slide inside pushes it with +${T.F} N for half of each ${$.P} s cycle and −${T.F} N for the other half. Which harmonic of the push moves the machine most, and what is the amplitude of that motion in millimetres?`,
+    text: (T, $) => `${an(T.m, true)} kg machine stands on a mount with k=${$.k} N/m and c=${$.c} N s/m. A slide inside pushes it with +${T.F} N for half of each ${$.P} s cycle and −${T.F} N for the other half. Which harmonic of the push moves the machine most, and what is the amplitude of that motion in millimetres?`,
     parts: [
       pick('which', 'harmonic', [
         ['1', 'The first', 'It is the largest part of the push, but the mount magnifies a harmonic near its own frequency far more.'],

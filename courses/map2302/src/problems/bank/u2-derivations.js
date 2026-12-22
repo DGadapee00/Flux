@@ -127,7 +127,7 @@ export default [
       sym('Gm', 'w0^2/(2*p*sqrt(w0^2-p^2))', ['w0', 'p'], ($) => $.Gm, { label: String.raw`largest gain $G_{\max}$`, sample: { w0: [2, 3], p: [0.3, 1.2] }, traps: [['w0/(2*p)', 'That is the gain at ω=ω₀, slightly off the peak.'], ['1/(2*p*sqrt(w0^2-p^2))', 'Keep the factor ω₀² of the input.']] }),
       value('Gv', ($) => $.Gm, String.raw`$G_{\max}$ as a number`, [[($) => $.w0 / (2 * $.p), 'That is the gain at ω=ω₀. Put ω_r into G.'], [($) => $.w0 ** 2 / (4 * $.p ** 2 * ($.w0 ** 2 - $.p ** 2)), 'Take the square root of the sum of the squares.'], [($) => $.Gm / $.w0 ** 2, 'Keep the factor ω₀² of the input.']]),
     ],
-    hints: [String.raw`Replace the input by $\omega_0^2e^{i\omega t}$. The gain is the size of $\omega_0^2/(\omega_0^2-\omega^2+2ip\omega)$.`, String.raw`$G$ is largest where the expression under the root is smallest. Use $u=\omega^2$ and minimise a quadratic in $u$.`, String.raw`At the peak $\omega_0^2-\omega_r^2=2p^2$. Put this into the root.`],
+    hints: [String.raw`Replace the input by $\omega_0^2e^{i\omega t}$. The gain is the size of $\omega_0^2/(\omega_0^2-\omega^2+2ip\omega)$.`, String.raw`$G$ is largest where the expression under the root is smallest. Use $u=\omega^2$ and minimize a quadratic in $u$.`, String.raw`At the peak $\omega_0^2-\omega_r^2=2p^2$. Put this into the root.`],
     steps: ($, f) => [
       String.raw`With $x=Ze^{i\omega t}$, $(\omega_0^2-\omega^2+2ip\omega)Z=\omega_0^2$. So $G=|Z|=\dfrac{\omega_0^2}{\sqrt{(\omega_0^2-\omega^2)^2+4p^2\omega^2}}$.`,
       String.raw`Let $u=\omega^2$. The expression under the root is $D(u)=(\omega_0^2-u)^2+4p^2u$, and $D'(u)=-2(\omega_0^2-u)+4p^2$.`,

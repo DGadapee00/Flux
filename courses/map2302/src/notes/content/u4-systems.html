@@ -65,7 +65,7 @@
 <section class="topic" id="s3"><h2><span class="n">3</span>Coupled normal modes</h2>
 <p class="lead-in">Two masses joined by a spring are coupled: each one moves the other. Eigenvectors find the special motions in which both move at one frequency. Any release is a mix of those normal modes, which explains how energy passes back and forth.</p>
 <p>Two masses linked by a spring generally exchange motion. Force balance gives \(M x''+Kx=0\), where \(M=\operatorname{diag}(m_1,m_2)\) and \(K=\left[\begin{smallmatrix}k_1+k_c&-k_c\\-k_c&k_3+k_c\end{smallmatrix}\right]\). A common-frequency trial x=v cos(ωt) gives Kv=ω²Mv.</p>
-<p>Unequal masses require a generalised eigenproblem. Set q=M¹ᐟ²x. Then \(q''+M^{-1/2}KM^{-1/2}q=0\). The transformed stiffness is symmetric. Its orthonormal eigenvectors project both initial displacement and initial velocity into independent scalar oscillators. Transform back only after solving both sets of modal coefficients.</p>
+<p>Unequal masses require a generalized eigenproblem. Set q=M¹ᐟ²x. Then \(q''+M^{-1/2}KM^{-1/2}q=0\). The transformed stiffness is symmetric. Its orthonormal eigenvectors project both initial displacement and initial velocity into independent scalar oscillators. Transform back only after solving both sets of modal coefficients.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · The roof is pulled and let go</span>
 <p>A steel frame has a 20 t floor and a 10 t roof. Its ground storey has a sideways stiffness of 4 MN/m and its upper storey 2 MN/m. The roof is held 30 mm to the side, with the floor held at its middle, and both are let go. Find the two natural frequencies, and where the floors are after 0.1 s.</p>
 <ol>
@@ -127,13 +127,13 @@
 <li><b>Solve the second system.</b> The second row gives \(y=e^{-t}\). The first is then \(x'+x=e^{-t}\), so \((e^tx)'=1\) and \(x=te^{-t}\).</li>
 <li><b>Evaluate.</b> At \(t=1\), \(e^{-1}\approx0.367879\). The first state is about \((0,0.367879)\). The second is about \((0.367879,0.367879)\).</li>
 </ol>
-<p>Check with the generalised vector: \(\mathbf w=(0,1)\) satisfies \((A_2+I)\mathbf w=(1,0)\), so the solution is \(e^{-t}(t\mathbf v+\mathbf w)\), as found. Both states decay, but trace and determinant cannot tell the two portraits apart.</p>
+<p>Check with the generalized vector: \(\mathbf w=(0,1)\) satisfies \((A_2+I)\mathbf w=(1,0)\), so the solution is \(e^{-t}(t\mathbf v+\mathbf w)\), as found. Both states decay, but trace and determinant cannot tell the two portraits apart.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Zero eigenvalues do not imply bounded trajectories. The matrix [0,1;0,0] gives x=t, y=1 from (0,1), while the zero matrix keeps every state fixed. Their trace and determinant are identical.</p></div>
-<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/">OCW phase portraits</a>; Lebl §3.5.</p></section>
+<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behaviour-phase-portraits/">OCW phase portraits</a>; Lebl §3.5.</p></section>
 <section class="topic" id="s5"><h2><span class="n">5</span>Matrix exponentials</h2>
 <p class="lead-in">Eigenvectors fail when a matrix has too few of them. The matrix exponential always works. It is one matrix that carries any initial state to its later state, as \(e^{at}\) did for one equation.</p>
-<div class="box key"><span class="tag">Definition · The identity-normalised fundamental matrix</span><p>Define \(e^{At}=I+At+A^2t^2/2!+\cdots\). Differentiating the convergent series gives E′=AE and E(0)=I. Thus the IVP solution is z=E(t)z₀. If Φ is another fundamental matrix, \(E(t)=\Phi(t)\Phi(0)^{-1}\).</p></div>
+<div class="box key"><span class="tag">Definition · The identity-normalized fundamental matrix</span><p>Define \(e^{At}=I+At+A^2t^2/2!+\cdots\). Differentiating the convergent series gives E′=AE and E(0)=I. Thus the IVP solution is z=E(t)z₀. If Φ is another fundamental matrix, \(E(t)=\Phi(t)\Phi(0)^{-1}\).</p></div>
 <p>A scalar matrix commutes with everything. Put τ=tr(A)/2 and B=A−τI. Cayley–Hamilton gives B²=δI, where δ=τ²−det(A). Separate even and odd powers. For δ&gt;0, \(E=e^{\tau t}[I\cosh(\sqrt\delta t)+B\sinh(\sqrt\delta t)/\sqrt\delta]\). For δ&lt;0 use cosine and sine. At δ=0 the expression becomes \(e^{\tau t}(I+tB)\). No eigenvalue-gap division is needed.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · A shove at the robot</span>
 <p>The robot stands upright with its motor on, so \(A=\begin{pmatrix}0&1\\-25&-6\end{pmatrix}\). A shove gives it a lean rate of 0.4 rad/s. Find \(e^{At}\), and the lean and lean rate 0.2 s later.</p>
@@ -157,12 +157,12 @@
 </ol>
 <p>Check at \(t=0\): the matrix is \(I\). The first row of \(A\mathbf z_0\) is \(1+2=3\), and differentiating \(x\) at 0 gives \(1+0+0+2=3\). The factor \(e^t\) comes from the real part 1 and makes the state grow. The imaginary part 2 makes it rotate.</p>
 </div>
-<p>A defective eigenvalue also admits a generalised vector w satisfying (A−λI)w=v. The second solution is \(e^{\lambda t}(tv+w)\). Multiplying the eigenvector alone by t misses the w contribution required by the coupled equation.</p>
-<div class="box fix"><span class="tag">Common mistake</span><p>A fundamental matrix need not equal the matrix exponential until its initial matrix is normalised to I. Matrix factors generally do not commute; multiply Φ(0)⁻¹ on the right.</p></div>
+<p>A defective eigenvalue also admits a generalized vector w satisfying (A−λI)w=v. The second solution is \(e^{\lambda t}(tv+w)\). Multiplying the eigenvector alone by t misses the w contribution required by the coupled equation.</p>
+<div class="box fix"><span class="tag">Common mistake</span><p>A fundamental matrix need not equal the matrix exponential until its initial matrix is normalized to I. Matrix factors generally do not commute; multiply Φ(0)⁻¹ on the right.</p></div>
 <p>Read: Lebl §§3.7–3.8. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/matrix-exponentials/">OCW matrix exponentials</a>.</p></section>
 <div class="part"><div class="eyebrow">Part II</div><h2>Nonlinear geometry</h2><p>Real systems are rarely linear. Predators and prey, a pendulum at large swings and an oscillator that sustains itself all break linearity. Part II keeps the state idea and asks what survives. Near an equilibrium, linearization borrows the results of Part I. Away from one, new behaviour appears: closed orbits that attract, and motion that never settles into a pattern.</p></div>
 <section class="topic" id="s6"><h2><span class="n">6</span>Equilibria and nonlinear models</h2>
-<p class="lead-in">A nonlinear system has no general formula. Its equilibria are still easy to find, and they organise the rest of the picture. A predator–prey model shows how a conserved quantity can say more than the local picture does.</p>
+<p class="lead-in">A nonlinear system has no general formula. Its equilibria are still easy to find, and they organize the rest of the picture. A predator–prey model shows how a conserved quantity can say more than the local picture does.</p>
 <p>For z′=f(z), an equilibrium satisfies every component of f=0. A nullcline sets one derivative to zero; it need not be an equilibrium. Intersections of all nullclines supply candidates. Check domain restrictions before interpreting them physically.</p>
 <p>For predator–prey equations x′=ax−bxy and y′=−cy+dxy, factoring gives the origin and positive coexistence (c/d,a/b). At coexistence the Jacobian is \(\left[\begin{smallmatrix}0&-bc/d\\ad/b&0\end{smallmatrix}\right]\), with eigenvalues ±i√(ac). These imaginary roots alone do not prove nonlinear closed orbits.</p>
 <div class="box why"><span class="tag">Derivation · An invariant supplies more information</span><p>For positive populations define \(H=dx-c\ln x+by-a\ln y\). Differentiate along solutions. Substitution cancels the growth and interaction terms, so H′=0. Near the positive equilibrium its Hessian is positive definite. Nearby level sets are closed curves, providing nonlinear information beyond the Jacobian.</p></div>
@@ -207,12 +207,12 @@
 </ol>
 <p>The local verdict survives and the numbers do not. The dropped term is quadratic, so a smaller start helps quickly. From \((0.15,0)\) the difference at \(t=3\) is about 0.0127, less than a quarter of the first.</p>
 </div>
-<p>The same undamped polynomial model has another equilibrium at (1,0). Its Jacobian has lower-left entry +1, so determinant is negative and the point is a saddle. Finding one stable equilibrium does not classify the whole vector field.</p>
+<p>The polynomial model in the last example has another equilibrium at (1,0). Its Jacobian has lower-left entry +1, so determinant is negative and the point is a saddle. Finding one stable equilibrium does not classify the whole vector field.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>Differentiate first, then evaluate at the selected equilibrium. For −x+x² the derivative is −1+2x, not −1+x. A local stability theorem does not prove global accuracy.</p></div>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/">OCW linearization near critical points</a>; Lebl §§8.1–8.2.</p></section>
 <section class="topic" id="s8"><h2><span class="n">8</span>What a linear centre cannot decide</h2>
 <p class="lead-in">Linearization has a blind spot. When the linear model is a centre, the nonlinear terms decide the outcome. This section shows one centre that can attract, repel or stay neutral. It tells you when you need more than the Jacobian.</p>
-<p>Consider \(x'=-y+ax(x^2+y^2)\), \(y'=x+ay(x^2+y^2)\). Every value of a has the same Jacobian \(\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]\) at the origin. Linearisation therefore gives a centre for every a.</p>
+<p>Consider \(x'=-y+ax(x^2+y^2)\), \(y'=x+ay(x^2+y^2)\). Every value of a has the same Jacobian \(\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]\) at the origin. Linearization therefore gives a centre for every a.</p>
 <p>Differentiate r²=x²+y². The rotational terms cancel, leaving \(2rr'=2ar^4\), so r′=ar³ and θ′=1. Integrating gives \(r=r_0/\sqrt{1-2ar_0^2t}\) while the denominator is positive. Negative a attracts, positive a repels, and zero a preserves circles. Identical linear eigenvalues allow all three conclusions.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · Air drag that the Jacobian cannot see</span>
 <p>The same pendulum swings in air, which takes \(0.25\,v|v|\) from its acceleration. It is let go from 60°. What does the Jacobian say about the drag? How far does the first swing reach on the other side?</p>
@@ -236,7 +236,7 @@
 </ol>
 <p>The radius has grown by about 17%, so the origin repels. The linear centre gave no sign of it. The growth rate at the start is only \(0.5(0.3)^3=0.0135\) per second. A short numerical trace could pass for a closed circle, but \(r\) becomes infinite at \(t=1/0.3^2\approx11.1\).</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span><p>Purely imaginary Jacobian eigenvalues do not prove nonlinear stability. Seek an invariant, a radial equation, higher-order terms or another argument. A centre is a conclusion about the linearisation until additional evidence is supplied.</p></div>
+<div class="box fix"><span class="tag">Common mistake</span><p>Purely imaginary Jacobian eigenvalues do not prove nonlinear stability. Seek an invariant, a radial equation, higher-order terms or another argument. A centre is a conclusion about the linearization until additional evidence is supplied.</p></div>
 <p>The conservative pendulum below has an energy invariant and genuine surrounding periodic orbits. Adding damping changes that conclusion. “Looks circular” is not a stability proof.</p></section>
 <section class="topic" id="s9"><h2><span class="n">9</span>Limit cycles</h2>
 <p class="lead-in">Some oscillators settle onto one closed orbit from any nearby start. That orbit is a limit cycle. No linear system has one, so a clock's steady swing needs a nonlinear model.</p>
@@ -283,8 +283,8 @@
 <p>Paths may cross in the plane of angle and speed, because the third state differs where they do. For 40 s the two pendulums agree. After that, knowing one says nothing about the other. The equation has no chance in it, and a second integration with finer steps gives the same paths. This is sensitive dependence over one stretch of time. It does not prove that the motion is chaotic for ever. Other settings, such as weaker shaking, keep the pair together.</p>
 </div>
 <p>To investigate chaos, compare converged trajectories from nearby initial states and use an appropriate long-term diagnostic. Step-size error can also separate computations. A finite plot or a positive separation over a short interval does not by itself establish sensitive dependence on a bounded attractor.</p>
-<div class="box out"><span class="tag">What the model leaves out</span><p>This unit treats chaos qualitatively, as mapped in the OCW spine. It does not certify a chaotic parameter region or estimate a Lyapunov exponent. Numerical evidence and analytical claims remain distinct.</p></div>
-<p>Read: Lebl §8.5. The OCW final is cumulative across all four units, not a separate “Exam 4”.</p></section>
+<div class="box out"><span class="tag">What the model leaves out</span><p>This unit treats chaos in words only. It does not certify a chaotic parameter region or estimate a Lyapunov exponent. Numerical evidence and analytical claims remain distinct.</p></div>
+<p>Read: Lebl §8.5. The practice final covers all four units.</p></section>
 <div class="part"><div class="eyebrow">Part III</div><h2>Timekeeping</h2><p>A pendulum clock uses every idea in this unit. Its small swings are the linear centre of Part I. Its large swings are nonlinear, and their period depends on amplitude. Friction drains energy, so a push must replace it. Part III works through each effect on one tower clock.</p></div>
 <section class="topic" id="s11"><h2><span class="n">11</span>A pendulum clock</h2>
 <p class="lead-in">The fitted length comes first, because every later number depends on it. Energy then gives the period at any amplitude. The work balance shows why the clock needs a drive.</p>
@@ -292,7 +292,7 @@
 <p>Torque balance divided by mL² gives \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\). Here β and F are chosen damping and angular-acceleration inputs. The shaken pendulum uses F. The clock in the lab has F=0, and a push J on each beat instead. Neither is the real clock’s escapement law. Near zero, sin θ≈θ gives the linear centre when damping and drive vanish.</p>
 <div class="box why"><span class="tag">Derivation · Energy and the amplitude-dependent period</span><p>Without damping or drive, multiply by θ′ to obtain constant \(E=\omega^2/2+(g/L)(1-\cos\theta)\). At release from amplitude A, solve energy for angular speed and integrate dt=dθ/ω over a quarter cycle. Substituting \(\sin(\theta/2)=\sin(A/2)\sin\phi\) removes the turning-point singularity:</p>
 \[T=4\sqrt{L/g}\int_0^{\pi/2}\frac{d\phi}{\sqrt{1-\sin^2(A/2)\sin^2\phi}}.\]
-<p>The integrand exceeds one at nonzero A, proving a longer period than the small-angle limit. With damping and drive, energy instead obeys \(E'=\omega[F\cos\Omega t-2\beta\omega]\). The tests check this work balance on every free or shaken pendulum in the lab. They check the pushed clock by stepping from one push to the next.</p></div>
+<p>The integrand exceeds one at nonzero A, proving a longer period than the small-angle limit. With damping and drive, energy instead obeys \(E'=\omega[F\cos\Omega t-2\beta\omega]\).</p></div>
 <div class="box ex"><span class="tag">Worked example · Situation · What a wider swing costs a clock</span>
 <p>The clock keeps time for tiny swings, with a period of 4 s. It really swings 4° each side. How much time does it lose in a day? What happens if the swing falls to 3°?</p>
 <ol>

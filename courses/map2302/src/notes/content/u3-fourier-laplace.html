@@ -236,7 +236,7 @@
 </ol>
 <p>Check in cycles: 0.106103 ms at 60 kHz is \(60(0.106103)\approx6.366\) cycles, which equals \(20/\pi\approx6.366\). A tuner that picks its station better needs more cycles to do it. Lowering \(R\) moves the pole toward the imaginary axis. Changing \(L\) moves it along, and loses the station.</p>
 </div>
-<p>To check a switched carrier, retain RF phase. Turning the cosine off at T subtracts a delayed sinusoid with coefficients \(V_0\cos(\omega T)\) and \(-V_0\sin(\omega T)\) in local elapsed time. The lab's RK4 step resolves at least 256 samples per carrier cycle. Refined integration checks the phase rather than only a slowly varying envelope.</p>
+<p>To switch the carrier off, keep its phase. Turning the cosine off at T subtracts a delayed sinusoid with coefficients \(V_0\cos(\omega T)\) and \(-V_0\sin(\omega T)\) in the time since T. The size of the swing alone would lose that phase.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A sharper resonance does not imply a faster transient. Also, changing L at fixed C changes the tuning frequency. A carrier-tuning model is not a time decoder.</p></div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>Antenna coupling/calibration, amplifier noise, rectification, decoding, propagation and WWVB's complete modulation protocol are absent. The chosen switch-off test is a response experiment.</p></div>
 <p class="bridge">Unit 4 replaces a single dependent variable with a state vector. The same modes and initial-data ideas become matrix geometry.</p></section>

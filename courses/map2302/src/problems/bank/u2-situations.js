@@ -3,7 +3,7 @@
 import { freeOscillator } from '@flux/subjects/math/oscillator.js';
 import { integrate } from '@flux/subjects/math/ode.js';
 import { solveLinear } from '@flux/subjects/math/ode-methods.js';
-import { problem, range, choice, kase, num, par } from '../kit.js';
+import { problem, range, choice, kase, num, par, an } from '../kit.js';
 import { citation } from '../../data/textbook.js';
 
 const { PI, abs, atan, atan2, cos, exp, hypot, log, sin, sqrt } = Math;
@@ -49,7 +49,7 @@ export default [
     id: 'u2.spring-release', title: 'A hanging mass, pulled down and pushed up', topics: ['characteristic'], lab: 'oscillator', level: 2,
     vars: { m: range(1, 4, 1), d: range(5, 20, 5), y: range(2, 6, 1), v: range(0.2, 0.8, 0.2), ask: choice(['swing', 'how far it swings'], ['time', 'when it first passes rest']) },
     derive: ($) => ({ w: sqrt(g / ($.d / 100)) }),
-    text: (T, $) => `A ${T.m} kg mass hangs at rest and stretches its spring by ${T.d} cm. You pull it ${T.y} cm further down and let go with an upward push of ${T.v} m/s. Let x be its height above rest, with no damping and g=9.81 m/s². Choose the equation. Then find ${$.ask === 'swing' ? 'how far from rest it swings, in centimetres' : 'when it first passes the rest position, in seconds'}.`,
+    text: (T, $) => `${an(T.m, true)} kg mass hangs at rest and stretches its spring by ${T.d} cm. You pull it ${T.y} cm further down and let go with an upward push of ${T.v} m/s. Let x be its height above rest, with no damping and g=9.81 m/s². Choose the equation. Then find ${$.ask === 'swing' ? 'how far from rest it swings, in centimetres' : 'when it first passes the rest position, in seconds'}.`,
     parts: [
       pick('eq', 'equation', [
         ['rest', String.raw`$x''+(g/d)\,x=0$`, 'At rest the spring already carries the weight, kd=mg. So k/m=g/d, and gravity drops out when x is measured from rest.'],

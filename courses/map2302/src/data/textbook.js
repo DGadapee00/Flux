@@ -56,4 +56,3 @@ export const SECTIONS = Object.freeze({
  'laplace-rules':{section:'6.1'},
 });
 export function citation(topic){const s=SECTIONS[topic];return s?`Lebl, Notes on Diffy Qs §${s.section}`:null;}
-export function sectionURL(topic){return SECTIONS[topic]?.url?`https://www.jirka.org/diffyqs/html/${SECTIONS[topic].url}`:null;}

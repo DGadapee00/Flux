@@ -1,5 +1,5 @@
 import { CHAPTER_TITLES, chapterSpan } from '../problems/sequence.js';
-// OCW 18.03SC Fall 2011 order; planned ids are not built labs.
+// The units follow OCW 18.03SC, Fall 2011. `labs` is the order of the lab shelf.
 export const EXAMS = [
   {
     "id": "u1",

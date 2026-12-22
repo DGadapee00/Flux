@@ -6,7 +6,7 @@
  <nav class="toc" aria-label="Contents">
   <h3>Part I · Local rules and solution intervals</h3><a href="#s1"><span>1</span>What a solution means</a><a href="#s2"><span>2</span>Separation without losing branches</a><a href="#s3"><span>3</span>Fields, existence and uniqueness</a><a href="#s4"><span>4</span>Euler steps and their limits</a>
   <h3>Part II · Linear input and response</h3><a href="#s5"><span>5</span>The integrating factor</a><a href="#s6"><span>6</span>Complex arithmetic and exponentials</a><a href="#s7"><span>7</span>Sinusoids, gain and phase</a>
-  <h3>Part III · Models and qualitative behavior</h3><a href="#s8"><span>8</span>Autonomous equations and stability</a><a href="#s9"><span>9</span>Cooling a steel part</a><a href="#s10"><span>10</span>Linear versus nonlinear</a>
+  <h3>Part III · Models and qualitative behaviour</h3><a href="#s8"><span>8</span>Autonomous equations and stability</a><a href="#s9"><span>9</span>Cooling a steel part</a><a href="#s10"><span>10</span>Linear versus nonlinear</a>
   <h3>Part IV · Exact equations, substitutions and models</h3><a href="#s12"><span>11</span>Exact equations</a><a href="#s13"><span>12</span>Substitutions</a><a href="#s14"><span>13</span>Tanks, buildings and falling bodies</a>
   <h3>Reference</h3><a href="#s11"><span>14</span>Formula sheet</a>
  </nav>
@@ -29,7 +29,7 @@
 <li><b>Estimate the integral by hand.</b> Expand \(e^{-u^2}=1-u^2+\frac{u^4}{2!}-\cdots\) and integrate each term from 0 to 1. This gives \(1-\frac13+\frac1{10}-\frac1{42}+\frac1{216}-\frac1{1320}\approx0.74673\). The next term is \(1/9360\approx0.00011\), so the first three decimals are settled.</li>
 <li><b>Refine it.</b> Quadrature with many small strips gives \(0.746824\). Then \(y(1)=1+0.746824=1.746824\).</li>
 </ol>
-<p>Check: the integral vanishes at \(t=0\), so \(y(0)=1\), and differentiating it returns \(e^{-t^2}\). RK4 reaches the same value from the slope equation without using the integral.</p>
+<p>Check: the integral vanishes at \(t=0\), so \(y(0)=1\), and differentiating it returns \(e^{-t^2}\). Small numerical steps along the slope reach the same value without using the integral.</p>
 </div>
 <p>Keep classification separate from solving. An equation is linear when it has the form \(y'+p(t)y=q(t)\). Coefficients can depend on time. Thus \(y'=ty\) is linear, while \(y'=y^2\) is nonlinear. Both are separable, so “linear” and “separable” are not exclusive categories.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>A definite integral is not an unfinished answer merely because it has no elementary antiderivative. The initial-value formula already specifies a function exactly.</p></div>
@@ -119,7 +119,7 @@
 </div>
 <p>Stability is a separate question from consistency. For \(y'=-ky\), Euler multiplies each value by \(1-kh\). Its magnitude decays only if \(|1-kh|&lt;1\), which gives \(0&lt;h&lt;2/k\). When \(1&lt;kh&lt;2\), the samples alternate signs while shrinking. At \(kh=2\) they do not decay. Above that boundary they grow.</p>
 <div class="box fix"><span class="tag">Common mistake</span><p>The exact stable exponential does not guarantee a stable numerical step. A coarse Euler trajectory can cross zero and grow, even though the exact positive solution does neither.</p></div>
-<p>For nonlinear fields, recompute the slope after every update. Freezing it at the initial point draws one tangent line, not an Euler trajectory. A source-case audit reproduces OCW's three-step nonlinear example using both floating and exact rational arithmetic.</p>
+<p>For nonlinear fields, recompute the slope after every update. Freezing it at the initial point draws one tangent line, not an Euler trajectory.</p>
 <div class="box out"><span class="tag">What the model leaves out</span><p>A fixed-step approximation has truncation and roundoff errors. Refinement cannot repair a missing physical process or choose among nonunique branches. A convergence claim needs a fixed interval away from singularities.</p></div>
 <p>Read: Lebl §1.7. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/numerical-methods/">OCW numerical methods</a>.</p>
 </section>
@@ -189,7 +189,7 @@
 <p>Check: \(1+i=\sqrt2\,e^{i\pi/4}\). A reciprocal inverts the modulus and negates the angle, which gives the same result. The argument is negative, but the lag is \(+\pi/4\), because the output is written with a minus sign inside its cosine.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Ordinary arctangent of y/x loses quadrant information. Use the signs of both components, or atan2. Also distinguish the gain's negative argument from the positive lag in cos(ωt−lag).</p></div>
-<p>Read: Lebl §2.2, complex-number review, moved here to match the approved OCW order. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/complex-arithmetic-and-exponentials/">OCW complex arithmetic and exponentials</a>.</p>
+<p>Read: Lebl §2.2, complex numbers. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/complex-arithmetic-and-exponentials/">OCW complex arithmetic and exponentials</a>.</p>
 </section>
 <section class="topic" id="s7"><h2><span class="n">7</span>Sinusoids, gain and phase</h2>
 <p class="lead-in">Now drive a first-order system with a sinusoid. The answer comes out as a gain and a phase lag. These two numbers say how much of an oscillating input gets through and how late it arrives. They return in every later unit.</p>
@@ -212,7 +212,7 @@
 <div class="box out"><span class="tag">What the model leaves out</span><p>This is a linear time-invariant model with constant coefficients. Saturation, delays and coefficients that change with amplitude are absent. A steady periodic approximation also omits the still-decaying initial transient.</p></div>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/exponential-input-gain-and-phase-lag/">OCW exponential input, gain and phase lag</a>.</p>
 </section>
-<div class="part"><div class="eyebrow">Part III</div><h2>Models and qualitative behavior</h2><p>Linear equations have formulas, but most models are nonlinear. Part III asks what you can say without a formula. A phase line shows where a solution heads and whether an equilibrium holds. A cooling steel part then puts the unit's tools on one real object. The Part ends by naming what linearity buys and what its absence costs.</p></div>
+<div class="part"><div class="eyebrow">Part III</div><h2>Models and qualitative behaviour</h2><p>Linear equations have formulas, but most models are nonlinear. Part III asks what you can say without a formula. A phase line shows where a solution heads and whether an equilibrium holds. A cooling steel part then puts the unit's tools on one real object. The Part ends by naming what linearity buys and what its absence costs.</p></div>
 <section class="topic" id="s8"><h2><span class="n">8</span>Autonomous equations and stability</h2>
 <p class="lead-in">When the rule does not depend on time, signs alone predict the long run. A phase line shows which states attract and which repel. That lets you see a harvested population collapse before you solve anything.</p>
 <p>An autonomous equation has the form \(y'=f(y)\). Time does not appear explicitly. A phase line marks the roots of \(f\) and the sign on each interval between them. Positive slope moves the state upward along the line; negative slope moves it downward.</p>

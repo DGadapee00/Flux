@@ -21,15 +21,6 @@ export const num = (id, get, unit, o = {}) => ({
   ...(o.traps ? { traps: o.traps } : {}),
 });
 
-export const mc = (id, options, correct, o = {}) => ({
-  id,
-  kind: 'choice',
-  options: options.map(([value, label]) => ({ value, label })),
-  correct,
-  multi: !!o.multi,
-  label: o.label ?? null,
-});
-
 /**
  * A formula answer. `vars` lists the symbols it may use, as names or as the keys of an object. `expr` is the key, or a function of the
  * version. `get` gives its value for the version's numbers. `traps` is a list of
@@ -51,7 +42,24 @@ export const sym = (id, expr, vars, get, o = {}) => ({
 /** An argument the student writes on paper and compares with a rubric. */
 export const self = (id, label, rubric) => ({ id, kind: 'self', label, rubric });
 
-export function problem(spec) {
+/** A number with its article: "an 80", "a 75". */
+export const an = (n, cap = false) => `${/^(8|11(\D|$)|18(\D|$))/.test(String(n)) ? (cap ? 'An' : 'an') : cap ? 'A' : 'a'} ${n}`;
+
+/** A concept question's solution opens with the right option and its reason. */
+function answerFirst(spec) {
+  const [q] = spec.parts ?? [];
+  if (spec.kind !== 'conceptual' || spec.parts.length !== 1 || q.kind !== 'choice' || q.multi) return spec;
+  const steps = ($, sig, T) => {
+    const right = typeof q.correct === 'function' ? q.correct($) : q.correct;
+    const o = (typeof q.options === 'function' ? q.options($) : q.options).find((x) => x.value === right);
+    const read = (x, ...args) => (typeof x === 'function' ? x(...args) : x);
+    return [[`The answer: ${read(o.label, T, $)}.`, read(o.why, $)].filter(Boolean).join(' '), ...(spec.steps?.($, sig, T) ?? [])];
+  };
+  return { ...spec, steps };
+}
+
+export function problem(given) {
+  const spec = answerFirst(given);
   return {
     level: 1,
     topics: [],

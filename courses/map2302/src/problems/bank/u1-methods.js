@@ -1,7 +1,7 @@
 /** UNF supplement for Unit 1: exact equations, substitutions and first-order models.
  * Original questions. Each worked case reproduces a worked example derived by hand in the Unit 1
  * notes; second() recomputes every answer by another route (RK4, a line integral, a balance). */
-import { problem,range,choice,kase,num,lin } from '../kit.js';
+import { problem,range,choice,kase,num,lin, an } from '../kit.js';
 import { integrate } from '@flux/subjects/math/ode.js';import { simpson } from '@flux/subjects/math/quadrature.js';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import { twoTanks,building,linearDrag,quadraticDrag } from '@flux/subjects/math/ode-methods.js';
@@ -73,7 +73,7 @@ export default [
    return {factor:kind,y:integrate((x,y)=>-M(x,y)/x,1,$.y0,$.x,2048).end};},
   sim:{scenario:'power',setup(s,$){Object.assign(s,{p:$.p,q:$.q,x0:1,t0:1,y0:$.y0,t:$.x,box:[0,3,-2.5,3.5]});},read:c=>({y:c.y})},
   cases:[flux({p:2,q:3,y0:2,x:2},{factor:'mux',y:-1.25})]}),
- nc({id:'u1.homogeneous',title:'A slope that depends on the ratio y/x',topics:['substitution'],lab:'slope-field',level:2,
+ nc({id:'u1.homogeneous',title:'Choose a substitution, then solve',topics:['substitution'],lab:'slope-field',level:2,
   vars:{k:range(1,3,1),y0:range(.5,1.5,.5),x:range(1.5,3,.5)},
   text:(T,$)=>String.raw`Solve $y'=\dfrac yx+${$.k===1?'':T.k}e^{-y/x}$ with y(1)=${T.y0}. Choose the substitution. Then find y(${T.x}).`,
   parts:[pick('sub','substitution',[
@@ -94,7 +94,7 @@ export default [
   cases:[flux({k:2,y0:1,x:2},{sub:'v',y:2*Math.log(Math.E+2*Math.LN2)})]}),
  nc({id:'u1.bernoulli',title:'A boat coasts to a stop',topics:['substitution'],lab:'slope-field',level:3,
   vars:{m:range(600,1000,200),b:range(20,60,20),c:range(30,90,30),v0:range(4,6,1),t:range(10,30,10),ask:choice(['speed','the speed at the given time'],['half','the time to lose half the speed'])},
-  text:(T,$)=>`A ${T.m} kg boat moves at ${T.v0} m/s when the motor stops. The water drags on it with a force bv+cv², where b=${T.b} kg/s and c=${T.c} kg/m. Choose the substitution that makes its equation linear. Then find ${$.ask==='speed'?`its speed ${T.t} s later`:'how long it takes to lose half its speed'}.`,
+  text:(T,$)=>`${an(T.m, true)} kg boat moves at ${T.v0} m/s when the motor stops. The water drags on it with a force bv+cv², where b=${T.b} kg/s and c=${T.c} kg/m. Choose the substitution that makes its equation linear. Then find ${$.ask==='speed'?`its speed ${T.t} s later`:'how long it takes to lose half its speed'}.`,
   parts:[pick('sub','substitution',[
     ['w','w=1/v','The equation is v′+(b/m)v=−(c/m)v². With n=2, w=v^(1−2).'],
     ['sq','w=v²','That is the power for v′+pv=q/v. Here the extra term is v².'],
@@ -165,7 +165,7 @@ export default [
   cases:[cs(N('13'),{K:.2,M0:10,B:8,H:2,ask:'swing'},{r:4.857})]}),
  nc({id:'u1.drag',title:'Gravity against drag',topics:['first-order-models'],lab:'skydiver',level:2,
   vars:{model:choice(['linear','linear drag bv'],['quadratic','quadratic drag cv²']),m:range(2,6,2),k:range(.2,.6,.2),t:range(2,6,2)},
-  text:(T,$)=>`A ${T.m} kg body falls from rest with ${T.model}, where ${$.model==='linear'?`b=${T.k} kg/s`:`c=${T.k} kg/m`}. Use g=9.81 m/s². Find its terminal speed and its speed after ${T.t} s.`,
+  text:(T,$)=>`${an(T.m, true)} kg body falls from rest with ${T.model}, where ${$.model==='linear'?`b=${T.k} kg/s`:`c=${T.k} kg/m`}. Use g=9.81 m/s². Find its terminal speed and its speed after ${T.t} s.`,
   parts:[part('vt',$=>$.model==='linear'?$.m*G/$.k:Math.sqrt($.m*G/$.k),'terminal speed (m/s)',[[ $=>$.model==='linear'?$.m*G*$.k:$.m*G/$.k,$=>$.model==='linear'?'Terminal speed balances mg=bv, so v=mg/b.':'Quadratic drag needs a square root: v=√(mg/c).'],[$=>$.model==='linear'?$.k/($.m*G):$.k/($.m*G),'Inverted ratio: drag balances weight at v_t, so v_t grows with m.']]),
    part('v',$=>$.model==='linear'?linearDrag($.m,$.k,G,0,$.t).v:quadraticDrag($.m,$.k,G,0,$.t).v,'speed at the given time (m/s)',[[ $=>G*$.t,'Drag is missing: g t is free fall.'],[$=>$.model==='linear'?$.m*G/$.k*Math.exp(-$.k*$.t/$.m):Math.sqrt($.m*G/$.k)*Math.tanh($.t),$=>$.model==='linear'?'From rest the speed is v_t(1−e^(−bt/m)), which starts at zero.':'The tanh argument is g t/v_t, not t.']])],
   hints:['Set v′=0 to find the terminal speed.','Linear drag: integrating factor. Quadratic drag: separate and use partial fractions, which gives tanh.'],
@@ -176,7 +176,7 @@ export default [
   second:$=>{const drag=$.model==='linear'?v=>$.k*v:v=>$.k*v*v,v=integrate((t,v)=>G-drag(v)/$.m,0,0,$.t,2048).end,vt=integrate((t,v)=>G-drag(v)/$.m,0,0,400*$.m/$.k,20000).end;return {vt,v};},
   sim:{scenario:'linear',setup(s,$){Object.assign(s,{model:$.model,m:$.m,b:$.k,c:$.k,v0:0,t:$.t});},read:c=>({vt:c.vt,v:c.v})},
   cases:[cs(N('13'),{model:'linear',m:2,k:.5,t:4},{vt:39.24,v:24.80})]}),
- cc({id:'u1.drag-sign',title:'Quadratic drag must oppose the motion',topics:['first-order-models'],
+ cc({id:'u1.drag-sign',title:'Write drag with the right sign',topics:['first-order-models'],
   vars:{dir:choice(['up','thrown upward, with up positive'],['down','falling, with down positive'])},
   text:T=>`A ball is ${T.dir}. Which equation models quadratic drag for this whole stage of motion?`,
   parts:[pick('eq','model',[

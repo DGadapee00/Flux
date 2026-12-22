@@ -16,8 +16,7 @@ not another real course. No source wording, problem statements, figures or PDFs 
    numbers are recorded, in `src/data/syllabus.js`, with our own short titles. No text,
    problems or figures from the book, and no class dates, are copied.
 4. The UNF supplement (Unit 1 §§11–13, Unit 2 §§10–13, Unit 3 §12, and the labs
-   exact-substitution, first-order-models, cauchy-euler, higher-order and
-   laplace-rules) was written fresh. Its worked examples were derived by hand and each is
+   exact-substitution, first-order-models, cauchy-euler and higher-order) was written fresh. Its worked examples were derived by hand and each is
    checked by RK4 or quadrature. Its problem cases reproduce those notes examples, not printed
    source answers. The Lebl section numbers it cites (§§1.4, 1.5, 1.8, 2.1, 2.3, 2.5, 6.1)
    have not been opened against the book yet: the session that wrote them had no network
@@ -43,11 +42,12 @@ not another real course. No source wording, problem statements, figures or PDFs 
 8. The Unit 4 situations of December 2026 are our own: the rinse tanks (from Unit 1), the two-storey
    frame, the balancing robot, the predators and prey, the pendulum in air, the tower clock and the shaken
    pair. Their masses, stiffnesses, rates, drag, friction and pushes are chosen inputs, not data from a
-   building, a product or a field study. The clock's 2 s beat and 4.4 m overall length are
-   Parliament's, cited since the first version of the unit. That page could not be reopened on 22 Dec 2026,
-   because the site refuses automated readers. Wikipedia's Pendulum clock page was read that day. It gives the
-   same beat and a length of 4 m. It does not give the 4.4 m. The `limit-cycle` lab is archived in `docs/history/map2302-refactor-2026-12/`.
+   building, a product or a field study. The clock's 2 s beat and 4.4 m overall length are Parliament's,
+   cited since the first version of the unit. That page could not be reopened on 22 Dec 2026, because
+   the site refuses automated readers. Wikipedia's Pendulum clock page was read that day. It gives the
+   same beat and a length of 4 m. It does not give the 4.4 m. The `limit-cycle` lab is archived in
+   `docs/history/map2302-refactor-2026-12/`.
 
-Application data sources and their assumptions are in the spine: Eibach
-ERS spring rate, NIST WWVB carrier, Parliament clock facts.
-No product imagery is copied; application objects are drawn and animated in Flux.
+Three labs use published numbers: the Eibach ERS spring rate, NIST's WWVB carrier and Parliament's
+clock facts. The first is in `src/data/devices.js` and the last in `src/data/clock.js`. The labs draw
+simple shapes of our own. No product image is copied.

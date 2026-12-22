@@ -163,7 +163,7 @@
 <div class="part"><div class="eyebrow">Part III</div><h2>Devices</h2><p>Parts I and II built the theory on an abstract mass and spring. Part III puts it on two devices. A car suspension shows why resonance matters on a real road. A series circuit obeys the same equation with different physics. The match lets you carry every result between mechanics and electronics.</p></div>
 <section class="topic" id="s8"><h2><span class="n">8</span>A car suspension</h2>
 <p class="lead-in">A car corner is a mass, a spring and a damper driven by the road. Parts I and II now give numbers you can feel: how far a bump moves the body, and which road inputs shake it most.</p>
-<p>The application draws one car corner: body, coil spring, shock absorber, wheel and road. The wheel follows a prescribed road displacement \(r(t)\). The body position is \(x(t)\), measured from static equilibrium. Spring force depends on \(x-r\); shock force depends on \(x'-r'\).</p>
+<p>The lab draws one car corner: body, coil spring, shock absorber, wheel and road. The wheel follows a prescribed road displacement \(r(t)\). The body position is \(x(t)\), measured from static equilibrium. Spring force depends on \(x-r\); shock force depends on \(x'-r'\).</p>
 \[mx''=-k(x-r)-c(x'-r'),\qquad mx''+cx'+kx=kr+cr'.\]
 <p>The right side is not just kr. A fast road change acts through relative velocity too. For a sinusoidal road, complex displacement transmissibility is \(H=(k+ic\omega)/(k-m\omega^2+ic\omega)\). It can exceed one near the body mode. A stiffer spring or a larger damping coefficient does not improve isolation at every frequency.</p>
 <p><a href="https://eibach.com/product/0600.250.0300">Eibach's 0600.250.0300 table</a> specifies a linear spring rate of 300 lbf/in, free length 6 in and inside diameter 2.5 in. Conversion gives about 52,538.1 N/m. Sprung mass, damping and road shape are chosen model inputs. These are not measured vehicle or shock-absorber specifications.</p>
@@ -179,7 +179,7 @@
 </ol>
 <p>The road is flat again at 0.4 s, but the body is still about 12 mm above equilibrium at 0.8 s. It carried position and velocity out of the bump and rings at \(\omega_d\). RK4 on the relative-motion equation agrees. The spring rate is the maker's. The mass, damping and bump are chosen inputs.</p>
 </div>
-<p>The squared-sine bump has continuous displacement and velocity at its endpoints. During it, kr+cr′ is a constant plus a sine-cosine pair. Solve those components and continue freely after the bump. RK4 checks the original relative-motion equation independently.</p>
+<p>The squared-sine bump has continuous displacement and velocity at its endpoints. During it, kr+cr′ is a constant plus a sine-cosine pair. Solve those components and continue freely after the bump.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · Road motion can be amplified</span>
 <p>Keep \(k=52538.1\) N/m, \(m=300\) kg and \(c=2000\) N s/m. The road is \(0.02\cos\omega_nt\) m. The body starts at rest at zero. Find the steady body-to-road ratio and the total position at 1 s.</p>
 <ol>
@@ -214,7 +214,7 @@
 <p>The negative charge means that the capacitor's polarity has reversed. The resistor has turned \(125-31.4231=93.5769\) µJ into heat. The model takes away energy at the rate \(RI^2\), which is zero at each charge extremum.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>At a charge extremum, current is zero but capacitor energy need not be. Increasing resistance changes damping and damped frequency; it does not change the undamped quantity 1/√(LC).</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>The drawn circuit uses ideal wires, a linear inductor and a constant capacitor. Parasitic resistance, leakage, magnetic saturation and source impedance are absent. The component values are chosen teaching inputs, not a product specification.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>The circuit has ideal wires, a linear inductor and a constant capacitor. Parasitic resistance, leakage, magnetic saturation and source impedance are absent. The component values are chosen teaching inputs, not a product specification.</p></div>
 <p>Read: Lebl §2.4, electrical analogy. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/applications-lrc-circuits-damping-ratio/">OCW LRC circuits and damping ratio</a>.</p>
 <p class="bridge">Unit 3 keeps these linear response models but replaces a single sinusoid with periodic expansions, impulses and general causal inputs.</p>
 </section>
