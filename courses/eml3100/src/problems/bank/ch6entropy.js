@@ -141,10 +141,9 @@ const ch6entropy = [
     sim: {
       scenario: 'heat',
       setup(s, $) {
-        s.mode = 'isobar';
         s.p = P_STEAM;
         s.T1 = $.T1;
-        s.T2 = $.T2;
+        s.h2 = waterTP($.T2, P_STEAM).h;
       },
       read: (c) => ({ q: c.q, ds: c.ds }),
     },
@@ -153,10 +152,10 @@ const ch6entropy = [
 
   problem({
     id: 'u5.6.liquid',
-    title: 'Entropy change of an incompressible liquid',
+    title: 'Entropy change of a liquid',
     exam: 'u5',
     ch: '6',
-    lab: 'ts',
+    lab: null,
     src: cite('entropy'),
     topics: ['entropy-liquid'],
     principles: ['entropy-balance'],
@@ -508,19 +507,19 @@ const ch6entropy = [
       const q = $.area * (Tin - Tout) / rSi;
       const sgen = reservoirGeneration(q, Tin, Tout);
       return {
-        Tin, Tout, rIp, rSi, q, sgen, lost: Tin * sgen,
+        Tin, Tout, rIp, rSi, q, sgen, lost: Tout * sgen,
         qF: q * (9 / 5),
         qBare: (Tin - Tout) / rSi,
         sHot: q / Tin,
         sCold: q / Tout,
-        lostCold: Tout * sgen,
+        lostWarm: Tin * sgen,
       };
     },
     valid: ($) => $.Tin - $.Tout >= 10
       && spread([$.q, $.qF, $.qBare])
       && spread([$.sgen, $.sHot, $.sCold])
-      && spread([$.lost, $.lostCold, $.sgen]),
-    text: (T) => String.raw`A room at 21 °C loses heat through ${T.area} m² of ${T.layer}. Outdoors is ${T.tout} °C. The indoor temperature, the outdoor temperature and the area are assumed. The R-value is the DOE figure for climate zone 4 except marine. Find the heat loss, the entropy generation, and the work that generation makes unavailable against the room.`,
+      && spread([$.lost, $.lostWarm, $.sgen]),
+    text: (T) => String.raw`A room at 21 °C loses heat through ${T.area} m² of ${T.layer}. Outdoors is ${T.tout} °C. Find the heat loss and the entropy generated. Then find the work lost: what an ideal engine between the room and the outdoors would have made from the same heat. R-60 is 60 h·ft²·°F/Btu, and 1 m²·K/W is 5.678 of those.`,
     parts: [
       num('q', ($) => $.q, 'W', {
         label: 'heat loss',
@@ -539,19 +538,19 @@ const ch6entropy = [
       num('lost', ($) => $.lost, 'W', {
         label: 'lost work',
         traps: [
-          [($) => $.lostCold, 'That multiplies by the outdoor temperature. The unavailable work is measured against the room the heat left, so the factor is the indoor temperature.'],
-          [($) => $.sgen, 'That is the entropy generation in W/K, not the work. Multiply by the room temperature in kelvin.'],
+          [($) => $.lostWarm, 'That multiplies by the room’s temperature. The factor is the temperature of the surroundings, where the waste heat of an engine would go.'],
+          [($) => $.sgen, 'That is the entropy generated, in W/K. Multiply it by the outdoor temperature in kelvin.'],
         ],
       }),
     ],
     hints: [
       'Convert the R-value to SI, then the heat is the area times the temperature difference divided by that resistance.',
-      String.raw`$\dot S_\mathrm{gen} = \dot Q(1/T_L - 1/T_H)$. The lost work against the room is $T_H \dot S_\mathrm{gen}$.`,
+      String.raw`$\dot S_\mathrm{gen} = \dot Q(1/T_L - 1/T_H)$. The lost work is $T_L \dot S_\mathrm{gen}$, with the outdoors at $T_L$.`,
     ],
     steps: ($, sig) => [
       String.raw`$\dot Q = A(T_H - T_L)/R = ${sig($.q)}$ W.`,
       String.raw`$\dot S_\mathrm{gen} = ${sig($.q)}(1/${sig($.Tout)} - 1/${sig($.Tin)}) = ${sig($.sgen)}$ W/K.`,
-      String.raw`$T_H\dot S_\mathrm{gen} = ${sig($.Tin)}\times ${sig($.sgen)} = ${sig($.lost)}$ W.`,
+      String.raw`$T_L\dot S_\mathrm{gen} = ${sig($.Tout)}\times ${sig($.sgen)} = ${sig($.lost)}$ W.`,
     ],
     second: ($) => {
       const areaFt = $.area / M_PER_FT ** 2;
@@ -560,7 +559,7 @@ const ch6entropy = [
       const tinR = $.Tin / K_PER_R;
       const toutR = $.Tout / K_PER_R;
       const sgen = q * (1 / (toutR * K_PER_R) - 1 / (tinR * K_PER_R));
-      return { q, sgen, lost: $.Tin * sgen };
+      return { q, sgen, lost: q * (1 - $.Tout / $.Tin) };
     },
     sim: {
       scenario: 'wall',
@@ -572,7 +571,7 @@ const ch6entropy = [
       },
       read: (c) => ({ q: c.q, sgen: c.sgen, lost: c.lost }),
     },
-    cases: [kase(cite('entropy'), { layer: 'wall', tout: 0, area: 40 }, { q: 190.79, sgen: 0.0498659, lost: 14.6681 })],
+    cases: [kase(cite('entropy'), { layer: 'wall', tout: 0, area: 40 }, { q: 190.79, sgen: 0.0498659, lost: 13.6209 })],
   }),
 
   problem({
@@ -659,132 +658,6 @@ const ch6entropy = [
   }),
 
   problem({
-    id: 'u5.6.exit',
-    title: 'Where the turbine exit sits',
-    exam: 'u5',
-    ch: '6',
-    lab: 'ts',
-    kind: 'conceptual',
-    src: cite('entropy'),
-    topics: ['turbine-efficiency'],
-    principles: ['isentropic-efficiency'],
-    variety: ['configuration'],
-    level: 2,
-    vars: {
-      path: choice(
-        ['super', 'exhausts at 500 kPa, still superheated, with the efficiency below'],
-        ['wet', 'exhausts at 10 kPa, inside the dome, with the efficiency below'],
-        ['isen', 'exhausts at 10 kPa on the isentrope'],
-      ),
-      tIn: celsius(370, 430, 10),
-      eta: range(0.75, 0.9, 0.05, ''),
-    },
-    derive: ($) => ({ eta: $.path === 'isen' ? 1 : $.eta }),
-    text: (T) => String.raw`Steam enters a turbine at 3 MPa and ${T.tIn} °C. The turbine ${T.path}. When the path names an efficiency, that efficiency is ${T.eta}. How does the actual exit compare with the isentropic exit at the same pressure?`,
-    parts: [
-      mc('call', [
-        ['hotter', 'Hotter, and at a higher entropy', 'Both exits are superheated. The real turbine extracts less work, so it leaves hotter than the isentrope and to the right of it.'],
-        ['sameT', 'The same temperature, and at a higher entropy', 'Both exits are in the dome at one pressure, so they share the saturation temperature. The real exit is drier, and its entropy is higher.'],
-        ['sameS', 'The same temperature and the same entropy', 'The efficiency is 1, so the exit is the isentropic state. Nothing is generated.'],
-      ], ($) => ($.path === 'super' ? 'hotter' : $.path === 'wet' ? 'sameT' : 'sameS'), { label: 'the exit' }),
-    ],
-    hints: [
-      'Ask two questions. Is the efficiency 1? If not, is the exit pressure low enough to land in the dome?',
-      'Inside the dome the temperature is fixed by the pressure. Outside it, a less efficient turbine leaves the steam hotter.',
-    ],
-    steps: ($) => [
-      $.path === 'isen'
-        ? 'The efficiency is 1, so the exit state is the isentropic exit.'
-        : $.path === 'wet'
-          ? 'The exhaust is in the dome, so the temperature matches the isentropic exit and the entropy does not.'
-          : 'The exhaust is superheated, so a lower efficiency leaves the steam both hotter and at a higher entropy.',
-    ],
-    second: ($) => {
-      const p2 = $.path === 'super' ? 5e5 : 10e3;
-      const one = waterTP(fromC($.tIn), 3e6);
-      const twoS = waterP(p2, 's', one.s);
-      const h2 = expansionExit(one.h, twoS.h, $.eta);
-      const two = waterP(p2, 'h', h2);
-      const sgen = two.s - one.s;
-      const call = sgen < 1 ? 'sameS' : Math.abs(two.T - twoS.T) < 0.5 ? 'sameT' : 'hotter';
-      return { call };
-    },
-    sim: {
-      scenario: 'real',
-      setup(s, $) {
-        s.mode = 'turbine';
-        s.p = 3e6;
-        s.T1 = fromC($.tIn);
-        s.p2 = $.path === 'super' ? 5e5 : 10e3;
-        s.eta = $.eta;
-      },
-      read: (c) => {
-        if (c.sgen < 1) return { call: 'sameS' };
-        if (Math.abs(c.T2 - c.T2s) < 0.5) return { call: 'sameT' };
-        return { call: 'hotter' };
-      },
-    },
-    cases: [
-      kase(cite('entropy'), { path: 'super', tIn: 400, eta: 0.85 }, { call: 'hotter' }),
-      kase(cite('entropy'), { path: 'wet', tIn: 400, eta: 0.85 }, { call: 'sameT' }),
-      kase(cite('entropy'), { path: 'isen', tIn: 400, eta: 0.85 }, { call: 'sameS' }),
-    ],
-  }),
-
-  problem({
-    id: 'u5.6.sign',
-    title: 'Sign of an ideal-gas entropy change',
-    exam: 'u5',
-    ch: '6',
-    lab: null,
-    kind: 'conceptual',
-    src: cite('ideal-gas-heat-capacities'),
-    topics: ['entropy-gas'],
-    principles: ['entropy-balance'],
-    variety: ['configuration'],
-    level: 2,
-    vars: {
-      proc: choice(
-        ['compress', 'compressed isothermally'],
-        ['expand', 'expanded isothermally'],
-        ['heat', 'heated at constant pressure'],
-      ),
-      T: range(280, 340, 10, 'K'),
-      factor: range(2, 6, 0.5, ''),
-    },
-    text: (T) => String.raw`Air at ${T.T} K is ${T.proc}. A compression multiplies the pressure by ${T.factor}. An expansion divides it by ${T.factor}. The heating raises the temperature by 80 K. What is the sign of the entropy change?`,
-    parts: [
-      mc('sign', [
-        ['negative', 'Negative', 'Isothermal compression raises the pressure, and the pressure term is the whole change. It lowers the entropy.'],
-        ['positive', 'Positive', 'Isothermal expansion lowers the pressure, so the pressure term is positive. Isobaric heating raises the entropy through the temperature term.'],
-        ['zero', 'Zero', 'Zero would need both the temperature change and the pressure change to vanish. None of these three processes does that.'],
-      ], ($) => ($.proc === 'compress' ? 'negative' : 'positive'), { label: 'the entropy change' }),
-    ],
-    hints: [
-      'Write the two terms. One follows the temperature. The other is minus R times the log of the pressure ratio.',
-      'Heating at constant pressure has no pressure term. An isothermal pressure change has no temperature term.',
-    ],
-    steps: ($) => [
-      $.proc === 'compress'
-        ? String.raw`$\Delta s = -R\ln(${$.factor})$, which is negative.`
-        : $.proc === 'expand'
-          ? String.raw`$\Delta s = -R\ln(1/${$.factor}) = R\ln(${$.factor})$, which is positive.`
-          : String.raw`$\Delta s = \int c_p\,dT/T$ from ${$.T} K to ${$.T + 80} K, which is positive.`,
-    ],
-    second: ($) => {
-      const p1 = 1e5;
-      const p2 = $.proc === 'compress' ? $.factor * p1 : $.proc === 'expand' ? p1 / $.factor : p1;
-      const T2 = $.proc === 'heat' ? $.T + 80 : $.T;
-      const ds = idealGasDeltaS(AIR, { T1: $.T, p1, T2, p2 });
-      return { sign: ds < 0 ? 'negative' : 'positive' };
-    },
-    cases: [
-      kase(cite('ideal-gas-heat-capacities'), { proc: 'compress', T: 300, factor: 4 }, { sign: 'negative' }),
-      kase(cite('ideal-gas-heat-capacities'), { proc: 'heat', T: 300, factor: 4 }, { sign: 'positive' }),
-    ],
-  }),
-
-  problem({
     id: 'u5.6.generation',
     title: 'What changes the entropy a wall generates',
     exam: 'u5',
@@ -803,7 +676,7 @@ const ch6entropy = [
         ['R', 'the R-value is doubled'],
       ),
       tout: celsius(-5, 10, 5),
-      area: range(20, 80, 10, 'm²'),
+      area: range(20, 80, 5, 'm²'),
     },
     text: (T) => String.raw`A room at 21 °C loses heat through ${T.area} m² of a wall with R-25. Outdoors is ${T.tout} °C. What happens to the entropy generation if ${T.move}?`,
     parts: [
@@ -854,74 +727,6 @@ const ch6entropy = [
     ],
   }),
 
-  problem({
-    id: 'u5.6.reversible',
-    title: 'When an adiabatic device changes its entropy',
-    exam: 'u5',
-    ch: '6',
-    lab: 'efficiency',
-    kind: 'conceptual',
-    src: cite('adiabatic'),
-    topics: ['compressor-efficiency'],
-    principles: ['isentropic-efficiency'],
-    variety: ['configuration'],
-    level: 1,
-    vars: {
-      device: choice(
-        ['rev-c', 'a reversible adiabatic compressor'],
-        ['real-c', 'an adiabatic compressor with efficiency 0.80'],
-        ['rev-t', 'a reversible adiabatic turbine'],
-        ['real-t', 'an adiabatic turbine with efficiency 0.80'],
-      ),
-      T1: range(280, 320, 10, 'K'),
-      rp: range(3, 8, 0.5, ''),
-    },
-    valid: ($) => {
-      try {
-        const compressing = $.device.endsWith('c');
-        const p1 = compressing ? 1e5 : $.rp * 1e5;
-        const p2 = compressing ? $.rp * 1e5 : 1e5;
-        const T2s = isentropicT(AIR, $.T1, p1, p2);
-        return T2s > 201 && T2s < 2000;
-      } catch {
-        return false;
-      }
-    },
-    text: (T) => String.raw`The device is ${T.device}. Air enters at ${T.T1} K. A compressor raises the pressure by a factor ${T.rp}. A turbine lowers it by that factor. What is the entropy change of the air?`,
-    parts: [
-      mc('ds', [
-        ['zero', 'Zero', 'Reversible and adiabatic together mean isentropic. The entropy of the air does not change. An efficiency of 0.80 is not that device.'],
-        ['positive', 'Positive', 'An efficiency below 1 puts the exit off the isentrope. For an adiabatic compressor or turbine the exit entropy is higher, not lower.'],
-        ['negative', 'Negative', 'A turbine can leave the air colder and still at a higher entropy. Adiabatic does not mean the entropy falls.'],
-      ], ($) => ($.device.startsWith('rev') ? 'zero' : 'positive'), { label: 'the entropy change' }),
-    ],
-    hints: [
-      'Split the description into the two words that matter: adiabatic, and reversible or not.',
-      'Adiabatic removes the heat term. Reversible removes the generation. Anything short of reversible generates entropy.',
-    ],
-    steps: ($) => [
-      $.device.startsWith('rev')
-        ? 'Reversible and adiabatic means s2 = s1. The entropy change is zero.'
-        : 'The efficiency is 0.80, so the exit is not the isentropic state and the entropy of the air rises.',
-    ],
-    second: ($) => {
-      const compressing = $.device.endsWith('c');
-      const eta = $.device.startsWith('rev') ? 1 : 0.8;
-      const p1 = compressing ? 1e5 : $.rp * 1e5;
-      const p2 = compressing ? $.rp * 1e5 : 1e5;
-      const T2s = isentropicT(AIR, $.T1, p1, p2);
-      const h1 = AIR.h($.T1);
-      const h2s = AIR.h(T2s);
-      const h2 = compressing ? compressionExit(h1, h2s, eta) : expansionExit(h1, h2s, eta);
-      const T2 = tFromH(AIR, h2);
-      const ds = AIR.s(T2, p2) - AIR.s($.T1, p1);
-      return { ds: Math.abs(ds) < 0.05 ? 'zero' : 'positive' };
-    },
-    cases: [
-      kase(cite('adiabatic'), { device: 'rev-c', T1: 300, rp: 4 }, { ds: 'zero' }),
-      kase(cite('adiabatic'), { device: 'real-t', T1: 300, rp: 4 }, { ds: 'positive' }),
-    ],
-  }),
 ];
 
 export default ch6entropy;

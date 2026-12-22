@@ -9,9 +9,10 @@ import u3situations from './bank/u3situations.js';
 import ch6 from './bank/ch6.js';
 import u4situations from './bank/u4situations.js';
 import ch6entropy from './bank/ch6entropy.js';
+import u5situations from './bank/u5situations.js';
 import instruments from './bank/instruments.js';
 
-export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...instruments];
+export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...instruments];
 
 const byIdMap = new Map(PROBLEMS.map((p) => [p.id, p]));
 
