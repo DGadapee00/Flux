@@ -59,8 +59,8 @@ const ch12 = [
         scale: 1e-3,
         label: 'tip deflection downward',
         traps: [
-          [($) => ($.P * $.L ** 3) / (8 * ei($.b, $.h)), 'That is the tip drop of a uniform load, wL^4/8EI, with wL written in place of P. A point load is PL^3/3EI.'],
-          [($) => ($.P * $.L ** 3) / (48 * ei($.b, $.h)), 'PL^3/48EI is the midspan drop of a simple span. This beam is fixed at one end.'],
+          [($) => ($.P * $.L ** 3) / (8 * ei($.b, $.h)), 'That is the tip drop of a uniform load, $wL^4/8EI$, with $wL$ written in place of $P$. A point load gives $PL^3/3EI$.'],
+          [($) => ($.P * $.L ** 3) / (48 * ei($.b, $.h)), '$PL^3/48EI$ is the midspan drop of a simple span. This beam is fixed at one end.'],
         ],
       }),
       sym('dsym', 'P*L^3/(3*E*I)', { P: 'N', L: 'm', E: 'Pa', I: 'm^4' }, ($) => ($.P * $.L ** 3) / (3 * $.E * $.I), { unit: 'm', label: 'tip drop, as a formula' }),
@@ -113,7 +113,7 @@ const ch12 = [
         scale: 1e-3,
         label: 'midspan deflection downward',
         traps: [
-          [($) => ($.w * $.L ** 4) / (8 * ei($.b, $.h)), 'wL^4/8EI is a cantilever with the same uniform load. A simple span is 5wL^4/384EI.'],
+          [($) => ($.w * $.L ** 4) / (8 * ei($.b, $.h)), '$wL^4/8EI$ is a cantilever with the same uniform load. A simple span gives $5wL^4/384EI$.'],
           [($) => ($.w * $.L ** 4) / (384 * ei($.b, $.h)), 'The 5 in the numerator is missing. The midspan drop is five times that.'],
         ],
       }),
@@ -179,13 +179,13 @@ const ch12 = [
         label: 'deflection at the lowest point',
         traps: [
           [($) => simplePointDeflection($.P, $.L, $.aFrac * $.L, ei(0.04, 0.08)).under, 'That is the drop under the load, not at the station where the slope is zero.'],
-          [($) => ($.P * $.L ** 3) / (48 * ei(0.04, 0.08)), 'PL^3/48EI puts the load at midspan. This load is off center.'],
+          [($) => ($.P * $.L ** 3) / (48 * ei(0.04, 0.08)), '$PL^3/48EI$ puts the load at midspan. This load is off center.'],
         ],
       }),
     ],
     hints: [
       'The moment peaks at the load. The deflection peaks where the slope is zero, in the longer part of the span.',
-      String.raw`With the load a distance a from the left and a less than L/2, the lowest point is at $L - \sqrt{(L^2 - a^2)/3}$.`,
+      String.raw`With the load a distance $a$ from the left and $a < L/2$, the lowest point is at $L - \sqrt{(L^2 - a^2)/3}$.`,
     ],
     steps: ($, sig) => {
       const beam = simplePointDeflection($.P, $.L, $.aFrac * $.L, ei(0.04, 0.08));
@@ -243,7 +243,7 @@ const ch12 = [
         scale: KN,
         label: 'upward prop reaction',
         traps: [
-          [($) => ($.w * $.L) / 2, 'wL/2 is each reaction of a simple span. The prop on a cantilever carries 3wL/8.'],
+          [($) => ($.w * $.L) / 2, '$wL/2$ is each reaction of a simple span. The prop on a cantilever carries $3wL/8$.'],
           [($) => $.w * $.L, 'wL is the whole load, which is what the wall carries when there is no prop.'],
         ],
       }),
@@ -251,8 +251,8 @@ const ch12 = [
         scale: KN,
         label: 'wall moment',
         traps: [
-          [($) => -($.w * $.L * $.L) / 2, 'wL²/2 is the wall moment with the prop removed. With the prop, that moment is a quarter as large.'],
-          [($) => -($.w * $.L * $.L) / 12, 'wL²/12 is the end moment of a beam fixed at both ends. This far end is pinned, so the moment is wL²/8.'],
+          [($) => -($.w * $.L * $.L) / 2, '$wL^2/2$ is the wall moment with the prop removed. With the prop, that moment is a quarter as large.'],
+          [($) => -($.w * $.L * $.L) / 12, '$wL^2/12$ is the end moment of a beam fixed at both ends. This far end is pinned, so the moment is $wL^2/8$.'],
         ],
       }),
     ],
@@ -309,7 +309,7 @@ const ch12 = [
         label: 'midspan sag',
         traps: [
           [($) => shelfOpen($.span, $.load, 12, 1).drop, 'That uses the nominal 1 in by 12 in rectangle. The dressed board is 0.75 in by 11.25 in.'],
-          [($) => shelfOpen($.span, $.load).drop * (384 / 40), 'wL^4/8EI is a cantilever. This shelf sits on a support at each end.'],
+          [($) => shelfOpen($.span, $.load).drop * (384 / 40), '$wL^4/8EI$ is a cantilever. This shelf sits on a support at each end.'],
         ],
       }),
     ],
@@ -340,7 +340,7 @@ const ch12 = [
 
   problem({
     id: 'u8.12.allow',
-    title: 'Load that reaches L/360',
+    title: 'Load that reaches the sag limit',
     exam: 'u8',
     ch: '12',
     lab: 'curve',
@@ -353,14 +353,14 @@ const ch12 = [
       b: range(20, 80, 20, 'mm', 1e-3),
       h: range(40, 120, 20, 'mm', 1e-3),
     },
-    text: (T) => String.raw`A beam ${T.L} m long is supported at both ends. The section is ${T.b} mm by ${T.h} mm and E is 200 GPa. It carries a uniform load. Find the load that makes the midspan drop equal to L/360.`,
+    text: (T) => String.raw`A beam ${T.L} m long is supported at both ends. The section is ${T.b} mm by ${T.h} mm and E is 200 GPa. It carries a uniform load. Find the load that makes the midspan drop equal to $L/360$.`,
     parts: [
       num('w', ($) => allowLoad($), 'kN/m', {
         scale: KN,
         label: 'uniform load',
         traps: [
-          [($) => (8 * ei($.b, $.h)) / (360 * $.L ** 3), 'That sets a cantilever tip, wL^4/8EI, equal to L/360. This beam is simply supported.'],
-          [($) => (384 * ei($.b, $.h)) / (360 * $.L ** 3), 'The 5 in 5wL^4/384EI was dropped, so the load is five times too large.'],
+          [($) => (8 * ei($.b, $.h)) / (360 * $.L ** 3), 'That sets a cantilever tip, $wL^4/8EI$, equal to $L/360$. This beam is simply supported.'],
+          [($) => (384 * ei($.b, $.h)) / (360 * $.L ** 3), 'The 5 in $5wL^4/384EI$ was dropped, so the load is five times too large.'],
         ],
       }),
     ],
@@ -464,11 +464,11 @@ const ch12 = [
         ['eighth', 'It falls to one eighth.', 'I of a rectangle grows with the depth cubed. Doubling the depth multiplies I by 8, and the deflection by 1/8. Bending stress would have fallen only to a quarter.'],
         ['half', 'It falls to one half.', 'Doubling the width doubles I and halves the deflection. Depth is the dimension that cubes.'],
         ['double', 'It doubles.', 'The tip deflection is linear in the load. Doubling the load doubles the drop. It does not square.'],
-        ['same', 'It does not change.', 'Load, width, and depth all sit in PL^3/3EI. None of them leaves the tip where it was.'],
+        ['same', 'It does not change.', 'Load, width and depth all sit in $PL^3/3EI$. None of them leaves the tip where it was.'],
       ], ($) => ($.change === 'depth' ? 'eighth' : $.change === 'width' ? 'half' : 'double')),
     ],
     hints: [
-      'The tip drop is PL^3 over 3EI. I is bh^3/12, so depth and width do not enter the same way.',
+      'The tip drop is $PL^3/3EI$ and $I = bh^3/12$, so depth and width do not enter the same way.',
       'A factor of two in the load stays a factor of two. A factor of two in the depth becomes eight in I.',
     ],
     steps: ($) => [
@@ -520,20 +520,20 @@ const ch12 = [
     text: (T) => String.raw`A uniform load of ${T.mag} kN/m stands on a cantilever. The tip is ${T.support}. What does the tip do?`,
     parts: [
       mc('which', [
-        ['none', 'It stays put. The prop reaction is whatever force that requires.', 'Compatibility says the tip deflection is zero. That one condition finds the redundant force, 3wL/8 upward.'],
-        ['full', 'It drops by wL^4/8EI, and the wall moment is wL^2/2.', 'With no prop the beam is a cantilever. The whole drop lands at the tip.'],
+        ['none', 'It stays put. The prop reaction is whatever force that requires.', 'Compatibility says the tip deflection is zero. That one condition finds the redundant force, $3wL/8$ upward.'],
+        ['full', 'It drops by $wL^4/8EI$, and the wall moment is $wL^2/2$.', 'With no prop the beam is a cantilever. The whole drop lands at the tip.'],
         ['half', 'It drops half as far as the unpropped tip.', 'The prop does not split the difference. It removes the tip deflection entirely.'],
         ['up', 'It rises, because the prop pushes up.', 'The prop pushes up, and the load pushes down. On this beam they meet at zero tip deflection, not at an upward one.'],
       ], ($) => ($.support === 'held' ? 'none' : 'full')),
     ],
     hints: [
       'A prop is a support you add because the deflection there is required to be zero.',
-      'Take the prop away and the tip drop is the ordinary cantilever value, wL^4/8EI.',
+      'Take the prop away and the tip drop is the ordinary cantilever value, $wL^4/8EI$.',
     ],
     steps: ($) => [
       $.support === 'held'
-        ? 'The prop holds the tip at zero deflection. The reaction is 3wL/8.'
-        : 'The free tip drops by wL^4/8EI. The wall moment is wL^2/2.',
+        ? 'The prop holds the tip at zero deflection. The reaction is $3wL/8$.'
+        : 'The free tip drops by $wL^4/8EI$. The wall moment is $wL^2/2$.',
     ],
     second: ($) => ({ which: $.support === 'held' ? 'none' : 'full' }),
     sim: {
@@ -673,7 +673,7 @@ const ch12 = [
       const i = $.kind === 'simple' ? curve.x.findIndex((x) => x >= $.L / 2 - 1e-12) : curve.x.length - 1;
       return { total: -curve.y[i] / 1e-3 };
     },
-    cases: [kase(cite('superposition'), { kind: 'simple', L: 4, w: 5, P: 10, h: 80 }, { total: 87.890625 })],
+    cases: [kase(cite('superposition'), { kind: 'simple', L: 4, w: 5, P: 10, h: 120 }, { total: 26.041666666666668 })],
   }),
 
   problem({

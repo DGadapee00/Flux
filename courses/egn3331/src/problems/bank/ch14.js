@@ -72,7 +72,7 @@ const ch14 = [
     ],
     hints: [
       'For a linear bar the energy is half the axial force times the elongation.',
-      'The elongation is NL/AE. The energy is N²L over 2AE.',
+      'The elongation is $NL/AE$. The energy is $N^2L/2AE$.',
     ],
     steps: ($, sig) => {
       const bar = axialBar($.N, $.L, $.A, E);
@@ -120,7 +120,7 @@ const ch14 = [
         scale: MM,
         traps: [
           [($) => ($.P * $.L ** 3) / (48 * beamEI($.b, $.h)), 'That is a simple span with the load at midspan, not a cantilever.'],
-          [($) => ($.P * $.L ** 3) / beamEI($.b, $.h), 'The cantilever tip is PL³ over 3EI, not over EI.'],
+          [($) => ($.P * $.L ** 3) / beamEI($.b, $.h), 'The cantilever tip drops $PL^3/3EI$. The 3 was left out.'],
         ],
       }),
       num('U', ($) => {
@@ -129,13 +129,13 @@ const ch14 = [
       }, 'J', {
         traps: [
           [($) => $.P * ($.P * $.L ** 3) / (3 * beamEI($.b, $.h)), 'That is Pδ. The energy is half of that.'],
-          [($) => ($.P * $.P * $.L ** 3) / (2 * beamEI($.b, $.h)), 'The bending integral of this cantilever is P²L³ over 6EI.'],
+          [($) => ($.P * $.P * $.L ** 3) / (2 * beamEI($.b, $.h)), 'The bending integral of this cantilever is $P^2L^3/6EI$, not $P^2L^3/2EI$.'],
         ],
       }),
     ],
     hints: [
-      'The tip drop of a cantilever is PL³ over 3EI, and the energy is half the load times that drop.',
-      'I for a rectangle is bh³/12. Differentiate the energy with respect to P and the tip drop comes back.',
+      'The tip drop of a cantilever is $PL^3/3EI$, and the energy is half the load times that drop.',
+      '$I$ for a rectangle is $bh^3/12$. Differentiate the energy with respect to $P$ and the tip drop comes back.',
     ],
     steps: ($, sig) => {
       const EI = beamEI($.b, $.h);
@@ -198,7 +198,7 @@ const ch14 = [
     ],
     hints: [
       'A dummy load at the station, set to zero after differentiating, finds a deflection where no real load acts.',
-      'With the tip load P and a dummy Q at distance a from the wall, ∂M/∂Q is (a − x) on the wall side of the station and zero beyond it.',
+      'With the tip load $P$ and a dummy $Q$ at distance $x$ from the wall, $\\partial M/\\partial Q$ is $-(x - s)$ at a cut $s$ from the wall, and zero beyond the station.',
     ],
     steps: ($, sig) => {
       const x = $.a * $.L;
@@ -340,8 +340,8 @@ const ch14 = [
       }),
     ],
     hints: [
-      'Torsion energy is half the torque times the angle, and the angle is TL over GJ.',
-      'J for a solid circle is πd⁴/32. G here is 75 GPa, not the 200 GPa tensile modulus.',
+      'Torsion energy is half the torque times the angle, and the angle is $TL/GJ$.',
+      '$J$ for a solid circle is $\\pi d^4/32$. $G$ here is 75 GPa, not the 200 GPa tensile modulus.',
     ],
     steps: ($, sig) => {
       const s = torsionStrain($.T, $.L, G, polarJ($.d / 2, 0));
@@ -406,7 +406,7 @@ const ch14 = [
     ],
     hints: [
       'The factor is one plus the square root of one plus twice the drop over the static stretch.',
-      'The static stretch is WL/AE. The maximum stress is the factor times W/A.',
+      'The static stretch is $WL/AE$. The maximum stress is the factor times $W/A$.',
     ],
     steps: ($, sig) => {
       const hit = impactDrop($.W, $.L, area($.d), E, $.h);
@@ -531,7 +531,7 @@ const ch14 = [
     ],
     hints: [
       'Turn the allowable stress into a factor on the static stress, then solve the impact factor for the height.',
-      'With n = σA/W and δ_st = WL/AE, the height is (δ_st/2) times ((n − 1)² − 1).',
+      'With $n = \\sigma A/W$ and $\\delta_{st} = WL/AE$, the height is $\\tfrac12\\delta_{st}[(n-1)^2 - 1]$.',
     ],
     steps: ($, sig) => {
       const r = dropHeightForStress($.W, $.L, area($.d), E, $.sig);
@@ -582,7 +582,7 @@ const ch14 = [
       mc('which', [
         ['quadruple', 'It quadruples.', 'Energy follows the square of the force. Doubling the force multiplies the energy by four.'],
         ['double', 'It doubles.', 'Energy is linear in the length. Doubling the length doubles the energy. The force is the change that squares.'],
-        ['same', 'It stays the same.', 'Both the force and the length are in N²L/2AE.'],
+        ['same', 'It stays the same.', 'Both the force and the length are in $N^2L/2AE$.'],
         ['half', 'It falls by half.', 'Nothing in this change divides the energy by two.'],
       ], ($) => ($.change === 'load' ? 'quadruple' : 'double')),
     ],
@@ -592,7 +592,7 @@ const ch14 = [
     ],
     steps: ($) => [
       $.change === 'load'
-        ? 'U follows N², so doubling the force quadruples the energy.'
+        ? '$U$ follows $N^2$, so doubling the force quadruples the energy.'
         : 'U follows L, so doubling the length doubles the energy.',
     ],
     second: ($) => ({ which: $.change === 'load' ? 'quadruple' : 'double' }),

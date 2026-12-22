@@ -509,9 +509,9 @@ const ch8 = [
     text: (T) => String.raw`A closed thin cylinder is at $${T.p}$ MPa. Then ${T.change}. What happens to the hoop stress?`,
     parts: [
       mc('effect', [
-        ['halves', 'The hoop stress is cut in half.', 'Hoop stress is pr/t, so doubling the thickness halves it, and doubling pressure and thickness together leaves it unchanged.'],
-        ['doubles', 'The hoop stress doubles.', 'Pressure and radius are both in the numerator.'],
-        ['same', 'The hoop stress is unchanged.', 'The pressure and the thickness have to change by the same factor for pr/t to stay put.'],
+        ['halves', 'The hoop stress is cut in half.', 'Hoop stress is $pr/t$, so doubling the thickness halves it, and doubling pressure and thickness together leaves it unchanged.'],
+        ['doubles', 'The hoop stress doubles.', 'Hoop stress is $pr/t$. Doubling the pressure alone or the radius alone doubles it.'],
+        ['same', 'The hoop stress is unchanged.', 'The pressure and the thickness have to change by the same factor for $pr/t$ to stay put.'],
         ['zero', 'The hoop stress drops to zero.', 'None of these changes removes the pressure or the radius.'],
       ], ($) => ($.change === 'wall' ? 'halves' : $.change === 'both' ? 'same' : 'doubles')),
     ],
@@ -672,7 +672,7 @@ const ch8 = [
       String.raw`Centre $(\varepsilon_x+\varepsilon_y)/2$, radius $\sqrt{((\varepsilon_x-\varepsilon_y)/2)^2 + (\gamma_{xy}/2)^2}$. Then $\tan 2\theta_p = \gamma_{xy}/(\varepsilon_x - \varepsilon_y)$, choosing the root that gives $\varepsilon_1$.`,
     ],
     steps: ($, sig) => [
-      String.raw`Centre $C = ${sig($.C / UE)}\ \mu\varepsilon$. Radius $R = \sqrt{${sig(($.ex - $.ey) / 2 / UE)}^2 + ${sig($.g / 2 / UE)}^2} = ${sig($.R / UE)}\ \mu\varepsilon$.`,
+      String.raw`Centre $C = ${sig($.C / UE)}\ \mu\varepsilon$. Radius $R = \sqrt{${sig(Math.abs($.ex - $.ey) / 2 / UE)}^2 + ${sig(Math.abs($.g) / 2 / UE)}^2} = ${sig($.R / UE)}\ \mu\varepsilon$.`,
       String.raw`$\varepsilon_1 = C + R = ${sig($.e1 / UE)}$ and $\varepsilon_2 = C - R = ${sig($.e2 / UE)}\ \mu\varepsilon$.`,
       String.raw`$2\theta_p = ${sig(2 * $.thetaP)}^\circ$, so $\theta_p = ${sig($.thetaP)}$°. The largest shear strain is $2R = ${sig($.gmax / UE)}\ \mu\mathrm{rad}$.`,
     ],
@@ -741,7 +741,7 @@ const ch8 = [
     ],
     steps: ($, sig) => [
       $.kind === 'rect'
-        ? String.raw`$\varepsilon_x = ${$.ra}$, $\varepsilon_y = ${$.rc}$, $\gamma_{xy} = 2(${$.rb}) - ${$.ra} - (${$.rc}) = ${sig($.gxy / UE)}\ \mu\mathrm{rad}$.`
+        ? String.raw`$\varepsilon_x = ${$.ra}$, $\varepsilon_y = ${$.rc}$, $\gamma_{xy} = 2(${$.rb}) - (${$.ra}) - (${$.rc}) = ${sig($.gxy / UE)}\ \mu\mathrm{rad}$.`
         : String.raw`$\varepsilon_x = ${$.ra}$, $\varepsilon_y = (2\varepsilon_b + 2\varepsilon_c - \varepsilon_a)/3 = ${sig($.ey / UE)}$, $\gamma_{xy} = (2/\sqrt3)(\varepsilon_b - \varepsilon_c) = ${sig($.gxy / UE)}\ \mu\mathrm{rad}$.`,
       String.raw`$\sigma_x = \dfrac{200\ \mathrm{GPa}}{0.91}(\varepsilon_x + 0.3\varepsilon_y) = ${sig($.sx / MPA)}$ MPa.`,
       String.raw`$G = 200/2.6 = 76.9$ GPa, so $\tau_{xy} = ${sig($.txy / MPA)}$ MPa.`,
@@ -782,8 +782,8 @@ const ch8 = [
     parts: [
       mc('reads', [
         ['same', 'The same as a gauge along x.', 'Every gauge reads the same only when the strain circle has shrunk to a point, which needs εx = εy and no shear.'],
-        ['zero', 'Zero.', 'A 45° gauge reads (εx + εy)/2 + γxy/2. It is zero when the normal strains cancel and there is no shear.'],
-        ['half', 'Half the shear strain, γ/2.', 'With no normal strains, the 45° gauge reads γxy sin 45° cos 45°, which is γxy/2.'],
+        ['zero', 'Zero.', 'A 45° gauge reads $(\\varepsilon_x + \\varepsilon_y)/2 + \\gamma_{xy}/2$. It is zero when the normal strains cancel and there is no shear.'],
+        ['half', 'Half the shear strain, γ/2.', 'With no normal strains, the 45° gauge reads $\\gamma_{xy}\\sin 45^\\circ\\cos 45^\\circ = \\gamma_{xy}/2$.'],
         ['full', 'The full shear strain γ.', 'A gauge never reads γ itself. The shear enters through sin θ cos θ, which is at most 1/2.'],
       ], ($) => ({ shear: 'half', equal: 'same', opposite: 'zero' }[$.state])),
     ],

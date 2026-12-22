@@ -529,7 +529,7 @@ const ch9 = [
       const relGap = gap / scale;
       return relGap < 0.005 || relGap > 0.05;
     },
-    text: (T) => String.raw`The stress at a point is ${T.kind}, with magnitude ${T.mag} MPa. In plane stress, how do the Tresca and von Mises equivalent stresses compare?`,
+    text: (T, $, sig) => String.raw`The stress at a point is ${{ axial: `a tension of ${T.mag} MPa`, shear: `a pure shear of ${T.mag} MPa`, both: `a tension of ${T.mag} MPa with a shear of ${sig($.mag / 2 / MPA)} MPa` }[$.kind]}. In plane stress, how do the Tresca and von Mises equivalent stresses compare?`,
     parts: [
       mc('which', [
         ['equal', 'They are equal.', 'Under uniaxial tension both equivalents equal the tensile stress. A shear stress pulls them apart.'],

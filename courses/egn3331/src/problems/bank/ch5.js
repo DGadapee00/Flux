@@ -65,16 +65,16 @@ const ch5 = [
         scale: MPA,
         label: 'outer shear stress',
         traps: [
-          [($) => (32 * $.T) / (Math.PI * $.d ** 3), 'J was taken as the second moment I. For a circle, J = 2I, so that stress is twice the torsion stress.'],
-          [($) => (16 * $.T) / (Math.PI * $.d ** 2), 'One power of the diameter was dropped. The stress is 16T over πd³, not πd².'],
+          [($) => (32 * $.T) / (Math.PI * $.d ** 3), '$J$ was taken as the second moment $I$. For a circle $J = 2I$, so that stress is twice the torsion stress.'],
+          [($) => (16 * $.T) / (Math.PI * $.d ** 2), 'One power of the diameter was dropped. The stress is $16T/\\pi d^3$.'],
         ],
       }),
       num('phi', ($) => roundShaft($.T, $.L, G, $.d, 0).phi, 'deg', {
         scale: DEG,
         label: 'angle of twist',
         traps: [
-          [($) => (2 * $.T * $.L) / (G * polarJ($.d / 2, 0)), 'The angle used I in place of J, so it is twice TL/GJ.'],
-          [($) => ($.T * $.L) / (E_STEEL * polarJ($.d / 2, 0)), 'E was used in place of G. The angle of twist is TL/GJ.'],
+          [($) => (2 * $.T * $.L) / (G * polarJ($.d / 2, 0)), 'The angle used $I$ in place of $J$, so it is twice $TL/GJ$.'],
+          [($) => ($.T * $.L) / (E_STEEL * polarJ($.d / 2, 0)), '$E$ was used in place of $G$. The angle of twist is $TL/GJ$.'],
         ],
       }),
       sym('tsym', '16*T/(pi*d^3)', { T: 'N*m', d: 'm' }, ($) => (16 * $.T) / (Math.PI * $.d ** 3), { unit: 'Pa', label: 'outside stress, as a formula' }),
@@ -230,7 +230,7 @@ const ch5 = [
           [($) => {
             const T = torqueFromPower($.P, $.rpm).T;
             return (T * $.d) / polarJ($.d / 2, 0);
-          }, 'The diameter was used as the radius. The outside is at d/2.'],
+          }, 'The diameter was used as the radius. The outside is at $d/2$.'],
         ],
       }),
     ],
@@ -423,7 +423,7 @@ const ch5 = [
       hp: range(2, 12, 1, 'hp', HP_WATT),
       rpm: range(900, 3600, 150, 'rpm'),
     },
-    text: (T) => String.raw`A Baldor EM3615T-5 is a ${T.hp} hp motor in this version of the problem, running at ${T.rpm} rpm. The catalog shaft is 1.125 in in diameter, and the NEMA 184T usable extension is 2.75 in. Take E as 29000 ksi and Poisson's ratio as 0.30. Find the shear stress in ksi and the angle of twist of that extension in degrees.`,
+    text: (T) => String.raw`A motor with the shaft of a Baldor EM3615T-5 gives ${T.hp} hp at ${T.rpm} rpm. The catalog shaft is 1.125 in in diameter, and the NEMA 184T usable extension is 2.75 in. Take E as 29000 ksi and Poisson's ratio as 0.30. Find the shear stress in ksi and the angle of twist of that extension in degrees.`,
     parts: [
       num('tau', ($) => motorShaft($.hp / HP_WATT, $.rpm).tauMax, 'ksi', {
         scale: KSI,
@@ -513,7 +513,7 @@ const ch5 = [
             const need = solidDiameterRequired(T, $.L, G, $.tau, $.ang);
             return Math.min(need.dShear, need.dTwist);
           }, 'That diameter meets only the looser limit. The shaft has to meet both, so the larger diameter governs.'],
-          [($) => solidDiameterForShear(torqueFromPower($.P, $.rpm).T, $.tau) * 2 ** (1 / 3), 'The stress diameter used J = I. A circular shaft has J = 2I, and the stress formula is 16T over πd³.'],
+          [($) => solidDiameterForShear(torqueFromPower($.P, $.rpm).T, $.tau) * 2 ** (1 / 3), 'The stress diameter used $J = I$. A circular shaft has $J = 2I$, and the stress is $16T/\\pi d^3$.'],
         ],
       }),
     ],
@@ -567,7 +567,7 @@ const ch5 = [
     text: (T) => String.raw`A solid shaft of diameter ${T.d} mm carries ${T.T} N·m. Double ${T.change}. What happens to the shear stress at the outside?`,
     parts: [
       mc('which', [
-        ['eighth', 'It falls to one eighth.', 'J grows with the diameter to the fourth and the radius only with the first power, so stress follows 1/d³. Doubling the diameter divides the stress by 8.'],
+        ['eighth', 'It falls to one eighth.', 'J grows with the diameter to the fourth and the radius only with the first power, so stress follows $1/d^3$. Doubling the diameter divides the stress by 8.'],
         ['double', 'It doubles.', 'Stress is linear in the torque. Doubling the torque doubles the stress. Diameter is the change that cubes.'],
         ['half', 'It falls to one half.', 'Halving would be a doubled area, or a doubled J with the radius held still. Neither is what doubling the diameter does.'],
         ['same', 'It does not change.', 'Both the torque and the diameter are in τ = Tρ/J. Neither leaves the stress where it was.'],
@@ -1058,7 +1058,7 @@ const ch5 = [
       {
         long: 'Length is not in Tc/J, so the stress stays the same; the angle doubles.',
         torque: 'The stress is proportional to T, so it doubles.',
-        thick: 'With d doubled, d³ grows eightfold, so the stress falls to an eighth.',
+        thick: 'With $d$ doubled, $d^3$ grows eightfold, so the stress falls to an eighth.',
         bore: 'J loses (1/2)⁴ = 1/16 of itself, so the stress rises by 16/15, about 7%.',
       }[$.change],
     ],

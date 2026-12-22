@@ -13,6 +13,11 @@
  *   7. levels 1 to 3; `src` is a citation from src/data/textbook.js
  *   8. a part with `alt` accepts the exact value and the table value, each typed to four figures
  *      (no part uses `alt` yet; the check stays for the printed tables a later unit may quote)
+ *   9. plain words outside the TeX: no stray TeX, no symbol spelled out, no "+ -" in a sum, "an"
+ *      before 8, 11 and 18, and every sentence starts with a capital
+ *  10. a request for a formula has a formula box, and a formula box is asked for in words
+ *  11. no version loads its part past yield (src/problems/limits.js), and that limit covers every
+ *      stress the problem asks for
  * And for the bank: every unit that has problems has one in English units.
  */
 import { LAB_META, EXAMS } from '../src/data/catalog.js';
@@ -27,6 +32,7 @@ import { dimEqual, formatDim, parseUnit } from '@flux/subjects/mechanics/units.j
 import { INTERVAL_DAYS, createProgress, memoryStorage, pickSet } from '../src/problems/progress.js';
 import { applyProblem } from '../src/problems/simbridge.js';
 import { mathProse } from '../src/ui/shared.js';
+import { NO_LIMIT, USE, YIELD } from '../src/problems/limits.js';
 import { PRINCIPLES } from '../src/problems/principles.js';
 
 const args = process.argv.slice(2);
@@ -51,6 +57,20 @@ function checkRender(tpl, inst) {
   const blob = strings.join('\n');
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
   for (const s of strings) if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
+  const whys = tpl.parts.flatMap((p) => [...(p.options || []).map((o) => o.why), ...(p.traps || []).map(([, msg]) => msg)].filter(Boolean));
+  for (const s of [...strings, ...whys]) {
+    const words = s.replace(/\$[^$]*\$/g, ' ');
+    if (/[$\\]/.test(words)) err(tpl.id, `TeX outside its dollar signs: ${s}`);
+    if (/\w[\^]|\b(theta|omega|alpha|pi|sqrt|cdot)\b|∂/i.test(words) || /(\b[a-zA-Z]{0,2}[A-Zhrd]|\bt)[²³⁴]|\b(squared|cubed|times [A-Z]{1,2}) over\b|\bsquared times\b|[A-Za-z]\/\d|(?<![A-Za-z\d])\d{1,2}[A-Z]{1,2}\b/.test(words)) err(tpl.id, `math outside its dollar signs: ${s}`);
+    if (/(?<![\\a-z])(Delta|sigma|theta|tau|varepsilon|frac|sqrt|cdot)\b/.test(s)) err(tpl.id, `TeX without its backslash: ${s}`);
+    if (/[+−-] [-−]\s?\d/.test(s)) err(tpl.id, `a sum with two signs together: ${s}`);
+    if (/-\d+(\.\d+)?\^2/.test(s)) err(tpl.id, `a negative number squared without brackets: ${s}`);
+    if (/\b[Aa] \$?(8|11|18)(?![\d-])/.test(s)) err(tpl.id, `"a" where "an" belongs: ${s}`);
+  }
+  if (/^[a-z]|[.?] [a-z]/.test(r.text)) err(tpl.id, `a sentence without a capital: ${r.text}`);
+  const asksFormula = /\bas a formula\b/.test(r.text);
+  const hasFormula = tpl.parts.some((p) => p.kind === 'symbolic');
+  if (asksFormula !== hasFormula) err(tpl.id, asksFormula ? 'asks for a formula with no box for it' : 'has a formula box the text does not ask for');
   // A tab or other control character means a backslash was eaten (\t of \times, \f of \frac).
   for (const s of strings) if (/[\x00-\x08\x09\x0b\x0c\x0e-\x1f]/.test(s)) err(tpl.id, `control character in: ${JSON.stringify(s).slice(0, 80)}`);
 }
@@ -120,6 +140,24 @@ function checkAlt(tpl, inst, label) {
     if (!grade(p, inst.$, typed(table)).correct) err(tpl.id, `${label} ${p.id}: the grader rejects the table value ${typed(table)}`);
     // The table value is an interpolation of the same data; a gap of more than 5% means a wrong row or unit.
     if (Math.abs(table - exact) > 0.05 * Math.abs(exact)) err(tpl.id, `${label} ${p.id}: table ${table} is far from exact ${exact}`);
+  }
+}
+
+const LOAD_UNIT = /^(N|kN|lbf|kip|kN\/m|lb\/ft|psf|N·m|kN·m|MPa|psi|ksi|kW|hp|µε|µrad)$/;
+/** The part is never past yield, and the use listed covers each stress the problem asks for. */
+function checkStrength(tpl, inst, label) {
+  const use = USE[tpl.id];
+  if (!use) {
+    if (!NO_LIMIT[tpl.id] && Object.values(tpl.vars).some((v) => LOAD_UNIT.test(v.unit || ''))) err(tpl.id, 'loaded, but in neither USE nor NO_LIMIT (src/problems/limits.js)');
+    return;
+  }
+  const u = use(inst.$);
+  if (!(u <= 1)) err(tpl.id, `${label} loads its part to ${Number(u).toFixed(2)} of its strength`);
+  for (const p of tpl.parts) {
+    if (p.kind !== 'numeric' || !/^(MPa|ksi|psi)$/.test(p.unit)) continue;
+    const asked = Math.abs(p.get(inst.$)) / YIELD;
+    // In plane stress the largest normal stress is at most 2/√3 of the von Mises stress.
+    if (asked > u * 1.155) err(tpl.id, `${label} ${p.id} is ${asked.toFixed(2)} of yield, above the listed use ${u.toFixed(2)}`);
   }
 }
 
@@ -257,6 +295,7 @@ for (const tpl of PROBLEMS) {
       if (part.kind === 'numeric' && !grade(part, inst.$, String(want)).correct) err(tpl.id, `case part ${pid}: grader rejects ${want}`);
     }
     checkAnswers(tpl, inst, 'case');
+    checkStrength(tpl, inst, 'case');
     checkRender(tpl, inst);
     checkSecond(tpl, inst, 'case');
     checkAlt(tpl, inst, 'case');
@@ -276,6 +315,7 @@ for (const tpl of PROBLEMS) {
       break;
     }
     checkAnswers(tpl, inst, `seed ${seed}`);
+    checkStrength(tpl, inst, `seed ${seed}`);
     checkTraps(tpl, inst);
     if (seed <= 3) {
       for (const p of tpl.parts.filter((q) => q.kind === 'symbolic')) {

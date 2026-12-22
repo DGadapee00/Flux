@@ -47,6 +47,9 @@ export const sym = (id, expr, vars, get, o = {}) => ({
   label: o.label ?? null,
 });
 
+/** "A 80 kg" reads "an 80 kg". A number takes "an" before 8, 11 and 18, in text or in `$…$`. */
+export const articles = (s) => s.replace(/\b([Aa]) (?=\$?(?:8|1[18](?!\d)))/g, '$1n ');
+
 export function problem(spec) {
   return {
     level: 1,
@@ -59,6 +62,8 @@ export function problem(spec) {
     sim: null,
     cases: [],
     ...spec,
+    // A version can start its sentence with a part's name: "a stick of chalk ...".
+    text: (...args) => articles(spec.text(...args)).replace(/^[a-z]/, (c) => c.toUpperCase()),
   };
 }
 

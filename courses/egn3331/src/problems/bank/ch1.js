@@ -86,7 +86,7 @@ function trussChange($) {
   };
 }
 
-const ROD_P = 40 * KN;
+const ROD_P = 30 * KN;
 const ROD_SY = 250e6;
 
 /** How the factor of safety moves when the load doubles or the diameter doubles. */
@@ -136,7 +136,7 @@ const ch1 = [
       scale: MPA,
       label: 'normal stress',
       traps: [
-        [($) => $.P / (Math.PI * $.d * $.d), 'The area was taken as πd², which drops the 4.'],
+        [($) => $.P / (Math.PI * $.d * $.d), 'The area was taken as $\\pi d^2$, which drops the 4 in $\\pi d^2/4$.'],
         [($) => (4 * $.P) / ($.d * $.d), 'π was left out of the area.'],
       ],
     })],
@@ -184,7 +184,7 @@ const ch1 = [
       scale: KSI,
       label: 'normal stress',
       traps: [
-        [($) => $.P / (Math.PI * $.d * $.d), 'The area was taken as πd², which drops the 4.'],
+        [($) => $.P / (Math.PI * $.d * $.d), 'The area was taken as $\\pi d^2$, which drops the 4 in $\\pi d^2/4$.'],
         [($) => (4 * $.P) / ($.d * $.d), 'π was left out of the area.'],
       ],
     })],
@@ -983,9 +983,9 @@ const ch1 = [
     level: 1,
     vars: {
       change: choice(['load', 'double the axial load'], ['diameter', 'double the diameter']),
-      d: range(10, 40, 1, 'mm', MM),
+      d: range(12, 48, 1, 'mm', MM),
     },
-    text: (T) => String.raw`A round rod of diameter $${T.d}$ mm carries 40 kN in tension and yields at 250 MPa. You ${T.change}. What happens to the factor of safety against yield?`,
+    text: (T) => String.raw`A round rod of diameter $${T.d}$ mm carries 30 kN in tension and yields at 250 MPa. You ${T.change}. What happens to the factor of safety against yield?`,
     parts: [
       mc('FS', [
         ['half', 'It falls to half.', 'Doubling the load doubles the stress, so the factor of safety falls to half.'],

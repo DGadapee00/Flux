@@ -64,8 +64,8 @@ const ch13 = [
       }),
     ],
     hints: [
-      'The pinned Euler load is pi squared times EI over L squared. The weak axis uses the smaller depth.',
-      'I = b h cubed over 12, with h the 20 mm side. The stress is that load over the area.',
+      'The pinned Euler load is $\\pi^2EI/L^2$. The weak axis uses the smaller depth.',
+      '$I = bh^3/12$, with $h$ the 20 mm side. The stress is the load over the area.',
     ],
     steps: ($, sig) => {
       const c = weak($.L);
@@ -259,7 +259,7 @@ const ch13 = [
     },
     hints: [
       'Set π squared E over (KL/r) squared equal to the yield stress, and solve for L. The weak-axis r uses the smaller side.',
-      'r = h / sqrt(12). Then L = π r sqrt(E/σY) / K.',
+      '$r = h/\\sqrt{12}$. Then $L = (\\pi r/K)\\sqrt{E/\\sigma_Y}$.',
     ],
     steps: ($, sig) => {
       const depth = Math.min($.b, $.h);
@@ -336,7 +336,7 @@ const ch13 = [
     ],
     hints: [
       'Use the design wall, not a solid circle. The report leaves the ends free to rotate.',
-      'P = π²EI/L² in kip when E is in ksi and I is in in⁴. Compare the stress with 42 ksi.',
+      '$P = \\pi^2EI/L^2$ comes out in kip when $E$ is in ksi and $I$ is in in⁴. Compare the stress with 42 ksi.',
     ],
     steps: ($, sig) => {
       const c = tubeColumn($.L / M_PER_IN, COLUMN_OD_IN, COLUMN_T_IN, COLUMN_E_KSI, COLUMN_FY_KSI, 1);
@@ -386,7 +386,7 @@ const ch13 = [
     text: (T) => String.raw`A pinned 20 mm by 60 mm steel bar is ${T.L} m long. E is 200 GPa. Double ${T.change}. What happens to the weak-axis Euler load?`,
     parts: [
       mc('which', [
-        ['quarter', 'It falls to a quarter.', 'The load follows 1/L squared. Doubling the length divides the load by four.'],
+        ['quarter', 'It falls to a quarter.', 'The load follows $1/L^2$. Doubling the length divides the load by four.'],
         ['double', 'It doubles.', 'The load is linear in E. Doubling the modulus doubles the load.'],
         ['same', 'It stays the same.', 'Both the length and the modulus appear in the Euler load.'],
         ['quadruple', 'It quadruples.', 'Halving the length would multiply the load by four. Doubling the length does the opposite.'],
@@ -438,7 +438,7 @@ const ch13 = [
       change: choice(['turn', 'turn the section'], ['length', 'double the length']),
       L: range(0.8, 3.6, 0.1, 'm'),
     },
-    text: (T) => String.raw`A pinned 20 mm by 60 mm steel bar is ${T.L} m long. E is 200 GPa. You ${T.change}. The turn puts the 60 mm side into the depth. What happens to the Euler load?`,
+    text: (T, $) => String.raw`A pinned 20 mm by 60 mm steel bar is ${T.L} m long. E is 200 GPa.${$.change === 'turn' ? ' You turn the section, so that it has to bow across its 60 mm side.' : ' You double the length.'} What happens to the Euler load?`,
     parts: [
       mc('which', [
         ['nine', 'It becomes nine times as large.', 'I follows the cube of the depth. The side ratio is 3, so the load ratio is 9.'],
@@ -504,7 +504,7 @@ const ch13 = [
       'The smallest load belongs to the largest effective length.',
       'Fixed-free has K = 2. Pinned is K = 1, fixed-pinned is about 0.7, and fixed-fixed is 0.5.',
     ],
-    steps: () => ['K = 2 is the largest factor here, and the load follows 1/K squared, so fixed-free is the smallest load.'],
+    steps: () => ['K = 2 is the largest factor here, and the load follows $1/K^2$, so fixed-free is the smallest load.'],
     second: () => ({ which: 'free' }),
     sim: {
       scenario: 'weak',

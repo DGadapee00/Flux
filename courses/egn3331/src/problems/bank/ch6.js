@@ -241,7 +241,7 @@ const ch6 = [
     vars: {
       M: range(0.4, 6, 0.1, 'kN·m', KN),
     },
-    text: (T) => String.raw`A tee has a 120 mm by 12 mm flange on top of a 12 mm by 100 mm web. The sagging moment is ${T.M} kN·m. Find the top and bottom fiber stresses. Tension is positive. Then write the size of either outer-fiber stress as a formula in $M$, $b$ and $h$.`,
+    text: (T) => String.raw`A tee has a 120 mm by 12 mm flange on top of a 12 mm by 100 mm web. The sagging moment is ${T.M} kN·m. Find the top and bottom fiber stresses. Tension is positive.`,
     parts: [
       num('top', ($) => teeFibers($.M).top, 'MPa', {
         scale: MPA,
@@ -490,7 +490,7 @@ const ch6 = [
       ),
       mag: range(2, 20, 0.5, 'kN', KN),
     },
-    text: (T) => String.raw`The beam is ${T.beam}. The load magnitude is ${T.mag} kN, or kN/m for the uniform load. At the station of largest moment, what is the shear?`,
+    text: (T, $) => `${$.beam === 'simple' ? `A simple span carries a uniform load of ${T.mag} kN/m.` : `A cantilever carries ${T.mag} kN downward at its tip.`} At the station of largest moment, what is the shear?`,
     parts: [
       mc('which', [
         ['zero', 'The shear is zero.', 'On a simple span the moment peaks where the shear diagram crosses zero. For a uniform load that station is midspan.'],

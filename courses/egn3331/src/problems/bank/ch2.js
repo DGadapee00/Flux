@@ -330,8 +330,8 @@ const ch2 = [
       }),
     ],
     hints: [
-      'Below yield the elongation is PL/AE. Stay in kip and inches, or convert everything to one system.',
-      'The area is pi d squared over 4, and 1 ft is 12 in. E is 29,000 ksi.',
+      'Below yield the elongation is $PL/AE$. Stay in kip and inches, or convert everything to one system.',
+      'The area is $\\pi d^2/4$, and 1 ft is 12 in.',
     ],
     steps: ($, sig) => {
       const A = (Math.PI * 0.75 * 0.75) / 4;
@@ -426,7 +426,7 @@ const ch2 = [
         ['zero', 'It is zero.', 'The linear volume strain is ε(1−2ν). That factor is zero only at ν = 1/2.'],
         ['grows', 'The volume increases.', 'For ν below 1/2 the factor (1−2ν) is positive, so tension increases the volume.'],
         ['shrinks', 'The volume decreases.', 'Tension decreases the volume only if ν is above 1/2, which this model does not use for ordinary solids.'],
-        ['same', 'It equals the axial strain.', 'That would be ν = 0, when the sides do not move and the volume strain is just ε.'],
+        ['same', 'It equals the axial strain.', 'That needs ν = 0, when the sides do not move and the volume strain is just ε.'],
       ], ($) => ($.nu === 0.5 ? 'zero' : $.nu === 0 ? 'same' : 'grows')),
     ],
     hints: [
@@ -491,10 +491,10 @@ const ch2 = [
       'An endurance limit is a stress amplitude below which the stated S–N model predicts no fatigue failure.',
       'Creep in this course is a high-temperature, long-time strain. Room-temperature steel under a steady load is not given a creep rate.',
     ],
-    steps: ($) => [
+    steps: ($, sig) => [
       $.side === 'above'
-        ? '220 MPa is above the stated 180 MPa endurance limit, so the model expects a finite fatigue life.'
-        : '120 MPa is below the stated 180 MPa endurance limit, so the model expects the steel to run.',
+        ? `${sig(($.limit + 40e6) / MPA)} MPa is above the stated ${sig($.limit / MPA)} MPa endurance limit, so the model expects a finite fatigue life.`
+        : `${sig(($.limit - 40e6) / MPA)} MPa is below the stated ${sig($.limit / MPA)} MPa endurance limit, so the model expects the steel to run.`,
       'At room temperature the model gives the bolt no creep strain. The length stays where the elastic (or plastic) response put it.',
     ],
     second: ($) => ({ life: $.side === 'above' ? 'fails' : 'runs', creep: 'holds' }),

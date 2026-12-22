@@ -381,14 +381,14 @@ const ch7 = [
     variety: ['configuration'],
     level: 1,
     vars: {
-      station: choice(['axis', 'the neutral axis'], ['edge', 'near the outer fiber']),
+      station: choice(['axis', 'the neutral axis'], ['edge', '30 mm above the neutral axis']),
       mag: range(4, 24, 0.5, 'kN', KN),
     },
     text: (T) => String.raw`A 40 mm by 80 mm rectangle carries ${T.mag} kN of shear. The cut is at ${T.station}. How does the shear stress there compare with the peak?`,
     parts: [
       mc('which', [
         ['peak', 'It is the peak.', 'On a rectangle the shear stress is largest at the neutral axis. Bending stress is zero there.'],
-        ['smaller', 'It is smaller than the peak.', 'The parabola falls to zero at the outer fiber, so a cut near the surface is below the peak.'],
+        ['smaller', 'It is smaller than the peak.', 'The parabola falls to zero at the outer fiber, so a cut off the axis is below the peak.'],
         ['zero', 'It is zero, because bending stress is zero on the axis.', 'Zero bending stress does not make the shear zero. The shear is largest where the bending stress is zero.'],
         ['larger', 'It is larger than the value at the axis.', 'Nothing on the section exceeds the stress at the neutral axis.'],
       ], ($) => ($.station === 'axis' ? 'peak' : 'smaller')),
@@ -399,8 +399,8 @@ const ch7 = [
     ],
     steps: ($) => [
       $.station === 'axis'
-        ? 'The cut is on the axis, which is the peak.'
-        : 'The cut is near the outer fiber, below the peak.',
+        ? 'The cut is on the axis, where the parabola peaks.'
+        : 'The cut is $30/40$ of the way to the outer fiber, so the parabola keeps $1 - (30/40)^2 = 0.44$ of the peak.',
     ],
     second: ($) => ({ which: $.station === 'axis' ? 'peak' : 'smaller' }),
     sim: {
@@ -410,7 +410,7 @@ const ch7 = [
         s.V = $.mag;
         s.b = 0.04;
         s.h = 0.08;
-        s.y = $.station === 'axis' ? 0 : 0.036;
+        s.y = $.station === 'axis' ? 0 : 0.03;
       },
       read: (c) => ({ which: Math.abs(c.tau - c.tmax) / c.tmax < 0.02 ? 'peak' : 'smaller' }),
     },
@@ -496,7 +496,7 @@ const ch7 = [
       mc('which', [
         ['full', 'The largest force in the span.', 'Shear, and so the flange flow, is largest at the supports of a simple span.'],
         ['none', 'Essentially nothing.', 'The shear is zero at midspan, so the shear flow into the flange is zero there. The moment is largest at that same station.'],
-        ['moment', 'A force that follows the bending moment.', 'The nails follow VQ/I. They do not follow the moment, which peaks where the shear is zero.'],
+        ['moment', 'A force that follows the bending moment.', 'The nails follow $VQ/I$. They do not follow the moment, which peaks where the shear is zero.'],
         ['half', 'Half of the support force, because the moment is half.', 'Midspan shear is zero, not half. Half the span is not half the shear.'],
       ], ($) => ($.station === 'support' ? 'full' : 'none')),
     ],

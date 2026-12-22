@@ -609,7 +609,7 @@ const ch4 = [
     parts: [
       mc('effect', [
         ['same', 'The stress is unchanged.', 'Length and area both cancel. The free expansion grows with length, and so does the stretch the anchors must cancel. The area changes the force, not the stress.'],
-        ['doubles', 'The stress doubles.', 'The stress is proportional to $E$ and to $\Delta T$. It is not proportional to length or to area.'],
+        ['doubles', 'The stress doubles.', 'The stress is proportional to $E$ and to $\\Delta T$. It is not proportional to length or to area.'],
         ['halves', 'The stress is cut in half.', 'Nothing in this change divides the stress by two. A larger section lowers the stress only when the force is fixed, and here the force grows with the area.'],
         ['flips', 'The stress changes from compression to tension.', 'The rail is still being heated. The sign stays compressive.'],
       ], ($) => ($.change === 'hotter' ? 'doubles' : 'same')),
