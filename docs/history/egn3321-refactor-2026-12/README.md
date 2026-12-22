@@ -70,3 +70,14 @@ What each rebuilt part replaced. The design is
 | `unit-6/hoist.js` | The traction elevator as its own lab. It stays in the notes and in practice. Old links to it open Pinned bar |
 | `unit-6/u6-rigid-kinetics.html`, `unit-6/u6-setups.js` | The notes before the new labs, and their lab setups |
 | `unit-6/u6-predictions.js` | All of the course's predictions before the Unit 6 labs changed |
+
+## Unit 7
+
+| File | What it was |
+|---|---|
+| `unit-7/race.js` | Three bodies on one flat slope with a table of speeds. Each now has its own lane and a band that splits its energy |
+| `unit-7/linkage.js` | A bar or a rod with a slider for the pose. It now falls, and you lift it. The lab is called Falling rod |
+| `unit-7/tipover.js` | A machine on two pads beside a chart. You now shove it, and the shove is drawn as a height. The lab is called Tipping |
+| `unit-7/wheelchair.js` | The wheelchair as its own lab. It is now a case of Race. Old links to it open Race |
+| `unit-7/u7-rigid-energy.html`, `unit-7/u7-setups.js` | The notes before the new labs, and their lab setups |
+| `unit-7/u7-predictions.js` | All of the course's predictions before the Unit 7 labs changed |

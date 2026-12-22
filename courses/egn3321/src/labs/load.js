@@ -32,7 +32,6 @@ const loaders = {
   // Application labs: flat labs, app: true.
   gearbox: () => import('./gearbox.js'),
   tipover: () => import('./tipover.js'),
-  wheelchair: () => import('./wheelchair.js'),
   bat: () => import('./bat.js'),
 };
 

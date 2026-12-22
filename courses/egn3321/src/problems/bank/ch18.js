@@ -7,6 +7,7 @@ import {
   rollingEnergy,
   slotRelease,
 } from '@flux/subjects/mechanics/rigid-energy.js';
+import { fallTo, rollTo } from '../../scene/instants.js';
 import { choice, kase, mc, num, problem, range } from '../kit.js';
 
 const DEG = Math.PI / 180;
@@ -231,7 +232,7 @@ const ch18 = [
         s.radius = $.R;
         s.theta = $.theta;
         s.distance = $.s;
-        s.time = 0;
+        rollTo(s, 1);
       },
       read: (c) => ({ sphere: c.sphere, disk: c.disk, hoop: c.hoop, winner: c.winner }),
     },
@@ -319,12 +320,8 @@ const ch18 = [
     sim: {
       scenario: 'bar',
       setup(s, $) {
-        s.mass = $.m;
-        s.length = $.L;
-        s.theta1 = 90;
-        s.theta2 = BAR_AT[$.at];
-        s.kappa = 0;
-        s.restDeg = 0;
+        Object.assign(s, { mass: $.m, length: $.L, from: 90, kappa: 0, rest: 0 });
+        fallTo(s, BAR_AT[$.at]);
       },
       read: (c) => ({ omega: c.omega, vG: c.vG }),
     },
@@ -374,12 +371,8 @@ const ch18 = [
     sim: {
       scenario: 'couple',
       setup(s, $) {
-        s.mass = $.m;
-        s.length = $.L;
-        s.theta1 = 90;
-        s.theta2 = 0;
-        s.kappa = $.kappa;
-        s.restDeg = REST[$.rest];
+        Object.assign(s, { mass: $.m, length: $.L, from: 90, kappa: $.kappa, rest: REST[$.rest] });
+        fallTo(s, 0);
       },
       read: (c) => ({ work: c.work, omega: c.omega }),
     },
@@ -424,12 +417,8 @@ const ch18 = [
     sim: {
       scenario: 'slots',
       setup(s, $) {
-        s.mass = $.m;
-        s.length = $.L;
-        s.theta1 = $.theta1;
-        s.theta2 = $.theta2;
-        s.k = 0;
-        s.springRest = 'zero';
+        Object.assign(s, { mass: $.m, length: $.L, from: $.theta1, k: 0 });
+        fallTo(s, $.theta2);
       },
       read: (c) => ({ omega: c.omega, vG: c.vG }),
     },
@@ -455,7 +444,7 @@ const ch18 = [
       k: range(10, 80, 5, 'N/m'),
     },
     valid: ($) => $.theta1 > $.theta2,
-    text: (T) => String.raw`The rod of the previous layout has mass ${T.m} kg and length ${T.L} m. A spring of stiffness ${T.k} N/m joins the corner to the foot. Its natural length equals the rod. Released from rest at ${T.theta1}° from the floor, find the angular speed and the kinetic energy at ${T.theta2}°.`,
+    text: (T) => String.raw`A rod has mass ${T.m} kg and length ${T.L} m. Its foot slides along a floor slot and its top along a wall slot, both without friction. A spring of stiffness ${T.k} N/m joins the corner to the foot. Its natural length equals the rod. Released from rest at ${T.theta1}° from the floor, find the angular speed and the kinetic energy at ${T.theta2}°.`,
     parts: [
       num('omega', ($) => springRelease($).omega, 'rad/s', { label: 'angular speed' }),
       num('T', ($) => springRelease($).T, 'J', { label: 'kinetic energy' }),
@@ -477,12 +466,8 @@ const ch18 = [
     sim: {
       scenario: 'spring',
       setup(s, $) {
-        s.mass = $.m;
-        s.length = $.L;
-        s.theta1 = $.theta1;
-        s.theta2 = $.theta2;
-        s.k = $.k;
-        s.springRest = 'length';
+        Object.assign(s, { mass: $.m, length: $.L, from: $.theta1, k: $.k });
+        fallTo(s, $.theta2);
       },
       read: (c) => ({ omega: c.omega, T: c.T }),
     },

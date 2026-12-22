@@ -68,7 +68,7 @@
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Writing \(\omega = v\) for a rolling wheel. Rolling sets \(\omega = v/R\). For the car's wheel, \(\omega = 20\) in place of 66.7 rad/s gives 135 J of spin instead of 1500 J. The units warn: \(v\) is in m/s, \(\omega\) in rad/s.</p>
 </div>
-<p>In the Race lab, the readout splits each body's energy into translation and spin at the finish line.</p>
+<p>In the Race lab, the band under each body is the energy the drop has given it. Teal is the part in its spin, and white the part in its motion along the slope.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The bodies are rigid, so no energy goes into flexing or vibrating.</p>
 </div>
@@ -99,10 +99,14 @@
 <div class="box ex"><span class="tag">Worked example · a wrench over three turns</span>
 <p>A steady 50 lb·ft torque turns a shaft through 3 revolutions. The angle is \(3 \times 2\pi = 18.85\) rad, so the work is \(50 \times 18.85 = 942\) ft·lb. Revolutions must become radians before multiplying.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a coil that stops the bar</span>
+<p>A 2 kg bar, 1 m long, is let go level on a pin. The coil is slack when the bar is level, and must stop it 60° below. There, all the weight has given is in the coil: \(mg\tfrac L2\sin60^\circ = 8.50\) J \(= \tfrac12\kappa(1.047)^2\). So \(\kappa = 15.5\) N·m/rad.</p>
+<p>The bar is at rest there, but it is not balanced. The coil turns it back with \(15.5(1.047) = 16.2\) N·m, and the weight's moment is only 4.9 N·m. Setting the two moments equal gives the wrong spring.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Taking a torsional spring's work as \(\kappa\theta\), the final moment times the angle. The moment grows from zero as the spring twists, so the work is a triangle's area, \(\tfrac12\kappa\theta^2\). For the bar, \(15(\pi/2) = 23.6\) J is too large; the spring does 18.5 J. Hibbeler §18.3.</p>
 </div>
-<p>In the Linkage lab, the bar scenario sets \(\kappa = 0\), and the couple scenario adds the spring. The readout lists each work term.</p>
+<p>In the Falling rod lab, lift the bar and let it go, bare or with a coil at its pin. The readout lists what the weight has done and what the coil has done.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The model leaves out a spring that hits a stop, and a moment that depends on the speed, such as a motor whose torque falls as it speeds up. Bearing friction would add a small negative couple to every swing.</p>
 </div>
@@ -138,13 +142,17 @@
 <div class="box ex"><span class="tag">Worked example · a block beats them all</span>
 <p>Race a frictionless block down the same 2 m at 30°. It has no spin to feed, so \(k = 0\), and it arrives at \(\sqrt{2(9.81)(1)} = 4.43\) m/s. The sphere arrives at 3.74 m/s. Every rolling body loses this race to a sliding one, because rolling stores energy in spin.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · up a rough slope, and up an icy one</span>
+<p>A ball rolls at 3 m/s on to a 20° slope. If it rolls all the way up, its spin helps it climb: \(gd\sin20^\circ = \tfrac12(9)(1.4)\), so \(d = 1.88\) m.</p>
+<p>On ice nothing has a moment about G, so the ball keeps its spin to the top. Only \(\tfrac12mv^2\) lifts it, and \(d = 1.34\) m. Friction does no work in the first case. It moves energy from the spin into the climb.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Dropping the square in \(k\). For the sphere, \(k_G/R = 0.632\), but \(k = k_G^2/R^2 = 0.4\). With the square lost, the sphere finishes at 3.47 m/s instead of 3.74 m/s. Mass cancels, so only \(k\) orders the race. Hibbeler §18.5.</p>
 </div>
 <div class="box key"><span class="tag">Key</span>
 <p>Hoop \(k = 1\), disk \(k = 1/2\), solid sphere \(k = 2/5\). The sphere finishes first.</p>
 </div>
-<p>In the Race lab, change the mass or the radius. The finish order and the finish times do not move. Change the shape and they do.</p>
+<p>In the Race lab, change the mass or the radius. The order and the times do not move. Pick two bodies, slide \(k\) from 0 to 1, and they do.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The race assumes rolling without slip for the whole run. If friction cannot supply the torque, the body slips and this speed formula does not apply: kinetic friction then works, and energy is lost. Mass cancels only while \(k\) is fixed by the shape. Rolling resistance, which slowly drains a real wheel, is left out.</p>
 </div>
@@ -176,7 +184,7 @@
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>\(T = \tfrac{1}{2}I_{IC}\omega^2\) is an identity at that instant. \(\Sigma M_{IC} = I_{IC}\alpha\) is not, because the instantaneous centre moves. Integrate the energy, or the real one-degree equation. Hibbeler §18.1.</p>
 </div>
-<p>In the Linkage lab, the slots scenario follows the rod down. The readout's \(\omega\) matches the formula at every angle.</p>
+<p>In the Falling rod lab, the teal point is the instantaneous centre. It sits in the far corner of the slots, and every place on the rod moves square to its line from there.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>Kinetic energy about the instantaneous centre is valid at that instant. A moment sum about that moving point is not. The slots are frictionless, and the rod stays in both of them. A real rod sliding down a wall can leave the wall before the floor, when the wall's push would have to become a pull. That separation needs the force equations, and the course leaves it out.</p>
 </div>
@@ -208,6 +216,10 @@
 </div>
 <div class="box ex"><span class="tag">Worked example · a wheel down a hill in feet</span>
 <p>A 64.4 lb wheel, 2 slug, has a 1 ft radius and a radius of gyration of 0.75 ft. It rolls from rest down a 15 ft drop. Then \(k = 0.75^2/1^2 = 0.5625\), and \(v = \sqrt{2(32.2)(15)/1.5625} = 24.9\) ft/s. The mass is not needed: only the shape enters.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the pin at the bottom of the swing</span>
+<p>The 4 kg, 2 m bar let go level passes the bottom with \(\omega^2 = 3g/L = 14.7\ \mathrm{rad^2/s^2}\). Energy stops there. For the pin's force, use \(\Sigma F = ma\) on G, which is on a circle of radius 1 m.</p>
+<p>\(P - mg = m\tfrac L2\omega^2 = 4(1)(14.7) = 58.9\) N, so \(P = 98.1\) N. That is \(2.5\,mg\), and the length has cancelled. Any uniform bar let go level pulls its pin with two and a half times its weight.</p>
 </div>
 <p>The rate form of the principle is power. A force does work at \(\vec F \cdot \vec v\), and a couple at \(M\omega\). Summed over a body, the power in equals the rate of change of \(T\).</p>
 <div class="box ex"><span class="tag">Worked example · a motor at constant power</span>
@@ -263,13 +275,17 @@
 <p>A crate is a uniform box 4.0 m wide and 3.0 m tall, on pads at its bottom corners. For a box, \(k_G^2 = (w^2 + H^2)/12 = 25/12 = 2.08\ \mathrm{m^2}\). G is 1.5 m up and 2.0 m in, so \(r = 2.5\) m again.</p>
 <p>\(I_O/m = 2.08 + 6.25 = 8.33\ \mathrm{m^2}\), which is \(\tfrac43 r^2\), the box's moment about its corner. Then \(\omega_c = \sqrt{19.62/8.333} = 1.53\) rad/s.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a push that tips a crate</span>
+<p>A full 100 kg crate is 0.6 m wide and 1.6 m tall. A kerb holds its bottom edge, and a truck nudges it through 0.1 m. Half the diagonal is 0.8544 m, so G must climb 0.0544 m, which takes 53.4 J. The least force is \(53.4/0.1 = 534\) N.</p>
+<p>At twice that force, 53.4 J is left when G is over the edge. \(I_O = \tfrac13(100)(0.6^2 + 1.6^2) = 97.3\ \mathrm{kg\cdot m^2}\), so the crate passes the top turning at 1.05 rad/s.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Using \(I_G\) for the spin. The machine turns about the pad, not about G. For the squat machine, \(I_G\) alone gives \(\omega_c = \sqrt{19.62/2.25} = 2.95\) rad/s, nearly twice the true 1.52 rad/s. A designer who trusted it would think the machine twice as safe as it is. Hibbeler §18.5.</p>
 </div>
 <div class="box key"><span class="tag">Key</span>
 <p>Tipping is an energy barrier. G must climb \(\sqrt{b^2 + h^2} - h\) to get above the pad. Wide pads and a low G make the climb long. Mass does not matter.</p>
 </div>
-<p>In the Tip-over lab, the chart plots the rise of G against tilt, per kilogram, with the starting kinetic energy as a dashed line. Where the line meets the curve, the machine stops. A time-stepped integration of \(I_O\ddot\theta = -mgr\sin(\varphi_0 - \theta)\) gives the same largest tilt as the energy equation.</p>
+<p>In the Tipping lab, the shove is a height: the yellow line is as high as it could lift G. The blue arc is G's path. If the line is under the top of the arc, the machine comes back.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The model starts with the machine already turning about the pad. The snag that starts it is an impact, which needs angular momentum, not energy. It also assumes the pad does not slide, the ground is level, and the feet are rigid. A foot that crushes lowers G as it tilts and helps. A slope tilts the machine before the bump arrives and shrinks the climb.</p>
 </div>
@@ -317,7 +333,7 @@
 <div class="box key"><span class="tag">Key</span>
 <p>Rolling wheels add \(\sum I/R^2\) to the mass that moves. The rise sets the energy; the slope sets the time and how long resistance has to act. The mass cancels, apart from the wheels' small share.</p>
 </div>
-<p>In the Wheelchair lab, the three scenarios are the first, third and fourth examples. Play the run, and watch the chart split the weight's work into the chair's motion, the wheels' spin and rolling resistance.</p>
+<p>In the Race lab, the wheelchair rolls beside its double, one without rolling resistance and one with it. The bands show how little of the energy is in the wheels' spin, and how much the resistance takes.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The rolling resistance coefficient is assumed. Real values depend on the tyres, their pressure, the casters and the floor, and on how the rider's weight splits between casters and rear wheels. Bearing friction and air drag are left out. Above all, a real rider brakes with the hand rims; the model releases the chair and lets it run.</p>
 </div>

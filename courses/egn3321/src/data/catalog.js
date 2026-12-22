@@ -67,7 +67,7 @@ export const EXAMS = [
     title: 'Rigid-body energy',
     chapters: '18',
     date: 'Ch 18',
-    labs: ['race', 'linkage', 'tipover', 'wheelchair'],
+    labs: ['race', 'linkage', 'tipover'],
     coming: [],
   },
   {
@@ -106,17 +106,16 @@ export const LAB_META = {
   pendulum: { id: 'pendulum', exam: 'u6', title: 'Pinned bar' },
   'roll-slip': { id: 'roll-slip', exam: 'u6', title: 'Roll or slip' },
   race: { id: 'race', exam: 'u7', title: 'Race' },
-  linkage: { id: 'linkage', exam: 'u7', title: 'Linkage' },
+  linkage: { id: 'linkage', exam: 'u7', title: 'Falling rod' },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
-  tipover: { id: 'tipover', exam: 'u7', title: 'Tip-over' },
-  wheelchair: { id: 'wheelchair', exam: 'u7', title: 'Wheelchair', app: true },
+  tipover: { id: 'tipover', exam: 'u7', title: 'Tipping' },
   spin: { id: 'spin', exam: 'u8', title: 'Spin' },
   strike: { id: 'strike', exam: 'u8', title: 'Strike' },
   bat: { id: 'bat', exam: 'u8', title: 'Bat', app: true },
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox', hoist: 'pendulum' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox', hoist: 'pendulum', wheelchair: 'race' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

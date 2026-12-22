@@ -1,13 +1,12 @@
 /**
  * Unit 7, beyond the numeric drills: four conceptual questions, each wrong option with its own
  * reason, a machine rocking on one footpad (the `tipover` lab), and the unit's application, a
- * wheelchair rolling down an accessible ramp (the `wheelchair` lab).
+ * wheelchair rolling down an accessible ramp (the `race` lab).
  */
 import { ROLL_K } from '@flux/subjects/mechanics/rigid-energy.js';
 import { M_PER_FT, M_PER_IN } from '@flux/subjects/convert.js';
 import { rollDown, rollDownStepped } from '@flux/subjects/mechanics/wheelchair.js';
-import { omegaCNumeric, tip } from '../../labs/tipover.js';
-import { chairSpec } from '../../labs/wheelchair.js';
+import { chairSpec, tip, tipCritical } from '@flux/subjects/mechanics/energy-runs.js';
 import { G, choice, kase, num, problem, range } from '../kit.js';
 
 /** A choice part whose options each carry a `why`. `options` may depend on `$`. */
@@ -293,7 +292,7 @@ const more = [
         if (y(a) < y(c)) lo = a;
         else hi = c;
       }
-      return { dh: y(0.5 * (lo + hi)) - $.h, omegaC: omegaCNumeric({ h: $.h, b: $.b, kG: $.kG }) };
+      return { dh: y(0.5 * (lo + hi)) - $.h, omegaC: tipCritical({ h: $.h, b: $.b, kG: $.kG }) };
     },
     sim: {
       scenario: 'squat',
@@ -302,6 +301,8 @@ const more = [
         s.h = $.h;
         s.b = $.b;
         s.kG = $.kG;
+        s.uniform = $.given === 'box';
+        s.t = 0;
       },
       read: (c) => ({ dh: c.dh, omegaC: c.omegaC }),
     },
@@ -312,7 +313,7 @@ const more = [
     title: 'Application: a wheelchair on an accessible ramp',
     exam: 'u7',
     ch: '18',
-    lab: 'wheelchair',
+    lab: 'race',
     src: 'Hibbeler §18.4',
     topics: ['energy', 'race'],
     // Structure: the ramp given by its rise in inches, or by its length along the slope in feet.
@@ -336,7 +337,7 @@ const more = [
       const ramp = $.given === 'rise'
         ? String.raw`an accessible ramp with a rise of ${$.rise} in at a slope of 1:${$.n}`
         : String.raw`an accessible ramp ${$.Lft} ft long, measured along its slope of 1:${$.n}`;
-      return String.raw`A ${$.rider} kg rider sits in a 15 kg manual wheelchair at the top of ${ramp}. Each 24 in rear wheel has mass ${T.mw} and radius of gyration $0.9R$ about its axle; each 6 in caster is a 0.3 kg solid disk. All four wheels roll without slipping, and rolling resistance is $${$.c}\,mg\cos\theta$ along the ramp. Released from rest with no hand on the rims, how fast is the chair moving at the foot, and how much kinetic energy is in the four wheels' spin?`;
+      return String.raw`A ${$.rider} kg rider sits in a 15 kg manual wheelchair at the top of ${ramp}. Each 24 in rear wheel has mass ${T.mw} kg and radius of gyration $0.9R$ about its axle; each 6 in caster is a 0.3 kg solid disk. All four wheels roll without slipping, and rolling resistance is $${$.c}\,mg\cos\theta$ along the ramp. Released from rest with no hand on the rims, how fast is the chair moving at the foot, and how much kinetic energy is in the four wheels' spin?`;
     },
     parts: [
       num('v', ($) => $.r.v, 'm/s', {
@@ -381,9 +382,10 @@ const more = [
       return { v: n.v, Tw };
     },
     sim: {
-      scenario: 'resist',
+      scenario: 'chair',
       setup(s, $) {
-        Object.assign(s, { rise: $.riseIn, run: $.n, rider: $.rider, mw: $.mw, c: $.c, t: 0 });
+        Object.assign(s, { rise: $.riseIn, run12: $.n, rider: $.rider, mw: $.mw, c: $.c });
+        s.t = $.r.t;
       },
       read: (c) => ({ v: c.v, Tw: c.Trot }),
     },

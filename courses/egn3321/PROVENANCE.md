@@ -43,10 +43,11 @@ problem. The problems cover Hibbeler Dynamics Chapter 17: moments of inertia, tr
 rotation about a fixed axis and general plane motion. The numbers are generated and cited by
 section.
 
-Unit 7 is work and energy of a rigid body. The labs are a hoop, disk, and sphere
-racing down an incline (`race`) and a pinned bar or a rod in two slots
-(`linkage`). The problems cover Hibbeler Dynamics Chapter 18: kinetic energy,
-the work of a couple, and energy conservation for rolling bodies and linkages,
+Unit 7 is work and energy of a rigid body. The labs are two or three bodies let go
+together on a slope, and a wheelchair on a ramp (`race`), a bar on a pin or a rod in
+two slots that you lift and let go (`linkage`), and a machine shoved until it tips
+about one foot (`tipover`). The problems cover Hibbeler Dynamics Chapter 18: kinetic energy,
+the work of a couple, energy conservation for rolling bodies and linkages, and tipping,
 in SI and in US customary units. The numbers are generated and cited by section.
 
 The notes for Units 1 through 7 are rewritten from the section list. They are not a

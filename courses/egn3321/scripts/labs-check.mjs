@@ -27,7 +27,7 @@ const LIMIT = {
   pendulum: 1e-3,
   'roll-slip': 4e-3,
   race: 1e-6,
-  linkage: 1e-4,
+  linkage: 1e-6,
 };
 
 const onlyAt = process.argv.indexOf('--only');
