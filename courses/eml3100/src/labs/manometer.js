@@ -32,7 +32,7 @@ const RHO_W = 1 / waterTP(fromC(20), P_ATM).v;
 const MU = { water: 1.0e-3, mercury: 1.55e-3 };
 const rad = (deg) => (deg * PI) / 180;
 
-const base = { hCm: 20, diameterMm: 6, lengthCm: 30, angleDeg: 30, hmMm: 40, hwCm: 12, x0: 0, v0: 0, t: 0 };
+const base = { tilted: false, hCm: 20, diameterMm: 6, lengthCm: 30, angleDeg: 30, hmMm: 40, hwCm: 12, x0: 0, v0: 0, t: 0 };
 const scenarios = [
   { id: 'utube', short: 'U-tube', name: 'Water U-tube on a tank', ...base },
   { id: 'filter', short: 'Air filter', name: 'Tilted tube across an air filter', ...base, tilted: true, lengthCm: 12, angleDeg: 10 },

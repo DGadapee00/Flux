@@ -24,12 +24,12 @@ const { abs, max, min } = Math;
 const AIR = gas('air');
 const FL = { water: WATER, r134a: R134A, air: AIR_FLOW };
 const scenarios = [
-  { id: 'turbine', short: 'Turbine', name: 'A power-station turbine', device: 'turbine', fluid: 'water', m: 50, p1: 8e6, T1: fromC(500), p2: 10e3, x2: 0.9, T2: null },
-  { id: 'compressor', short: 'Compressor', name: 'A shop air compressor', device: 'compressor', fluid: 'air', m: 0.1, p1: 100e3, T1: fromC(20), p2: 800e3, x2: null, T2: fromC(300) },
-  { id: 'pump', short: 'Feed pump', name: 'The pump that feeds the boiler', device: 'pump', fluid: 'water', m: 50, p1: 10e3, T1: fromC(45), p2: 8e6, x2: null, T2: null },
+  { id: 'turbine', short: 'Turbine', name: 'A power-station turbine', device: 'turbine', fluid: 'water', sat: false, m: 50, p1: 8e6, T1: fromC(500), p2: 10e3, x2: 0.9, T2: null },
+  { id: 'compressor', short: 'Compressor', name: 'A shop air compressor', device: 'compressor', fluid: 'air', sat: false, m: 0.1, p1: 100e3, T1: fromC(20), p2: 800e3, x2: null, T2: fromC(300) },
+  { id: 'pump', short: 'Feed pump', name: 'The pump that feeds the boiler', device: 'pump', fluid: 'water', sat: false, m: 50, p1: 10e3, T1: fromC(45), p2: 8e6, x2: null, T2: null },
   { id: 'fridge', short: 'Fridge valve', name: "A refrigerator's expansion valve", device: 'valve', fluid: 'r134a', sat: true, m: 0.01, p1: null, T1: fromC(35), p2: 132.7e3, x2: null, T2: null },
-  { id: 'throttle', short: 'Steam valve', name: 'A valve that lowers steam pressure', device: 'valve', fluid: 'water', m: 0.5, p1: 2e6, T1: fromC(300), p2: 100e3, x2: null, T2: null },
-  { id: 'air', short: 'Air valve', name: 'Compressed air through a valve', device: 'valve', fluid: 'air', m: 0.1, p1: 800e3, T1: fromC(27), p2: 100e3, x2: null, T2: null },
+  { id: 'throttle', short: 'Steam valve', name: 'A valve that lowers steam pressure', device: 'valve', fluid: 'water', sat: false, m: 0.5, p1: 2e6, T1: fromC(300), p2: 100e3, x2: null, T2: null },
+  { id: 'air', short: 'Air valve', name: 'Compressed air through a valve', device: 'valve', fluid: 'air', sat: false, m: 0.1, p1: 800e3, T1: fromC(27), p2: 100e3, x2: null, T2: null },
 ];
 
 const inletOf = (s) => {

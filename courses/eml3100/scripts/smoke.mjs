@@ -129,6 +129,10 @@ for (const [w, h] of SIZES) {
       await page.click('#notes .nt-show[data-ex="s2:0"]');
       await page.waitForFunction(() => Math.abs((window.__flux?.computed?.W ?? NaN) - 10000) < 1e-6, null, { timeout: 10000 });
     }
+    if (exam === 'u3') {
+      await page.click('#notes .nt-show[data-ex="s3:0"]');
+      await page.waitForFunction(() => Math.abs((window.__flux?.computed?.W ?? NaN) / 52.73e6 - 1) < 1e-3, null, { timeout: 10000 });
+    }
     if (await page.evaluate(() => !document.getElementById('notes').hidden)) await page.keyboard.press('Escape');
     if (!(await page.evaluate(() => document.getElementById('notes').hidden))) fails.push(`${tag}: Escape did not close the notes`);
   }

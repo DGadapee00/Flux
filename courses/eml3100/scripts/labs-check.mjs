@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
  * Each lab, on every scenario: the closed form and the second method agree (`gap`, or `verify` in a scene lab).
+ * A scenario gives the same numbers whichever scenario was open before it.
  * Each scenario's slider is swept end to end, and every stop must compute.
  * Each lab has two or three predict-first prompts, and the lab's own numbers give `expect`.
  * draw() stays in the browser (smoke.mjs). This only calls recompute.
@@ -52,6 +53,20 @@ for (const id of Object.keys(LAB_META)) {
       continue;
     }
     checks++;
+    for (const before of list) {
+      const after = {};
+      const moved = lab.defaultState();
+      lab.applyScenario(before.id, moved);
+      lab.applyScenario(sc.id, moved);
+      try {
+        lab.recompute(moved, after);
+      } catch (err) {
+        fails.push(`${id}/${sc.id} opened after ${before.id}: ${err.message}`);
+        continue;
+      }
+      const odd = Object.keys(computed).find((k) => typeof computed[k] === 'number' && !Object.is(computed[k], after[k]));
+      if (odd) fails.push(`${id}/${sc.id} opened after ${before.id}: ${odd} is ${after[odd]}, not ${computed[odd]}`);
+    }
     if (LAB_META[id].app) {
       // An application lab's explainer ends with what the model leaves out, whichever branch the state picks (D30).
       let body;
