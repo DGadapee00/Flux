@@ -18,3 +18,14 @@ What each rebuilt part replaced. The design is
 | `unit-1/path-nt.js`, `unit-1/polar.js`, `unit-1/relative.js` | The labs before they became scenes |
 | `unit-1/u1-particle-kinematics.html`, `unit-1/u1-setups.js` | The notes with the train as a section of its own, and their lab setups |
 | `unit-1/u1-predictions.js` | The predictions for the old labs |
+
+## Unit 2
+
+| File | What it was |
+|---|---|
+| `unit-2/fma.js` | Three flat drawings with sliders: two masses, a block on an incline, a tow. The lab is now Slope, where you lift the ramp. The two masses are the first case of Pulleys |
+| `unit-2/pulleys.js`, `unit-2/drag.js` | The labs before they became scenes |
+| `unit-2/curve.js` | The bank and the vertical loop in one lab. They are now two: Banked curve and Vertical loop |
+| `unit-2/highway.js` | The highway curve as its own lab. It is now a case of Banked curve |
+| `unit-2/u2-force-acceleration.html`, `unit-2/u2-setups.js` | The notes with the highway as a section and a part of its own, and their lab setups |
+| `unit-2/u2-predictions.js` | All of the course's predictions before the Unit 2 labs changed |

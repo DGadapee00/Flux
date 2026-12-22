@@ -87,7 +87,7 @@ const formulas = [
     title: 'Two masses on a string, as formulas',
     exam: 'u2',
     ch: '13',
-    lab: 'fma',
+    lab: 'pulleys',
     src: 'Hibbeler §13.3',
     topics: ['newton', 'pulley'],
     // Structure: both hang (Atwood), or one slides on a smooth table. The formulas differ.
@@ -129,9 +129,8 @@ const formulas = [
       setup(s, $) {
         s.m1 = $.m1;
         s.m2 = $.m2;
-        s.v0 = 0;
         s.t = 0;
-        if ($.config === 'table') Object.assign(s, { scenarioId: 'tow', block: $.m1, hang: $.m2, theta: 0, mus: 0, muk: 0 });
+        if ($.config === 'table') Object.assign(s, { scenarioId: 'single', mA: $.m1, mB: $.m2, n: 1, mus: 0, muk: 0 });
       },
       read: (c) => ({ T: c.T }),
     },

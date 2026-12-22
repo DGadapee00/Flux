@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EGN 3321 · Dynamics · Unit 2 · Hibbeler Ch 13</p>
   <h1>Force and acceleration</h1>
-  <p class="lede">Unit 1 described motion without asking what causes it. This unit adds the cause: Newton's second law, \(\sum \vec F = m\vec a\), applied to a free-body diagram. Part I uses it on straight paths, adding friction, connected bodies, pulleys and drag. Part II bends the path and adds a force that depends on position, the spring. Part III uses the banked curve to design a highway. Central-force motion stays out.</p>
+  <p class="lede">Unit 1 described motion without asking what causes it. This unit adds the cause: Newton's second law, \(\sum \vec F = m\vec a\), applied to a free-body diagram. Part I uses it on straight paths, adding friction, connected bodies, pulleys and drag. Part II bends the path, on a banked road and round a loop, and adds a force that depends on position, the spring. Central-force motion stays out.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -28,10 +28,8 @@
     <a href="#s7"><span>07</span>Vertical loop</a>
     <a href="#s8"><span>08</span>Polar equations of motion</a>
     <a href="#s9"><span>09</span>Spring on a collar</a>
-    <h3>Part III · An application</h3>
-    <a href="#s10"><span>10</span>Application: the curve of a highway</a>
     <h3>Reference</h3>
-    <a href="#s11"><span>11</span>Formula sheet</a>
+    <a href="#s10"><span>10</span>Formula sheet</a>
   </nav>
 </header>
 <main>
@@ -76,7 +74,7 @@ a = \frac{m_2 - m_1}{m_1 + m_2}\, g, \qquad T = \frac{2 m_1 m_2}{m_1 + m_2}\, g.
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Dividing the net force by the falling mass alone. The string drags the 2 kg mass along, so both masses take the same acceleration. \(19.6/4 = 4.91\) m/s² is too big; \(19.6/6 = 3.27\) m/s² is right.</p>
 </div>
-<p>In the F = ma lab, the Two masses scenario draws both free bodies. The work–energy check in the readout must agree with the acceleration.</p>
+<p>In the Pulleys lab, the Two loads scenario is this example. Pull a load up and let go. The gold arrows, one on each load, stay the same length as each other.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The pulley is light and the string does not stretch. Pulley inertia and the mass of the rope would change the acceleration: a heavy pulley needs Unit 6's rotational equation, and a stretching string makes the two accelerations differ while it stretches.</p>
 </div>
@@ -111,7 +109,7 @@ a = g(\sin\theta - \mu_k\cos\theta).
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Taking \(N\) as the weight on a slope. For the 3 kg block on 30°, that gives 29.4 N instead of 25.5 N. Friction grows to 4.41 N, and the block's acceleration drops from 3.63 to 3.43 m/s². Only \(mg\cos\theta\) presses into the plane.</p>
 </div>
-<p>In the F = ma lab, the Block on a rough incline scenario reports the regime, static or kinetic. Raise the angle past 11.3° and watch it change.</p>
+<p>In the Slope lab, lift the end of the ramp slowly. Friction grows with the weight's pull until it fills the faint bar. Past that angle the bar goes, friction drops to \(\mu_k N\), and the crate slides.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>Friction here is Coulomb: one static limit, then a constant kinetic value. The model leaves out drag that grows with speed, a coefficient that changes along the surface, and the stick–slip chatter of a real block near the limit.</p>
 </div>
@@ -141,7 +139,7 @@ a = \frac{Mg - mg\sin\theta - \mu_k mg\cos\theta}{m + M}.
 <div class="box key"><span class="tag">Key</span>
 <p>At rest, the tension equals the hanging weight. In motion, \(T = M(g - a)\) when \(a\) is the downward acceleration of that mass.</p>
 </div>
-<p>In the F = ma lab, the Incline tied to a hanging mass scenario shows both free bodies. Lower the hanging mass until the regime turns static.</p>
+<p>In the Slope lab, the Tied to a load scenario shows both free bodies. Make the hanging load lighter until friction holds the pair.</p>
 <p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/7-3-solving-pulley-systems/" target="_blank" rel="noopener">7.3 Solving Pulley Systems</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/12-5-worked-example-2-blocks-and-2-pulleys/" target="_blank" rel="noopener">12.5 Worked Example - 2 Blocks and 2 Pulleys</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/free-body-diagrams-and-fictitious-forces/" target="_blank" rel="noopener">Lecture 4, Free Body Diagrams and Fictitious Forces</a>.</p>
 </section>
 <section class="topic" id="s4">
@@ -183,7 +181,7 @@ a_B = \frac{m_B g - n f}{m_B + n^2 m_A}, \qquad T = m_A\,n\,a_B + f.
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Writing the effective mass as \(m_B + n\,m_A\). The block enters twice: its acceleration is \(n\) times larger, and its force reaches the load \(n\) times larger. For the movable pulley that slip gives 1.96 m/s² instead of 1.09 m/s². Hibbeler §13.4.</p>
 </div>
-<p>In the Pulleys lab, change \(n\) and play the motion. The block's velocity arrow stays \(n\) times the load's, and the readout checks \(v_B\) against work and energy at every instant.</p>
+<p>In the Pulleys lab, change the number of rope parts and let go. The marks show each body at equal times. The block's are \(n\) times as far apart as the load's.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The rope is light and does not stretch, and the pulleys are light and frictionless. A pulley with mass needs its own \(\Sigma M = I\alpha\) (Unit 6), and the tension then differs on its two sides. Real tackle also loses a few percent at each sheave to bearing friction.</p>
 </div>
@@ -226,7 +224,7 @@ v_t = \sqrt{\frac{mg}{k}}, \qquad v = v_t\tanh\frac{gt}{v_t}, \qquad k = \tfrac1
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Taking the acceleration as \(g\) all the way down. With drag it falls as the speed grows: 4.32 m/s² for the skydiver after five seconds, and zero at \(v_t\). Hibbeler §13.4.</p>
 </div>
-<p>In the Drag lab, nest more filters and watch \(v_t\) grow as the root of the mass. The faint outline falls with no air. Play the skydiver and compare the curve with the dashed line \(v = gt\).</p>
+<p>In the Drag lab, the marks are the bodies' places at equal times. They spread at first. When the red arrow has grown to match the blue one, they come at equal spacing. That spacing is \(v_t\). The Thrown up scenario puts the baseball beside one with no air.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>\(C\) is held constant. Real drag coefficients change with speed (the Reynolds number), and a spinning ball also feels lift. Air thins with height, so a skydiver's \(v_t\) is higher at altitude. Buoyancy, the weight of displaced air, is ignored. For a coffee filter it is under 0.2% of the weight.</p>
 </div>
@@ -262,16 +260,33 @@ v_{\max}^2 = \rho g\,\frac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\thet
 <div class="box ex"><span class="tag">Worked example · a flat curve in feet</span>
 <p>A flat curve, \(\theta = 0\), of radius 300 ft. \(\mu_s = 0.6\). Friction alone supplies \(mv^2/\rho\), so \(v_{\max} = \sqrt{\mu\rho g} = \sqrt{0.6 \times 300 \times 32.2} = 76.1\) ft/s. That is 51.9 mph. The car's weight cancels.</p>
 </div>
+<p>A highway engineer turns the question around. The speed is set, and so are the bank and the side friction that drivers find comfortable. The radius follows. Divide the top and bottom of the formula by \(\cos\theta\), and write the bank as its slope, \(e = \tan\theta\):</p>
+\[
+v^2 = \rho g\,\frac{e + f}{1 - ef}.
+\]
+<p>The product \(ef\) is about 0.01 on a highway, so AASHTO's design policy (<em>A Policy on Geometric Design of Highways and Streets</em>, 2011) drops it. With \(V\) in mph and \(R\) in feet:</p>
+\[
+R_{\min} = \frac{V^2}{15(e + f)}.
+\]
+<div class="box ex"><span class="tag">Worked example · a 60 mph rural highway</span>
+<p>With \(e = 0.08\) and AASHTO's \(f = 0.12\), \(R = 60^2/(15 \times 0.20) = 1200\) ft, 366 m. The exact balance on that curve allows 60.2 mph before the car needs all of \(f\). The dropped \(ef\) is a small margin.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a driver over the limit</span>
+<p>Take that curve at 75 mph. Now \(v^2/g\rho = 0.313\), and the car needs \(f = (0.313 - 0.08)/(1 + 0.08 \times 0.313) = 0.228\). That is nearly twice the design value. Dry tyres can still supply it. Wet ones may not.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The no-friction speed is \(\sqrt{\rho g\tan\theta}\), not \(\sqrt{\rho g\sin\theta}\). The sine belongs in the horizontal equation, and the cosine in the vertical one. Hibbeler §13.5.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Taking \(N\) as the weight on a bank. With no friction, \(N\cos\theta = mg\), so \(N = mg/\cos\theta\). A 1000 kg car on the 20° bank presses with 10.4 kN, not 9.81 kN. The extra is what tilts \(N\) enough to supply \(mv^2/\rho\).</p>
 </div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Mixing units in the highway formula. The 15 is \(g\) and the change from mph to ft/s together. Use it only with mph and feet. Hibbeler §13.5.</p>
+</div>
 <div class="box key"><span class="tag">Key</span>
 <p>Friction down the bank raises the maximum speed. Friction up the bank lowers the minimum. Together they make a band.</p>
 </div>
-<p>In the Curve lab, the Bank with friction scenario draws the band. Move the speed across it and watch friction change sign at the design speed.</p>
+<p>In the Banked curve lab, drag the speed along its ruler and watch friction change sides. The green stretch is the band. The 3D view draws the friction needed as a height over speed and bank. The safe speeds are the floor of a valley, and the map view shows how the band moves as the road gets steeper.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The road is one horizontal circle, and the car stays on the pavement. The model leaves out a bank that changes along the road, a car that lifts an inside wheel, and the different grip of the front and rear tyres. A car is a rigid body, not a particle, and Unit 6 adds the moments.</p>
 </div>
@@ -297,13 +312,19 @@ v_{\max}^2 = \rho g\,\frac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\thet
 <div class="box ex"><span class="tag">Worked example · falling short</span>
 <p>Enter at 4 m/s instead. Set \(N = 0\) with \(v^2 = 16 - 7.848(1 - \cos\phi)\). That gives \(20.38 + 19.62\cos\phi = -9.81\cos\phi\), so \(\cos\phi = -0.692\) and \(\phi = 134^\circ\). The particle leaves the track there, past the side but short of the top, and falls inside the loop as a projectile.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · how high to start</span>
+<p>Let the particle slide from rest down a smooth ramp into the loop. Energy gives \(v_b^2 = 2gh\), and the loop needs \(v_b^2 \ge 5g\rho\). So \(h \ge 2.5\rho\), which is 1.00 m here. Starting level with the top of the loop, at \(2\rho\), is not enough. Neither the mass nor \(g\) is in the answer.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a car over a hill</span>
+<p>A 1200 kg car crosses a crest of radius 50 m at 18 m/s. The centre is now below the road, so \(mg - N = mv^2/\rho\). Then \(N = 1200(9.81 - 324/50) = 4.00\) kN, a third of the weight. The road is lost when \(N = 0\), at \(\sqrt{50 \times 9.81} = 22.1\) m/s. Through a dip of the same radius at the same speed the centre is above, and \(N = 1200(9.81 + 6.48) = 19.5\) kN.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The normal force is not the weight, and it is smallest at the top, not the bottom. At the top the weight points toward the centre, so it helps supply \(mv^2/\rho\). Hibbeler §13.5.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Using the entry speed at the top. The particle climbed \(2\rho\) to get there and lost speed doing it. With 5 m/s at the top, \(N = 0.5(62.5 - 9.81) = 26.3\) N, four times the true 6.73 N. Find the speed by energy first.</p>
 </div>
-<p>In the Curve lab, the Vertical loop scenario reports the regime: on track, leaves, or short. Sweep \(\phi\) and watch \(N\) fall toward the top.</p>
+<p>In the Vertical loop lab, slide the yellow dot down the ramp and let go. The green teeth are the track's push at each point. From too low they run out before the top, and the block falls. The Over a hill scenario is the car above.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The particle is a point on a smooth track. The model leaves out friction, the size of a vehicle, and any normal force that would have to pull on the car. A roller coaster's wheels lock it to the rail from both sides, so it can have negative \(N\). This model cannot.</p>
 </div>
@@ -333,7 +354,7 @@ v_{\max}^2 = \rho g\,\frac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\thet
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Setting the cord's pull to \(m\ddot r\). A cord moving at a steady speed has \(\ddot r = 0\), yet in the first example it carries 8 N: the radial acceleration is \(\ddot r - r\dot\theta^2\). Hibbeler §13.6.</p>
 </div>
-<p>In the Polar lab, set the arm to the first example: \(r_0 = 0.5\) m, \(\dot r = -1\) m/s, \(\dot\theta = 4\) rad/s. The purple parts of \(\vec a\) are \(-8\) m/s² along the arm and \(-8\) m/s² across it, which is \(T\) and \(N\) divided by the mass.</p>
+<p>In the Polar lab, the Arm scenario runs a slider along a turning arm. The purple arrow is \(\vec a\), and its two parts are \(\ddot r - r\dot\theta^2\) along the arm and \(r\ddot\theta + 2\dot r\dot\theta\) across it. Times the mass, they are the forces of this section.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The arm is smooth and horizontal. Friction on the arm would add a radial force proportional to \(N\), and a vertical arm would add a component of the weight to each equation.</p>
 </div>
@@ -341,7 +362,7 @@ v_{\max}^2 = \rho g\,\frac{\sin\theta + \mu\cos\theta}{\cos\theta - \mu\sin\thet
 </section>
 <section class="topic" id="s9">
 <h2><span class="n">09</span>Spring on a collar</h2>
-<p class="lead-in">A spring is the first force that depends on position. As the collar moves, the spring force changes, and so does the acceleration. This section finds where the collar settles and how fast it passes that point. Unit 3 gets the same speed more quickly by energy.</p>
+<p class="lead-in">A spring is the first force that depends on position. As the collar moves, the spring force changes, and so does the acceleration. This section finds where the collar settles and how fast it passes that point. Unit 4 gets the same speed more quickly by energy.</p>
 <p>A collar on a smooth rod has one axis, along the rod. The spring force is \(kx\), from the unstretched point. The rod's force is the part of the weight perpendicular to the rod. It does no work, and it does not enter \(\sum F = ma\) along the rod.</p>
 <div class="box why"><span class="tag">Why</span>
 <p>Along the rod the forces are \(mg\sin\theta\) downhill and \(kx\) toward the unstretched point. Their difference is \(ma\). Perpendicular to the rod nothing accelerates, so the rod cancels \(mg\cos\theta\). That component is the rod force.</p>
@@ -364,55 +385,11 @@ a = g\sin\theta - \frac{k}{m}\,x, \qquad N_{\text{rod}} = mg\cos\theta.
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The spring lies along the rod, so the stretch equals the coordinate measured down the rod. A spring anchored off the rod stretches by a Pythagorean length, and its force has a component into the rod. Friction on the rod is also left out.</p>
 </div>
-<p class="bridge">Part III puts the banked curve to work on a highway, where the radius is what the designer solves for.</p>
+<p class="bridge">The formula sheet gathers the unit. Unit 3 adds these forces up over time, which is impulse. Unit 4 adds them up over distance, which is energy.</p>
 <p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/7-4-hookes-law/" target="_blank" rel="noopener">7.4 Hooke's Law</a>.</p>
 </section>
-<div class="part">
-  <div class="eyebrow">Part III</div>
-  <h2>An application</h2>
-  <p>The highway section answers a question a road designer faces: for a given speed limit, how tight may a curve be? It uses section 6 almost unchanged, with the numbers a design policy sets.</p>
-</div>
-
 <section class="topic" id="s10">
-<h2><span class="n">10</span>Application: the curve of a highway</h2>
-<p class="lead-in">Here Part II pays off in a design. Instead of checking a curve, you size one: the radius a road needs for its speed limit.</p>
-<p>A highway engineer turns section 6 around. The design speed is set, and so are the bank and the side friction drivers find comfortable. The curve's radius follows. AASHTO's design policy (<em>A Policy on Geometric Design of Highways and Streets</em>, 2011) allows superelevation up to 8% on most rural highways. Its side friction factor falls with speed: 0.14 at 50 mph, 0.12 at 60 mph, 0.10 at 70 mph.</p>
-<div class="box why"><span class="tag">Why</span>
-<p>Section 6 found the top speed on a bank with friction \(f\) down the slope: \(v^2 = Rg(\sin\theta + f\cos\theta)/(\cos\theta - f\sin\theta)\). Divide top and bottom by \(\cos\theta\) and write the bank as its slope, \(e = \tan\theta\): \(v^2 = Rg(e + f)/(1 - ef)\).</p>
-<p>The product \(ef\) is about 0.01, so AASHTO drops it: \(R = v^2/(g(e + f))\). In US units, with \(V\) in mph and \(R\) in feet, \(v^2/g = (1.4667V)^2/32.2 = V^2/15.0\).</p>
-</div>
-\[
-R_{min} = \frac{V^2}{15(e + f)}\quad(\text{mph, ft}), \qquad v^2 = Rg\,\frac{e + f}{1 - ef}\quad(\text{exact}).
-\]
-<div class="box ex"><span class="tag">Worked example · a 60 mph rural highway</span>
-<p>With \(e = 0.08\) and AASHTO's \(f = 0.12\), \(R = 60^2/(15 \times 0.20) = 1200\) ft, 366 m. The exact balance on that curve allows 60.2 mph before the car needs all of \(f\): the dropped \(ef\) term is a small margin.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · an interstate at 70 mph</span>
-<p>At 70 mph AASHTO allows only \(f = 0.10\). Then \(R = 4900/(15 \times 0.18) = 1815\) ft. The speed is a sixth higher, and the curve half again as wide.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · a gentler bank at 50 mph</span>
-<p>A 50 mph road banked at only 4% has \(e + f = 0.04 + 0.14 = 0.18\), so \(R = 2500/2.7 = 926\) ft. At 8% it could have been 758 ft.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · the same curve, half the bank</span>
-<p>Keep the 1,200 ft curve built for 60 mph, but bank it at 4%. At 60 mph, \(v^2/gR = 26.82^2/(9.81 \times 365.8) = 0.200\). The car needs \(f = (0.200 - 0.04)/(1 + 0.04 \times 0.200) = 0.159\), a third more than the design's 0.12.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · a driver over the limit</span>
-<p>Take the 60 mph curve, banked at 8%, at 75 mph. Now \(v^2/gR = 0.313\), and the car needs \(f = (0.313 - 0.08)/(1 + 0.08 \times 0.313) = 0.228\). That is nearly twice the design value. Dry tyres can still supply it, which is why most such drivers get round; wet ones may not.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Leaving out the bank: \(R = V^2/(15f)\). At 60 mph that gives 2,000 ft instead of 1,200. The superelevation carries two fifths of the sideways push. Hibbeler §13.5.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Mixing units in \(v^2/(g(e + f))\): the speed in mph or the radius in feet with \(g\) in m/s². The 15 in AASHTO's formula is \(g\) and the mph-to-ft/s factor together. Use it only with mph and feet. Hibbeler §13.5.</p>
-</div>
-<p>In the Highway lab, raise the design speed and watch the radius curve climb. Then lower the bank and drive the old curve: the friction readout turns red.</p>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>The car is a point, so load shifting onto the outer tyres is left out, and so is the spiral that eases a real curve in from the straight. AASHTO's friction factor is a comfort limit, not what tyres can grip. Snow and ice also cap \(e\) in cold regions, so a car crawling round does not slide inward.</p>
-</div>
-<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/11-1-newtons-2nd-law-and-circular-motion/" target="_blank" rel="noopener">11.1 Newton's 2nd Law and Circular Motion</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/4-1-newtons-first-and-second-laws/" target="_blank" rel="noopener">4.1 Newton's First and Second Laws</a>.</p>
-</section>
-<section class="topic" id="s11">
-<h2><span class="n">11</span>Formula sheet</h2>
+<h2><span class="n">10</span>Formula sheet</h2>
 <ul>
 <li>\(\sum \vec F = m\vec a\). Draw the free-body before writing a component.</li>
 <li>Atwood: \(a = (m_2-m_1)g/(m_1+m_2)\), \(T = 2 m_1 m_2 g/(m_1+m_2)\).</li>
@@ -426,7 +403,8 @@ R_{min} = \frac{V^2}{15(e + f)}\quad(\text{mph, ft}), \qquad v^2 = Rg\,\frac{e +
 <li>Pulley constraint: \(-s_A + n s_B = L\), so \(v_A = n v_B\). Load on \(n\) segments: \(a_B = (m_B g - nf)/(m_B + n^2 m_A)\).</li>
 <li>Drag \(kv^2\), \(k = \tfrac12\rho C A\): \(v_t = \sqrt{mg/k}\), \(v = v_t\tanh(gt/v_t)\). Drag \(bv\): \(v_t = mg/b\), \(\tau = m/b\).</li>
 <li>Polar: \(\Sigma F_r = m(\ddot r - r\dot\theta^2)\), \(\Sigma F_\theta = m(r\ddot\theta + 2\dot r\dot\theta)\).</li>
-<li>Highway curve: \(v^2 = Rg(e + f)/(1 - ef)\). AASHTO: \(R = V^2/(15(e + f))\), mph and ft.</li>
+<li>Highway curve: \(v^2 = \rho g(e + f)/(1 - ef)\). AASHTO: \(R = V^2/(15(e + f))\), mph and ft.</li>
+<li>Loop from rest on a ramp: \(h \ge 2.5\rho\). Crest: \(N = m(g - v^2/\rho)\). Dip: \(N = m(g + v^2/\rho)\).</li>
 </ul>
 <p>Left out of this course: central-force motion (§13.7). Polar coordinates (§13.6), dependent motion (§12.9) and drag are taught above.</p>
 <p>Each line above is the model for this unit. A heavy pulley and a stretch that is not along the rod are left out.</p>

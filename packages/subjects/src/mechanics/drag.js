@@ -115,3 +115,36 @@ export function rk4Line(acc, { y0 = 0, v0 = 0, t1, steps = 2000 }) {
   }
   return { y, v };
 }
+
+/** The time to fall y from rest: y = (v_t²/g) ln cosh(g t/v_t). Written so that a long fall does not overflow. */
+export function fallTime({ m, k, g = G, y }) {
+  const vt = Math.sqrt((m * g) / k);
+  const u = (y * g) / (vt * vt);
+  return (vt / g) * (u + Math.log1p(Math.sqrt(-Math.expm1(-2 * u))));
+}
+
+/**
+ * Thrown straight up at v0 against quadratic drag, and back down to where it left. Up is positive.
+ * Going up both forces point down: dv/dt = −g (1 + v²/v_t²), so v = v_t tan(θ0 − g t/v_t) with
+ * tan θ0 = v0/v_t, and y = (v_t²/g) ln[cos(θ0 − g t/v_t)/cos θ0]. Coming down it is `quadraticFall` from rest.
+ */
+export function throwUp({ m, k, g = G, v0 }) {
+  const vt = Math.sqrt((m * g) / k);
+  const th = Math.atan(v0 / vt);
+  const L = (vt * vt) / g;
+  const tTop = (vt * th) / g;
+  const h = -L * Math.log(Math.cos(th));
+  const tLand = tTop + fallTime({ m, k, g, y: h });
+  return {
+    vt, h, tTop, tLand,
+    state(t) {
+      if (t < tTop) {
+        const u = th - (g * t) / vt;
+        const v = vt * Math.tan(u);
+        return { y: L * Math.log(Math.cos(u) / Math.cos(th)), v, a: -g * (1 + (v * v) / (vt * vt)) };
+      }
+      const q = quadraticFall({ m, k, g, t: t - tTop });
+      return { y: h - q.y, v: -q.v, a: -q.a };
+    },
+  };
+}

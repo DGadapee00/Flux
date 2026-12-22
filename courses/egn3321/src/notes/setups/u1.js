@@ -185,8 +185,8 @@ export default {
       lab: 'relative',
       scenario: 'ships',
       setup(s) {
-        // The example is in km and hours. The lab is in metres and seconds: 6 and 8 km/h, rounded.
-        Object.assign(s, { ax: 0, ay: 0, bx: 10000, by: 0, vax: 1.67, vay: 0, vbx: 0, vby: 2.22, T: 3600, t: 2160 });
+        // The example is in km and hours. The lab is in metres and seconds: 6 and 8 km/h.
+        Object.assign(s, { ax: 0, ay: 0, bx: 10000, by: 0, vax: 6 / 3.6, vay: 0, vbx: 0, vby: 8 / 3.6, T: 3600, t: 2160 });
       },
       read: (c) => ({ hours: [c.nearT / 3600, 0.6], km: [c.nearD / 1000, 8], speed: [c.speed * 3.6, 10] }),
     },

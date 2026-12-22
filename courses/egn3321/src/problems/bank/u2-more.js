@@ -1,6 +1,6 @@
 /**
  * Unit 2 beyond the original drills: four conceptual questions, each wrong option with its own
- * reason, and the unit's application, the curve of a highway (the `highway` lab, AASHTO 2011).
+ * reason, and the curve of a highway (AASHTO 2011).
  */
 import { M_PER_FT } from '@flux/subjects/convert.js';
 import { bankedCurve } from '@flux/subjects/mechanics/dynamics.js';
@@ -84,7 +84,7 @@ const more = [
     exam: 'u2',
     ch: '13',
     kind: 'conceptual',
-    lab: 'curve',
+    lab: 'loop',
     src: 'Hibbeler §13.5',
     topics: ['loop'],
     vars: {
@@ -122,7 +122,7 @@ const more = [
     exam: 'u2',
     ch: '13',
     kind: 'conceptual',
-    lab: 'fma',
+    lab: 'pulleys',
     src: 'Hibbeler §13.3',
     topics: ['newton', 'pulley'],
     vars: {
@@ -191,10 +191,10 @@ const more = [
 
   problem({
     id: 'u2.13.highway',
-    title: 'Application: the curve of a highway',
+    title: 'The curve of a highway',
     exam: 'u2',
     ch: '13',
-    lab: 'highway',
+    lab: 'curve',
     src: 'Hibbeler §13.5',
     topics: ['bank'],
     // Structure: design the radius for a speed, or check a driver's friction need on a built curve.
@@ -249,11 +249,11 @@ const more = [
       return { q: b.f / b.N, vLim: vMax / MPH };
     },
     sim: {
-      scenario: 'r60',
+      scenario: 'highway',
       setup(s, $) {
-        Object.assign(s, { V: $.V, e: $.e, f: $.f, drive: $.find === 'R' ? $.V : $.drive, Rfix: null });
+        Object.assign(s, { theta: (Math.atan($.e) * 180) / Math.PI, mu: $.f, radius: $.Rft * M_PER_FT, hide: $.find === 'R' ? 'radius mass' : 'mass', t: $.find === 'R' ? 0 : $.drive * MPH, top: $.drive * MPH });
       },
-      read: (c, s, $) => ({ q: $.find === 'R' ? c.Rdesign : c.need, vLim: c.vLimMph }),
+      read: (c, s, $) => ({ q: $.find === 'R' ? s.radius / M_PER_FT : c.need, vLim: c.vMax / MPH }),
     },
     cases: [kase('Hibbeler §13.5', { find: 'R', V: 60, e: 0.08, drive: 60 }, { q: 1200, vLim: limitSpeed(1200 * M_PER_FT, 0.08, 0.12) / MPH })],
   }),

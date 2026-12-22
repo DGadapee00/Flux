@@ -112,7 +112,7 @@ const more = [
     // Structure: two or three segments hold the load; the table is smooth or rough.
     vars: {
       n: choice([2, 'two'], [3, 'three']),
-      surface: choice(['smooth', 'smooth'], ['rough', 'rough, with μ_s = μ_k = 0.25']),
+      surface: choice(['smooth', 'smooth'], ['rough', 'rough, with $\\mu_s = \\mu_k = 0.25$']),
       mA: range(2, 10, 1, 'kg'),
       mB: range(4, 20, 2, 'kg'),
     },

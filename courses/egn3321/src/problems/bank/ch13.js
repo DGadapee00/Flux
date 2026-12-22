@@ -1,5 +1,6 @@
 import { G, G_FT } from '@flux/subjects/mechanics/constants.js';
 import { atwood, bankedCurve, hangingIncline, incline, springCollar, verticalLoop } from '@flux/subjects/mechanics/dynamics.js';
+import { loopRide } from '@flux/subjects/mechanics/track.js';
 import { inclineState } from '@flux/subjects/mechanics/friction.js';
 import { choice, kase, num, problem, range } from '../kit.js';
 
@@ -104,7 +105,7 @@ const ch13 = [
     title: 'Two masses over a pulley',
     exam: 'u2',
     ch: '13',
-    lab: 'fma',
+    lab: 'pulleys',
     src: 'Hibbeler §13.3',
     topics: ['newton', 'pulley'],
     vars: {
@@ -154,14 +155,13 @@ const ch13 = [
       setup(s, $) {
         s.m1 = $.m1;
         s.m2 = $.m2;
-        s.v0 = 0;
         s.t = 0;
         if ($.config === 'table') {
-          // The tow scenario, laid flat and smooth, is the table.
-          Object.assign(s, { scenarioId: 'tow', block: $.m1, hang: $.m2, theta: 0, mus: 0, muk: 0 });
+          // One part of rope and a smooth table.
+          Object.assign(s, { scenarioId: 'single', mA: $.m1, mB: $.m2, n: 1, mus: 0, muk: 0 });
         }
       },
-      read: (c) => ({ a: c.a, T: c.T }),
+      read: (c) => ({ a: c.aB, T: c.T }),
     },
     cases: [
       kase('Hibbeler §13.3', { m1: 2, m2: 4, config: 'hang' }, { a: 3.27, T: 26.16 }),
@@ -341,7 +341,7 @@ const ch13 = [
         s.radius = $.R;
         s.theta = $.theta;
         s.mu = $.mu;
-        s.speed = 0;
+        s.t = 0;
       },
       read: (c) => ({ vmin: c.vMin, vmax: c.vMax, N: c.nTop }),
     },
@@ -359,7 +359,7 @@ const ch13 = [
     title: 'Normal force in a vertical loop',
     exam: 'u2',
     ch: '13',
-    lab: 'curve',
+    lab: 'loop',
     src: 'Hibbeler §13.5',
     topics: ['loop'],
     vars: {
@@ -370,7 +370,8 @@ const ch13 = [
       phi: choice([60, '60'], [120, '120'], [150, '150'], [180, '180']),
       given: choice(['speed', 'its speed at the bottom'], ['drop', 'the height it starts from']),
     },
-    valid: ($) => loopVb($) ** 2 >= 2 * G * $.R * (1 - Math.cos($.phi * DEG)) + 0.2,
+    // The track must still be pushing there. It cannot pull.
+    valid: ($) => { const c = Math.cos($.phi * DEG); const v2 = loopVb($) ** 2 - 2 * G * $.R * (1 - c); return v2 > 0.2 && v2 / $.R + G * c > 0.2; },
     text: (T, $) => ($.given === 'drop'
       ? String.raw`A ${T.m} kg particle is released from rest ${T.h} m above the bottom of a smooth vertical loop of radius ${T.R} m, and slides down a smooth ramp into it. Find the speed and the normal force, toward the centre, at ${T.phi}° from the bottom.`
       : String.raw`A ${T.m} kg particle slides on the inside of a smooth vertical loop of radius ${T.R} m. Its speed at the bottom is ${T.vb} m/s. Find the speed and the normal force, toward the centre, at ${T.phi}° from the bottom.`),
@@ -397,7 +398,7 @@ const ch13 = [
         s.mass = $.m;
         s.radius = $.R;
         s.vb = loopVb($);
-        s.phi = $.phi;
+        s.t = loopRide({ radius: $.R, vb: s.vb }).timeAt($.phi);
       },
       read: (c) => ({ speed: c.speed, N: c.N }),
     },

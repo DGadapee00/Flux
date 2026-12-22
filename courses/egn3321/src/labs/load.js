@@ -11,6 +11,7 @@ const loaders = {
   pulleys: () => import('./pulleys.js'),
   drag: () => import('./drag.js'),
   curve: () => import('./curve.js'),
+  loop: () => import('./loop.js'),
   collar: () => import('./collar.js'),
   paths: () => import('./paths.js'),
   impulse: () => import('./impulse.js'),
@@ -29,7 +30,6 @@ const loaders = {
   spin: () => import('./spin.js'),
   strike: () => import('./strike.js'),
   // Application labs: flat labs, app: true.
-  highway: () => import('./highway.js'),
   stopping: () => import('./stopping.js'),
   gearbox: () => import('./gearbox.js'),
   bike: () => import('./bike.js'),

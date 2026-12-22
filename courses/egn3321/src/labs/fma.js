@@ -1,379 +1,310 @@
-import { G } from '@flux/subjects/mechanics/constants.js';
-import { atwood, hangingIncline, incline } from '@flux/subjects/mechanics/dynamics.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha as fade, axes, begin, chartIn, circle as ring, dot, hidden, label, line, poly, sceneIn, seg, split, vec } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, playing } from './motion.js';
-import { bindSlider, showField, slider } from './widgets.js';
-
-const SCENARIOS = [
-  {
-    id: 'atwood',
-    name: 'Two masses, one pulley',
-    m1: 2,
-    m2: 4,
-    block: 3,
-    hang: 6,
-    theta: 30,
-    mus: 0.3,
-    muk: 0.2,
-    v0: 0,
-    t: 1,
-  },
-  {
-    id: 'incline',
-    name: 'Block on a rough incline',
-    m1: 2,
-    m2: 4,
-    block: 3,
-    hang: 0,
-    theta: 30,
-    mus: 0.2,
-    muk: 0.15,
-    v0: 0,
-    t: 1,
-  },
-  {
-    id: 'tow',
-    name: 'Incline tied to a hanging mass',
-    m1: 2,
-    m2: 4,
-    block: 4,
-    hang: 6,
-    theta: 30,
-    mus: 0.3,
-    muk: 0.2,
-    v0: 0,
-    t: 1,
-  },
-];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  state.scenarioId = sc.id;
-  state.m1 = sc.m1;
-  state.m2 = sc.m2;
-  state.block = sc.block;
-  state.hang = sc.hang;
-  state.theta = sc.theta;
-  state.mus = sc.mus;
-  state.muk = sc.muk;
-  state.v0 = sc.v0;
-  state.t = sc.t;
-}
-
-function trap(a, v0, t, steps = 800) {
-  if (!(t > 0) || !Number.isFinite(a)) return { s: 0, v: v0 };
-  const dt = t / steps;
-  let s = 0;
-  let v = v0;
-  for (let i = 0; i < steps; i++) {
-    const next = v + a * dt;
-    s += 0.5 * (v + next) * dt;
-    v = next;
-  }
-  return { s, v };
-}
-
-function workGap(W, dK) {
-  return Math.abs(W - dK) / Math.max(1, Math.abs(dK));
-}
-
-/** A box's outline: centre (cx, cy), w by h, turned by ang. */
-function rect(cx, cy, w, h, ang) {
-  const c = Math.cos(ang);
-  const s = Math.sin(ang);
-  return [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([x, y]) => [cx + x * c - y * s, cy + x * s + y * c]);
-}
-
-function solveIncline(state) {
-  const rest = incline({ mass: state.block, thetaDeg: state.theta, mu: state.mus, g: G, motion: 'rest' });
-  if (Math.abs(state.v0) <= 1e-9 && rest.holds) {
-    return { aDown: 0, N: rest.N, f: rest.f, regime: 'static' };
-  }
-  const motion = state.v0 < -1e-9 ? 'up' : 'down';
-  const go = incline({ mass: state.block, thetaDeg: state.theta, mu: state.muk, g: G, motion });
-  return { aDown: go.aDown, N: go.N, f: go.f, regime: 'kinetic' };
-}
-
 /**
- * Newton's second law on connected bodies (Hibbeler §13.4): an Atwood machine, a block on a rough
- * incline, and an incline tied over a pulley to a hanging mass. Shows that a rope pulls with the
- * hanging weight only while nothing accelerates, and that friction is μN only once the block slides.
- * Each body carries its free-body diagram and, beside it, its kinetic diagram, m a.
+ * Shows that friction is not μN until something slides. Tilt the slope: friction grows to match the weight's
+ * pull down it, up to a limit, and past the limit it drops and the block goes. The faint bar behind the
+ * friction arrow is that limit. A block shoved up the slope slows faster than it speeds up on the way back,
+ * because friction changes sides. Tied to a hanging load, block and load are one moving mass.
  *
- * Recompute: ΣF = m a on each body. Check: work and energy over the run, stepped in time.
+ * compute() finds the phases of the run in closed form. verify() checks the speed by work and energy over the
+ * path, and ΣF = ma in level and upright axes in place of the tilted ones.
  */
-export default defineLab({
-  id: 'fma',
-  exam: 'u2',
-  title: 'F = ma',
-  app: false,
-  gapLimit: 1e-6,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  hint: 'Move a mass. The tension is the hanging weight only while a is zero.',
-  scenarios: SCENARIOS,
-  sweep: (state) => (state.scenarioId === 'atwood' ? { key: 'm2', lo: 0.5, hi: 8 } : { key: 'theta', lo: 10, hi: 50 }),
-  defaultState() {
-    const s = { anim: { playing: false }, show: { play: false } };
-    apply('atwood', s);
-    return s;
-  },
-  applyScenario: apply,
-  controls() {
-    return `
-      ${slider('fm-m1', 'm₁ (kg)', 2, 0.5, 8, 0.1)}
-      ${slider('fm-m2', 'm₂ (kg)', 4, 0.5, 8, 0.1)}
-      ${slider('fm-block', 'block (kg)', 4, 0.5, 8, 0.1)}
-      ${slider('fm-hang', 'hanging (kg)', 6, 0.5, 8, 0.1)}
-      ${slider('fm-theta', 'θ (deg)', 30, 10, 50, 1)}
-      ${slider('fm-mus', 'μₛ', 0.3, 0, 0.8, 0.01)}
-      ${slider('fm-muk', 'μₖ', 0.2, 0, 0.8, 0.01)}
-      ${slider('fm-v0', 'v₀ (m/s)', 0, -4, 4, 0.1)}
-      ${slider('fm-t', 'time (s)', 1, 0, 2, 0.05)}
-      <p class="tiny">Grey is weight, gold is tension, teal is the normal, pink is friction: the free-body diagram. Purple dashed is m a, the kinetic diagram, drawn twice the forces' scale. Play runs two seconds of motion.</p>`;
-  },
-  bind(api) {
-    bindSlider('fm-m1', (s, v) => { s.m1 = v; }, api);
-    bindSlider('fm-m2', (s, v) => { s.m2 = v; }, api);
-    bindSlider('fm-block', (s, v) => { s.block = v; }, api);
-    bindSlider('fm-hang', (s, v) => { s.hang = v; }, api);
-    bindSlider('fm-theta', (s, v) => { s.theta = v; }, api);
-    bindSlider('fm-mus', (s, v) => {
-      s.mus = v;
-      if (s.muk > v) s.muk = v;
-    }, api);
-    bindSlider('fm-muk', (s, v) => { s.muk = Math.min(v, s.mus); }, api);
-    bindSlider('fm-v0', (s, v) => { s.v0 = v; }, api);
-    bindSlider('fm-t', (s, v) => { s.t = v; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    const atwoodOn = state.scenarioId === 'atwood';
-    set('fm-m1', state.m1);
-    set('fm-m2', state.m2);
-    set('fm-block', state.block);
-    set('fm-hang', state.hang);
-    set('fm-theta', state.theta);
-    set('fm-mus', state.mus);
-    set('fm-muk', state.muk);
-    set('fm-v0', state.v0);
-    set('fm-t', state.t);
-    showField('fm-m1', atwoodOn);
-    showField('fm-m2', atwoodOn);
-    showField('fm-block', !atwoodOn);
-    showField('fm-hang', state.scenarioId === 'tow');
-    showField('fm-theta', !atwoodOn);
-    showField('fm-mus', !atwoodOn);
-    showField('fm-muk', !atwoodOn);
-    showField('fm-v0', true);
-  },
-  recompute(state, computed) {
-    state.muk = Math.min(state.muk, state.mus);
-    Object.assign(computed, this.compute(state));
-  },
-  compute(state) {
-    const computed = {};
-    if (state.scenarioId === 'atwood') {
-      const row = atwood(state.m1, state.m2, G);
-      const trip = trap(row.a, state.v0, state.t);
-      const W = (state.m2 - state.m1) * G * trip.s;
-      const dK = 0.5 * (state.m1 + state.m2) * (trip.v ** 2 - state.v0 ** 2);
-      Object.assign(computed, {
-        a: row.a,
-        T: row.T,
-        N: 0,
-        f: 0,
-        regime: Math.abs(row.a) < 1e-9 ? 'static' : 'kinetic',
-        weight: state.m2 * G,
-        s: trip.s,
-        v: trip.v,
-        gap: workGap(W, dK),
-      });
-      return computed;
-    }
-    if (state.scenarioId === 'incline') {
-      const row = solveIncline(state);
-      const trip = trap(row.aDown, state.v0, state.t);
-      const th = state.theta * Math.PI / 180;
-      const driveDown = state.block * G * Math.sin(th);
-      const fDown = row.regime === 'static' ? -row.f : state.v0 < 0 ? row.f : -row.f;
-      const W = (driveDown + fDown) * trip.s;
-      const dK = 0.5 * state.block * (trip.v ** 2 - state.v0 ** 2);
-      Object.assign(computed, {
-        a: row.aDown,
-        T: 0,
-        N: row.N,
-        f: row.f,
-        regime: row.regime,
-        weight: state.block * G,
-        s: trip.s,
-        v: trip.v,
-        gap: workGap(W, dK),
-      });
-      return computed;
-    }
-    const row = hangingIncline({
-      block: state.block,
-      hang: state.hang,
-      thetaDeg: state.theta,
-      muk: state.muk,
-      mus: state.mus,
-      g: G,
-      v0: state.v0,
-    });
-    const trip = trap(row.a, state.v0, state.t);
-    const th = state.theta * Math.PI / 180;
-    const W = (state.hang * G - state.block * G * Math.sin(th) + row.f) * trip.s;
-    const dK = 0.5 * (state.block + state.hang) * (trip.v ** 2 - state.v0 ** 2);
-    Object.assign(computed, {
-      a: row.a,
-      T: row.T,
-      N: row.N,
-      f: row.f,
-      regime: row.regime,
-      weight: state.hang * G,
-      s: trip.s,
-      v: trip.v,
-      gap: workGap(W, dK),
-    });
-    return computed;
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [left, right] = veiled ? [B.free, null] : split(B.free, 0.58);
-    const kin = (S, at, dir, ma, k) => {
-      if (Math.abs(ma) > 1e-6) vec(S, at, [dir[0] * ma, dir[1] * ma], 2 * k, { color: C.purple, dash: [5, 4], width: 2, label: veiled ? 'ma' : `ma ${fig(Math.abs(ma))} N` });
-    };
-    if (state.scenarioId === 'atwood') {
-      // A pulley hung from a beam; the boxes move with the run, m₂ down when it is heavier.
-      const S = sceneIn(B, left, { x0: -2.2, x1: 2.2, y0: -2.3, y1: 2.0 });
-      poly(S, [[-1.4, 1.75], [1.4, 1.75], [1.4, 1.9], [-1.4, 1.9]], { fill: fade(C.text, 0.25), stroke: null });
-      seg(S, [0, 1.75], [0, 1.35], { color: C.dim, width: 2 });
-      ring(S, [0, 1.35], 0.28, { stroke: C.dim, width: 2 });
-      const shift = Math.max(-0.65, Math.min(0.65, c.s * 0.25));
-      const y1 = 0.1 + shift;
-      const y2 = 0.1 - shift;
-      seg(S, [-0.28, 1.35], [-0.28, y1 + 0.22], { color: C.gold, width: 1.5 });
-      seg(S, [0.28, 1.35], [0.28, y2 + 0.22], { color: C.gold, width: 1.5 });
-      poly(S, rect(-0.28, y1, 0.5, 0.44, 0), { fill: fade(C.blue, 0.35), stroke: C.blue, width: 1.5 });
-      poly(S, rect(0.28, y2, 0.5, 0.44, 0), { fill: fade(C.red, 0.3), stroke: C.red, width: 1.5 });
-      label(S, 'm₁', [-0.28, y1], { color: C.text });
-      label(S, 'm₂', [0.28, y2], { color: C.text });
-      const k = (1.1 * S.k) / (Math.max(state.m1, state.m2, 0.5) * G);
-      // m₁ on the left: its forces outside the pulley, its m a beside them.
-      vec(S, [-0.62, y1], [0, -state.m1 * G], k, { color: C.dim, label: 'm₁g' });
-      vec(S, [-0.62, y1], [0, c.T], k, { color: C.gold, label: 'T' });
-      vec(S, [0.62, y2], [0, -state.m2 * G], k, { color: C.dim, label: 'm₂g' });
-      vec(S, [0.62, y2], [0, c.T], k, { color: C.gold, label: 'T' });
-      kin(S, [-1.05, y1], [0, 1], state.m1 * c.a, k);
-      kin(S, [1.05, y2], [0, -1], state.m2 * c.a, k);
-    } else {
-      const th = (state.theta * Math.PI) / 180;
-      const tow = state.scenarioId === 'tow';
-      const L = 4.4;
-      const toe = [-2.6, -1.6];
-      const top = [toe[0] + L * Math.cos(th), toe[1] + L * Math.sin(th)];
-      const S = sceneIn(B, left, { x0: -2.9, x1: top[0] + 1.3, y0: -2.9, y1: top[1] + 0.9 });
-      poly(S, [toe, top, [top[0], toe[1]]], { fill: fade(C.text, 0.12), stroke: fade(C.text, 0.6), width: 1.5 });
-      const u = [Math.cos(th), Math.sin(th)];
-      const n = [-Math.sin(th), Math.cos(th)];
-      // Up the slope is +s for the tow; the lone block slides down.
-      const along = 2.1 + (tow ? c.s * 0.25 : -c.s * 0.25);
-      const at = Math.max(0.6, Math.min(L - 0.6, along));
-      const centre = [toe[0] + at * u[0] + 0.2 * n[0], toe[1] + at * u[1] + 0.2 * n[1]];
-      poly(S, rect(centre[0], centre[1], 0.55, 0.38, th), { fill: fade(C.blue, 0.35), stroke: C.blue, width: 1.5 });
-      const scale = Math.max(state.block * G, tow ? state.hang * G : 0, 1);
-      const k = (1.2 * S.k) / scale;
-      vec(S, centre, [0, -state.block * G], k, { color: C.dim, label: 'W' });
-      vec(S, centre, [c.N * n[0], c.N * n[1]], k, { color: C.teal, label: 'N' });
-      // Friction acts along the slope: up it when the block slides down or is held, down it when the tow wins.
-      const fUp = state.scenarioId === 'incline' && c.regime === 'kinetic' && state.v0 < 0 ? -c.f : c.f;
-      if (Math.abs(fUp) > 1e-6) vec(S, [centre[0] - 0.1 * n[0], centre[1] - 0.1 * n[1]], [fUp * u[0], fUp * u[1]], k, { color: C.pink, label: 'f' });
-      const aUp = tow ? c.a : -c.a;
-      kin(S, [centre[0] + 0.55 * n[0], centre[1] + 0.55 * n[1]], u, state.block * aUp, k);
-      if (tow) {
-        const pulley = [top[0] + 0.2, top[1] + 0.05];
-        ring(S, pulley, 0.16, { stroke: C.dim, width: 2 });
-        const hy = pulley[1] - 1.2 - c.s * 0.25;
-        seg(S, [centre[0] + 0.28 * u[0], centre[1] + 0.28 * u[1]], pulley, { color: C.gold, width: 1.5 });
-        seg(S, [pulley[0] + 0.16, pulley[1]], [pulley[0] + 0.16, hy + 0.21], { color: C.gold, width: 1.5 });
-        const hx = pulley[0] + 0.16;
-        poly(S, rect(hx, hy, 0.42, 0.42, 0), { fill: fade(C.red, 0.3), stroke: C.red, width: 1.5 });
-        vec(S, [centre[0] + 0.28 * u[0], centre[1] + 0.28 * u[1]], [c.T * u[0], c.T * u[1]], k, { color: C.gold, label: 'T' });
-        vec(S, [hx + 0.4, hy], [0, -state.hang * G], k, { color: C.dim, label: 'Mg' });
-        vec(S, [hx + 0.4, hy], [0, c.T], k, { color: C.gold, label: 'T' });
-        kin(S, [hx + 0.85, hy], [0, -1], state.hang * c.a, k);
-      }
-    }
-    if (veiled) return;
+import { G } from '@flux/subjects/mechanics/constants.js';
+import { coulombRun } from '@flux/subjects/mechanics/friction-run.js';
+import { clock, runOn } from '@flux/shells/scene/clock.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { niceStep } from '@flux/shells/scene/run.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
+import { PURPLE, WHITE, createAim, createLink, take } from '../scene/parts.js';
+import { arc, createBlock, createFlashes, createLines, createRope, createWheel, flashEvery, put, scaleFor, sizeOf, v3 } from '../scene/bodies.js';
+import { fig } from '../ui/format.js';
 
-    // Speed through the two-second run; a straight line, because a is constant.
-    const ts = Array.from({ length: 41 }, (_, i) => (2 * i) / 40);
-    const vs = ts.map((t) => [t, state.v0 + c.a * t]);
-    const vmax = Math.max(1, ...vs.map((q) => Math.abs(q[1]))) * 1.15;
-    const P = chartIn(B, right, { lo: 0, hi: 2 }, { lo: -vmax, hi: vmax });
-    axes(P, { xLabel: 'time (s)', yLabel: state.scenarioId === 'atwood' ? 'speed of m₂ downward (m/s)' : 'speed along the slope (m/s)' });
-    line(P, [[0, 0], [2, 0]], { color: fade(C.text, 0.4), width: 1 });
-    line(P, vs, { color: C.text, width: 2.5 });
-    dot(P, state.t, c.v, { color: C.yellow, r: 5 });
+const { abs, cos, max, min, round, sin } = Math;
+const DEG = Math.PI / 180;
+const base = { block: 3, hang: 0, theta: 30, mus: 0.2, muk: 0.15, v0: 0, hide: '', t: 0 };
+const scenarios = [
+  { id: 'incline', short: 'Tilt it', name: 'A crate on a loading ramp', ...base, block: 20, theta: 24, mus: 0.4, muk: 0.3 },
+  { id: 'launch', short: 'Shoved up', name: 'A crate shoved up the ramp', ...base, block: 20, theta: 24, mus: 0.4, muk: 0.3, v0: -4 },
+  { id: 'tow', short: 'Tied to a load', name: 'A crate hauled by a hanging load', ...base, block: 4, hang: 6, mus: 0.3, muk: 0.2 },
+];
+const tied = (s) => s.scenarioId === 'tow';
+
+/** The forces along the slope, and the run they give. Positive is down the slope, or with the load. */
+function solve(s) {
+  const th = s.theta * DEG;
+  const m = s.block + (tied(s) ? s.hang : 0);
+  const N = s.block * G * cos(th);
+  const pull = tied(s) ? s.hang * G - s.block * G * sin(th) : s.block * G * sin(th);
+  const run = coulombRun({ drive: pull / m, hold: (s.mus * N) / m, slide: (min(s.muk, s.mus) * N) / m, v0: tied(s) ? 0 : s.v0 });
+  return { th, m, N, pull, run };
+}
+/** The length of ramp in the picture, in metres: 3 m, or what the shove needs. */
+function lengthOf(s, run = solve(s).run) {
+  const up = run.tStop === null ? 0 : abs(run.state(run.tStop).s);
+  return max(3, niceStep(up * 1.15));
+}
+function end(s, { run } = solve(s)) {
+  const D = lengthOf(s, run);
+  if (run.holds) return 2;
+  const last = run.phases.at(-1);
+  if (run.rests) return run.tStop + 1;
+  if (run.phases[0].v0 && run.tStop === null) return 2; // friction exactly balances the drive
+  // Back to where it began, or down the whole ramp.
+  const d = run.tStop === null ? D : abs(last.s0);
+  return last.t0 + Math.sqrt((2 * d) / abs(last.a));
+}
+
+const FOOT = [-3.9, -2.35];
+const LONG = 7; // the ramp, in the scene
+const TOWED = 5.3;
+function build(ctx) {
+  const stage = createStage(ctx);
+  const body = createBlock(stage);
+  const load = createBlock(stage, { w: 0.7, h: 0.7 });
+  const force = (color, css, rank) => stage.force(color, css, rank);
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })));
+  return {
+    stage, body, load, knob,
+    ramp: createLines(stage, { width: 3, opacity: 0.85 }), marks: createLines(stage, { width: 1.6, opacity: 0.6 }), corner: createLines(stage, { width: 1.8, opacity: 0.6 }),
+    rope: createRope(stage), wheel: createWheel(stage), flashes: createFlashes(stage),
+    parts: createLines(stage, { color: M.blue, width: 1.6, opacity: 0.6, answer: true }),
+    limit: createLink(stage, { color: M.red, width: 11, opacity: 0.26 }),
+    tilt: grip(knob, 0.5), hold: grip(body.o, 0.55),
+    aim: createAim(stage, { color: M.white, css: WHITE, rank: 9 }),
+    W: force(M.blue, CSS.blue, 7), along: force(M.blue, CSS.blue, 8), N: force(M.green, CSS.green, 8), f: force(M.red, CSS.red, 9), T: force(M.gold, CSS.gold, 7), up: force(M.gold, CSS.gold, 5), w: force(M.blue, CSS.blue, 5), ma: force(M.purple, PURPLE, 6), v: force(M.white, WHITE, 5),
+    tags: {
+      angle: stage.tag('', { cls: 'part', rank: 7, given: true }),
+      mass: stage.tag('', { cls: 'part', rank: 6, given: true }), hang: stage.tag('', { cls: 'part', rank: 6, given: true }),
+      limit: stage.tag('', { cls: 'part', color: CSS.red, rank: 4, answer: true }),
+      verdict: stage.tag('', { cls: 'live', rank: 9, answer: true }),
+      every: stage.tag('', { cls: 'part', rank: 2, answer: true }),
+      hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    ticks: Array.from({ length: 9 }, () => stage.tag('', { cls: 'tick', rank: 3 })),
+    offered: true,
+  };
+}
+
+const time = clock({ end });
+const pace = (s) => { s.run.speed = watchSpeed(end(s), 2.5, 7); };
+const newtons = (F) => `${fig(F)} N`;
+
+export default defineScene({
+  id: 'fma', exam: 'u2', title: 'Slope', hint: 'Lift the end of the ramp.', gapLimit: 1e-9, scenarios,
+  scene: {
+    views: { ramp: { label: 'The ramp', flat: true, dir: [0, 0, 1], at: [-0.35, -0.35, 0], w: 4.75, h: 3.5 } },
+    hand: {
+      parts: (h) => [{ grip: h.aim.grip, axis: 'xy', shove: true }, { grip: h.tilt, axis: 'xy', tilt: true }, { grip: h.hold, axis: 'xy' }],
+      down(s, h, { tilt, shove }) {
+        take(s, h);
+        h.set = tilt || shove;
+        if (h.set) s.t = 0;
+      },
+      move(s, h, at, { tilt, shove }) {
+        if (tilt) s.theta = min(60, max(0, round(Math.atan2(at.y - FOOT[1], at.x - FOOT[0]) / DEG)));
+        else if (shove) {
+          const d = (at.x - h.from[0]) * cos(h.th) + (at.y - h.from[1]) * sin(h.th);
+          s.v0 = -min(8, max(0.5, round((d / h.K) * 2) / 2));
+        } else {
+          // Along the ramp, to the time the block is nearest the hand.
+          const d = (at.x - FOOT[0]) * cos(h.th) + (at.y - FOOT[1]) * sin(h.th);
+          let best = [s.t, Infinity];
+          for (let i = 0; i <= 200; i++) { const t = (end(s) * i) / 200; const g = abs(h.place(t) - d) + 0.05 * abs(t - s.t); if (g < best[1]) best = [t, g]; }
+          s.t = best[0];
+        }
+      },
+      up(s, h) {
+        h.held = false;
+        if (h.set) { pace(s); runOn(s); }
+        h.set = false;
+      },
+    },
   },
-  tick(dt, state) {
-    if (!playing(state)) return false;
-    state.t += dt;
-    if (state.t > 2) state.t = 0;
-    return true;
+  sliders: [
+    ['theta', 'Angle θ (°)', [0, 60, 1]],
+    ['mus', 'Static friction μₛ', [0, 0.9, 0.01], CSS.red],
+    ['muk', 'Kinetic friction μₖ', [0, 0.9, 0.01], CSS.red],
+    ['v0', 'Shove up the ramp (m/s)', [0.5, 8, 0.5]],
+    ['block', 'Block (kg)', [0.5, 60, 0.5], CSS.blue],
+    ['hang', 'Hanging load (kg)', [0.5, 20, 0.5], CSS.blue],
+  ],
+  get: (s, key) => (key === 'v0' ? -s.v0 : s[key]),
+  set(s, key, v) {
+    if (key === 'v0') s.v0 = -v;
+    else s[key] = v;
+    // A surface never grips less at rest than it does sliding.
+    if (key === 'mus') s.muk = min(s.muk, v);
+    if (key === 'muk') s.mus = max(s.mus, v);
   },
-  law(state) {
-    if (state.scenarioId === 'atwood') {
-      return [String.raw`\sum F = ma`, String.raw`T=\dfrac{2 m_1 m_2}{m_1+m_2}\,g`];
-    }
-    if (state.scenarioId === 'incline') {
-      return [String.raw`\sum F = ma`, String.raw`f_s \le \mu_s N`];
-    }
-    return [String.raw`\sum F = ma`, String.raw`Mg - T = Ma`];
-  },
-  liveRows(state, c) {
-    const rows = [kv('$a$', `${fig(c.a)} m/s²`)];
-    if (state.scenarioId !== 'incline') rows.push(kv('$T$', `${fig(c.T)} N`));
-    if (state.scenarioId !== 'atwood') rows.push(kv('$N$', `${fig(c.N)} N`));
-    rows.push(kv(state.scenarioId === 'atwood' ? '$m_2 g$' : '$W$', `${fig(c.weight)} N`));
-    return rows.join('');
-  },
-  readout(state, c) {
-    const cellsIn = [
-      ['acceleration', `${fig(c.a)} m/s²`],
-      ['speed', `${fig(c.v)} m/s`],
-    ];
-    if (state.scenarioId === 'incline') cellsIn.push(['normal', `${fig(c.N)} N`], ['friction', `${fig(c.f)} N`]);
-    else cellsIn.push(['tension', `${fig(c.T)} N`], ['hanging weight', `${fig(c.weight)} N`]);
-    return cells(cellsIn);
-  },
-  coach(state, c) {
-    if (state.scenarioId === 'atwood') {
-      const off = Math.abs(c.T - c.weight) > 0.05;
-      return {
-        title: off ? 'Tension is not the hanging weight' : 'Equal masses hang at their weight',
-        body: off
-          ? String.raw`The heavier side weighs $${fig(c.weight)}\ \mathrm{N}$. The rope carries $${fig(c.T)}\ \mathrm{N}$, because that side accelerates.`
-          : 'With a = 0 the rope holds the weight. Acceleration is what pulls those two numbers apart.',
-      };
-    }
-    if (c.regime === 'static') {
-      return {
-        title: 'Static friction is holding it',
-        body: String.raw`The friction force is $${fig(c.f)}\ \mathrm{N}$, whatever equilibrium needs, and not more than $\mu_s N$.`,
-      };
-    }
+  hidden: (s, key) => (key === 'v0' ? tied(s) || !s.v0 : key === 'hang' ? !tied(s) : false),
+  note: 'Drag the top of the ramp to tilt it. The marks are the block’s places at equal times.',
+  ...time,
+  pace,
+  sweep: () => ({ key: 'theta', lo: 5, hi: 50 }),
+  compute(s) {
+    const { th, m, N, pull, run } = solve(s);
+    const T = end(s, { run });
+    const t = min(max(s.t, 0), T);
+    const q = run.state(t);
+    const f = q.f * m;
+    // Along the string the block feels the pull of the string less its own weight and friction.
+    const cord = tied(s) ? s.hang * (G - q.a) : 0;
     return {
-      title: 'Kinetic friction is μₖN',
-      body: String.raw`It is sliding, so friction is $${fig(Math.abs(c.f))}\ \mathrm{N}$ and it opposes the motion. The acceleration is $${fig(c.a)}\ \mathrm{m/s^2}$.`,
+      t, tEnd: T, s: q.s, v: q.v, a: q.a, N, f: abs(f), push: f, regime: q.regime, T: cord,
+      W: s.block * G, along: s.block * G * sin(th), pull, limit: s.mus * N, kin: min(s.muk, s.mus) * N, m,
+      repose: Math.atan(s.mus) / DEG, tStop: run.tStop, far: run.tStop === null ? 0 : abs(run.state(run.tStop).s), rests: run.rests, holds: run.holds,
     };
+  },
+  verify(s, c) {
+    const th = s.theta * DEG;
+    const v0 = tied(s) ? 0 : s.v0;
+    // Work and energy: friction takes μk N over every metre of the path, there and back.
+    const turned = c.tStop !== null && c.t > c.tStop;
+    const path = turned ? c.far + abs(abs(c.s) - c.far) : abs(c.s);
+    const work = c.pull * c.s - c.kin * path;
+    const energy = abs(0.5 * c.m * (c.v * c.v - v0 * v0) - work) / max(1, abs(c.pull * c.s), 0.5 * c.m * v0 * v0);
+    // ΣF = ma in level and upright axes. Down the slope is (−cos, −sin), and with a load the block goes the other way.
+    const way = tied(s) ? 1 : -1;
+    const [ux, uy] = [way * cos(th), way * sin(th)];
+    const Fx = -c.N * sin(th) + (c.push + c.T) * ux;
+    const Fy = c.N * cos(th) + (c.push + c.T) * uy - s.block * G;
+    const newton = max(abs(Fx - s.block * c.a * ux), abs(Fy - s.block * c.a * uy)) / c.W;
+    return max(energy, newton, c.regime === 'static' ? max(0, c.f - c.limit) / c.W : abs(c.f - c.kin) / c.W);
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, tags } = h;
+    const { th, run } = solve(s);
+    const T = c.tEnd;
+    const t = ctx.blind ? 0 : c.t;
+    const q = run.state(t);
+    const D = lengthOf(s, run);
+    const long = tied(s) ? TOWED : LONG;
+    const [u, n] = [[cos(th), sin(th)], [-sin(th), cos(th)]];
+    const on = (d, up = 0) => [FOOT[0] + d * u[0] + up * n[0], FOOT[1] + d * u[1] + up * n[1]];
+    const size = sizeOf(s.block, tied(s) ? 4 : 20);
+    const half = (h.body.h * size) / 2;
+    // Metres to the scene. The block starts at the top, at the foot, or wherever leaves room for its trip.
+    const room = long - 1.5 - (tied(s) ? 0.5 : 0);
+    const K = room / D;
+    const down = tied(s) ? c.pull < 0 : !s.v0;
+    const from = down ? 0.7 + room : 0.7;
+    const way = tied(s) ? 1 : -1;
+    const place = (tt) => from + way * run.state(tt).s * K;
+    Object.assign(h, { th, place });
+    const d = place(t);
+    const mid = on(d, half);
+    const top = on(long);
+    const back = top[0] - (tied(s) ? 0.12 : 0);
+    h.ramp.draw([[tied(s) ? back : FOOT[0] + long * 1.02, FOOT[1]], FOOT, top], [[back, top[1]], [back, FOOT[1]]]);
+    h.corner.draw(arc(...FOOT, 1.1, 0, th));
+    h.knob.position.set(...top, 0.02);
+    h.body.place(...mid, th, size);
+    stage.say(tags.angle, `${fig(s.theta)}°`);
+    tags.angle.position.set(FOOT[0] + 1.5 * cos(th / 2), FOOT[1] + 1.5 * sin(th / 2) + (s.theta < 12 ? -0.35 : 0), 0);
+
+    // Metres marked along the underside of the ramp.
+    const step = niceStep(D / 4);
+    const list = Array.from({ length: h.ticks.length }, (_, i) => i * step).filter((x) => x <= D + 1e-9);
+    const spot = (x) => from + (down ? -1 : 1) * x * K;
+    h.marks.draw(...list.map((x) => [on(spot(x), 0), on(spot(x), -0.14)]));
+    h.ticks.forEach((o, i) => {
+      stage.show(o, i < list.length && !tied(s) && !ctx.blind);
+      if (i >= list.length) return;
+      stage.say(o, i ? fig(list[i]) : '0 m');
+      o.position.set(...on(spot(list[i]), -0.36), 0);
+    });
+    const dt = flashEvery(T, 9);
+    h.flashes.draw((tt) => (run.holds ? null : [...on(place(tt), half), -0.6]), T, dt, t);
+    stage.say(tags.every, `marks every ${fig(dt)} s`);
+    tags.every.position.set(...on(from + (down ? -1 : 1) * room * 0.62, 1.5), 0);
+    stage.show(tags.every, !run.holds && !tied(s));
+
+    // The string and its load.
+    h.wheel.o.visible = h.load.o.visible = tied(s);
+    const r = h.wheel.r;
+    if (tied(s)) {
+      const hub = on(long + 0.05, half - r);
+      const rim = on(long + 0.05, half);
+      const drop = place(t) - 0.7;
+      const y = hub[1] - 0.75 - drop;
+      const nose = on(d + (h.body.w * size) / 2, half);
+      h.wheel.place(...hub, -(place(t) - from) / r);
+      h.load.place(hub[0] + r, y - 0.35 * sizeOf(s.hang), 0, sizeOf(s.hang));
+      h.rope.draw([nose, rim, ...arc(...hub, r, th + Math.PI / 2, 0), [hub[0] + r, y]], place(t) - from);
+      stage.say(tags.hang, `${fig(s.hang)} kg`);
+      tags.hang.position.set(hub[0] + r + 0.85, y - 0.35, 0);
+    } else h.rope.draw([[0, -40], [0.01, -40]]);
+    stage.show(tags.hang, tied(s));
+
+    // Forces, all to one scale. The weight's two parts are thin, because they are the weight again.
+    const F = scaleFor([c.W, tied(s) ? s.hang * G : 0, c.T], 1.75);
+    const at = v3(...mid, 0.35);
+    const P = Math.PI;
+    put(h.W, at, -P / 2, c.W, F, `weight ${newtons(c.W)}`, v3(-1, -0.3, 0));
+    put(h.N, at, th + P / 2, c.N, F, `N ${newtons(c.N)}`, v3(-0.55 * cos(th) - 0.2, 0.15, 0));
+    const w = c.W * F;
+    const foot = [mid[0], mid[1] - w];
+    const corner = [mid[0] - w * sin(th) * u[0], mid[1] - w * sin(th) * u[1]];
+    const into = [mid[0] - w * cos(th) * n[0], mid[1] - w * cos(th) * n[1]];
+    h.parts.draw([corner, foot, into, mid].map((p) => [...p, 0.3]));
+    put(h.along, at, th + P, c.along, F, `${newtons(c.along)} down it`, v3(-0.2, 0.42, 0));
+    const f = q.f * c.m; // positive down the slope, or up it when the load leads
+    const side = (f * way > 0 ? 1 : -1);
+    const edge = on(d + (side * h.body.w * size) / 2, 0.08);
+    const lift = side > 0 && tied(s) ? -0.34 : 0.34;
+    put(h.f, v3(...edge, 0.4), th + (side > 0 ? 0 : P), abs(f), F, `friction ${newtons(abs(f))}`, tied(s) && side < 0 ? v3(-0.8, 0.22, 0) : v3(-lift * n[0] + 0.25 * side, -0.38, 0));
+    if (q.regime === 'static') h.limit.set([...edge, 0.38], [edge[0] + side * c.limit * F * u[0], edge[1] + side * c.limit * F * u[1], 0.38]);
+    else h.limit.hide();
+    stage.say(tags.limit, `limit ${newtons(c.limit)}`);
+    const tip = [edge[0] + side * c.limit * F * u[0], edge[1] + side * c.limit * F * u[1]];
+    tags.limit.position.set(tip[0] + side * 0.3 - 0.75 * n[0], tip[1] - 0.72, 0);
+    stage.show(tags.limit, q.regime === 'static');
+    if (tied(s)) {
+      const cord = s.hang * (G - q.a);
+      const nose = on(d + (h.body.w * size) / 2, half);
+      put(h.T, v3(...nose, 0.4), th, cord, F, `pull ${newtons(cord)}`, v3(-0.5, 0.45, 0));
+      const { x, y } = h.load.o.position;
+      put(h.up, v3(x, y, 0.5), P / 2, cord, F, '', v3());
+      put(h.w, v3(x, y, 0.5), -P / 2, s.hang * G, F, newtons(s.hang * G), v3(0.75, -0.2, 0));
+    } else for (const o of [h.T, h.up, h.w]) o.hide();
+    const ma = s.block * q.a * way;
+    if (abs(ma) > 1e-6) put(h.ma, v3(...on(d + (Math.sign(ma) * h.body.w * size) / 2, 1.7 * half), 0.4), th + (ma > 0 ? 0 : P), abs(ma), F, `ma ${newtons(abs(ma))}`, v3((ma > 0 ? 0.35 : -0.5), 0.32, 0)); else h.ma.hide();
+    const v = q.v * way;
+    const top0 = max(abs(s.v0), abs(run.state(T).v), 0.1);
+    const nose = on(d + ((v > 0 ? 1 : -1) * h.body.w * size) / 2, 2 * half + 0.75);
+    if (abs(v) > 0.02 && !tied(s) && t > 0) put(h.v, v3(...nose, 0.4), th + (v > 0 ? 0 : P), abs(v), 1.3 / top0, `${steady(abs(v), top0)} m/s`, v3(0, 0.32, 0)); else h.v.hide();
+
+    // The shove, held by its tip while the block waits.
+    const shoving = !tied(s) && s.v0 && t < 0.02 * T;
+    h.K = 0.24;
+    h.from = on(d + (h.body.w * size) / 2, half);
+    if (shoving) {
+      h.aim.set(v3(...h.from, 0.45), v3(u[0], u[1], 0).multiplyScalar(-s.v0 * h.K), `${fig(-s.v0)} m/s`, [-0.25, 0.38, 0]);
+      h.aim.hold(!ctx.blind);
+    } else h.aim.hide();
+
+    stage.say(tags.mass, `${ctx.blind && s.hide.includes('mass') ? '' : `${fig(s.block)} kg, `}μₛ ${fig(s.mus)}, μₖ ${fig(s.muk)}`);
+    tags.mass.position.set(FOOT[0] + 2.6, FOOT[1] - 0.42, 0);
+    stage.say(tags.verdict, run.holds ? 'it holds' : run.rests && t >= run.tStop ? 'it stops and stays' : run.tStop !== null && abs(t - run.tStop) < 0.04 * T ? 'stops, and slides back' : '');
+    tags.verdict.position.set(...on(d + 0.4, 2 * half + 1.75), 0);
+    stage.show(tags.verdict, !!tags.verdict.element.textContent);
+    stage.say(tags.hint, 'Lift the end');
+    tags.hint.position.set(top[0] + (tied(s) ? -1.1 : -0.2), top[1] + 0.75, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: h.body.o, r: 0.34 * size }];
+  },
+  law: (s) => (tied(s)
+    ? [String.raw`\textcolor{#58c4dd}{Mg}-\textcolor{#58c4dd}{mg\sin\theta}\pm\textcolor{#fc6255}{f}=\textcolor{#b58bc8}{(m+M)a}`, String.raw`\textcolor{#ffd700}{T}=M(g-a)`]
+    : [String.raw`\textcolor{#83c167}{N}=mg\cos\theta`, String.raw`\textcolor{#58c4dd}{mg\sin\theta}\pm\textcolor{#fc6255}{f}=\textcolor{#b58bc8}{ma}`]),
+  liveRows: (s, c) => term('weight down it', newtons(c.along), CSS.blue) + term('N', newtons(c.N), CSS.green) + term(c.regime === 'static' ? 'friction, holding' : 'friction, sliding', newtons(c.f), CSS.red)
+    + term('most it can hold', newtons(c.limit), CSS.red) + (tied(s) ? term('pull of the rope', newtons(c.T), CSS.gold) : term('lets go at', `${fig(c.repose)}°`)) + total('a', `${fig(abs(c.a))} m/s²`),
+  coach(s, c) {
+    if (tied(s)) return c.holds
+      ? { title: 'Friction makes up the difference', body: `The load pulls with its full weight, ${newtons(c.T)}. Friction takes the ${newtons(c.f)} left over, and could take ${newtons(c.limit)}. Nothing moves, so μₖ has no part in this.` }
+      : { title: 'The rope pulls with less than the load’s weight', body: `The load weighs ${newtons(s.hang * G)} but the rope carries ${newtons(c.T)}. The difference is what speeds the load up. Block and load share one acceleration, ${fig(abs(c.a))} m/s².` };
+    if (c.holds) return { title: 'Friction gives what is needed', body: `The weight pulls ${newtons(c.along)} down the ramp, so friction pushes ${newtons(c.f)} up it. The faint bar is the most it could give, ${newtons(c.limit)}. Lift the end past ${fig(c.repose)}° and the bar is too short.` };
+    if (s.v0 < 0) return { title: 'Slower back than out', body: `Going up, friction and the weight both pull down the ramp. ${c.rests ? 'It stops, friction swaps sides, and it is enough to hold.' : 'It stops, friction swaps sides, and now they oppose each other. The marks are wide on the way up and close on the way back.'}` };
+    return { title: 'It let go, and friction dropped', body: `At rest friction could give ${newtons(c.limit)}. Sliding it gives ${newtons(c.kin)}, whatever the speed. What is left speeds the block up. The mass cancels: a heavier crate lets go at the same ${fig(c.repose)}°.` };
   },
 });

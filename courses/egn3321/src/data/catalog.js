@@ -22,7 +22,7 @@ export const EXAMS = [
     title: 'Force and acceleration',
     chapters: '13',
     date: 'Ch 13',
-    labs: ['fma', 'pulleys', 'drag', 'curve', 'highway'],
+    labs: ['fma', 'pulleys', 'drag', 'curve', 'loop'],
     coming: [],
   },
   {
@@ -87,10 +87,11 @@ export const LAB_META = {
   'path-nt': { id: 'path-nt', exam: 'u1', title: 'Path' },
   polar: { id: 'polar', exam: 'u1', title: 'Polar' },
   relative: { id: 'relative', exam: 'u1', title: 'Relative motion' },
-  fma: { id: 'fma', exam: 'u2', title: 'F = ma' },
+  fma: { id: 'fma', exam: 'u2', title: 'Slope' },
   pulleys: { id: 'pulleys', exam: 'u2', title: 'Pulleys' },
   drag: { id: 'drag', exam: 'u2', title: 'Drag' },
-  curve: { id: 'curve', exam: 'u2', title: 'Curve' },
+  curve: { id: 'curve', exam: 'u2', title: 'Banked curve' },
+  loop: { id: 'loop', exam: 'u2', title: 'Vertical loop' },
   collar: { id: 'collar', exam: 'u3', title: 'Collar' },
   paths: { id: 'paths', exam: 'u3', title: 'Paths' },
   impulse: { id: 'impulse', exam: 'u4', title: 'Impulse' },
@@ -106,7 +107,6 @@ export const LAB_META = {
   'roll-slip': { id: 'roll-slip', exam: 'u6', title: 'Roll or slip' },
   race: { id: 'race', exam: 'u7', title: 'Race' },
   linkage: { id: 'linkage', exam: 'u7', title: 'Linkage' },
-  highway: { id: 'highway', exam: 'u2', title: 'Highway', app: true },
   stopping: { id: 'stopping', exam: 'u3', title: 'Stopping', app: true },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
   bike: { id: 'bike', exam: 'u5', title: 'Bike', app: true },
@@ -119,7 +119,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear' };
+export const MOVED = { train: 'rectilinear', highway: 'curve' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',
