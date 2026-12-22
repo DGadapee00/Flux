@@ -97,11 +97,11 @@ export function createSheet(stage, rows, ink, { opacity = 0.42, answer = false }
  * A path already worked out as a list of places: bright as far as the dot, fainter ahead. The strands
  * use the path's own points, so a corner stays a corner. A null place is outside the picture.
  */
-export function createTrace(stage, n = 420) {
-  const past = stage.strand(n, () => 1, { width: 4.6 });
-  const ahead = stage.strand(n, () => 0.45, { width: 2.4 });
+export function createTrace(stage, n = 420, color = undefined) {
+  const past = stage.strand(n, () => 1, { width: 4.6, color });
+  const ahead = stage.strand(n, () => 0.45, { width: 2.4, color });
   for (const o of [past, ahead]) Object.assign(o.line, { renderOrder: 6 }).material.depthTest = false;
-  const dot = stage.bead(0.13);
+  const dot = stage.bead(0.13, color);
   dot.renderOrder = 7;
   Object.assign(dot.material, { depthTest: false, transparent: true });
   return {

@@ -61,3 +61,10 @@ reactant enthalpies (`test/thermo.test.js`). Course problems use the library's â
   with the vapour-pressure line from the same paper. The test holds it to argon from CoolProp within 3%.
 - **The standard atmosphere** (`atmosphere.js`) is the layer below 11 km. The test integrates
   dp/p = âˆ’g dz/(RT) and must agree.
+
+## Closed systems moving in time (`closed.js`)
+
+- The strokes, the tank and the quench are our own sums from the first law. `test/closed.test.js` checks
+  each by a second route.
+- A piston let go quickly can rebound and cool its air below 200 K, where the NASA polynomial starts.
+  There \(c_v\) keeps its value at 200 K. For air that is \(5R/2\) within half a percent.
