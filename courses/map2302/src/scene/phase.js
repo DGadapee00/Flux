@@ -5,7 +5,7 @@
  */
 import { CSS, M, fatLine, smooth, updateFatLine, THREE } from './stage.js';
 import { at, niceStep } from './run.js';
-import { fig } from '../ui/format.js';
+import { fig, signed, steady } from '@flux/shells/scene/number.js';
 
 const T0 = -9;
 const T1 = 6;
@@ -14,14 +14,7 @@ export const PHASE_VIEWS = {
   graph: { label: 'Time graph', flat: true, dir: [0, 0, 1], at: [(T0 + T1) / 2, 0.95, 0], w: 8.1, h: 5.4 },
   phase: { label: 'Phase portrait', flat: true, dir: [-1, 0, 0], at: [0, 0.95, 0], w: 4.9, h: 5.4 },
 };
-/** A signed number for a label, with a true minus sign. */
-export const signed = (x) => fig(Math.abs(x) < 1e-12 ? 0 : x).replace('-', '−');
-
-/** A live number with as many decimals as `step` deserves, so it does not jitter as it moves. */
-export const steady = (x, step) => {
-  const t = x.toFixed(Math.max(0, Math.min(6, 1 - Math.floor(Math.log10(step / 3) + 1e-9))));
-  return Number(t) === 0 ? t.replace('-', '') : t.replace('-', '−');
-};
+export { signed, steady };
 
 /** `axes.x = { name, unit, times }`: `times` turns the SI value into the unit shown. */
 export function createPhase(stage, axes) {

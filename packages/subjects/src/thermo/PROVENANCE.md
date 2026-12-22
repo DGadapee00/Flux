@@ -42,3 +42,18 @@ design point was run with the reactant enthalpy written into its input, −17895
 −74.873 kJ/mol (JANAF's older value). Engine-page calculations use −74.873 kJ/mol, so they
 reproduce the design point. The 0.273 kJ/mol difference is the whole 1.08 cal/g gap between the two
 reactant enthalpies (`test/thermo.test.js`). Course problems use the library's −74.600 kJ/mol.
+
+## Whole fluids (`region3.js`, `helmholtz.js`, `fluids.js`)
+
+- **Water near the critical point** is IF97 region 3, from the IAPWS release (R7-97, Eq. 28 and Table 30).
+  The test reads the release's own check values in Table 33 to nine figures.
+- **R-134a** is the equation of Tillner-Roth and Baehr (1994). **Air** is the pure-substance equation of
+  Lemmon and others (2000). The papers are behind a paywall and were not opened. The coefficients were read
+  from CoolProp 8.1, an open-source program (MIT licence) that cites them.
+- The check values in `test/fluids.test.js` for R-134a and air are CoolProp's own output, so they test our
+  code against another program for the same equation. The other tests need no outside number: Clapeyron's
+  slope, equal areas, heat as the area under the T–s path, and the first law on an isotherm.
+- In the last 0.5 K below R-134a's critical point the two densities follow a cube root and the pressure a
+  straight line. No problem uses a state there.
+- `index.js` still refuses region 3. The problem banks draw their versions from the states it covers, and
+  widening it would change versions that students have already saved.
