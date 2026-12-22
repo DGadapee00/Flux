@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 1 · Yan Ch 2–3</p>
   <h1>Pure substances and ideal gases</h1>
-  <p class="lede">Thermodynamics tracks energy as it moves between heat, work and what a substance stores. Before any energy balance, you need to describe the substance's state. Two properties fix the state of a pure substance. Part I measures pressure and builds the saturation dome, which shows where water is liquid, vapour or a mix. Part II reads the property tables that every later unit uses, which Flux generates from IAPWS-IF97. Part III finds where the ideal-gas law is good enough to replace them. Every number is computed by the course's property library and checked by a second method.</p>
+  <p class="lede">Thermodynamics tracks energy as it moves between heat, work and what a substance stores. Before any energy balance, you need to describe the substance's state. Two properties fix the state of a pure substance. Part I measures pressure and builds the saturation dome, which shows where water is liquid, vapour or a mix. Part II reads the property tables that every later unit uses. Part III finds where the ideal-gas law is good enough to replace them.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -28,61 +28,71 @@
     <a href="#s5"><span>06</span>When is a gas ideal?</a>
     <h3>Reference</h3>
     <a href="#s6"><span>07</span>Formula sheet</a>
+    <a href="#s7"><span>08</span>Property tables</a>
   </nav>
 </header>
 <main>
 <div class="part">
   <div class="eyebrow">Part I</div>
   <h2>Pressure and the dome</h2>
-  <p>Every energy balance later in the course starts from a state. Part I finds what fixes one. Pressure comes first because it is the easiest property to measure. The dome then maps every state of water, so you can tell which phase you have before you read a number.</p>
+  <p>Every energy balance later in the course starts from a state. Part I finds what fixes one. Pressure comes first because it is the easiest property to measure. The dome then maps every state of a substance, so you can tell which phase you have before you read a number.</p>
 </div>
 
 <section class="topic" id="s0">
 <h2><span class="n">01</span>Pressure and manometers</h2>
 <p class="lead-in">A state needs numbers, and pressure is the one you can read off a gauge. A manometer reads it with a column of liquid. Walking the column leg by leg gives the pressure anywhere in a connected system.</p>
-<p>Pressure is force divided by area. A manometer measures it with a still column of liquid. Yan §2.2 lists pressure as a property of the state.</p>
-<p>Start at the open end, where the pressure is the atmosphere, and walk to the point you want. A leg that descends adds \(\rho g z\). A leg that rises subtracts it. \(z\) is the vertical drop, and downward is positive.</p>
+<p>Pressure is force divided by area. Yan §2.2 lists it as a property of the state. A property relation always needs the absolute pressure, measured from a perfect vacuum. A gauge reads something else: how far the pressure is above the atmosphere around it.</p>
+\[
+P = P_\mathrm{atm} + P_\mathrm{gauge}
+\]
+<p>A manometer measures the difference with a still column of liquid. Start at the open end, where the pressure is the atmosphere, and walk to the point you want. A leg that descends adds \(\rho g z\). A leg that rises subtracts it.</p>
 \[
 P = P_\mathrm{atm} + \sum \rho g z
 \]
-<p>The distance along the glass is not \(z\). On a tube at an angle \(\theta\) above the horizontal, the vertical drop is \(L \sin\theta\). The bore does not appear either. A wider tube holds more liquid at the same height, and the pressure stays the same.</p>
-<div class="box why"><span class="tag">Why the width drops out</span>
-<p>The weight of a column is \(\rho g\) times its volume, and the volume is the area times the height. Pressure is that weight divided by the area. The area cancels, and \(\rho g z\) is left. An inclined tube is the same idea. Only the vertical drop is left.</p>
+<p>Here \(z\) is the vertical drop of each leg, and downward is positive. A column of water 20 cm high at 20 °C has \(\rho = 998.2\) kg/m³, so it reads \(998.2 \times 9.807 \times 0.20 = 1958\) Pa, or 1.958 kPa.</p>
+<div class="box why"><span class="tag">Why the bore and the length drop out</span>
+<p>The weight of a column is \(\rho g\) times its volume, and the volume is the area times the height. Pressure is that weight divided by the area. The area cancels, and \(\rho g z\) is left. In a sloping tube the wall carries part of the weight. The part that still pushes along the tube is the part that belongs to the vertical height.</p>
 </div>
-<p>Water's density here is IAPWS-IF97 at 20 °C and 101.325 kPa: 998.2 kg/m³. Mercury is 13545.854 kg/m³ at 20 °C and 1 atm. Holman and ten Seldam (1994) give Cook's value. Standard gravity is 9.80665 m/s².</p>
-<div class="box ex"><span class="tag">Worked example · a water U-tube</span>
-<p>The open side of a water manometer stands 20 cm above the tank side. The gauge pressure is \(\rho g z = 1.958\) kPa. Adding the standard atmosphere, 101.325 kPa, gives an absolute pressure of 103.3 kPa.</p>
-<p>Check by walking back. Start at the tank and subtract the same column. The open end lands on the atmosphere, so the two walks agree. Simpson's rule on \(\int \rho g\,dz\) gives the same 1.958 kPa. The density does not change along the column.</p>
+<p>On a tube at an angle \(\theta\) above the horizontal, the vertical drop is \(L\sin\theta\). That is useful. A gentle slope spreads a small height over a long reading.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · An air filter that needs changing</span>
+<p>A water manometer is connected across the filter of an air conditioner. Its tube slopes 10° above the horizontal. The water has moved 12 cm along it. The filter is due for a change when the pressure drop reaches 250 Pa. Is it due, and what reading will say so?</p>
+<ol>
+<li><b>Find the height.</b> \(h = L\sin\theta = 12\sin 10^\circ = 2.084\) cm.</li>
+<li><b>Turn it into a pressure.</b> \(\Delta P = \rho g h = 998.2 \times 9.807 \times 0.02084 = 204.0\) Pa.</li>
+<li><b>Find the reading at the limit.</b> The length is in proportion to the pressure: \(12 \times 250/204.0 = 14.7\) cm.</li>
+</ol>
+<p>The filter is not due yet. Mark the tube at 14.7 cm. On an upright tube the two readings would be 2.1 cm and 2.6 cm, half a centimetre apart. On the slope they are 2.7 cm apart, which is far easier to read.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · water and mercury</span>
-<p>From the open end the path descends 40 mm of mercury, then rises 12 cm of water. The mercury head is 5.314 kPa. The water head is 1.175 kPa, and it is subtracted because the path climbs.</p>
-\[
-P_\mathrm{gauge} = 5.314 - 1.175 = 4.139\ \text{kPa}
-\]
-<p>The absolute pressure is 101.325 kPa + 4.139 kPa = 105.5 kPa. Adding the water head instead of subtracting it would report an absolute pressure of 107.8 kPa.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · an inclined tube</span>
-<p>Water fills 30 cm of tube inclined 30° above the horizontal. The vertical drop is \(30\sin 30^\circ = 15\) cm, not 30 cm. The gauge pressure is 1.468 kPa, and the absolute pressure is 102.8 kPa.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Water above mercury</span>
+<p>A U-tube of mercury reads the pressure in a water line. From the open end the path goes down 40 mm of mercury, then up 12 cm of water to the line. Find the pressure there. Mercury at 20 °C has \(\rho = 13\,546\) kg/m³.</p>
+<ol>
+<li><b>Down the mercury.</b> \(13\,546 \times 9.807 \times 0.040 = 5314\) Pa, added.</li>
+<li><b>Up the water.</b> \(998.2 \times 9.807 \times 0.12 = 1175\) Pa, taken away.</li>
+<li><b>Add the legs.</b> \(P_\mathrm{gauge} = 5.314 - 1.175 = 4.139\) kPa.</li>
+<li><b>Make it absolute.</b> \(P = 101.325 + 4.139 = 105.5\) kPa.</li>
+</ol>
+<p>Forgetting the water, or adding it, would be an error of more than 1 kPa. A light liquid still counts when its column is long.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the length along an incline, instead of \(L\sin\theta\), doubles this last reading, to 2.937 kPa. Adding a rising leg, instead of subtracting it, raises the multi-fluid reading. And a wider bore does not raise the pressure. The area canceled when the weight was divided by the area.</p>
+<p>Using the length along a slope instead of \(L\sin\theta\) makes the filter reading 1175 Pa, nearly six times too big. Leaving out the atmosphere is the other classic slip. Every table and every gas law in this course needs absolute pressure.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The fluid is still, and each density is taken as constant. A narrow bore adds a capillary rise that this sum ignores. A warmer liquid is less dense, so the same height reads a lower pressure. The manometer says nothing about a flowing stream.</p>
+<p>The liquid is still, and its density is constant. A narrow tube also pulls the liquid up a little by surface tension, which this sum ignores. A column that is still swinging has not reached its reading yet.</p>
 </div>
-<p class="another-view"><strong>Another view.</strong> MIT OCW 16.050 Thermal Energy (Fall 2002) reviews properties in Part 0, before the second-law sessions on its <a href="https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/pages/calendar/" target="_blank" rel="noopener">calendar page</a>. Those sessions do not post manometer solutions. The column heights here are chosen for the lab.</p>
+<p class="another-view"><strong>Read more.</strong> OpenStax UP1 §14.2, <a href="https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure" target="_blank" rel="noopener">Measuring Pressure</a>, compares gauge and absolute pressure and shows other kinds of gauge.</p>
 </section>
 
 <section class="topic" id="s1">
 <h2><span class="n">02</span>Pure substances and phases</h2>
-<p class="lead-in">Pressure is one property. How many does it take to fix a state? For a pure substance in one phase, two. This section says what counts as pure and why two independent properties are enough.</p>
-<p>A pure substance has one fixed chemical make-up throughout. Water is pure whether it is ice, liquid, steam, or a mix of all three. Air is treated as pure too, as long as it does not condense or react. Yan §2.1 sets out the definition.</p>
+<p class="lead-in">Pressure is one property. How many does it take to fix a state? For a pure substance, two. This section says why, and follows one kilogram of water as it is heated from liquid to steam.</p>
+<p>A pure substance has one fixed chemical make-up throughout. Water is pure whether it is ice, liquid, steam, or a mix of them. Air is treated as pure too, as long as it does not condense or react. Yan §2.1 sets out the definition.</p>
 <p>A property is anything measured at a state: pressure \(P\), temperature \(T\), specific volume \(v\), internal energy \(u\), enthalpy \(h\), entropy \(s\). Specific means per unit mass. A specific property is intensive: it does not depend on how much substance there is. Yan §1.3 draws that line.</p>
 <div class="box why"><span class="tag">Why two properties are enough</span>
 <p>A simple compressible substance exchanges energy in two ways: heat, and boundary work \(P\,dV\). Each independent way of exchanging energy adds one independent property. So two independent intensive properties fix every other one. This is the state postulate.</p>
 <p>The word independent matters. On the boiling line \(T\) and \(P\) are tied together: name one and the other is fixed. There, \(T\) and \(P\) count as one property, and a second one is needed, such as \(v\) or the quality \(x\).</p>
 </div>
-<p>Heat liquid water in a cylinder held at constant pressure. Five states follow in order.</p>
+<h3>Heating at constant pressure</h3>
+<p>Put a kilogram of water in a cylinder, under a piston that holds the pressure. Heat it slowly. Five states follow in order.</p>
 <ul>
 <li>Compressed liquid: colder than the boiling point at this pressure.</li>
 <li>Saturated liquid: at the boiling point, about to boil.</li>
@@ -90,40 +100,45 @@ P_\mathrm{gauge} = 5.314 - 1.175 = 4.139\ \text{kPa}
 <li>Saturated vapour: the last drop has boiled.</li>
 <li>Superheated vapour: hotter than the boiling point.</li>
 </ul>
-<p>The boiling point depends on pressure. Call it the saturation temperature, \(T_{sat}(P)\). At 100 kPa it is 99.6 °C. At 500 kPa it is 151.8 °C. At 1 MPa it is 179.9 °C. Read the other way, \(P_{sat}(T)\) is the pressure at which water boils at temperature \(T\).</p>
-\[
-\begin{aligned}
-T &< T_{sat}(P):\ \text{liquid}\\
-T &> T_{sat}(P):\ \text{vapour}
-\end{aligned}
-\]
+<p>While it boils, all the heat goes into pulling molecules apart, and the temperature does not move. That temperature is the saturation temperature, \(T_{sat}(P)\). It rises with pressure: 99.6 °C at 100 kPa, 151.8 °C at 500 kPa and 179.9 °C at 1 MPa. Read the other way, \(P_{sat}(T)\) is the pressure at which water boils at temperature \(T\).</p>
 <div class="box key"><span class="tag">The rule</span>
-<p>Compare the state with the boiling line. At a given pressure, colder than \(T_{sat}\) is compressed liquid, hotter is superheated vapour. At a given temperature, higher pressure than \(P_{sat}\) is liquid, lower is vapour. Both comparisons give the same answer.</p>
+<p>Compare the state with the boiling line. At a given pressure, colder than \(T_{sat}\) is compressed liquid, and hotter is superheated vapour. At a given temperature, a pressure above \(P_{sat}\) is liquid, and below it is vapour. Both comparisons give the same answer.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · which phase</span>
-<p>Water at 500 kPa and 120 °C. At 500 kPa, \(T_{sat} = 151.8\) °C. The water is colder than that, so it is a compressed liquid. Its enthalpy is 504.0 kJ/kg.</p>
-<p>Check the other way. At 120 °C, \(P_{sat} = 198.7\) kPa. The water is at 500 kPa, above that, so it is liquid. The same answer.</p>
-<p>Heat it at 500 kPa to 200 °C. Now it is above 151.8 °C: superheated vapour, with \(h = 2856\) kJ/kg and \(v = 0.425\) m³/kg. Its volume grew about 400 times.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Which phase is it?</span>
+<p>Water is at 500 kPa and 120 °C. Is it liquid or vapour? What about 500 kPa and 200 °C?</p>
+<ol>
+<li><b>Find the boiling point at this pressure.</b> At 500 kPa, \(T_{sat} = 151.8\) °C.</li>
+<li><b>Compare.</b> 120 °C is colder, so the water is a compressed liquid, with \(h = 504.0\) kJ/kg. 200 °C is hotter, so it is superheated vapour, with \(h = 2856\) kJ/kg.</li>
+<li><b>Check the other way.</b> At 120 °C, \(P_{sat} = 198.7\) kPa. The water is at 500 kPa, above that, so it is liquid. The same answer.</li>
+</ol>
+<p>Between the two states the volume grows from 0.00106 to 0.425 m³/kg, about 400 times.</p>
 </div>
-<p>Open the Phase diagram lab on the boiling scenario and move the enthalpy slider. The state runs left to right along a horizontal line on the P–v diagram. On the T–v diagram the same path climbs, goes flat across the dome, then climbs again. The flat part is the boiling: heat goes in, and the temperature does not rise.</p>
-<div class="box ex"><span class="tag">Worked example · a pressure canner</span>
-<p>A weighted-gauge canner at sea level reads 10 psi. Absolute pressure is the gauge plus the standard atmosphere, 101.325 kPa. Ten psi is 68.95 kPa, so the absolute pressure is 170.3 kPa. Water boils there at 115.2 °C, which is 239.4 °F.</p>
-<p>The USDA guide states that 10.5 psi gauge at sea level gives 240 °F. The same sum is 173.7 kPa, and the saturation temperature is 115.8 °C, or 240.5 °F. The statement and the formulation agree to about half a degree.</p>
-<p>At 5,000 ft the standard atmosphere is 84.31 kPa. The same 10 psi gauge is then only 153.3 kPa, and the boil falls to 112.0 °C. The guide's step for a weighted gauge above 1,000 ft is 15 psi instead of 10. That reading at 5,000 ft is 187.7 kPa and 118.2 °C, hotter than the sea-level 10 psi boil. The extra gauge pressure more than makes up the thinner air.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A pressure canner</span>
+<p>A canner has to get hotter than 100 °C to make low-acid food safe. The USDA guide says that 10.5 psi on the gauge at sea level gives 240 °F. A weighted gauge holds 10 psi. How hot does it get, and what happens at 5,000 ft?</p>
+<ol>
+<li><b>Make the pressure absolute.</b> 10 psi is 68.95 kPa, so \(P = 101.325 + 68.95 = 170.3\) kPa.</li>
+<li><b>Read the boiling point.</b> Steam and water are together, so the temperature is \(T_{sat} = 115.2\) °C, which is 239.4 °F. At 10.5 psi the same steps give 240.5 °F, in line with the guide.</li>
+<li><b>Climb to 5,000 ft.</b> The standard atmosphere there is 84.31 kPa. The same 10 psi is now \(84.31 + 68.95 = 153.3\) kPa, and water boils at 112.0 °C, or 233.6 °F.</li>
+<li><b>Raise the weight to 15 psi.</b> \(84.31 + 103.42 = 187.7\) kPa gives 118.2 °C, or 244.8 °F.</li>
+</ol>
+<p>The gauge has not changed, yet the canner runs about 6 °F cooler on the mountain. That is why the guide asks for 15 psi on a weighted gauge above 1,000 ft.</p>
 </div>
+<h3>The top of the boiling line</h3>
+<p>On a diagram of pressure against temperature, boiling is a single curve, with liquid on one side and vapour on the other. The curve ends. For water it stops at 373.9 °C and 22.06 MPa, the critical point. There the liquid and the vapour have the same density, and nothing is left to tell them apart.</p>
+<p>Beyond the critical point a fluid is supercritical. At 25 MPa, water has a density of 625 kg/m³ at 350 °C, 312 kg/m³ at 385 °C and 109 kg/m³ at 450 °C. It thins out steadily and never boils. Choose “Past critical” in the lab and turn the surface to P–T to see the path go round the end of the curve.</p>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>A gauge reads the pressure above the atmosphere. Using 10 psi as if it were absolute looks up a boiling temperature of 89.53 °C, far below the canner. Altitude belongs in the atmosphere term. Leaving it at 101.325 kPa on a mountain overstates the boil.</p>
+<p>Water does not boil at 100 °C. It boils at \(T_{sat}(P)\). Using a gauge reading of 10 psi as if it were absolute gives a boiling point of 89.5 °C, far below what the canner reaches.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>A pure substance stays one chemical. Dissolved air in tap water, salt, or a reaction breaks that, and the boiling point shifts. The state postulate also counts only heat and boundary work. A magnetic, electric or surface-tension effect would add another independent property, and two would no longer be enough. Ice and the solid phases are not covered here: the library stops at 0 °C. A canner that was not vented still holds air, so the steam is not pure and the temperature at the same gauge reading is lower.</p>
+<p>Dissolved air or salt shifts the boiling point, because the water is no longer pure. A canner that was not vented still holds air. Part of its pressure is then the air's, so the steam is cooler than the gauge suggests. Ice is left out here.</p>
 </div>
-<p class="another-view"><strong>Another view.</strong> MIT OCW 16.050 Thermal Energy (Fall 2002) reviews properties in Part 0, before the second-law sessions on its <a href="https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/pages/calendar/" target="_blank" rel="noopener">calendar page</a>. The calendar titles start at the second law. Problem sets there carry no printed solutions, so the numbers in these notes are our own.</p>
+<p class="another-view"><strong>Read more.</strong> OpenStax Chem 2e §10.4, <a href="https://openstax.org/books/chemistry-2e/pages/10-4-phase-diagrams" target="_blank" rel="noopener">Phase Diagrams</a>, describes what a sealed tube looks like as its contents pass the critical point.</p>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">03</span>The saturation dome</h2>
 <p class="lead-in">During boiling, pressure and temperature stop being independent. A third number is needed: how much of the mass is vapour. The saturation dome shows where that happens and gives the quality that fixes the state.</p>
-<p>Plot the saturated liquid and saturated vapour states for every pressure. On a T–v or P–v diagram they trace a dome. The left side is saturated liquid, \(v_f\). The right side is saturated vapour, \(v_g\). They meet at the top, the critical point: 373.9 °C and 22.06 MPa for water. Yan §2.3 draws the diagrams.</p>
+<p>Plot the saturated liquid and saturated vapour states for every pressure. On a T–v or P–v diagram they trace a dome. The left side is saturated liquid, \(v_f\). The right side is saturated vapour, \(v_g\). They meet at the top, the critical point. Yan §2.3 draws the diagrams.</p>
 <p>Inside the dome the substance is a mixture. A horizontal line across it is one temperature and one pressure. Where the state sits along that line says how much of the mass is vapour.</p>
 <div class="box why"><span class="tag">Why the lever rule holds</span>
 <p>Take a mixture of mass \(m\): \(m_f\) of liquid and \(m_g\) of vapour. Volumes add, so \(V = m_f v_f + m_g v_g\). Divide by \(m\) and write the quality \(x = m_g/m\):</p>
@@ -136,31 +151,50 @@ x = \frac{v - v_f}{v_g - v_f}
 \]
 <p>Internal energy, enthalpy and entropy add over mass the same way. So each one follows the same rule: \(u = u_f + x\,u_{fg}\), \(h = h_f + x\,h_{fg}\), \(s = s_f + x\,s_{fg}\).</p>
 </div>
-<p>The quality runs from 0 on the liquid side to 1 on the vapour side. It means nothing outside the dome. A compressed liquid does not have \(x = 0\); it has no quality at all.</p>
-<div class="box ex"><span class="tag">Worked example · a tank with two phases</span>
-<p>A rigid 0.5 m³ tank holds 10 kg of water at 151 °C. The specific volume is \(v = 0.5/10 = 0.05\) m³/kg. At 151 °C, \(v_f = 0.001092\) and \(v_g = 0.3827\) m³/kg. The state is between them, so it is a mixture at \(P_{sat} = 489.0\) kPa.</p>
+<p>The quality runs from 0 on the liquid side to 1 on the vapour side. It means nothing outside the dome. A compressed liquid does not have \(x = 0\). It has no quality at all.</p>
+<div class="box ex"><span class="tag">Worked example · Method · A tank with two phases</span>
+<p>A rigid 0.5 m³ tank holds 10 kg of water at 151 °C. Find the pressure, the quality, and how much room the vapour takes.</p>
+<ol>
+<li><b>Find the specific volume.</b> \(v = 0.5/10 = 0.05\) m³/kg.</li>
+<li><b>Compare with the dome.</b> At 151 °C, \(v_f = 0.001092\) and \(v_g = 0.3827\) m³/kg. The state is between them, so it is a mixture at \(P_{sat} = 489.0\) kPa.</li>
+<li><b>Use the lever rule.</b>
 \[
 x = \frac{0.05 - 0.001092}{0.3827 - 0.001092} = 0.1281
-\]
-<p>Only 1.281 kg of the 10 kg is vapour. Yet that vapour fills 0.4905 m³, 98% of the tank. The 8.72 kg of liquid takes only 0.0095 m³. Quality is a mass fraction, not a volume fraction.</p>
+\]</li>
+<li><b>Turn mass into volume.</b> The vapour is \(0.1281 \times 10 = 1.281\) kg, and it fills \(1.281 \times 0.3827 = 0.4905\) m³.</li>
+</ol>
+<p>An eighth of the mass takes 98% of the tank. Quality is a mass fraction, not a volume fraction.</p>
 </div>
-<p>The dome narrows as pressure rises. At 100 kPa, \(v_{fg} = 1.693\) m³/kg. At 1 MPa it is 0.1932 m³/kg. At 10 MPa it is 0.01658 m³/kg. The enthalpy of boiling, \(h_{fg}\), falls too: from 2258 kJ/kg at 100 kPa to 1318 kJ/kg at 10 MPa. At the critical point both reach zero. Liquid and vapour are no longer different, and there is no boiling.</p>
-<div class="box ex"><span class="tag">Worked example · halfway through boiling</span>
-<p>Water at 100 kPa with \(x = 0.5\). From the table, \(v_f = 0.001043\), \(v_g = 1.694\) m³/kg, \(h_f = 417.4\) and \(h_{fg} = 2258\) kJ/kg. So \(v = 0.001043 + 0.5(1.693) = 0.8475\) m³/kg and \(h = 417.4 + 0.5(2258) = 1546\) kJ/kg.</p>
-</div>
-<p>A rigid tank moves straight up the diagram as it is heated, at fixed \(v\). Which way the quality goes depends on which side of the critical volume, \(v_c = 0.0031\) m³/kg, the tank is on. Try both rigid-tank scenarios in the lab.</p>
+<p>The dome narrows as pressure rises. At 100 kPa, \(v_{fg} = 1.693\) m³/kg. At 10 MPa it is 0.01658 m³/kg. The enthalpy of boiling, \(h_{fg}\), falls too: from 2258 kJ/kg at 100 kPa to 1318 kJ/kg at 10 MPa. At the critical point both reach zero.</p>
+<h3>Heating a sealed tank</h3>
+<p>A rigid sealed tank keeps its volume and its mass, so \(v\) is fixed. As it is heated it moves straight up the diagram. It must leave the dome through one side or the other.</p>
 <div class="box why"><span class="tag">Why heating can lower the quality</span>
-<p>Heating moves both sides of the dome. As \(T\) rises, \(v_g\) shrinks fast and \(v_f\) grows slowly. In \(x = (v - v_f)/(v_g - v_f)\), the tank's \(v\) stays put. When \(v\) is large, the shrinking \(v_g\) closes in on it, and \(x\) climbs toward 1. When \(v\) is small, close to \(v_f\), the growing \(v_f\) closes in on it instead, and \(x\) falls toward 0.</p>
+<p>Heating moves both sides of the dome. As \(T\) rises, \(v_g\) shrinks fast and \(v_f\) grows slowly. The tank's \(v\) stays put. When \(v\) is larger than the critical volume, the shrinking \(v_g\) closes in on it, and \(x\) climbs to 1. When \(v\) is smaller, the growing \(v_f\) closes in on it instead, and \(x\) falls to 0. For water \(v_c = 0.003106\) m³/kg.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · two rigid tanks</span>
-<p>Tank A holds \(v = 0.3396\) m³/kg. At 120 °C it is a mixture at 198.7 kPa with \(x = 0.380\). Heated to 140 °C, the pressure rises to 361.5 kPa and the quality to 0.667. More of the water has boiled. Heated further, it ends as superheated vapour.</p>
-<p>Tank B holds \(v = 0.0015\) m³/kg, less than \(v_c\). At 250 °C, \(x = 0.00508\) at 3976 kPa. At 300 °C, \(x = 0.00473\) at 8588 kPa. The quality fell. The liquid swells and takes over the tank. Heated further, it ends as compressed liquid, not vapour.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Two rigid tanks</span>
+<p>Tank A holds water at \(v = 0.3396\) m³/kg, and tank B at \(v = 0.0015\) m³/kg. Each is heated. Which way does the quality go?</p>
+<ol>
+<li><b>Compare with the critical volume.</b> A is above 0.003106 m³/kg and B is below it.</li>
+<li><b>Follow tank A.</b> At 120 °C it is at 198.7 kPa with \(x = 0.380\). At 140 °C it is at 361.5 kPa with \(x = 0.667\). It is dry at 155.8 °C, where \(v_g = 0.3396\).</li>
+<li><b>Follow tank B.</b> At 250 °C, \(x = 0.00508\) at 3976 kPa. At 300 °C, \(x = 0.00473\) at 8588 kPa. It is full of liquid at 320.2 °C, where \(v_f = 0.0015\).</li>
+</ol>
+<p>The same heating dries one tank and floods the other. Nothing was added to either. Only the starting \(v\) differs.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A can of refrigerant in a hot car</span>
+<p>A 360 mL can holds 340 g of R-134a. It is left in a closed car, and the can reaches 60 °C. What is the pressure, how full of liquid is it, and how much warmer could it safely get?</p>
+<ol>
+<li><b>Find the specific volume.</b> \(v = 0.360/340 = 0.0010588\) m³/kg. It stays there.</li>
+<li><b>Start at 20 °C.</b> From the R-134a table, \(P_{sat} = 571.7\) kPa, \(v_f = 0.0008161\) and \(v_g = 0.03600\) m³/kg. So \(x = 0.00690\), and the liquid fills \((1-x)v_f/v = 77\%\) of the can.</li>
+<li><b>Go to 60 °C.</b> \(P_{sat} = 1682\) kPa, \(v_f = 0.0009498\) and \(v_g = 0.01144\) m³/kg. Now \(x = 0.0104\), and the liquid fills 89% of the can.</li>
+<li><b>Find where it fills up.</b> \(v\) is below R-134a's critical volume, 0.001954 m³/kg, so the can ends full of liquid. That happens where \(v_f = 0.0010588\): at 77.8 °C and 2.51 MPa.</li>
+</ol>
+<p>The pressure has nearly tripled at 60 °C. The real danger is past 77.8 °C. Liquid hardly compresses, so each further degree adds about 280 kPa. This is why such cans are never filled to the top and carry a temperature limit.</p>
 </div>
 <div class="box key"><span class="tag">The rule</span>
 <p>Find \(v\). Compare it with \(v_f\) and \(v_g\) at the temperature or pressure you know. Between them: a mixture, and \(x = (v - v_f)/(v_g - v_f)\). Below \(v_f\): compressed liquid. Above \(v_g\): superheated vapour.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The mixture is taken to be in equilibrium: one temperature, the liquid and vapour well mixed. A real kettle has hot spots and bubbles that are briefly superheated. The library also stops the dome at 350 °C. Above that, near the critical point, water is in IF97's region 3, which this course does not compute. The lab draws that last stretch dashed.</p>
+<p>The mixture is taken to be in equilibrium, with one temperature throughout. A real kettle has hot spots, and bubbles that are briefly superheated. The can's walls also stretch a little, which slows the last steep rise in pressure.</p>
 </div>
 </section>
 
@@ -173,39 +207,55 @@ x = \frac{0.05 - 0.001092}{0.3827 - 0.001092} = 0.1281
 <section class="topic" id="s3">
 <h2><span class="n">04</span>Reading property tables</h2>
 <p class="lead-in">The dome tells you the phase. The tables give the numbers: \(v\), \(u\), \(h\) and \(s\). A state rarely sits on a printed row, so this section shows how to interpolate and when a straight line is not good enough.</p>
-<p>Property tables list \(v\), \(u\), \(h\) and \(s\) at round values of \(T\) and \(P\). There are three kinds: saturation by temperature, saturation by pressure, and superheated vapour. A fourth lists compressed liquid. Yan §2.4 explains how to read them. Flux prints its own tables from IAPWS-IF97 and copies none.</p>
-<p>A state rarely falls exactly on a printed row. Between two rows, a student draws a straight line.</p>
-<div class="box why"><span class="tag">Why linear interpolation works, and where it fails</span>
-<p>Between rows \(x_0\) and \(x_1\), take the property \(y\) to vary in a straight line:</p>
+<p>There are four kinds of table: saturation by temperature, saturation by pressure, superheated vapour, and compressed liquid. Yan §2.4 explains how to read them. A set for water and for R-134a is in <a href="#s7">section 8</a>. The practice uses the same rows.</p>
+<p>First decide the phase. That picks the table. Between two rows, draw a straight line:</p>
 \[
 y \approx y_0 + \frac{x - x_0}{x_1 - x_0}\,(y_1 - y_0)
 \]
-<p>The error comes from the curvature of \(y\). For a smooth function it is about \(\tfrac18 y''\,(x_1 - x_0)^2\) at the middle of the gap. Enthalpy of a superheated vapour is nearly straight in \(T\), so the error is tiny. The saturation pressure curves upward, so a straight line between rows lands high. Specific volume goes as \(1/P\), so a straight line in pressure lands high too, worst at low pressure.</p>
+<div class="box why"><span class="tag">Why a straight line works, and where it fails</span>
+<p>The error comes from the curvature of \(y\). For a smooth function it is about \(\tfrac18 y''\,(x_1 - x_0)^2\) at the middle of the gap. Enthalpy of a superheated vapour is nearly straight in \(T\), so the error is tiny. Specific volume goes as \(1/P\), so a straight line in pressure lands high, worst at low pressure.</p>
+<p>The saturation pressure curves upward too. Between the rows at 40 °C and 45 °C, 7.384 and 9.594 kPa, halfway is 8.489 kPa. The true value at 42.5 °C is 8.427 kPa. The line is 0.7% high.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · interpolating twice</span>
+<div class="box ex"><span class="tag">Worked example · Method · Interpolating twice</span>
 <p>Find \(v\) and \(h\) for steam at 0.9 MPa and 275 °C. The table has blocks at 0.8 and 1 MPa, with rows at 250 and 300 °C.</p>
-<ul>
-<li>At 0.8 MPa: \(v\) is 0.2932 and 0.3242 m³/kg, so halfway is 0.3087. \(h\) is 2950.5 and 3056.9 kJ/kg, so 3003.7.</li>
-<li>At 1 MPa: \(v\) is 0.2327 and 0.2580, so 0.2454. \(h\) is 2943.2 and 3051.7, so 2997.5.</li>
-<li>Halfway between the blocks: \(v = 0.2770\) m³/kg and \(h = 3000.6\) kJ/kg.</li>
-</ul>
-<p>IF97 at the state itself gives \(v = 0.2736\) m³/kg and \(h = 3001\) kJ/kg. The enthalpy agrees to 0.01%. The volume is 1.2% high, because \(v\) curves like \(1/P\) between the blocks.</p>
+<ol>
+<li><b>In the 0.8 MPa block.</b> \(v\) is 0.2932 and 0.3242 m³/kg, so halfway is 0.3087. \(h\) is 2950.5 and 3056.9 kJ/kg, so 3003.7.</li>
+<li><b>In the 1 MPa block.</b> \(v\) is 0.2327 and 0.2580, so 0.2454. \(h\) is 2943.2 and 3051.7, so 2997.5.</li>
+<li><b>Between the blocks.</b> Halfway, \(v = 0.2770\) m³/kg and \(h = 3000.6\) kJ/kg.</li>
+</ol>
+<p>The true values are \(v = 0.2736\) m³/kg and \(h = 3001\) kJ/kg. The enthalpy is right to 0.02%. The volume is 1.2% high, because \(v\) curves like \(1/P\) between the blocks.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a curved row</span>
-<p>Find the saturation pressure at 42.5 °C. The table has rows at 40 °C, 7.384 kPa, and 45 °C, 9.594 kPa. Halfway between gives 8.489 kPa. IF97 at 42.5 °C gives 8.427 kPa. The straight line lands 0.74% high, because \(P_{sat}\) curves upward: it roughly doubles every 12 °C near room temperature. Enthalpy across the same rows is nearly straight, so its interpolation is good to a few hundredths of a percent.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>A problem here grades against the exact IF97 value and also accepts the value interpolated from Flux's table, the way a student reads it. So 0.2770 and 0.2736 m³/kg are both marked right in this example. A different interpolation, for example from a printed book with other row spacing, can land outside both. When an answer is marked wrong by a fraction of a percent, check which rows you used.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Is the refrigerant dry?</span>
+<p>A compressor is damaged by liquid. So a technician checks that the R-134a leaving the evaporator is superheated. A gauge on the pipe reads 200 kPa, and the pipe is at 10 °C. How far above boiling is the vapour?</p>
+<ol>
+<li><b>Make the pressure absolute.</b> \(P = 200 + 101.3 = 301.3\) kPa.</li>
+<li><b>Find the rows either side.</b> In the R-134a saturation table, 0 °C is 292.8 kPa and 4 °C is 337.7 kPa.</li>
+<li><b>Interpolate for the temperature.</b>
+\[
+T_{sat} \approx 0 + 4 \times \frac{301.3 - 292.8}{337.7 - 292.8} = 0.76\ \text{°C}
+\]</li>
+<li><b>Take the difference.</b> \(10 - 0.8 = 9.2\) K.</li>
+</ol>
+<p>The vapour is about 9 K above its boiling point, so no liquid is left. A reading near zero would mean that liquid may be reaching the compressor. This difference is called the superheat.</p>
 </div>
 <p>Compressed liquid needs care. Its properties barely change with pressure. A good shortcut takes the saturated liquid at the same temperature: \(v \approx v_f(T)\) and \(h \approx h_f(T)\).</p>
-<div class="box ex"><span class="tag">Worked example · the liquid shortcut</span>
-<p>Water at 500 kPa and 120 °C. The shortcut gives \(h \approx h_f(120\ \text{°C}) = 503.78\) kJ/kg. IF97 gives 504.0 kJ/kg. Adding the pressure term, \(h \approx h_f + v_f(P - P_{sat}) = 503.78 + 0.00106(500 - 198.7) = 504.1\) kJ/kg, closes most of the gap. The volumes differ in the fifth figure: 0.0010602 against 0.0010603 m³/kg.</p>
+<div class="box ex"><span class="tag">Worked example · Method · The liquid shortcut</span>
+<p>Find the enthalpy of water at 500 kPa and 120 °C without a compressed-liquid table.</p>
+<ol>
+<li><b>Check the phase.</b> \(P_{sat}(120\ \text{°C}) = 198.7\) kPa. The water is above that, so it is liquid.</li>
+<li><b>Read the saturated liquid at 120 °C.</b> \(h_f = 503.8\) kJ/kg and \(v_f = 0.00106\) m³/kg.</li>
+<li><b>Add the pressure term if it matters.</b> \(v_f(P - P_{sat}) = 0.00106(500 - 198.7) = 0.32\) kJ/kg, so \(h \approx 504.1\) kJ/kg.</li>
+</ol>
+<p>The true value is 504.0 kJ/kg. The shortcut alone is off by 0.05%. Go by the temperature, never by the pressure: \(h_f\) at 500 kPa is 640.2 kJ/kg, which belongs to water at 151.8 °C.</p>
 </div>
 <div class="box key"><span class="tag">The rule</span>
 <p>Decide the phase first. Then open the table for that phase, find the rows around the state, and interpolate. Interpolate in the variable the table steps in. Two unknown coordinates mean two interpolations.</p>
 </div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Only the saturation tables tie \(T\) to \(P\). Looking up superheated steam by temperature in a saturation table gives a different state, at a different pressure. The practice accepts the exact value and the value interpolated from these tables. A book with other rows can land slightly outside both.</p>
+</div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>A straight line between rows is an approximation of the formulation, not the formulation. Near the dome, near the critical point, and between low-pressure blocks it can be off by a percent or more. IF97 itself is a fit to the scientific formulation IAPWS-95, within about 0.1% in most of regions 1 and 2. Tables printed in different books also round differently in the last digit.</p>
+<p>Near the dome, near the critical point, and between low-pressure blocks, a straight line can be off by a percent or more. The zero of \(u\), \(h\) and \(s\) is a choice. Here it is liquid water at 0.01 °C, and liquid R-134a at −40 °C. Never mix tables with different zeros in one calculation.</p>
 </div>
 </section>
 
@@ -218,7 +268,7 @@ y \approx y_0 + \frac{x - x_0}{x_1 - x_0}\,(y_1 - y_0)
 <section class="topic" id="s4">
 <h2><span class="n">05</span>The ideal-gas law</h2>
 <p class="lead-in">Tables are slow and exist for only a few fluids. A gas far from condensing obeys one equation instead. This section derives \(Pv = RT\) from molecules hitting a wall, so the law has a reason.</p>
-<p>A gas whose molecules are far apart obeys \(Pv = RT\). Here \(R\) is the gas constant of that gas, and \(T\) is absolute. Yan §3.1 states the law; OpenStax UP2 §2.1 derives it from the motion of molecules.</p>
+<p>A gas whose molecules are far apart obeys \(Pv = RT\). Here \(R\) is the gas constant of that gas, and \(T\) is absolute. Yan §3.1 states the law. OpenStax UP2 §2.1 derives it from the motion of molecules.</p>
 <div class="box why"><span class="tag">Why Pv = RT</span>
 <p>A molecule of mass \(m_1\) moving at \(v_x\) hits a wall and reverses. It hands the wall momentum \(2m_1v_x\). In a box of length \(L\) it returns every \(2L/v_x\). So its average force is \(m_1v_x^2/L\). Sum over \(N\) molecules and divide by the wall's area \(A\):</p>
 \[
@@ -226,31 +276,51 @@ P = \frac{N m_1 \overline{v_x^2}}{AL} = \frac{N m_1 \overline{v^2}}{3V}
 \]
 <p>Temperature measures the mean kinetic energy of translation: \(\tfrac12 m_1\overline{v^2} = \tfrac32 k_BT\). Substitute and \(PV = Nk_BT\). Per mole, \(PV = n\bar R T\). Per kilogram, \(Pv = RT\), with \(R = \bar R/M\).</p>
 </div>
-<p>The universal constant is \(\bar R = 8.314\) kJ/(kmol·K). For air, \(M = 28.97\) kg/kmol, so \(R = 0.2870\) kJ/(kg·K). In English units, \(R = 53.35\) ft·lbf/(lbm·R). Both come from the same \(\bar R/M\), through the exact unit definitions.</p>
 \[
 PV = mRT, \qquad R = \frac{\bar R}{M}
 \]
-<div class="box ex"><span class="tag">Worked example · air in a tank</span>
-<p>A 2 m³ tank holds air at 400 kPa and 25 °C. With \(T = 298.15\) K:</p>
+<p>The universal constant is \(\bar R = 8.314\) kJ/(kmol·K). For air, \(M = 28.97\) kg/kmol, so \(R = 0.2870\) kJ/(kg·K). In English units, \(R = 53.35\) ft·lbf/(lbm·R), with \(P\) in lbf/ft² and \(T\) in rankines.</p>
+<p>The same derivation gives the speed of the molecules, \(v_{rms} = \sqrt{3\bar RT/M}\), as OpenStax UP2 §2.2 shows. Nitrogen at 300 K averages 517 m/s.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Air in a tank</span>
+<p>A 2 m³ tank holds air at 400 kPa and 25 °C. Find its mass.</p>
+<ol>
+<li><b>Make the temperature absolute.</b> \(T = 25 + 273.15 = 298.15\) K.</li>
+<li><b>Solve the gas law for the mass.</b>
+\[
+m = \frac{PV}{RT} = \frac{400 \times 2}{0.2870 \times 298.15} = 9.35\ \text{kg}
+\]</li>
+<li><b>Check by moles.</b> \(n = 800/(8.314 \times 298.15) = 0.3227\) kmol, and \(m = 0.3227 \times 28.97 = 9.35\) kg.</li>
+</ol>
+<p>Pressure in kPa and volume in m³ give kJ, which matches \(R\) in kJ/(kg·K). No other factors are needed.</p>
+</div>
+<p>When the mass stays the same, \(PV/T\) stays the same. That settles many questions with no \(R\) at all.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A tyre on a cold morning</span>
+<p>A tyre is filled to 33 psi on the gauge at 75 °F. Overnight it cools to 20 °F, and a warning light comes on. Has it leaked?</p>
+<ol>
+<li><b>Make both readings absolute.</b> \(P_1 = 33 + 14.7 = 47.7\) psia. \(T_1 = 75 + 459.67 = 534.67\) R and \(T_2 = 479.67\) R.</li>
+<li><b>Hold the mass and volume fixed.</b> \(P_2 = P_1\,T_2/T_1 = 47.7 \times 479.67/534.67 = 42.79\) psia.</li>
+<li><b>Turn it back into a gauge reading.</b> \(42.79 - 14.7 = 28.1\) psi.</li>
+</ol>
+<p>The cold alone takes nearly 5 psi. No air has left. The rule of thumb is close to 1 psi for each 10 °F.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · How long an air tank runs a tool</span>
+<p>A 200 L workshop tank is at 900 kPa gauge. A tool stops working well below 600 kPa gauge. It uses 100 L of air each minute, measured at 101.3 kPa. The tank stays at 25 °C with the compressor off. How long will it run?</p>
+<ol>
+<li><b>Find the mass used.</b> The volume and temperature are the same before and after, so only the pressure drop counts:
 \[
 \begin{aligned}
-m &= \frac{PV}{RT} = \frac{400 \times 2}{0.2870 \times 298.15}\\
-&= 9.347\ \text{kg}
+m &= \frac{(P_1 - P_2)V}{RT}\\
+&= \frac{300 \times 0.200}{0.2870 \times 298.15} = 0.701\ \text{kg}
 \end{aligned}
-\]
-<p>Check by moles: \(n = PV/(\bar RT) = 800/(8.314 \times 298.15) = 0.3227\) kmol, and \(m = nM = 0.3227 \times 28.97 = 9.35\) kg.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · the same tank in English units</span>
-<p>A 40 ft³ tank holds air at 100 psia and 80 °F. Convert: \(P = 100 \times 144 = 14\,400\) lbf/ft², \(T = 80 + 459.67 = 539.67\) R. Then \(m = PV/(RT) = 14\,400 \times 40/(53.35 \times 539.67) = 20.0\) lbm.</p>
-</div>
-<p>The same derivation gives the speed of the molecules. From \(\tfrac12 m_1\overline{v^2} = \tfrac32 k_BT\), the root-mean-square speed is \(v_{rms} = \sqrt{3\bar RT/M}\). OpenStax UP2 §2.2 works this out. Speed grows with temperature and falls with molar mass.</p>
-<div class="box ex"><span class="tag">Worked example · how fast the molecules move</span>
-<p>Nitrogen at 300 K: \(v_{rms} = \sqrt{3 \times 8.314 \times 300/0.02801} = 517\) m/s, faster than sound in the same air. One mole of any ideal gas at 0 °C and 101.325 kPa fills \(\bar RT/P = 8.314 \times 273.15/101\,325 = 0.02241\) m³, the familiar 22.41 L. Neither number depends on what the gas is made of, only on \(T\) and \(P\).</p>
+\]</li>
+<li><b>Turn it into free air.</b> At 101.3 kPa and the same temperature it fills \(300 \times 200/101.3 = 592\) L.</li>
+<li><b>Divide by the flow.</b> \(592/100 = 5.9\) minutes.</li>
+</ol>
+<p>The atmosphere cancels in \(P_1 - P_2\), so gauge readings are safe in this one step. The tank still holds more than two thirds of its air when the tool gives up.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The law needs kelvins or rankines, and absolute pressure. Using 25 instead of 298.15 makes the mass twelve times too big. Using a gauge pressure from a tyre gauge leaves out the atmosphere, about 101 kPa.</p>
+<p>The law needs kelvins or rankines, and absolute pressure. Using 25 instead of 298.15 makes the mass twelve times too big. Scaling the tyre's gauge reading directly gives 29.6 psi and misses nearly a third of the drop.</p>
 </div>
-<p>A closed rigid tank keeps \(m\), \(R\) and \(V\) fixed. So \(P/T\) stays constant when it is heated: \(P_2 = P_1\,T_2/T_1\). Air at 50 psia and 70 °F, heated to 400 °F, reaches \(50 \times 859.67/529.67 = 81.15\) psia.</p>
 <div class="box key"><span class="tag">The rule</span>
 <p>\(PV = mRT\) with absolute \(P\) and \(T\), and \(R = \bar R/M\) for the gas. Density is \(\rho = P/(RT)\): air at 101 kPa and 15 °C has \(\rho = 1.221\) kg/m³.</p>
 </div>
@@ -264,29 +334,60 @@ m &= \frac{PV}{RT} = \frac{400 \times 2}{0.2870 \times 298.15}\\
 <p class="lead-in">The ideal-gas law is a model, and every model has a limit. The compressibility factor measures how far a real gas strays from it. With it you can decide whether to use \(Pv = RT\) or the tables.</p>
 <p>The compressibility factor compares the real specific volume with the ideal one at the same \(P\) and \(T\). Yan §3.2 defines it:</p>
 \[
-Z = \frac{Pv}{RT}
+Z = \frac{Pv}{RT} = \frac{v}{v_\text{ideal}}
 \]
-<p>\(Z = 1\) is an ideal gas. \(Z < 1\) means the molecules pull together, and the gas is denser than ideal. \(Z > 1\) appears at very high pressure, where the molecules' own size dominates.</p>
+<p>\(Z = 1\) is an ideal gas. When \(Z < 1\), attraction pulls the molecules together, and the gas takes less room than ideal. When \(Z > 1\), the molecules' own size has taken over, and the gas takes more.</p>
 <div class="box why"><span class="tag">Why low pressure makes any gas ideal</span>
 <p>Expand \(Z\) in powers of the density: \(Z = 1 + B(T)\rho + C(T)\rho^2 + \dots\) The coefficients measure pairs, triples and larger groups of molecules interacting. As \(P \to 0\), \(\rho \to 0\) and every correction vanishes. So \(Z \to 1\) for every gas, steam included.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · steam at 3 MPa</span>
-<p>Steam at 300 °C. At 0.1 MPa, IF97 gives \(v = 2.639\) m³/kg, and \(Z = 0.9976\). The ideal-gas law is within 0.24%.</p>
-<p>At 3 MPa, \(v = 0.08118\) m³/kg and \(Z = 0.9206\). The ideal-gas law predicts 0.08817 m³/kg, 8.6% too much. Here the steam is only about 66 °C above its boiling point, 233.9 °C at 3 MPa.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Steam at 3 MPa</span>
+<p>Can steam at 300 °C be treated as an ideal gas at 0.1 MPa? At 3 MPa?</p>
+<ol>
+<li><b>At 0.1 MPa.</b> The table gives \(v = 2.639\) m³/kg. The gas law gives \(RT/P = 0.4615 \times 573.15/100 = 2.645\). So \(Z = 0.998\).</li>
+<li><b>At 3 MPa.</b> The table gives \(v = 0.08118\) m³/kg. The gas law gives 0.08817. So \(Z = 0.921\).</li>
+</ol>
+<p>At 0.1 MPa the law is within a quarter of a percent. At 3 MPa it gives 8.6% too much volume, so use the table. That steam is only 66 °C above its boiling point.</p>
 </div>
-<p>Steam far from the dome is nearly ideal. At 10 kPa and 100 °C, \(Z = 0.9985\). At 10 MPa and 500 °C, \(Z = 0.9196\), still 8% off. Air at room conditions is far from its own critical point, about −140 °C, so it is ideal within a fraction of a percent.</p>
+<h3>One chart for every gas</h3>
+<p>What matters is how the state compares with the gas's own critical point. Divide by the critical values to get the reduced pressure and the reduced temperature:</p>
+\[
+P_R = \frac{P}{P_c}, \qquad T_R = \frac{T}{T_c}
+\]
+<p>Plotted against \(P_R\) and \(T_R\), the simple gases fall close to one set of curves. That is the generalized compressibility chart, and it is the sheet in the lab. It is good to a few percent for most gases, and worse close to the critical point.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Two gas cylinders in one rack</span>
+<p>Two 10 L cylinders stand at 5 MPa and 20 °C. One holds nitrogen and the other carbon dioxide. A worksheet uses \(PV = mRT\) for both. For which is that safe? The critical points are 126.2 K and 3.39 MPa for nitrogen, and 304.2 K and 7.39 MPa for carbon dioxide.</p>
+<ol>
+<li><b>Reduce the nitrogen.</b> \(T_R = 293.15/126.2 = 2.32\) and \(P_R = 5/3.39 = 1.47\). The chart gives \(Z = 0.99\).</li>
+<li><b>Reduce the carbon dioxide.</b> \(T_R = 293.15/304.2 = 0.964\) and \(P_R = 5/7.39 = 0.677\). The chart gives \(Z = 0.66\).</li>
+<li><b>Find the masses.</b> For carbon dioxide \(R = 0.1889\) kJ/(kg·K), and the gas law gives \(5000 \times 0.010/(0.1889 \times 293.15) = 0.903\) kg. Dividing by \(Z\) gives 1.37 kg.</li>
+</ol>
+<p>The nitrogen is fine: the law is within about 1%. The carbon dioxide cylinder holds half as much again as the worksheet says. The pressure is the same in both. The difference is how near each gas is to condensing.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Air in a diving cylinder</span>
+<p>A 12 L cylinder is filled with air to 200 bar at 20 °C. How much air does it hold?</p>
+<ol>
+<li><b>Try the gas law.</b> 200 bar is 20 000 kPa. \(m = 20\,000 \times 0.012/(0.2870 \times 293.15) = 2.85\) kg.</li>
+<li><b>Look at the reduced state.</b> Air's critical point is 132.5 K and 3.79 MPa. So \(T_R = 2.21\) and \(P_R = 5.3\): far above critical, and dense.</li>
+<li><b>Correct with Z.</b> For air here \(Z = 1.026\). \(m = 2.85/1.026 = 2.78\) kg.</li>
+</ol>
+<p>The law promises 70 g of air that is not there. At 300 bar \(Z\) is 1.104, so the last 100 bar of a fill adds less air than the first. A higher pressure buys less and less.</p>
+</div>
 <div class="box key"><span class="tag">The rule</span>
-<p>Low pressure, or high temperature compared with the critical temperature, makes a gas ideal. Close to the dome, use the tables. When in doubt, compute \(Z\) from the table's \(v\).</p>
+<p>A gas is close to ideal when \(P_R\) is well below 0.1, or when \(T_R\) is above 2 and \(P_R\) is not large. Air in a room has \(P_R = 0.03\) and \(T_R = 2.2\), so it passes twice. Close to the dome, use the tables.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>“It is a gas, so it is ideal” fails for steam in a boiler and for refrigerants. “It is steam, so it is not ideal” fails too. At 10 kPa and 100 °C steam has \(Z = 0.9985\). Ask about the state, not the substance.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>\(Z\) here comes from IF97 for water only. Other gases need their own data, or the generalized compressibility chart, which plots \(Z\) against reduced pressure and temperature. The chart treats all gases alike and is good to a few percent. Mixtures, and gases near their critical point, are not covered by this course yet.</p>
+<p>The chart treats all gases alike. They are not quite alike. R-134a at 1 MPa and 50 °C has \(Z = 0.828\), and the chart gives 0.857. Gas mixtures need their own rules.</p>
 </div>
+<p class="another-view"><strong>Read more.</strong> OpenStax Chem 2e §9.6, <a href="https://openstax.org/books/chemistry-2e/pages/9-6-non-ideal-gas-behavior" target="_blank" rel="noopener">Non-Ideal Gas Behavior</a>, plots \(Z\) for several gases and explains it molecule by molecule.</p>
 </section>
 
 <section class="topic" id="s6">
 <h2><span class="n">07</span>Formula sheet</h2>
 \[
-P = P_\mathrm{atm} + \sum \rho g z
+P = P_\mathrm{atm} + P_\mathrm{gauge}, \quad P_\mathrm{gauge} = \sum \rho g z
 \]
 \[
 x = \frac{m_g}{m} = \frac{v - v_f}{v_g - v_f}
@@ -304,11 +405,30 @@ v \approx v_f(T), \quad h \approx h_f(T) + v_f\,(P - P_{sat})
 PV = mRT, \quad R = \bar R/M
 \]
 \[
-Z = Pv/(RT)
+Z = \frac{Pv}{RT}, \quad P_R = \frac{P}{P_c}, \quad T_R = \frac{T}{T_c}
 \]
-<p>\(\bar R = 8.314\) kJ/(kmol·K). Air: \(R = 0.2870\) kJ/(kg·K), or 53.35 ft·lbf/(lbm·R). Water: \(R = 0.4615\) kJ/(kg·K). Water's critical point: 373.9 °C, 22.06 MPa.</p>
+<p>\(\bar R = 8.314\) kJ/(kmol·K). Air: \(R = 0.2870\) kJ/(kg·K), or 53.35 ft·lbf/(lbm·R). Water: \(R = 0.4615\) kJ/(kg·K). Critical points: water 373.9 °C and 22.06 MPa, R-134a 101.1 °C and 4.059 MPa.</p>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">08</span>Property tables</h2>
+<p>\(v\) is in m³/kg, \(u\) and \(h\) in kJ/kg, and \(s\) in kJ/(kg·K). Pressures are absolute. Swipe a table sideways to see every column.</p>
+<h3>1 · Saturated water by temperature</h3>
+<div data-table="water-sat-t"></div>
+<h3>2 · Saturated water by pressure</h3>
+<div data-table="water-sat-p"></div>
+<h3>3 · Superheated steam</h3>
+<p>Open a pressure. The first row is saturated vapour.</p>
+<div data-table="water-vapour"></div>
+<h3>4 · Compressed liquid water</h3>
+<p>Open a pressure. The last row is saturated liquid.</p>
+<div data-table="water-liquid"></div>
+<h3>5 · Saturated R-134a by temperature</h3>
+<div data-table="r134a-sat-t"></div>
+<h3>6 · Superheated R-134a</h3>
+<div data-table="r134a-vapour"></div>
 </section>
 </main>
-<footer>Written for Flux from Yan, Introduction to Engineering Thermodynamics, Yan Ch 2 and Yan Ch 3, and from OpenStax UP2 §2.1. The canner pressures are the USDA Complete Guide to Home Canning (2015): 10 psi and 15 psi on a weighted gauge, and the stated 240 °F at 10.5 psi gauge at sea level. Altitude pressure is the standard atmosphere. Mercury at 20 °C and 1 atm is Cook's 13545.854 kg/m³, as given by Holman and ten Seldam (1994). Manometer heights are lab choices. Every worked answer was recomputed.</footer>
+<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 2 and Yan Ch 3, and the OpenStax sections linked above. Water is IAPWS-IF97. R-134a is the equation of Tillner-Roth and Baehr (1994), and air at high pressure is that of Lemmon and others (2000). The chart is Lee and Kesler's simple fluid (1975). Critical points of nitrogen and carbon dioxide are from OpenStax UP2 §2.1. The canner's 10, 10.5 and 15 psi and its 240 °F are from the USDA Complete Guide to Home Canning (2015). Mercury's density is Cook's, as given by Holman and ten Seldam (1994). Other sizes and settings are chosen for the examples.</footer>
 </body>
 </html>

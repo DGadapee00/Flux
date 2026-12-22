@@ -1,17 +1,189 @@
-/* EML 3100: the labs are 2D diagrams on the shell's plot stage. Nothing here orbits or hides answers. */
+/* EML 3100: scene labs (3D) and plot2d labs share the page. */
 
-#label-layer {
-  display: none;
-}
-
-#btn-work-first,
-#btn-reset-cam,
+/* A plot2d lab has nothing to orbit and no answer layer. */
+body:not(.scene-lab) :is(#label-layer, #btn-work-first, #btn-reset-cam),
 #hint-orbit,
 #hint-plane {
   display: none !important;
 }
 
-/* The toggles panel holds only the two buttons above, so it has nothing to show. */
-#toggles:not(:has(#toggle-host :is(button, label))) {
+/* Then the toggles panel has nothing to show. */
+body:not(.scene-lab) #toggles:not(:has(#toggle-host :is(button, label))) {
   display: none;
+}
+
+div.tag.live {
+  background: rgba(11, 12, 14, 0.82);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Predictions fold away beside a scene. Beside a flat diagram they stay open, with no extra heading. */
+#predict-fold:has(#predict[hidden]),
+body:not(.scene-lab) #predict-fold > summary {
+  display: none;
+}
+#predict-fold > summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  color: var(--yellow);
+  font-size: 15px;
+  padding: 4px 0;
+}
+body.scene-lab #predict-fold[open] > summary {
+  margin-bottom: 6px;
+}
+body.scene-lab .pred-head h3 {
+  display: none;
+}
+
+/* The vessel, to scale, under the controls. */
+.vessel {
+  margin: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+.vessel canvas {
+  width: 100%;
+  height: clamp(130px, calc(100vh - 520px), 320px);
+  display: block;
+}
+.vessel figcaption {
+  display: grid;
+  gap: 1px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.vessel strong {
+  font: 400 17px var(--serif);
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+body.problem-blind .vessel figcaption,
+body.work-first .vessel figcaption {
+  visibility: hidden;
+}
+
+@media (max-width: 720px) {
+  /* The readout is hidden in a scene lab, so the sheet sits on the bottom edge. */
+  body.scene-lab {
+    --sheet-bottom: 0px;
+    --sheet-h: 34dvh;
+  }
+  body.scene-lab .controls,
+  body.scene-lab .eq-panel {
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    border-width: 1px 0 0;
+  }
+  body.scene-lab .controls {
+    max-height: var(--sheet-h);
+    padding: 10px 12px;
+  }
+  body.scene-lab #views {
+    top: var(--below-brand, 150px);
+  }
+  body.scene-lab .panel-header {
+    display: none;
+  }
+  /* The view buttons already bring a view back. */
+  body.scene-lab #btn-reset-cam {
+    display: none !important;
+  }
+  body.scene-lab #toggles {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  body.scene-lab #btn-work-first {
+    padding: 7px 14px;
+    background: var(--panel);
+  }
+  body.scene-lab #predict-fold {
+    order: 2;
+  }
+  /* The vessel stands beside the controls, not under them. */
+  body.scene-lab #lab-controls:has(.vessel) {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 10px 14px;
+  }
+  body.scene-lab #lab-controls:has(.vessel) > * {
+    grid-column: 1;
+  }
+  body.scene-lab #lab-controls:has(.vessel) > .scene-chips {
+    grid-column: 1 / -1;
+  }
+  body.scene-lab #lab-controls > .vessel {
+    grid-column: 2;
+    grid-row: 2 / span 5;
+    border: 0;
+    padding: 0;
+    align-content: start;
+  }
+  .vessel canvas {
+    height: 128px;
+  }
+  .vessel strong {
+    font-size: 15px;
+  }
+  .vessel figcaption {
+    font-size: 11px;
+  }
+  .scene-chips.long {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Property tables in the notes. Each scrolls in its own box, so its headings and first column stay in view. */
+.pt-scroll {
+  isolation: isolate;
+  max-height: min(60vh, 520px);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 8px 0 18px;
+}
+.pt {
+  border-collapse: separate;
+  border-spacing: 0;
+  font: 13px/1.35 var(--sans, inherit);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  min-width: 100%;
+}
+.pt th,
+.pt td {
+  padding: 5px 10px;
+  text-align: right;
+  font-weight: 400;
+}
+.pt thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #15161a;
+  color: var(--yellow);
+  border-bottom: 1px solid var(--border);
+}
+.pt tbody th {
+  position: sticky;
+  left: 0;
+  background: #101114;
+  color: var(--blue);
+}
+.pt thead th:first-child {
+  left: 0;
+  z-index: 2;
+}
+.pt tbody tr:nth-child(5n) > * {
+  border-bottom: 1px solid rgb(255 255 255 / 0.09);
+}
+.pt-fold > summary {
+  cursor: pointer;
+  padding: 7px 0;
 }

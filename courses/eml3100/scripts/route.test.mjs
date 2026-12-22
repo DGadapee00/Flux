@@ -17,6 +17,12 @@ test('a prefixed hash is the same route as the old one, and the old one is legac
   assert.equal(courseHash('u1', 'phase', query), `#/${COURSE}/u1/phase${query}`);
 });
 
+test('the retired canner lab opens the surface that took it in', () => {
+  const route = parseRoute(`#/${COURSE}/u1/canner`);
+  assert.equal(route.examId, 'u1');
+  assert.equal(route.labId, 'phase');
+});
+
 test('an empty hash opens Unit 1 on the phase diagram', () => {
   const route = parseRoute('');
   assert.equal(route.legacy, false);

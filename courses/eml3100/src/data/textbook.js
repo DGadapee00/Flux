@@ -28,8 +28,26 @@ export const BOOKS = Object.freeze({
     title: 'University Physics Volume 2',
     publisher: 'OpenStax',
     year: 2016,
-    license: 'CC BY 4.0',
+    license: 'CC BY-NC-SA 4.0',
     url: 'https://openstax.org/books/university-physics-volume-2',
+  }),
+  up1: Object.freeze({
+    short: 'OpenStax UP1',
+    author: 'Samuel J. Ling, Jeff Sanny and William Moebs',
+    title: 'University Physics Volume 1',
+    publisher: 'OpenStax',
+    year: 2016,
+    license: 'CC BY-NC-SA 4.0',
+    url: 'https://openstax.org/books/university-physics-volume-1',
+  }),
+  chem: Object.freeze({
+    short: 'OpenStax Chem 2e',
+    author: 'Paul Flowers, Klaus Theopold, Richard Langley and William R. Robinson',
+    title: 'Chemistry 2e',
+    publisher: 'OpenStax',
+    year: 2019,
+    license: 'CC BY-NC-SA 4.0',
+    url: 'https://openstax.org/books/chemistry-2e',
   }),
 });
 
@@ -93,6 +111,12 @@ export const SECTIONS = Object.freeze({
   'heat-engines': { book: 'up2', section: '4.2', title: 'Heat Engines' },
   'refrigerators': { book: 'up2', section: '4.3', title: 'Refrigerators and Heat Pumps' },
   'carnot': { book: 'up2', section: '4.5', title: 'The Carnot Cycle' },
+
+  // OpenStax, for Unit 1's situations
+  'gauges': { book: 'up1', section: '14.2', title: 'Measuring Pressure' },
+  'supercritical': { book: 'chem', section: '10.4', title: 'Phase Diagrams' },
+  'non-ideal': { book: 'chem', section: '9.6', title: 'Non-Ideal Gas Behavior' },
+  'critical-constants': { book: 'up2', section: '2.1', title: 'Molecular Model of an Ideal Gas' },
 
   // Past Yan's Chapter 6, no source chosen yet: cited by topic only
   'rankine': { title: 'The Rankine cycle' },

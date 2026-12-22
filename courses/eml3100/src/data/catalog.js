@@ -11,7 +11,7 @@ export const EXAMS = [
     title: 'Pure substances and ideal gases',
     chapters: '2, 3',
     date: 'Yan Ch 2–3',
-    labs: ['phase', 'manometer', 'canner'],
+    labs: ['phase', 'manometer', 'real-gas'],
     coming: [],
   },
   {
@@ -53,9 +53,9 @@ export const EXAMS = [
 ];
 
 export const LAB_META = {
-  phase: { id: 'phase', exam: 'u1', title: 'Phase diagram' },
+  phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
   manometer: { id: 'manometer', exam: 'u1', title: 'Manometer' },
-  canner: { id: 'canner', exam: 'u1', title: 'Pressure canner', app: true },
+  'real-gas': { id: 'real-gas', exam: 'u1', title: 'How ideal is it?' },
   piston: { id: 'piston', exam: 'u2', title: 'Boundary work' },
   balance: { id: 'balance', exam: 'u2', title: 'Energy balance' },
   kettle: { id: 'kettle', exam: 'u2', title: 'Boiling on a coil', app: true },
@@ -69,6 +69,9 @@ export const LAB_META = {
   efficiency: { id: 'efficiency', exam: 'u5', title: 'Isentropic efficiency' },
   wall: { id: 'wall', exam: 'u5', title: 'Heat through a wall', app: true },
 };
+
+/** Labs that were folded into another. A saved link opens the lab that took over. */
+export const RETIRED = { canner: 'phase' };
 
 export const CHAPTER_TITLES = {
   2: 'Properties of a pure substance',

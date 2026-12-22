@@ -17,7 +17,8 @@
     "@flux/shells": "*",
     "@flux/tracks": "*",
     "@flux/subjects": "*",
-    "katex": "^0.16.47"
+    "katex": "^0.16.47",
+    "three": "^0.172.0"
   },
   "devDependencies": {
     "vite": "^6.0.0"

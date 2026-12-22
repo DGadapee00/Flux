@@ -16,6 +16,7 @@ import { LAB_META, EXAMS } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { NOTES, sectionForProblem } from '../src/notes/index.js';
 import { SETUPS, applyExample, matchExamples, setupsFor } from '../src/notes/setups.js';
+import { TABLES } from '../src/notes/tables.js';
 import { CHAPTER_ORDER, PROBLEMS } from '../src/problems/index.js';
 import { SECTIONS, cite } from '../src/data/textbook.js';
 
@@ -24,6 +25,8 @@ const src = fs.readFileSync(path.join(root, 'src/notes/index.js'), 'utf8');
 const topics = new Set(PROBLEMS.flatMap((p) => p.topics || []));
 /** Units reworked to the standard (D32): legend, parts, grouped toc, footer. */
 const STRUCTURED = new Set(['u1', 'u2', 'u3', 'u4', 'u5']);
+/** Sections to look things up in. They teach nothing new, so they need no example. */
+const REFERENCE = new Set(['Formula sheet', 'Property tables']);
 const fails = [];
 const fail = (set, msg) => fails.push(`${set}: ${msg}`);
 
@@ -73,7 +76,7 @@ for (const [key, set] of Object.entries(NOTES)) {
     // The story: each part says why it comes next, and each section opens with what it adds.
     for (const m of partsAt) if (!m[3]) fail(name, `part "${m[2]}": no bridge paragraph`);
     for (const s of set.sections) {
-      if (s.title === 'Formula sheet') continue;
+      if (REFERENCE.has(s.title)) continue;
       if (!new RegExp(`<section class="topic" id="${s.id}">\\s*<h2>[\\s\\S]*?</h2>\\s*<p class="lead-in">`).test(html)) fail(name, `${s.id}: no lead-in paragraph`);
     }
     if (html.includes('—')) fail(name, 'an em dash (Voice rules)');
@@ -89,7 +92,7 @@ for (const [key, set] of Object.entries(NOTES)) {
 
   words[key] = text(html.replace(/<head>[\s\S]*?<\/head>/, '')).split(' ').filter(Boolean).length;
   for (const s of set.sections) {
-    if (s.title === 'Formula sheet') continue;
+    if (REFERENCE.has(s.title)) continue;
     const sec = html.match(new RegExp(`<section class="topic" id="${s.id}">([\\s\\S]*?)</section>`))?.[1] || '';
     if (!/<div class="box ex">/.test(sec)) fail(name, `${s.id}: no worked example`);
   }
@@ -144,8 +147,13 @@ for (const [key, set] of Object.entries(NOTES)) {
   const citations = new Set(Object.keys(SECTIONS).map(cite));
   // A chapter reference is good when the map cites that chapter or a section in it.
   for (const e of Object.values(SECTIONS)) if (e.book === 'yan') citations.add(`Yan Ch ${e.chapter ?? e.section.split('.')[0]}`);
-  for (const m of text(html).matchAll(/(Yan|OpenStax UP2) (§\d+\.\d+|Ch \d+)/g)) {
+  for (const m of text(html).matchAll(/(Yan|OpenStax UP[12]|OpenStax Chem 2e) (§\d+\.\d+|Ch \d+)/g)) {
     if (!citations.has(`${m[1]} ${m[2]}`)) fail(name, `"${m[0]}" is not a citation in textbook.js`);
+  }
+
+  for (const [, id] of html.matchAll(/data-table="([^"]+)"/g)) {
+    if (!TABLES[id]) fail(name, `no table "${id}" in src/notes/tables.js`);
+    else if (/NaN|undefined|Infinity/.test(TABLES[id]())) fail(name, `table "${id}" has an empty cell`);
   }
 
   const body = html.replace(/<script[\s\S]*?<\/script>/g, '');

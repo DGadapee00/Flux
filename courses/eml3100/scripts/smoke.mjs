@@ -2,7 +2,7 @@
 /**
  * Browser smoke for EML 3100, against the dev server on 5183 (or SMOKE_URL).
  *
- * At 1280×800 and 380×820, for every lab and scenario (and on a phone with the Explain sheet
+ * At 1280×800 and 380×820, for every flat lab and scenario (and on a phone with the Explain sheet
  * open and shut): no page error, the plot canvas shows and has drawn, the diagram's box is clear
  * of every panel, and the page does not scroll sideways. Then the shared layout check (readout
  * bar against the panels), the notes for each unit (KaTeX, equation width, Escape, a worked
@@ -10,6 +10,7 @@
  */
 import { checkLayout } from '@flux/shells/engineering/layout-check.mjs';
 import { EXAMS } from '../src/data/catalog.js';
+import { loadLab } from '../src/labs/load.js';
 import { COURSE } from '../src/engine/router.js';
 import { NOTES } from '../src/notes/index.js';
 import { chromium } from './playwright.mjs';
@@ -63,11 +64,15 @@ function look() {
   };
 }
 
+// Scene labs have no plot canvas. scene-checks.mjs drives them.
+const scenes = new Set();
+for (const id of EXAMS.flatMap((e) => e.labs)) if ((await loadLab(id)).scene) scenes.add(id);
+
 let views = 0;
 for (const [w, h] of SIZES) {
   await page.setViewportSize({ width: w, height: h });
   for (const exam of EXAMS) {
-    for (const lab of exam.labs) {
+    for (const lab of exam.labs.filter((id) => !scenes.has(id))) {
       await go(`#/${COURSE}/${exam.id}/${lab}`, lab);
       const scenarios = await page.evaluate(() => [...document.querySelectorAll('#scenario option')].map((o) => o.value));
       for (const sc of scenarios) {

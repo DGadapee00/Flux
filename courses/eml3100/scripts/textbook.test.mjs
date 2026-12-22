@@ -2,9 +2,10 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { BOOKS, SECTIONS, cite, citeLong } from '../src/data/textbook.js';
 
-test('the two books and their licences (DECISIONS.md, D13)', () => {
+test('the books and their licences (DECISIONS.md, D13)', () => {
   assert.equal(BOOKS.yan.license, 'CC BY-NC-SA 4.0');
-  assert.equal(BOOKS.up2.license, 'CC BY 4.0');
+  // Each OpenStax page says so in its footer, read in December 2026.
+  for (const id of ['up1', 'up2', 'chem']) assert.equal(BOOKS[id].license, 'CC BY-NC-SA 4.0');
 });
 
 test('every entry names a known book with a section or chapter, or is a topic with no source yet', () => {

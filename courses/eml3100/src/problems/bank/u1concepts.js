@@ -6,7 +6,7 @@
 import { PA_PER_PSI } from '@flux/subjects/convert.js';
 import { R_WATER, covered, fromC, satP, toC, waterP, waterTP } from '@flux/subjects/thermo';
 import { region2Raw } from '@flux/subjects/thermo/if97.js';
-import { isaPressure } from '../../labs/canner.js';
+import { isaPressure } from '@flux/subjects/thermo/atmosphere.js';
 import { celsius, choice, cite, kase, mc, problem, range } from '../kit.js';
 
 const KPA = 1e3;
@@ -278,7 +278,7 @@ const concepts = [
     kind: 'conceptual',
     exam: 'u1',
     ch: '2',
-    lab: 'canner',
+    lab: 'phase',
     src: cite('phase-diagrams'),
     topics: ['phase'],
     variety: ['configuration'],
@@ -321,23 +321,14 @@ const concepts = [
     },
     second: ($) => ({ dir: boilMove($) }),
     sim: {
-      scenario: 'sea',
+      scenario: 'boil',
       setup(s, $) {
-        if ($.move === 'altitude') {
-          s.altitudeFt = 5000;
-          s.gaugePsi = $.gaugePsi;
-        } else {
-          s.altitudeFt = $.altFt;
-          s.gaugePsi = 15;
-        }
+        s.p = $.move === 'altitude' ? isaPressure(5000) + $.gaugePsi * PA_PER_PSI : isaPressure($.altFt) + 15 * PA_PER_PSI;
+        s.h = satP(s.p).hf + 0.5 * satP(s.p).hfg;
       },
       read: (c, state, $) => {
-        if ($.move === 'altitude') {
-          const sea = toC(satP(isaPressure(0) + state.gaugePsi * PA_PER_PSI).T);
-          return { dir: c.Tc < sea - 0.05 ? 'falls' : 'rises' };
-        }
-        const low = toC(satP(c.patm + 10 * PA_PER_PSI).T);
-        return { dir: c.Tc > low + 0.05 ? 'rises' : 'falls' };
+        const before = $.move === 'altitude' ? isaPressure(0) + $.gaugePsi * PA_PER_PSI : isaPressure($.altFt) + 10 * PA_PER_PSI;
+        return { dir: c.T > satP(before).T ? 'rises' : 'falls' };
       },
     },
     cases: [

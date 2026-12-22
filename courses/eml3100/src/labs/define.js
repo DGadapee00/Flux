@@ -5,8 +5,8 @@ import { defineLab as checkLab } from '@flux/core';
  * and `draw(canvas, state, result)` paints the diagram on the shell's plot stage. `recompute` is the
  * same computation, written into `computed` for the HUD, the problems and labs-check.
  */
-export function defineLab(spec) {
-  return checkLab({
+const fill = (kind) => (spec) =>
+  checkLab({
     live: false,
     orbit: false,
     hint: '',
@@ -30,6 +30,9 @@ export function defineLab(spec) {
     coach: () => ({ title: '', body: '' }),
     plot: () => null,
     ...spec,
-    kind: 'plot2d',
+    kind,
   });
-}
+
+export const defineLab = fill('plot2d');
+/** A scene lab. Use `defineScene` in src/scene/lab.js, which adds the clock, the chips and the sliders. */
+export const defineScene3d = fill('scene3d');

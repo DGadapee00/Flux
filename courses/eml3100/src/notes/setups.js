@@ -2,7 +2,7 @@
  * Worked examples the labs can show. `tag` matches the notes after "Worked example · ".
  * `read` pairs a lab value with the number printed in the notes. notes-check allows 2%.
  */
-import { R_WATER, fromC, fromF, gas, mixP, toC, waterTP } from '@flux/subjects/thermo';
+import { fromC, fromF, gas, mixP, toC, toF, waterTP } from '@flux/subjects/thermo';
 
 const AIR = gas('air');
 
@@ -17,42 +17,40 @@ export const SETUPS = {
   u1: {
     s0: [
       {
-        tag: 'a water U-tube',
+        tag: 'Situation · An air filter that needs changing',
         lab: 'manometer',
-        scenario: 'utube',
-        read: (c) => ({ gauge: [c.gauge / 1e3, 1.958], p: [c.pAbs / 1e3, 103.3] }),
+        scenario: 'filter',
+        read: (c, s) => ({ gauge: [c.gauge, 204.0], length: [s.lengthCm, 12], height: [c.height * 100, 2.084] }),
       },
       {
-        tag: 'water and mercury',
+        tag: 'Method · Water above mercury',
         lab: 'manometer',
         scenario: 'multi',
         read: (c) => ({ gauge: [c.gauge / 1e3, 4.139], p: [c.pAbs / 1e3, 105.5] }),
       },
-      {
-        tag: 'an inclined tube',
-        lab: 'manometer',
-        scenario: 'inclined',
-        read: (c) => ({ gauge: [c.gauge / 1e3, 1.468], p: [c.pAbs / 1e3, 102.8] }),
-      },
     ],
     s1: [
       {
-        tag: 'which phase',
+        tag: 'Method · Which phase is it?',
         lab: 'phase',
         scenario: 'boil',
         setup: onIsobar(500e3, 120),
         read: (c) => ({ T: [toC(c.T), 120], h: [c.h / 1e3, 504.0] }),
       },
       {
-        tag: 'a pressure canner',
-        lab: 'canner',
-        scenario: 'sea',
-        read: (c) => ({ Tc: [c.Tc, 115.2], Tf: [c.Tf, 239.4] }),
+        tag: 'Situation · A pressure canner',
+        lab: 'phase',
+        scenario: 'boil',
+        setup(s) {
+          s.p = 170.27e3;
+          s.h = mixP(s.p, 0.5).h;
+        },
+        read: (c) => ({ T: [toC(c.T), 115.2], Tf: [toF(c.T), 239.4] }),
       },
     ],
     s2: [
       {
-        tag: 'a tank with two phases',
+        tag: 'Method · A tank with two phases',
         lab: 'phase',
         scenario: 'tank',
         setup(s) {
@@ -62,7 +60,7 @@ export const SETUPS = {
         read: (c) => ({ x: [c.x, 0.1281], p: [c.p / 1e3, 489.0] }),
       },
       {
-        tag: 'two rigid tanks',
+        tag: 'Method · Two rigid tanks',
         lab: 'phase',
         scenario: 'tank',
         setup(s) {
@@ -71,26 +69,25 @@ export const SETUPS = {
         read: (c) => ({ x: [c.x, 0.667], p: [c.p / 1e3, 361.5] }),
       },
       {
-        tag: 'halfway through boiling',
+        tag: 'Situation · A can of refrigerant in a hot car',
         lab: 'phase',
-        scenario: 'boil',
+        scenario: 'can',
         setup(s) {
-          s.p = 100e3;
-          s.h = mixP(100e3, 0.5).h;
+          s.T = fromC(60);
         },
-        read: (c) => ({ v: [c.v, 0.8475], h: [c.h / 1e3, 1546] }),
+        read: (c) => ({ p: [c.p / 1e3, 1682], x: [c.x, 0.01039], v: [c.v, 0.0010588] }),
       },
     ],
     s3: [
       {
-        tag: 'interpolating twice',
+        tag: 'Method · Interpolating twice',
         lab: 'phase',
         scenario: 'boil',
         setup: onIsobar(0.9e6, 275),
         read: (c) => ({ v: [c.v, 0.2736], h: [c.h / 1e3, 3001] }),
       },
       {
-        tag: 'the liquid shortcut',
+        tag: 'Method · The liquid shortcut',
         lab: 'phase',
         scenario: 'boil',
         setup: onIsobar(500e3, 120),
@@ -99,11 +96,20 @@ export const SETUPS = {
     ],
     s5: [
       {
-        tag: 'steam at 3 MPa',
-        lab: 'phase',
-        scenario: 'boil',
-        setup: onIsobar(3e6, 300),
-        read: (c) => ({ v: [c.v, 0.08118], Z: [(c.p * c.v) / (R_WATER * 1e3 * c.T), 0.9206] }),
+        tag: 'Method · Steam at 3 MPa',
+        lab: 'real-gas',
+        scenario: 'boiler',
+        setup(s) {
+          s.p = 3e6;
+          s.T = fromC(300);
+        },
+        read: (c) => ({ v: [c.v, 0.08118], Z: [c.Z, 0.9206] }),
+      },
+      {
+        tag: 'Situation · Air in a diving cylinder',
+        lab: 'real-gas',
+        scenario: 'cylinder',
+        read: (c) => ({ Z: [c.Z, 1.026], v: [c.v, 0.004317] }),
       },
     ],
   },

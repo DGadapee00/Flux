@@ -2,21 +2,24 @@
  * Notes, one file per unit. Flux writes the text; citations come from src/data/textbook.js.
  * Math is \( \) and \[ \]. A dollar sign is not a delimiter in these files.
  */
+import { fillTables } from './tables.js';
+
 export const NOTES = {
   u1: {
     exam: 'u1',
     title: 'Pure substances and ideal gases',
     chapters: '2, 3',
     file: 'u1-properties.html',
-    load: () => import('./content/u1-properties.html?raw').then((m) => m.default),
+    load: () => import('./content/u1-properties.html?raw').then((m) => fillTables(m.default)),
     sections: [
       { id: 's0', n: 1, title: 'Pressure and manometers', lab: 'manometer', ch: ['2'], topics: ['properties'] },
       { id: 's1', n: 2, title: 'Pure substances and phases', lab: 'phase', ch: ['2'], topics: ['phase'], home: true },
       { id: 's2', n: 3, title: 'The saturation dome', lab: 'phase', ch: ['2'], topics: ['quality'] },
       { id: 's3', n: 4, title: 'Reading property tables', lab: 'phase', ch: ['2'], topics: ['tables', 'interpolation', 'superheated'] },
       { id: 's4', n: 5, title: 'The ideal-gas law', lab: null, ch: ['3'], topics: ['ideal-gas', 'english'] },
-      { id: 's5', n: 6, title: 'When is a gas ideal?', lab: 'phase', ch: ['3'], topics: ['compressibility'] },
+      { id: 's5', n: 6, title: 'When is a gas ideal?', lab: 'real-gas', ch: ['3'], topics: ['compressibility'] },
       { id: 's6', n: 7, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's7', n: 8, title: 'Property tables', lab: null, ch: [] },
     ],
   },
   u2: {

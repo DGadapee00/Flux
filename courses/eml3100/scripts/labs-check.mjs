@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Each lab, on every scenario: the closed form and the second method agree (`gap`).
+ * Each lab, on every scenario: the closed form and the second method agree (`gap`, or `verify` in a scene lab).
  * Each scenario's slider is swept end to end, and every stop must compute.
  * Each lab has two or three predict-first prompts, and the lab's own numbers give `expect`.
  * draw() stays in the browser (smoke.mjs). This only calls recompute.
@@ -10,7 +10,7 @@ import { LAB_META } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
-const LIMIT = { phase: 5e-4, piston: 1e-8, nozzle: 1e-5, devices: 1e-8 };
+const LIMIT = { piston: 1e-8, nozzle: 1e-5, devices: 1e-8 };
 const OUT_LABEL = '<b>What the course model leaves out.</b>';
 const NAMED = /tesla|rheem|bosch|stiebel|rinnai|navien|ecosmart/i;
 
@@ -32,7 +32,9 @@ function finite(id, computed) {
 for (const id of Object.keys(LAB_META)) {
   const lab = await loadLab(id);
   const limit = lab.gapLimit ?? LIMIT[id];
-  if (lab.kind !== 'plot2d') fails.push(`${id}: kind ${lab.kind}, want plot2d`);
+  if (!['plot2d', 'scene3d'].includes(lab.kind)) fails.push(`${id}: kind ${lab.kind}, want plot2d or scene3d`);
+  // A scene lab keeps its second method off the page, in verify(). A flat lab puts it in c.gap.
+  const gapOf = (s, c) => (lab.verify ? lab.verify(s, c) : c.gap);
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   if (!list.length) fails.push(`${id}: no scenarios`);
   for (const sc of list) {
@@ -64,7 +66,8 @@ for (const id of Object.keys(LAB_META)) {
         if (NAMED.test(body.join(' '))) fails.push(`${id}/${sc.id}: the explainer names a product or brand (D25)`);
       }
     }
-    if (!(computed.gap < limit)) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${limit}`);
+    const gap = gapOf(state, computed);
+    if (!(gap < limit)) fails.push(`${id}/${sc.id}: gap ${gap} exceeds ${limit}`);
     finite(`${id}/${sc.id}`, computed);
 
     // The slider, end to end.
@@ -86,7 +89,8 @@ for (const id of Object.keys(LAB_META)) {
         break;
       }
       sweeps++;
-      if (!(c.gap < limit)) fails.push(`${id}/${sc.id}: ${key} = ${s[key]} gives gap ${c.gap}`);
+      const off = gapOf(s, c);
+      if (!(off < limit)) fails.push(`${id}/${sc.id}: ${key} = ${s[key]} gives gap ${off}`);
       finite(`${id}/${sc.id} at ${key} = ${s[key]}`, c);
     }
   }
@@ -122,7 +126,8 @@ for (const id of Object.keys(LAB_META)) {
       }
       const computed = {};
       lab.recompute(next, computed);
-      if (!(computed.gap < limit)) fails.push(`${prompt.id}: after the change, gap ${computed.gap} exceeds ${limit}`);
+      const gap = gapOf(next, computed);
+      if (!(gap < limit)) fails.push(`${prompt.id}: after the change, gap ${gap} exceeds ${limit}`);
     } catch (err) {
       fails.push(`${prompt.id}: ${err.message}`);
     }
