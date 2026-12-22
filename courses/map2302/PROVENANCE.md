@@ -43,8 +43,10 @@ not another real course. No source wording, problem statements, figures or PDFs 
 8. The Unit 4 situations of December 2026 are our own: the rinse tanks (from Unit 1), the two-storey
    frame, the balancing robot, the predators and prey, the pendulum in air, the tower clock and the shaken
    pair. Their masses, stiffnesses, rates, drag, friction and pushes are chosen inputs, not data from a
-   building, a product or a field study. The clock's 2 s beat is Parliament's, cited since the first version
-   of the unit. The `limit-cycle` lab is archived in `docs/history/map2302-refactor-2026-12/`.
+   building, a product or a field study. The clock's 2 s beat and 4.4 m overall length are
+   Parliament's, cited since the first version of the unit. That page could not be reopened on 22 Dec 2026,
+   because the site refuses automated readers. Wikipedia's Pendulum clock page was read that day. It gives the
+   same beat and a length of 4 m. It does not give the 4.4 m. The `limit-cycle` lab is archived in `docs/history/map2302-refactor-2026-12/`.
 
 Application data sources and their assumptions are in the spine: Eibach
 ERS spring rate, NIST WWVB carrier, Parliament clock facts.
