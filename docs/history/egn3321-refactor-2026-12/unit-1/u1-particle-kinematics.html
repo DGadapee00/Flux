@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Particle kinematics</title>
+</head>
+<body>
+<header class="top">
+  <p class="eyebrow">EGN 3321 · Dynamics · Unit 1 · Hibbeler Ch 12</p>
+  <h1>Particle kinematics</h1>
+  <p class="lede">Dynamics predicts how things move. Before forces enter, you need a language for motion itself. This unit builds it from two definitions, \(v = ds/dt\) and \(a = dv/dt\). Part I covers units and motion along a line, from formulas and from graphs. Part II moves into a plane, where a path can bend and the acceleration need not point along it. Part III uses the graphs of Part I to plan a train's run between stations. Dependent motion of pulleys, §12.9, waits for Unit 2, where it meets forces.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key</span>
+    <span><i style="background:transparent;outline:1px dashed var(--text-muted)"></i>What the model leaves out</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Units and motion along a line</h3>
+    <a href="#s1"><span>01</span>Units and significant figures</a>
+    <a href="#s2"><span>02</span>Rectilinear motion</a>
+    <a href="#s3"><span>03</span>Erratic graphs</a>
+    <h3>Part II · Motion in a plane</h3>
+    <a href="#s4"><span>04</span>Projectile motion</a>
+    <a href="#s5"><span>05</span>Normal and tangential components</a>
+    <a href="#s6"><span>06</span>Polar coordinates</a>
+    <a href="#s7"><span>07</span>Relative motion, translating axes</a>
+    <h3>Part III · An application</h3>
+    <a href="#s8"><span>08</span>Application: a train between stations</a>
+    <h3>Reference</h3>
+    <a href="#s9"><span>09</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Units and motion along a line</h2>
+  <p>Every later unit needs the same three quantities: position, velocity and acceleration. Part I defines them on a straight line, where each is a slope or an area of the one before. Units come first, because a mixed-unit answer is wrong before the physics starts.</p>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">01</span>Units and significant figures</h2>
+<p class="lead-in">Dynamics problems mix SI and US units, and one wrong factor ruins every later step. This section fixes the conversions and the number of figures to report. Everything after it assumes the units agree.</p>
+<p>A force in pounds and a length in feet have to become newtons and metres before they enter an SI equation. One foot is exactly 0.3048 m. One pound-force is one pound-mass times 9.80665 m/s².</p>
+<div class="box why"><span class="tag">Why</span>
+<p>The pound-force is defined with standard gravity, 9.80665 m/s². A pound-mass is exactly 0.45359237 kg. Multiply them: one pound-force is 4.4482 N. Multiply a force by that factor. Multiply an arm by 0.3048. The product is the moment, in newton-metres.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · 50 lbf through 4 ft</span>
+<p>A 50 lbf force has a 4 ft arm. The force is 222 N, to three figures. The arm is 1.219 m, four figures, because the first digit is 1. The moment is 271 N·m.</p>
+</div>
+<p>The US customary mass unit is the slug. It is the mass that one pound-force accelerates at 1 ft/s². Newton's second law fixes it: \(1\ \text{slug} = 1\ \text{lbf}\cdot\text{s}^2/\text{ft}\). In SI that is 14.594 kg.</p>
+<div class="box ex"><span class="tag">Worked example · a car's mass in slugs</span>
+<p>A car weighs 2000 lb. Its mass is \(W/g = 2000/32.174 = 62.2\) slug, using standard gravity in ft/s². In SI, the same car is \(2000 \times 0.45359\) = 907 kg.</p>
+<p>Check by converting the other way: \(62.16 \times 14.594 = 907.2\) kg. The two routes agree.</p>
+</div>
+<p>Report three significant figures. When the first significant digit is 1, keep four. Count from the first non-zero digit.</p>
+<div class="box ex"><span class="tag">Worked example · three figures</span>
+<p>The product \(3 \times 5 \times \pi / 7\) is 6.73198 before rounding. The first digit is 6, so three figures give 6.73.</p>
+</div>
+<p>An equation is dimensionally homogeneous when every added term measures the same kind of quantity. \(v = v_0 + at\) is homogeneous: \(at\) is (m/s²)(s), which is m/s. \(v = v_0 + a\) is not. A velocity is being added to an acceleration. Checking dimensions catches a dropped \(t\) before any number is computed.</p>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The pound-force uses 9.80665 m/s². Projectile motion in this unit uses \(g = 9.81\) m/s². A student who uses one of those values for both jobs changes the third figure. Hibbeler Statics §1.3 and Dynamics §12.6.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Converting the force and leaving the arm in feet. For 50 lbf through 4 ft that gives \(222 \times 4 = 890\), a number in N·ft. The arm is 1.219 m, and the moment is 271 N·m.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The conversion uses the exact foot and the defined pound-force. It leaves out a local value of \(g\). A scale that reads pounds already used standard gravity. Measurement uncertainty is also left out: three figures is a reporting rule, not a statement about how well a quantity is known.</p>
+</div>
+</section>
+<section class="topic" id="s2">
+<h2><span class="n">02</span>Rectilinear motion</h2>
+<p class="lead-in">Motion on a straight line is the simplest case, and every later case breaks into it. Two definitions link position, velocity and acceleration. Integrating them gives the constant-acceleration formulas you will use in every unit.</p>
+<p>On a straight line, velocity is the slope of \(s(t)\). Acceleration is the slope of \(v(t)\). The other direction is an area.</p>
+\[
+v = \frac{ds}{dt}, \qquad a = \frac{dv}{dt}.
+\]
+<div class="box why"><span class="tag">Why</span>
+<p>If \(a\) is constant, \(dv/dt = a\) integrates to \(v = v_0 + at\). Then \(ds/dt = v_0 + at\) integrates to \(s = s_0 + v_0 t + \tfrac12 at^2\).</p>
+<p>When \(a\) is known against \(s\), time is in the way. The chain rule removes it: \(a = dv/dt = (dv/ds)(ds/dt) = v\,dv/ds\). So \(a\,ds = v\,dv\). With constant \(a\), integrate both sides from the start: \(a(s - s_0) = \tfrac12(v^2 - v_0^2)\).</p>
+</div>
+\[
+\begin{aligned}
+v &= v_0 + at,\\
+s &= s_0 + v_0 t + \tfrac12 at^2,\\
+v^2 &= v_0^2 + 2a(s - s_0).
+\end{aligned}
+\]
+<p>The third equation is the one to use when time is neither given nor asked for. It follows from the first two by eliminating \(t\), as well as from \(a\,ds = v\,dv\).</p>
+<div class="box ex"><span class="tag">Worked example · a reversal</span>
+<p>A particle starts at the origin with \(v_0 = 4\) m/s and \(a = -2\) m/s². At \(t = 5\) s the velocity is \(-6\) m/s and the position is \(-5\) m. It stopped at \(t = 2\) s, at \(s = 4\) m. The path out and back is 13 m.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · stopping from 60 mph</span>
+<p>A car at 60 mph brakes at a steady 20 ft/s². First convert: 60 mph is 88 ft/s. The time equation gives \(t = 88/20 = 4.40\) s to stop. The velocity–position equation, with \(v = 0\), gives \(d = v_0^2/(2a) = 88^2/40 = 194\) ft.</p>
+<p>Check in SI. 88 ft/s is 26.82 m/s, and 20 ft/s² is 6.096 m/s². The distance is \(26.82^2/12.19 = 59.0\) m, which is 194 ft.</p>
+</div>
+<p>When \(a\) depends on \(s\), separate the variables in \(a\,ds = v\,dv\) and integrate. For \(a = ks\), a particle that passes the origin at \(v_0\) has speed \(\sqrt{v_0^2 + ks^2}\).</p>
+<div class="box ex"><span class="tag">Worked example · a pull toward the origin</span>
+<p>Let \(a = -4s\), in m/s² with \(s\) in m. The particle passes the origin at 2 m/s. Integrate \(v\,dv = -4s\,ds\): \(\tfrac12 v^2 - 2 = -2s^2\), so \(v^2 = 4 - 4s^2\). The particle stops where \(v = 0\): at \(s = 1\) m. It then returns, so the motion is an oscillation between \(\pm 1\) m.</p>
+</div>
+<p>A resistance that grows with speed gives the other common law, \(a = -kv\). It slows a particle without ever reversing it.</p>
+<div class="box why"><span class="tag">Why a resistance slows linearly with distance</span>
+<p>Put \(a = -kv\) into \(a\,ds = v\,dv\): \(-kv\,ds = v\,dv\). The speed cancels from both sides, which is the whole trick. What is left is \(dv = -k\,ds\). Integrate from the origin, where the speed is \(v_0\):</p>
+\[
+v = v_0 - ks.
+\]
+<p>The speed falls by the same amount for every metre travelled. It reaches zero at \(s = v_0/k\), and the particle stops there for good.</p>
+<p>In time the story looks different. From \(dv/dt = -kv\), the speed decays as \(v = v_0 e^{-kt}\). It never quite reaches zero, yet the distance it covers adds up to the finite \(v_0/k\). Both statements are true. The distance law is linear; the time law is exponential.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a boat coasting to a stop</span>
+<p>A small boat cuts its motor at 6 m/s. Water resistance gives \(a = -0.5v\), with \(k = 0.5\) s⁻¹. After 4 m it is moving at \(v = 6 - 0.5(4) = 4\) m/s. It stops after \(6/0.5 = 12\) m.</p>
+<p>Check in time. The speed halves when \(e^{-0.5t} = 0.5\), at \(t = \ln 2/0.5 = 1.39\) s. The distance by then is \(\int_0^t 6e^{-0.5\tau}\,d\tau = 12(1 - 0.5) = 6\) m. The distance law agrees: \(v = 6 - 0.5(6) = 3\) m/s, half the start.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using \(v^2 = v_0^2 + 2a\,\Delta s\) when \(a\) depends on \(s\). Take the pull \(a = -4s\) and its value at \(s = 0.5\) m, \(-2\) m/s². Held constant, it gives \(v^2 = 4 - 2 = 2\), so 1.41 m/s. The integral gives \(v^2 = 4 - 4(0.25) = 3\), so 1.73 m/s. The constant-acceleration equations need a constant \(a\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Distance is 13 m. Displacement is \(-5\) m. Reporting the absolute value of the displacement as the distance drops the leg after the stop. Hibbeler §12.2.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>Displacement is the net change in \(s\). Distance adds the lengths of the pieces, including the piece after the velocity changes sign. Use \(a\,ds = v\,dv\) when time is not in the question.</p>
+</div>
+<p>In the Rectilinear lab, the plot shows \(a\), \(v\), and \(s\) against time. Move the probe through the stop and watch the distance and the displacement separate.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The laws here are exact, but real ones are rarely this tidy. Air drag grows as \(v^2\), not \(v\), and a brake's grip fades as it heats. Each still separates: \(v\,dv = a(v)\,ds\) for distance, and \(dt = dv/a(v)\) for time. Only the integrals get harder.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-5-instantaneous-velocity-in-1d/" target="_blank" rel="noopener">1.5 Instantaneous Velocity in 1D</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-2-acceleration-in-1d/" target="_blank" rel="noopener">2.2 Acceleration in 1D</a>.</p>
+</section>
+<section class="topic" id="s3">
+<h2><span class="n">03</span>Erratic graphs</h2>
+<p class="lead-in">The constant-acceleration formulas need a formula for the motion. Often you get a graph or a data log instead. Slopes and areas read the same two definitions off a graph, so you can handle an acceleration that changes in steps.</p>
+<p>When the motion comes as a graph rather than a formula, read it with the same two definitions. The slope of an \(s\)–\(t\) graph is \(v\). The slope of a \(v\)–\(t\) graph is \(a\). Areas run the other way.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Integrate \(a = dv/dt\) over an interval: \(\Delta v = \int a\,dt\), the area under the \(a\)–\(t\) graph. Integrate \(v = ds/dt\): \(\Delta s = \int v\,dt\), the area under the \(v\)–\(t\) graph. On a step where \(a\) is constant, \(v\) is linear. Its area is the width times the average of the end velocities. That trapezoid is exact, not an estimate.</p>
+</div>
+<p>An \(a\)–\(t\) graph made of steps has a constant acceleration on each step. The area of a step is that step's change in velocity. Then step the position forward with the average velocity on the interval.</p>
+<div class="box ex"><span class="tag">Worked example · three steps</span>
+<p>Start from rest. Accelerate at 2 m/s² for 3 s, then at \(-1\) m/s² for 2 s, then at 0 for 1 s.</p>
+<p>The first area is \(2 \times 3 = 6\) m/s, so \(v = 6\) m/s and \(s = 9\) m. The next area is \(-2\) m/s, so \(v = 4\) m/s and \(s = 19\) m. The last step holds \(v\) and adds 4 m. The velocity ends at 4 m/s, the position at 23 m.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Stepping the position with the speed at the end of the step. The first step then gives \(6 \times 3 = 18\) m, not 9 m. The speed rose from 0 to 6 m/s through the step, so its average, 3 m/s, is the one that multiplies the time.</p>
+</div>
+<p>A graph need not be steps. If \(a\) is linear in time, \(v\) is a parabola and \(s\) a cubic. Integrate term by term.</p>
+<div class="box ex"><span class="tag">Worked example · a ramp in acceleration</span>
+<p>Let \(a = 1 + 0.5t\) m/s², with \(v_0 = 2\) m/s and \(s_0 = 0\). Then \(v = 2 + t + 0.25t^2\) and \(s = 2t + 0.5t^2 + t^3/12\). At \(t = 2\) s: \(a = 2\) m/s², \(v = 5\) m/s, and \(s = 4 + 2 + 0.667 = 6.67\) m.</p>
+</div>
+<p>A \(v\)–\(s\) graph gives acceleration through \(a = v\,dv/ds\): the height times the slope. On \(v = 2s + 1\), at \(s = 1\) m, \(v = 3\) m/s and \(dv/ds = 2\) s⁻¹. So \(a = 6\) m/s².</p>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The slope of a \(v\)–\(s\) graph is not the acceleration. On \(v = 2s + 1\) the slope is 2 everywhere, but the acceleration is \(v\) times it, which grows with \(v\). It is 6 m/s² at \(s = 1\) m and 10 m/s² at \(s = 2\) m. Hibbeler §12.3.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>Slopes give the next derivative down the chain. Areas give the change one step up. On a \(v\)–\(s\) graph, multiply the slope by the height.</p>
+</div>
+<p>A graph also answers questions without a number. Read its shape first.</p>
+<ul>
+<li>A straight \(v\)–\(t\) line has a constant slope. The acceleration is constant, and the \(s\)–\(t\) graph is a parabola.</li>
+<li>Where the \(v\)–\(t\) graph crosses zero, the particle stops and turns. The \(s\)–\(t\) graph is flat there: a peak or a trough.</li>
+<li>The \(s\)–\(t\) graph bends upward where \(a &gt; 0\) and downward where \(a &lt; 0\). Its bend says nothing about which way the particle moves.</li>
+<li>A jump in the \(a\)–\(t\) graph is a corner in the \(v\)–\(t\) graph. The \(s\)–\(t\) graph stays smooth.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · a ball thrown up</span>
+<p>A ball leaves the hand at 12 m/s, straight up. Its \(v\)–\(t\) graph is a straight line from 12 m/s, falling at 9.81 m/s². It crosses zero at \(t = 12/9.81 = 1.22\) s. That is the top. The area of the triangle above the axis is \(\tfrac12(1.22)(12) = 7.34\) m, the height climbed. The same height from \(v^2 = v_0^2 - 2gh\) is \(144/19.62 = 7.34\) m.</p>
+<p>The \(s\)–\(t\) graph is a parabola that bends downward the whole time: going up, at the top, and coming down. The acceleration never changes sign.</p>
+</div>
+<p>In the Rectilinear lab, the Two constant accelerations scenario is a two-step graph. The Ramp scenario is the linear acceleration above. A fourth-order Runge–Kutta step gives the same \(s\) and \(v\) as the integrals.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>A step graph leaves out the rounding between corners. Real acceleration cannot jump: a jump would need an infinite rate of change of force. The area rule still holds for a smooth graph. Integrate \(a\) over the interval, then step \(s\) with the area under \(v\).</p>
+</div>
+<p class="bridge">Everything so far moved along a line. A particle in a plane has an acceleration that need not point along its path, and Part II measures it in the path’s own axes.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-4-integration/" target="_blank" rel="noopener">2.4 Integration</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-3-worked-example-acceleration-from-position/" target="_blank" rel="noopener">2.3 Worked Example - Acceleration from Position</a>.</p>
+</section>
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Motion in a plane</h2>
+  <p>Part II gives three sets of axes for a plane: fixed x and y, axes that follow the path, and axes that turn with a line from a fixed point. Each one makes a different kind of problem short, and choosing well is most of the work. The last section lets one moving body watch another.</p>
+</div>
+
+<section class="topic" id="s4">
+<h2><span class="n">04</span>Projectile motion</h2>
+<p class="lead-in">Now the motion leaves the line. A projectile is the first plane case, and it splits into two straight-line problems, one per axis. With it you can find a range, a height or a launch angle.</p>
+<p>Horizontal velocity stays constant when the only acceleration is gravity. Vertical velocity changes at \(g = 9.81\) m/s². Resolve the launch velocity, then treat the two axes separately.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>The acceleration vector is \((0, -g)\). Each component is a constant-acceleration problem from section 2. Horizontally \(a_x = 0\), so \(x = v_0\cos\theta\,t\). Vertically \(y = v_0\sin\theta\,t - \tfrac12 g t^2\). Eliminate \(t\) between them:</p>
+\[
+y = x\tan\theta - \frac{g\,x^2}{2v_0^2\cos^2\theta}.
+\]
+<p>The path is a parabola. On level ground it returns to \(y = 0\) at \(x = v_0^2\sin 2\theta / g\). That range is largest at \(\theta = 45^\circ\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · level ground</span>
+<p>Launch at 20 m/s, 30° above the horizontal, from level ground. The range is 35.3 m. The maximum height is 5.10 m. The time of flight is 2.04 s.</p>
+</div>
+<div class="box why"><span class="tag">Why</span>
+<p>\(v_x = 17.32\) m/s and \(v_y = 10.00\) m/s. The vertical velocity is zero at the top, so the height is \(v_y^2 / (2g)\). Flight time is \(2v_y / g\). Range is \(v_x\) times that time. The range formula agrees: \(400\sin 60^\circ / 9.81 = 35.3\) m.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · off a cliff</span>
+<p>A ball leaves a 20 m cliff horizontally at 15 m/s. Vertically it starts from rest, so \(20 = \tfrac12(9.81)t^2\) gives \(t = 2.02\) s. In that time it travels \(15 \times 2.02 = 30.3\) m out. At impact its vertical speed is \(9.81 \times 2.02 = 19.8\) m/s. Its speed is \(\sqrt{15^2 + 19.8^2} = 24.8\) m/s.</p>
+<p>Check with energy: \(v^2 = 15^2 + 2(9.81)(20) = 617\), so \(v = 24.8\) m/s. The two routes agree.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a punt in feet</span>
+<p>A ball is kicked at 80 ft/s, 50° above level ground. In US units \(g = 32.2\) ft/s². The components are \(v_x = 51.4\) ft/s and \(v_y = 61.3\) ft/s. The flight time is \(2v_y/g = 3.81\) s, the range \(51.4 \times 3.81 = 196\) ft, and the peak \(v_y^2/(2g) = 58.3\) ft.</p>
+<p>Check in SI. 80 ft/s is 24.38 m/s, and \(24.38^2\sin 100^\circ/9.81 = 59.7\) m, which is 196 ft.</p>
+</div>
+<p>At the top of the flight, the vertical velocity is zero. Nothing else is. The horizontal velocity is still \(v_0\cos\theta\), so the speed is at its least but not zero. The acceleration is still \(g\), straight down.</p>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>"At the top the ball stops, so its acceleration is zero." Both halves are wrong. In the level-ground example the ball still moves at 17.3 m/s at the top. Its acceleration is 9.81 m/s² downward, as it is everywhere else on the path. If \(a\) were zero at the top, the ball would keep its velocity and never come down.</p>
+</div>
+<p>The top of the arc is also a curve, so section 5 applies to it. There the velocity is horizontal and \(g\) is perpendicular to it. All of \(g\) is normal acceleration, so \(g = v_x^2/\rho\).</p>
+<div class="box ex"><span class="tag">Worked example · the bend at the top</span>
+<p>For the 20 m/s, 30° launch, \(v_x = 17.32\) m/s. At the top, \(\rho = v_x^2/g = 300/9.81 = 30.6\) m. At the launch point the speed is 20 m/s, and the normal part of \(g\) is \(g\cos 30^\circ = 8.50\) m/s². There \(\rho = 400/8.50 = 47.1\) m. The path is most sharply curved at its top.</p>
+<p>Check from the parabola. With \(y = x\tan\theta - g x^2/(2v_0^2\cos^2\theta)\), \(|y''| = g/(v_0^2\cos^2\theta) = 9.81/300 = 0.0327\) m⁻¹. At the top \(y' = 0\), so \(\rho = 1/0.0327 = 30.6\) m. The two routes agree.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The 45° rule and the range formula assume the landing height equals the launch height. From the cliff, a 45° launch is not the longest throw, and \(v_0^2\sin 2\theta/g\) does not apply. Solve the vertical equation for the actual landing height. Hibbeler §12.6.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>Two independent problems share one clock. Horizontal: constant velocity. Vertical: constant acceleration \(-g\). Solve for \(t\) in the axis that has enough information, then use it in the other.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>This projectile leaves out drag and wind. With drag, the horizontal acceleration is not zero, and the two axes no longer separate: drag on each axis depends on the total speed. It also leaves out the variation of \(g\) with height and the curvature of the ground. Over a few hundred metres neither matters.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/3-4-projectile-motion/" target="_blank" rel="noopener">3.4 Projectile Motion</a>.</p>
+</section>
+<section class="topic" id="s5">
+<h2><span class="n">05</span>Normal and tangential components</h2>
+<p class="lead-in">Fixed axes make a projectile easy, but they hide what a curve does to a moving body. Axes that ride along the path split the acceleration into a part that changes the speed and a part that turns it. That split is what a driver feels on a curve, and Unit 2 needs it for a banked road.</p>
+<p>The tangential piece \(a_t\) changes the speed. The normal piece \(a_n = v^2 / \rho\) turns the velocity. They are perpendicular. The magnitude is the root of the sum of the squares.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Write the velocity as speed times direction: \(\vec{v} = v\,\hat{u}_t\). Differentiate with the product rule: \(\vec{a} = \dot{v}\,\hat{u}_t + v\,\dot{\hat{u}}_t\).</p>
+<p>The unit tangent keeps length 1, so its rate of change is perpendicular to it, along \(\hat{u}_n\). It turns at the rate the path turns: \(d\theta/dt = (d\theta/ds)(ds/dt) = v/\rho\). So \(\dot{\hat{u}}_t = (v/\rho)\,\hat{u}_n\), and the second term is \((v^2/\rho)\,\hat{u}_n\).</p>
+</div>
+\[
+\vec{a} = \dot{v}\,\hat{u}_t + \frac{v^2}{\rho}\,\hat{u}_n, \qquad |\vec{a}| = \sqrt{a_t^2 + a_n^2}.
+\]
+<p>For a graph \(y = f(x)\), the radius of curvature is</p>
+\[
+\rho = \frac{(1 + y'^2)^{3/2}}{|y''|}.
+\]
+<p>The unit normal points toward the concave side. A positive \(y''\) points it upward. On a circle, \(\rho\) is the radius. On a straight line, \(y'' = 0\) and \(\rho\) is infinite, so \(a_n = 0\).</p>
+<div class="box ex"><span class="tag">Worked example · a parabola</span>
+<p>The path is \(y = \tfrac{1}{2} x^2\). At \(x = 2\) m the speed is 3 m/s and \(a_t = 0\). Then \(y' = 2\) and \(y'' = 1\), so \(\rho = 11.18\) m. The normal acceleration is 0.805 m/s². That is also \(|a|\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · speeding up through a bend</span>
+<p>The path is \(y = 0.4x^2\). At \(x = 1.2\) m, \(y' = 0.96\) and \(y'' = 0.8\), so \(\rho = 1.9216^{3/2}/0.8 = 3.33\) m. The speed is 4 m/s and rising at 1.5 m/s². Then \(a_n = 16/3.33 = 4.81\) m/s², and \(|a| = \sqrt{1.5^2 + 4.81^2} = 5.03\) m/s².</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · braking in a curve</span>
+<p>A car on a 100 m radius curve travels at 25 m/s and brakes at 2 m/s². The normal part is \(25^2/100 = 6.25\) m/s², toward the centre. The tangential part is 2 m/s², backward. The total is \(\sqrt{6.25^2 + 2^2} = 6.56\) m/s². The tyres must supply all of it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a wavy track</span>
+<p>The path is \(y = 0.5\sin x\), in metres. At \(x = 1\) m, \(y' = 0.5\cos 1 = 0.270\) and \(y'' = -0.5\sin 1 = -0.421\) m⁻¹. Then \(\rho = (1.0730)^{3/2}/0.421 = 2.64\) m. The second derivative is negative, so the track is concave down there and the normal points down and toward the inside of the crest.</p>
+<p>At 3 m/s with \(a_t = 2\) m/s², \(a_n = 9/2.64 = 3.41\) m/s² and \(|a| = \sqrt{2^2 + 3.41^2} = 3.95\) m/s². At the crest, \(x = \pi/2\), the slope is zero and \(\rho = 1/0.5 = 2\) m. The level-path shortcut \(\rho = 1/|y''|\) holds only there.</p>
+</div>
+<p>Which way does the acceleration point? Sketch the two pieces and add them.</p>
+<ul>
+<li>At constant speed, \(a_t = 0\). The acceleration points straight into the concave side of the path, toward the centre of curvature.</li>
+<li>Speeding up through a bend, \(a_t\) points forward. The acceleration leans ahead of the normal.</li>
+<li>Braking through a bend, \(a_t\) points backward. The acceleration leans behind the normal.</li>
+<li>On a straight path, \(a_n = 0\). The acceleration lies along the path, forward or back.</li>
+</ul>
+<p>The angle between the acceleration and the normal is \(\arctan(a_t/a_n)\). For the braking car above, that is \(\arctan(2/6.25) = 17.7^\circ\) behind the line to the centre.</p>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Acceleration is not tangent to the path. In the parabola example \(a_t = 0\), and \(a_n = 0.805\) m/s². A student who reports \(a = a_t\) misses the turn. Hibbeler §12.7.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Taking \(\rho = 1/|y''|\) where the path is not level. On the parabola at \(x = 2\) m that gives 1 m, not 11.18 m, and \(a_n = 9\) m/s² instead of 0.805 m/s². The slope there is 2, and \((1 + y'^2)^{3/2} = 11.18\) is the whole difference.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>\(a_t\) changes speed. \(a_n\) changes direction. Either one can be zero while the other is not.</p>
+</div>
+<p>In the Path lab, the gold arrow is \(a_t\) and the normal arrow points to the concave side. A numerical second derivative gives the same \(\rho\) as the formula.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-1-circular-motion-2013-acceleration/" target="_blank" rel="noopener">10.1 Circular Motion - Acceleration</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/9-2-uniform-circular-motion-direction-of-the-acceleration/" target="_blank" rel="noopener">9.2 Uniform Circular Motion - Direction of the Acceleration</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/velocity-acceleration-and-rotational-motion/" target="_blank" rel="noopener">Lecture 2, Velocity, Acceleration, and Rotational Motion</a>.</p>
+</section>
+<section class="topic" id="s6">
+<h2><span class="n">06</span>Polar coordinates</h2>
+<p class="lead-in">Fixed axes and path axes both struggle with a turning arm, because its distance and angle change together. Polar axes match that motion. Unit 2 uses them to find the force an arm must apply.</p>
+<p>Some motions are easiest to describe by a distance \(r\) from a fixed point and an angle \(\theta\): a collar on a turning arm, a cam follower, a target seen by a radar. The unit vectors \(\hat{u}_r\) and \(\hat{u}_\theta\) then turn with the line. That turning adds two terms to the acceleration that \(\ddot r\) and \(\ddot\theta\) alone miss.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Write \(\hat{u}_r = (\cos\theta, \sin\theta)\) and \(\hat{u}_\theta = (-\sin\theta, \cos\theta)\). Differentiate each in time: \(\dot{\hat{u}}_r = \dot\theta\,\hat{u}_\theta\) and \(\dot{\hat{u}}_\theta = -\dot\theta\,\hat{u}_r\).</p>
+<p>The position is \(\vec r = r\,\hat{u}_r\). One derivative, by the product rule, gives \(\vec v = \dot r\,\hat{u}_r + r\dot\theta\,\hat{u}_\theta\).</p>
+<p>Differentiate again. \(\dot r\,\hat{u}_r\) gives \(\ddot r\,\hat{u}_r + \dot r\dot\theta\,\hat{u}_\theta\). \(r\dot\theta\,\hat{u}_\theta\) gives \(\dot r\dot\theta\,\hat{u}_\theta + r\ddot\theta\,\hat{u}_\theta - r\dot\theta^2\,\hat{u}_r\). Collect the terms along each unit vector.</p>
+</div>
+\[
+\begin{aligned}
+v_r &= \dot r, & v_\theta &= r\dot\theta,\\
+a_r &= \ddot r - r\dot\theta^2, & a_\theta &= r\ddot\theta + 2\dot r\dot\theta.
+\end{aligned}
+\]
+<p>\(-r\dot\theta^2\) is the inward pull any point turning at \(\dot\theta\) needs; on a circle it is \(v^2/r\), the normal acceleration of section 5. \(2\dot r\dot\theta\) appears only when the point slides along a turning line. Half of it comes from \(\hat{u}_r\) turning while \(\dot r\) points along it. The other half comes from \(r\dot\theta\) growing because \(r\) grows.</p>
+<div class="box ex"><span class="tag">Worked example · a collar on a turning arm</span>
+<p>An arm turns at a steady 2 rad/s. A collar on it is 0.55 m from the pivot and slides outward at a steady 0.3 m/s. Then \(v_r = 0.3\) m/s and \(v_\theta = 1.1\) m/s, a speed of 1.14 m/s.</p>
+<p>Nothing changes at a steady rate, yet \(a_r = 0 - 0.55(2)^2 = -2.2\) m/s², toward the pivot, and \(a_\theta = 0 + 2(0.3)(2) = 1.2\) m/s², ahead. The arm must push the collar sideways with \(m\) times 1.2 m/s².</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · laws in time</span>
+<p>A collar moves along a slotted arm with \(r = 0.5t^2\) m while the arm turns as \(\theta = 0.5t^2\) rad. At \(t = 2\) s: \(r = 2\) m, \(\dot r = 2\) m/s, \(\ddot r = 1\) m/s², \(\dot\theta = 2\) rad/s, \(\ddot\theta = 1\) rad/s².</p>
+<p>So \(v = \sqrt{2^2 + 4^2} = 4.47\) m/s. \(a_r = 1 - 2(2)^2 = -7\) m/s² and \(a_\theta = 2(1) + 2(2)(2) = 10\) m/s², so \(|a| = 12.2\) m/s².</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a cam follower</span>
+<p>A follower rides a cam with \(r = 0.3 + 0.08\cos\theta\) m while the cam turns at 3 rad/s. At \(\theta = 0.9\) rad, \(r = 0.350\) m, \(\dot r = -0.08(3)\sin 0.9 = -0.188\) m/s and \(\ddot r = -0.08(9)\cos 0.9 = -0.448\) m/s².</p>
+<p>The radial acceleration is \(a_r = -0.448 - 0.350(9) = -3.60\) m/s², eight times \(\ddot r\). The steady turn gives \(\ddot\theta = 0\), so \(a_\theta = 2(-0.188)(3) = -1.13\) m/s².</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a radar gun</span>
+<p>A radar gun stands 10 m from a straight road. A car approaches at a steady 20 m/s. When the line of sight makes 30° with the road, the range is \(r = 10/\sin 30^\circ = 20\) m.</p>
+<p>Along the line of sight the car's velocity has \(20\cos 30^\circ = 17.3\) m/s, so the gun reads \(\dot r = -17.3\) m/s: 13% low, the cosine error. Across it, \(r\dot\theta = 20\sin 30^\circ = 10\) m/s, so \(\dot\theta = 0.5\) rad/s. The car does not accelerate, so \(a_r = 0\) gives \(\ddot r = r\dot\theta^2 = 5\) m/s².</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the closest point</span>
+<p>A car drives at a steady 25 m/s along a road 40 m from a radar. At the closest point \(\dot r = 0\) and \(\dot\theta = 25/40 = 0.625\) rad/s. There \(\ddot r = r\dot\theta^2 = 40(0.625)^2 = 15.6\) m/s², the largest of the pass, while the car's acceleration is zero.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a circle in polar</span>
+<p>Clamp the collar 0.8 m from the pivot and turn the arm at 3 rad/s. Then \(\dot r = 0\), \(v = 2.4\) m/s and \(a_r = -0.8(3)^2 = -7.2\) m/s². That is \(v^2/\rho = 5.76/0.8\): on a circle, polar and normal–tangential components are the same thing.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Taking \(\ddot r\) for the radial acceleration. In the radar example \(\ddot r = 5\) m/s² while the car does not accelerate at all. The turning term \(r\dot\theta^2\) cancels it. Hibbeler §12.8.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Writing \(a_\theta = r\ddot\theta + \dot r\dot\theta\). The cross term arrives twice, once from each product-rule step, so it is \(2\dot r\dot\theta\). For the collar on the arm the slip gives 0.6 m/s² instead of 1.2 m/s². Hibbeler §12.8.</p>
+</div>
+<p>In the Polar lab, the dashed gold line is \(\ddot r\) and the purple line is \(a_r\). Play the radar pass: the gold peak is the car's closest point, and the purple line never leaves zero.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-2-angular-acceleration/" target="_blank" rel="noopener">10.2 Angular Acceleration</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-4-review-of-rotational-kinematics/" target="_blank" rel="noopener">10.4 Review of Rotational Kinematics</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/velocity-acceleration-and-rotational-motion/" target="_blank" rel="noopener">Lecture 2, Velocity, Acceleration, and Rotational Motion</a>.</p>
+</section>
+<section class="topic" id="s7">
+<h2><span class="n">07</span>Relative motion, translating axes</h2>
+<p class="lead-in">So far one body moved and the ground watched. Often two bodies move and one watches the other: a pilot in a crosswind, rain seen from a car. Translating axes give the relative motion by subtraction.</p>
+<p>Axes fixed to A, and not rotating, see B by subtraction. The positions are not needed for the relative velocity or the relative acceleration.</p>
+<div class="box why"><span class="tag">Why</span>
+<p>Positions add as vectors: \(\vec{r}_B = \vec{r}_A + \vec{r}_{B/A}\). Differentiate in time. Because the axes on A translate and do not rotate, their unit vectors are constant, and each term differentiates directly. One derivative gives the velocities. A second gives the accelerations.</p>
+</div>
+\[
+\vec{v}_{B/A} = \vec{v}_B - \vec{v}_A, \qquad \vec{a}_{B/A} = \vec{a}_B - \vec{a}_A.
+\]
+<div class="box ex"><span class="tag">Worked example · two velocities</span>
+<p>A moves at \((3, 1)\) m/s. B moves at \((1, 4)\) m/s. Then \(\vec{v}_{B/A} = (-2, 3)\) m/s. The relative speed is 3.61 m/s. That direction is neither velocity.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · crossing a river</span>
+<p>A boat moves at 3 m/s relative to the water, pointed straight across. The river flows at 1.5 m/s. The boat's ground velocity is the sum: \((1.5, 3)\) m/s. Its speed over ground is 3.35 m/s, at 26.6° downstream from straight across.</p>
+<p>To land directly opposite, point upstream by \(\varphi\) with \(3\sin\varphi = 1.5\), so \(\varphi = 30^\circ\). The crossing speed drops to \(3\cos 30^\circ = 2.60\) m/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · relative acceleration</span>
+<p>At a junction, car A speeds up eastward at 2 m/s² while car B speeds up northward at 1 m/s². Seen from A, B accelerates at \(\vec{a}_{B/A} = (0, 1) - (2, 0) = (-2, 1)\) m/s². Its size is 2.24 m/s². An observer in A sees B pull away north-westward, although B never moves west.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · rain on a windscreen</span>
+<p>Rain falls straight down at 8 m/s. A car drives east at 20 m/s. Relative to the car, the rain moves at \(\vec{v}_{r/c} = (0, -8) - (20, 0) = (-20, -8)\) m/s. Its speed is 21.5 m/s. It streaks backward at \(\arctan(8/20) = 21.8^\circ\) below the horizontal, although on the ground it falls straight down.</p>
+<p>The driver sees the rain come almost head-on. A passenger standing still sees it fall vertically. Both are right: each measures the rain against their own axes.</p>
+</div>
+<p>Relative motion is a choice of observer, not a different physics. Pick the frame in which the question is simplest. To find when two ships come closest, work in one ship's frame: the other moves in a straight line at the relative velocity, and the closest point is the foot of a perpendicular. To find where a dropped package lands, work on the ground: it leaves the plane with the plane's velocity and falls as a projectile.</p>
+<div class="box ex"><span class="tag">Worked example · closest approach</span>
+<p>Ship B starts 10 km east of ship A. Relative to A, B moves at \((-6, 8)\) km/h, a relative speed of 10 km/h. In A's frame B travels a straight line. The time of closest approach is \(-(\vec{r}\cdot\vec{v})/v^2 = 60/100 = 0.6\) h. Then B sits at \((10 - 3.6,\ 4.8) = (6.4, 4.8)\) km from A, a distance of 8.0 km.</p>
+<p>Check with the perpendicular: the distance from A to the line is \(|r_x v_y - r_y v_x|/v = 80/10 = 8.0\) km. The two routes agree.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Subtracting speeds instead of vectors. In the first example, \(|\vec{v}_B| - |\vec{v}_A| = 4.12 - 3.16 = 0.96\) m/s. The relative speed is 3.61 m/s. Speeds subtract only when the velocities are parallel. Hibbeler §12.10.</p>
+</div>
+<p>In the Relative lab, drag either velocity. The relative arrow is drawn from A, and its components are the differences.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>These axes translate with A and do not rotate. A rotating frame adds a centripetal term and a Coriolis term, the same two that section 6 found for a turning radial line. Unit 5 builds them for rotating axes. The model also treats A and B as points with no size.</p>
+</div>
+<p class="bridge">Part III returns to a straight line. A train between stations needs only the graphs of Part I, with a run under power and a braking run.</p>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/4-3-reference-frames/" target="_blank" rel="noopener">4.3 Reference Frames</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/18-1-relative-velocity/" target="_blank" rel="noopener">18.1 Relative Velocity</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/newton2019s-laws-vectors-and-reference-frames/" target="_blank" rel="noopener">Lecture 1, Newton's Laws, Vectors, and Reference Frames</a>.</p>
+</section>
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>An application</h2>
+  <p>The payoff is a timetable. From a train's top acceleration, its braking rate and the distance between stops, you can find the shortest trip time and the top speed it needs.</p>
+</div>
+
+<section class="topic" id="s8">
+<h2><span class="n">08</span>Application: a train between stations</h2>
+<p class="lead-in">This section turns Part I into a planning tool. Given a train's limits and the distance between stops, you can find the fastest run and check whether it reaches line speed.</p>
+<p>A train leaving a station does the same thing in every city. It accelerates away from the platform, perhaps cruises, then brakes to a stop at the next one. The whole trip is rectilinear motion in pieces, each piece with a constant acceleration. Nothing beyond this unit is needed to find how far apart the stations are.</p>
+<p>While it accelerates, the acceleration is the tractive force over the mass, less the pull of any grade: \(a = F/m - g\sin\theta\) on a slope, and \(a = F/m\) on the flat. While it brakes, the acceleration is the braking rate, pointing backward. Between the two pieces the speed peaks.</p>
+<div class="box why"><span class="tag">Why the distance splits into two pieces</span>
+<p>From rest, with constant \(a_1\) for \(t_1\) seconds, section 2 gives the state at the top speed:</p>
+\[
+v_{top} = a_1\,t_1, \qquad s_1 = \tfrac12 a_1\,t_1^2.
+\]
+<p>Then the train brakes with \(a = -a_2\) until its speed is zero. Time is not needed, so use \(v^2 = v_0^2 + 2a\,\Delta s\) with \(v = 0\):</p>
+\[
+\Delta s_{\text{brake}} = \frac{v_{top}^2}{2a_2}.
+\]
+<p>The distance between the stations is the sum, \(s_1 + v_{top}^2/2a_2\). The trip takes \(t_1 + v_{top}/a_2\).</p>
+<p>Section 3 gives the same number another way. The \(v\)–\(t\) graph is a triangle: a line rising to \(v_{top}\), then a line falling at slope \(-a_2\) to zero. Its area is \(\tfrac12 v_{top}(t_1 + v_{top}/a_2)\), which expands to the same sum. A cruise in the middle turns the triangle into a trapezoid. The area is still the distance.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a metro train</span>
+<p>A metro train accelerates at 1.10 m/s² for 20 s. Its top speed is \(1.10 \times 20 = 22\) m/s, about 79 km/h, and it covers \(\tfrac12(1.10)(20)^2 = 220\) m getting there.</p>
+<p>Braking at 0.80 m/s², it needs \(22/0.80 = 27.5\) s and \(22^2/(2 \times 0.80) = 302.5\) m to stop. The stations are 522.5 m apart, and the trip takes 47.5 s. There is no cruise: the train brakes the moment it reaches top speed.</p>
+<p>The area of the \(v\)–\(t\) triangle checks it: \(\tfrac12(47.5)(22) = 522.5\) m.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · tractive force on a grade</span>
+<p>A freight train's motors give 400 kN of tractive force, and the train masses 2,500 t. On the flat the acceleration is \(400{,}000/2{,}500{,}000 = 0.16\) m/s².</p>
+<p>On a 1% grade the slope takes \(g \sin\theta \approx 9.81 \times 0.01 = 0.098\) m/s² of that, leaving a net 0.0619 m/s². Reaching 18 m/s takes \(18/0.0619 = 291\) s and 2,617 m. On the flat it would take 112.5 s. Leaving out the grade underestimates the time by about 60%.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the same speed, a gentler start</span>
+<p>The same top speed can come from a gentler start: 0.55 m/s² for 40 s also reaches 22 m/s. But it reaches it farther along, at \(\tfrac12(0.55)(40)^2 = 440\) m.</p>
+<p>The braking adds the same 302.5 m, so the stations sit 742.5 m apart instead of 522.5 m. Same top speed, same brakes: the gentle start spends its extra distance getting up to speed. Between closely spaced stations, most of the trip is spent speeding up and slowing down.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a short yard hop</span>
+<p>A yard locomotive shuffles a wagon between two sidings: 0.50 m/s² for 10 s. It reaches 5 m/s at 25 m, then brakes at 0.50 m/s² and stops after another 25 m. The whole move takes 20 s and covers 50 m.</p>
+<p>The \(v\)–\(t\) graph is a small triangle: \(\tfrac12(20)(5) = 50\) m. Short moves never reach a cruise, however strong the locomotive.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Two slips come up often. The first is stopping at the top speed: 220 m for the metro train, when the stations are 522.5 m apart. The braking piece is longer than the accelerating piece. The second is reading an acceleration as net when it is not: a tractive \(F/m\) on a grade still has gravity taking its share along the slope. Read whether the acceleration given is the motor's alone or the net one. Hibbeler §12.2–12.3.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>Split the trip where the acceleration changes. The braking distance depends only on the top speed and the braking rate: \(v_{top}^2/2a_2\). The area under \(v\)–\(t\) is the distance.</p>
+</div>
+<p>In the Train lab, build the trip as two pieces: the run out of the station, then the braking. The shaded triangle under \(v\)–\(t\) is the distance between the stations, and the track view shows where the braking starts.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Constant acceleration is the big simplification. Real drivers and control systems limit jerk, the rate of change of acceleration, so passengers are not thrown about: each piece really ramps in and out. Tractive effort also falls as the speed rises, and rolling and air resistance grow. A grade stretches the accelerating piece and squeezes the braking piece. The area rule still holds for any acceleration curve: the distance is the area under \(v\)–\(t\), whatever its shape.</p>
+</div>
+<p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-4-integration/" target="_blank" rel="noopener">2.4 Integration</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-7-worked-example-derivatives-in-kinematics/" target="_blank" rel="noopener">1.7 Worked Example - Derivatives in Kinematics</a>.</p>
+</section>
+<section class="topic" id="s9">
+<h2><span class="n">09</span>Formula sheet</h2>
+<ul>
+<li>1 ft = 0.3048 m. 1 lbf = 4.4482216152605 N, from 0.45359237 kg times 9.80665 m/s². 1 slug = 14.594 kg.</li>
+<li>Three significant figures. Four when the first significant digit is 1.</li>
+<li>\(v = ds/dt\), \(a = dv/dt\), and \(a\,ds = v\,dv\).</li>
+<li>Constant \(a\): \(v = v_0 + at\), \(s = s_0 + v_0 t + \tfrac{1}{2} at^2\), \(v^2 = v_0^2 + 2a(s - s_0)\).</li>
+<li>Distance is the sum of the lengths. Displacement is the net \(\Delta s\).</li>
+<li>Graphs: \(\Delta v\) is the area under \(a\)–\(t\). \(\Delta s\) is the area under \(v\)–\(t\). On \(v\)–\(s\), \(a = v\,dv/ds\).</li>
+<li>Projectile: \(g = 9.81\) m/s² downward. \(v_x\) is constant. Level-ground range \(v_0^2\sin 2\theta/g\).</li>
+<li>\(a_t = \dot{v}\), \(a_n = v^2/\rho\), \(\rho = (1+y'^2)^{3/2}/|y''|\).</li>
+<li>Polar: \(v_r = \dot r\), \(v_\theta = r\dot\theta\), \(a_r = \ddot r - r\dot\theta^2\), \(a_\theta = r\ddot\theta + 2\dot r\dot\theta\).</li>
+<li>\(\vec{v}_{B/A} = \vec{v}_B - \vec{v}_A\) for translating axes.</li>
+<li>\(a = -kv\): \(v = v_0 - ks\) in distance, \(v = v_0e^{-kt}\) in time.</li>
+<li>Train: \(v_{top} = a_1 t_1\), and the distance between stations \(\tfrac12 a_1 t_1^2 + v_{top}^2/2a_2\).</li>
+</ul>
+<p>Left out of this course: central-force motion (§13.7) and steady flow (§15.8). Dependent motion (§12.9) and polar kinetics (§13.6) are Unit 2, rotating axes (§16.8) Unit 5, and the rocket (§15.9) Unit 3.</p>
+<p>Each line above is the model for this unit. Drag, a flexible part, and a coefficient that changes with speed are left out.</p>
+</section>
+</main>
+<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 12, with units from the Statics volume, §1.3 to §1.5, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view. Every worked answer was recomputed.</footer>
+</body>
+</html>

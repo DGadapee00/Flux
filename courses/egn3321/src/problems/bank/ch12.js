@@ -114,7 +114,6 @@ const ch12 = [
         s.v0 = $.v0;
         s.pieces = [{ t0: 0, t1: $.t, coeff: [$.a, $.j] }];
         s.t = $.t;
-        s.tEnd = $.t;
       },
       read: (c) => ({ s: c.s, v: c.v, a: c.a }),
     },
@@ -231,7 +230,6 @@ const ch12 = [
         s.v0 = $.v0;
         s.pieces = [{ t0: 0, t1: $.t, coeff: [$.a] }];
         s.t = $.t;
-        s.tEnd = $.t;
       },
       read: (c) => ({ s: c.s, v: c.v, dist: c.distance }),
     },
@@ -285,7 +283,7 @@ const ch12 = [
       return { s: end.s, v: end.v };
     },
     sim: {
-      scenario: 'two',
+      scenario: 'cruise',
       setup(s, $) {
         let t = 0;
         s.s0 = 0;
@@ -296,7 +294,6 @@ const ch12 = [
           return piece;
         });
         s.t = t;
-        s.tEnd = t;
       },
       read: (c) => ({ s: c.s, v: c.v }),
     },
@@ -305,10 +302,10 @@ const ch12 = [
 
   problem({
     id: 'u1.12.projectile',
-    title: 'Level-ground projectile',
+    title: 'Launched and landed',
     exam: 'u1',
     ch: '12',
-    lab: null,
+    lab: 'projectile',
     src: 'Hibbeler §12.6',
     topics: ['projectile'],
     vars: {
@@ -362,6 +359,11 @@ const ch12 = [
         t += dt;
         top = Math.max(top, y);
       }
+    },
+    sim: {
+      scenario: 'level',
+      setup(s, $) { Object.assign(s, { v0: $.v0, th: $.theta, h: $.y0 }); },
+      read: (c) => ({ range: c.range, h: c.hMax, t: c.tFlight }),
     },
     cases: [
       kase('Hibbeler §12.6', { v0: 20, theta: 30, h0: 10, ground: 'level' }, {

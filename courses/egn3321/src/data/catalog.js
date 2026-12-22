@@ -13,7 +13,7 @@ export const EXAMS = [
     title: 'Particle kinematics',
     chapters: '1, 12',
     date: 'Ch 12',
-    labs: ['rectilinear', 'path-nt', 'polar', 'relative', 'train'],
+    labs: ['rectilinear', 'projectile', 'path-nt', 'polar', 'relative'],
     coming: [],
   },
   {
@@ -82,11 +82,11 @@ export const EXAMS = [
 ];
 
 export const LAB_META = {
-  rectilinear: { id: 'rectilinear', exam: 'u1', title: 'Rectilinear' },
+  rectilinear: { id: 'rectilinear', exam: 'u1', title: 'Motion graphs' },
+  projectile: { id: 'projectile', exam: 'u1', title: 'Projectile' },
   'path-nt': { id: 'path-nt', exam: 'u1', title: 'Path' },
   polar: { id: 'polar', exam: 'u1', title: 'Polar' },
-  relative: { id: 'relative', exam: 'u1', title: 'Relative' },
-  train: { id: 'train', exam: 'u1', title: 'Train', app: true },
+  relative: { id: 'relative', exam: 'u1', title: 'Relative motion' },
   fma: { id: 'fma', exam: 'u2', title: 'F = ma' },
   pulleys: { id: 'pulleys', exam: 'u2', title: 'Pulleys' },
   drag: { id: 'drag', exam: 'u2', title: 'Drag' },
@@ -117,6 +117,9 @@ export const LAB_META = {
   strike: { id: 'strike', exam: 'u8', title: 'Strike' },
   bat: { id: 'bat', exam: 'u8', title: 'Bat', app: true },
 };
+
+/** Labs that were folded into another. An old link opens the lab that took the idea over. */
+export const MOVED = { train: 'rectilinear' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

@@ -1,45 +1,38 @@
-import { polarComponents, polarNumeric, straightPass } from '@flux/subjects/mechanics/polar.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, chartIn, dot, hidden, label, line, note, sceneIn, seg, split, vec } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, advance, stopped } from './motion.js';
-import { bindSlider, showField, slider } from './widgets.js';
-
 /**
- * Shows that the radial acceleration is not r̈. In polar components a_r = r̈ − rθ̇² and
- * a_θ = rθ̈ + 2ṙθ̇ (Hibbeler §12.8). A collar sliding out at a steady rate along a steadily turning
- * arm has r̈ = 0 and θ̈ = 0, yet it accelerates inward at rθ̇² and sideways at 2ṙθ̇. A car driving
- * straight past a radar at a steady speed has no acceleration at all, yet r̈ and θ̈ are not zero.
+ * Shows motion measured by a distance r and an angle θ from one fixed point. A radar gun reads ṙ, the part of
+ * the velocity along the line of sight, so it reads low for a car that passes at an angle. A collar sliding out
+ * on a turning arm has r̈ = 0 and θ̈ = 0, and still accelerates: in by rθ̇² and sideways by 2ṙθ̇.
  *
- * Recompute: the polar components from r(t), θ(t) in closed form. Check: x = r cos θ and
- * y = r sin θ differentiated numerically and projected on e_r and e_θ (polarNumeric).
+ * compute() has r(t) and θ(t) in closed form. verify() differentiates x = r cos θ and y = r sin θ numerically
+ * and projects the result on the two directions.
  */
-const SCENARIOS = [
-  { id: 'arm', name: 'Collar sliding out along a turning arm', kind: 'arm', r0: 0.4, u: 0.3, ad: 0, w: 2, al: 0, t: 0.5 },
-  { id: 'cam', name: 'Cam follower, r = R₀ + e cos θ', kind: 'cam', R0: 0.3, e: 0.08, w: 3, t: 0.3 },
-  { id: 'radar', name: 'A car driving past a radar', kind: 'radar', d: 40, u: 25, x0: -100, t: 0 },
+import { polarComponents, polarNumeric, straightPass } from '@flux/subjects/mechanics/polar.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { CSS, M, THREE, createStage, fatLine, grip, iron, steel, updateFatLine } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total, watchSpeed } from '../scene/lab.js';
+import { PURPLE, WHITE, createLink, ladder, take } from '../scene/parts.js';
+import { fig } from '../ui/format.js';
+
+const { abs, max, min, round } = Math;
+const N = 260;
+const V = { v: true, a: false };
+const A = { v: false, a: true };
+const scenarios = [
+  { id: 'radar', short: 'Radar gun', name: 'A car driving past a radar gun', kind: 'radar', d: 20, u: 25, x0: -60, t: 0, show: V },
+  { id: 'arm', short: 'Turning arm', name: 'A collar sliding out along a turning arm', kind: 'arm', r0: 0.4, u: 0.3, ad: 0, w: 2, al: 0, t: 0, show: A },
+  { id: 'cam', short: 'Cam', name: 'A cam follower, r = R₀ + e cos θ', kind: 'cam', R0: 0.3, e: 0.08, w: 3, t: 0, show: A },
 ];
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  const { name, id: scId, ...rest } = sc;
-  void name;
-  for (const k of ['r0', 'u', 'ad', 'w', 'al', 'R0', 'e', 'd', 'x0', 'tEnd']) delete state[k];
-  Object.assign(state, stopped(), { scenarioId: scId, ...rest });
-}
-
-/**
- * How long one run lasts. A problem may set `tEnd` to reach its instant; on the arm the run stops
- * before the collar reaches the pivot.
- */
+/** How long one run lasts. On the arm it stops before the collar reaches the pivot. */
 export function runTime(s) {
-  if (s.kind === 'cam') return (2 * Math.PI) / Math.max(0.2, Math.abs(s.w));
-  if (s.kind === 'radar') return s.tEnd ?? (2 * Math.abs(s.x0)) / Math.max(1, Math.abs(s.u));
+  if (s.kind === 'cam') return (2 * Math.PI) / max(0.2, abs(s.w));
+  if (s.kind === 'radar') return s.tEnd ?? (2 * abs(s.x0)) / max(1, abs(s.u));
   const T = s.tEnd ?? 1.6;
   for (let i = 1; i <= 200; i++) {
     const t = (T * i) / 200;
-    // Stop where an inward-moving collar would reach the pivot; one that starts there moves out.
     if (s.r0 + s.u * t + 0.5 * (s.ad || 0) * t * t < 0.05 && s.u + (s.ad || 0) * t < 0) return (T * (i - 1)) / 200 || T / 200;
   }
   return T;
@@ -49,19 +42,13 @@ export function runTime(s) {
 export function motionAt(s, t) {
   if (s.kind === 'cam') {
     const th = s.w * t;
-    return {
-      r: s.R0 + s.e * Math.cos(th),
-      rd: -s.e * s.w * Math.sin(th),
-      rdd: -s.e * s.w * s.w * Math.cos(th),
-      th,
-      thd: s.w,
-      thdd: 0,
-    };
+    return { r: s.R0 + s.e * Math.cos(th), rd: -s.e * s.w * Math.sin(th), rdd: -s.e * s.w * s.w * Math.cos(th), th, thd: s.w, thdd: 0 };
   }
   if (s.kind === 'radar') return straightPass({ d: s.d, u: s.u, x0: s.x0, t });
   const ad = s.ad || 0;
   return { r: s.r0 + s.u * t + 0.5 * ad * t * t, rd: s.u + ad * t, rdd: ad, th: s.w * t + 0.5 * s.al * t * t, thd: s.w + s.al * t, thdd: s.al };
 }
+const tidy = (x) => (abs(x) < 1e-9 ? 0 : x);
 
 export function polarAt(s, t) {
   const m = motionAt(s, t);
@@ -69,267 +56,182 @@ export function polarAt(s, t) {
   return { ...m, ...c, rthd2: m.r * m.thd * m.thd, cor: 2 * m.rd * m.thd, rthdd: m.r * m.thdd };
 }
 
-const tidy = (x) => (Math.abs(x) < 1e-9 ? 0 : x);
-
-export default defineLab({
-  id: 'polar',
-  exam: 'u1',
-  title: 'Polar',
-  app: false,
-  gapLimit: 1e-4,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  hint: 'The radial acceleration is r̈ − rθ̇², not r̈. Press Play, or Space, to run the motion.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('arm', s);
-    return s;
-  },
-  applyScenario: apply,
-  sweep: (state) => ({ key: 't', lo: 0, hi: runTime(state) }),
-  controls() {
-    return `
-      ${slider('po-r0', 'start radius r₀ (m)', 0.4, 0.1, 1, 0.05)}
-      ${slider('po-u', 'sliding rate ṙ (m/s)', 0.3, -0.5, 0.8, 0.05)}
-      ${slider('po-ad', 'collar acceleration r̈ (m/s²)', 0, -1, 1, 0.05)}
-      ${slider('po-w', 'turning rate θ̇ (rad/s)', 2, 0, 6, 0.1)}
-      ${slider('po-al', 'angular acceleration θ̈ (rad/s²)', 0, -2, 2, 0.1)}
-      ${slider('po-R0', 'base radius R₀ (m)', 0.3, 0.15, 0.5, 0.01)}
-      ${slider('po-e', 'eccentricity e (m)', 0.08, 0, 0.14, 0.01)}
-      ${slider('po-d', 'radar to road d (m)', 40, 10, 80, 1)}
-      ${slider('po-v', 'car speed (m/s)', 25, 5, 40, 1)}
-      ${slider('po-t', 'time t (s)', 0.5, 0, 1, 0.01)}
-      <p class="tiny">White is the velocity, purple the acceleration, split into its parts along e_r and e_θ (dashed). Yellow is the origin the angles are measured from.</p>`;
-  },
-  bind(api) {
-    bindSlider('po-r0', (s, v) => { s.r0 = v; }, api);
-    bindSlider('po-u', (s, v) => { s.u = v; }, api);
-    bindSlider('po-ad', (s, v) => { s.ad = v; }, api);
-    bindSlider('po-w', (s, v) => { s.w = v; }, api);
-    bindSlider('po-al', (s, v) => { s.al = v; }, api);
-    bindSlider('po-R0', (s, v) => { s.R0 = v; }, api);
-    bindSlider('po-e', (s, v) => { s.e = v; }, api);
-    bindSlider('po-d', (s, v) => { s.d = v; }, api);
-    bindSlider('po-v', (s, v) => { s.u = v; }, api);
-    bindSlider('po-t', (s, v) => { s.t = v; }, api);
-  },
-  syncControls(state) {
-    const k = state.kind;
-    const shown = { 'po-r0': k === 'arm', 'po-u': k === 'arm', 'po-w': k !== 'radar', 'po-al': k === 'arm', 'po-ad': k === 'arm', 'po-R0': k === 'cam', 'po-e': k === 'cam', 'po-d': k === 'radar', 'po-v': k === 'radar' };
-    for (const [id, on] of Object.entries(shown)) showField(id, on);
-    const set = (id, val, max) => {
-      const el = document.getElementById(id);
-      if (!el || val == null) return;
-      if (max != null) el.max = String(Number(max.toFixed(2)));
-      if (document.activeElement !== el) el.value = String(val);
-    };
-    set('po-r0', state.r0);
-    set('po-u', k === 'arm' ? state.u : null);
-    set('po-w', state.w);
-    set('po-al', state.al);
-    set('po-ad', state.ad);
-    set('po-R0', state.R0);
-    set('po-e', state.e);
-    set('po-d', state.d);
-    set('po-v', k === 'radar' ? state.u : null);
-    set('po-t', Number(Math.min(state.t, runTime(state)).toFixed(2)), runTime(state));
-  },
-  tick(dt, state) {
-    return advance(state, dt, { hi: runTime(state), rate: state.kind === 'radar' ? 2 : 0.5 });
-  },
-  compute(state) {
-    const T = runTime(state);
-    const t = Math.min(Math.max(state.t ?? 0, 0), T);
-    const now = polarAt(state, t);
-    const num = polarNumeric((s) => motionAt(state, s).r, (s) => motionAt(state, s).th, t, state.kind === 'radar' ? 1e-3 : 1e-4);
-    const scaleV = Math.max(1e-3, now.v);
-    const scaleA = Math.max(1e-3, now.a, Math.abs(now.rdd), now.rthd2);
-    const gap = Math.max(
-      Math.abs(num.vr - now.vr) / scaleV,
-      Math.abs(num.vth - now.vth) / scaleV,
-      Math.abs(num.ar - now.ar) / scaleA,
-      Math.abs(num.ath - now.ath) / scaleA,
-    );
-    const n = 160;
-    const series = Array.from({ length: n + 1 }, (_, i) => {
-      const ti = (T * i) / n;
-      const p = polarAt(state, ti);
-      return { t: ti, x: p.r * Math.cos(p.th), y: p.r * Math.sin(p.th), ar: p.ar, rdd: p.rdd };
-    });
-    return {
-      T,
-      t,
-      r: now.r,
-      th: now.th,
-      rd: now.rd,
-      rdd: tidy(now.rdd),
-      thd: now.thd,
-      thdd: tidy(now.thdd),
-      vr: tidy(now.vr),
-      vth: tidy(now.vth),
-      ar: tidy(now.ar),
-      ath: tidy(now.ath),
-      v: now.v,
-      a: tidy(now.a),
-      rthd2: now.rthd2,
-      cor: tidy(now.cor),
-      x: now.r * Math.cos(now.th),
-      y: now.r * Math.sin(now.th),
-      numAr: Math.abs(num.ar) < 1e-6 * scaleA ? 0 : num.ar,
-      numAth: Math.abs(num.ath) < 1e-6 * scaleA ? 0 : num.ath,
-      series,
-      gap,
-    };
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    // While the numbers are hidden the chart, which would give r̈ away, is left out.
-    const veiled = hidden();
-    const [left, right] = veiled ? [B.free, null] : split(B.free, 0.58);
-    const xs = c.series.map((p) => p.x).concat(0);
-    const ys = c.series.map((p) => p.y).concat(0);
-    const pad = 0.12 * Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
-    const S = sceneIn(B, left, { x0: Math.min(...xs) - pad, x1: Math.max(...xs) + pad, y0: Math.min(...ys) - pad, y1: Math.max(...ys) + pad });
-
-    // The path over the whole run, the origin, and the radial line to the particle.
-    line(S, c.series.map((p) => [p.x, p.y]), { color: alpha(C.text, 0.35), width: 1.5 });
-    const er = [Math.cos(c.th), Math.sin(c.th)];
-    const eth = [-Math.sin(c.th), Math.cos(c.th)];
-    const at = [c.x, c.y];
-    if (state.kind === 'arm') {
-      const L = Math.max(...c.series.map((p) => Math.hypot(p.x, p.y))) * 1.08;
-      seg(S, [0, 0], [L * er[0], L * er[1]], { color: C.text, width: 4 });
-      const hw = 0.035 * L;
-      const corner = (a, b) => [c.x + a * er[0] + b * eth[0], c.y + a * er[1] + b * eth[1]];
-      seg(S, corner(-hw, -hw), corner(hw, -hw), { color: C.text, width: 2 });
-      seg(S, corner(hw, -hw), corner(hw, hw), { color: C.text, width: 2 });
-      seg(S, corner(hw, hw), corner(-hw, hw), { color: C.text, width: 2 });
-      seg(S, corner(-hw, hw), corner(-hw, -hw), { color: C.text, width: 2 });
-    } else {
-      seg(S, [0, 0], at, { color: alpha(C.text, 0.5), width: 1.2, dash: [5, 4] });
-    }
-    if (state.kind === 'radar') label(S, 'road', [Math.min(...xs.slice(0, -1)), state.d], { dy: -12, align: 'left', color: C.dim });
-    dot(S, 0, 0, { color: C.yellow, r: 5 });
-    label(S, 'O', [0, 0], { dx: -10, dy: 10, color: C.yellow });
-
-    // Unit vectors, then v and a and the two parts of a.
-    const kU = Math.min(18, 0.1 * (S.box.y1 - S.box.y0)) / S.k;
-    // On a phone the unit vectors would crowd v and a, so they show only where there is room.
-    if (S.box.y1 - S.box.y0 > 200) {
-      vec(S, at, [er[0] * kU, er[1] * kU], S.k, { color: C.dim, width: 1.5, label: 'e_r' });
-      vec(S, at, [eth[0] * kU, eth[1] * kU], S.k, { color: C.dim, width: 1.5, label: 'e_θ' });
-    }
-    const vMax = Math.max(...c.series.map((_, i) => polarAt(state, c.series[i].t).v), 1e-6);
-    const aMax = Math.max(...c.series.map((p) => Math.max(Math.abs(p.ar), Math.abs(p.rdd))), Math.abs(c.ath), c.a, 1e-6);
-    const reach = Math.min(90, 0.24 * Math.min(S.box.x1 - S.box.x0, S.box.y1 - S.box.y0));
-    const kv = reach / vMax;
-    const ka = reach / aMax;
-    vec(S, at, [c.vr * er[0] + c.vth * eth[0], c.vr * er[1] + c.vth * eth[1]], kv, { color: C.text, label: 'v' });
-    vec(S, at, [c.ar * er[0], c.ar * er[1]], ka, { color: C.purple, dash: [5, 4], width: 2 });
-    vec(S, at, [c.ath * eth[0], c.ath * eth[1]], ka, { color: C.purple, dash: [5, 4], width: 2 });
-    vec(S, at, [c.ar * er[0] + c.ath * eth[0], c.ar * er[1] + c.ath * eth[1]], ka, { color: C.purple, label: 'a' });
-    dot(S, c.x, c.y, { color: C.text, r: 4 });
-
-    if (veiled) return;
-    // r̈ against a_r over the run: they part wherever θ̇ is not zero.
-    const vals = c.series.flatMap((p) => [p.ar, p.rdd]);
-    const lo = Math.min(0, ...vals);
-    const hi = Math.max(0, ...vals);
-    const span = hi - lo || 1;
-    const P = chartIn(B, right, { lo: 0, hi: c.T }, { lo: lo - 0.1 * span, hi: hi + 0.15 * span });
-    axes(P, { xLabel: 't (s)', yLabel: 'm/s²' });
-    line(P, c.series.map((p) => [p.t, p.rdd]), { color: C.gold, width: 2, dash: [6, 4] });
-    line(P, c.series.map((p) => [p.t, p.ar]), { color: C.purple, width: 2.5 });
-    note(P, 'r̈', c.series[8].t, c.series[8].rdd, { color: C.gold });
-    note(P, 'a_r = r̈ − rθ̇²', c.series[Math.round(c.series.length * 0.55)].t, c.series[Math.round(c.series.length * 0.55)].ar, { color: C.purple, dy: 14 });
-    dot(P, c.t, c.ar, { color: C.purple, r: 4 });
-    dot(P, c.t, c.rdd, { color: C.gold, r: 4 });
-  },
-  law: () => [String.raw`a_r=\ddot r-r\dot\theta^{2}`, String.raw`a_\theta=r\ddot\theta+2\dot r\dot\theta`],
-  liveRows(state, c) {
-    return [
-      kv('$r$, $\\dot r$, $\\ddot r$', `${fig(c.r)} m, ${fig(c.rd)} m/s, ${fig(c.rdd)} m/s²`),
-      kv('$\\dot\\theta$, $\\ddot\\theta$', `${fig(c.thd)} rad/s, ${fig(c.thdd)} rad/s²`),
-      kv('$v_r = \\dot r$, $v_\\theta = r\\dot\\theta$', `${fig(c.vr)}, ${fig(c.vth)} m/s`),
-      kv('$a_r = \\ddot r - r\\dot\\theta^2$', `${fig(c.ar)} m/s²`),
-      kv('$a_\\theta = r\\ddot\\theta + 2\\dot r\\dot\\theta$', `${fig(c.ath)} m/s²`),
-      kv('$a_r$, $a_\\theta$ from $x(t)$, $y(t)$ numerically', `${fig(tidy(c.numAr))}, ${fig(tidy(c.numAth))} m/s²`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['v_r', `${fig(c.vr)} m/s`],
-      ['v_θ', `${fig(c.vth)} m/s`],
-      ['a_r', `${fig(c.ar)} m/s²`],
-      ['a_θ', `${fig(c.ath)} m/s²`],
-    ]);
-  },
-  coach(state, c) {
-    if (state.kind === 'radar') {
-      return {
-        title: 'No acceleration, yet r̈ is not zero',
-        body: [
-          String.raw`The car drives straight at a steady $${fig(c.v)}$ m/s, so its acceleration is zero. Its distance from the radar still speeds up and slows down: $\ddot r = ${fig(c.rdd)}$ m/s².`,
-          String.raw`In $a_r = \ddot r - r\dot\theta^2$ the two terms cancel: $r\dot\theta^2 = ${fig(c.rthd2)}$ m/s². A radar that reads $\ddot r$ and calls it acceleration is wrong by exactly the turning term.`,
-        ],
-      };
-    }
-    if (state.kind === 'cam') {
-      return {
-        title: 'a_r is not r̈',
-        body: [
-          String.raw`The follower's $\ddot r = ${fig(c.rdd)}$ m/s², but its radial acceleration is $a_r = ${fig(c.ar)}$ m/s². The difference, $r\dot\theta^2 = ${fig(c.rthd2)}$ m/s², is the inward pull any point turning at $\dot\theta$ needs.`,
-          String.raw`The sideways part is all Coriolis-like here: $\ddot\theta = 0$, so $a_\theta = 2\dot r\dot\theta = ${fig(c.ath)}$ m/s².`,
-        ],
-      };
-    }
-    return {
-      title: c.cor >= 0 ? 'Sliding out, it still accelerates sideways' : 'Sliding in, the sideways part reverses',
-      body: [
-        c.rdd === 0
-          ? String.raw`The collar slides at a steady $\dot r = ${fig(c.rd)}$ m/s, so $\ddot r = 0$. The arm turns at $${fig(c.thd)}$ rad/s.`
-          : String.raw`The collar slides at $\dot r = ${fig(c.rd)}$ m/s and speeds up along the arm at $\ddot r = ${fig(c.rdd)}$ m/s². The arm turns at $${fig(c.thd)}$ rad/s.`,
-        String.raw`Its radial acceleration is $a_r = \ddot r - r\dot\theta^2 = ${fig(c.ar)}$ m/s², and $2\dot r\dot\theta = ${fig(c.cor)}$ m/s² of its sideways $a_\theta = ${fig(c.ath)}$ m/s² comes from sliding along a turning arm. The arm must push the collar sideways to give it that.`,
-      ],
-    };
-  },
-  predictions: [
-    {
-      id: 'po-double-w',
-      scenario: 'arm',
-      ask: 'Turn the arm twice as fast, $\\dot\\theta$ from 2 to 4 rad/s, at the same radius and sliding rate.',
-      apply(s) { s.w *= 2; },
-      watch: [
-        { id: 'ar', label: 'the radial acceleration $a_r$', get: (c) => c.ar },
-        { id: 'ath', label: 'the sideways acceleration $a_\\theta$', get: (c) => c.ath },
-      ],
-      mode: 'factor',
-      expect: { ar: 4, ath: 2 },
-      why: 'With $\\ddot r = 0$ and $\\ddot\\theta = 0$, $a_r = -r\\dot\\theta^2$ goes with the square of the rate, and $a_\\theta = 2\\dot r\\dot\\theta$ with the rate itself. At $r$ = 0.55 m, $a_r$ goes from −2.2 to −8.8 m/s², and $a_\\theta$ from 1.2 to 2.4 m/s².',
+function build(ctx) {
+  const stage = createStage(ctx);
+  const win = createWindow(stage, { x: { name: 'x', unit: 'm', at: [-5, 5], n: 7 }, y: { name: 'y', unit: 'm', at: [-2.6, 2.6], n: 4 } });
+  const body = stage.add(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.26, 0.26), steel()));
+  const gun = stage.add(new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.44, 28), iron()));
+  gun.geometry.rotateZ(-Math.PI / 2);
+  const trace = createTrace(stage, N);
+  trace.dot.scale.setScalar(0.01);
+  const arrow = (color, css, rank) => stage.force(color, css, rank);
+  return {
+    stage, win, body, gun, trace,
+    pin: stage.bead(0.1, M.white, false),
+    grips: { body: grip(body, 0.42), gun: grip(gun, 0.45) },
+    arm: stage.add(fatLine([0, 0, 0, 0, 0, 1], { color: M.grey, width: 7 })),
+    r: createLink(stage, { color: M.blue, width: 1.8, opacity: 0.7, answer: false }),
+    road: createLink(stage, { width: 1.4, opacity: 0.35, answer: false }),
+    turn: stage.add(fatLine(new Array(49 * 3).fill(0), { color: M.green, width: 2, opacity: 0.8 }), true),
+    v: arrow(M.white, WHITE, 9), vr: arrow(M.blue, CSS.blue, 8), vth: arrow(M.green, CSS.green, 7),
+    a: arrow(M.purple, PURPLE, 9), rdd: arrow(M.blue, CSS.blue, 6), cen: arrow(M.blue, CSS.blue, 8), rthdd: arrow(M.green, CSS.green, 6), cor: arrow(M.green, CSS.green, 8),
+    tags: {
+      r: stage.tag('', { cls: 'part', color: CSS.blue, rank: 5, answer: true }),
+      th: stage.tag('', { cls: 'part', color: CSS.green, rank: 4, answer: true }),
+      gun: stage.tag('', { cls: 'live', color: CSS.blue, rank: 10, answer: true }),
+      zero: stage.tag('', { cls: 'live', color: PURPLE, rank: 9, answer: true }),
+      hint: stage.tag('', { cls: 'hint', rank: 11 }),
     },
-    {
-      id: 'po-closest',
-      scenario: 'radar',
-      ask: 'Move the clock from the start to $t$ = 4 s, when the car is closest to the radar.',
-      apply(s) { s.t = 4; },
-      watch: [
-        { id: 'a', label: 'the car’s acceleration', get: (c) => Math.round(c.a * 1e9) / 1e9 },
-        { id: 'rdd', label: '$\\ddot r$, how fast the range rate changes', get: (c) => c.rdd },
-      ],
-      mode: 'dir',
-      expect: { a: 'same', rdd: 'bigger' },
-      why: 'The car drives straight at a steady speed, so its acceleration is zero everywhere. $\\ddot r = u^2 d^2/r^3$ peaks where $r$ is least: 625/40 = 15.6 m/s² at the closest point, against 0.80 m/s² at the start. The $r\\dot\\theta^2$ term cancels it exactly.',
+    offered: true, points: [], i: 0,
+  };
+}
+
+const v3 = (x, y, z = 0) => new THREE.Vector3(x, y, z);
+const time = clock({ end: runTime });
+const setPace = (s) => { s.run.speed = watchSpeed(runTime(s), 5, 9); };
+
+export default defineScene({
+  id: 'polar', exam: 'u1', title: 'Polar', hint: 'Drag the car, or the radar gun.', gapLimit: 1e-4, scenarios,
+  scene: {
+    views: { plan: { label: 'From above', flat: true, dir: [0, 0, 1], at: [0, -0.1, 0], w: 5.9, h: 3.7 } },
+    hand: {
+      parts: (h) => [{ grip: h.grips.gun, axis: 'y', gun: true }, { grip: h.grips.body, track: () => ({ points: h.points, i: h.i }) }],
+      down(s, h) { take(s, h); },
+      move(s, h, at, { gun }) {
+        if (gun) s.d = max(2, min(60, round((h.win.inv('y', h.points[0][1]) - h.win.inv('y', at)) * 2) / 2));
+        else s.t = (runTime(s) * at) / (N - 1);
+      },
+      up(s, h) { h.held = false; },
     },
-    {
-      id: 'po-reverse',
-      scenario: 'arm',
-      ask: 'Make the collar slide inward at 0.3 m/s instead of outward. The arm keeps turning the same way.',
-      apply(s) { s.u = -s.u; },
-      watch: [{ id: 'ath', label: 'the sideways acceleration still points the way the arm turns', get: (c) => c.ath > 0, mode: 'bool' }],
-      mode: 'bool',
-      expect: { ath: false },
-      why: '$a_\\theta = 2\\dot r\\dot\\theta$ takes the sign of $\\dot r$. Sliding in, the collar carries more sideways speed than the arm has at its new radius, so the arm must hold it back: $a_\\theta$ = −1.2 m/s², against the turn.',
-    },
+  },
+  sliders: [
+    ['d', 'Distance from the road (m)', [2, 60, 0.5]],
+    ['u', 'Speed of the car (m/s)', (s) => (s.kind === 'radar' ? [5, 40, 0.5] : [-1, 1, 0.05])],
+    ['r0', 'Distance out at the start (m)', [0, 1, 0.05]],
+    ['ur', 'Sliding out at (m/s)', [-0.8, 0.8, 0.05], CSS.blue],
+    ['w', 'Turning at (rad/s)', [-4, 4, 0.1], CSS.green],
+    ['al', 'Spinning up at (rad/s²)', [-4, 4, 0.1], CSS.green],
+    ['e', 'Lift of the cam, e (m)', [0, 0.25, 0.01], CSS.blue],
   ],
+  get: (s, key) => (key === 'ur' ? s.u ?? 0 : s[key] ?? 0),
+  set(s, key, v) { s[key === 'ur' ? 'u' : key] = v; setPace(s); s.t = min(s.t, runTime(s)); },
+  hidden: (s, key) => !{ radar: ['d', 'u'], arm: ['r0', 'ur', 'w', 'al'], cam: ['w', 'e'] }[s.kind].includes(key),
+  switches: [['v', 'Velocity'], ['a', 'Acceleration']],
+  note: 'Drag the body along its path. Drag the radar gun nearer the road or further back.',
+  ...time,
+  pace: setPace,
+  sweep: (s) => ({ key: 't', lo: 0, hi: runTime(s) }),
+  compute(s) {
+    const t = min(max(s.t, 0), runTime(s));
+    const q = polarAt(s, t);
+    return { t, r: q.r, th: q.th, rd: tidy(q.rd), thd: q.thd, rdd: tidy(q.rdd), thdd: tidy(q.thdd), vr: tidy(q.vr), vth: q.vth, v: q.v, ar: tidy(q.ar), ath: tidy(q.ath), a: tidy(q.a), rthd2: q.rthd2, cor: tidy(q.cor), rthdd: tidy(q.rthdd) };
+  },
+  verify(s, c) {
+    const n = polarNumeric((t) => motionAt(s, t).r, (t) => motionAt(s, t).th, c.t);
+    const [V0, A0] = [max(1, c.v), max(1, c.a, c.rthd2, abs(c.rdd))];
+    return max(abs(n.vr - c.vr) / V0, abs(n.vth - c.vth) / V0, abs(n.ar - c.ar) / A0, abs(n.ath - c.ath) / A0);
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, win, tags } = h;
+    const T = runTime(s);
+    const radar = s.kind === 'radar';
+    const run = Array.from({ length: N }, (_, i) => polarAt(s, (T * i) / (N - 1)));
+    const place = (q) => [q.r * Math.cos(q.th), q.r * Math.sin(q.th)];
+    if (!h.held) {
+      const all = [[0, 0], ...run.map(place)];
+      const [x0, x1, y0, y1] = [min(...all.map((q) => q[0])), max(...all.map((q) => q[0])), min(...all.map((q) => q[1])), max(...all.map((q) => q[1]))];
+      const m = max((x1 - x0) / (radar ? 9.4 : 8), (y1 - y0) / (radar ? 3 : 4.3), 0.02);
+      const [cx, cy] = [(x0 + x1) / 2, (y0 + y1) / 2];
+      win.fit({ x: [cx - 5 * m, cx + 5 * m], y: [cy - 2.6 * m, cy + 2.6 * m] });
+      const big = (f) => ladder(max(1e-3, ...run.map(f)) / 2);
+      h.step = { v: big((q) => q.v), a: big((q) => max(abs(q.rdd), q.rthd2, abs(q.cor), abs(q.rthdd), q.a)) };
+    }
+    win.face(ctx);
+    const { X, Y } = win;
+    const now = polarAt(s, ctx.blind ? 0 : c.t);
+    h.points = run.map((q) => { const [x, y] = place(q); return [X(x), Y(y), 0.05]; });
+    h.i = ((ctx.blind ? 0 : c.t) / T) * (N - 1);
+    h.trace.draw(h.points, h.i);
+    const O = v3(X(0), Y(0));
+    const [px, py] = place(now);
+    const P = v3(X(px), Y(py));
+    const er = v3(Math.cos(now.th), Math.sin(now.th));
+    const eth = v3(-Math.sin(now.th), Math.cos(now.th));
+    h.pin.position.copy(O);
+    h.gun.visible = radar;
+    h.grips.gun.visible = radar;
+    h.gun.position.copy(O);
+    h.gun.rotation.z = now.th;
+    h.body.position.set(P.x, P.y, 0);
+    h.body.rotation.z = radar ? 0 : now.th;
+    h.body.scale.set(radar ? 1 : 0.8, 1, 1);
+    h.arm.visible = !radar;
+    if (!radar) {
+      const tip = O.clone().addScaledVector(er, 1.12 * max(...run.map((q) => q.r)) * (X(1) - X(0)));
+      updateFatLine(h.arm, [O.x, O.y, -0.2, tip.x, tip.y, -0.2]);
+      h.r.hide();
+      h.road.hide();
+    } else {
+      h.r.set(O.toArray(), P.toArray());
+      h.road.set([win.at.x[0], P.y - 0.3, 0], [win.at.x[1], P.y - 0.3, 0]);
+    }
+
+    const show = { v: s.show.v !== false, a: s.show.a !== false };
+    const z = v3(0, 0, 0.3);
+    const from = P.clone().add(z);
+    const put = (f, on, value, dir, step, text, side) => {
+      if (on && abs(value) / step > 0.14) f.set(from, value < 0 ? dir.clone().negate() : dir, abs(value) / step, text, side);
+      else f.hide();
+    };
+    const word = (x, step) => steady(abs(x), step * 2);
+    const off = (dir, k) => dir.clone().multiplyScalar(k);
+    const { v: sv, a: sa } = h.step;
+    const vel = off(er, now.vr).add(off(eth, now.vth));
+    const both = show.v && show.a;
+    put(h.vr, show.v, now.vr, er, sv, `${word(now.vr, sv)} along r`, off(eth, now.vth > 0 ? -0.35 : 0.35));
+    put(h.vth, show.v, now.vth, eth, sv, `${word(now.vth, sv)} across`, off(er, now.vr > 0 ? -0.4 : 0.4));
+    if (show.v && now.v > 1e-9) h.v.set(from, vel.normalize(), now.v / sv, `${steady(now.v, sv * 2)} m/s`, v3(0, radar ? 0.32 : 0.28)); else h.v.hide();
+    const nudge = off(eth, 0.09);
+    const lane = off(er, 0.09);
+    put(h.cen, show.a, -now.rthd2, er, sa, `turning ${word(now.rthd2, sa)}`, off(eth, now.cor > 0 ? -0.45 : 0.45));
+    put(h.rdd, show.a, now.rdd, er, sa, `r̈ ${word(now.rdd, sa)}`, off(eth, now.cor > 0 ? -0.45 : 0.45));
+    if (h.rdd.arrow.visible && now.rdd < 0) h.rdd.arrow.position.add(nudge);
+    put(h.cor, show.a, now.cor, eth, sa, `sliding ${word(now.cor, sa)}`, off(er, 0.4));
+    put(h.rthdd, show.a, now.rthdd, eth, sa, `spinning up ${word(now.rthdd, sa)}`, off(er, now.rthdd * now.cor < 0 ? 0.4 : -0.4));
+    if (h.rthdd.arrow.visible && now.rthdd * now.cor > 0) h.rthdd.arrow.position.add(lane);
+    const acc = off(er, now.ar).add(off(eth, now.ath));
+    const zero = now.a / sa < 0.14;
+    if (show.a && !zero) h.a.set(from, acc.normalize(), now.a / sa, `${word(now.a, sa)} m/s²`, off(off(er, now.ar).add(off(eth, now.ath)).normalize(), 0.45)); else h.a.hide();
+    stage.say(tags.zero, 'they cancel: a = 0');
+    tags.zero.position.set(P.x, P.y - 0.75, 0);
+    stage.show(tags.zero, show.a && zero && radar);
+
+    // The angle θ, drawn at the origin from the x direction.
+    const R = min(0.75, 0.6 * O.distanceTo(P));
+    const sweep = radar ? now.th : ((now.th % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    updateFatLine(h.turn, Array.from({ length: 49 }, (_, i) => { const a = (sweep * i) / 48; return [O.x + R * Math.cos(a), O.y + R * Math.sin(a), 0.02]; }).flat());
+    stage.say(tags.th, `turns ${fig(abs(now.thd))} rad/s`);
+    tags.th.position.set(O.x + (radar ? 1.35 : 0), O.y - (radar ? 0.05 : 0.35), 0);
+    stage.show(tags.th, !both);
+    stage.say(tags.r, `r ${steady(now.r, win.goal.x[1] - win.goal.x[0])} m`);
+    tags.r.position.copy(O).lerp(P, 0.5).addScaledVector(eth, radar ? 0.5 : -0.35);
+    stage.say(tags.gun, `reads ${word(now.vr, sv)} m/s`);
+    tags.gun.position.set(O.x, O.y - 0.5, 0);
+    stage.show(tags.gun, radar);
+    stage.say(tags.hint, radar ? 'Drag the car or the gun' : 'Drag the collar');
+    tags.hint.position.set(P.x, P.y + (radar ? 0.95 : 0.7), 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: h.body, r: 0.18 }, ...(radar ? [{ object: h.gun, r: 0.16 }] : [])];
+  },
+  law: () => [String.raw`\vec v=\textcolor{#58c4dd}{\dot r\,\vec e_r}+\textcolor{#83c167}{r\dot\theta\,\vec e_\theta}`, String.raw`\vec a=\textcolor{#58c4dd}{(\ddot r-r\dot\theta^2)\vec e_r}+\textcolor{#83c167}{(r\ddot\theta+2\dot r\dot\theta)\vec e_\theta}`],
+  liveRows: (s, c) => (s.show.v !== false ? term('along r', `${fig(c.vr)} m/s`, CSS.blue) + term('across r', `${fig(c.vth)} m/s`, CSS.green) + total('speed', `${fig(c.v)} m/s`) : '')
+    + (s.show.a !== false ? term('along r', `${fig(c.ar)} m/s²`, CSS.blue) + term('across r', `${fig(c.ath)} m/s²`, CSS.green) + total('acceleration', `${fig(c.a)} m/s²`) : ''),
+  coach(s, c) {
+    if (s.kind === 'radar' && s.show.a !== false) return { title: 'Two terms that cancel', body: `The car goes straight at a steady speed, so its acceleration is zero. Yet $\\ddot r$ is ${fig(c.rdd)} m/s², because the distance falls more and more slowly and then grows. The term $r\\dot\\theta^2$ is as large the other way. That is why $\\ddot r$ alone is not an acceleration.` };
+    if (s.kind === 'radar') return { title: 'A radar gun reads low', body: `The car does ${fig(c.v)} m/s all the way. The gun only sees how fast its own distance to the car changes: ${fig(abs(c.rd))} m/s now. Far down the road the two nearly agree. As the car passes, the gun reads zero. Put the gun nearer the road and it reads true for longer.` };
+    if (s.kind === 'cam') return { title: 'The follower is pushed in and out', body: `The arm turns steadily, so $\\ddot\\theta$ is zero. The pin still moves in and out by e each turn, and the push needed changes with every angle. The radial part is ${fig(c.ar)} m/s² now.` };
+    return { title: 'Nothing speeds up, and it accelerates', body: `The arm turns steadily and the collar slides out steadily, so $\\ddot r$ and $\\ddot\\theta$ are both zero. It still needs ${fig(c.rthd2)} m/s² inward to keep turning. It also needs ${fig(c.cor)} m/s² sideways, because further out it must go faster. Half of that is from $r$ growing and half from the outward velocity turning.` };
+  },
 });

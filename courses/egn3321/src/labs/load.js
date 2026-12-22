@@ -3,6 +3,7 @@ import { PREDICTIONS } from './predictions.js';
 
 const loaders = {
   rectilinear: () => import('./rectilinear.js'),
+  projectile: () => import('./projectile.js'),
   'path-nt': () => import('./path-nt.js'),
   polar: () => import('./polar.js'),
   relative: () => import('./relative.js'),
@@ -27,8 +28,7 @@ const loaders = {
   linkage: () => import('./linkage.js'),
   spin: () => import('./spin.js'),
   strike: () => import('./strike.js'),
-  // Application labs, one per unit: 2D labs on the plot stage (define2d.js), app: true.
-  train: () => import('./train.js'),
+  // Application labs: flat labs, app: true.
   highway: () => import('./highway.js'),
   stopping: () => import('./stopping.js'),
   gearbox: () => import('./gearbox.js'),

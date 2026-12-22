@@ -77,3 +77,7 @@ test('momentum comes before energy (D29), and both keep their ids', async () => 
   assert.equal(parseRoute(`#/${COURSE}/u4`).labId, 'impulse');
   assert.equal(parseRoute(`#/${COURSE}/u3/stopping`).examId, 'u3');
 });
+
+test('a link to a retired lab opens the one that took it over', () => {
+  for (const hash of [`#/${COURSE}/u1/train`, '#/train']) assert.equal(parseRoute(hash).labId, 'rectilinear');
+});

@@ -12,9 +12,6 @@ import { headlessCtx } from '../src/problems/simbridge.js';
 import { mathProse } from '../src/ui/shared.js';
 
 const LIMIT = {
-  rectilinear: 2e-3,
-  'path-nt': 1e-3,
-  relative: 1e-4,
   fma: 1e-6,
   curve: 1e-4,
   collar: 1e-6,
@@ -34,6 +31,9 @@ const LIMIT = {
 
 const onlyAt = process.argv.indexOf('--only');
 const ONLY = onlyAt >= 0 ? process.argv[onlyAt + 1] : '';
+
+/** A scene lab keeps its second method in verify, out of the picture's way. */
+const gapOf = (lab, state, c) => (lab.verify ? lab.verify(state, c) : c.gap);
 
 const fails = [];
 let checks = 0;
@@ -86,7 +86,8 @@ for (const id of Object.keys(LAB_META)) {
     }
     checks++;
     if (LAB_META[id].app) explainer(id, sc.id, lab, state, computed);
-    if (!(computed.gap < limit)) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${limit}`);
+    const gap = gapOf(lab, state, computed);
+    if (!(gap < limit)) fails.push(`${id}/${sc.id}: gap ${gap} exceeds ${limit}`);
     for (const [key, value] of Object.entries(computed)) {
       if (typeof value === 'number' && !Number.isFinite(value)) fails.push(`${id}/${sc.id}: ${key} is ${value}`);
     }
@@ -106,7 +107,8 @@ for (const id of Object.keys(LAB_META)) {
         }
         sweeps++;
         if (LAB_META[id].app) explainer(id, `${sc.id} at ${key} = ${st[key]}`, lab, st, c);
-        if (!(c.gap < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${c.gap}`);
+        const far = gapOf(lab, st, c);
+        if (!(far < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${far}`);
         for (const [k, v] of Object.entries(c)) if (typeof v === 'number' && !Number.isFinite(v)) fails.push(`${id}/${sc.id} at ${key} = ${st[key]}: ${k} is ${v}`);
       }
     }
@@ -144,7 +146,8 @@ for (const id of Object.keys(LAB_META)) {
       }
       const computed = {};
       lab.recompute(next, computed, headlessCtx());
-      if (!(computed.gap < limit)) fails.push(`${prompt.id}: after the change, gap ${computed.gap} exceeds ${limit}`);
+      const gap = gapOf(lab, next, computed);
+      if (!(gap < limit)) fails.push(`${prompt.id}: after the change, gap ${gap} exceeds ${limit}`);
     } catch (err) {
       fails.push(`${prompt.id}: ${err.message}`);
     }

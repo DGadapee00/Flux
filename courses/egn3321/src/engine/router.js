@@ -1,11 +1,12 @@
 import { createLabRouter } from '@flux/core';
-import { EXAMS, LAB_META, examById } from '../data/catalog.js';
+import { EXAMS, LAB_META, MOVED, examById } from '../data/catalog.js';
 
 const router = createLabRouter({
   courseId: 'egn3321',
   exams: EXAMS,
   labMeta: LAB_META,
   examById,
+  moved: MOVED,
   emptyRoute: () => ({ examId: 'u1', labId: 'rectilinear' }),
 });
 

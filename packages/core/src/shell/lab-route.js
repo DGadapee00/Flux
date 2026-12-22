@@ -11,9 +11,10 @@
  *   examById: (id: string) => { id: string, labs: string[] },
  *   emptyRoute: () => { examId: string, labId: string|null },
  *   seedFloor?: number,
- * }} spec
+ *   moved?: Record<string, string>,
+ * }} spec `moved` sends a retired lab's id to the lab that took it over.
  */
-export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute, seedFloor = 0 }) {
+export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute, seedFloor = 0, moved = {} }) {
   function parseRoute(hash) {
     const full = String(hash || '').replace(/^#\/?/, '');
     const qAt = full.indexOf('?');
@@ -32,7 +33,7 @@ export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute
     const parts = raw.split('/').filter(Boolean);
     const legacy = parts.length > 0 && parts[0] !== courseId;
     if (parts[0] === courseId) parts.shift();
-    const [a, b] = parts;
+    const [a, b] = parts.map((part) => (Object.hasOwn(moved, part) ? moved[part] : part));
     if (!a) return { ...emptyRoute(), ...problem, legacy };
     if (labMeta[a] && !b) {
       const meta = labMeta[a];

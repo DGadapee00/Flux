@@ -1,9 +1,16 @@
 /**
  * Unit 1, beyond the numeric drills: three conceptual questions, each wrong option with its own
- * reason, and the unit's application, a train between stations (the `train` lab).
+ * reason, and a train between two stations.
  */
-import { trip } from '../../labs/train.js';
 import { G, choice, kase, num, problem, range } from '../kit.js';
+
+/** Speed up at a1 for t1 seconds, then brake at a2 to a stop. */
+function trip(a1, t1, a2) {
+  const vTop = a1 * t1;
+  const s1 = 0.5 * a1 * t1 * t1;
+  const sBrake = (vTop * vTop) / (2 * a2);
+  return { vTop, s1, sBrake, total: s1 + sBrake, tBrake: vTop / a2 };
+}
 
 /** A choice part whose options each carry a `why`. */
 const pick = (id, label, options, correct) => ({ id, kind: 'choice', label, options: options.map(([value, text, why]) => ({ value, label: text, why })), correct, multi: false });
@@ -155,10 +162,10 @@ const more = [
 
   problem({
     id: 'u1.12.train',
-    title: 'Application: a train between stations',
+    title: 'A train between stations',
     exam: 'u1',
     ch: '12',
-    lab: 'train',
+    lab: 'rectilinear',
     src: 'Hibbeler §12.3',
     topics: ['rectilinear', 'erratic'],
     principles: ['rect-kin'],
@@ -213,12 +220,11 @@ const more = [
     sim: {
       scenario: 'metro',
       setup(s, $) {
-        s.a1 = $.a1;
-        s.t1 = $.t1;
-        s.a2 = $.a2;
-        s.t = null;
+        const end = $.t1 + $.tBrake;
+        s.pieces = [{ t0: 0, t1: $.t1, coeff: [$.a1] }, { t0: $.t1, t1: end, coeff: [-$.a2] }];
+        s.t = end;
       },
-      read: (c) => ({ vTop: c.vTop, distance: c.total }),
+      read: (c) => ({ vTop: c.vTop, distance: c.distance }),
     },
     cases: [kase('Hibbeler §12.3', { a1: 1.1, t1: 20, a2: 0.8 }, { vTop: 22, distance: 522.5 })],
   }),

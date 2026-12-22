@@ -241,3 +241,29 @@ export function relativeNumeric(rA, rB, t) {
     a: v(secondDeriv(rx, t), secondDeriv(ry, t), secondDeriv(rz, t)),
   };
 }
+
+/**
+ * When two bodies are nearest, from B's position, velocity and acceleration relative to A, within
+ * 0 ≤ t ≤ T. Half the derivative of |r|² is r·v, which must vanish. With steady velocities that is
+ * the foot of a perpendicular, t = −r·v/v². With a steady relative acceleration it is a cubic.
+ */
+export function closestApproach(r, vel, a, T) {
+  const at = (t) => ({ x: r.x + vel.x * t + 0.5 * a.x * t * t, y: r.y + vel.y * t + 0.5 * a.y * t * t });
+  const slope = (t) => { const p = at(t); return p.x * (vel.x + a.x * t) + p.y * (vel.y + a.y * t); };
+  const times = [0, T];
+  if (Math.hypot(a.x, a.y) < 1e-12) {
+    const v2 = vel.x ** 2 + vel.y ** 2;
+    if (v2 > 0) times.push(Math.min(T, Math.max(0, -(r.x * vel.x + r.y * vel.y) / v2)));
+  } else {
+    const n = 400;
+    for (let i = 0; i < n; i++) {
+      let lo = (T * i) / n;
+      let hi = (T * (i + 1)) / n;
+      if (!(slope(lo) < 0 && slope(hi) >= 0)) continue;
+      for (let k = 0; k < 60; k++) { const mid = (lo + hi) / 2; if (slope(mid) < 0) lo = mid; else hi = mid; }
+      times.push(hi);
+    }
+  }
+  const all = times.map((t) => { const p = at(t); return { t, d: Math.hypot(p.x, p.y), ...p }; });
+  return all.reduce((best, c) => (c.d < best.d ? c : best));
+}

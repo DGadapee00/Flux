@@ -82,6 +82,26 @@ test('a retired mode opens practice and is legacy', () => {
   assert.equal(router.hashFor({ unitId: 'final', mode: 'explore', labId: 'dist', scenario: 'heights' }), '#/demo/final/explore/dist?sc=heights');
 });
 
+test('a link to a retired lab opens the lab that took it over', () => {
+  const exams = [{ id: 'a', labs: ['one', 'two'] }, { id: 'b', labs: ['three'] }];
+  const router = createLabRouter({
+    courseId: 'demo',
+    exams,
+    labMeta: { one: { exam: 'a' }, two: { exam: 'a' }, three: { exam: 'b' } },
+    examById: (id) => exams.find((e) => e.id === id) || exams[0],
+    emptyRoute: () => ({ examId: 'a', labId: 'one' }),
+    moved: { old: 'three' },
+  });
+  for (const hash of ['#/demo/a/old?p=q&s=2', '#/demo/old?p=q&s=2', '#/a/old?p=q&s=2']) {
+    const route = router.parseRoute(hash);
+    assert.equal(route.examId, 'b');
+    assert.equal(route.labId, 'three');
+    assert.equal(route.problemId, 'q');
+    assert.equal(route.seed, 2);
+  }
+  assert.equal(router.parseRoute('#/demo/a/two').labId, 'two');
+});
+
 test('the lab loader caches a module and ignores an unknown id', async () => {
   let calls = 0;
   const loader = createLabLoader({

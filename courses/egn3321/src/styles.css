@@ -1,11 +1,89 @@
-/* EGN 3321: the 2D application labs have no camera, so the 3D buttons and hints step aside. */
-body.plot-lab #btn-work-first,
-body.plot-lab #btn-reset-cam,
-body.plot-lab #hint-orbit,
-body.plot-lab #hint-plane {
+/* EGN 3321: scene labs and flat labs share the page. */
+
+/* A flat lab has nothing to orbit and no answer layer. */
+body:not(.scene-lab) :is(#label-layer, #btn-work-first, #btn-reset-cam),
+#hint-orbit,
+#hint-plane {
   display: none !important;
 }
 
-body.plot-lab #toggles:not(:has(#toggle-host :is(button, label))) {
+/* Then the toggles panel has nothing to show. */
+body:not(.scene-lab) #toggles:not(:has(#toggle-host :is(button, label))) {
   display: none;
+}
+
+div.tag.live {
+  background: rgba(11, 12, 14, 0.82);
+  border-radius: 6px;
+  padding: 1px 6px;
+}
+
+/* Four buttons do not fit on one line of the panel. */
+.scene-row:has(> :nth-child(4)) {
+  grid-auto-flow: row;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Predictions fold away beside a scene. Beside a flat diagram they stay open, with no extra heading. */
+#predict-fold:has(#predict[hidden]),
+body:not(.scene-lab) #predict-fold > summary {
+  display: none;
+}
+#predict-fold > summary {
+  cursor: pointer;
+  font-family: var(--serif);
+  color: var(--yellow);
+  font-size: 15px;
+  padding: 4px 0;
+}
+body.scene-lab #predict-fold[open] > summary {
+  margin-bottom: 6px;
+}
+body.scene-lab .pred-head h3 {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  /* The readout is hidden in a scene lab, so the sheet sits on the bottom edge. */
+  body.scene-lab {
+    --sheet-bottom: 0px;
+    --sheet-h: 34dvh;
+  }
+  body.scene-lab .controls,
+  body.scene-lab .eq-panel {
+    left: 0;
+    right: 0;
+    border-radius: 0;
+    border-width: 1px 0 0;
+  }
+  body.scene-lab .controls {
+    max-height: var(--sheet-h);
+    padding: 10px 12px;
+  }
+  body.scene-lab #views {
+    top: var(--below-brand, 150px);
+  }
+  body.scene-lab .panel-header {
+    display: none;
+  }
+  /* The view buttons already bring a view back. */
+  body.scene-lab #btn-reset-cam {
+    display: none !important;
+  }
+  body.scene-lab #toggles {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  body.scene-lab #btn-work-first {
+    padding: 7px 14px;
+    background: var(--panel);
+  }
+  body.scene-lab #predict-fold {
+    order: 2;
+  }
+  .scene-chips.long {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

@@ -96,9 +96,9 @@ const polar = [
     ],
     level: 2,
     hints: [
-      'In polar components, v_r = ṙ and v_θ = rθ̇. Each unit vector turns as θ changes.',
-      'Differentiating the turning unit vectors adds −rθ̇² to the radial part and 2ṙθ̇ to the transverse part.',
-      'a_r = r̈ − rθ̇² and a_θ = rθ̈ + 2ṙθ̇. Find r, ṙ, r̈, θ̇ and θ̈ first.',
+      'In polar components, v_r = ṙ and v_θ = $r\\dot\\theta$. Each unit vector turns as θ changes.',
+      'Differentiating the turning unit vectors adds −$r\\dot\\theta^2$ to the radial part and $2\\dot r\\dot\\theta$ to the transverse part.',
+      'a_r = r̈ − $r\\dot\\theta^2$ and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$. Find r, ṙ, r̈, $\\dot\\theta$ and $\\ddot\\theta$ first.',
     ],
     steps: ($, sig) => {
       const m = polarState($);
@@ -152,14 +152,14 @@ const polar = [
     text: (T) => String.raw`A radar gun stands ${T.d} m from a straight road. A car on the road is ${T.way} it at a steady ${T.u} m/s. At this instant the line of sight makes ${T.phi}° with the road. In polar coordinates centred on the gun, find the range rate $\dot r$ the gun reads, the turning rate $\dot\theta$ of its line of sight, and $\ddot r$.`,
     parts: [
       num('rd', ($) => ($.way === 'away' ? -1 : 1) * radar($).rd, 'm/s', { label: 'range rate ṙ (positive when the range grows)' }),
-      num('thd', ($) => Math.abs(radar($).thd), 'rad/s', { label: 'turning rate |θ̇| of the line of sight' }),
+      num('thd', ($) => Math.abs(radar($).thd), 'rad/s', { label: 'turning rate |$\\dot\\theta$| of the line of sight' }),
       num('rdd', ($) => radar($).rdd, 'm/s²', { label: 'r̈' }),
     ],
     level: 3,
     hints: [
-      'The car does not accelerate, so a_r = r̈ − rθ̇² = 0 and a_θ = rθ̈ + 2ṙθ̇ = 0.',
-      'Split the car’s velocity along the line of sight (that is ṙ) and across it (that is rθ̇). The range is r = d / sin φ.',
-      'With ṙ and θ̇ known, a_r = 0 gives r̈ = rθ̇².',
+      'The car does not accelerate, so a_r = r̈ − $r\\dot\\theta^2$ = 0 and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$ = 0.',
+      'Split the car’s velocity along the line of sight (that is ṙ) and across it (that is $r\\dot\\theta$). The range is r = d / sin φ.',
+      'With ṙ and $\\dot\\theta$ known, a_r = 0 gives r̈ = $r\\dot\\theta^2$.',
     ],
     steps: ($, sig) => {
       const p = radar($);
@@ -210,20 +210,20 @@ const polar = [
     text: (T) => `A collar on a straight arm ${T.scene}. Which way does the collar accelerate?`,
     parts: [
       pick('dir', 'the direction of the collar’s acceleration', [
-        ['zero', 'it does not accelerate', 'Only a collar moving in a straight line at a steady speed has no acceleration. Any turning of the arm needs an inward part, rθ̇².'],
-        ['in', 'straight toward the pivot', 'Inward is the rθ̇² part, there whenever the arm turns. If the collar also slides, 2ṙθ̇ adds a sideways part.'],
-        ['in-ahead', 'toward the pivot and ahead, the way the arm turns', 'Sliding out at ṙ > 0 on an arm turning at θ̇ > 0 gives 2ṙθ̇ > 0: the arm pushes the collar forward to give it the larger sideways speed it needs farther out.'],
-        ['in-behind', 'toward the pivot and back, against the turn', 'Sliding in, ṙ < 0, so 2ṙθ̇ < 0. The collar arrives with more sideways speed than the arm has there, and the arm holds it back.'],
+        ['zero', 'it does not accelerate', 'Only a collar moving in a straight line at a steady speed has no acceleration. Any turning of the arm needs an inward part, $r\\dot\\theta^2$.'],
+        ['in', 'straight toward the pivot', 'Inward is the $r\\dot\\theta^2$ part, there whenever the arm turns. If the collar also slides, $2\\dot r\\dot\\theta$ adds a sideways part.'],
+        ['in-ahead', 'toward the pivot and ahead, the way the arm turns', 'Sliding out at ṙ > 0 on an arm turning at $\\dot\\theta$ > 0 gives $2\\dot r\\dot\\theta$ > 0: the arm pushes the collar forward to give it the larger sideways speed it needs farther out.'],
+        ['in-behind', 'toward the pivot and back, against the turn', 'Sliding in, ṙ < 0, so $2\\dot r\\dot\\theta$ < 0. The collar arrives with more sideways speed than the arm has there, and the arm holds it back.'],
       ], ($) => dirClosed($.scene)),
     ],
     level: 1,
     hints: [
-      'With steady rates, r̈ = 0 and θ̈ = 0. What is left of a_r = r̈ − rθ̇² and a_θ = rθ̈ + 2ṙθ̇?',
-      'The inward part needs θ̇ ≠ 0. The sideways part needs both ṙ ≠ 0 and θ̇ ≠ 0, and takes the sign of ṙθ̇.',
+      'With steady rates, r̈ = 0 and $\\ddot\\theta$ = 0. What is left of a_r = r̈ − $r\\dot\\theta^2$ and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$?',
+      'The inward part needs $\\dot\\theta$ ≠ 0. The sideways part needs both ṙ ≠ 0 and $\\dot\\theta$ ≠ 0, and takes the sign of $\\dot r\\dot\\theta$.',
     ],
     steps: ($) => [
-      'With steady rates, a_r = −rθ̇² and a_θ = 2ṙθ̇.',
-      { out: 'θ̇ ≠ 0 gives an inward part; ṙ > 0 makes 2ṙθ̇ point ahead.', in: 'θ̇ ≠ 0 gives an inward part; ṙ < 0 makes 2ṙθ̇ point back.', fixed: 'ṙ = 0, so only −rθ̇² is left: straight toward the pivot.', still: 'θ̇ = 0 removes both terms: a straight line at a steady speed.' }[$.scene],
+      'With steady rates, a_r = −$r\\dot\\theta^2$ and a_θ = $2\\dot r\\dot\\theta$.',
+      { out: '$\\dot\\theta$ ≠ 0 gives an inward part; ṙ > 0 makes $2\\dot r\\dot\\theta$ point ahead.', in: '$\\dot\\theta$ ≠ 0 gives an inward part; ṙ < 0 makes $2\\dot r\\dot\\theta$ point back.', fixed: 'ṙ = 0, so only −$r\\dot\\theta^2$ is left: straight toward the pivot.', still: '$\\dot\\theta$ = 0 removes both terms: a straight line at a steady speed.' }[$.scene],
     ],
     second: ($) => ({ dir: dirNumeric($.scene) }),
     sim: {
@@ -262,8 +262,8 @@ const polar = [
     ],
     level: 2,
     hints: [
-      'a_θ = rθ̈ + 2ṙθ̇. Write each of r, ṙ, θ̇ and θ̈ in the given symbols.',
-      'With r = ct, ṙ = c. A steady arm has θ̈ = 0; a speeding arm has θ̈ = α and θ̇ = αt.',
+      'a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$. Write each of r, ṙ, $\\dot\\theta$ and $\\ddot\\theta$ in the given symbols.',
+      'With r = ct, ṙ = c. A steady arm has $\\ddot\\theta$ = 0; a speeding arm has $\\ddot\\theta$ = α and $\\dot\\theta$ = αt.',
     ],
     steps: ($) => ($.arm === 'steady'
       ? [String.raw`$r = ct$, $\dot r = c$, $\dot\theta = \omega$, $\ddot\theta = 0$.`, String.raw`$a_\theta = r\ddot\theta + 2\dot r\dot\theta = 0 + 2c\omega$.`]
