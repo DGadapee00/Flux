@@ -19,8 +19,11 @@ export function freeSpace() {
   const W = innerWidth;
   const H = innerHeight;
   if (W <= 720) {
-    const top = Math.max(box('#brand')?.bottom ?? 0, box('#toggles')?.bottom ?? 0, box('#views')?.bottom ?? 0) + 4;
-    const bottom = Math.min(...['#controls', '#eq-panel', '#readout'].map((s) => box(s)?.top ?? H)) - 4;
+    // Panels in the top half push the picture down. Those in the bottom half push it up.
+    const all = ['#brand', '#toggles', '#views', '#btn-sheet', '#controls', '#eq-panel', '#readout'].map(box).filter(Boolean);
+    const upper = all.filter((r) => r.top + r.bottom < H);
+    const top = Math.max(0, ...upper.map((r) => r.bottom)) + 4;
+    const bottom = Math.min(H, ...all.filter((r) => !upper.includes(r)).map((r) => r.top)) - 4;
     return { left: 0, right: W, top, bottom: Math.max(bottom, top + 120) };
   }
   const left = Math.max(8, ...['#eq-panel', '#problems', '#notes'].map((s) => box(s)?.right ?? 0)) + 8;

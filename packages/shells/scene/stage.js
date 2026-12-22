@@ -83,7 +83,7 @@ export function createStage(ctx) {
     }
   }
 
-  /** A ruled plane in PHY 2049's grid colours. `map(a, b)` places its two axes in the scene. */
+  /** A ruled plane in the core grid colours. `map(a, b)` places its two axes in the scene. */
   function plane([a0, a1], [b0, b1], map) {
     const minor = [];
     const major = [];

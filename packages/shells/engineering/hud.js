@@ -208,12 +208,16 @@ export function createHUD(api, catalog) {
       box.className = 'slider-num';
       box.step = Number.isFinite(step) && step > 0 ? String(step) : 'any';
       box.setAttribute('aria-label', 'Exact value');
+      // A slider over log₁₀ of a value has data-log, the factor from SI to the unit shown. The box shows the value.
+      const log = Number(range.dataset.log);
       const show = () => {
-        if (box !== document.activeElement) box.value = String(Number(Number(range.value).toPrecision(6)));
+        const v = Number(range.value);
+        if (box !== document.activeElement) box.value = String(Number((log ? 10 ** v * log : v).toPrecision(log ? 4 : 6)));
       };
       show();
       box.addEventListener('input', () => {
-        const v = Number(box.value);
+        const typed = Number(box.value);
+        const v = log ? Math.log10(typed / log) : typed;
         if (box.value === '' || !Number.isFinite(v)) return;
         if (v < Number(range.min)) range.min = String(v);
         if (v > Number(range.max)) range.max = String(v);

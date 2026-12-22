@@ -7,11 +7,12 @@ import { advance, newRun, rebase } from './run.js';
 
 const id = (lab, key) => `${lab}-${key}`;
 
-/** Sliders as `[key, label, [min, max, step], css colour]`, where the range may be a function of the state, and buttons as `[key, label]`. */
+/** Sliders as `[key, label, [min, max, step], css colour]`, where the range may be a function of the state, and buttons as `[key, label]`.
+ * A fifth entry marks a slider that runs over log₁₀ of an SI value. It is the factor from SI to the unit in the label, which the number box shows. */
 function controls(spec) {
   return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${spec.sliders
-    .map(([key, label, range, hue]) => [key, label, ...(typeof range === 'function' ? [0, 1, 0.01] : range), hue])
-    .map(([key, label, lo, hi, step, hue]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}" /></div></label>`)
+    .map(([key, label, range, hue, log]) => [key, label, ...(typeof range === 'function' ? [0, 1, 0.01] : range), hue, log])
+    .map(([key, label, lo, hi, step, hue, log]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}"${log ? ` data-log="${log}"` : ''} /></div></label>`)
     .join('')}<div class="scene-row">${spec.moves === false ? '' : `<button type="button" class="btn" id="${id(spec.id, 'play')}">Pause</button><button type="button" class="btn" id="${id(spec.id, 'slow')}" aria-pressed="false">¼ speed</button>`}${(spec.switches || [])
     .map(([key, label]) => `<button type="button" class="btn" id="${id(spec.id, key)}" aria-pressed="true">${label}</button>`)
     .join('')}</div>${spec.note ? `<p class="tiny">${spec.note}</p>` : ''}${spec.figure || ''}`;
@@ -65,7 +66,9 @@ export const createDefineScene = (defineLab) => function defineScene(spec) {
         el(`${key}-field`).hidden = !on;
         if (typeof range === 'function') {
           const [min, max, step] = range(s).map(String);
-          if (input.max !== max || input.min !== min || input.step !== step) Object.assign(input, { min, max, step });
+          // A fractional step was freed when the number box was added, so a typed or preset value is kept exactly.
+          if (input.max !== max || input.min !== min) Object.assign(input, { min, max });
+          if (input.step !== 'any' && input.step !== step) input.step = step;
         }
         const value = read(s, key);
         if (input === document.activeElement && Math.abs(Number(input.value) - value) < 1e-9) continue;

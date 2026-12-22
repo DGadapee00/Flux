@@ -1,120 +1,18 @@
 #!/usr/bin/env node
 /**
- * Scene labs in a real browser (src/scene/). layout.mjs drives every lab; this asks what only a
- * scene can get wrong. At 390 and 1280 px, for every scenario of every scene lab:
- *   1. it moves when it opens, and stops when the device asks for reduced motion
- *   2. after a second and at rest, no two labels touch and none sits under a panel
- *   3. pause stops it, and the page never scrolls sideways
- * And once per width: a problem with a lab shows nothing on the answer layer, and a flat lab after a
- * scene lab has its own camera back.
+ * Every scene lab in a real browser: the shared check in packages/shells/scene/scene-check.mjs.
  *   LAYOUT_URL=http://127.0.0.1:5184/ node scripts/scene-checks.mjs
  */
 import assert from 'node:assert/strict';
+import { checkScenes } from '@flux/shells/scene/scene-check.mjs';
 import { chromium } from './playwright.mjs';
 import { EXAMS } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { problemsForLab } from '../src/problems/index.js';
 
-const base = process.env.LAYOUT_URL || 'http://127.0.0.1:5184/';
-const labs = [];
-for (const unit of EXAMS) for (const id of unit.labs) { const lab = await loadLab(id); if (lab.scene) labs.push({ unit: unit.id, id, lab }); }
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_EXECUTABLE ? { executablePath: process.env.CHROMIUM_EXECUTABLE, args: ['--no-sandbox'] } : {}) });
-const fails = [];
-let seen = 0;
-
-/** In the page: labels that touch each other or a panel. */
-const touching = () => {
-  // A label on its way out fades for a fifth of a second. Only the ones meant to be read count.
-  const shown = (e) => e.dataset.on === '1' && e.getClientRects().length && e.textContent.trim();
-  const box = (e) => { const r = e.getBoundingClientRect(); return { x0: r.left + 1, x1: r.right - 1, y0: r.top + 2, y1: r.bottom - 2, name: e.textContent.trim().slice(0, 30) }; };
-  const hit = (a, b) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1;
-  const tags = [...document.querySelectorAll('.tag')].filter(shown).map(box);
-  const out = [];
-  tags.forEach((a, i) => { for (const b of tags.slice(i + 1)) if (hit(a, b)) out.push(`"${a.name}" touches "${b.name}"`); });
-  return { out, count: tags.length };
-};
-/** What moves by itself: the time, a load growing to its full size, or a wheel rolling along. */
-const time = (page) => page.evaluate(() => { const { t, grown, a } = window.__flux.state; return [t, grown, a].join(); });
-const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
-
-async function open(page, hash, id) {
-  await page.goto(`${base}#/map2302/${hash}`);
-  await page.waitForFunction((want) => window.__flux?.app?.lab?.id === want, id, { timeout: 45000 });
-  await page.waitForTimeout(900);
-}
-
-async function check({ width, unit, id, lab }) {
-  const context = await browser.newContext({ viewport: { width, height: width < 500 ? 844 : 800 } });
-  const page = await context.newPage();
-  const say = (m) => fails.push(`${id} at ${width}: ${m}`);
-  page.on('pageerror', (e) => say(e.message));
-  try {
-    await open(page, `${unit}/${id}`, id);
-    let answers = 0;
-    for (const { id: scenario } of lab.scenarios.filter((x) => x.short)) {
-      await page.click(`#scene-chips [data-scenario="${scenario}"]`);
-      await page.waitForTimeout(500);
-      const play = page.locator('#lab-controls button[id$="play"]:not([id$="replay"])');
-      const moves = await play.count();
-      const t0 = await time(page);
-      await page.waitForTimeout(500);
-      if (moves && (await play.innerText()) === 'Pause' && (await time(page)) === t0) say(`${scenario} says it is playing and stands still`);
-      if (moves && (await play.innerText()) === 'Pause') await play.click();
-      await page.waitForTimeout(250);
-      const t1 = await time(page);
-      const { out, count } = await page.evaluate(touching);
-      if (!count) say(`${scenario} shows no labels`);
-      answers += await page.locator('.tag[data-answer][data-on="1"]').count();
-      for (const m of out) say(`${scenario}: ${m}`);
-      await page.waitForTimeout(150);
-      if (moves && (await time(page)) !== t1) say(`${scenario} moves while paused`);
-      if (await wide(page)) say(`${scenario} scrolls sideways`);
-      seen++;
-    }
-    // Without this the blind check below could pass by finding nothing to look at.
-    // Some readings come and go: a shock pushes only while the wheel climbs. Watch a run from the start.
-    if (!answers) {
-      await page.click(`#scene-chips [data-scenario="${lab.scenarios[0].id}"]`);
-      await page.waitForSelector('.tag[data-answer][data-on="1"]', { timeout: 6000 }).catch(() => say('no answer label ever shows'));
-    }
-    const problem = problemsForLab(id).find((p) => p.sim);
-    if (problem) {
-      await open(page, `${unit}/${id}?p=${problem.id}&s=3`, id);
-      await page.waitForSelector('.pb-part');
-      await page.waitForTimeout(300);
-      const leaks = await page.evaluate(() => {
-        const out = [...document.querySelectorAll('.tag[data-answer]')].filter((e) => e.getClientRects().length && Number(getComputedStyle(e).opacity) > 0.05).map((e) => e.textContent);
-        const { camera } = window.__flux;
-        return { out, layers: camera.layers.mask };
-      });
-      for (const l of leaks.out) say(`problem ${problem.id} shows the label "${l}"`);
-      if (leaks.layers !== 1) say(`problem ${problem.id}: the camera still sees the answer layer (mask ${leaks.layers})`);
-    }
-  } catch (e) { say(e.message.split('\n')[0]); }
-  await context.close();
-}
-
-async function still({ unit, id, lab }) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-  const page = await context.newPage();
-  try {
-    await open(page, `${unit}/${id}`, id);
-    const t = await time(page);
-    await page.waitForTimeout(500);
-    if ((await time(page)) !== t) fails.push(`${id}: moves although the device asks for reduced motion`);
-    // Leave for a lab without a scene, if there is one: its chips and its camera are its own.
-    const flat = EXAMS.flatMap((e) => e.labs.map((l) => [e.id, l])).find(([, l]) => !labs.some((s) => s.id === l));
-    if (flat) {
-      await open(page, flat.join('/'), flat[1]);
-      if (await page.evaluate(() => document.body.classList.contains('scene-lab'))) fails.push(`${id}: the scene layout stays on after leaving for ${flat[1]}`);
-    }
-  } catch (e) { fails.push(`${id}, reduced motion: ${e.message.split('\n')[0]}`); }
-  await context.close();
-}
-
-assert.ok(labs.length, 'no scene labs');
-const jobs = [...labs.flatMap((l) => [390, 1280].map((width) => () => check({ ...l, width }))), ...labs.map((l) => () => still(l))];
-await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
+const { labs, seen, fails } = await checkScenes({ browser, base: process.env.LAYOUT_URL || 'http://127.0.0.1:5184/', course: 'map2302', exams: EXAMS, loadLab, problemsForLab });
 await browser.close();
+assert.ok(labs, 'no scene labs');
 if (fails.length) { console.error(`scenes: ${fails.length} problem(s)\n  ${fails.join('\n  ')}`); process.exit(1); }
-console.log(`scenes: ${labs.length} labs, ${seen} scenario views at two widths; no labels touch, no answers leak, reduced motion is kept`);
+console.log(`scenes: ${labs} labs, ${seen} scenario views at two widths; no labels touch, no answers leak, reduced motion is kept`);
