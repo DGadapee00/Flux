@@ -152,3 +152,9 @@ and 1280 px, no problem that shows its answer before it is solved, and screensho
 2. **The canner and the kettle lose their labs.** The canner keeps its worked example.
 3. **Seven labs stay flat.** A third axis would have no job there.
 4. **Nothing here is checked against the Spring 2027 syllabus.** The repo holds only the pack's chapter list.
+5. **Yan's textbook cannot be opened from the build machine.** Its site turns away automated readers. The
+   sections the course already cites stay. A new topic cites a source that can be read, such as OpenStax,
+   a standard or a government page. OpenStax does not cover refrigerant tables or device efficiencies, so
+   those need another source.
+6. **One licence note is wrong.** OpenStax gives *University Physics Volume 2* as CC BY-NC-SA.
+   `textbook.js` says CC BY. Unit 1 corrects it. Nothing is copied from the book either way.
