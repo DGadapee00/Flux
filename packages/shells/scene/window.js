@@ -8,9 +8,8 @@ import { setFatSegments } from '@flux/core/scene3d/manim.js';
 import { niceStep } from './run.js';
 import { signed } from './number.js';
 
-/** Round values inside [lo, hi], about `n` of them. */
-export function roundTicks(lo, hi, n = 6) {
-  const step = niceStep((hi - lo) / n);
+/** Round values inside [lo, hi], about `n` of them, or every `step` when one is given. */
+export function roundTicks(lo, hi, n = 6, step = niceStep((hi - lo) / n)) {
   const list = [];
   for (let i = Math.ceil(lo / step - 1e-6); i * step <= hi + 1e-6 * step; i++) list.push(Number((i * step).toPrecision(9)) + 0);
   return { step, list };
@@ -21,8 +20,8 @@ const LINES = 160;
 
 /**
  * An axis is { name, color, unit, times, n, at: [a, b] }: `at` is where its two ends sit in the
- * scene, `times` turns the value into the unit shown, and `bare` leaves its numbers off. Leave `z`
- * out for a flat window.
+ * scene, `times` turns the value into the unit shown, `step` fixes the ticks, such as 90 for an angle,
+ * and `bare` leaves its numbers off. Leave `z` out for a flat window.
  */
 export function createWindow(stage, axes) {
   const keys = ['x', 'y', 'z'].filter((k) => axes[k]);
@@ -69,7 +68,7 @@ export function createWindow(stage, axes) {
     // Round in the unit that is shown, not in the one underneath.
     const times = (k) => axes[k].times || 1;
     const shown = (k) => goal[k].map((v) => v * times(k));
-    const r = Object.fromEntries(keys.map((k) => [k, roundTicks(...shown(k), axes[k].n || (k === 'x' ? 6 : 5))]));
+    const r = Object.fromEntries(keys.map((k) => [k, roundTicks(...shown(k), axes[k].n || (k === 'x' ? 6 : 5), axes[k].step)]));
     // Lines at the ticks and half way between them, measured where the window is now.
     const lines = (k) => {
       const { step, list } = r[k];

@@ -81,7 +81,8 @@ function build(ctx) {
     offered: true, kind: '',
   };
 }
-const GONE = [[0, -60], [0, -61]];
+/** Nothing to draw. */
+const GONE = [];
 const joules = (E) => `${signed(E)} J`;
 const feet = (x) => `${fig(x)} ft`;
 

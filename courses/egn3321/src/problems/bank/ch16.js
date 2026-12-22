@@ -61,7 +61,7 @@ const ch16 = [
     title: 'Open belt',
     exam: 'u5',
     ch: '16',
-    lab: null,
+    lab: 'gearbox',
     src: 'Hibbeler §16.3',
     topics: ['belt'],
     // Structure: an open belt keeps the sense of rotation; a crossed belt reverses it.
@@ -96,6 +96,11 @@ const ch16 = [
       const sense = $.belt === 'crossed' ? -1 : 1;
       return { speed: Math.abs(arc), omega: (sense * arc) / $.r2 };
     },
+    sim: {
+      scenario: 'belt',
+      setup(s, $) { Object.assign(s, { contact: $.belt === 'open' ? 'belt' : 'crossed', r1: $.r1, r2: $.r2, w1: $.w1 }); },
+      read: (c) => ({ speed: c.v, omega: c.w2 }),
+    },
     cases: [kase('Hibbeler §16.3', { belt: 'open', r1: 0.15, r2: 0.3, w1: 20 }, { speed: 3, omega: 10 })],
   }),
 
@@ -104,7 +109,7 @@ const ch16 = [
     title: 'External gears',
     exam: 'u5',
     ch: '16',
-    lab: null,
+    lab: 'gearbox',
     src: 'Hibbeler §16.3',
     topics: ['gears'],
     // Structure: two external gears reverse the sense; a pinion inside a ring gear keeps it.
@@ -143,6 +148,11 @@ const ch16 = [
       const pitchA = $.r1 * $.a1;
       return { omega: (side * pitchV) / $.r2, alpha: (side * pitchA) / $.r2 };
     },
+    sim: {
+      scenario: 'pair',
+      setup(s, $) { Object.assign(s, { contact: $.mesh, r1: $.r1, r2: $.r2, w1: $.w1, a1: $.a1 }); },
+      read: (c) => ({ omega: c.w2, alpha: c.a2 }),
+    },
     cases: [kase('Hibbeler §16.3', { mesh: 'external', r1: 0.1, r2: 0.25, w1: 8, a1: 2 }, { omega: -3.2, alpha: -0.8 })],
   }),
 
@@ -151,7 +161,7 @@ const ch16 = [
     title: 'Pulley in US customary units',
     exam: 'u5',
     ch: '16',
-    lab: null,
+    lab: 'gearbox',
     src: 'Hibbeler §16.3',
     topics: ['belt'],
     vars: {
@@ -176,6 +186,11 @@ const ch16 = [
     second: ($) => {
       const arc = $.r1 * $.w1;
       return { speed: Math.abs(arc), omega: arc / $.r2 };
+    },
+    sim: {
+      scenario: 'belt',
+      setup(s, $) { Object.assign(s, { unit: 'ft', r1: $.r1, r2: $.r2, w1: $.w1 }); },
+      read: (c) => ({ speed: c.v, omega: c.w2 }),
     },
     cases: [kase('Hibbeler §16.3', { r1: 0.5, r2: 1.5, w1: 12 }, { speed: 6, omega: 4 })],
   }),
@@ -234,7 +249,7 @@ const ch16 = [
     title: 'Relative velocity of a bar',
     exam: 'u5',
     ch: '16',
-    lab: null,
+    lab: 'ic',
     src: 'Hibbeler §16.5',
     topics: ['relative'],
     // Structure: B's position is given as components, or as the bar's length and angle.
@@ -277,6 +292,11 @@ const ch16 = [
         vx: $.vax + (ahead.x - back.x) / (2 * h),
         vy: $.vay + (ahead.y - back.y) / (2 * h),
       };
+    },
+    sim: {
+      scenario: 'bar',
+      setup(s, $) { Object.assign(s, { vx: $.vax, vy: $.vay, barOmega: $.omega, bx: $.rx, by: $.ry }); },
+      read: (c) => ({ vx: c.vx, vy: c.vy }),
     },
     cases: [kase('Hibbeler §16.5', { given: 'xy', vax: 1, vay: 0.5, omega: 2, rx: 0.4, ry: 0.3, L: 0.6, ang: 30 }, { vx: 0.4, vy: 1.3 })],
   }),
@@ -378,7 +398,7 @@ const ch16 = [
       setup(s, $) {
         s.radius = $.R;
         s.speed = $.v;
-        s.phi = $.phi;
+        s.start = $.phi;
       },
       read: (c) => ({ speed: c.speed, vTop: c.vTop }),
     },
@@ -418,7 +438,7 @@ const ch16 = [
     },
     second: ($) => ({ a: sliderDiff($).a }),
     sim: {
-      scenario: 'extended',
+      scenario: 'mid',
       setup(s, $) {
         s.r = $.r;
         s.l = $.l;

@@ -1,7 +1,7 @@
 # EGN 3321 refactor: motion you can take hold of
 
 Status: agreed. The owner asked on 22 Dec 2026 for Dynamics to get the standard of MAP 2302 and
-EML 3100. Units 1 to 4 are built. Unit 5 is next.
+EML 3100. Units 1 to 5 are built. Unit 6 is next.
 
 ## What the review covered
 

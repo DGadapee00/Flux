@@ -151,7 +151,7 @@ export default defineScene({
     const [past, ahead] = [teeth.filter((o) => o.s <= reached + 1e-9), teeth.filter((o) => o.s >= reached - (upTo - from) / M0)];
     h.comb.draw(...(past.length > 1 ? comb(past) : []));
     h.rest.draw(...(ahead.length > 1 ? comb(ahead) : []));
-    h.flight.draw(q.leaves ? Array.from({ length: 41 }, (_, i) => { const r = q.state(q.leaves.t + ((T - q.leaves.t) * i) / 40); return [X(r.x), Y(r.y), 0.1]; }) : [[0, -60], [0, -61]]);
+    h.flight.draw(q.leaves ? Array.from({ length: 41 }, (_, i) => { const r = q.state(q.leaves.t + ((T - q.leaves.t) * i) / 40); return [X(r.x), Y(r.y), 0.1]; }) : []);
 
     // The block rides on the inner side, turned with the track. In the air it keeps its last turn.
     const psi = p.on ? p.psi : track.at(q.leaves.s).psi;
@@ -187,7 +187,7 @@ export default defineScene({
       stage.say(tags.R, `${fig(s.radius)} m`);
       tags.R.position.set(X(0) + 0.1, Y(s.radius) + 0.22, 0);
     } else {
-      h.marks.draw([[0, -60], [0, -61]]);
+      h.marks.draw([]);
       stage.say(tags.R, `every bend ${fig(s.radius)} m`);
       tags.R.position.set(0, Y(0) - 2.1, 0);
       stage.say(tags.need, `the road is lost at ${fig(c.leaveSpeed)} m/s over the crest`);

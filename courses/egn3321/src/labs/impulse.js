@@ -189,8 +189,8 @@ export default defineScene({
     const fill = (o, a, b) => o.draw((f) => { const [u, g] = pts[a + round(f * (b - a))]; return [X(u), Y(0), Y(g), 0.01]; });
     fill(h.past, 0, i);
     fill(h.ahead, i, pts.length - 1);
-    h.given.draw(ctx.blind && !heads ? drawn(pts) : [[0, -60], [0, -61]]);
-    h.was.draw(...(h.ghost ? [drawn(h.ghost)] : [[[0, -60], [0, -61]]]));
+    h.given.draw(ctx.blind && !heads ? drawn(pts) : []);
+    h.was.draw(...(h.ghost ? [drawn(h.ghost)] : [[]]));
 
     // The tops to hold, each push's size and its area.
     const peakAt = heads ? [[s.tau / 2000, c.Fpk]] : [[s.t1 / 2, s.f1 + 0.5 * s.s1 * s.t1], [s.t1 + s.t2 / 2, s.f2]];
@@ -239,7 +239,7 @@ export default defineScene({
       put(h.v, v3(x, y + r + 0.15 + (now.v < 0 ? V : 0), 0.5), now.v < 0 ? -PI / 2 : PI / 2, abs(now.v), 0.95 / c.v0, `${steady(abs(now.v), c.v0)} m/s`, v3(0.72, now.v < 0 ? 0.4 * V : -0.2 * V, 0));
       h.W.hide();
       const top = min(room[1], LIMIT * c.W);
-      if (isBall(s)) h.limit.draw([[0, -60], [0, -61]]);
+      if (isBall(s)) h.limit.draw([]);
       else h.limit.draw(...Array.from({ length: 26 }, (_, j) => [[X(s.t0 + ((room[0] - s.t0) * j) / 26), Y(top)], [X(s.t0 + ((room[0] - s.t0) * (j + 0.55)) / 26), Y(top)]]));
       tags.limit.position.set(3.9, Y(top) + 0.24, 0);
       const mm = 1000 * c.crush;
@@ -248,8 +248,8 @@ export default defineScene({
       tags.crush.element.style.color = deep ? CSS.red : '';
       tags.crush.position.set(x, floor - 0.38, 0);
     } else {
-      h.floor.draw([[0, -60], [0, -61]]);
-      h.limit.draw([[0, -60], [0, -61]]);
+      h.floor.draw([]);
+      h.limit.draw([]);
       const xs = Array.from({ length: 60 }, (_, j) => q.at((T * j) / 59).x);
       const [a, b] = [min(0, ...xs), max(0, ...xs)];
       const pad = 0.09 * (b - a || 1);

@@ -73,7 +73,8 @@ function build(ctx) {
   };
 }
 const J = (E) => `${signed(E)} J`;
-const GONE = [[0, -60], [0, -61]];
+/** Nothing to draw. */
+const GONE = [];
 
 export default defineScene({
   id: 'paths', exam: 'u3', title: 'Paths', hint: 'Pull a yellow dot to draw another route.', gapLimit: 1e-6, scenarios,

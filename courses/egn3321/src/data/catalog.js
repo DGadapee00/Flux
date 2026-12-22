@@ -49,7 +49,7 @@ export const EXAMS = [
     title: 'Rigid-body kinematics',
     chapters: '16',
     date: 'Ch 16',
-    labs: ['ic', 'slider-crank', 'coriolis', 'rolling', 'gearbox', 'bike'],
+    labs: ['ic', 'slider-crank', 'coriolis', 'rolling', 'gearbox'],
     coming: [],
   },
   {
@@ -107,7 +107,6 @@ export const LAB_META = {
   race: { id: 'race', exam: 'u7', title: 'Race' },
   linkage: { id: 'linkage', exam: 'u7', title: 'Linkage' },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
-  bike: { id: 'bike', exam: 'u5', title: 'Bike', app: true },
   hoist: { id: 'hoist', exam: 'u6', title: 'Elevator', app: true },
   tipover: { id: 'tipover', exam: 'u7', title: 'Tip-over' },
   wheelchair: { id: 'wheelchair', exam: 'u7', title: 'Wheelchair', app: true },
@@ -117,7 +116,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

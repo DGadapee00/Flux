@@ -1,11 +1,11 @@
 /**
  * Unit 5, beyond the numeric drills: four conceptual questions, each option with its own reason,
- * a compound gear train (the `gearbox` lab), and the unit's application, a road bike's drivetrain (the `bike` lab).
+ * a compound gear train, and the unit's application, a road bike's drivetrain. Both use the `gearbox` lab.
  */
 import { instantCenter, rollingPoint, sliderCrank } from '@flux/subjects/mechanics/rigid2d.js';
 import { cadenceFor, chordalChainSpeed, drive, tyreDiameter } from '@flux/subjects/mechanics/drivetrain.js';
-import { CASSETTE } from '../../labs/bike.js';
-import { train } from '../../labs/gearbox.js';
+import { trainOf } from '@flux/subjects/mechanics/rigid-runs.js';
+import { CASSETTE } from '../../labs/gearbox.js';
 import { choice, kase, num, problem, range } from '../kit.js';
 
 const DEG = Math.PI / 180;
@@ -265,14 +265,14 @@ const more = [
       ? String.raw`A motor spins pinion 1 (${T.N1} teeth) at ${T.rpm} rpm. Pinion 1 meshes with idler gear 2 (${$.N2} teeth), and gear 2 meshes with gear 4 (${$.N4} teeth) on the output shaft. Every gear has module ${T.m} mm, so its pitch radius is $mN/2$. Find the output shaft's speed and the pitch-line speed at mesh 1–2.`
       : String.raw`A motor spins pinion 1 (${T.N1} teeth) at ${T.rpm} rpm. Pinion 1 meshes with gear 2 (${$.N2} teeth) on shaft 2. Gear 3 (${T.N3} teeth) on that shaft meshes with gear 4 (${$.N4} teeth) on the output shaft. Every gear has module ${T.m} mm, so its pitch radius is $mN/2$. Find the output shaft's speed and the pitch-line speed at mesh 1–2.`),
     parts: [
-      num('w4', ($) => Math.abs(train($).w4), 'rpm', {
+      num('w4', ($) => Math.abs(trainOf($).w4), 'rpm', {
         label: 'output speed',
         traps: [
           [($) => ($.rpm * $.N1) / $.N2, 'That is shaft 2’s speed. Carry on through the next mesh to shaft 4.'],
-          [($) => ($.rpm * $.rpm) / Math.abs(train($).w4), 'The ratio is upside down. Each mesh slows the larger gear: ω_driven = (N_driver/N_driven) ω_driver.'],
+          [($) => ($.rpm * $.rpm) / Math.abs(trainOf($).w4), 'The ratio is upside down. Each mesh slows the larger gear: ω_driven = (N_driver/N_driven) ω_driver.'],
         ],
       }),
-      num('v12', ($) => train($).v12, 'm/s', {
+      num('v12', ($) => trainOf($).v12, 'm/s', {
         label: 'pitch-line speed, mesh 1–2',
         traps: [
           [($) => ((($.m * $.N1) / 2000) * $.rpm), 'Convert rpm to rad/s first: multiply by 2π/60.'],
@@ -287,7 +287,7 @@ const more = [
       String.raw`The pitch-line speed is $r_1\omega_1$, with $r_1 = mN_1/2$ in metres and $\omega_1$ in rad/s.`,
     ],
     steps: ($, sig) => {
-      const t = train($);
+      const t = trainOf($);
       return [
         $.layout === 'idler'
           ? String.raw`Through the idler: $\omega_4 = \frac{N_1}{N_2}\cdot\frac{N_2}{N_4}\,\omega_1 = \frac{${$.N1}}{${$.N4}}(${sig($.rpm)}) = ${sig(Math.abs(t.w4))}\ \mathrm{rpm}$.`
@@ -319,7 +319,7 @@ const more = [
     title: 'Application: a road bike’s drivetrain',
     exam: 'u5',
     ch: '16',
-    lab: 'bike',
+    lab: 'gearbox',
     src: 'Hibbeler §16.3',
     topics: ['gears', 'belt'],
     // Structure: the speed a cadence gives, or the cadence a speed needs; small or big ring, any cog.
@@ -405,7 +405,7 @@ const more = [
     sim: {
       scenario: 'cruise',
       setup(s, $) {
-        Object.assign(s, { cadence: $.cad, Nf: $.Nf, Nr: $.Nr, width: $.w, crank: 172.5 });
+        Object.assign(s, { cadence: $.cad, Nf: $.Nf, Nr: $.Nr, width: $.w, crank: 172.5, asks: $.find === 'cadence' ? 'cadence' : '' });
       },
       // For the cadence, the lab's speed at that cadence must be the stated speed.
       read: (c, s, $) => ($.find === 'speed' ? { q: c.kmh, w: c.wheelRpm } : { q: s.cadence * ($.kmh / c.kmh), w: c.chain }),

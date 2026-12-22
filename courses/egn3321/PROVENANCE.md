@@ -28,11 +28,12 @@ between the same ends (`paths`). The problems cover Hibbeler Dynamics Chapter 14
 The numbers are generated and cited by section.
 
 Unit 5 is planar kinematics of a rigid body. The labs are an instantaneous centre
-(`ic`: a ladder, a rolling wheel, and a four-bar), a slider-crank, and rolling
-without slip. The problems cover Hibbeler Dynamics Chapter 16: belts and external
-gears, absolute motion, relative velocity, the instantaneous centre, rolling, and
-relative acceleration. The numbers are generated and cited by section. Rotating
-axes (§16.8) stay out.
+(`ic`: a ladder, a rolling wheel, a four-bar, and a free bar), a slider-crank, one motion
+seen from the ground and from turning axes (`coriolis`), rolling without slip, and gears
+(`gearbox`: belts, gear pairs, trains, and a road bike). The problems cover Hibbeler Dynamics
+Chapter 16: belts and gears, absolute motion, relative velocity, the instantaneous centre,
+rolling, relative acceleration, and rotating axes (§16.8). The numbers are generated and
+cited by section.
 
 Unit 6 is planar kinetics of a rigid body. The labs are mass moments of composite
 bodies (`inertia`), a bar or plate released about a pin (`pendulum`), and roll or

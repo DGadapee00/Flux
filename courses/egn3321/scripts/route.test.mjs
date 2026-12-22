@@ -84,6 +84,8 @@ test('a link to a retired lab opens the one that took it over', () => {
   for (const hash of [`#/${COURSE}/u2/highway`, '#/highway']) assert.equal(parseRoute(hash).labId, 'curve');
   // Stopping a car is now two cases of the energy line lab.
   for (const hash of [`#/${COURSE}/u3/stopping`, '#/stopping']) assert.equal(parseRoute(hash).labId, 'collar');
+  // The road bike is now a case of the gears lab.
+  for (const hash of [`#/${COURSE}/u5/bike`, '#/bike']) assert.equal(parseRoute(hash).labId, 'gearbox');
   // The helmet lab is now two cases of the impulse lab.
   for (const hash of [`#/${COURSE}/u4/helmet`, '#/helmet']) assert.equal(parseRoute(hash).labId, 'impulse');
 });

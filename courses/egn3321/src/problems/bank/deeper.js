@@ -352,7 +352,7 @@ const deeper = [
     sim: {
       scenario: 'linkage',
       setup(s, $) {
-        Object.assign(s, { mode: 'link', crank: $.a, coupler: $.b, rocker: $.c, ground: $.d, linkTheta: $.theta, linkOmega: linkage($).wCrank });
+        Object.assign(s, { mode: 'link', crank: $.a, coupler: $.b, rocker: $.c, ground: $.d, linkTheta: $.theta, linkOmega: linkage($).wCrank, asks: $.driver === 'rocker' ? 'linkOmega' : '' });
       },
       read: (c) => ({ wab: Math.abs(c.omega) }),
     },

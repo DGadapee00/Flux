@@ -49,3 +49,14 @@ What each rebuilt part replaced. The design is
 | `unit-4/paths.js`, `unit-4/pathwork.js` | Three fixed paths in a flat drawing, and their sums. The lab is now a landscape you draw a route over |
 | `unit-4/u3-work-energy.html`, `unit-4/u3-setups.js` | The notes before the energy line, and their lab setups |
 | `unit-4/u3-predictions.js` | All of the course's predictions before the Unit 4 labs changed |
+
+## Unit 5
+
+| File | What it was |
+|---|---|
+| `unit-5/ic.js`, `unit-5/slider-crank.js`, `unit-5/rolling.js` | Flat drawings with a slider for the position. They are now scenes that move and that you pull |
+| `unit-5/coriolis.js` | The shaper with a curve of its angular acceleration. The lab now shows one motion from the ground and from turning axes. The shaper is its last case |
+| `unit-5/gearbox.js` | Gear trains as circles. The lab now has solid gears, belts and a ring gear |
+| `unit-5/bike.js` | The road bike as its own lab. It is now a case of Gears. Old links to it open Gears |
+| `unit-5/u5-rigid-kinematics.html`, `unit-5/u5-setups.js` | The notes before the new labs, and their lab setups |
+| `unit-5/u5-predictions.js` | All of the course's predictions before the Unit 5 labs changed |

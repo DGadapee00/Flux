@@ -30,7 +30,6 @@ const loaders = {
   strike: () => import('./strike.js'),
   // Application labs: flat labs, app: true.
   gearbox: () => import('./gearbox.js'),
-  bike: () => import('./bike.js'),
   hoist: () => import('./hoist.js'),
   tipover: () => import('./tipover.js'),
   wheelchair: () => import('./wheelchair.js'),

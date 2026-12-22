@@ -135,8 +135,8 @@ export default defineScene({
 
     const circle = ([x, y], r) => Array.from({ length: 49 }, (_, i) => [x + r * cos((i * PI) / 24), y + r * sin((i * PI) / 24), 0.02]);
     const touch = q.at(0);
-    h.ring[0].draw(t > 0.03 ? circle(spot(touch.a), r1) : [[0, -60], [0, -61]]);
-    h.ring[1].draw(t > 0.03 ? circle(spot(touch.b), r2) : [[0, -60], [0, -61]]);
+    h.ring[0].draw(t > 0.03 ? circle(spot(touch.a), r1) : []);
+    h.ring[1].draw(t > 0.03 ? circle(spot(touch.b), r2) : []);
     // The line of impact, through both centres where they touch.
     const n = R([1, 0]);
     const long = 1.9;
@@ -178,7 +178,7 @@ export default defineScene({
       const along = [from[0] + n[0] * v[0] * long1, from[1] + n[1] * v[0] * long1];
       return [[...from, 0.4], [...along, 0.4], [from[0] + x * long1, from[1] + y * long1, 0.4]];
     };
-    h.parts.draw(...(!before && abs(s.theta) > 1 ? [legs(a, q.a, r1), legs(b, q.b, r2)] : [[[0, -60], [0, -61]]]));
+    h.parts.draw(...(!before && abs(s.theta) > 1 ? [legs(a, q.a, r1), legs(b, q.b, r2)] : [[]]));
 
     // The aim: the yellow dot slides the puck across its path, and the arrow is its speed.
     const from = spot(q.at(-S).a);

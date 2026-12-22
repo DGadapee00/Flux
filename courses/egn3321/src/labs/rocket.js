@@ -121,7 +121,7 @@ export default defineScene({
     const pts = Array.from({ length: N + 1 }, (_, i) => q.at((q.fuel * i) / N)).map((p, i) => [X((q.fuel * i) / N), Y(p.v), 0.05]);
     h.trace.draw(pts, (b / q.fuel) * N);
     const alone = rocketRun({ ...s, split: null });
-    h.plain.draw(two ? Array.from({ length: 81 }, (_, i) => [X((q.fuel * i) / 80), Y(alone.at((q.fuel * i) / 80).v), 0.02]) : [[0, -60], [0, -61]]);
+    h.plain.draw(two ? Array.from({ length: 81 }, (_, i) => [X((q.fuel * i) / 80), Y(alone.at((q.fuel * i) / 80).v), 0.02]) : []);
 
     // The rocket. Its tank spans the graph, and what has burned is empty from the engine end.
     const at = X(b);
@@ -178,7 +178,7 @@ export default defineScene({
       h.knob.position.set(x, DECK + 0.62, 0.55);
       stage.say(tags.drop, gone > 0 ? `${kg(c.dropped)} of empty tank dropped` : `drop ${kg(c.dropped)} here`);
       tags.drop.position.set(min(2.6, max(-2.9, x)), DECK + 0.98, 0);
-    } else h.divider.draw([[0, -60], [0, -61]]);
+    } else h.divider.draw([]);
     stage.show(tags.drop, two);
 
     const done = t >= q.T * (1 - 1e-9);
