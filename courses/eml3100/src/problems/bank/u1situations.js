@@ -525,8 +525,8 @@ export default [
   }),
 
   problem({
-    id: 'u1.3.tyre',
-    title: 'Tyre pressure on a cold morning',
+    id: 'u1.3.tire',
+    title: 'Tire pressure on a cold morning',
     exam: 'u1',
     ch: '3',
     lab: null,
@@ -539,7 +539,7 @@ export default [
       cold: fahrenheit(-10, 40, 5),
     },
     derive: ($) => ({ p2: (($.psi + 14.7 * PA_PER_PSI) * fromF($.cold)) / fromF($.hot) }),
-    text: (T) => String.raw`A tyre is filled to ${T.psi} psi on its gauge at ${T.hot} °F. Overnight it cools to ${T.cold} °F. No air leaks, and the volume stays the same. The atmosphere is 14.7 psia. What does the gauge read in the morning?`,
+    text: (T) => String.raw`A tire is filled to ${T.psi} psi on its gauge at ${T.hot} °F. Overnight it cools to ${T.cold} °F. No air leaks, and the volume stays the same. The atmosphere is 14.7 psia. What does the gauge read in the morning?`,
     parts: [num('g', ($) => $.p2 - 14.7 * PA_PER_PSI, 'psi', {
       scale: PA_PER_PSI,
       label: 'gauge pressure',

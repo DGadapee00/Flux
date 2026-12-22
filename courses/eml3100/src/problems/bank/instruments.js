@@ -309,16 +309,6 @@ const instruments = [
       String.raw`$\Delta U = Q - W = ${sig($.dU / KJ)}$ kJ.`,
     ],
     second: ($) => ({ dU: integratedBalance({ Qdot: $.Q / $.t, Wdot: $.W / $.t, t: $.t }) / KJ }),
-    sim: {
-      scenario: 'heater',
-      setup(s, $) {
-        s.Qheater = $.Qheater / KJ;
-        s.Qloss = $.Qloss / KJ;
-        s.Won = $.Won / KJ;
-        s.t = $.t;
-      },
-      read: (c) => ({ dU: c.dU }),
-    },
     cases: [
       kase(cite('first-law-closed'), { Qheater: 0, Qloss: 5, Won: 20, t: 60 }, { dU: 15 }),
       kase(cite('first-law-closed'), { Qheater: 30, Qloss: 8, Won: 20, t: 120 }, { dU: 42 }),
@@ -330,7 +320,7 @@ const instruments = [
     title: 'Fluid power from a motor and a pump',
     exam: 'u2',
     ch: '4',
-    lab: 'balance',
+    lab: null,
     src: cite('first-law'),
     topics: ['first-law'],
     variety: ['unknown'],
@@ -362,15 +352,6 @@ const instruments = [
       String.raw`Fluid power $= \eta \times ${sig($.electric / KJ)} = ${sig($.fluid / KJ)}$ kW.`,
     ],
     second: ($) => ({ fluid: Math.exp(Math.log($.etaM) + Math.log($.etaP)) * $.electric / KJ }),
-    sim: {
-      scenario: 'chain',
-      setup(s, $) {
-        s.electric = $.electric / KJ;
-        s.etaM = $.etaM;
-        s.etaP = $.etaP;
-      },
-      read: (c) => ({ fluid: c.fluid }),
-    },
     cases: [kase(cite('first-law'), { electric: 2.5, etaM: 0.9, etaP: 0.8 }, { fluid: 1.8 })],
   }),
 
@@ -420,21 +401,6 @@ const instruments = [
       if (W < 0 && dU === -W) return { kind: 'won' };
       return { kind: 'wby' };
     },
-    sim: {
-      scenario: 'heater',
-      setup(s, $) {
-        const kJ = $.amount / KJ;
-        s.Qheater = $.cross === 'heater' ? kJ : 0;
-        s.Qloss = $.cross === 'leak' ? kJ : 0;
-        s.Won = $.cross === 'paddle' ? kJ : 0;
-        s.t = 60;
-      },
-      read: (c, _state, $) => {
-        const want = $.cross === 'leak' ? -$.amount : $.amount;
-        if (Math.abs(c.dU - want) > 0.01) return { kind: 'mismatch' };
-        return { kind: $.cross === 'heater' ? 'qin' : $.cross === 'leak' ? 'qout' : 'won' };
-      },
-    },
     cases: [
       kase(cite('first-law-closed'), { amount: 30, cross: 'heater' }, { kind: 'qin' }),
       kase(cite('first-law-closed'), { amount: 8, cross: 'leak' }, { kind: 'qout' }),
@@ -448,7 +414,7 @@ const instruments = [
     kind: 'conceptual',
     exam: 'u2',
     ch: '4',
-    lab: 'balance',
+    lab: null,
     src: cite('first-law'),
     topics: ['first-law'],
     variety: ['configuration'],
@@ -483,18 +449,6 @@ const instruments = [
         : seriesEfficiency([$.etaM / 2, $.etaP / 2]);
       const ratio = after / before;
       return { factor: Math.abs(ratio - 0.5) < 1e-9 ? 'half' : Math.abs(ratio - 0.25) < 1e-9 ? 'quarter' : 'same' };
-    },
-    sim: {
-      scenario: 'chain',
-      setup(s, $) {
-        s.etaM = $.etaM;
-        s.etaP = $.etaP;
-        s.electric = 2.5;
-      },
-      read: (c, state, $) => {
-        if (Math.abs(c.overall - seriesEfficiency([state.etaM, state.etaP])) > 1e-12) return { factor: 'mismatch' };
-        return { factor: $.cut === 'one' ? 'half' : 'quarter' };
-      },
     },
     cases: [
       kase(cite('first-law'), { etaM: 0.9, etaP: 0.8, cut: 'one' }, { factor: 'half' }),

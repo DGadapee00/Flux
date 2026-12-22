@@ -2,7 +2,7 @@
  * Worked examples the labs can show. `tag` matches the notes after "Worked example · ".
  * `read` pairs a lab value with the number printed in the notes. notes-check allows 2%.
  */
-import { fromC, fromF, gas, mixP, toC, toF, waterTP } from '@flux/subjects/thermo';
+import { fromC, fromF, gas, mixP, satT, toC, toF, waterTP } from '@flux/subjects/thermo';
 
 const AIR = gas('air');
 
@@ -116,119 +116,108 @@ export const SETUPS = {
   u2: {
     s1: [
       {
-        tag: 'a paddle wheel in a tank',
+        tag: 'Situation · A water heater through a day',
         lab: 'balance',
-        scenario: 'paddle',
-        read: (c) => ({ dU: [c.dU / 1e3, 15] }),
+        scenario: 'day',
+        read: (c) => ({ put: [c.put / 1e6, 38.05], lost: [c.lost / 1e6, 8.06], first: [c.first, 6748], mass: [c.mass, 179.8] }),
       },
       {
-        tag: 'a heater and a paddle',
+        tag: 'Situation · Switching it off for a weekend',
         lab: 'balance',
-        scenario: 'heater',
-        read: (c) => ({ dU: [c.dU / 1e3, 42] }),
-      },
-      {
-        tag: 'a motor and a pump',
-        lab: 'balance',
-        scenario: 'chain',
-        read: (c) => ({ overall: [c.overall, 0.72], fluid: [c.fluid / 1e3, 1.8] }),
+        scenario: 'off',
+        setup(s) {
+          s.t = 48 * 3600 - 1;
+        },
+        read: (c) => ({ T: [c.T, 37.4], lost: [c.lost / 1e6, 13.06], other: [c.otherLost / 1e6, 16.89], saved: [c.saved / 1e6, 3.83] }),
       },
     ],
     s2: [
       {
-        tag: 'expansion at constant pressure',
+        tag: 'Method · Heating under a fixed load',
         lab: 'piston',
         scenario: 'isobaric',
-        read: (c) => ({ W: [c.W / 1e3, 10.0], Q: [c.Q / 1e3, 35.64], T2: [toC(c.T2), 327.1] }),
+        read: (c) => ({ W: [c.W / 1e3, 10.0], dU: [c.dU / 1e3, 25.64], Q: [c.Q / 1e3, 35.64], m: [c.m, 0.1161] }),
       },
       {
-        tag: 'expansion at constant temperature',
+        tag: 'Method · Expansion at constant temperature',
         lab: 'piston',
         scenario: 'isothermal',
         read: (c) => ({ W: [c.W / 1e3, 8.789], Q: [c.Q / 1e3, 8.789] }),
       },
       {
-        tag: 'a compression',
+        tag: 'Method · A piston against a spring',
         lab: 'piston',
-        scenario: 'isothermal',
-        setup(s) {
-          s.p1 = 100e3;
-          s.T1 = fromC(30);
-          s.m = 1;
-          s.V2 = (s.m * AIR.R * s.T1) / (s.p1 * 3);
-        },
-        read: (c) => ({ W: [c.W / 1e3, -95.6], Q: [c.Q / 1e3, -95.6] }),
+        scenario: 'spring',
+        read: (c) => ({ p2: [c.p2 / 1e3, 300], W: [c.W / 1e3, 2.5], T2: [c.T2, 675.3] }),
       },
     ],
     s3: [
       {
-        tag: 'a polytropic expansion',
+        tag: 'Method · A polytropic expansion',
         lab: 'piston',
         scenario: 'polytropic',
-        read: (c) => ({ p2: [c.p2 / 1e3, 164.9], W: [c.W / 1e3, 11.34], T2: [toC(c.T2), 122.8], Q: [c.Q / 1e3, 2.534] }),
+        read: (c) => ({ p2: [c.p2 / 1e3, 164.9], W: [c.W / 1e3, 11.34], T2: [c.T2, 395.9], Q: [c.Q / 1e3, 2.53] }),
       },
       {
-        tag: 'polytropic with n = 1.4',
+        tag: 'Situation · A hand pump, quick and slow',
         lab: 'piston',
-        scenario: 'polytropic',
-        setup(s) {
-          const T1 = fromC(200);
-          s.p1 = 800e3;
-          s.T1 = T1;
-          s.n = 1.4;
-          s.m = (s.p1 * 0.02) / (AIR.R * T1);
-          s.V2 = 0.05;
-        },
-        read: (c) => ({
-          p2: [c.p2 / 1e3, 221.8],
-          W: [c.W / 1e3, 12.27],
-          T2: [toC(c.T2), 54.81],
-          Q: [c.Q / 1e3, -0.1627],
-        }),
+        scenario: 'push',
+        read: (c) => ({ T2: [toC(c.T2), 172.2], p2: [c.p2 / 1e3, 467], W: [c.W, -56.2], Q: [c.Q, -3.8], n: [c.n, 1.37] }),
+      },
+      {
+        tag: 'Situation · A diesel with no spark plug',
+        lab: 'piston',
+        scenario: 'diesel',
+        read: (c) => ({ T2: [toC(c.T2), 658.4], p2: [c.p2 / 1e6, 5.35], W: [c.W, -265.7] }),
+      },
+    ],
+    s7: [
+      {
+        tag: 'Situation · Quenching a steel part',
+        lab: 'quench',
+        scenario: 'steel',
+        read: (c) => ({ Tf: [c.Tf, 71.2], Q: [c.Qend / 1e3, 856] }),
+      },
+      {
+        tag: 'Situation · Naming a metal',
+        lab: 'quench',
+        scenario: 'metal',
+        read: (c) => ({ Tf: [c.Tf, 40.5], Q: [c.Qend / 1e3, 21.42] }),
+      },
+      {
+        tag: 'Situation · An electric kettle',
+        lab: 'balance',
+        scenario: 'kettle',
+        read: (c) => ({ first: [c.first, 230], mass: [c.mass, 0.998] }),
       },
     ],
     s5: [
       {
-        tag: 'boiling in a piston–cylinder',
+        tag: 'Situation · Steam lifting a loaded piston',
         lab: 'piston',
         scenario: 'steam',
-        read: (c) => ({ W: [c.W / 1e3, 21.04], Q: [c.Q / 1e3, 237.4], x2: [c.x2, 0.4252], T2: [toC(c.T2), 151.8] }),
+        read: (c) => ({ W: [c.W / 1e3, 21.04], Q: [c.Q / 1e3, 237.4], x2: [c.x2, 0.4252] }),
       },
       {
-        tag: 'past the dome',
+        tag: 'Method · Past the dome',
         lab: 'piston',
         scenario: 'steam',
         setup(s) {
           s.m = 1;
           s.x1 = 0.4;
-          s.V2 = 0.4986;
+          s.V2 = 0.49862;
         },
-        read: (c) => ({ W: [c.W / 1e3, 174.0], Q: [c.Q / 1e3, 1530] }),
+        read: (c) => ({ W: [c.W / 1e3, 174.0], Q: [c.Q / 1e3, 1530], T2: [toC(c.T2), 275] }),
       },
       {
-        tag: 'a six-inch coil',
-        lab: 'kettle',
-        scenario: 'six',
-        read: (c) => ({ Q: [c.q / 1e3, 335.0], t: [c.time, 363.6] }),
-      },
-      {
-        tag: 'the eight-inch coil',
-        lab: 'kettle',
-        scenario: 'eight',
-        read: (c) => ({ Q: [c.q / 1e3, 335.0], t: [c.time, 216.4] }),
-      },
-      {
-        tag: 'half a kilogram',
-        lab: 'kettle',
-        scenario: 'half',
-        read: (c) => ({ Q: [c.q / 1e3, 167.5], t: [c.time, 181.8] }),
-      },
-      {
-        tag: 'a warmer start',
-        lab: 'kettle',
-        scenario: 'six',
-        setup(s) { s.T1 = fromC(60); },
-        read: (c) => ({ Q: [c.q / 1e3, 167.8], t: [c.time, 182.1] }),
+        tag: 'Method · A rigid tank of wet steam',
+        lab: 'phase',
+        scenario: 'tank',
+        setup(s) {
+          s.T = fromC(141);
+          s.v = mixP(satT(fromC(101)).p, 0.1).v;
+        },
+        read: (c) => ({ x: [c.x, 0.327], p: [c.p / 1e3, 371.8] }),
       },
     ],
   },

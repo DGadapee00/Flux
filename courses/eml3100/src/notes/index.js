@@ -32,9 +32,10 @@ export const NOTES = {
       { id: 's1', n: 1, title: 'Energy, heat and work', lab: 'balance', ch: ['4'], topics: ['first-law'] },
       { id: 's2', n: 2, title: 'Boundary work', lab: 'piston', ch: ['4'], topics: ['boundary-work'], home: true },
       { id: 's3', n: 3, title: 'Polytropic processes', lab: 'piston', ch: ['4'], topics: ['polytropic'] },
-      { id: 's4', n: 4, title: 'Internal energy and specific heats', lab: null, ch: ['4'], topics: ['specific-heats'] },
-      { id: 's5', n: 5, title: 'The first law with steam', lab: 'piston', ch: ['4'], topics: ['first-law', 'superheated'] },
-      { id: 's6', n: 6, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's4', n: 4, title: 'Internal energy and specific heats', lab: 'piston', ch: ['4'], topics: ['specific-heats'] },
+      { id: 's7', n: 5, title: 'Solids and liquids', lab: 'quench', ch: ['4'], topics: ['solids-liquids'] },
+      { id: 's5', n: 6, title: 'The first law with steam', lab: 'piston', ch: ['4'], topics: ['first-law', 'superheated'] },
+      { id: 's6', n: 7, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },
   u3: {

@@ -10,7 +10,7 @@ import { LAB_META } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
-const LIMIT = { piston: 1e-8, nozzle: 1e-5, devices: 1e-8 };
+const LIMIT = { nozzle: 1e-5, devices: 1e-8 };
 const OUT_LABEL = '<b>What the course model leaves out.</b>';
 const NAMED = /tesla|rheem|bosch|stiebel|rinnai|navien|ecosmart/i;
 

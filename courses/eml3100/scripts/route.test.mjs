@@ -36,3 +36,9 @@ test('Unit 2 opens on boundary work, and a bare lab id finds its unit', () => {
   assert.equal(bare.examId, 'u2');
   assert.equal(bare.labId, 'piston');
 });
+
+test('a link to the retired kettle opens the hot-water tank', () => {
+  const route = parseRoute(`#/${COURSE}/u2/kettle`);
+  assert.equal(route.examId, 'u2');
+  assert.equal(route.labId, 'balance');
+});

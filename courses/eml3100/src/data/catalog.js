@@ -20,7 +20,7 @@ export const EXAMS = [
     title: 'First law for closed systems',
     chapters: '4',
     date: 'Yan Ch 4',
-    labs: ['piston', 'balance', 'kettle'],
+    labs: ['piston', 'balance', 'quench'],
     coming: [],
   },
   {
@@ -56,9 +56,9 @@ export const LAB_META = {
   phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
   manometer: { id: 'manometer', exam: 'u1', title: 'Manometer' },
   'real-gas': { id: 'real-gas', exam: 'u1', title: 'How ideal is it?' },
-  piston: { id: 'piston', exam: 'u2', title: 'Boundary work' },
-  balance: { id: 'balance', exam: 'u2', title: 'Energy balance' },
-  kettle: { id: 'kettle', exam: 'u2', title: 'Boiling on a coil', app: true },
+  piston: { id: 'piston', exam: 'u2', title: 'Piston' },
+  balance: { id: 'balance', exam: 'u2', title: 'Hot-water tank' },
+  quench: { id: 'quench', exam: 'u2', title: 'Quench' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle and diffuser' },
   devices: { id: 'devices', exam: 'u3', title: 'Steady-flow devices' },
   heater: { id: 'heater', exam: 'u3', title: 'Water heater', app: true },
@@ -71,7 +71,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. A saved link opens the lab that took over. */
-export const RETIRED = { canner: 'phase' };
+export const RETIRED = { canner: 'phase', kettle: 'balance' };
 
 export const CHAPTER_TITLES = {
   2: 'Properties of a pure substance',
