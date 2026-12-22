@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EGN 3321 · Dynamics · Unit 8 · Hibbeler Ch 19</p>
   <h1>Rigid-body impulse and momentum</h1>
-  <p class="lede">Unit 4 gave a particle's momentum and angular momentum. This unit adds them up over a rigid body in the plane, as Unit 7 did for energy. Momentum methods suit forces that act over a known time, or too briefly to measure. Part I defines a body's angular momentum and the angular impulse that changes it. Part II shows when angular momentum is conserved, and uses that to solve impacts that miss the mass centre. Part III applies it to a bat meeting a baseball.</p>
+  <p class="lede">Unit 4 gave a particle's momentum and angular momentum. This unit adds them up over a rigid body in the plane, as Unit 7 did for energy. Momentum methods suit forces that act over a known time, or too briefly to measure. Part I defines a body's angular momentum and the angular impulse that changes it. Part II shows when angular momentum is conserved, and uses that to solve impacts that miss the mass centre. Part III applies it to a bat meeting a baseball. Both labs move, and you act on the thing itself: pull the weights in, or slide the ball along the bar.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -55,6 +55,10 @@ H_G = I_G\,\omega, \qquad H_P = \vec r_{G/P}\times m\vec v_G + I_G\,\omega.
 <div class="box ex"><span class="tag">Worked example · a swinging bar</span>
 <p>A 3 kg bar 1.2 m long swings about a pin at one end at 2.33 rad/s. Then \(I_O = 3(1.44)/3 = 1.44\) kg·m², and \(H_O = 3.36\) kg·m²/s. Split the other way: \(m v_G (L/2) = 3(1.40)(0.6) = 2.52\), and \(I_G\omega = 0.36(2.33) = 0.84\). The two add to 3.36.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a ball that slides and then rolls</span>
+<p>A bowling ball of mass \(m\) and radius \(R\) is let go at 7 m/s, sliding and not turning. The floor's friction is unknown. But friction acts along the floor, so it has no moment about a point on the floor. The angular momentum about that point is kept.</p>
+<p>Before: \(mv_0R\). Once it rolls, \(\omega = v/R\): \(mvR + \tfrac25mR^2(v/R) = \tfrac75mvR\). So \(v = \tfrac57(7) = 5\) m/s, whatever the friction. The energy left is \(\tfrac12(\tfrac75)m(5)^2 = 17.5m\) out of \(24.5m\). Two sevenths went into heat.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Writing \(H_P = I_G\omega\) about a point that is not the mass centre. For the rolling disk that gives 1 kg·m²/s about the contact point instead of 3. The moment of the linear momentum, \(mvR\), is the larger part. Hibbeler §19.1.</p>
 </div>
@@ -79,6 +83,14 @@ H_G = I_G\,\omega, \qquad H_P = \vec r_{G/P}\times m\vec v_G + I_G\,\omega.
 </div>
 <div class="box ex"><span class="tag">Worked example · coasting down</span>
 <p>Switch the motor off at 30 rad/s. Only the bearings act, so the flywheel stops after \(5(30)/5 = 30\) s. Its angular momentum, 150 kg·m²/s, is what the bearings' 5 N·m must remove.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a motor that builds up</span>
+<p>A 25 kg rotor with radius of gyration 0.2 m has \(I = 1\) kg·m². It starts from rest. The motor's torque grows steadily from zero to 10 N·m in 2 s, then holds for 3 s.</p>
+<p>The angular impulse is the area under the torque against time. The rise is a triangle: \(\tfrac12(10)(2) = 10\) N·m·s, so \(\omega = 10\) rad/s at 2 s. The steady part is a rectangle: \(10(3) = 30\) N·m·s more. At the end \(\omega = 40\) rad/s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · where to strike a cue ball</span>
+<p>A cue strikes a ball at rest with a level impulse \(P\), at height \(h\) above the table. The linear form gives \(P = mv\). The angular form about G gives \(P(h - R) = \tfrac25mR^2\omega\).</p>
+<p>To roll at once it needs \(v = \omega R\). Divide the two: \(h - R = \tfrac25R\). So strike it at \(h = \tfrac75R\) above the table, 42 mm for a ball of radius 30 mm. Lower and it slides ahead of its spin. Higher and it spins ahead of its slide.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Leaving out the bearing friction. It acts for the whole interval, so its impulse counts as fully as the motor's. Without it the flywheel above would reach 34 rad/s in 4 s instead of 30. Hibbeler §19.2.</p>
@@ -116,13 +128,25 @@ I_1\omega_1 = I_2\omega_2, \qquad \frac{T_2}{T_1} = \frac{I_1}{I_2}.
 <p>A 30 g bullet at 200 m/s embeds in the end of a 5 kg bar 1.2 m long hanging from a pin at its top. The pin pushes back during the blow, so linear momentum is not kept. About the pin it has no moment: \(0.03(200)(1.2) = (2.4 + 0.03(1.44))\omega\), so \(\omega = 2.95\) rad/s.</p>
 <p>Then energy carries the swing: \(\tfrac12(2.443)(2.947)^2 = 10.6\) J lifts the bar's centre and the bullet. With \(29.8(1 - \cos\theta) = 10.6\), the bar swings to \(\theta = 49.9^\circ\). Of the bullet's 600 J, all but 10.6 J went into the embedding.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a spacecraft slows its spin</span>
+<p>A spacecraft with \(I_0 = 60\) kg·m² spins at 5 rad/s, with two 15 kg weights held 0.6 m from its axis. Then it lets them out on arms to 2.4 m. \(I\) rises from \(60 + 2(15)(0.36) = 70.8\) to \(60 + 2(15)(5.76) = 232.8\) kg·m².</p>
+<p>\(H = 354\) kg·m²/s stays, so the spin falls to \(354/232.8 = 1.52\) rad/s. The kinetic energy falls from 885 J to 269 J. The weights pull outward on the arms as they go, and the winch that pays them out takes up the 616 J. No thruster fires.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · two disks and a clutch</span>
+<p>A solid 8 kg disk of radius 0.2 m turns at 1200 rpm, which is 125.7 rad/s. A clutch presses it against a second disk at rest, 8 kg and 0.1 m in radius. The shafts turn freely.</p>
+<p>The clutch turns one back and the other forward by the same angular impulse, so the total is kept. \(I_A = 0.16\) and \(I_B = 0.04\) kg·m², so \(\omega = 0.16(125.7)/0.20 = 100.5\) rad/s. The kinetic energy falls from 1263 J to 1011 J. The clutch faces make 253 J of heat, however gently it closes.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a spinning wheel turned over</span>
+<p>A student sits still on a free stool, holding a bicycle wheel with its axle upright. The wheel is 4 kg with radius of gyration 0.25 m, so \(I_w = 0.25\) kg·m². At 300 rpm, 31.4 rad/s, it holds \(h = 7.85\) kg·m²/s.</p>
+<p>Then the student turns the axle upside down. The wheel's share about the upright axis goes from \(+h\) to \(-h\). Nothing outside turns the stool about that axis, so the student takes up \(2h = 15.7\) kg·m²/s. With 5 kg·m² in all, the student turns at 3.14 rad/s, the way the wheel first spun.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Assuming the kinetic energy is kept too. For the turntable it rises from 20.5 J to 35.4 J. Angular momentum is kept because no torque acts; energy is not, because the arms do work. Hibbeler §19.3.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Keeping linear momentum through a blow on a pinned body. For the bullet that gives \(\omega = mu/((M + m)d) = 0.994\) rad/s instead of 2.95. The pin's impulse is large and outside; only its moment about the pin vanishes. Hibbeler §19.3.</p>
 </div>
-<p>In the Spin lab, press Play. The masses go in and out: the teal line for \(H\) stays flat while \(\omega\) and the kinetic energy rise together.</p>
+<p>In the Pull in lab, drag the yellow ring in or out while the body turns. The band keeps its length: that is \(H\). Teal is the body's share and white the weights'. The Pull view shows the force on the weights, and the area under it is the work done.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The turntable has no bearing friction, and the masses are points on light arms. A real skater's arms carry mass along their length, and the ice exerts a small friction torque, so the spin slowly decays.</p>
 </div>
@@ -154,13 +178,21 @@ I_1\omega_1 = I_2\omega_2, \qquad \frac{T_2}{T_1} = \frac{I_1}{I_2}.
 <p>A 0.3 kg puck at 5 m/s strikes the end of a free 2 kg bar 1 m long on smooth ice, with \(e = 0.6\). Nothing outside acts, so linear momentum and angular momentum about G are both kept. The bar acts at its end like a mass \(1/(1/M + a^2/I_G) = 1/(0.5 + 1.5) = 0.5\) kg. The contact impulse is \(1.6(5)/(1/0.3 + 2) = 1.5\) N·s.</p>
 <p>So \(v_G = 0.75\) m/s, \(\omega = 1.5(0.5)/0.1667 = 4.5\) rad/s, and the puck stops dead. Struck at its centre, the bar cannot turn: it takes 2.09 N·s, moves off at 1.04 m/s, and the puck bounces back at 1.96 m/s.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a falling bar catches on a hook</span>
+<p>A 4 kg bar 1.5 m long is dropped level and falls 2 m, so it moves at \(v = \sqrt{2(9.81)(2)} = 6.26\) m/s. One end catches on a fixed hook. The hook's impulse is unknown, but it has no moment about the hook.</p>
+<p>About the hook, \(mv\tfrac L2 = \tfrac13mL^2\omega\), so \(\omega = \dfrac{3v}{2L} = 6.26\) rad/s. The bar's middle now falls at \(\omega\tfrac L2 = 4.70\) m/s. So the hook gave \(4(6.26 - 4.70) = 6.26\) N·s. A quarter of the kinetic energy is gone, for any bar and any drop.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a wheel meets a kerb</span>
+<p>A solid disk of radius 0.3 m rolls at 3 m/s into a kerb 0.09 m high, and turns about the kerb's edge. Take moments about the edge. Before: \(mv(R - h) + \tfrac12mRv\). After: \(\tfrac32mR^2\omega'\).</p>
+<p>So \(\omega' = \dfrac{3(0.21 + 0.15)}{1.5(0.09)} = 8\) rad/s, down from 10. To climb it needs \(\tfrac12(\tfrac32mR^2)\omega'^2 = mgh\), which is \(\omega' = 3.62\) rad/s. Back through the blow, that is a rolling speed of 1.36 m/s. The energy method alone gives 1.08 m/s, because it misses what the blow takes.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Writing restitution with the bar's mass-centre speed. The contact point moves at \(\omega d\), not \(\omega L/2\). For the end strike that slip gives \(v = 1.4 - 2.4 = -1.0\) m/s, a bounce that does not happen. Hibbeler §19.4.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Placing the centre of percussion at the mass centre. Struck at \(L/2\), the bar would try to translate, and the pin must hold its top back. The point with no pin impulse is \(I_O/(M\bar r)\), farther out. Hibbeler §19.4.</p>
 </div>
-<p>In the Strike lab, slide the strike point along the bar. The teal curve, the pin's impulse, crosses zero at two-thirds. Switch to the free bar and the chart shows its spin instead.</p>
+<p>In the Strike lab, slide the yellow ball up and down and let it go. Watch the teal arrow at the pin. It points back for a high hit, forward for a low one, and vanishes at two-thirds. The Where to hit it view draws the pin's impulse for every place on the bar. On ice it draws the speed of the bar's middle instead.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The blow is instantaneous and the bar rigid. A real bar flexes, and the ball's contact lasts a millisecond or so. Gravity's impulse over that time is negligible, which is why only the pin's impulse matters during the blow. The ball is a point with no spin and no friction at the contact.</p>
 </div>
@@ -195,7 +227,7 @@ I_1\omega_1 = I_2\omega_2, \qquad \frac{T_2}{T_1} = \frac{I_1}{I_2}.
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Treating the bat as a wall: \(v = e(\omega_0 d + u)\). At the centre of percussion that gives 35.5 m/s, 79 mph, instead of 105 mph. The bat is still moving after the blow, at \(\omega_1 d = 11.6\) m/s, and the ball leaves faster than that by the rebound. Hibbeler §19.4.</p>
 </div>
-<p>In the Bat lab, move the contact point along the bat and watch the exit speed. The dashed teal line marks the centre of percussion, where the hands feel nothing.</p>
+<p>In the Strike lab, choose A bat. Slide the ball to change where it meets the bat. The teal point is the centre of percussion, where the hands feel no sting. The Where to hit it view shows that the ball leaves fastest a little farther out.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>A real bat carries more of its mass in the barrel and is gripped a few inches up the handle, which moves its centre of percussion outward. It also flexes: struck away from its vibration nodes it rings, and the ringing stings more than the rigid-body impulse. The ball compresses, so \(e\) falls as the impact speed rises. Spin, contact friction and the tilt of the swing are left out.</p>
 </div>
@@ -209,6 +241,9 @@ I_1\omega_1 = I_2\omega_2, \qquad \frac{T_2}{T_1} = \frac{I_1}{I_2}.
 <li>No moment about O: \(I_1\omega_1 = I_2\omega_2\), and \(T = H^2/2I\), so \(T_2/T_1 = I_1/I_2\).</li>
 <li>Pinned bar struck at \(d\): \(\omega = mud(1+e)/(I_O + md^2)\), \(v = \omega d - eu\), pin impulse \(J = M\omega\bar r + mv - mu\).</li>
 <li>Centre of percussion: \(d = I_O/(M\bar r)\). Uniform bar: \(2L/3\).</li>
+<li>A body caught at a point C: \(H_C\) just before equals \(I_C\omega\) just after. Energy is lost, so use it only before and after the catch.</li>
+<li>Sliding, then rolling: \(v = v_0/(1 + k)\), with \(k = I_G/(mR^2)\). The share lost is \(k/(1 + k)\).</li>
+<li>Two free disks joined: \(\omega = (I_A\omega_A + I_B\omega_B)/(I_A + I_B)\), with signs.</li>
 <li>Free bar struck at \(a\) from G: \(P = (1+e)u/(1/m + 1/M + a^2/I_G)\), \(v_G = P/M\), \(\omega = Pa/I_G\).</li>
 <li>Bat about the hands: \(I\omega_0 - mud = I\omega_1 + mvd\), \(v - \omega_1 d = e(\omega_0 d + u)\).</li>
 </ul>

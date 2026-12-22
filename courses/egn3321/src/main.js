@@ -24,8 +24,8 @@ import { createPractice } from './ui/problems.js';
 mountTrackBar(document.getElementById('brand'));
 
 /**
- * Two kinds of lab share this page. A scene lab (src/scene/) draws on the three.js canvas. A flat lab
- * (labs/define2d.js) hides that canvas and draws on the stage's own.
+ * Every lab here is a scene (src/scene/) and draws on the three.js canvas. The shell's stage also takes a flat
+ * lab, which hides that canvas and draws on the stage's own.
  */
 const canvas = document.getElementById('c');
 const { renderer, scene, camera, controls, labels, grid } = createScene(canvas);

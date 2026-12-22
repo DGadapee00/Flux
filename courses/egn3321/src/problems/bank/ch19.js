@@ -5,6 +5,7 @@
  * the impulse equations as a linear system with every reaction an unknown.
  */
 import { batHit, solveLinear, spinChange, spinChangeByForces, strikeBar, strikeBarByImpulses } from '@flux/subjects/mechanics/rigid-momentum.js';
+import { pulled, struck } from '../../scene/instants.js';
 import { G, choice, kase, num, problem, range } from '../kit.js';
 
 const DEG = Math.PI / 180;
@@ -300,7 +301,8 @@ const ch19 = [
     sim: {
       scenario: 'skater',
       setup(s, $) {
-        Object.assign(s, { I0: $.I0, m: $.m, r1: $.r1, r: spinUp($).r2, w1: $.w1 });
+        Object.assign(s, { I0: $.I0, m: $.m, r1: $.r1, r: spinUp($).r2, w1: $.w1, asks: $.find === 'r2' ? 'r' : '' });
+        pulled(s);
       },
       read: (c, s, $) => ({ q: $.find === 'w2' ? c.w2 : s.r, work: c.work }),
     },
@@ -373,11 +375,12 @@ const ch19 = [
       return { w: k.w, theta: maxTh / DEG };
     },
     sim: {
-      scenario: 'pinned',
+      scenario: 'bullet',
       setup(s, $) {
         Object.assign(s, { M: $.M, L: $.L, m: $.mb, u: $.u, dFrac: $.dFrac, e: 0 });
+        struck(s, 1);
       },
-      read: (c) => ({ w: c.w }),
+      read: (c) => ({ w: c.w, theta: c.theta }),
     },
     cases: [kase('Hibbeler §19.3', { M: 5, L: 1.2, mb: 0.03, u: 200, dFrac: 1 }, { w: (0.03 * 200 * 1.2) / (5 * 1.44 / 3 + 0.03 * 1.44), theta: ballistic({ M: 5, L: 1.2, mb: 0.03, u: 200, dFrac: 1 }).theta })],
   }),
@@ -398,7 +401,7 @@ const ch19 = [
       dFrac: range(0.4, 1, 0.1, ''),
       e: range(0.2, 0.8, 0.1, ''),
     },
-    valid: ($) => Math.abs(strikeBar(strikeSpec($)).J) > 0.05,
+    valid: ($) => Math.abs(strikeBar(strikeSpec($)).J) > 0.05 && Math.abs(strikeBar(strikeSpec($)).v) > 0.05,
     text: (T, $) => String.raw`A ${T.m} kg ball moving horizontally at ${T.u} m/s strikes a ${T.M} kg uniform bar ${T.L} m long, hanging at rest from a pin at its top, ${(($.dFrac * $.L)).toFixed(2)} m below the pin. The coefficient of restitution is ${T.e}. Find the bar's angular velocity, the ball's velocity after the blow (positive in its original direction), and the horizontal impulse of the pin on the bar.`,
     parts: [
       num('w', ($) => strikeBar(strikeSpec($)).w, 'rad/s', { label: 'bar ω after' }),
@@ -428,6 +431,7 @@ const ch19 = [
       scenario: 'pinned',
       setup(s, $) {
         Object.assign(s, { M: $.M, L: $.L, m: $.m, u: $.u, dFrac: $.dFrac, e: $.e });
+        struck(s);
       },
       read: (c) => ({ w: c.w, v: c.v, J: c.J }),
     },
@@ -439,7 +443,7 @@ const ch19 = [
     title: 'Where the pin feels nothing',
     exam: 'u8',
     ch: '19',
-    lab: 'strike',
+    lab: null,
     src: 'Hibbeler §19.4',
     topics: ['impact'],
     // Structure: a bare rod, a rod with a bob at its end, or a plate.
@@ -470,13 +474,6 @@ const ch19 = [
       ];
     },
     second: ($) => ({ d: percussionByImpulses($) }),
-    sim: {
-      scenario: 'percussion',
-      setup(s, $) {
-        // The lab's bar is a bare uniform rod; for the other bodies it shows the rod's own 2L/3.
-        Object.assign(s, { M: $.M, L: $.L, dFrac: $.body === 'rod' ? percussion($).d / $.L : 2 / 3 });
-      },
-    },
     cases: [kase('Hibbeler §19.4', { body: 'rod', M: 3, L: 1.2, mb: 1, b: 0.5 }, { d: 0.8 })],
   }),
 
@@ -528,6 +525,7 @@ const ch19 = [
       scenario: 'free',
       setup(s, $) {
         Object.assign(s, { M: $.M, L: $.L, m: $.m, u: $.u, e: $.e, dFrac: 0.5 + $.armFrac });
+        struck(s);
       },
       read: (c) => ({ vG: c.vG, w: Math.abs(c.w) }),
     },
@@ -539,7 +537,7 @@ const ch19 = [
     title: 'Application: off the bat',
     exam: 'u8',
     ch: '19',
-    lab: 'bat',
+    lab: 'strike',
     src: 'Hibbeler §19.4',
     topics: ['impact', 'bat'],
     vars: {
@@ -586,6 +584,7 @@ const ch19 = [
       scenario: 'wood',
       setup(s, $) {
         Object.assign(s, { M: $.M, L: $.L, u: $.u * MPH, w0: $.w0, e: 0.5, dFrac: $.dFrac });
+        struck(s, 0.8);
       },
       read: (c) => ({ v: c.v, J: c.J }),
     },
@@ -627,6 +626,7 @@ const ch19 = [
       scenario: 'skater',
       setup(s, $) {
         Object.assign(s, $.way === 'in' ? { r1: 0.8, r: 0.3 } : { r1: 0.3, r: 0.8 });
+        pulled(s);
       },
     },
     cases: [kase('Hibbeler §19.3', { way: 'in' }, { what: 'w-up|T-up' })],
@@ -671,7 +671,8 @@ const ch19 = [
     sim: {
       scenario: 'pinned',
       setup(s, $) {
-        if ($.support === 'free') Object.assign(s, { pinned: false, dFrac: 0.83 });
+        Object.assign(s, { kind: $.support === 'free' ? 'ice' : 'pin', dFrac: 0.83 });
+        struck(s);
       },
     },
     cases: [kase('Hibbeler §19.3', { support: 'pin' }, { kept: 'H-pin' })],
@@ -683,7 +684,7 @@ const ch19 = [
     exam: 'u8',
     ch: '19',
     kind: 'conceptual',
-    lab: 'bat',
+    lab: 'strike',
     src: 'Hibbeler §19.4',
     topics: ['bat'],
     vars: {
@@ -701,7 +702,7 @@ const ch19 = [
     level: 2,
     hints: [
       'Two things change along the bat: how fast the contact point moves, and how much of the bat’s inertia stands behind it.',
-      'Compare the exit speed at a few contact points with the bat equations, or move the contact point in the Bat lab.',
+      'Compare the exit speed at a few contact points with the bat equations, or slide the ball along the bat in the Strike lab.',
     ],
     steps: () => [
       'The bat’s speed at the contact grows as ω d, but its effective mass there, I/d², falls.',
@@ -728,6 +729,7 @@ const ch19 = [
       scenario: 'wood',
       setup(s, $) {
         s.u = $.pitch * MPH;
+        struck(s, 0.8);
       },
     },
     cases: [kase('Hibbeler §19.4', { pitch: 80 }, { where: 'beyond' })],

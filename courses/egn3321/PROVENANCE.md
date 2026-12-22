@@ -50,7 +50,13 @@ about one foot (`tipover`). The problems cover Hibbeler Dynamics Chapter 18: kin
 the work of a couple, energy conservation for rolling bodies and linkages, and tipping,
 in SI and in US customary units. The numbers are generated and cited by section.
 
-The notes for Units 1 through 7 are rewritten from the section list. They are not a
+Unit 8 is impulse and momentum of a rigid body. The labs are a turning body whose weights
+you pull in or let out (`spin`), and a ball that strikes a bar on a pin, a bar on ice or a
+swung bat (`strike`). The problems cover Hibbeler Dynamics Chapter 19: angular momentum,
+angular impulse, conservation of angular momentum and eccentric impact. The rules for the
+bat and the ball are cited in the notes. The numbers are generated and cited by section.
+
+The notes for Units 1 through 8 are rewritten from the section list. They are not a
 transcription. A common-mistake box names a mistake a student would make by trusting
 a common slip, and it cites the section.
 

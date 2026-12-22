@@ -7,6 +7,7 @@
 import { collide1D } from '@flux/subjects/mechanics/momentum.js';
 import { ladder } from '@flux/subjects/mechanics/rigid2d.js';
 import { G, choice, kase, num, problem, range, sym } from '../kit.js';
+import { struck } from '../../scene/instants.js';
 import { pulley } from './ch13.js';
 
 const DEG = Math.PI / 180;
@@ -436,9 +437,10 @@ const formulas = [
       return { w: ($.m * $.u * $.d) / (IO + $.m * $.d * $.d) };
     },
     sim: {
-      scenario: 'pinned',
+      scenario: 'bullet',
       setup(s, $) {
         Object.assign(s, { M: $.M, L: $.L, m: $.m, u: $.u, dFrac: $.d / $.L, e: 0 });
+        struck(s, 1);
       },
       read: (c) => ({ w: c.w }),
     },

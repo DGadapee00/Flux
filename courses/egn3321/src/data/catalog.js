@@ -76,7 +76,7 @@ export const EXAMS = [
     title: 'Rigid-body impulse and momentum',
     chapters: '19',
     date: 'Ch 19',
-    labs: ['spin', 'strike', 'bat'],
+    labs: ['spin', 'strike'],
     coming: [],
   },
 ];
@@ -109,13 +109,12 @@ export const LAB_META = {
   linkage: { id: 'linkage', exam: 'u7', title: 'Falling rod' },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
   tipover: { id: 'tipover', exam: 'u7', title: 'Tipping' },
-  spin: { id: 'spin', exam: 'u8', title: 'Spin' },
+  spin: { id: 'spin', exam: 'u8', title: 'Pull in' },
   strike: { id: 'strike', exam: 'u8', title: 'Strike' },
-  bat: { id: 'bat', exam: 'u8', title: 'Bat', app: true },
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox', hoist: 'pendulum', wheelchair: 'race' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox', hoist: 'pendulum', wheelchair: 'race', bat: 'strike' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

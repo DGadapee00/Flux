@@ -13,7 +13,7 @@ const DEG = PI / 180;
 const DT = 1 / 1000;
 
 /** θ'' = f(θ) by RK4 from (a, w) until `done(θ, ω)`, which gives the fraction of the last step to keep. */
-function step(f, a, w, done, most) {
+export function step(f, a, w, done, most) {
   const list = [[a, w]];
   let last = 1;
   for (let i = 0; i * DT < most; i++) {

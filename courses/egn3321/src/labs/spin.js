@@ -1,230 +1,243 @@
-import { spinChange, spinChangeByForces } from '@flux/subjects/mechanics/rigid-momentum.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, chartIn, circle, dot, hidden, label, line, note, sceneIn, seg, split } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, playing } from './motion.js';
-import { bindSlider, slider } from './widgets.js';
-
 /**
- * Shows that angular momentum is kept while kinetic energy is not. Two masses on a freely turning
- * body are pulled in. Nothing torques the system about its axis, so H = Iω stays the same, and ω
- * rises as I falls (Hibbeler §19.3). The kinetic energy H²/2I rises with it: the pull on the masses
- * does that work. Halve the radius of masses on a light rod and ω grows four times, not twice.
+ * Shows that pulling weights in spins a turning body up, and that the arms pay for it. Nothing outside turns the body
+ * about its axis, so H = Iω stays: the band keeps its length, and only its split between the body and the weights moves.
+ * The energy H²/2I does not stay. The gold area under the pull is the work that raises it.
  *
- * Recompute: I₁ω₁ = I₂ω₂. Check: the forces alone, integrated in time. Each mass needs a sideways
- * push m(rω̇ + 2ṙω) from its arm, and pushes the body back (spinChangeByForces).
+ * compute() uses I₁ω₁ = I₂ω₂. verify() pulls the weights in step by step with forces alone and adds up the pull's work.
  */
-const SCENARIOS = [
-  { id: 'skater', name: 'On a turntable, pulling in two 2 kg weights', I0: 2, m: 2, r1: 0.8, r: 0.8, w1: 3, rEnd: 0.2 },
-  { id: 'chair', name: 'Office chair, weights already pulled in', I0: 3, m: 3, r1: 0.7, r: 0.15, w1: 2, rEnd: 0.15 },
-  { id: 'masses', name: 'Two 1 kg masses on a light rod', I0: 0.001, m: 1, r1: 0.8, r: 0.8, w1: 2, rEnd: 0.4 },
+import { pullRun } from '@flux/subjects/mechanics/rigid-momentum-runs.js';
+import { spinChange } from '@flux/subjects/mechanics/rigid-momentum.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { WHITE, createArea, createLink, take } from '../scene/parts.js';
+import { arc, createLines, v3 } from '../scene/bodies.js';
+import { fig } from '../ui/format.js';
+
+const { PI, abs, cos, max, min, round, sin, sqrt } = Math;
+const FAR = 30;
+const base = { t: 0, asks: '' }; // asks: a slider that is itself the answer to a problem
+const scenarios = [
+  { id: 'skater', short: 'On a turntable', name: 'A person on a turntable with a 2 kg weight in each hand', I0: 2, m: 2, r1: 0.8, r: 0.2, w1: 3, ...base },
+  { id: 'chair', short: 'Office chair', name: 'An office chair and two 3 kg dumbbells', I0: 3, m: 3, r1: 0.7, r: 0.15, w1: 2, ...base },
+  { id: 'masses', short: 'A light rod', name: 'Two 1 kg masses on a rod that weighs almost nothing', I0: 0.0001, m: 1, r1: 0.8, r: 0.4, w1: 2, ...base },
+  { id: 'craft', short: 'A spacecraft', name: 'A spinning spacecraft that lets two weights out on arms', I0: 60, m: 15, r1: 0.6, r: 2.4, w1: 5, ...base },
 ];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  const { name, id: scId, ...rest } = sc;
-  void name;
-  Object.assign(state, { scenarioId: scId, anim: { playing: false }, show: { play: false }, ang: 0, q: 0, ...rest });
+const cache = { key: '', run: null };
+function runOf(s) {
+  const key = [s.I0, s.m, s.r1, s.r, s.w1].join();
+  if (key !== cache.key) Object.assign(cache, { key, run: pullRun({ I0: s.I0, m: s.m, r1: s.r1, r2: s.r, w1: s.w1 }) });
+  return cache.run;
 }
+const LEAD = 0.9;
+const PULL = 1.5;
+const time = clock({ end: () => LEAD + PULL + 4 });
+const pace = (s) => { s.run.speed = 1; };
+const wide = (s) => s.scenarioId === 'craft';
+const reach = (s) => (wide(s) ? [0.3, 4] : [0.1, 1]);
 
-const smooth = (q) => 0.5 - 0.5 * Math.cos(Math.PI * q);
+const HUB = [0, 0.42];
+const LOW = -2.2; // the band
+const BAND = 2.55; // half of it
 
-export default defineLab({
-  id: 'spin',
-  exam: 'u8',
-  title: 'Spin',
-  app: false,
-  gapLimit: 1e-6,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  hint: 'Pull the masses in: H = Iω stays, ω rises, and so does the kinetic energy.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('skater', s);
-    return s;
-  },
-  applyScenario: apply,
-  sweep: () => ({ key: 'r', lo: 0.05, hi: 1 }),
-  controls() {
-    return `
-      ${slider('sp-I0', 'body’s own I₀ (kg·m²)', 2, 0.001, 6, 0.05)}
-      ${slider('sp-m', 'each mass m (kg)', 2, 0.5, 5, 0.25)}
-      ${slider('sp-r1', 'start radius r₁ (m)', 0.8, 0.1, 1, 0.05)}
-      ${slider('sp-w1', 'start rate ω₁ (rad/s)', 3, 0.5, 8, 0.1)}
-      ${slider('sp-r', 'radius now r (m)', 0.8, 0.05, 1, 0.01)}
-      <p class="tiny">Play pulls the masses in and lets them out again. Yellow is the axis. The chart shows H (teal), I (dashed) and ω with the kinetic energy (gold) as multiples of their starting values.</p>`;
-  },
-  bind(api) {
-    bindSlider('sp-I0', (s, v) => { s.I0 = v; }, api);
-    bindSlider('sp-m', (s, v) => { s.m = v; }, api);
-    bindSlider('sp-r1', (s, v) => { s.r1 = v; }, api);
-    bindSlider('sp-w1', (s, v) => { s.w1 = v; }, api);
-    bindSlider('sp-r', (s, v) => { s.r = v; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    set('sp-I0', state.I0);
-    set('sp-m', state.m);
-    set('sp-r1', state.r1);
-    set('sp-w1', state.w1);
-    set('sp-r', Number(state.r.toFixed(2)));
-  },
-  tick(dt, state) {
-    // The drawing turns at the lab's own ω; while playing, the masses go in and out over 6 s.
-    const w = spinChange({ I0: state.I0, m: state.m, r1: state.r1, r2: state.r, w1: state.w1 }).w2;
-    state.ang = ((state.ang ?? 0) + 0.25 * w * dt) % (2 * Math.PI);
-    if (playing(state)) {
-      state.q = ((state.q ?? 0) + dt / 6) % 1;
-      const k = smooth(state.q < 0.5 ? 2 * state.q : 2 - 2 * state.q);
-      const target = state.rEnd ?? 0.2;
-      state.r = state.r1 + (target - state.r1) * k;
-    }
-    return true;
-  },
-  compute(state) {
-    const c = spinChange({ I0: state.I0, m: state.m, r1: state.r1, r2: state.r, w1: state.w1 });
-    const f = spinChangeByForces({ I0: state.I0, m: state.m, r1: state.r1, r2: state.r, w1: state.w1, steps: 600 });
-    const lo = Math.min(state.r1, state.r, 0.05);
-    const hi = Math.max(state.r1, state.r, 1);
-    const series = Array.from({ length: 81 }, (_, i) => {
-      const r = lo + ((hi - lo) * i) / 80;
-      const p = spinChange({ I0: state.I0, m: state.m, r1: state.r1, r2: r, w1: state.w1 });
-      return { r, w: p.w2 / state.w1, T: p.T2 / p.T1, I: p.I2 / p.I1 };
-    });
-    return {
-      ...c,
-      w1: state.w1,
-      wForces: f.w2,
-      ratioW: c.w2 / state.w1,
-      ratioT: c.T2 / c.T1,
-      series,
-      lo,
-      hi,
-      gap: Math.abs(f.w2 - c.w2) / Math.max(1e-9, c.w2),
-    };
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [left, right] = veiled ? [B.free, null] : split(B.free, 0.5);
-    const S = sceneIn(B, left, { x0: -1.15, x1: 1.15, y0: -1.15, y1: 1.15 });
-    // The body seen from above, turning; its own inertia drawn as a disk of matching size.
-    const body = Math.min(0.5, 0.12 + 0.12 * Math.sqrt(state.I0));
-    circle(S, [0, 0], body, { stroke: alpha(C.text, 0.6), fill: alpha(C.text, 0.08), width: 1.5 });
-    const a = state.ang ?? 0;
-    const ux = Math.cos(a);
-    const uy = Math.sin(a);
-    seg(S, [-body * uy, body * ux], [body * uy, -body * ux], { color: alpha(C.text, 0.4), width: 1 });
-    for (const sgn of [1, -1]) {
-      const p = [sgn * state.r * ux, sgn * state.r * uy];
-      seg(S, [0, 0], p, { color: C.text, width: 2 });
-      circle(S, p, 0.04 + 0.025 * Math.sqrt(state.m), { stroke: C.red, fill: alpha(C.red, 0.5), width: 1.5 });
-      circle(S, [sgn * state.r1 * ux, sgn * state.r1 * uy], 0.03, { stroke: alpha(C.text, 0.25), width: 1, dash: [2, 3] });
-    }
-    dot(S, 0, 0, { color: C.yellow, r: 4 });
-    // A turning arrow round the rim, longer as ω grows.
-    const sweep = Math.min(2.6, 0.35 * c.w2);
-    const R = 1.05;
-    const pts = Array.from({ length: 30 }, (_, i) => {
-      const t = a + 0.3 + (sweep * i) / 29;
-      return [R * Math.cos(t), R * Math.sin(t)];
-    });
-    line(S, pts, { color: C.text, width: 2 });
-    label(S, veiled ? 'ω' : `ω = ${fig(c.w2)} rad/s`, [0, -1.12], { color: C.text });
-    if (veiled) return;
+function build(ctx) {
+  const stage = createStage(ctx);
+  const axis = { name: 'weights from the axis', unit: 'm' };
+  const win = createWindow(stage, { x: { ...axis, at: [FAR - 4, FAR + 3.4] }, y: { name: 'energy', unit: 'J', at: [-2.4, 2.3] } });
+  const pulls = createWindow(stage, { x: { ...axis, at: [2 * FAR - 4, 2 * FAR + 3.4] }, y: { name: 'both pulls', unit: 'N', at: [-2.4, 2.3] } });
+  const line = (color, width, opacity, answer = false, most = 200) => createLines(stage, { color, width, opacity, answer, most });
+  const tag = (rank, more = {}) => stage.tag('', { cls: 'part', rank, ...more });
+  const turned = stage.add(new THREE.Group());
+  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.12, 72), iron());
+  disc.rotation.x = PI / 2;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1, 0.03, 10, 72), steel());
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(1, 0.07, 0.07), steel());
+  arm.position.z = 0.12;
+  turned.add(disc, rim, arm);
+  const weights = [1, -1].map(() => stage.add(new THREE.Mesh(new THREE.SphereGeometry(1, 28, 20), steel())));
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.yellow })));
+  return {
+    stage, win, pulls, turned, disc, rim, arm, weights, knob, hold: grip(knob, 0.5), hub: stage.bead(0.07, M.teal, false),
+    first: line(M.white, 1.5, 0.4), ring: line(M.yellow, 2, 0.8),
+    v: [0, 1].map(() => stage.force(M.white, WHITE, 8)), f: [0, 1].map(() => stage.force(M.gold, CSS.gold, 7)),
+    body: createLink(stage, { color: M.teal, width: 9, opacity: 0.95 }), load: createLink(stage, { width: 9, opacity: 0.95 }), ends: line(M.white, 1.4, 0.5, true),
+    curve: line(M.white, 3.2, 0.95, true), level: line(M.white, 1.4, 0.45, true), gap: createLink(stage, { color: M.gold, width: 6, opacity: 0.95 }), dot: stage.bead(0.11, M.yellow), start: stage.bead(0.08, M.white),
+    pull: line(M.gold, 3.2, 0.95, true), area: createArea(stage, { n: 80, color: M.gold, opacity: 0.38 }), spot: stage.bead(0.11, M.yellow),
+    tags: {
+      rate: tag(9, { answer: true, color: WHITE }), size: tag(6, { given: true }), body: tag(6, { answer: true, color: CSS.teal }), load: tag(6, { answer: true, color: WHITE }), H: tag(8, { answer: true, color: WHITE }), hint: stage.tag('', { cls: 'hint', rank: 10 }),
+      gap: tag(9, { answer: true, color: CSS.gold }), level: tag(7, { answer: true, color: WHITE }), curve: tag(6, { answer: true, color: WHITE }), area: tag(9, { answer: true, color: CSS.gold }), pull: tag(6, { answer: true, color: CSS.gold }),
+    },
+    offered: true, held: false, extra: 0, ang: 0,
+  };
+}
+const joules = (E) => (abs(E) >= 10000 ? `${fig(E / 1000)} kJ` : `${fig(E)} J`);
+const graph = (label, x = FAR) => ({ label, flat: true, dir: [0, 0, 1], at: [x - 0.2, -0.2, 0], w: 5.1, h: 3.6 });
 
-    // H, ω and T as multiples of their starting values, across the radius.
-    const yMax = Math.max(2, ...c.series.map((p) => Math.max(p.w, p.T))) * 1.08;
-    const P = chartIn(B, right, { lo: c.lo, hi: c.hi }, { lo: 0, hi: yMax });
-    axes(P, { xLabel: 'radius of the masses r (m)', yLabel: '× start' });
-    line(P, [[c.lo, 1], [c.hi, 1]], { color: C.teal, width: 2 });
-    note(P, 'H', c.hi, 1, { color: C.teal, dx: -14, dy: -6 });
-    // ω and T rise in the same ratio, I₁/I₂, so they share one curve; I itself falls beneath it.
-    line(P, c.series.map((p) => [p.r, p.I]), { color: alpha(C.text, 0.4), width: 1.5, dash: [3, 3] });
-    line(P, c.series.map((p) => [p.r, p.w]), { color: C.gold, width: 2.5 });
-    note(P, 'ω and T', c.series[24].r, c.series[24].w, { color: C.gold });
-    note(P, 'I', c.series[4].r, c.series[4].I, { color: C.dim, dy: 14 });
-    dot(P, state.r, c.ratioW, { color: C.gold, r: 5 });
-  },
-  law: () => [String.raw`H=(I_0+2mr^2)\,\omega=\text{const}`, String.raw`T=\dfrac{H^2}{2I}`],
-  liveRows(state, c) {
-    return [
-      kv('$I_1$ at $r_1$, $I_2$ now', `${fig(c.I1)}, ${fig(c.I2)} kg·m²`),
-      kv('$H = I\\omega$', `${fig(c.H)} kg·m²/s`),
-      kv('$\\omega_2 = I_1\\omega_1/I_2$', `${fig(c.w2)} rad/s`),
-      kv('$\\omega_2$ from the forces, step by step', `${fig(c.wForces)} rad/s`),
-      kv('$T_1$, $T_2$', `${fig(c.T1)} J, ${fig(c.T2)} J`),
-      kv('work done by the pull', `${fig(c.work)} J`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['ω', `${fig(c.w2)} rad/s`],
-      ['H', `${fig(c.H)} kg·m²/s`],
-      ['T', `${fig(c.T2)} J`],
-      ['pull’s work', `${fig(c.work)} J`],
-    ]);
-  },
-  coach(state, c) {
-    if (Math.abs(state.r - state.r1) < 1e-6) {
-      return {
-        title: 'Nothing has moved yet',
-        body: [
-          String.raw`At $r_1 = ${fig(state.r1)}$ m the system has $I_1 = ${fig(c.I1)}$ kg·m² and $H = ${fig(c.H)}$ kg·m²/s. Slide the radius, or press Play, and watch which of $H$, $\omega$ and $T$ stays put.`,
-        ],
-      };
-    }
-    const inward = state.r < state.r1;
-    return {
-      title: inward ? 'H is kept; the kinetic energy is not' : 'Letting out: slower, and less energy',
-      body: [
-        String.raw`Nothing torques the system about its axis, so $H = ${fig(c.H)}$ kg·m²/s throughout. With $I$ ${inward ? 'down' : 'up'} to $${fig(c.I2)}$ kg·m², $\omega = ${fig(c.w2)}$ rad/s, ${fig(c.ratioW)} times the start.`,
-        String.raw`$T = H^2/2I$ ${inward ? 'rises' : 'falls'} in the same ratio: ${fig(c.T1)} J to ${fig(c.T2)} J. ${inward ? 'The pull that drags the masses in does that work.' : 'The masses do work on whatever holds them back.'}`,
-      ],
-    };
-  },
-  predictions: [
-    {
-      id: 'sp-in',
-      scenario: 'skater',
-      ask: 'Pull the two weights in from 0.8 m to 0.4 m.',
-      apply(s) { s.r = 0.4; },
-      watch: [
-        { id: 'H', label: 'the angular momentum', get: (c) => c.H },
-        { id: 'w', label: 'the spin rate', get: (c) => c.w2 },
-        { id: 'T', label: 'the kinetic energy', get: (c) => c.T2 },
-      ],
-      mode: 'dir',
-      expect: { H: 'same', w: 'bigger', T: 'bigger' },
-      why: 'No torque acts about the axis, so $H$ stays at 13.7 kg·m²/s. $I$ falls from 4.56 to 2.64 kg·m², so $\\omega$ rises from 3 to 5.18 rad/s, and $T = H^2/2I$ rises from 20.5 to 35.4 J. The arms pulling the weights in supply the 14.9 J.',
+export default defineScene({
+  id: 'spin', exam: 'u8', title: 'Pull in', hint: 'Pull the yellow ring in or out. The body answers while you hold it.', gapLimit: 1e-6, scenarios,
+  scene: {
+    views: { above: { label: 'From above', flat: true, dir: [0, 0, 1], at: [0, 0, 0], w: 4.4, h: 3.15 }, energy: graph('Energy'), pull: graph('The pull', 2 * FAR) },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'x' }],
+      // The body keeps turning in your hand, at the rate its new shape gives it.
+      down(s, h) { take(s, h); s.t = LEAD + PULL; },
+      move(s, h, at) {
+        const [lo, hi] = reach(s);
+        s.r = round(100 * min(hi, max(lo, ((at.x ?? at) - HUB[0]) / h.K))) / 100;
+        s.t = LEAD + PULL;
+      },
+      up(s, h) { h.held = false; h.let = true; s.run.playing = true; },
     },
-    {
-      id: 'sp-body',
-      scenario: 'chair',
-      ask: 'Do the same pull on a chair twice as hard to turn: double the body’s own I₀.',
-      apply(s) { s.I0 *= 2; },
-      watch: [{ id: 'w', label: 'the spin rate after the pull', get: (c) => c.w2 }],
-      mode: 'dir',
-      expect: { w: 'smaller' },
-      why: 'The weights now change a smaller share of the total inertia: $I$ falls from 8.94 to 6.14 kg·m² instead of from 5.94 to 3.14. The speed-up is $I_1/I_2$ = 1.46 instead of 1.89, so the chair ends at 2.91 rad/s instead of 3.79.',
-    },
-    {
-      id: 'sp-half',
-      scenario: 'masses',
-      ask: 'Pull both masses in to half their radius, from 0.8 m to 0.4 m.',
-      apply(s) { s.r = 0.4; },
-      watch: [
-        { id: 'w', label: 'the spin rate', get: (c) => c.w2 },
-        { id: 'T', label: 'the kinetic energy', get: (c) => c.T2 },
-      ],
-      mode: 'factor',
-      expect: { w: 4, T: 4 },
-      why: 'With a light rod, $I \\approx 2mr^2$, so halving $r$ quarters $I$. $H$ is kept, so $\\omega$ grows four times, 2 to 8 rad/s, and $T = H^2/2I$ grows four times too.',
-    },
+  },
+  sliders: [
+    ['r', 'The weights end up at r (m)', (s) => [...reach(s), 0.01], CSS.yellow], ['r1', 'They start at r₁ (m)', (s) => [...reach(s), 0.05]], ['w1', 'It starts at ω₁ (rad/s)', [0.5, 8, 0.1]],
+    ['m', 'Each weight m (kg)', (s) => (wide(s) ? [2, 40, 1] : [0.5, 5, 0.25])], ['I0', 'The body’s own I₀ (kg·m²)', (s) => (wide(s) ? [10, 200, 5] : [0.0001, 6, 0.05]), CSS.teal],
   ],
+  set(s, key, v) { s[key] = v; if (key === 'r') s.t = max(s.t, LEAD + PULL); pace(s); },
+  hidden: (s, key) => key === s.asks,
+  note: 'The band is the angular momentum. Teal is the body’s share and white is the weights’. Gold is the pull of the arms, and the work it does.',
+  ...time,
+  pace,
+  sweep: (s) => ({ key: 'r', lo: reach(s)[0], hi: reach(s)[1] }),
+  compute(s) {
+    const c = spinChange({ I0: s.I0, m: s.m, r1: s.r1, r2: s.r, w1: s.w1 });
+    const run = runOf(s);
+    const t = min(max(s.t, 0), run.T);
+    const q = run.at(t);
+    return { ...c, w1: s.w1, ratioW: c.w2 / s.w1, ratioT: c.T2 / c.T1, pull1: s.m * s.w1 ** 2 * s.r1, pull2: s.m * c.w2 ** 2 * s.r, out: s.r * c.w2, t, tEnd: run.T, now: q.w, rNow: q.r, F: q.F, done: q.work, K: q.K };
+  },
+  verify(s, c) {
+    const run = runOf(s);
+    const last = run.at(run.T);
+    const half = run.at(LEAD + 0.6 * PULL);
+    const size = max(c.T1, c.T2);
+    const H = (s.I0 + 2 * s.m * half.r ** 2) * half.w;
+    return max(abs(last.w - c.w2) / c.w2, abs(last.work - c.work) / size, abs(H - c.H) / c.H, abs(half.K - c.T1 - half.work) / size);
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, tags } = h;
+    const run = runOf(s);
+    const blind = ctx.blind;
+    const q = run.at(blind ? 0 : c.t);
+    if (!h.held) h.K = 2 / max(s.r1, s.r, wide(s) ? 2.4 : 0.8);
+    const K = h.K;
+    // In the hand the turning goes on by itself, and the clock picks it up from there.
+    if (h.held) h.ang += c.w2 * min(0.05, ctx.dt ?? 0) * s.run.rate;
+    else {
+      if (h.let) { h.extra = h.ang - q.turn; h.let = false; }
+      if (c.t < 0.05) h.extra = 0;
+      h.ang = q.turn + h.extra;
+    }
+    const a = h.ang + 0.35;
+    const at = (r, b, z = 0) => [HUB[0] + r * cos(b), HUB[1] + r * sin(b), z];
+    h.hub.position.set(...HUB, 0.6);
+    h.turned.position.set(...HUB, 0);
+    h.turned.rotation.z = a;
+    const big = min(0.75, max(0.13, 0.42 * sqrt(sqrt(s.I0 / (wide(s) ? 60 : 2)))));
+    h.disc.scale.set(big, 1, big);
+    h.rim.scale.set(big, big, 1);
+    h.arm.scale.x = 2 * K * max(q.r, s.r1, s.r);
+    const ball = 0.17 * min(1.35, max(0.75, Math.cbrt(s.m / (wide(s) ? 15 : 2))));
+    const F = q.F;
+    const far = K * q.r;
+    h.first.draw(...Array.from({ length: 36 }, (_, i) => arc(...HUB, K * s.r1, (i * PI) / 18, ((i + 0.5) * PI) / 18, 3)));
+    const show = !(blind && s.asks === 'r');
+    h.ring.draw(show ? arc(...HUB, K * s.r, 0, 2 * PI, 96).map((p) => [...p, 0.02]) : []);
+    h.knob.position.set(HUB[0] + K * s.r, HUB[1], 0.8);
+    h.knob.visible = h.hold.visible = !blind;
+    const vMost = max(s.r1 * s.w1, s.r * c.w2);
+    const fMost = max(c.pull1, c.pull2);
+    h.weights.forEach((o, i) => {
+      const b = a + i * PI;
+      const p = at(far, b, 0.2);
+      o.position.set(...p);
+      o.scale.setScalar(ball);
+      const side = [cos(b), sin(b)];
+      const l = (1.25 * q.r * q.w) / vMost;
+      h.v[i].set(v3(p[0], p[1], 0.4), v3(-side[1], side[0], 0), l, i ? '' : `${steady(q.r * q.w, vMost)} m/s`, v3(-side[1] * (0.3 * l + 0.45) + 0.1 * side[0], side[0] * (0.3 * l + 0.28) + 0.1 * side[1], 0));
+      // The arm's pull on each weight, inward. It is drawn just outside the weight, pushing at it, so the hub stays clear.
+      const g = max(0, (1.05 * F) / fMost);
+      h.f[i].set(v3(p[0] + side[0] * (ball + g), p[1] + side[1] * (ball + g), 0.4), v3(-side[0], -side[1], 0), g, i ? '' : `${steady(F, fMost)} N`, v3(side[0] * (0.2 * g + 0.1) + side[1] * 0.5, side[1] * (0.2 * g + 0.1) - side[0] * 0.34, 0));
+    });
+
+    stage.say(tags.rate, `ω ${steady(q.w, max(s.w1, c.w2))} rad/s`);
+    tags.rate.position.set(-2.75, 2.7, 0);
+    stage.say(tags.size, `two ${fig(s.m)} kg, ${show ? `${fig(s.r1)} to ${fig(s.r)} m` : `at ${fig(s.r1)} m`}`);
+    tags.size.position.set(blind ? 0 : 2.15, blind ? -2.15 : 2.7, 0);
+    stage.say(tags.hint, 'Pull the yellow ring');
+    tags.hint.position.set(2.3, HUB[1] - 1.55, 0);
+    stage.show(tags.hint, h.offered && h.hold.visible);
+
+    // The band: one length all along, shared between the body and the weights.
+    const cut = -BAND + (2 * BAND * s.I0) / (s.I0 + 2 * s.m * q.r ** 2);
+    if (cut > -BAND + 0.02) h.body.set([-BAND, LOW, 0.1], [cut, LOW, 0.1]); else h.body.hide();
+    h.load.set([cut, LOW, 0.1], [BAND, LOW, 0.1]);
+    h.ends.draw(...[-BAND, BAND].map((x) => [[x, LOW - 0.16, 0.1], [x, LOW + 0.16, 0.1]]));
+    stage.say(tags.H, `angular momentum ${fig(c.H)} kg·m²/s`);
+    tags.H.position.set(0, LOW + 0.33, 0);
+    stage.say(tags.body, `body ${steady(s.I0 * q.w, c.H)}`);
+    tags.body.position.set(max((cut - BAND) / 2, -BAND + 0.55), LOW - 0.33, 0);
+    stage.show(tags.body, cut > -BAND + 0.12);
+    stage.say(tags.load, `weights ${steady(c.H - s.I0 * q.w, c.H)}`);
+    tags.load.position.set(min((cut + BAND) / 2, BAND - 0.6), LOW - 0.33, 0);
+    graphs(h, s, c, q, ctx);
+    return h.weights.map((object) => ({ object, r: ball }));
+  },
+  law: () => [String.raw`(\textcolor{#5cd0b3}{I_0}+2mr^2)\,\omega=H\ \text{ stays}`, String.raw`T=\dfrac{H^2}{2I},\qquad T_2-T_1=\textcolor{#f0ac5f}{\text{work of the pull}}`],
+  liveRows: (s, c) => term('I, before and after', `${fig(c.I1)} and ${fig(c.I2)} kg·m²`) + term('H, before and after', `${fig(c.H)} kg·m²/s`) + term('energy at the start', joules(c.T1)) + term('the pull does', `${c.work < 0 ? '−' : ''}${joules(abs(c.work))}`, CSS.gold) + term('energy at the end', joules(c.T2)) + total('ω', `${fig(s.w1)} becomes ${fig(c.w2)} rad/s`),
+  coach(s, c) {
+    if (abs(s.r - s.r1) < 0.005) return { title: 'Nothing has moved yet', body: `It turns at ${fig(s.w1)} rad/s and keeps ${fig(c.H)} kg·m²/s of angular momentum. Pull the ring in.` };
+    if (s.r > s.r1) return { title: 'Letting out slows it down', body: `I grows from ${fig(c.I1)} to ${fig(c.I2)} kg·m², so ω falls to ${fig(c.w2)} rad/s. The weights pull on the arms all the way out, and the energy falls by ${joules(-c.work)}. ${wide(s) ? 'Spacecraft slow their spin this way without burning fuel.' : ''}` };
+    if (s.I0 < 0.02) return { title: `${fig(s.r1 / s.r)} times closer, ${fig(c.ratioW)} times faster`, body: `Nearly all of I is 2mr², so ω goes as 1/r². The energy grows ${fig(c.ratioT)} times too. The pull has to do ${joules(c.work)} for that.` };
+    return { title: 'H stays, and the energy does not', body: `Nothing outside turns the body, so I falls from ${fig(c.I1)} to ${fig(c.I2)} kg·m² and ω rises to match. The pull reaches ${fig(c.pull2)} N on each weight, and it moves inward with them. Its work, ${joules(c.work)}, is the whole gain in energy.` };
+  },
 });
+
+/** The same pull as energy against radius, and as force against radius with its work as the area. */
+function graphs(h, s, c, q, ctx) {
+  const { win, pulls, stage, tags } = h;
+  const I = (r) => s.I0 + 2 * s.m * r * r;
+  const T = (r) => c.H ** 2 / (2 * I(r));
+  const F = (r) => 2 * s.m * r * (c.H / I(r)) ** 2;
+  const hi = max(s.r1, s.r, wide(s) ? 2.4 : 0.8) * 1.2;
+  const lo = min(s.r1, s.r);
+  const fresh = h.of !== s.scenarioId;
+  h.of = s.scenarioId;
+  const steps = Array.from({ length: 161 }, (_, i) => (hi * i) / 160);
+  // The range is chosen from what has been used, so that the curve near the axis may run off the top.
+  const tall = 1.3 * max(T(lo), 1.6 * T(max(s.r1, s.r)));
+  const strong = 1.3 * max(...steps.filter((r) => r >= lo).map(F));
+  if (!h.held || fresh) { win.fit({ x: [0, hi], y: [0, tall] }, fresh); pulls.fit({ x: [0, hi], y: [0, strong] }, fresh); }
+  const inside = (w, f) => steps.filter((r) => f(r) <= w.goal.y[1]).map((r) => [w.X(r), w.Y(f(r)), 0.05]);
+  h.curve.draw(inside(win, T));
+  const x = win.X(q.r);
+  const [y1, y] = [win.Y(c.T1), win.Y(min(T(q.r), win.goal.y[1]))];
+  h.level.draw([[win.X(0), y1, 0.04], [win.X(hi), y1, 0.04]]);
+  if (abs(y - y1) > 0.03) h.gap.set([x, y1, 0.1], [x, y, 0.1]); else h.gap.hide();
+  h.dot.position.set(x, y, 0.14);
+  h.start.position.set(win.X(s.r1), y1, 0.12);
+  stage.say(tags.gap, `the pull has done ${q.work < -1e-6 ? '−' : ''}${steady(abs(q.work), max(c.T1, c.T2))} J`);
+  const under = y > y1 ? -0.26 : 0.26;
+  tags.gap.position.set(min(max(x, win.X(0) + 1.4), win.X(hi) - 1.4), y1 + under, 0.1);
+  stage.show(tags.gap, abs(y - y1) > 0.35);
+  stage.say(tags.level, joules(c.T1));
+  tags.level.position.set(win.X(s.r1) + 0.4, y1 + 0.24, 0.1);
+  stage.say(tags.curve, 'H²/2I');
+  tags.curve.position.set(win.X(0.94 * hi), win.Y(T(0.94 * hi)) + (s.r > s.r1 ? 0.3 : -0.3), 0.1);
+
+  h.pull.draw(inside(pulls, F));
+  const px = pulls.X(q.r);
+  h.area.draw((f) => { const r = s.r1 + f * (q.r - s.r1); return [pulls.X(r), pulls.Y(0), pulls.Y(F(r)), 0.03]; });
+  h.spot.position.set(px, pulls.Y(F(q.r)), 0.14);
+  stage.say(tags.area, `area ${steady(abs(q.work), max(c.T1, c.T2))} J`);
+  tags.area.position.set((px + pulls.X(s.r1)) / 2, pulls.Y(0.42 * min(F(s.r1), F(q.r))), 0.1);
+  stage.show(tags.area, abs(px - pulls.X(s.r1)) > 1.3);
+  stage.say(tags.pull, 'both pulls, 2mω²r');
+  tags.pull.position.set(pulls.X(hi) - 1, pulls.Y(max(F(0.55 * hi), F(0.75 * hi), F(hi))) + 0.3, 0.1);
+  win.face(ctx);
+  pulls.face(ctx);
+}

@@ -81,3 +81,14 @@ What each rebuilt part replaced. The design is
 | `unit-7/wheelchair.js` | The wheelchair as its own lab. It is now a case of Race. Old links to it open Race |
 | `unit-7/u7-rigid-energy.html`, `unit-7/u7-setups.js` | The notes before the new labs, and their lab setups |
 | `unit-7/u7-predictions.js` | All of the course's predictions before the Unit 7 labs changed |
+
+## Unit 8
+
+| File | What it was |
+|---|---|
+| `unit-8/spin.js` | Two masses that went in and out on their own beside a chart. You now pull them, and the lab is called Pull in |
+| `unit-8/strike.js` | A flat bar and ball with a slider for the place. It is now a scene that plays the blow and the swing |
+| `unit-8/bat.js` | The bat as its own lab. It is now a case of Strike. Old links to it open Strike |
+| `unit-8/define2d.js`, `unit-8/diagram.js`, `unit-8/motion.js`, `unit-8/widgets.js` | What the flat labs were drawn with. No lab of this course uses them now |
+| `unit-8/u8-rigid-momentum.html`, `unit-8/u8-setups.js` | The notes before the new labs, and their lab setups |
+| `unit-8/u8-predictions.js` | All of the course's predictions before the Unit 8 labs changed |
