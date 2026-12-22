@@ -68,3 +68,13 @@ reactant enthalpies (`test/thermo.test.js`). Course problems use the library's �
   each by a second route.
 - A piston let go quickly can rebound and cool its air below 200 K, where the NASA polynomial starts.
   There \(c_v\) keeps its value at 200 K. For air that is \(5R/2\) within half a percent.
+
+## Open systems in steady flow (`open.js`)
+
+- The passage, the device path and the two streams are our own sums from the mass and energy balances.
+  `test/open.test.js` checks each by a second route: ∫v dp for the speed, the speed of sound at the
+  narrowest place, the Joule–Thomson slope for a throttle and a stepped integration for two streams.
+- A fast nozzle cools air below 200 K, where the NASA polynomial starts. There \(c_p\) keeps its value at
+  200 K. For air that is \(7R/2\) within half a percent.
+- The path inside a turbine or a compressor is a choice: every small step has the same efficiency. The
+  balance fixes only the two ends.
