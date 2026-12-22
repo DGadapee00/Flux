@@ -1,7 +1,7 @@
 /**
  * A course's principle tags, for the parts of the practice loop that use them: the deciding
- * principle shown with a solution, "what went wrong" after a miss, the weak-principle list, mixed
- * sets that lean toward weak principles, and grouping the list by principle.
+ * principle shown with a solution, "what went wrong" after a miss, the weak-principle list,
+ * and grouping the list by principle.
  *
  * There is no "which principle decides this problem?" step before a problem: it was removed, and a
  * course does not supply one.

@@ -40,7 +40,6 @@ async function run(width, height, tag) {
   await settle(600);
   await page.click('#btn-practice'); await settle(500);
   out[`${tag}:list`] = await text('#problems');
-  out[`${tag}:badge`] = await page.$eval('#practice-due', (e) => e.hidden + '|' + e.textContent).catch(() => '(none)');
   await step('open', async () => { await page.click('[data-open="e1.v.mag-dir"]'); await settle(900); });
   out[`${tag}:problem`] = await text('#problems');
   out[`${tag}:body`] = await page.evaluate(() => document.body.className);
@@ -56,8 +55,6 @@ async function run(width, height, tag) {
   await page.click('#btn-practice').catch(() => {}); await settle(400);
   await step('back', async () => { await page.click('.pb-back'); await settle(400); });
   out[`${tag}:listAfter`] = await text('#problems');
-  await step('mixed', async () => { await page.click('[data-act="mixed"]'); await settle(900); });
-  out[`${tag}:mixed`] = await text('#problems');
   await step('exam', async () => { await page.click('[data-act="list"]').catch(() => {}); await settle(300); await page.click('[data-act="exam-start"]'); await settle(1200); });
   out[`${tag}:exam`] = await text('#problems');
   out[`${tag}:examBody`] = await page.evaluate(() => document.body.className);

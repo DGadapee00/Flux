@@ -44,9 +44,7 @@ function chromeHTML({ code, setupHint, unitName = 'Unit' }) {
     <div class="practice-row">
       <!-- The app's three modes. Practice is the main one; Notes are the class notes; Explore is the labs on their own. -->
       <div class="mode-switch" role="tablist" aria-label="Mode">
-        <button type="button" id="btn-practice" role="tab" aria-selected="false" aria-controls="problems" title="Practice (P)">
-          Practice<span class="mode-badge" id="practice-due" hidden></span>
-        </button>
+        <button type="button" id="btn-practice" role="tab" aria-selected="false" aria-controls="problems" title="Practice (P)">Practice</button>
         <button type="button" id="btn-notes" role="tab" aria-selected="false" aria-controls="notes" title="Class notes (N)">Notes</button>
         <button type="button" id="btn-explore" class="active" role="tab" aria-selected="true" title="The labs on their own">Explore</button>
       </div>

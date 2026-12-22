@@ -7,7 +7,7 @@ import test from 'node:test';
 import { memoryStorage } from '@flux/core';
 import { coachingProblems, foldCoaching } from '../practice/coaching.js';
 import { createFading } from '../practice/fading.js';
-import { MIX_EVERY, createLoop } from '../practice/loop.js';
+import { createLoop } from '../practice/loop.js';
 import { isTool, primaryOf } from '../practice/principles.js';
 import { COACHING, PRINCIPLES, PROBLEMS, engine, fullBank, makeProgress } from './fixture/bank.js';
 
@@ -84,7 +84,7 @@ test('traps: a known wrong value names its mistake', () => {
 
 test('the loop: every feature on with the full bank', () => {
   const { loop, progress, body } = loopFor(fullBank());
-  assert.deepEqual(loop.on, { principles: true, fading: true, interleave: true, notes: true, drawer: true, palette: true });
+  assert.deepEqual(loop.on, { principles: true, fading: true, notes: true, drawer: true, palette: true });
   const t = byId('f.1.force');
   const view = engine.render(engine.instance(t, 2));
   const extra = loop.attempt(t, 2, 'practice', view);
@@ -108,7 +108,6 @@ test('the loop: every feature on with the full bank', () => {
   assert.ok(loop.noteGap(cur, 'newton'));
   assert.match(loop.gapHTML(cur), /Re-read it/);
   assert.match(loop.weakHTML(5), /Principles you most often miss[\s\S]*Newton’s second law/);
-  assert.ok(loop.mixedWeight()(t) > 0, 'mixed sets lean toward the weak principle');
 
   // The drawer opens once the problem is done, on its own lab.
   assert.equal(loop.drawerReady(cur, 'demo'), true);
@@ -124,20 +123,9 @@ test('the loop: every feature on with the full bank', () => {
   assert.match(loop.numPadHTML(1, false), /×10\^/);
 });
 
-test('interleaving: after MIX_EVERY problems, one from an earlier chapter', () => {
-  const { loop, progress } = loopFor(fullBank());
-  for (const t of PROBLEMS.filter((p) => p.ch === '1')) progress.record(t.id, { correct: true, clean: true, now: Date.now() - 30 * 864e5 });
-  const s = { ids: ['f.2.impulse', 'f.2.rest'], mix: true };
-  const cur = { tpl: byId('f.2.impulse') };
-  for (let k = 0; k < MIX_EVERY; k++) loop.interleave(s, cur, 0);
-  assert.equal(s.ids.length, 3);
-  assert.equal(byId(s.ids[1]).ch, '1', 'the problem dropped in comes from chapter 1');
-  assert.deepEqual(s.mixedAt, [1]);
-});
-
 test('the loop: every feature off when the course supplies nothing', () => {
   const plain = { ...fullBank() };
-  for (const k of ['PRINCIPLES', 'fading', 'pickInterleave', 'sectionForProblem', 'labDrawer', 'GLYPH']) delete plain[k];
+  for (const k of ['PRINCIPLES', 'fading', 'sectionForProblem', 'labDrawer', 'GLYPH']) delete plain[k];
   const { loop } = loopFor(plain);
   assert.deepEqual(Object.values(loop.on).filter(Boolean), []);
   const t = byId('f.1.force');
@@ -148,7 +136,6 @@ test('the loop: every feature off when the course supplies nothing', () => {
   for (const html of [loop.guideHTML(cur), loop.gapHTML(cur), loop.weakHTML(5), loop.notesLink(cur), loop.principleLine(t), loop.labButton(cur, 'demo'), loop.paletteHTML(byId('f.1.formula').parts[0], 0)]) {
     assert.equal(html, '');
   }
-  assert.equal(loop.mixedWeight(), null);
   // The number pad needs only a numeric part.
   assert.match(loop.numPadHTML(0, false), /pb-numpal/);
 });

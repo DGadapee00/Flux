@@ -1,12 +1,12 @@
 /**
- * Practice panel: browse the problem bank, work a problem against the lab, review what's due,
- * and sit a timed practice exam.
+ * Practice panel: browse the problem bank, work a problem against the lab, and sit a timed
+ * practice exam.
  *
  * The loop it is built around:
  *   1. Opening a problem loads its setup into the lab, with the lab's numbers veiled.
  *   2. The student answers. Wrong parts get feedback (sign, power of ten, factor of 2) and can be retried.
  *   3. Once solved (or the solution is opened), the veil lifts and the lab checks the answers live.
- *   4. The result feeds spaced review (src/problems/progress.js).
+ *   4. The result is kept: the list says which problems are solved and which were missed.
  *
  * The panel takes the left column (where the equation panel lives). Main owns lab switching;
  * this module only calls api.openInLab(inst) and reads api.computed / api.slice().
@@ -18,7 +18,8 @@ import { createLoop } from '../practice/loop.js';
 
 const EXAM_MINUTES = 50;
 const EXAM_SIZE = 8;
-const MIXED_SIZE = 5;
+/** Problems in one set about a principle. */
+const SET_SIZE = 5;
 
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -28,25 +29,22 @@ const prose = (s) => mathProse(s);
 const KIND_LABEL = { numeric: 'Numeric', conceptual: 'Concept', derivation: 'Derivation' };
 const STATUS_LABEL = {
   new: 'Not tried yet',
-  learning: 'Solved — review scheduled',
-  due: 'Due for review',
+  solved: 'Solved',
   missed: 'Missed last time',
-  mastered: 'Mastered',
 };
+
+/** What the list says about a problem. How long ago it was solved makes no difference. */
+const shownStatus = (s) => (s === 'new' || s === 'missed' ? s : 'solved');
 
 function levelDots(n) {
   return `<span class="pb-level" title="Level ${n} of 3">${'●'.repeat(n)}${'○'.repeat(3 - n)}</span>`;
 }
 
+const percent = (c) => (c.total ? Math.round((100 * c.solved) / c.total) : 0);
+
 function fmtClock(ms) {
   const t = Math.max(0, Math.ceil(ms / 1000));
   return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-}
-
-function fmtDays(days) {
-  if (days < 1) return 'in a few minutes';
-  if (days === 1) return 'tomorrow';
-  return `in ${days} days`;
 }
 
 const SUB = { 0: '₀', 1: '₁', 2: '₂', 3: '₃', 4: '₄', 5: '₅', 6: '₆', 7: '₇', 8: '₈', 9: '₉' };
@@ -125,8 +123,6 @@ export function createPractice(api, bank) {
     GLYPH,
     createProgress,
     pickSet,
-    MASTERED_BOX,
-    INTERVAL_DAYS,
     examById,
     LAB_META,
     homeId,
@@ -211,8 +207,7 @@ export function createPractice(api, bank) {
     }
     const ids = problemsForExam(api.examId()).map((p) => p.id);
     const c = progress.counts(ids);
-    const due = progress.dueIds(PROBLEMS.map((p) => p.id)).length;
-    el.textContent = `${ids.length} problems · ${c.mastered} mastered${due ? ` · ${due} due` : ''}`;
+    el.textContent = `${ids.length} problems · ${c.solved} solved`;
   }
 
   // ------------------------------------------------------------------ attempts
@@ -412,40 +407,21 @@ export function createPractice(api, bank) {
     return s.ids[sessionPos() + 1] || null;
   }
 
-  /** Whether the problem on screen was dropped into the path from an earlier chapter. */
-  const isInterleaved = () => !!st.session?.mixedAt?.includes(sessionPos());
-
-  /** Move on in the session, dropping in a problem from an earlier chapter every few (practice/loop.js). */
+  /** Move on to the next problem of the session. */
   function advance() {
     const s = st.session;
-    const cur = st.cur;
-    if (!s || !cur) return;
+    if (!s || !st.cur) return;
     const i = sessionPos();
-    loop.interleave(s, cur, i);
     const id = s.ids[i + 1];
     if (id) openProblem(id, { session: s, pos: i + 1 });
   }
 
-  function startMixed() {
-    const tpls = problemsForExam(st.listExam);
-    // Lean the set toward the principles most often missed, when the course names its principles.
-    const ids = pickSet(tpls, progress, { n: Math.min(MIXED_SIZE, tpls.length), maxConceptual: 0.4, weight: loop.mixedWeight() }).map((t) => t.id);
-    if (!ids.length) return;
-    openProblem(ids[0], { session: { label: 'Mixed set', ids } });
-  }
-
-  /** Practise one principle: up to MIXED_SIZE of its problems from any unit, weakest first. */
+  /** Practise one principle: up to SET_SIZE of its problems from any unit, weakest first. */
   function startPrinciple(pid) {
     const tpls = loop.byPrinciple(pid);
-    const ids = pickSet(tpls, progress, { n: Math.min(MIXED_SIZE, tpls.length), maxConceptual: 0.4 }).map((t) => t.id);
+    const ids = pickSet(tpls, progress, { n: Math.min(SET_SIZE, tpls.length), maxConceptual: 0.4 }).map((t) => t.id);
     if (!ids.length) return;
     openProblem(ids[0], { session: { label: loop.pname(pid), ids } });
-  }
-
-  function startReview() {
-    const ids = progress.dueIds(PROBLEMS.map((p) => p.id));
-    if (!ids.length) return;
-    openProblem(ids[0], { session: { label: 'Review', ids } });
   }
 
   // ------------------------------------------------------------------ practice exam
@@ -572,8 +548,7 @@ export function createPractice(api, bank) {
     const all = problemsForExam(exam.id);
     const ids = all.map((t) => t.id);
     const c = progress.counts(ids);
-    const pct = Math.round(progress.mastery(ids) * 100);
-    const due = progress.dueIds(PROBLEMS.map((p) => p.id)).length;
+    const pct = percent(c);
     const labId = api.labId();
     const labHere = labId && all.some((t) => t.lab === labId);
     const tpls = orderByChapter(filteredTemplates(exam.id));
@@ -584,7 +559,7 @@ export function createPractice(api, bank) {
     if (ex && !ex.done) {
       examBtn = `<button type="button" class="btn accent" data-act="exam-resume">Resume practice exam · ${fmtClock(ex.endsAt - Date.now())} left</button>`;
     } else {
-      examBtn = `<button type="button" class="btn accent" data-act="exam-start">${esc(assessment?.label || 'Practice exam')} · ${Math.min(EXAM_SIZE, (assessment?.templates || all).length)} problems · ${EXAM_MINUTES} min</button>`;
+      examBtn = `<button type="button" class="linkish" data-act="exam-start">${esc(assessment?.label || 'Practice exam')} · ${Math.min(EXAM_SIZE, (assessment?.templates || all).length)} problems · ${EXAM_MINUTES} min</button>`;
     }
     const lastResults = ex && ex.done && ex.examId === exam.id ? `<button type="button" class="linkish" data-act="exam-results">Last exam results</button>` : '';
 
@@ -592,7 +567,7 @@ export function createPractice(api, bank) {
       `<button type="button" class="pb-chip${st.filter[key] === value ? ' on' : ''}" data-filter="${key}:${value}">${label}</button>`;
 
     const itemHTML = (t, { chTag = false } = {}) => {
-      const s = progress.status(t.id);
+      const s = shownStatus(progress.status(t.id));
       const labTitle = t.lab ? LAB_META[t.lab]?.title : '';
       const here = t.lab && t.lab === labId;
       return `<button type="button" class="pb-item" data-open="${esc(t.id)}">
@@ -616,12 +591,12 @@ export function createPractice(api, bank) {
       if (!inCh.length) continue;
       const chIds = all.filter((t) => t.ch === ch).map((t) => t.id);
       const cc = progress.counts(chIds);
-      const cm = Math.round(progress.mastery(chIds) * 100);
+      const cm = percent(cc);
       groups.push(`<section class="pb-ch" data-ch="${esc(ch)}">
         <div class="pb-ch-head">
           <span class="pb-ch-name">Ch ${esc(ch)} · ${esc(CHAPTER_TITLES[ch] || '')}</span>
-          <span class="pb-ch-meter" title="${cm}% mastery"><i style="width:${cm}%"></i></span>
-          <span class="pb-ch-count">${cc.mastered}/${cc.total}</span>
+          <span class="pb-ch-meter" title="${cc.solved} of ${cc.total} solved"><i style="width:${cm}%"></i></span>
+          <span class="pb-ch-count">${cc.solved}/${cc.total}</span>
         </div>
         ${inCh.map((t, i) => stageHTML(t, inCh[i - 1]) + itemHTML(t)).join('')}
       </section>`);
@@ -634,19 +609,15 @@ export function createPractice(api, bank) {
         </div>
         <button type="button" class="pb-x" data-act="close" title="Back to the lab (P)" aria-label="Close practice">×</button>
       </div>
-      <div class="pb-meter" title="Mastery: a problem counts once you've solved it cleanly on ${MASTERED_BOX} spaced reviews">
+      <div class="pb-meter">
         <div class="pb-meter-bar"><i style="width:${pct}%"></i></div>
-        <div class="pb-meter-text"><span>${c.mastered} of ${c.total} mastered</span><span>${c.seen} tried</span></div>
+        <div class="pb-meter-text"><span>${c.solved} of ${c.total} solved</span>${c.seen > c.solved ? `<span>${c.seen - c.solved} missed</span>` : ''}</div>
       </div>
       <div class="pb-actions">
         ${examBtn}
-        <div class="pb-row">
-          <button type="button" class="btn" data-act="mixed">Mixed set · ${Math.min(MIXED_SIZE, all.length)}</button>
-          <button type="button" class="btn${due ? ' due' : ''}" data-act="review" ${due ? '' : 'disabled'} title="Problems from any exam whose review date has come">Review due · ${due}</button>
-        </div>
         ${lastResults}
       </div>
-      ${loop.weakHTML(MIXED_SIZE)}
+      ${loop.weakHTML(SET_SIZE)}
       <div class="pb-filters">
         ${chip('kind', 'all', 'All')}${chip('kind', 'numeric', 'Numeric')}${chip('kind', 'conceptual', 'Concept')}${chip('kind', 'derivation', 'Derivation')}
         ${labHere ? `<button type="button" class="pb-chip${st.filter.lab ? ' on' : ''}" data-filter="lab:toggle">${esc(LAB_META[labId].title)} lab only</button>` : ''}
@@ -848,10 +819,9 @@ export function createPractice(api, bank) {
     if (cur.mode === 'review') {
       verdict = cur.correct ? 'You got this one on the exam.' : 'Here is the worked solution.';
     } else if (cur.correct && cur.clean) {
-      const days = INTERVAL_DAYS[cur.recorded?.box ?? 0];
-      verdict = `Right on the first try. Next review ${fmtDays(days)}.`;
+      verdict = 'Right on the first try.';
     } else if (cur.correct) {
-      verdict = loop.verdict(cur) || 'Solved. It will come back for review soon, so you can do it clean.';
+      verdict = loop.verdict(cur) || 'Solved. Try it again with new numbers to do it without help.';
     } else {
       verdict = 'Study the steps, then try it again with new numbers.';
     }
@@ -925,7 +895,7 @@ export function createPractice(api, bank) {
         </div>`;
 
     return `${head}
-      <div class="pb-kicker">${loop.badges(cur, isInterleaved())}Ch ${esc(tpl.ch)} · ${esc(CHAPTER_TITLES[tpl.ch] || '')} · ${levelDots(tpl.level)} ${KIND_LABEL[tpl.kind] || ''}${src}</div>
+      <div class="pb-kicker">${loop.badges(cur)}Ch ${esc(tpl.ch)} · ${esc(CHAPTER_TITLES[tpl.ch] || '')} · ${levelDots(tpl.level)} ${KIND_LABEL[tpl.kind] || ''}${src}</div>
       <h2 class="pb-h">${mathProse(tpl.title)}</h2>
       <p class="pb-text">${prose(cur.view.text)}</p>
       ${loop.notesLink(cur)}
@@ -967,7 +937,7 @@ export function createPractice(api, bank) {
       .map((it, i) => {
         const tpl = problemById(it.id);
         if (!tpl) return '';
-        const s = it.scored && it.right === it.scored ? 'mastered' : it.right ? 'due' : 'missed';
+        const s = it.scored && it.right === it.scored ? 'solved' : it.right ? 'partly' : 'missed';
         return `<button type="button" class="pb-item" data-review="${i}">
           <span class="pb-dot s-${s}"></span>
           <span class="pb-item-title">${i + 1}. ${mathProse(tpl.title)}</span>
@@ -987,7 +957,7 @@ export function createPractice(api, bank) {
         <button type="button" class="btn accent" data-act="exam-start">New practice exam</button>
         <button type="button" class="btn" data-act="list">All problems</button>
       </div>
-      <p class="pb-foot">Missed problems are now due for review; exact ones moved up a review box.</p>`;
+      <p class="pb-foot">The problem list now shows each of these as solved or missed.</p>`;
   }
 
   // ------------------------------------------------------------------ live lab checks
@@ -1047,7 +1017,7 @@ export function createPractice(api, bank) {
     if (t.dataset.open) {
       const ids = listIds();
       const grouped = st.filter.group === 'principle';
-      openProblem(t.dataset.open, { session: { label: grouped ? 'By principle' : 'Problems', ids, mix: !grouped } });
+      openProblem(t.dataset.open, { session: { label: grouped ? 'By principle' : 'Problems', ids } });
       return;
     }
     if (t.dataset.notes) {
@@ -1147,12 +1117,6 @@ export function createPractice(api, bank) {
         break;
       case 'next':
         advance();
-        break;
-      case 'mixed':
-        startMixed();
-        break;
-      case 'review':
-        startReview();
         break;
       case 'exam-start':
         if (examActive() && !confirm('Abandon the practice exam in progress and start a new one?')) break;

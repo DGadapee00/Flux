@@ -6,7 +6,7 @@ import { guidanceFor, workedExample } from '../problems/fading.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemById, problemsForExam } from '../problems/index.js';
 import { asksPrinciple, gradePrinciple, primaryOf, principleOptions, UNSURE } from '../problems/principle-step.js';
 import { PRINCIPLES } from '../problems/principles.js';
-import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickInterleave, pickSet } from '../problems/progress.js';
+import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickSet } from '../problems/progress.js';
 import { sequenceRank, stageOf } from '../problems/sequence.js';
 import { caseIndex, sheetCaseLabel, sheetItems } from '../problems/sheets.js';
 
@@ -43,7 +43,6 @@ export function createPractice(api) {
     choiceOptions,
     createProgress,
     pickSet,
-    pickInterleave,
     MASTERED_BOX,
     INTERVAL_DAYS,
     examById,

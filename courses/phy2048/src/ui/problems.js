@@ -3,7 +3,7 @@ import { LAB_META, chapterSpan, examById, examLabel } from '../catalog.js';
 import { GLYPH, checkUnits, choiceOptions, compile, exprToTex, expected, grade, instance, render, sig, withinTol } from '../problems/engine.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemById, problemsForExam } from '../problems/index.js';
 import { sectionForProblem } from '../notes/index.js';
-import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickInterleave, pickSet } from '../problems/progress.js';
+import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickSet } from '../problems/progress.js';
 
 /** What a part with no label is called, when its id is a symbol: ("th" → "θ"). */
 const PART_NAMES = { th: 'θ', mu: 'μ', w: 'ω', tau: 'τ', alpha: 'α', rho: 'ρ', dt: 'Δt', dx: 'Δx', dv: 'Δv' };
@@ -27,7 +27,6 @@ export function createPractice(api) {
     choiceOptions,
     createProgress,
     pickSet,
-    pickInterleave,
     MASTERED_BOX,
     INTERVAL_DAYS,
     examById,

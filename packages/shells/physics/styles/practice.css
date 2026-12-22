@@ -67,19 +67,6 @@ body.practice-open .legend {
   background: var(--select-soft);
 }
 
-/* How many reviews are due: the one number the header keeps. */
-.mode-badge {
-  min-width: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  background: var(--gold);
-  color: #1a1206;
-  font-size: var(--fs-meta);
-  font-weight: 700;
-  line-height: 18px;
-  text-align: center;
-}
-
 .units-btn {
   padding: 6px 10px;
 }
@@ -292,6 +279,14 @@ body.scene-idle #label-layer {
   gap: 6px;
 }
 
+/* The practice exam: one small link under the counts. */
+.pb-actions > .linkish {
+  justify-self: start;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration-color: currentColor;
+}
+
 .pb-actions .btn.accent,
 .pb-row .btn.accent {
   width: auto;
@@ -431,12 +426,7 @@ body.scene-idle #label-layer {
   border: 1.5px solid var(--text-dim);
 }
 
-.pb-dot.s-learning {
-  border-color: var(--blue);
-  background: rgba(88, 196, 221, 0.35);
-}
-
-.pb-dot.s-due {
+.pb-dot.s-partly {
   border-color: var(--gold);
   background: rgba(240, 172, 95, 0.35);
 }
@@ -446,7 +436,7 @@ body.scene-idle #label-layer {
   background: rgba(252, 98, 85, 0.35);
 }
 
-.pb-dot.s-mastered {
+.pb-dot.s-solved {
   border-color: var(--green);
   background: var(--green);
 }

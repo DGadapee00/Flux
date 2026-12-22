@@ -7,10 +7,9 @@
  * the panel:
  *
  *   PRINCIPLES (+ principleConfused, principleTwins) and templates' `principles` tags
- *       → the deciding principle in the solution, "what went wrong" after a miss, the weak-principle list, mixed sets
- *         that lean toward weak principles, and grouping the list by principle.
+ *       → the deciding principle in the solution, "what went wrong" after a miss, the weak-principle list,
+ *         and grouping the list by principle.
  *   fading: true          → worked examples that fade backward as a chapter is learned.
- *   pickInterleave        → every MIX_EVERY problems along a chapter list, one from earlier.
  *   sectionForProblem     → the problem → notes link (api.openNotes opens it).
  *   labDrawer: true       → the lab's controls wait in a drawer while a problem is unsolved.
  *   GLYPH + exprToTex     → the symbolic palette and the typeset preview under a formula box.
@@ -22,9 +21,6 @@
 import { isTool, primaryOf } from './principles.js';
 import { createFading } from './fading.js';
 
-/** Working a chapter's list, every fourth problem is a review from an earlier chapter. */
-export const MIX_EVERY = 3;
-
 /**
  * @param {object} bank What the course passes the panel.
  * @param {object} ctx  { esc, prose, tex, progress, body }
@@ -35,7 +31,6 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
   const on = {
     principles: !!P,
     fading: !!fading,
-    interleave: typeof bank.pickInterleave === 'function',
     notes: typeof bank.sectionForProblem === 'function',
     drawer: !!bank.labDrawer,
     palette: !!(bank.GLYPH && bank.exprToTex),
@@ -87,7 +82,7 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
       let reply;
       if (P[cur.gap]) reply = `Re-read it: ${P[cur.gap].statement} Then find the step above where it comes in.`;
       else if (cur.gap === 'which') reply = `The cue for ${pname(want)}: ${P[want].cue}`;
-      else if (cur.gap === 'slip') reply = 'Slips show up in a units check and a rough size estimate before you press Check. It will be back soon with new numbers.';
+      else if (cur.gap === 'slip') reply = 'Slips show up in a units check and a rough size estimate before you press Check. Then try it again with new numbers.';
       else reply = 'Next time, mark what is asked and what is given before choosing a method.';
       return `<div class="pb-gap done"><div class="pb-dim">What went wrong</div><p>${prose(reply)}</p></div>`;
     }
@@ -110,19 +105,8 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
     return true;
   }
 
-  /** The principles this student misses most (at most three), for the list and for weighting sets. */
-  function weakPrinciples() {
-    return on.principles ? progress.principleMisses(bank.PROBLEMS).list.filter((r) => P[r.id]).slice(0, 3) : [];
-  }
-
-  /** A weight for pickSet that leans a mixed set toward the weakest principles, or null. */
-  function mixedWeight() {
-    const weak = new Map(weakPrinciples().map((r, i) => [r.id, 1 - i * 0.25]));
-    return weak.size ? (t) => weak.get(primaryOf(t)) || 0 : null;
-  }
-
   /** "Principles you most often miss": nothing shows until there is something to show. */
-  function weakHTML(mixedSize) {
+  function weakHTML(setSize) {
     if (!on.principles) return '';
     const { list, other } = progress.principleMisses(bank.PROBLEMS);
     const known = list.filter((r) => P[r.id]);
@@ -136,7 +120,7 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
       const n = bank.PROBLEMS.filter((t) => primaryOf(t) === r.id).length;
       return `<div class="pb-weak-row">
           <div><div class="pb-weak-name">${esc(pname(r.id))}</div><div class="pb-dim">${esc(bits.join(' · '))}</div></div>
-          ${n ? `<button type="button" class="btn" data-weak="${esc(r.id)}" title="${Math.min(mixedSize, n)} problems decided by this principle, weakest first">Practice</button>` : ''}
+          ${n ? `<button type="button" class="btn" data-weak="${esc(r.id)}" title="${Math.min(setSize, n)} problems decided by this principle, weakest first">Practice</button>` : ''}
         </div>`;
     });
     const slips = [other.slip ? `slips ${other.slip}×` : '', other.read ? `misread the question ${other.read}×` : ''].filter(Boolean).join(' · ');
@@ -144,7 +128,6 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
         <div class="pb-weak-h">Principles you most often miss</div>
         ${rows.join('') || '<p class="pb-dim">No principle stands out yet.</p>'}
         ${slips ? `<p class="pb-dim">Not about a principle: ${esc(slips)}.</p>` : ''}
-        ${known.length ? '<p class="pb-dim">Mixed sets lean toward these.</p>' : ''}
       </section>`;
   }
 
@@ -166,13 +149,13 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
       const inP = ordered.filter((t) => primaryOf(t) === pid);
       if (!inP.length) continue;
       const mIds = all.filter((t) => primaryOf(t) === pid).map((t) => t.id);
-      const cm = Math.round(progress.mastery(mIds) * 100);
       const cc = progress.counts(mIds);
+      const cm = cc.total ? Math.round((100 * cc.solved) / cc.total) : 0;
       out.push(`<section class="pb-ch pb-pgroup" data-principle-group="${esc(pid)}">
           <div class="pb-ch-head">
             <span class="pb-ch-name">${esc(P[pid].name)}</span>
-            <span class="pb-ch-meter" title="${cm}% mastery"><i style="width:${cm}%"></i></span>
-            <span class="pb-ch-count">${cc.mastered}/${cc.total}</span>
+            <span class="pb-ch-meter" title="${cc.solved} of ${cc.total} solved"><i style="width:${cm}%"></i></span>
+            <span class="pb-ch-count">${cc.solved}/${cc.total}</span>
           </div>
           <p class="pb-pstate">${prose(P[pid].statement)}</p>
           ${inP.map((t) => itemHTML(t, { chTag: true })).join('')}
@@ -219,37 +202,16 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
     if (cur.mode !== 'practice' || !cur.correct || cur.clean) return null;
     if (cur.guide) {
       return cur.guide.level === 'example'
-        ? 'Solved, with a worked example beside you. It will come back soon to do on your own.'
+        ? 'Solved, with a worked example beside you. Try it again with new numbers to do it on your own.'
         : `Solved, with the first ${cur.guide.shown === 1 ? 'step' : `${cur.guide.shown} steps`} worked for you. Next time, one fewer.`;
     }
     return null;
   }
 
-  /** Badges over the problem: dropped in from an earlier chapter, or guided. */
-  function badges(cur, interleaved) {
+  /** The badge over a guided problem. */
+  function badges(cur) {
     if (cur.mode === 'exam') return '';
-    const mixed = interleaved ? `<span class="pb-mixed" title="Every few problems, one comes back from an earlier chapter">Review from earlier</span> ` : '';
-    const guided = cur.guide ? `<span class="pb-mixed" title="New to this chapter: worked steps help, and fade as you get problems right">Guided</span> ` : '';
-    return mixed + guided;
-  }
-
-  // ---------------------------------------------------------------- interleaving
-  /**
-   * Move on in a chapter-list session. Every MIX_EVERY problems along the path is followed by one
-   * from an earlier chapter (the course's pickInterleave): retrieval spread out and mixed rather than
-   * massed one chapter at a time. Returns the session position to open next.
-   */
-  function interleave(s, cur, i) {
-    if (!on.interleave || !s?.mix || s.mixedAt?.includes(i)) return;
-    s.since = (s.since || 0) + 1;
-    if (s.since < MIX_EVERY) return;
-    const ahead = s.ids.slice(i);
-    const pick = bank.pickInterleave(bank.PROBLEMS, progress, { ch: cur.tpl.ch, exclude: [...ahead, ...(s.mixed || [])] });
-    if (!pick) return;
-    s.ids.splice(i + 1, 0, pick.id);
-    s.mixed = [...(s.mixed || []), pick.id];
-    s.mixedAt = [...(s.mixedAt || []), i + 1];
-    s.since = 0;
+    return cur.guide ? `<span class="pb-mixed" title="New to this chapter: worked steps help, and fade as you get problems right">Guided</span> ` : '';
   }
 
   // ---------------------------------------------------------------- notes and the lab drawer
@@ -400,14 +362,12 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
     gapHTML,
     noteGap,
     weakHTML,
-    mixedWeight,
     byPrinciple,
     orderByPrinciple,
     principleGroups,
     guideHTML,
     verdict,
     badges,
-    interleave,
     notesLink,
     drawerReady,
     setDrawer,

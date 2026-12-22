@@ -121,16 +121,18 @@ export function createProgress(store, { promoteWhenDue = false } = {}) {
 
   function counts(ids, now = Date.now()) {
     let seen = 0;
+    let solved = 0;
     let mastered = 0;
     let due = 0;
     for (const id of ids) {
       const it = get(id);
       if (!it) continue;
       seen++;
+      if (it.lastOk) solved++;
       if (it.box >= MASTERED_BOX) mastered++;
       if (it.due <= now) due++;
     }
-    return { total: ids.length, seen, mastered, due };
+    return { total: ids.length, seen, solved, mastered, due };
   }
 
   function dueIds(ids, now = Date.now()) {

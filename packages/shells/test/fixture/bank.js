@@ -3,7 +3,7 @@
  * each kind the loop treats differently (numeric with traps, choice with `why`, symbolic, a tool
  * problem). It names no real course. The Node tests and the browser smoke both use it.
  */
-import { createEngine, createProgress as coreProgress, memoryStorage, createStore, pickInterleave as corePickInterleave, pickSet as corePickSet, INTERVAL_DAYS, MASTERED_BOX } from '@flux/core';
+import { createEngine, createProgress as coreProgress, memoryStorage, createStore, pickSet as corePickSet, INTERVAL_DAYS, MASTERED_BOX } from '@flux/core';
 import { CONST_DIMS, ZERO, dimDiv, dimEqual, dimMul, dimScale, formatDim, isDimensionless, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { applyPrincipleTags } from '../../practice/principles.js';
 import { foldCoaching } from '../../practice/coaching.js';
@@ -164,7 +164,6 @@ export function fullBank({ storage } = {}) {
     ...engine,
     createProgress: () => makeProgress(storage),
     pickSet: (t, p, o = {}) => corePickSet(t, p, { ...o, chapterOrder: CHAPTER_ORDER }),
-    pickInterleave: (t, p, o = {}) => corePickInterleave(t, p, { ...o, chapterOrder: CHAPTER_ORDER }),
     MASTERED_BOX,
     INTERVAL_DAYS,
     examById,

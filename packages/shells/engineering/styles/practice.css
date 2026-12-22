@@ -184,6 +184,14 @@ body.problem-blind .problems {
   gap: 6px;
 }
 
+/* The practice exam: one small link under the counts. */
+.pb-actions > .linkish {
+  justify-self: start;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration-color: currentColor;
+}
+
 .pb-actions .btn.accent,
 .pb-row .btn.accent {
   width: auto;
@@ -205,11 +213,6 @@ body.problem-blind .problems {
 .btn:disabled {
   opacity: 0.4;
   cursor: default;
-}
-
-.btn.due {
-  color: var(--yellow);
-  border-color: rgba(244, 211, 69, 0.4);
 }
 
 .pb-filters {
@@ -327,12 +330,7 @@ body.problem-blind .problems {
   border: 1.5px solid var(--text-dim);
 }
 
-.pb-dot.s-learning {
-  border-color: var(--blue);
-  background: rgba(88, 196, 221, 0.35);
-}
-
-.pb-dot.s-due {
+.pb-dot.s-partly {
   border-color: var(--yellow);
   background: rgba(244, 211, 69, 0.35);
 }
@@ -342,7 +340,7 @@ body.problem-blind .problems {
   background: rgba(252, 98, 85, 0.35);
 }
 
-.pb-dot.s-mastered {
+.pb-dot.s-solved {
   border-color: var(--green);
   background: var(--green);
 }

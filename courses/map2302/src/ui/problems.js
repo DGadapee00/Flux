@@ -6,14 +6,14 @@ import { GLYPH, evalAtScope, checkUnits, choiceOptions, compile, expected, exprT
 import { PALETTE_FNS, SYMBOL_HELP } from '../problems/palette.js';
 import { PRINCIPLES } from '../problems/principles.js';
 import { sequenceRank, stageOf } from '../problems/sequence.js';
-import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickInterleave, pickSet } from '../problems/progress.js';
+import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickSet } from '../problems/progress.js';
 
 /** Unit the practice list opens on. The shell does not know it. */
 const homeId = 'u1';
 
 /**
  * Every feature of the practice loop is on (packages/shells/practice/loop.js): principle tags,
- * faded worked examples, interleaving, the notes link, the lab drawer and the symbol palette. A new
+ * faded worked examples, the notes link, the lab drawer and the symbol palette. A new
  * course keeps them all on.
  */
 export function createPractice(api) {
@@ -39,7 +39,6 @@ export function createPractice(api) {
     choiceOptions,
     createProgress,
     pickSet,
-    pickInterleave,
     MASTERED_BOX,
     INTERVAL_DAYS,
     examById,
