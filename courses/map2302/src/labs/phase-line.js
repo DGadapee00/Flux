@@ -64,7 +64,7 @@ function build(ctx) {
       now: stage.tag('', { color: CSS.yellow, rank: 8, answer: true }),
       upper: stage.tag('', { color: CSS.green, rank: 7, answer: true }),
       lower: stage.tag('', { color: CSS.red, rank: 6, answer: true }),
-      take: stage.tag('', { color: CSS.blue, rank: 7 }),
+      take: stage.tag('', { color: CSS.blue, rank: 7, given: true }),
       gone: stage.tag('', { cls: 'part', rank: 5, answer: true }),
     },
     hint: stage.tag('Drag the stock or the harvest', { cls: 'hint', rank: 9 }),

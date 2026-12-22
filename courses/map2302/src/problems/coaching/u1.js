@@ -24,5 +24,5 @@ export default {
   'u1.phase-stability': { hints: ['Factor the right side and inspect the signs between its roots.','An equilibrium is itself a solution, not a point a smooth autonomous trajectory crosses.'] },
   'u1.linear-superposition': { hints: ['Apply the differential operator to the sum before guessing.','Compare the sum of the two right sides with the requested single right side.'] },
   'u1.phase-transient': { hints: ['Separate the forced periodic response from the free exponential.','Take the argument of 1/(a+iω), keeping the output convention cos(ωt−lag).'] },
-  'u1.cooling-model': { hints: ['Distinguish a published geometry measurement from an inferred heat-transfer coefficient.','The cooling law applies to excess above the actual ambient temperature.'] },
+  'u1.cooling-model': { hints: ['List what makes a part lose heat faster. Is its size the only thing?','The law is about the excess over the air. Compare that excess at two times.'] },
 };

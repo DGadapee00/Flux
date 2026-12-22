@@ -104,7 +104,7 @@ export default [
       const mu = solve((t, v) => $.k * v, 1, $.t);
       return { mu, muy: mu * y, y, yt: y };
     },
-    sim: { scenario: 'affine', setup(s, $) { Object.assign(s, { a: $.k, b: $.a, t: $.t, probe: { x: 0, y: $.y0, z: 0 } }); }, read: (c) => ({ yt: c.y }) },
+    sim: { scenario: 'affine', setup(s, $) { Object.assign(s, { a: $.k, b: $.a, t: $.t, t0: 0, y0: $.y0 }); }, read: (c) => ({ yt: c.y }) },
     cases: [worked({ k: 2, a: 1, y0: 1, t: 1 }, { yt: 0.419169 })],
   }),
 
@@ -219,7 +219,7 @@ export default [
     id: 'u1.derive-drag',
     title: 'Derive the speed and distance of a fall with drag',
     topics: ['first-order-models'],
-    lab: 'first-order-models',
+    lab: 'skydiver',
     vars: { m: range(60, 90, 10), b: range(10, 20, 2), t: range(3, 8, 1) },
     derive: ($) => {
       const lost = 1 - exp((-$.b * $.t) / $.m);
@@ -245,7 +245,7 @@ export default [
       const v = solve(rate, 0, $.t);
       return { vT: solve(rate, 0, (40 * $.m) / $.b), v, vt: v, s: simpson((t) => solve(rate, 0, t, 0, 64), 1e-9, $.t, 1e-7) };
     },
-    sim: { scenario: 'linear', setup(s, $) { Object.assign(s, { model: 'linear', m: $.m, b: $.b, c: $.b, v0: 0, t: $.t }); }, read: (c) => ({ vt: c.y }) },
+    sim: { scenario: 'linear', setup(s, $) { Object.assign(s, { m: $.m, b: $.b, v0: 0, t: $.t }); }, read: (c) => ({ vt: c.v }) },
     cases: [worked({ m: 80, b: 16, t: 5 }, { vt: 31.00551 })],
   }),
 

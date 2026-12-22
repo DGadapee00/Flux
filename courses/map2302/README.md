@@ -3,9 +3,8 @@
 OCW 18.03SC Fall 2011 sets the four-unit sequence. Dalton confirmed Lebl,
 the spine and all four application objects on 1 Nov 2026. All four units are built. `standard: false` until Dalton reviews.
 
-Unit 1 has seven labs (including a drawn, animated HARIO coffee server),
-43 original templates, and notes with lab-linked worked examples. Sources and model limits are in
-the notes and PROVENANCE.md. All textbook citations use src/data/textbook.js.
+Sources and model limits are in the notes and PROVENANCE.md. All textbook citations use
+src/data/textbook.js.
 
 Run `npm run dev -w @flux/map2302` (5184), `npm test -w @flux/map2302`,
 and the root build. For production browser checks, from this course folder run
@@ -58,8 +57,11 @@ One unit per stacked PR, based on the previous branch. Never set standard true.
 ## Units being rebuilt
 
 The course is being rebuilt one unit at a time, by the design in
-`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Unit 2 is done and waits for the
-owner's review. What it replaced is in `docs/history/map2302-refactor-2026-12/`.
+`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Unit 2 is done and accepted. Unit 1 is
+done and waits for the owner's review. What they replaced is in `docs/history/map2302-refactor-2026-12/`.
+
+Unit 1 has six scene labs, 48 templates, fourteen predictions and 24 worked examples. 12 of those are
+situations and 12 are bare methods for the exam.
 
 Unit 2 has six scene labs, 52 templates, twelve predictions and 22 worked examples. 14 of those are
 situations and 8 are bare methods for the exam. The tag of each example says which. Every situation
@@ -75,6 +77,9 @@ A scene lab draws its solution as the main picture. The shared parts are in `src
 | `run.js` | Play, pause, quarter speed, hold and let go |
 | `stage.js` | Labels that never overlap, planes, curves and force arrows |
 | `rig.js`, `grab.js` | The named views and the hand |
+| `clock.js` | How long a lab plays, and where it starts and stops |
+| `window.js` | Axes in real units, the bright past and the faint future of a curve |
+| `vessel.js` | A tank with water, salt and a jet |
 | `phase.js`, `pushes.js` | A curve in time, position and velocity. Any force as a row of pushes |
 | `verify.js` | The second method, for the tests only |
 
@@ -89,7 +94,7 @@ Unit 3: four labs, a cited 60 kHz radio-clock tuner, eight predictions, 38 templ
 
 UNF supplement: the UNF MAP 2302 schedule (Nagle, Saff and Snider, 9th ed.) is mapped section
 by section in `src/data/syllabus.js`, and `spine.test.mjs` fails if any section loses its notes, lab
-or problems. Five labs and eight notes sections fill what the OCW spine leaves out: exact equations,
+or problems. Its own labs and notes sections fill what the OCW spine leaves out: exact equations,
 substitutions, tanks, buildings and drag (Unit 1); variation of parameters, Cauchy–Euler and
 reduction of order, higher-order equations and annihilators (Unit 2); and transform rules (Unit 3).
 

@@ -65,7 +65,7 @@ function build(ctx) {
     startGrip: grip(start, 0.8), doorGrip: grip(door, 0.8),
     tags: {
       now: stage.tag('', { color: CSS.yellow, rank: 8, answer: true }),
-      out: stage.tag('', { color: CSS.blue, rank: 7 }),
+      out: stage.tag('', { color: CSS.blue, rank: 7, given: true }),
       lag: stage.tag('', { color: CSS.gold, rank: 6, answer: true }),
       mean: stage.tag('', { cls: 'part', rank: 4, answer: true }),
       goal: stage.tag('', { color: CSS.green, rank: 6 }),
@@ -157,6 +157,7 @@ export default defineScene({
       s.run.fresh = false;
       s.long = max(s.long, 1.1 * s.t);
       if (signal) s.long = max((4 * 2 * PI) / s.w, 1.1 * s.t);
+      win.flat(isCool);
       win.label({ x: { name: signal ? 't' : 'time', unit: isCool ? 's' : signal ? '' : 'h' }, y: { name: signal ? 'y' : 'temperature', unit: signal ? '' : '°C' } });
       h.sized = '';
       time.pace(s);

@@ -3,6 +3,16 @@
 What each rebuilt unit replaced. The design is
 `docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Nothing here is built or tested.
 
+## Unit 1
+
+| File | What it was |
+|---|---|
+| `coffee.js` | The coffee server lab. Cooling is now a steel part in `first-order-response` |
+| `euler.js` | The Euler lab. Its steps are now in `slope-field` |
+| `slope-field.js`, `phase-line.js`, `first-order-response.js`, `exact-substitution.js`, `first-order-models.js` | The labs before they became scenes |
+| `u1-first-order.html`, `u1-setups.js` | The notes with the old worked examples, and their lab setups |
+| `u1-problems.js`, `u1-methods.js`, `u1-predictions.js` | The problems and predictions before the rewrite |
+
 ## Unit 2
 
 | File | What it was |

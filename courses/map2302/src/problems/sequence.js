@@ -15,12 +15,12 @@
 export const CHAPTERS = [
   { ch: '1.1', title: 'Solutions and separation', stages: [
     ['Integrate, then use the initial value', ['u1.accumulate', 'u1.integral']],
-    ['Separate the variables', ['u1.separate', 'u1.equilibrium-lost']],
+    ['Separate the variables', ['u1.separate', 'u1.equilibrium-lost', 'u1.drain-time']],
     ['How far a solution reaches', ['u1.blowup', 'u1.finite-growth']],
     ['Derive the formulas', ['u1.derive-blowup']],
   ] },
   { ch: '1.2', title: 'Existence, uniqueness and Euler steps', stages: [
-    ['When one solution is promised', ['u1.uniqueness', 'u1.domain']],
+    ['When one solution is promised', ['u1.uniqueness', 'u1.domain', 'u1.empty-tank']],
     ['Euler’s method by hand', ['u1.euler-three']],
     ['How Euler goes wrong', ['u1.euler-error', 'u1.euler-stability']],
     ['Derive the formulas', ['u1.derive-euler']],
@@ -28,16 +28,16 @@ export const CHAPTERS = [
   { ch: '1.3', title: 'Linear equations', stages: [
     ['Recognise a linear equation', ['u1.classify', 'u1.linear-superposition']],
     ['The integrating factor', ['u1.affine', 'u1.variable-factor']],
-    ['Application: a mixing tank', ['u1.mixing']],
+    ['Application: dosing a tank', ['u1.mixing']],
     ['Derive the formulas', ['u1.derive-ramp']],
   ] },
   { ch: '1.4', title: 'Sinusoidal inputs', stages: [
     ['Complex numbers and sinusoids', ['u1.complex-power', 'u1.sinusoid']],
-    ['Gain, phase and the transient', ['u1.phase-transient', 'u1.gain']],
+    ['Gain, phase and the transient', ['u1.phase-transient', 'u1.gain', 'u1.day-insulation']],
     ['Derive the formulas', ['u1.derive-gain']],
   ] },
   { ch: '1.5', title: 'Autonomous equations and cooling', stages: [
-    ['The phase line', ['u1.phase-stability']],
+    ['The phase line', ['u1.phase-stability', 'u1.fishery-quota']],
     ['Newton’s law of cooling', ['u1.cooling-temperature', 'u1.cooling-time']],
     ['Fit the law to data', ['u1.cooling-fit', 'u1.cooling-model']],
     ['Derive the formulas', ['u1.derive-logistic']],
@@ -49,7 +49,7 @@ export const CHAPTERS = [
   ] },
   { ch: '1.7', title: 'Tanks, buildings and falling bodies', stages: [
     ['Rate in minus rate out', ['u1.two-tanks', 'u1.building']],
-    ['Falling with drag', ['u1.drag-sign', 'u1.drag']],
+    ['Falling with drag', ['u1.drag-sign', 'u1.drag', 'u1.parachute']],
     ['Derive the formulas', ['u1.derive-drag', 'u1.derive-tanks']],
   ] },
 

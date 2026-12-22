@@ -11,4 +11,6 @@ test('empty URL opens the first built MAP lab',()=>{
 });
 test('a link to a retired lab opens the lab that took over its topic',()=>{
   const route=parseRoute('#/map2302/u2/variation?p=u2.beats&s=3');assert.equal(route.examId,'u2');assert.equal(route.labId,'resonance');assert.equal(route.problemId,'u2.beats');assert.equal(route.seed,3);
+  assert.equal(parseRoute('#/map2302/u1/euler').labId,'slope-field');
+  assert.equal(parseRoute('#/map2302/u1/coffee').labId,'first-order-response');
 });

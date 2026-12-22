@@ -25,10 +25,10 @@ export function createStage(ctx) {
   };
 
   /** A label. Where two would touch, the one with the lower `rank` is hidden. */
-  function tag(text, { cls = '', color = '', rank = 1, answer = false, x = 0, y = 0, z = 0, dx = 0, dy = 0 } = {}) {
+  function tag(text, { cls = '', color = '', rank = 1, answer = false, given = false, x = 0, y = 0, z = 0, dx = 0, dy = 0 } = {}) {
     const el = document.createElement('div');
-    // Practice hides labels with numbers in them. An axis tick is a scale, not an answer, so it stays.
-    el.className = `tag ${cls}${cls === 'tick' ? ' axis-label' : ''}`;
+    // Practice hides labels with numbers in them. An axis tick is a scale and a `given` is in the question, so both stay.
+    el.className = `tag ${cls}${cls === 'tick' || given ? ' axis-label' : ''}`;
     el.textContent = text;
     if (answer) el.dataset.answer = '1';
     if (color) el.style.color = color;

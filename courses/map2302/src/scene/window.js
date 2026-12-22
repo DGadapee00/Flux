@@ -61,7 +61,7 @@ export function createWindow(stage, axes) {
   keys.forEach(title);
   const [y0, y1] = at.y;
   // The wall a flat window is drawn on, and the far wall of a deep one.
-  const [zNear, zFar] = [Math.max(...at.z), Math.min(...at.z)];
+  let [zNear, zFar] = [Math.max(...at.z), Math.min(...at.z)];
   let drawn = '';
   let stale = false;
 
@@ -105,6 +105,11 @@ export function createWindow(stage, axes) {
       Object.assign(axes[k], v);
       title(k);
     }
+    stale = true;
+  }
+  /** Bring the ruled wall and the axes to the middle, for a scenario that has no depth. */
+  function flat(on) {
+    [zNear, zFar] = on ? [0, 0] : [Math.max(...at.z), Math.min(...at.z)];
     stale = true;
   }
   const looking = new THREE.Vector3();
@@ -172,7 +177,7 @@ export function createWindow(stage, axes) {
     ]);
     return { front, end, above, right, looking, moved, still: keys.every((k) => range[k][0] === goal[k][0] && range[k][1] === goal[k][1]) };
   }
-  return { fit, label, face, X, Y, Z, inv, at, range, goal, ticks, names };
+  return { fit, label, flat, face, X, Y, Z, inv, at, range, goal, ticks, names };
 }
 
 /**

@@ -27,6 +27,13 @@ not another real course. No source wording, problem statements, figures or PDFs 
    the rail and the loaded beam. Their masses, stiffnesses, pressures and loads are chosen inputs in
    ordinary engineering ranges, not data from a product or a standard.
 
-Application data sources and their assumptions are in the spine: HARIO server
-external dimensions, Eibach ERS spring rate, NIST WWVB carrier, Parliament clock facts.
+6. The Unit 1 situations of December 2026 are our own: the draining tank, the fishery, the steel part,
+   the store and the building, the heated plate, the rinse tanks, the boat and the skydiver. Their numbers
+   are chosen inputs in ordinary ranges. Three come from pages that were read on 21 Dec 2026, and the
+   notes link to them: the 0.65 for a jet (Wikipedia, Torricelli's law), the 5.8 m/s rate of descent
+   (T-11 parachute) and the slider that slows an opening (Parachute). Free fall near 200 km/h is from
+   Wikipedia, Parachuting. The fishery describes no real stock.
+
+Application data sources and their assumptions are in the spine: Eibach
+ERS spring rate, NIST WWVB carrier, Parliament clock facts.
 No product imagery is copied; application objects are drawn and animated in Flux.
