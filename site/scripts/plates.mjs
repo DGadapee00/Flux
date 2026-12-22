@@ -21,7 +21,7 @@ const CROP = {
   math: [373, 94, 1182],
   mechanics: [133, -308, 1718],
   thermal: [410, 205, 1022],
-  projects: [225, 0, 1350],
+  projects: [0, 0, 1000],
   circuits: [490, -110, 900],
 };
 /** The lab's second plot starts here. Everything below it is left out. */
@@ -67,12 +67,18 @@ const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--ena
 fs.mkdirSync(out, { recursive: true });
 await Promise.all(Object.entries(PLATES).filter(([id]) => !only.length || only.includes(id)).map(async ([id, plate]) => {
   const stats = id === 'stats';
-  const page = await browser.newPage({ viewport: stats ? { width: 1000, height: 1000 } : { width: 1200, height: 900 }, deviceScaleFactor: 1.5, colorScheme: 'dark' });
+  const joint = id === 'projects';
+  const page = await browser.newPage({ viewport: stats ? { width: 1000, height: 1000 } : { width: 1200, height: 900 }, deviceScaleFactor: 1.5, colorScheme: 'dark', reducedMotion: joint ? 'reduce' : null });
   await page.goto(new URL(plateHref(plate), base).href);
   await page.waitForTimeout(5000);
   await page.evaluate(() => document.querySelector('#btn-explore')?.click());
   await page.waitForTimeout(1500);
   if (!stats) await page.addStyleTag({ content: '.hud, .hud *, #notes-grip { visibility: hidden !important; } .label-layer, .label-layer * { visibility: visible !important; }' });
+  if (joint) {
+    await page.addStyleTag({ content: '.joint canvas { position: fixed; z-index: 9; inset: 0; width: 667px; height: 667px; background: #0b0c0e; } .tags { display: none; }' });
+    await page.locator('#apart').fill('0.55');
+    await page.waitForTimeout(1500);
+  }
   const area = stats ? await page.locator('main svg, main canvas').first().boundingBox() : null;
   const png = `data:image/png;base64,${(await page.screenshot(area ? { clip: area } : {})).toString('base64')}`;
   const box = area ? [-0.06 * area.width * 1.5, (area.height - area.width) * 0.75 - 0.06 * area.width * 1.5, area.width * 1.5 * 1.12] : CROP[id];

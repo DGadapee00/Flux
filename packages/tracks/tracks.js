@@ -7,6 +7,7 @@
  * EGN 3321, EGN 3331 and EML 3100 are the codes on the owner's course packs (docs/history/PLAN-2026-10-18.md, Phase 8).
  * A track with no built course is not on the hub. It stays in this list, and the subject
  * appears when one of its courses has an href. Course headers read the same list.
+ * `through` names the entry whose page leads to a course. The hub lists that entry and not the course.
  */
 export const TRACKS = [
   {
@@ -91,10 +92,11 @@ export const TRACKS = [
     id: 'projects',
     name: 'Projects',
     courses: [
-      { id: 'bench', code: 'BENCH', title: 'Electronics on the bench', term: null, href: 'bench/' },
-      { id: 'design', code: 'DES', title: 'Design practice', term: null, href: 'design/' },
+      { id: 'rocket', code: 'ROCKET', title: 'How a rocket part gets built', term: null, href: 'rocket/' },
       { id: 'satellite', code: 'SAT', title: 'Build a satellite', term: null, href: 'satellite/' },
-      { id: 'dome', code: 'DOME', title: 'Tank dome', term: null, href: 'dome/' },
+      // The rocket page opens these two courses' labs, so the hub does not list them.
+      { id: 'design', code: 'DES', title: 'Design practice', term: null, href: 'design/', through: 'rocket' },
+      { id: 'dome', code: 'DOME', title: 'Tank dome', term: null, href: 'dome/', through: 'rocket' },
     ],
   },
 ];
@@ -105,6 +107,9 @@ export const TRACKS = [
 export function builtCourses(tracks = TRACKS) {
   return tracks.flatMap((track) => track.courses.filter((course) => course.href));
 }
+
+/** The courses the hub lists: all of them but the ones another entry's page leads to. */
+export const listed = (track) => track.courses.filter((course) => !course.through);
 
 /**
  * Hub subjects. A track with nothing built yet is left off the page.

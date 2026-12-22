@@ -42,8 +42,8 @@ export default defineLab({
   sweep: () => ({ key: 'P', lo: 0, hi: 60 }),
   controls() {
     return `
-      ${slider('bo-Fi', 'preload Fᵢ (kN)', 20, 2, 40, 0.5)}
-      ${slider('bo-P', 'external pull P (kN)', 10, 0, 60, 0.5)}
+      ${slider('bo-Fi', 'preload Fᵢ (kN)', 20, 2, 40, 0.1)}
+      ${slider('bo-P', 'external pull P (kN)', 10, 0, 60, 0.1)}
       ${slider('bo-r', 'member stiffness ÷ bolt stiffness', 3, 0.2, 6, 0.1)}
       <p class="tiny">Steel plates are about three times as stiff as the bolt through them; a gasket is far softer.</p>`;
   },

@@ -138,9 +138,10 @@ export function createHUD(api, catalog) {
     setLawEl($('law-line'), lines);
   }
 
-  function fillScenarios(lab) {
+  function fillScenarios(lab, state) {
     const list = !lab ? [] : typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
-    $('scenario').innerHTML = list.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
+    const linked = state?.scenarioId === 'linked' ? '<option value="linked">The setup from the link</option>' : '';
+    $('scenario').innerHTML = linked + list.map((s) => `<option value="${s.id}">${s.name}</option>`).join('');
     $('scenario').closest('label').hidden = list.length === 0;
   }
 
@@ -239,7 +240,7 @@ export function createHUD(api, catalog) {
     $('setup-hint').innerHTML = mathText(lab?.hint || exam?.coming?.join(' · ') || '');
     $('hint-action').innerHTML = mathText(lab?.hint || '');
     $('hint-orbit').textContent = lab && lab.orbit === false ? 'Rotation locked' : 'Drag to orbit';
-    fillScenarios(lab);
+    fillScenarios(lab, state);
     lawKey = '';
     
 

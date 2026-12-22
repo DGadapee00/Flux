@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { builtCourses, TRACKS, trackSiblings, visibleTracks } from '../src/tracks.js';
+import { builtCourses, listed, TRACKS, trackSiblings, visibleTracks } from '../src/tracks.js';
 
 const LIVE = {};
 
@@ -31,7 +31,7 @@ const PLATFORM_HREF = {
   egn3203: 'egn3203/',
   ema3010: 'ema3010/',
   egn3331: 'egn3331/',
-  bench: 'bench/',
+  rocket: 'rocket/',
   map2302: 'map2302/',
 };
 
@@ -73,8 +73,15 @@ test('seven tracks in order, each with a built course unless it is still to come
 test('the built courses, in hub order', () => {
   assert.deepEqual(
     builtCourses().map((course) => course.id),
-    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'bench', 'design', 'satellite', 'dome'],
+    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
   );
+});
+
+test('the hub lists the rocket page in place of the two courses it leads to', () => {
+  const projects = TRACKS.find((track) => track.id === 'projects');
+  assert.deepEqual(listed(projects).map((course) => course.id), ['rocket', 'satellite']);
+  for (const course of projects.courses) if (course.through) assert.ok(listed(projects).some((x) => x.id === course.through));
+  for (const track of TRACKS) if (track.id !== 'projects') assert.deepEqual(listed(track), track.courses);
 });
 
 test('Phase 8: Dynamics, Mechanics of Materials and Thermodynamics are built', () => {
