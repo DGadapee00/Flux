@@ -14,7 +14,14 @@ export const COURSE = router.courseId;
 const current = (hash) => String(hash || '').replace(/^([^?]*\/)([a-z0-9-]+)(?=$|\?)/, (all, head, lab) => head + (RETIRED[lab] || lab));
 export const parseRoute = (hash) => router.parseRoute(current(hash));
 export const courseHash = router.courseHash;
-export const parseHash = (hash) => router.parseHash(current(hash ?? (typeof location === 'undefined' ? '' : location.hash)));
+/** Read the address bar. A retired lab's link is rewritten to its successor first. */
+export const parseHash = () => {
+  if (typeof location !== 'undefined') {
+    const next = current(location.hash);
+    if (next !== location.hash) history.replaceState(null, '', next);
+  }
+  return router.parseHash();
+};
 export const problemQuery = router.problemQuery;
 export const writeHash = router.writeHash;
 export const neighborExam = router.neighborExam;

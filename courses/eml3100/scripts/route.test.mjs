@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { COURSE, courseHash, parseRoute } from '../src/engine/router.js';
+import { COURSE, courseHash, parseHash, parseRoute } from '../src/engine/router.js';
 
 test('a prefixed hash is the same route as the old one, and the old one is legacy', () => {
   const query = '?p=u1.2.phase&s=0';
@@ -41,4 +41,19 @@ test('a link to the retired kettle opens the hot-water tank', () => {
   const route = parseRoute(`#/${COURSE}/u2/kettle`);
   assert.equal(route.examId, 'u2');
   assert.equal(route.labId, 'balance');
+});
+
+test('the page itself follows a retired link, and shows the new address', () => {
+  const place = { hash: `#/${COURSE}/u2/kettle?p=u2.4.kettle&s=3` };
+  globalThis.location = place;
+  globalThis.history = { replaceState: (_, __, next) => { place.hash = next; } };
+  try {
+    const route = parseHash();
+    assert.equal(route.labId, 'balance');
+    assert.equal(route.problemId, 'u2.4.kettle');
+    assert.equal(place.hash, `#/${COURSE}/u2/balance?p=u2.4.kettle&s=3`);
+  } finally {
+    delete globalThis.location;
+    delete globalThis.history;
+  }
 });
