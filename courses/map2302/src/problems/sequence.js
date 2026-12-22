@@ -98,22 +98,22 @@ export const CHAPTERS = [
 
   { ch: '3.1', title: 'Fourier coefficients', stages: [
     ['Period, mean and parity', ['u3.period', 'u3.mean', 'u3.parity']],
-    ['Coefficients', ['u3.coefficient']],
+    ['Coefficients', ['u3.coefficient', 'u3.drive-filter']],
     ['Derive the formulas', ['u3.derive-coefficient']],
   ] },
   { ch: '3.2', title: 'Convergence and periodic forcing', stages: [
     ['Convergence at jumps', ['u3.jump-value', 'u3.gibbs', 'u3.series-operation']],
-    ['A periodic force', ['u3.periodic-resonance']],
+    ['A periodic force', ['u3.periodic-resonance', 'u3.mount-harmonic']],
     ['Derive the formulas', ['u3.derive-harmonics']],
   ] },
   { ch: '3.3', title: 'Steps and impulses', stages: [
-    ['What an impulse does', ['u3.step-vs-impulse', 'u3.delta-weight']],
-    ['Responses from rest', ['u3.impulse-response', 'u3.step-response']],
+    ['What an impulse does', ['u3.step-vs-impulse', 'u3.delta-weight', 'u3.soft-hammer']],
+    ['Responses from rest', ['u3.impulse-response', 'u3.step-response', 'u3.tap-test']],
     ['Derive the formulas', ['u3.derive-impulse']],
   ] },
   { ch: '3.4', title: 'Convolution', stages: [
     ['What convolution means', ['u3.convolution-unit', 'u3.integration-convolution']],
-    ['Convolve an input', ['u3.rc-history', 'u3.sin-convolution']],
+    ['Convolve an input', ['u3.rc-history', 'u3.sensor-lag', 'u3.sin-convolution']],
     ['Derive the formulas', ['u3.derive-convolution']],
   ] },
   { ch: '3.5', title: 'Transform rules', stages: [
@@ -124,12 +124,13 @@ export const CHAPTERS = [
   ] },
   { ch: '3.6', title: 'Inverse transforms and initial-value problems', stages: [
     ['Partial fractions', ['u3.residue', 'u3.inverse-poles']],
-    ['Solve with a transform', ['u3.first-ivp', 'u3.initial-pulse']],
+    ['Solve with a transform', ['u3.first-ivp', 'u3.motor-load', 'u3.initial-pulse', 'u3.heater-cycle']],
+    ['Choose the method', ['u3.choose-method']],
     ['Derive the formulas', ['u3.derive-ivp']],
   ] },
   { ch: '3.7', title: 'Transfer functions and poles', stages: [
     ['The transfer function', ['u3.transfer', 'u3.transfer-state']],
-    ['Poles and tuning', ['u3.poles', 'u3.radio-tuning']],
+    ['Poles and tuning', ['u3.poles', 'u3.radio-tuning', 'u3.ring-poles']],
     ['Derive the formulas', ['u3.derive-transfer']],
   ] },
 

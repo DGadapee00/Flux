@@ -43,20 +43,23 @@ export default {
   },
   "u3.impulse-response": {
     "hints": [
-      "Build the zero-state response from the transfer function.",
-      "Use elapsed time after the input. An impulse changes v by F/m; a step supplies a constant force."
+      "Integrate the equation across the tap. What does m times the jump in v equal?",
+      "From there the motion is free. Start it at x=0 with that velocity.",
+      "Count time from the tap, not from t=0."
     ]
   },
   "u3.step-response": {
     "hints": [
-      "Build the zero-state response from the transfer function.",
-      "Use elapsed time after the input. An impulse changes v by F/m; a step supplies a constant force."
+      "In the end the machine rests at F/k. What free motion makes it start at rest at 0?",
+      "The velocity after a step is F times the impulse response.",
+      "Count time from the moment the push starts."
     ]
   },
   "u3.rc-history": {
     "hints": [
-      "Represent a pulse as two steps with opposite signs.",
-      "Convolve the RC impulse response with the part of the input that has already arrived."
+      "The impulse response is a e^(−at). Convolve it with the warm air so far.",
+      "While the air is warm, y=U(1−e^(−a·elapsed)).",
+      "Once it is over, the reading decays from where it had got to."
     ]
   },
   "u3.sin-convolution": {

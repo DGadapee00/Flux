@@ -23,4 +23,13 @@ What each rebuilt unit replaced. The design is
 | `u2-methods.js`, `u2-predictions.js` | The problems and predictions, with the five problems that were replaced |
 | `trial-spring/` | The trial that the owner approved |
 
+## Unit 3
+
+| File | What it was |
+|---|---|
+| `laplace-rules.js` | The transform rules lab. Its delay and repeat rules are now switches in `laplace` |
+| `fourier.js`, `laplace.js`, `convolution.js`, `radio-tuner.js` | The labs before they became scenes. The radio tuner had a clock face |
+| `u3-fourier-laplace.html`, `u3-setups.js` | The notes with the 15 old worked examples, and their lab setups |
+| `u3-problems.js`, `u3-methods.js`, `u3-predictions.js` | The problems and predictions before the rewrite |
+
 To bring a lab back, copy it to `courses/map2302/src/labs/`, then add it to `load.js` and `catalog.js`.

@@ -34,6 +34,12 @@ not another real course. No source wording, problem statements, figures or PDFs 
    (T-11 parachute) and the slider that slows an opening (Parachute). Free fall near 200 km/h is from
    Wikipedia, Parachuting. The fishery describes no real stock.
 
+7. The Unit 3 situations of December 2026 are our own: the motor drive and its coil, the machine
+   shaken at its third harmonic, the hammer tap, the temperature probe, the heater on a timer and the
+   loaded motor. Their voltages, masses, rates and times are chosen inputs in ordinary ranges, not
+   data from a product. The 60 kHz carrier is NIST's. The tuner's L, R and signal are chosen. The
+   `laplace-rules` lab is archived in `docs/history/map2302-refactor-2026-12/`.
+
 Application data sources and their assumptions are in the spine: Eibach
 ERS spring rate, NIST WWVB carrier, Parliament clock facts.
 No product imagery is copied; application objects are drawn and animated in Flux.

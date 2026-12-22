@@ -57,8 +57,8 @@ One unit per stacked PR, based on the previous branch. Never set standard true.
 ## Units being rebuilt
 
 The course is being rebuilt one unit at a time, by the design in
-`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Unit 2 is done and accepted. Unit 1 is
-done and waits for the owner's review. What they replaced is in `docs/history/map2302-refactor-2026-12/`.
+`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Units 1 and 2 are done and accepted.
+Unit 3 is done and waits for the owner's review. What they replaced is in `docs/history/map2302-refactor-2026-12/`.
 
 Unit 1 has six scene labs, 48 templates, fourteen predictions and 24 worked examples. 12 of those are
 situations and 12 are bare methods for the exam.
@@ -66,6 +66,9 @@ situations and 12 are bare methods for the exam.
 Unit 2 has six scene labs, 52 templates, twelve predictions and 22 worked examples. 14 of those are
 situations and 8 are bare methods for the exam. The tag of each example says which. Every situation
 opens in a lab.
+
+Unit 3 has four scene labs, 47 templates, eight predictions and 18 worked examples. 10 of those are
+situations and 8 are bare methods for the exam. The radio tuner cites NIST for the 60 kHz carrier.
 
 ### Scene labs
 
@@ -79,6 +82,7 @@ A scene lab draws its solution as the main picture. The shared parts are in `src
 | `rig.js`, `grab.js` | The named views and the hand |
 | `clock.js` | How long a lab plays, and where it starts and stops |
 | `window.js` | Axes in real units, the bright past and the faint future of a curve |
+| `strip.js` | A line above the window for a force or a switch, with a level to drag |
 | `vessel.js` | A tank with water, salt and a jet |
 | `phase.js`, `pushes.js` | A curve in time, position and velocity. Any force as a row of pushes |
 | `verify.js` | The second method, for the tests only |
@@ -88,9 +92,6 @@ browser: it moves, it pauses, no labels touch, a problem hides its answer, and r
 
 A retired lab goes in `RETIRED` in `src/data/catalog.js`, with the lab that took over its topic. An
 old link then opens that lab.
-
-Unit 3: four labs, a cited 60 kHz radio-clock tuner, eight predictions, 38 templates
-(26% conceptual), and eleven notes examples that open in labs. Owner student review remains.
 
 UNF supplement: the UNF MAP 2302 schedule (Nagle, Saff and Snider, 9th ed.) is mapped section
 by section in `src/data/syllabus.js`, and `spine.test.mjs` fails if any section loses its notes, lab

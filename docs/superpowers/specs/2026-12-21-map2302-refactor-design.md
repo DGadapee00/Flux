@@ -211,7 +211,28 @@ Unit 1 goes from 23 examples to 24. 12 are situations and 12 are method examples
 | Linear drag from rest | Stays as a method example |
 | A skydiver near terminal speed | The skydiver, and a new one: opening the parachute |
 
-Units 3 and 4 get the same table at the start of their own stage.
+Unit 3 goes from 15 examples to 18. 10 are situations and 8 are method examples:
+
+| Now | Becomes |
+|---|---|
+| A square wave from rotating harmonics | The frequencies inside a motor drive, and a new method example: a sawtooth |
+| A corner is not a jump | The current is smoother than the voltage |
+| The third harmonic matters | A slow shake that finds the resonance |
+| The mass does not teleport | One tap with a hammer |
+| A step response takes time | Putting a load on the mount |
+| A capacitor remembers an earlier pulse | A probe that is always late, and a new method example: a convolution by hand |
+| A transformed RC step | A heater that comes on late |
+| Two poles with opposite residues | Stays as a method example |
+| Delayed input does not delay existing motion | Stays as a method example, with a new situation: starting a motor, then loading it |
+| A critically damped pulse | Stays as a method example |
+| Narrow tuning has a transient cost | Sharp tuning is slow tuning |
+| The transform of t sin 2t; a power times a decay; a delayed parabola | All stay as method examples |
+| A square wave | A heater on a timer |
+
+In practice, `delay-rule` and `periodic` keep their ids, because the skill is the same. They are now a
+valve on a pipe and a heater on a timer.
+
+Unit 4 gets the same table at the start of its own stage.
 
 ## Practice
 
