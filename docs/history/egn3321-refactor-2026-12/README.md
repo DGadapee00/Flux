@@ -39,3 +39,13 @@ What each rebuilt part replaced. The design is
 | `unit-3/impact.js`, `unit-3/rocket.js` | The labs before they became scenes. The rocket had one tank |
 | `unit-3/u4-impulse-momentum.html`, `unit-3/u4-setups.js` | The notes before the dropped tank, and their lab setups |
 | `unit-3/u4-predictions.js` | All of the course's predictions before the Unit 3 labs changed |
+
+## Unit 4
+
+| File | What it was |
+|---|---|
+| `unit-4/collar.js` | A collar and three bars of work, with sliders. The lab is now Energy line, where the collar moves under its total |
+| `unit-4/stopping.js` | Stopping sight distance as its own lab. It is now two cases of Energy line. Old links to it open Energy line |
+| `unit-4/paths.js`, `unit-4/pathwork.js` | Three fixed paths in a flat drawing, and their sums. The lab is now a landscape you draw a route over |
+| `unit-4/u3-work-energy.html`, `unit-4/u3-setups.js` | The notes before the energy line, and their lab setups |
+| `unit-4/u3-predictions.js` | All of the course's predictions before the Unit 4 labs changed |

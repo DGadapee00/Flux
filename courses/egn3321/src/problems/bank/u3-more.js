@@ -77,7 +77,7 @@ const more = [
     exam: 'u3',
     ch: '14',
     kind: 'conceptual',
-    lab: 'stopping',
+    lab: 'collar',
     src: 'Hibbeler §14.3',
     topics: ['energy', 'friction'],
     vars: { change: choice(['speed', 'its speed'], ['mass', 'its mass (same tyres, same road)'], ['mu', 'the friction coefficient']) },
@@ -138,7 +138,7 @@ const more = [
     title: 'Application: a road’s stopping sight distance',
     exam: 'u3',
     ch: '14',
-    lab: 'stopping',
+    lab: 'collar',
     src: 'Hibbeler §14.3',
     topics: ['energy', 'friction'],
     // Structure: the sight line a speed needs, or the speed a sight line allows; level, uphill or downhill.
@@ -155,8 +155,8 @@ const more = [
       return { d, road, S: d.total };
     },
     text: (T, $, sig) => ($.find === 'ssd'
-      ? String.raw`A driver doing ${T.V} on ${$.road} sees a stalled truck. It takes ${T.t} to react; then the car brakes with friction factor $f = 11.2/32.2$, AASHTO’s design rate of 11.2 ft/s² on the level. Take $g = 32.2$ ft/s² and $\tan\theta = ${$.gr / 100}$ (up positive). Find the braking distance and the stopping sight distance, the whole distance from where the driver sees the truck.`
-      : String.raw`On ${$.road}, a hill crest lets a driver see $${sig($.S)}$ ft ahead. A driver takes ${T.t} to react, then brakes with friction factor $f = 11.2/32.2$. Take $g = 32.2$ ft/s² and $\tan\theta = ${$.gr / 100}$ (up positive). Find the highest speed, in mph, that stops within the sight line, and the braking distance at that speed.`),
+      ? String.raw`A driver doing ${T.V} mph on ${$.road} sees a stalled truck. It takes ${T.t} s to react; then the car brakes with friction factor $f = 11.2/32.2$, AASHTO’s design rate of 11.2 ft/s² on the level. Take $g = 32.2$ ft/s² and $\tan\theta = ${$.gr / 100}$ (up positive). Find the braking distance and the stopping sight distance, the whole distance from where the driver sees the truck.`
+      : String.raw`On ${$.road}, a hill crest lets a driver see $${sig($.S)}$ ft ahead. A driver takes ${T.t} s to react, then brakes with friction factor $f = 11.2/32.2$. Take $g = 32.2$ ft/s² and $\tan\theta = ${$.gr / 100}$ (up positive). Find the highest speed, in mph, that stops within the sight line, and the braking distance at that speed.`),
     parts: [
       num('db', ($) => $.d.braking, 'ft', {
         label: 'braking distance',
@@ -209,7 +209,8 @@ const more = [
     sim: {
       scenario: 'design60',
       setup(s, $) {
-        Object.assign(s, { V: $.V, t: $.t, a: 11.2, grade: $.gr / 100, sight: Math.round($.S) });
+        // The object is part of the question only when the sight line is given.
+        Object.assign(s, { V: $.V, react: $.t, a: 11.2, grade: $.gr / 100, sight: $.find === 'ssd' ? null : $.S, t: 99 });
       },
       read: (c, s, $) => ({ db: c.braking, q: $.find === 'ssd' ? c.total : c.vMax }),
     },

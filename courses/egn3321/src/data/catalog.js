@@ -40,7 +40,7 @@ export const EXAMS = [
     title: 'Work and energy',
     chapters: '14',
     date: 'Ch 14',
-    labs: ['collar', 'paths', 'stopping'],
+    labs: ['collar', 'paths'],
     coming: [],
   },
   {
@@ -92,7 +92,7 @@ export const LAB_META = {
   drag: { id: 'drag', exam: 'u2', title: 'Drag' },
   curve: { id: 'curve', exam: 'u2', title: 'Banked curve' },
   loop: { id: 'loop', exam: 'u2', title: 'Vertical loop' },
-  collar: { id: 'collar', exam: 'u3', title: 'Collar' },
+  collar: { id: 'collar', exam: 'u3', title: 'Energy line' },
   paths: { id: 'paths', exam: 'u3', title: 'Paths' },
   impulse: { id: 'impulse', exam: 'u4', title: 'Impulse' },
   impact: { id: 'impact', exam: 'u4', title: 'Impact' },
@@ -106,7 +106,6 @@ export const LAB_META = {
   'roll-slip': { id: 'roll-slip', exam: 'u6', title: 'Roll or slip' },
   race: { id: 'race', exam: 'u7', title: 'Race' },
   linkage: { id: 'linkage', exam: 'u7', title: 'Linkage' },
-  stopping: { id: 'stopping', exam: 'u3', title: 'Stopping', app: true },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
   bike: { id: 'bike', exam: 'u5', title: 'Bike', app: true },
   hoist: { id: 'hoist', exam: 'u6', title: 'Elevator', app: true },
@@ -118,7 +117,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

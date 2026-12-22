@@ -29,7 +29,6 @@ const loaders = {
   spin: () => import('./spin.js'),
   strike: () => import('./strike.js'),
   // Application labs: flat labs, app: true.
-  stopping: () => import('./stopping.js'),
   gearbox: () => import('./gearbox.js'),
   bike: () => import('./bike.js'),
   hoist: () => import('./hoist.js'),

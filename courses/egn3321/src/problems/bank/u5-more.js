@@ -340,7 +340,7 @@ const more = [
       return { Nr, D, kmh, cad: n, d: drive({ cadence: n, Nf: $.Nf, Nr, D }) };
     },
     text: (T, $) => ($.find === 'speed'
-      ? String.raw`A road bike has a Shimano 105 drivetrain: a ${$.Nf}-tooth chainring, an 11–28 cassette, and a 12.7 mm chain. Its 700×${$.w} tyre on a 622 mm rim is ${Math.round($.D * 1000)} mm across. The rider pedals at ${T.n} in the ${$.Nr}-tooth cog. Find the bike’s speed, in km/h, and the rear wheel’s speed in rpm.`
+      ? String.raw`A road bike has a Shimano 105 drivetrain: a ${$.Nf}-tooth chainring, an 11–28 cassette, and a 12.7 mm chain. Its 700×${$.w} tyre on a 622 mm rim is ${Math.round($.D * 1000)} mm across. The rider pedals at ${T.n} rpm in the ${$.Nr}-tooth cog. Find the bike’s speed, in km/h, and the rear wheel’s speed in rpm.`
       : String.raw`A road bike has a Shimano 105 drivetrain: a ${$.Nf}-tooth chainring, an 11–28 cassette, and a 12.7 mm chain. Its 700×${$.w} tyre on a 622 mm rim is ${Math.round($.D * 1000)} mm across. The rider holds ${$.kmh} km/h in the ${$.Nr}-tooth cog. Find the cadence, in rpm, and the chain’s speed.`),
     parts: [
       num('q', ($) => ($.find === 'speed' ? $.d.kmh : $.cad), ($) => ($.find === 'speed' ? 'km/h' : 'rpm'), {

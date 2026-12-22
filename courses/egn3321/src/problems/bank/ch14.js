@@ -1,10 +1,17 @@
 import { convert, FT_LBF_PER_S_PER_HP } from '@flux/subjects/convert.js';
 import { G, G_FT } from '@flux/subjects/mechanics/constants.js';
 import { collarPath, collarTrip, power, springStop, work } from '@flux/subjects/mechanics/energy.js';
-import { archMotion, pathReport } from '../../labs/pathwork.js';
+import { boardField, lengthOf, workOf } from '@flux/subjects/mechanics/board.js';
+import { slideRun } from '@flux/subjects/mechanics/energy-line.js';
 import { choice, kase, mc, num, problem, range } from '../kit.js';
 
 const DEG = Math.PI / 180;
+
+/** Set the lab off from x1 toward x2, and stop its clock where it gets there. */
+function slideTo(s, $) {
+  Object.assign(s, { x1: $.x1, v1: $.v1 * Math.sign($.x2 - $.x1), goal: $.x2 });
+  s.t = slideRun(s).timeAt($.x2) ?? 0;
+}
 
 function slideSpeed($, g, mu) {
   const steps = 4000;
@@ -50,24 +57,14 @@ function pull($) {
   return parallel + friction;
 }
 
-function archFriction($) {
-  const motion = archMotion([$.ax, $.ay], [$.bx, $.by], $.rise);
-  const steps = 2400;
-  let length = 0;
-  let conservative = 0;
-  for (let i = 0; i < steps; i++) {
-    const t = (i + 0.5) / steps;
-    const p = motion(t);
-    const dx = p.dx / steps;
-    const dy = p.dy / steps;
-    length += Math.hypot(dx, dy);
-    const len = Math.hypot(p.x, p.y);
-    const sx = len > 1e-9 ? -$.k * p.x : 0;
-    const sy = len > 1e-9 ? -$.k * p.y : 0;
-    conservative += sx * dx + (sy - $.m * G) * dy;
-  }
-  return { work: conservative, friction: -$.mu * $.m * G * length };
-}
+const board = ($) => boardField({ mass: $.m, k: $.k, rest: $.rest, tilt: $.tilt, mu: $.mu });
+const route = ($) => [[$.ax, $.ay], [$.cx, $.cy], [$.bx, $.by]];
+/** The work of the weight and the spring from A to B, and friction's by way of C and straight. */
+export const boardWork = ($) => {
+  const f = board($);
+  const [A, C, B] = route($);
+  return { work: f.V(...A) - f.V(...B), friction: -f.friction * lengthOf([A, C, B]), straight: -f.friction * lengthOf([A, B]), length: lengthOf([A, C, B]), per: f.friction };
+};
 
 function detour($) {
   const mu = $.kind === 'friction' ? $.mu : 0;
@@ -130,9 +127,7 @@ const ch14 = [
         s.k = $.k;
         s.theta = $.theta;
         s.mu = 0;
-        s.x1 = $.x1;
-        s.x2 = $.x2;
-        s.v1 = $.v1;
+        slideTo(s, $);
       },
       read: (c) => ({ speed: c.speed }),
     },
@@ -181,9 +176,7 @@ const ch14 = [
         s.k = $.k;
         s.theta = $.theta;
         s.mu = $.mu;
-        s.x1 = $.x1;
-        s.x2 = $.x2;
-        s.v1 = $.v1;
+        slideTo(s, $);
       },
       read: (c) => ({ speed: c.speed }),
     },
@@ -322,7 +315,7 @@ const ch14 = [
 
   problem({
     id: 'u3.14.paths',
-    title: 'Work on three paths',
+    title: 'Work on a detour',
     exam: 'u3',
     ch: '14',
     lab: 'paths',
@@ -331,49 +324,49 @@ const ch14 = [
     vars: {
       m: range(0.6, 2, 0.2, 'kg'),
       k: range(5, 40, 5, 'N/m'),
+      rest: range(0.3, 0.5, 0.1, 'm'),
+      tilt: range(15, 45, 5, '°'),
       mu: range(0.1, 0.4, 0.05, ''),
-      rise: range(0.15, 0.6, 0.05, 'm'),
-      ax: range(0.1, 0.4, 0.1, 'm'),
-      ay: range(0.6, 1.4, 0.2, 'm'),
-      bx: range(1.1, 1.6, 0.1, 'm'),
-      by: range(0.2, 0.8, 0.2, 'm'),
+      ax: range(-1, -0.6, 0.1, 'm'),
+      ay: range(-0.4, 0.4, 0.2, 'm'),
+      bx: range(0.6, 1, 0.1, 'm'),
+      by: range(-0.4, 0.4, 0.2, 'm'),
+      cx: range(-0.2, 0.2, 0.1, 'm'),
+      cy: range(0.7, 0.9, 0.1, 'm'),
     },
-    valid: ($) => Math.hypot($.bx - $.ax, $.by - $.ay) > 0.3,
-    text: (T) => String.raw`A ${T.m} kg particle moves from (${T.ax}, ${T.ay}) m to (${T.bx}, ${T.by}) m. A spring of stiffness ${T.k} N/m is anchored at the origin and is unstretched there. Friction has magnitude $\mu_k mg$ with $\mu_k = ${T.mu}$. An arch between the ends rises ${T.rise} m above the straight line. Find the work of the weight and the spring, and the friction work along the arch.`,
+    valid: ($) => Math.abs(boardWork($).work) > 0.4 && Math.abs(boardWork($).friction / boardWork($).straight) > 1.12,
+    text: (T) => String.raw`A ${T.m} kg puck lies on a board tilted ${T.tilt}°. A spring of stiffness ${T.k} N/m and relaxed length ${T.rest} m ties it to a nail at the origin. Measure $x$ across the board and $y$ up it. A hand moves the puck in two straight lines, from A $(${T.ax},\ ${T.ay})$ m to C $(${T.cx},\ ${T.cy})$ m, then to B $(${T.bx},\ ${T.by})$ m. The board has $\mu_k = ${T.mu}$. Find the work done on the puck by the weight and the spring together, and the work done by friction.`,
     parts: [
-      num('work', ($) => pathReport({ mass: $.m, k: $.k, mu: $.mu, rise: $.rise, ax: $.ax, ay: $.ay, bx: $.bx, by: $.by, g: G }).potential, 'J', { label: 'work of weight and spring' }),
-      num('friction', ($) => pathReport({ mass: $.m, k: $.k, mu: $.mu, rise: $.rise, ax: $.ax, ay: $.ay, bx: $.bx, by: $.by, g: G }).frictionArch, 'J', { label: 'friction work on the arch' }),
+      num('work', ($) => boardWork($).work, 'J', { label: 'work of weight and spring' }),
+      num('friction', ($) => boardWork($).friction, 'J', { label: 'work of friction' }),
     ],
     level: 3,
-    hints: ['Weight and the spring are conservative, so their work is minus the change in potential. Friction work is minus mu m g times the length of that path.',
-      "The weight and the spring contribute minus the change in potential, computed from the two ends alone.",
-      "Friction work on the arch is minus mu_k m g times the length of that arch. The paths share the potential change and differ in length.",
+    hints: ['The weight and the spring each have a stored energy. Their work is V at A minus V at B, and C does not come into it.',
+      'V = mg y sin β + ½k(r − L)², with r the distance from the nail. The height is y sin β, not y.',
+      'The board pushes with mg cos β. Friction is μ_k mg cos β for each metre, over both legs.',
     ],
     steps: ($, sig) => {
-      const row = pathReport({ mass: $.m, k: $.k, mu: $.mu, rise: $.rise, ax: $.ax, ay: $.ay, bx: $.bx, by: $.by, g: G });
+      const f = board($);
+      const r = boardWork($);
       return [
-        String.raw`$-\Delta V = ${sig(row.potential)}\ \mathrm{J}$ on every path.`,
-        String.raw`Friction on the arch does ${sig(row.frictionArch)}\ \mathrm{J}.`,
+        String.raw`$V_A = ${sig(f.V($.ax, $.ay))}$ J and $V_B = ${sig(f.V($.bx, $.by))}$ J, so the two do $V_A - V_B = ${sig(r.work)}$ J on any route.`,
+        String.raw`Friction is $\mu_k mg\cos\beta = ${sig(r.per)}$ N. The two legs are $${sig(r.length)}$ m long.`,
+        String.raw`Friction does $${sig(r.friction)}$ J. On the straight line it would do $${sig(r.straight)}$ J.`,
       ];
     },
-    second: ($) => archFriction($),
+    // Second: add up F · dr along both legs.
+    second: ($) => { const w = workOf(board($), route($)); return { work: w.kept, friction: w.friction }; },
     sim: {
       scenario: 'rough',
       setup(s, $) {
-        s.mass = $.m;
-        s.k = $.k;
-        s.mu = $.mu;
-        s.rise = $.rise;
-        s.ax = $.ax;
-        s.ay = $.ay;
-        s.bx = $.bx;
-        s.by = $.by;
+        Object.assign(s, { mass: $.m, k: $.k, rest: $.rest, tilt: $.tilt, mu: $.mu, ax: $.ax, ay: $.ay, bx: $.bx, by: $.by, px: $.cx, py: $.cy, one: true, loop: false, t: lengthOf(route($)) });
       },
-      read: (c) => ({ work: c.potential, friction: c.frictionArch }),
+      read: (c) => ({ work: c.work, friction: c.friction }),
     },
-    cases: [kase('Hibbeler §14.5', { m: 1.2, k: 20, mu: 0.25, rise: 0.35, ax: 0.2, ay: 1, bx: 1.4, by: 0.4 }, {
-      work: -3.7367999999999952,
-      friction: -4.467187603865499,
+    // Flat and level with the nail, the stretch goes from 0.5 m to 0.2 m: ½(20)(0.25 − 0.04) = 2.1 J. The legs are √(0.81 + 0.64) and √(0.36 + 0.64) m.
+    cases: [kase('Hibbeler §14.5', { m: 1, k: 20, rest: 0.4, tilt: 0, mu: 0.2, ax: -0.9, ay: 0, bx: 0.6, by: 0, cx: 0, cy: 0.8 }, {
+      work: 2.1,
+      friction: -0.2 * 9.81 * (Math.sqrt(1.45) + 1),
     })],
   }),
 

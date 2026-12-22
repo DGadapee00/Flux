@@ -7,8 +7,7 @@
  */
 import { convert, FT_LBF_PER_S_PER_HP } from '@flux/subjects/convert.js';
 import { G, G_FT } from '@flux/subjects/mechanics/constants.js';
-import { pathReport } from '../../labs/pathwork.js';
-import { contactSpeed } from '../bank/ch14.js';
+import { boardWork, contactSpeed } from '../bank/ch14.js';
 import { offRod } from '../bank/deeper.js';
 
 const DEG = Math.PI / 180;
@@ -37,8 +36,6 @@ function powerOut($) {
   const F = $.route === 'hoist' ? $.m * G : $.m * G * (Math.sin(th) + $.mu * Math.cos(th));
   return F * $.v;
 }
-
-const paths = ($) => pathReport({ mass: $.m, k: $.k, mu: $.mu, rise: $.rise, ax: $.ax, ay: $.ay, bx: $.bx, by: $.by, g: G });
 
 /** The cars of `u3.14.frames`, in the observer's frame: both speeds, the energy before and after. */
 function frameT($) {
@@ -104,10 +101,10 @@ export default {
   },
   'u3.14.paths': {
     traps: {
-      work: [[($) => -paths($).potential, 'The work of a conservative force is V₁ − V₂, minus the change in potential. That is the change itself.']],
+      work: [[($) => -boardWork($).work, 'The work of a conservative force is V₁ − V₂, minus the change in potential. That is the change itself.']],
       friction: [
-        [($) => paths($).frictionLine, 'That is the friction work on the straight line. Friction follows the path taken, and the arch is longer.'],
-        [($) => -paths($).frictionArch, 'Friction opposes the motion, so its work is negative.'],
+        [($) => boardWork($).straight, 'That is the friction work on the straight line. Friction follows the path taken, and this one is longer.'],
+        [($) => -boardWork($).friction, 'Friction opposes the motion, so its work is negative.'],
       ],
     },
   },

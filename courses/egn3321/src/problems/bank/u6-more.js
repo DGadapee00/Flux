@@ -286,8 +286,8 @@ const more = [
     },
     valid: ($) => Math.abs($.Mgiven) > 50,
     text: (T, $) => ($.find === 'torque'
-      ? String.raw`A traction elevator's ${T.car} car carries ${T.load}. It is rated for 1,000 kg, and its counterweight is the empty car plus 45% of that. The rope runs over a drive sheave of radius ${T.r}; the sheave and the motor's rotor have $I = ${$.I}$ kg·m². The rope does not slip. Find the motor torque that starts the car upward at ${T.a}, and the tension in the car's rope while it does.`
-      : String.raw`A traction elevator's ${T.car} car carries ${T.load}. It is rated for 1,000 kg, and its counterweight is the empty car plus 45% of that. The rope runs over a drive sheave of radius ${T.r}; the sheave and the motor's rotor have $I = ${$.I}$ kg·m². The rope does not slip. From rest, the motor applies $${$.Mgiven}$ N·m to the sheave, turning it to lift the car. Find the car's acceleration and the tension in the counterweight's rope.`),
+      ? String.raw`A traction elevator's ${T.car} kg car carries ${T.load} kg. It is rated for 1,000 kg, and its counterweight is the empty car plus 45% of that. The rope runs over a drive sheave of radius ${T.r} m; the sheave and the motor's rotor have $I = ${$.I}$ kg·m². The rope does not slip. Find the motor torque that starts the car upward at ${T.a} m/s², and the tension in the car's rope while it does.`
+      : String.raw`A traction elevator's ${T.car} kg car carries ${T.load} kg. It is rated for 1,000 kg, and its counterweight is the empty car plus 45% of that. The rope runs over a drive sheave of radius ${T.r} m; the sheave and the motor's rotor have $I = ${$.I}$ kg·m². The rope does not slip. From rest, the motor applies $${$.Mgiven}$ N·m to the sheave, turning it to lift the car. Find the car's acceleration and the tension in the counterweight's rope.`),
     parts: [
       num('q', ($) => ($.find === 'torque' ? $.h.M : $.acc), ($) => ($.find === 'torque' ? 'N·m' : 'm/s²'), {
         label: ($) => ($.find === 'torque' ? 'motor torque' : 'car acceleration'),
