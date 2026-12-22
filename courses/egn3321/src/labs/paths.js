@@ -214,7 +214,7 @@ export default defineScene({
     near(tags.now, h.puck.position, right);
     stage.show(tags.now, t > 0.04 * r.length && t < 0.97 * r.length);
     stage.say(tags.lost, `${steady(c.lost, scale)} J to friction`);
-    tags.lost.position.set(here[0] + (seen.above ? 0.9 : 0.5), Y(lone) + (seen.above ? 0 : 0.42), here[2] + (seen.above ? 0.36 : 0));
+    tags.lost.position.set(here[0] + (seen.above ? 0.9 : 1.15), Y(lone) + (seen.above ? 0 : 0.2), here[2] + (seen.above ? 0.36 : 0));
     stage.show(tags.lost, f.friction > 0 && t > 0.12 * r.length);
     stage.say(tags.direct, 'straight');
     const m = cut[30];

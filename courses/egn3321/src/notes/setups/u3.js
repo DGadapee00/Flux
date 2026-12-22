@@ -34,7 +34,7 @@ export default {
   ],
   s6: [
     { tag: '60 mph on the level', lab: 'collar', scenario: 'design60', setup: car({ sight: 570 }), read: (c) => ({ reaction: [c.reaction, 220], braking: [c.braking, 346], total: [c.total, 566], head: [c.head0, 120.2] }) },
-    { tag: '30 mph in town', lab: 'collar', scenario: 'design60', setup: car({ V: 30, sight: 200 }), read: (c) => ({ reaction: [c.reaction, 110], braking: [c.braking, 86.4], total: [c.total, 196], head: [c.head0, 30.1] }) },
+    { tag: '30 mph in town', lab: 'collar', scenario: 'design60', setup: car({ V: 30, sight: 200, room: 300 }), read: (c) => ({ reaction: [c.reaction, 110], braking: [c.braking, 86.4], total: [c.total, 196], head: [c.head0, 30.1] }) },
     { tag: 'the same sight line on a 6% downgrade', lab: 'collar', scenario: 'down6', setup: car({ grade: -0.06, sight: 570 }), read: (c) => ({ decel: [c.decel, 9.25], braking: [c.braking, 419], total: [c.total, 639], left: [c.left, 24.3] }) },
     { tag: 'the speed a sight line allows', lab: 'collar', scenario: 'down6', setup: car({ V: 56, grade: -0.06, sight: 570 }), read: (c) => ({ vMax: [c.vMax, 56] }) },
   ],

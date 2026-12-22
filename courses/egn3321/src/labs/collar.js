@@ -391,6 +391,6 @@ function drawRoad(s, c, ctx, t) {
   const done = !ctx.blind && t >= c.tEnd - 1e-9;
   stage.say(tags.verdict, done && c.hits ? `hits it at ${fig(c.left)} mph` : '');
   tags.verdict.element.style.color = CSS.red;
-  tags.verdict.position.set(X(s.sight) - 0.3, line(s.sight) + 0.75, 0);
+  tags.verdict.position.set(X(s.sight) + 0.25, line(s.sight) + 1.05, 0);
   stage.show(tags.verdict, done && c.hits);
 }
