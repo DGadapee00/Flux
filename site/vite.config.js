@@ -51,5 +51,7 @@ export default defineConfig({
   },
   build: {
     target: 'esnext',
+    // The hub, and the page that follows one part of a rocket.
+    rollupOptions: { input: ['index.html', 'rocket/index.html'] },
   },
 });

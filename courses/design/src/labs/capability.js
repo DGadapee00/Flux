@@ -53,7 +53,7 @@ export default defineLab({
     return `
       ${slider('ca-o', 'process mean off nominal (mm)', 0, -0.03, 0.03, 0.0005)}
       ${slider('ca-s', 'process spread σ (mm)', 0.0075, 0.003, 0.02, 0.0005)}
-      ${slider('ca-t', 'drawing tolerance ±(mm)', 0.03, 0.01, 0.06, 0.001)}
+      ${slider('ca-t', 'drawing tolerance ±(mm)', 0.03, 0.01, 0.1, 0.001)}
       ${slider('ca-d', 'tool wear per subgroup (mm)', 0, 0, 0.003, 0.0001)}
       <p class="tiny">10 mm pins, measured five at a time. The chart’s limits are set from the starting mean and σ.</p>`;
   },

@@ -1,6 +1,7 @@
 /**
  * Hash grammar `#/<course>/<unit>/<lab>`, plus `?p=` and `?s=` for a problem and `?n=` for a notes
- * section (`notes` on the route; null when the link names none).
+ * section (`notes` on the route; null when the link names none). `?with=` carries a lab's setup as
+ * `name:value` pairs (`setup` on the route; see applySetup).
  * An old hash with no course prefix is the same route, and `legacy` is true.
  * The course supplies the catalog and what an empty hash opens.
  *
@@ -26,6 +27,7 @@ export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute
     const problem = {
       problemId,
       notes: params.get('n') || null,
+      setup: readSetup(params.get('with')),
       seed: Number.isFinite(s) ? Math.max(seedFloor, Math.floor(s)) : 0,
       query,
     };
@@ -63,6 +65,7 @@ export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute
       problemId: route.problemId,
       seed: route.seed,
       notes: route.notes,
+      setup: route.setup,
     };
   }
 
@@ -85,4 +88,45 @@ export function createLabRouter({ courseId, exams, labMeta, examById, emptyRoute
   }
 
   return { courseId, parseRoute, courseHash, parseHash, problemQuery, writeHash, neighborExam };
+}
+
+const NAME = /^[A-Za-z][A-Za-z0-9]*$/;
+
+/** `Fi:9,kind:full` as an object. Anything that is not a plain name with a value is left out. */
+function readSetup(text) {
+  const out = Object.create(null);
+  for (const pair of (text || '').split(',')) {
+    const [name, value, more] = pair.split(':');
+    if (!NAME.test(name) || !value || more !== undefined) continue;
+    const number = Number(value);
+    out[name] = Number.isNaN(number) ? value : number;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+/** The query that carries a setup, for a link into a lab. */
+export const setupQuery = (setup) => `?with=${Object.entries(setup).map(([k, v]) => `${k}:${v}`).join(',')}`;
+
+/**
+ * Write a link's setup over a lab's state. The link is not trusted: a name must already be in the
+ * state, a number replaces a number, and a word must be one of the lab's scenarios' own.
+ * `scenario` names the scenario to start from. True when anything was written.
+ */
+export function applySetup(lab, state, setup) {
+  if (!setup) return false;
+  const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
+  const { scenario, ...rest } = setup;
+  let wrote = false;
+  if (list.some((x) => x.id === scenario)) {
+    lab.applyScenario?.(scenario, state);
+    wrote = true;
+  }
+  for (const [key, value] of Object.entries(rest)) {
+    if (!Object.hasOwn(state, key) || typeof state[key] !== typeof value || key === 'scenarioId') continue;
+    if (typeof value === 'number' ? !Number.isFinite(value) : !list.some((x) => x[key] === value)) continue;
+    state[key] = value;
+    wrote = true;
+  }
+  if (wrote) state.scenarioId = 'linked';
+  return wrote;
 }

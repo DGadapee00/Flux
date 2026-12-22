@@ -8,7 +8,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import * as bench from '../../courses/bench/src/data/catalog.js';
 import * as egn3321 from '../../courses/egn3321/src/data/catalog.js';
 import * as egn3331 from '../../courses/egn3331/src/data/catalog.js';
 import * as eml3100 from '../../courses/eml3100/src/data/catalog.js';
@@ -76,7 +75,6 @@ export const LAB_CATALOGS = {
   modern: fromMeta(modern.LAB_META),
   quantum: fromMeta(quantum.LAB_META),
   nuclear: fromMeta(nuclear.LAB_META),
-  bench: fromMeta(bench.LAB_META),
   egn3321: fromMeta(egn3321.LAB_META),
   egn3331: fromMeta(egn3331.LAB_META),
   eml3100: fromMeta(eml3100.LAB_META),

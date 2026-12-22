@@ -1,7 +1,7 @@
 import { backupParts, mountBackup } from './backup.js';
 import { lastPractised } from './last.js';
 import { PLATES, plateHref } from './plates.js';
-import { builtCourses, visibleTracks } from './tracks.js';
+import { builtCourses, listed, visibleTracks } from './tracks.js';
 
 /**
  * The hub: every course by subject beside one lab picture, a line back to the last problem, and one
@@ -50,14 +50,14 @@ function markOpen() {
   }
 }
 
-/** A code with a number in it is one the college uses. The rest (MOD, BENCH) say nothing. */
+/** A code with a number in it is one the college uses. The rest (MOD, ROCKET) say nothing. */
 const codeOf = (course) => (/\d/.test(course.code) ? course.code : '');
 
 for (const track of visibleTracks()) {
   const button = el('button', { type: 'button', textContent: track.name });
   const list = el('ul', { id: `list-${track.id}` });
   button.setAttribute('aria-controls', list.id);
-  for (const course of track.courses) {
+  for (const course of listed(track)) {
     const words = [el('span', { textContent: course.title }), el('span', { className: 'code', textContent: codeOf(course) })];
     if (course.href) {
       const link = el('a', { className: 'course-link', href: course.href }, ...words);

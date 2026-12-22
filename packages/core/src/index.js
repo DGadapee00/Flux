@@ -6,6 +6,6 @@ export { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickInterleave, pickSet } 
 export { createLabLoader } from './labs/load.js';
 export { createNotes } from './notes/render.js';
 export { downloadJSON, exportBundle, importBundle, mountCourseFiles, mountHubBackup, mountTrackBar, parseProgressText } from './progress/files.js';
-export { createLabRouter } from './shell/lab-route.js';
+export { applySetup, createLabRouter, setupQuery } from './shell/lab-route.js';
 export { createModesRouter } from './shell/modes-route.js';
 export { mountPage } from './shell/page.js';

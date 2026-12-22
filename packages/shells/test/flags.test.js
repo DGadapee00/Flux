@@ -129,6 +129,18 @@ test('a course with no notes keeps the practice button where it was', () => {
   assert.equal(document.body.classList.contains('notes-open'), false);
 });
 
+test('a lab opened by a link says so in its scenario list, and other labs do not', () => {
+  page();
+  const hud = createHUD(api(), catalog);
+  const lab = { scenarios: [{ id: 'plain', name: 'Plain' }] };
+  const names = () => [...document.getElementById('scenario').querySelectorAll('option')].map((o) => o.textContent);
+  const fill = (state) => { try { hud.mount(lab, catalog.exams[0], state); } catch { /* the stand-in lab has no controls */ } };
+  fill({ examId: 'u1', scenarioId: 'linked' });
+  assert.deepEqual(names(), ['The setup from the link', 'Plain']);
+  fill({ examId: 'u1', scenarioId: 'plain' });
+  assert.deepEqual(names(), ['Plain']);
+});
+
 test('a fixture course with notes opens them beside the lab', async () => {
   page();
   const manifest = defineCourse({

@@ -1,0 +1,41 @@
+/* The type and colours the hub's pages share. Light and dark follow the system; data-theme on <html> overrides it. */
+@font-face {
+  font-family: 'Flux Serif';
+  src: url('katex/dist/fonts/KaTeX_Main-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --bg: #0b0c0e;
+  --fg: #ece6e2;
+  --muted: #aaa39e;
+  --line: #26282c;
+  --accent: #58c4dd;
+  --bad: #fc6255;
+  --plate: #0b0c0e;
+  --serif: 'Flux Serif', 'Latin Modern Roman', Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6f5f2;
+    --fg: #1d1c1a;
+    --muted: #5d5853;
+    --line: #dcd8d2;
+    --accent: #1a7590;
+    --bad: #b3261e;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f5f2;
+  --fg: #1d1c1a;
+  --muted: #5d5853;
+  --line: #dcd8d2;
+  --accent: #1a7590;
+  --bad: #b3261e;
+  color-scheme: light;
+}

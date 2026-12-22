@@ -18,7 +18,6 @@ import { courseStore as heatStore } from '@flux/eml4140/src/storage.js';
 import { courseStore as circuitsStore } from '@flux/eel3111/src/storage.js';
 import { courseStore as satelliteStore } from '@flux/satellite/src/storage.js';
 import { courseStore as thermo2Store } from '@flux/eml3101/src/storage.js';
-import { courseStore as benchStore } from '@flux/bench/src/storage.js';
 
 import { courseStore as domeStore } from '@flux/dome/src/storage.js';
 
@@ -36,6 +35,19 @@ import { courseStore as nuclearStore } from '@flux/nuclear/src/storage.js';
 export function applicationStore(storage = browserStorage()) {
   return createStore({ courseId: 'applications', storage, slots: [
     { name: 'satellite', version: 1, key: 'flux.applications.satellite.v1' },
+  ] });
+}
+
+/**
+ * Electronics on the bench is archived (docs/history/bench-2026-12/). Its progress stays in the
+ * browser and in the backup file, so an old file restores and the course can come back.
+ */
+export function benchStore(storage = browserStorage()) {
+  return createStore({ courseId: 'bench', storage, slots: [
+    { name: 'problems', version: 1, key: 'flux.bench.problems.v1' },
+    { name: 'exam', version: 1, key: 'flux.bench.exam.v1' },
+    { name: 'notes.width', version: 1, key: 'flux.bench.notes.width.v1' },
+    { name: 'notes.full', version: 1, key: 'flux.bench.notes.full.v1' },
   ] });
 }
 

@@ -11,7 +11,10 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 import { PLATES, plateHref } from '../src/plates.js';
-import { builtCourses, visibleTracks } from '../src/tracks.js';
+import { listed, visibleTracks } from '../src/tracks.js';
+
+/** The courses the hub shows a link for. */
+const linked = visibleTracks().flatMap(listed).filter((course) => course.href);
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const chromeBin = process.env.CHROME || 'google-chrome';
@@ -207,14 +210,14 @@ function assertHub(width, height, metrics, hub) {
   if (width <= NARROW ? metrics.plate.top !== 0 || metrics.plate.left !== 0 : metrics.plate.left < width / 2 || metrics.plate.height !== height) {
     throw new Error(`${width}px: the picture is at ${JSON.stringify(metrics.plate)}`);
   }
-  for (const course of builtCourses()) {
+  for (const course of linked) {
     const row = metrics.built.find((item) => item.id === course.id);
     const expected = resolvedHref(course.href, hub);
     if (!row || row.href !== expected) {
       throw new Error(`${course.id} link is ${row ? row.href : 'missing'}, expected ${expected}`);
     }
   }
-  if (width > NARROW && metrics.listed !== builtCourses().length) throw new Error(`${width}px shows ${metrics.listed} courses`);
+  if (width > NARROW && metrics.listed !== linked.length) throw new Error(`${width}px shows ${metrics.listed} courses`);
   if (metrics.unbuilt.some((text) => !text.includes('not built yet'))) {
     throw new Error('an unbuilt course is missing its label');
   }
@@ -298,7 +301,7 @@ async function main() {
         await point(page, track.id, width <= NARROW);
         const m = await assertSubject(page, track, hub);
         assertHub(width, height, m, hub);
-        if (width <= NARROW && m.listed !== track.courses.filter((c) => c.href).length) throw new Error(`${width}px: ${track.id} lists ${m.listed} courses`);
+        if (width <= NARROW && m.listed !== listed(track).filter((c) => c.href).length) throw new Error(`${width}px: ${track.id} lists ${m.listed} courses`);
       }
       console.log(`${width}×${height}: ${metrics.ids.length} subjects, ${metrics.built.length} courses, every subject brings up its picture`);
     }
@@ -314,7 +317,7 @@ async function main() {
     await assertSubject(page, visibleTracks().find((track) => track.id === 'thermal'), hub);
     console.log('the keyboard changes the picture');
 
-    for (const course of builtCourses()) {
+    for (const course of linked) {
       const prefix = resolvedHref(course.href, hub).replace(/\/$/, '');
       await navigate(page, hub);
       await evalJson(page, `document.querySelector('a.course-link[data-course="${course.id}"]').click()`);

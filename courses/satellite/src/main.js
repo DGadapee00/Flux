@@ -5,7 +5,7 @@ import './styles.css';
 import '@flux/shells/styles/notes.css';
 import { openNotesFromRoute } from '@flux/shells/notes.js';
 import 'katex/dist/katex.min.css';
-import { mountTrackBar } from '@flux/core';
+import { applySetup, mountTrackBar } from '@flux/core';
 import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import * as THREE from 'three';
 import { examById, examForLab } from './data/catalog.js';
@@ -181,7 +181,8 @@ function setScenario(id) {
   const lab = app.lab;
   if (!lab) return;
   practice?.noteEdit();
-  lab.applyScenario?.(id, slice());
+  if (id === 'linked') applySetup(lab, slice(), linked);
+  else lab.applyScenario?.(id, slice());
   applyFrame();
   goCamera(lab);
   bump();
@@ -361,13 +362,24 @@ practice = createPractice({
   openNotes: (where) => hud.notes?.open(where),
 });
 
+/** A link can bring a lab's numbers with it (`?with=`). They go in once, over the lab that opened. */
+let linked = null;
+function takeSetup(setup) {
+  if (!app.lab || !applySetup(app.lab, slice(), setup)) return;
+  linked = setup;
+  applyFrame();
+  hud.mount(app.lab, examById(app.examId), slice());
+  goCamera(app.lab);
+  bump(false);
+}
+
 function followUrl() {
   const route = parseHash();
   const { examId, labId, problemId, seed } = route;
   if (practice.followUrl(problemId, seed)) return;
   openNotesFromRoute(hud.notes, route);
-  if (examId === app.examId && labId === app.labId) return;
-  if (labId) setLab(labId);
+  if (examId === app.examId && labId === app.labId) return takeSetup(route.setup);
+  if (labId) setLab(labId).then(() => takeSetup(route.setup));
   else setExam(examId);
 }
 window.addEventListener('hashchange', followUrl);
@@ -498,6 +510,7 @@ setExam(boot.examId, boot.labId).then(() => {
   booting = false;
   if (boot.problemId) practice.followUrl(boot.problemId, boot.seed);
   else openNotesFromRoute(hud.notes, boot);
+  takeSetup(boot.setup);
   recompute();
   syncViews();
   hud.update(publicState(), computed, app.lab);

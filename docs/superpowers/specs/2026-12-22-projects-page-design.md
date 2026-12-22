@@ -1,6 +1,8 @@
 # Projects: one page that follows one part
 
-**Status:** plan agreed on 22 December 2026, not built. No project course has changed.
+**Status:** built on 22 December 2026. The page is `site/rocket/`. Its numbers are in
+`packages/subjects/src/design/flange.js`, and `site/test/rocket.test.js` opens every lab link. The Fits
+lab is not linked, because no size on this part is a fit.
 
 ## What it is for
 

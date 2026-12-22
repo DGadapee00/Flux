@@ -21,10 +21,10 @@ try{
  const target=await wait(async()=>(await(await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.type==='page'));
  page=new CDP(target.webSocketDebuggerUrl);await page.open();await page.send('Page.enable');await page.send('Runtime.enable');await fs.mkdir(out,{recursive:true});
  const click=s=>page.eval(`document.querySelector(${JSON.stringify(s)}).click()`);
- async function navigate(path){await page.send('Page.navigate',{url:'about:blank'});await wait(()=>page.eval('location.href === "about:blank"'));await page.send('Page.navigate',{url:'http://127.0.0.1:5186/'+path});await wait(()=>page.eval('!!window.__gauss?.courseId || !!document.querySelector("[data-course=dome]")'));}
+ async function navigate(path){await page.send('Page.navigate',{url:'about:blank'});await wait(()=>page.eval('location.href === "about:blank"'));await page.send('Page.navigate',{url:'http://127.0.0.1:5186/'+path});await wait(()=>page.eval('!!window.__gauss?.courseId || !!document.querySelector("[data-course=rocket]")'));}
  const shot=async name=>{await delay(120);const r=await page.send('Page.captureScreenshot',{format:'png'});await fs.writeFile(`${out}/${name}.png`,Buffer.from(r.data,'base64'));};
  await navigate('');
- assert.equal(await page.eval('document.querySelector("[data-course=dome]").getAttribute("href")'),'dome/');
+ assert.equal(await page.eval('document.querySelector("[data-course=rocket]").getAttribute("href")'),'rocket/');
  assert.equal(await page.eval('document.querySelector("#traveler-workbench")'),null);
  for(const theme of ['light','dark'])for(const [width,height]of [[390,844],[1280,800]]){
   await page.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});

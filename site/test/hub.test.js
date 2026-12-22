@@ -17,6 +17,10 @@ test('every subject on the hub has a picture of a real lab from one of its own c
     const course = track.courses.find((c) => c.id === plate.course);
     assert.ok(course?.href, `${plate.course} is a built course in ${track.id}`);
     assert.ok(plateHref(plate).startsWith(course.href));
+    if (!plate.route) {
+      assert.ok(fs.existsSync(path.join(root, 'site', course.href, 'index.html')), `${plate.course} is a page of the hub`);
+      continue;
+    }
     const lab = plate.route.split('/').at(-1);
     const src = path.join(root, 'courses', plate.course, 'src');
     const files = fs.readdirSync(src, { recursive: true }).map(String).filter((f) => f.endsWith(`${path.sep}${lab}.js`));
