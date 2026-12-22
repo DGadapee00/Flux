@@ -111,6 +111,8 @@ export const SECTIONS = Object.freeze({
   'heat-engines': { book: 'up2', section: '4.2', title: 'Heat Engines' },
   'refrigerators': { book: 'up2', section: '4.3', title: 'Refrigerators and Heat Pumps' },
   'carnot': { book: 'up2', section: '4.5', title: 'The Carnot Cycle' },
+  'entropy-change': { book: 'up2', section: '4.6', title: 'Entropy' },
+  'entropy-microscopic': { book: 'up2', section: '4.7', title: 'Entropy on a Microscopic Scale' },
 
   // OpenStax, for Unit 1's situations
   'gauges': { book: 'up1', section: '14.2', title: 'Measuring Pressure' },

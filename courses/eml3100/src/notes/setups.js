@@ -507,79 +507,103 @@ export const SETUPS = {
     ],
   },
   u5: {
-    s2: [
+    s1: [
       {
-        tag: 'liquid water in the tables',
+        tag: 'Situation · The quenched part again',
+        lab: 'equilibrium',
+        scenario: 'steel',
+        read: (c) => ({ sgen: [c.sgen, 1014], hot: [c.endHot, -1677], cold: [c.endCold, 2691], Tf: [toC(c.Tf), 71.2] }),
+      },
+      {
+        tag: 'Method · Water warmed for a tank',
         lab: 'ts',
-        scenario: 'heat',
-        setup(s) {
-          s.p = 1e5;
-          s.T1 = fromC(20);
-          s.T2 = fromC(80);
-        },
-        read: (c) => ({ q: [c.q / KJ, 251], ds: [c.ds, 778.9] }),
+        scenario: 'warm',
+        read: (c) => ({ q: [c.q / KJ, 251], ds: [c.ds, 778] }),
       },
     ],
-    s3: [
+    s2: [
       {
-        tag: 'steam from 200 to 400',
+        tag: 'Method · Steam from 200 to 400 °C',
         lab: 'ts',
         scenario: 'heat',
-        read: (c) => ({ q: [c.q / KJ, 416.4], ds: [c.ds, 734.3] }),
+        read: (c) => ({ q: [c.q / KJ, 416.4], ds: [c.ds, 734.3], mean: [c.mean, 567] }),
+      },
+      {
+        tag: 'Situation · A power station’s boiler',
+        lab: 'ts',
+        scenario: 'boiler',
+        read: (c) => ({ q: [c.q / KJ, 3204], ds: [c.ds, 6091.2], mean: [c.mean, 526] }),
+      },
+      {
+        tag: 'Situation · The heat a condenser throws away',
+        lab: 'ts',
+        scenario: 'condenser',
+        read: (c) => ({ q: [c.q / KJ, -2153], ds: [c.ds, -6750] }),
       },
     ],
     s4: [
       {
-        tag: 'still superheated',
+        tag: 'Method · An ideal exit in the dome',
         lab: 'efficiency',
-        scenario: 'turbine',
-        read: (c) => ({ w: [c.w / KJ, 373], sgen: [c.sgen, 143.4], T2: [toC(c.T2), 201.2] }),
-      },
-      {
-        tag: 'into the dome',
-        lab: 'ts',
-        scenario: 'real',
-        read: (c) => ({ w: [c.w / KJ, 882.8], sgen: [c.sgen, 488.4], x2: [c.x2, 0.9017] }),
-      },
-      {
-        tag: 'straight down the isentrope',
-        lab: 'ts',
-        scenario: 'isen',
-        read: (c) => ({ w: [c.w / KJ, 1039], sgen: [c.sgen, 0] }),
+        scenario: 'station',
+        setup(s) { Object.assign(s, { p1: 3e6, T1: fromC(400), eta: 1 }); },
+        read: (c) => ({ w: [c.w / KJ, 1039], x2: [c.x2, 0.8366] }),
       },
     ],
     s5: [
       {
-        tag: 'air to 800 kPa',
+        tag: 'Method · Steam for a factory',
         lab: 'efficiency',
-        scenario: 'compressor',
-        read: (c) => ({ w: [c.w / KJ, 295], T2: [toC(c.T2), 305.9], sgen: [c.sgen, 107.2] }),
+        scenario: 'turbine',
+        read: (c) => ({ w: [c.w / KJ, 373], sgen: [c.sgen, 143], T2: [toC(c.T2), 201] }),
       },
       {
-        tag: 'a nozzle at 92 percent',
+        tag: 'Situation · A power station’s last stage',
         lab: 'efficiency',
-        scenario: 'nozzle',
-        read: (c) => ({ V2: [c.V2, 522.3], sgen: [c.sgen, 45.86] }),
+        scenario: 'station',
+        read: (c) => ({ w: [c.w / KJ, 1079], x2: [c.x2, 0.89], x2s: [c.x2s, 0.81] }),
+      },
+      {
+        tag: 'Situation · A worn turbine',
+        lab: 'efficiency',
+        scenario: 'turbine',
+        setup(s) { s.eta = 0.783; },
+        read: (c) => ({ w: [c.w / KJ, 343.8], T2: [toC(c.T2), 215] }),
       },
     ],
     s6: [
       {
-        tag: 'the wood-frame wall',
+        tag: 'Method · A nozzle at 92 percent',
+        lab: 'efficiency',
+        scenario: 'nozzle',
+        read: (c) => ({ V2: [c.V2, 522] }),
+      },
+      {
+        tag: 'Situation · A compressor in a workshop',
+        lab: 'efficiency',
+        scenario: 'compressor',
+        read: (c) => ({ w: [c.w / KJ, 341], T2: [toC(c.T2), 352] }),
+      },
+    ],
+    s8: [
+      {
+        tag: 'Situation · A house wall',
         lab: 'wall',
         scenario: 'wall',
-        read: (c) => ({ q: [c.q, 190.8], sgen: [c.sgen, 0.04987], lost: [c.lost, 14.67] }),
+        read: (c) => ({ q: [c.q, 191], sgen: [c.sgen, 0.0499], lost: [c.lost, 13.6] }),
       },
       {
-        tag: 'the attic ceiling',
+        tag: 'Situation · A furnace door',
+        lab: 'wall',
+        scenario: 'furnace',
+        read: (c) => ({ q: [c.q, 3360], sIn: [c.sIn, 2.86], sOut: [c.sOut, 10.09], sgen: [c.sgen, 7.22] }),
+      },
+      {
+        tag: 'Method · In Fahrenheit',
         lab: 'wall',
         scenario: 'ceiling',
-        read: (c) => ({ q: [c.q, 159], sgen: [c.sgen, 0.04155], lost: [c.lost, 12.22] }),
-      },
-      {
-        tag: 'a milder day',
-        lab: 'wall',
-        scenario: 'mild',
-        read: (c) => ({ q: [c.q, 99.94], sgen: [c.sgen, 0.0132] }),
+        setup(s) { Object.assign(s, { area: 800 * 0.3048 ** 2, Tin: (529.67 * 5) / 9, Tout: (491.67 * 5) / 9 }); },
+        read: (c) => ({ q: [c.qIp, 507], sgen: [c.sgenR, 0.0739] }),
       },
     ],
   },
