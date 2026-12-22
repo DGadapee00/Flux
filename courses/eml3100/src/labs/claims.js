@@ -1,147 +1,236 @@
-import { classifyByLimit, classifyClaim, fromC } from '@flux/subjects/thermo';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, axes, layout, line, note } from './diagram.js';
-import { defineLab } from './define.js';
-import { bindSlider, slider } from './widgets.js';
-
 /**
- * Shows that a claimed engine, refrigerator or heat pump is reversible, irreversible or impossible
- * according to the first law and the Clausius sum, and that comparing its efficiency with the
- * Carnot limit gives the same call once the first law holds.
+ * Shows what the second law allows. The graph is the efficiency, or the COP, against the temperature
+ * of the hot side. The curve is Carnot's limit for the cold side now set. A claim is a dot that can be
+ * dragged anywhere: under the curve it can be built, on it nothing is wasted, and over it nobody can.
+ * Beside the graph two columns check the first law, energy in against energy out.
+ *
+ * The verdict comes twice, from the Clausius sum and from the efficiency. The stations' measured
+ * efficiencies are in Wikipedia's "Endoreversible thermodynamics", read 22 December 2026. The
+ * inventor's and the brochure's numbers are made up for the lab.
  */
+import { carnotEfficiency, classifyByLimit, classifyClaim, copHeatPump, copRefrigerator, fromC, toC } from '@flux/subjects/thermo';
+import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { num } from '../scene/units.js';
 
+const { abs, max, min } = Math;
 const KJ = 1e3;
-
-const SCENARIOS = [
-  { id: 'fair', name: 'A fair engine', kind: 'engine', TH: 800, TL: 300, QH: 500, QL: 300, W: 200 },
-  { id: 'reversible', name: 'A reversible engine', kind: 'engine', TH: 800, TL: 300, QH: 500, QL: 187.5, W: 312.5 },
-  { id: 'impossible', name: 'An impossible engine', kind: 'engine', TH: 800, TL: 300, QH: 500, QL: 100, W: 400 },
-  { id: 'fridge', name: 'A claimed refrigerator', kind: 'refrigerator', TH: fromC(22), TL: fromC(-18), QH: 8, QL: 6, W: 2 },
+/** Heats and work are in kJ here, because the sliders and the claims are. */
+const scenarios = [
+  { id: 'inventor', short: 'Inventor', name: 'An engine that runs on hot springs', kind: 'engine', TH: fromC(95), TL: fromC(15), QH: 500, QL: 350, W: 150, tied: true },
+  { id: 'coal', short: 'Coal', name: 'West Thurrock, a coal station', kind: 'engine', TH: fromC(565), TL: fromC(25), QH: 1000, QL: 640, W: 360, tied: true },
+  { id: 'nuclear', short: 'Nuclear', name: 'A CANDU nuclear station', kind: 'engine', TH: fromC(300), TL: fromC(25), QH: 1000, QL: 700, W: 300, tied: true },
+  { id: 'geothermal', short: 'Geothermal', name: 'Larderello, a geothermal station', kind: 'engine', TH: fromC(250), TL: fromC(80), QH: 1000, QL: 840, W: 160, tied: true },
+  { id: 'fridge', short: 'Fridge', name: 'A refrigerator that sips power', kind: 'refrigerator', TH: fromC(30), TL: fromC(3), QH: 1000, QL: 900, W: 100, tied: true },
+  { id: 'heatpump', short: 'Heater', name: 'A space heater with a COP of 12', kind: 'heatpump', TH: fromC(21), TL: fromC(-10), QH: 12, QL: 11, W: 1, tied: true },
+  { id: 'books', short: 'Bad sums', name: 'A claim whose energy does not add up', kind: 'engine', TH: fromC(400), TL: fromC(20), QH: 500, QL: 300, W: 260, tied: false },
 ];
+const engine = (s) => s.kind === 'engine';
+const heats = { engine: 'QH', refrigerator: 'QL', heatpump: 'QH' };
+/** What the score divides: work by heat for an engine, heat by work for the others. */
+const score = (s) => (engine(s) ? s.W / s.QH : s[heats[s.kind]] / s.W);
+const limitAt = (s, TH, TL = s.TL) => (s.kind === 'engine' ? carnotEfficiency(TL, TH) : s.kind === 'heatpump' ? copHeatPump(TL, TH) : copRefrigerator(TL, TH));
+const MOST = { engine: 0.97, refrigerator: 24, heatpump: 24 };
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, kind: sc.kind, TH: sc.TH, TL: sc.TL, QH: sc.QH, QL: sc.QL, W: sc.W });
+/** Give the claim a new score and keep the energy balance. A dot dropped next to the line lands on it. */
+function claim(s, e) {
+  const limit = limitAt(s, s.TH);
+  let v = min(MOST[s.kind], max(engine(s) ? 0.01 : 1.05, e));
+  if (abs(v / limit - 1) < 0.012) v = limit;
+  if (engine(s)) Object.assign(s, { W: v * s.QH, QL: (1 - v) * s.QH });
+  else if (s.kind === 'heatpump') Object.assign(s, { W: s.QH / v, QL: s.QH - s.QH / v });
+  else Object.assign(s, { W: s.QL / v, QH: s.QL + s.QL / v });
+  s.tied = true;
 }
+const balance = (s) => { if (s.tied) { if (s.kind === 'refrigerator') s.QH = s.QL + s.W; else s.QL = max(0.001 * s.QH, s.QH - s.W); } };
 
-const VERDICT = { reversible: 'reversible', irreversible: 'irreversible', impossible: 'impossible' };
+const COL = { x: [2.65, 3.75], w: 0.96, y: -2.4, tall: 4.6 };
+const N = 140;
 
-export default defineLab({
-  id: 'claims',
-  exam: 'u4',
-  title: 'Possible or not',
-  hint: 'Check the first law, then the Clausius sum. Past the Carnot limit the device cannot exist.',
-  gapLimit: 1e-9,
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('fair', s);
-    return s;
+function build(ctx) {
+  const stage = createStage(ctx);
+  const win = createWindow(stage, { x: { name: 'hot side', unit: '°C', n: 4, at: [-3.9, 1.7] }, y: { name: 'efficiency', unit: '%', times: 100, n: 5, at: [-2.4, 2.5] } });
+  const line = (n, color, width, answer) => stage.add(fatLine(new Array(n * 3).fill(0), { color, width }), answer);
+  const zone = new THREE.BufferGeometry();
+  zone.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3));
+  zone.setIndex(Array.from({ length: N - 1 }, (_, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat());
+  const over = stage.add(new THREE.Mesh(zone, new THREE.MeshBasicMaterial({ color: M.red, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })), true);
+  over.frustumCulled = false;
+  const block = (color) => stage.add(new THREE.Mesh(new THREE.PlaneGeometry(COL.w, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5 })), true);
+  const dot = stage.bead(0.13);
+  Object.assign(dot.material, { depthTest: false, transparent: true });
+  dot.renderOrder = 7;
+  return {
+    stage, win, dot, over,
+    limit: line(N, M.teal, 3.6, true),
+    drop: line(2, M.yellow, 1.8, true),
+    mark: line(2, M.red, 1.8, false),
+    grip: grip(dot, 0.55),
+    bars: { in1: block(M.red), in2: block(M.teal), out1: block(M.teal), out2: block(M.blue) },
+    tags: {
+      verdict: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
+      limit: stage.tag('', { cls: 'part', color: CSS.teal, rank: 6, answer: true }),
+      never: stage.tag('cannot exist', { cls: 'part', color: CSS.red, rank: 3, answer: true }),
+      can: stage.tag('can be built', { cls: 'part', rank: 3, answer: true }),
+      in: stage.tag('in', { cls: 'tick', rank: 4 }),
+      out: stage.tag('out', { cls: 'tick', rank: 4 }),
+      in1: stage.tag('', { cls: 'part', rank: 5, answer: true }),
+      in2: stage.tag('', { cls: 'part', rank: 5, answer: true }),
+      out1: stage.tag('', { cls: 'part', rank: 5, answer: true }),
+      out2: stage.tag('', { cls: 'part', rank: 5, answer: true }),
+      setup: stage.tag('', { cls: 'part', color: CSS.red, rank: 9, given: true }),
+      hint: stage.tag('Drag the claim', { cls: 'hint', rank: 8 }),
+    },
+    offered: true,
+    kind: '',
+  };
+}
+/** The graph's edges. A COP runs off to the top as the two temperatures meet. */
+function frameOf(s) {
+  if (engine(s)) return { x: [toC(s.TL), toC(s.TH) > 700 ? 1000 : 700], y: [0, 1] };
+  return { x: [toC(s.TL), toC(s.TL) + 60], y: [0, 25] };
+}
+const deg = (T) => `${String(Number(toC(T).toFixed(1))).replace('-', '−')} °C`;
+const say = (c) => (abs(c.balance) > 1e-6 * c.QH ? 'the energy does not add up' : { impossible: 'impossible', reversible: 'reversible: nothing wasted', irreversible: 'possible' }[c.verdict]);
+const percent = (s, v) => (engine(s) ? `${num(100 * v)}%` : num(v));
+
+export default defineScene({
+  id: 'claims', exam: 'u4', title: 'Possible or not', hint: 'Drag the claim across the line.', gapLimit: 1e-9, scenarios,
+  scene: {
+    views: { graph: { label: 'Claim and limit', flat: true, dir: [0, 0, 1], at: [0, -0.1, 0], w: 5.8, h: 4.05 } },
+    hand: {
+      parts: (h) => [{ grip: h.grip, axis: 'xy' }],
+      down(s, h) { h.offered = false; s.run.touched = true; },
+      move(s, h, at) {
+        const { x, y } = h.win.goal;
+        s.TH = fromC(min(x[1], max(toC(s.TL) + (engine(s) ? 10 : 4), h.win.inv('x', at.x))));
+        claim(s, min(y[1], h.win.inv('y', at.y)));
+      },
+    },
   },
-  applyScenario: apply,
-  sweep(state) {
-    return { key: 'W', lo: Math.max(state.QH * 0.05, 0.2), hi: state.QH * 1.15 };
+  sliders: [
+    ['W', 'Work (kJ)', (s) => (s.kind === 'heatpump' ? [0.4, 8, 0.05] : engine(s) ? [5, s.QH, 5] : [20, 600, 5]), CSS.teal],
+    ['QL', 'Heat to the cold side (kJ)', [10, 1000, 5], CSS.blue],
+    ['TH', 'Hot side (°C)', (s) => (engine(s) ? [40, 700, 1] : [5, 60, 1]), CSS.red],
+    ['TL', 'Cold side (°C)', (s) => (engine(s) ? [0, 95, 1] : [-30, 20, 1]), CSS.blue],
+  ],
+  hidden: (s, key) => key === 'QL' && s.tied,
+  get: (s, key) => (key[0] === 'T' ? Number(toC(s[key]).toFixed(1)) : Number(s[key].toPrecision(5))),
+  set(s, key, value) {
+    if (key[0] === 'T') {
+      s[key] = fromC(value);
+      if (key === 'TL') s.TL = min(s.TL, s.TH - 4);
+      else s.TH = max(s.TH, s.TL + 4);
+    } else s[key] = value;
+    balance(s);
   },
-  controls() {
-    return `${slider('cl-QH', 'heat from the hot side (kJ)', 500, 100, 800, 10)}
-      ${slider('cl-QL', 'heat to the cold side (kJ)', 300, 20, 700, 5)}
-      ${slider('cl-W', 'work (kJ)', 200, 20, 700, 5)}
-      <p class="tiny">Magnitudes are positive. For a cycle the first law says the hot heat equals the cold heat plus the work. Temperatures stay at the scenario's two reservoirs.</p>`;
+  note: 'Drag the yellow dot. Near the line it settles on it.',
+  moves: false,
+  pace(s) { s.t = 1; s.run.playing = false; },
+  tick: () => false,
+  sweep: (s) => ({ key: 'TH', lo: s.TL + 15, hi: s.TL + (engine(s) ? 600 : 55) }),
+  compute(s) {
+    const [QH, QL, W] = [max(s.QH, 1e-3) * KJ, max(s.QL, 1e-4) * KJ, max(s.W, 1e-4) * KJ];
+    const TH = max(s.TH, s.TL + 1);
+    const r = classifyClaim({ kind: s.kind, TH, TL: s.TL, QH, QL, W, tol: 1e-7 });
+    return { kind: s.kind, TH, TL: s.TL, QH, QL, W, eta: W / QH, copR: QL / W, copHP: QH / W, carnot: r.carnotEta, carnotCopR: r.carnotCopR, carnotCopHP: r.carnotCopHP, clausius: r.clausius, balance: QH - QL - W, verdict: r.verdict, limit: limitAt(s, TH), score: score(s), most: engine(s) ? r.carnotEta * QH : (s.kind === 'heatpump' ? QH / r.carnotCopHP : QL / r.carnotCopR) };
   },
-  bind(api) {
-    bindSlider('cl-QH', (s, v) => { s.QH = v; }, api);
-    bindSlider('cl-QL', (s, v) => { s.QL = v; }, api);
-    bindSlider('cl-W', (s, v) => { s.W = v; }, api);
+  verify(s, c) {
+    const { TH, TL, QH, QL, W } = c;
+    // The score alone, against the limit: the same verdict without the Clausius sum.
+    const other = classifyByLimit({ kind: s.kind, TH, TL, QH, QL, W, tol: 1e-7 });
+    const byHand = engine(s) ? QH / TH - QL / TL : QL / TL - QH / TH;
+    return (other === c.verdict ? 0 : 1) + abs(c.clausius - byHand) / max(abs(byHand), 1);
   },
-  syncControls(state) {
-    for (const [id, key] of [['cl-QH', 'QH'], ['cl-QL', 'QL'], ['cl-W', 'W']]) {
-      const el = document.getElementById(id);
-      if (!el || document.activeElement === el) continue;
-      el.value = String(Number(state[key].toPrecision(5)));
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, win, tags, bars } = h;
+    if (h.kind !== s.kind) {
+      const now = h.kind === '';
+      h.kind = s.kind;
+      win.label({ y: engine(s) ? { name: 'efficiency', unit: '%', times: 100 } : { name: 'COP', unit: '', times: 1 } });
+      win.fit(frameOf(s), true);
+      h.fresh = now;
     }
+    win.fit(frameOf(s));
+    win.face(ctx);
+    const { X, Y } = win;
+    const { x: [x0, x1], y: [, top] } = win.goal;
+    const z = h.over.geometry.attributes.position;
+    // A COP's limit comes down into the picture where the two temperatures are far enough apart.
+    const from = engine(s) ? x0 + 0.05 : x0 + s.TL / (s.kind === 'heatpump' ? top - 1 : top);
+    const curve = Array.from({ length: N }, (_, i) => { const t = from + ((x1 - from) * i ** 1.6) / (N - 1) ** 1.6; return [X(t), Y(min(top, limitAt(s, fromC(t), s.TL))), 0]; });
+    updateFatLine(h.limit, curve.flat());
+    curve.forEach(([x, y], i) => { z.setXYZ(2 * i, x, y, -0.01); z.setXYZ(2 * i + 1, x, win.at.y[1], -0.01); });
+    z.needsUpdate = true;
+
+    const bad = c.verdict === 'impossible';
+    const D = [min(win.at.x[1], X(toC(c.TH))), Y(min(top, c.score)), 0];
+    h.dot.position.set(...D);
+    h.dot.material.color.set(bad ? M.red : M.yellow);
+    const L = Y(min(top, c.limit));
+    updateFatLine(h.drop, [...D, D[0], L, 0]);
+    stage.say(tags.verdict, say(c));
+    tags.verdict.element.style.color = bad ? CSS.red : CSS.yellow;
+    const up = D[1] >= L;
+    const wide = tags.verdict.element.offsetWidth / 90;
+    const inside = (x, w) => min(win.at.x[1] - w * 0.3, max(win.at.x[0] + w * 0.62, x));
+    tags.verdict.position.set(inside(D[0], wide), D[1] + (up ? 0.4 : -0.4), 0);
+    stage.say(tags.limit, `limit ${percent(s, c.limit)}`);
+    tags.limit.position.set(inside(D[0], 0.9), L + (up ? -0.32 : 0.32), 0);
+    stage.show(tags.limit, c.verdict !== 'reversible');
+    tags.never.position.set(...(engine(s) ? [-2.2, win.at.y[1] - 0.35, 0] : [0.7, win.at.y[1] - 0.6, 0]));
+    tags.can.position.set(...(engine(s) ? [0.9, win.at.y[0] + 0.35, 0] : [-2.9, win.at.y[0] + 0.35, 0]));
+
+    // In practice the claim is hidden, and the two temperatures the problem gives stay.
+    h.mark.visible = !!ctx.blind;
+    updateFatLine(h.mark, [D[0], win.at.y[0], 0, D[0], win.at.y[1], 0]);
+    stage.say(tags.setup, `hot ${deg(c.TH)}, cold ${deg(c.TL)}`);
+    tags.setup.position.set(inside(D[0] < 0 ? D[0] + 1.25 : D[0] - 1.25, 1.9), win.at.y[1] - 0.4, 0);
+    stage.show(tags.setup, !!ctx.blind);
+
+    // The two columns, to one scale. They have to come out the same height.
+    const sides = engine(s) ? [[['in1', c.QH, 'heat', M.red]], [['out1', c.W, 'work', M.teal], ['out2', c.QL, 'heat', M.blue]]]
+      : [[['in2', c.W, 'work', M.teal], ['in1', c.QL, 'heat', M.blue]], [['out1', c.QH, 'heat', M.red]]];
+    const roomy = ctx.free.right - ctx.free.left > 500;
+    const full = max(...sides.map((side) => side.reduce((a, [, J]) => a + J, 0)));
+    for (const o of [...Object.values(bars), tags.in1, tags.in2, tags.out1, tags.out2]) if (o.isMesh) o.visible = false; else stage.show(o, false);
+    sides.forEach((side, i) => {
+      let y = COL.y;
+      for (const [key, J, word, color] of side) {
+        const tall = (COL.tall * J) / full;
+        const o = bars[key];
+        o.visible = true;
+        o.material.color.set(color);
+        o.position.set(COL.x[i], y, 0);
+        o.scale.y = max(1e-3, tall);
+        stage.say(tags[key], roomy ? `${word} ${num(J / KJ)}` : num(J / KJ));
+        tags[key].position.set(COL.x[i], y + max(0.17, tall / 2), 0);
+        stage.show(tags[key], true);
+        y += tall;
+      }
+    });
+    tags.in.position.set(COL.x[0], COL.y - 0.28, 0);
+    tags.out.position.set(COL.x[1], COL.y - 0.28, 0);
+    tags.hint.position.set(inside(D[0], 1.4), D[1] + (up ? 0.95 : -0.95), 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
-  compute(state) {
-    const QH = Math.max(state.QH, 1) * KJ;
-    const QL = Math.max(state.QL, 0.05) * KJ;
-    const W = Math.max(state.W, 0) * KJ;
-    const TH = Math.max(state.TH, state.TL + 5);
-    const TL = Math.min(state.TL, TH - 5);
-    const claim = classifyClaim({ kind: state.kind, TH, TL, QH, QL, W });
-    const byLimit = classifyByLimit({ kind: state.kind, TH, TL, QH, QL, W });
-    const manual = state.kind === 'engine' ? QH / TH - QL / TL : QL / TL - QH / TH;
-    const balance = QH - QL - W;
-    return {
-      kind: state.kind,
-      TH,
-      TL,
-      QH,
-      QL,
-      W,
-      eta: W / QH,
-      copR: W > 0 ? QL / W : 0,
-      copHP: W > 0 ? QH / W : 0,
-      carnot: claim.carnotEta,
-      carnotCopR: claim.carnotCopR,
-      clausius: claim.clausius,
-      manual,
-      balance,
-      verdict: claim.verdict,
-      byLimit,
-      gap: (claim.verdict === byLimit ? 0 : 1) + Math.abs(claim.clausius - manual) / Math.max(Math.abs(manual), 1),
-    };
+  law: (s) => [String.raw`Q_H=Q_L+W`, engine(s) ? String.raw`\frac{Q_H}{T_H}-\frac{Q_L}{T_L}\le0` : String.raw`\frac{Q_L}{T_L}-\frac{Q_H}{T_H}\le0`],
+  liveRows(s, c) {
+    const sum = c.clausius / (engine(s) ? c.QH : c.W);
+    const off = abs(c.balance) > 1e-6 * c.QH;
+    return term('energy in less energy out', off ? `${num((engine(s) ? 1 : -1) * c.balance / KJ)} kJ` : '0', off ? CSS.red : '')
+      + term('heat over temperature, summed', `${abs(sum) < 1e-9 ? '0' : num(c.clausius)} J/K`, sum > 1e-9 ? CSS.red : '')
+      + term(engine(s) ? 'claimed efficiency' : 'claimed COP', percent(s, c.score), CSS.yellow) + term('Carnot limit', percent(s, c.limit), CSS.teal) + total('verdict', off ? 'impossible' : c.verdict);
   },
-  draw(canvas, state, c) {
-    const claimed = state.kind === 'engine' ? c.eta : state.kind === 'heatpump' ? c.copHP : c.copR;
-    const limit = state.kind === 'engine' ? c.carnot : state.kind === 'heatpump' ? c.carnot + 1 : c.carnotCopR;
-    const hi = Math.max(1.2, claimed * 1.15, limit * 1.15);
-    const P = layout(canvas, { lo: 0, hi: 3 }, { lo: 0, hi });
-    axes(P, { xLabel: 'device', yLabel: state.kind === 'engine' ? 'efficiency' : 'COP' });
-    const bar = (x, h, color) => {
-      line(P, [[x, 0], [x, h]], { color, width: 18 });
-    };
-    bar(1, Math.max(claimed, 0), c.verdict === 'impossible' ? C.red : C.yellow);
-    bar(2, Math.max(limit, 0), C.teal);
-    note(P, 'claim', 1, Math.max(claimed, 0), { dy: -10, align: 'center', color: C.yellow });
-    note(P, 'Carnot', 2, Math.max(limit, 0), { dy: -10, align: 'center', color: C.teal });
-    note(P, VERDICT[c.verdict], 1.5, hi * 0.08, { align: 'center', color: c.verdict === 'impossible' ? C.red : C.text });
-    if (Math.abs(c.balance) > 1) {
-      note(P, 'first law fails', 1.5, hi * 0.2, { align: 'center', color: C.gold });
-    }
-  },
-  law: (state) => (state.kind === 'engine'
-    ? [String.raw`\eta = W/Q_H`, String.raw`\oint \delta Q/T = Q_H/T_H - Q_L/T_L`]
-    : [String.raw`\mathrm{COP_R} = Q_L/W`, String.raw`Q_H = Q_L + W`]),
-  liveRows(state, c) {
-    return [
-      kv('verdict', c.verdict),
-      kv('Clausius sum', fig(c.clausius / KJ)),
-      kv('sum again, written out', fig(c.manual / KJ)),
-      kv('first-law residual', `${fig(c.balance / KJ)} kJ`),
-      kv(state.kind === 'engine' ? 'efficiency' : 'COP', fig(state.kind === 'engine' ? c.eta : c.copR)),
-      kv('Carnot limit', fig(state.kind === 'engine' ? c.carnot : c.carnotCopR)),
-    ].join('');
-  },
-  readout(state, c) {
-    const perf = state.kind === 'engine' ? ['η', fig(c.eta)] : ['COP_R', fig(c.copR)];
-    return cells([
-      perf,
-      ['Carnot', fig(state.kind === 'engine' ? c.carnot : c.carnotCopR)],
-      ['call', c.verdict],
-      ['Q_H − Q_L − W', `${fig(c.balance / KJ)} kJ`],
-    ]);
-  },
-  coach(state, c) {
-    if (!c.verdict) return { title: 'Check the balance', body: 'A cycle needs the heats and the work to add up before the second law is even asked.' };
-    if (Math.abs(c.balance) > 1) {
-      return { title: 'The first law already fails', body: 'QH, QL and W do not add up. No cycle, reversible or not, can do that. Fix the energy balance before comparing with Carnot.' };
-    }
-    if (c.verdict === 'impossible') {
-      return { title: 'Above the limit', body: String.raw`The Clausius sum is positive, so the claim produces entropy in reverse. The efficiency test says the same thing: the device beats $1 - T_L/T_H$.` };
-    }
-    if (c.verdict === 'reversible') {
-      return { title: 'On the limit', body: 'The Clausius sum is zero. Every joule is accounted for, and the device sits on the Carnot line. Anything real falls short of this.' };
-    }
-    return { title: 'Possible, and wasteful', body: String.raw`The sum is negative, so the device is possible and irreversible. It makes less work than $${fig(c.carnot * c.QH / KJ)}$ kJ, which is the Carnot work from this heat.` };
+  coach(s, c) {
+    if (abs(c.balance) > 1e-6 * c.QH) return { title: 'Check the sums first', body: `${num(c.QH / KJ)} kJ goes in, and ${num((c.QL + c.W) / KJ)} kJ is said to come out. The first law fails, so the second need not be asked. Drag the dot and the balance is put right.` };
+    const paid = engine(s) ? `${num(c.most / KJ)} kJ of work` : `${num(c.most / KJ)} kJ to run it`;
+    if (c.verdict === 'impossible') return { title: 'Over the line', body: `The energy adds up, and the claim still fails. Between these two temperatures the ${engine(s) ? 'most anyone can get is' : 'least anyone can pay is'} ${paid}. No better material or design changes that. Only the temperatures do.` };
+    if (c.verdict === 'reversible') return { title: 'On the line', body: 'No friction, and no heat crossing a gap in temperature. Such a machine would run infinitely slowly. It is a mark to measure real ones against.' };
+    return { title: 'Allowed, and how good is it?', body: `It reaches ${num((100 * c.score) / c.limit)}% of Carnot's limit. ${engine(s) ? 'Real stations reach about a half to two thirds' : 'Real machines reach a third or less'}, because heat needs a difference in temperature to flow at all.` };
   },
 });

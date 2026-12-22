@@ -14,6 +14,7 @@ const loaders = {
   carnot: () => import('./carnot.js'),
   claims: () => import('./claims.js'),
   ac: () => import('./ac.js'),
+  brayton: () => import('./brayton.js'),
   ts: () => import('./ts.js'),
   efficiency: () => import('./efficiency.js'),
   wall: () => import('./wall.js'),

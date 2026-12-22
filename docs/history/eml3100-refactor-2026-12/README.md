@@ -31,3 +31,13 @@ What each rebuilt unit replaced. The design is
 | `unit-3/heater.js` | The tankless water heater alone, as power against flow. It is now one case of the heat exchanger lab |
 | `unit-3/u3-control-volumes.html`, `unit-3/u3-setups.js` | The notes with the old worked examples, and their lab setups |
 | `unit-3/u3-predictions.js` | The predictions for the three old labs |
+
+## Unit 4
+
+| File | What it was |
+|---|---|
+| `unit-4/carnot.js` | The Carnot engine and the gas turbine in one plot. The gas turbine is now its own lab, `brayton` |
+| `unit-4/claims.js` | A claimed engine as bars against its limit |
+| `unit-4/ac.js` | An air conditioner at its rating point, with an assumed EER of 11. It is now one side of the heat pump lab, which uses a published machine |
+| `unit-4/u4-second-law.html`, `unit-4/u4-setups.js` | The notes with the old worked examples, and their lab setups |
+| `unit-4/u4-predictions.js` | The predictions for the three old labs |

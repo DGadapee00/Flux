@@ -1,7 +1,7 @@
 /** Numbers with units, as the scenes and panels print them. Three figures unless told otherwise. */
 export function num(v, d = 3) {
   if (!Number.isFinite(v)) return '–';
-  const digits = Math.max(0, d - 1 - Math.floor(Math.log10(Math.abs(v) || 1) + 1e-9));
+  const digits = Math.max(0, d - 1 - Math.floor(Math.log10(Math.abs(Number(v.toPrecision(d))) || 1) + 1e-9));
   const [a, b] = Number(v.toPrecision(d)).toFixed(Math.min(6, digits)).split('.');
   const whole = a.replace('-', '−');
   return (whole.length > 4 ? whole.replace(/\B(?=(\d{3})+$)/g, ',') : whole) + (b ? `.${b}` : '');
