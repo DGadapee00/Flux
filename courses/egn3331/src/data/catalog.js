@@ -1,21 +1,22 @@
 /**
  * Course map. `labs` are built. `coming` is the rest of that unit, still to be written.
- * The eleven-unit order is the spine confirmed by the owner (D23, D29, D31). Readings are
- * cited from Roylance through src/data/textbook.js (D14). Chapter labels are Hibbeler's.
+ * The order is the owner's of 22 Dec 2026: torsion, bending and shear come before the units that
+ * combine them. Ids did not change, so saved progress and links keep working: u9 is Unit 4. Readings
+ * are cited from Roylance through src/data/textbook.js. Chapter labels are Hibbeler's.
  */
 
 export const EXAMS = [
   { id: 'u1', n: 1, title: 'Stress', chapters: '1', date: 'Ch 1', labs: ['cut', 'truss-stress', 'pins', 'shackle'], coming: [] },
   { id: 'u2', n: 2, title: 'Strain and material behaviour', chapters: '2, 3', date: 'Ch 2–3', labs: ['tension-test', 'poisson', 'brace'], coming: [] },
   { id: 'u3', n: 3, title: 'Axial load', chapters: '4', date: 'Ch 4', labs: ['axial', 'indeterminate', 'rail', 'bridle', 'crack'], coming: [] },
-  { id: 'u4', n: 4, title: 'Multiaxial stress and pressure vessels', chapters: '8, 10', date: 'Ch 8, 10', labs: ['strain3', 'vessel', 'tank', 'gauges'], coming: [] },
-  { id: 'u5', n: 5, title: 'Stress transformation and failure', chapters: '8, 9', date: 'Ch 8–9', labs: ['mohr', 'combined', 'hitch', 'fracture'], coming: [] },
-  { id: 'u6', n: 6, title: 'Bending', chapters: '6', date: 'Ch 6', labs: ['diagrams', 'flexure', 'joist', 'flitch', 'purlin', 'bandsaw'], coming: [] },
-  { id: 'u7', n: 7, title: 'Transverse shear', chapters: '7', date: 'Ch 7', labs: ['shear', 'nails', 'header', 'strut'], coming: [] },
-  { id: 'u8', n: 8, title: 'Beam deflection', chapters: '12', date: 'Ch 12', labs: ['curve', 'propped', 'shelf', 'crossing'], coming: [] },
-  { id: 'u9', n: 9, title: 'Torsion', chapters: '5', date: 'Ch 5', labs: ['torsion', 'twist', 'motor', 'tubes'], coming: [] },
-  { id: 'u10', n: 10, title: 'Energy methods', chapters: '14', date: 'Ch 14', labs: ['castigliano', 'drop', 'rooftruss'], coming: [] },
-  { id: 'u11', n: 11, title: 'Buckling of columns', chapters: '13', date: 'Ch 13', labs: ['buckling', 'column', 'posts'], coming: [] },
+  { id: 'u9', n: 4, title: 'Torsion', chapters: '5', date: 'Ch 5', labs: ['torsion', 'twist', 'motor', 'tubes'], coming: [] },
+  { id: 'u6', n: 5, title: 'Bending', chapters: '6', date: 'Ch 6', labs: ['diagrams', 'flexure', 'joist', 'flitch', 'purlin', 'bandsaw'], coming: [] },
+  { id: 'u7', n: 6, title: 'Transverse shear', chapters: '7', date: 'Ch 7', labs: ['shear', 'nails', 'header', 'strut'], coming: [] },
+  { id: 'u4', n: 7, title: 'Multiaxial stress and pressure vessels', chapters: '8, 10', date: 'Ch 8, 10', labs: ['strain3', 'vessel', 'tank', 'gauges'], coming: [] },
+  { id: 'u5', n: 8, title: 'Stress transformation and failure', chapters: '8, 9', date: 'Ch 8–9', labs: ['mohr', 'combined', 'hitch', 'fracture'], coming: [] },
+  { id: 'u8', n: 9, title: 'Beam deflection', chapters: '12', date: 'Ch 12', labs: ['curve', 'propped', 'shelf', 'crossing'], coming: [] },
+  { id: 'u11', n: 10, title: 'Buckling of columns', chapters: '13', date: 'Ch 13', labs: ['buckling', 'column', 'posts'], coming: [] },
+  { id: 'u10', n: 11, title: 'Energy methods', chapters: '14', date: 'Ch 14', labs: ['castigliano', 'drop', 'rooftruss'], coming: [] },
 ];
 
 export const LAB_META = {

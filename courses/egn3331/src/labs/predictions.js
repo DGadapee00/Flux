@@ -789,7 +789,7 @@ export const PREDICTIONS = {
     {
       id: 'pr-remove',
       scenario: 'held',
-      ask: 'The cantilever carries 4 kN/m and is propped at its tip. Take the prop away.',
+      ask: 'The cantilever carries 2 kN/m and is propped at its tip. Take the prop away.',
       apply(s) { s.released = true; },
       watch: [
         watch('Mwall', 'the size of the wall moment', (c) => Math.abs(c.Mwall)),
@@ -802,7 +802,7 @@ export const PREDICTIONS = {
     {
       id: 'pr-span',
       scenario: 'held',
-      ask: 'Double the span, from 3 m to 6 m. Keep 4 kN/m.',
+      ask: 'Double the span, from 3 m to 6 m. Keep 2 kN/m.',
       apply(s) { s.L = 6; },
       watch: [
         watch('R', 'the prop reaction', (c) => c.R),
@@ -810,7 +810,7 @@ export const PREDICTIONS = {
       ],
       mode: 'factor',
       expect: { R: 2, Mwall: 4 },
-      why: 'The prop grows with L, so it doubles, from 4.5 kN to 9 kN. The wall moment is wL^2/8, so it becomes four times larger, from 4.5 kN·m to 18 kN·m. The deflection would grow with L^4, which is not a doubling.',
+      why: 'The prop grows with L, so it doubles, from 2.25 kN to 4.5 kN. The wall moment is $wL^2/8$, so it becomes four times larger, from 2.25 kN·m to 9 kN·m. The deflection grows with $L^4$, sixteen times.',
     },
     {
       id: 'pr-depth',
@@ -823,7 +823,7 @@ export const PREDICTIONS = {
       ],
       mode: 'dir',
       expect: { drop: 'smaller', R: 'same' },
-      why: 'I grows with the depth cubed, so the drop falls from 5.14 mm to 0.643 mm. The prop is a static reaction. It does not depend on I.',
+      why: 'I grows with the depth cubed, so the drop falls from 2.57 mm to 0.321 mm. The prop is a static reaction. It does not depend on I.',
     },
   ],
   shelf: [

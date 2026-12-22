@@ -6,7 +6,7 @@
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">EGN 3331 · Mechanics of Materials · Unit 10 · Ch 14</p>
+  <p class="eyebrow">EGN 3331 · Mechanics of Materials · <span data-unit="u10">Unit 11</span> · Ch 14</p>
   <h1>Energy methods</h1>
   <p class="lede">Strain energy is the work stored in a member. For a linear material that work is half the load times the travel. The travel is the slope of the energy. A falling weight stores the same work over a short extra stretch, so the peak force rises. A unit load, carried through the real deformation, gives any displacement by one sum.</p>
   <div class="legend">
@@ -83,13 +83,13 @@ U = \frac{P^2 L^3}{6EI}
 \[
 U = 2.5\ \mathrm{J}
 \]
-<p>Doubling the load sends the drop to 12.5 mm and the energy to 10 J. Doubling the length multiplies the drop by eight. The check is a trapezoid of M squared, and the elastic curve from Unit 8.</p>
+<p>Doubling the load sends the drop to 12.5 mm and the energy to 10 J. Doubling the length multiplies the drop by eight. The check is a trapezoid of M squared, and the elastic curve from <span data-unit="u8">Unit 9</span>.</p>
 </div>
 <p>A round shaft stores energy in the torque. The same step with \(\tau = T\rho/J\) and \(\tau^{2}/2G\) per volume gives \(T^{2}/2GJ\) per length: \(G\) replaces \(E\), and \(J\) replaces \(I\).</p>
 \[
 U = \frac{T^2 L}{2GJ}
 \]
-<p>The angle, in radians, is TL/(GJ). Half of T times that angle is the energy again. G in this lab is 75 GPa, the round value from Unit 9. For a solid circle, J is twice I.</p>
+<p>The angle, in radians, is TL/(GJ). Half of T times that angle is the energy again. G in this lab is 75 GPa, the round value from <span data-unit="u9">Unit 4</span>. For a solid circle, J is twice I.</p>
 <div class="box ex"><span class="tag">Worked example · the 40 mm shaft</span>
 <p>The shaft is 40 mm in diameter and 1.2 m long. The torque is 500 N·m. The energy and the angle are</p>
 \[
@@ -225,11 +225,11 @@ n = 4.32
 <p>Two statics solutions, one with the real loads and one with the unit load, give every term. No geometry of the moved joint is needed. Roylance §2.1 finds the same displacements from the stiffness of the bars.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the bracket again</span>
-<p>Unit 3's bracket has a level bar in 40 kN compression, 2 m long, and a slanted bar in 50 kN tension, 2.5 m long, both with \(AE = 80\) MN. A unit load down at the joint gives \(n = -1.333\) in the level bar and \(+1.667\) in the slanted one. With forces in kN, lengths in m and \(AE\) in kN, each term is in metres:</p>
+<p><span data-unit="u3">Unit 3</span>'s bracket has a level bar in 40 kN compression, 2 m long, and a slanted bar in 50 kN tension, 2.5 m long, both with \(AE = 80\) MN. A unit load down at the joint gives \(n = -1.333\) in the level bar and \(+1.667\) in the slanted one. With forces in kN, lengths in m and \(AE\) in kN, each term is in metres:</p>
 \[
 \begin{aligned}\Delta &= \frac{(-1.333)(-40)(2)}{80{,}000} \\ &\quad + \frac{(1.667)(50)(2.5)}{80{,}000} \\ &= 3.94\ \mathrm{mm}\end{aligned}
 \]
-<p>That is Unit 3's drop, found without solving for the joint's position. A unit load across, outward, puts \(n = 1\) in the level bar and 0 in the slanted one, which returns the 1.00 mm move toward the wall.</p>
+<p>That is <span data-unit="u3">Unit 3</span>'s drop, found without solving for the joint's position. A unit load across, outward, puts \(n = 1\) in the level bar and 0 in the slanted one, which returns the 1.00 mm move toward the wall.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a five-bar roof truss</span>
 <p>A truss spans 4 m with a 1.5 m apex. Bottom chord AB and BC are 2 m each, the rafters AD and DC are 2.5 m, and a hanger BD is 1.5 m. Every bar has \(AE = 80\) MN. 20 kN hangs at B. Statics gives 13.3 kN in each chord, \(-16.7\) kN in each rafter and 20 kN in the hanger. A unit load at B gives the same forces divided by 20 kN. Summing \(nNL/AE\) over the five bars:</p>
@@ -273,7 +273,7 @@ n = 4.32
 \[
 \theta = \frac{wL^{3}}{24EI} = 0.0391\ \mathrm{rad}
 \]
-<p>That is the end rotation Unit 8 released when it fixed the ends.</p>
+<p>That is the end rotation <span data-unit="u8">Unit 9</span> released when it fixed the ends.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>\(m\) and \(M\) must use the same sign convention and the same origin of \(x\). Integrating over only the part where \(M\) is nonzero is fine; integrating \(m\) beyond the unit load's reach is not, because \(m\) is zero there for a cantilever but not for a simple span. A unit force gives a displacement, a unit couple a slope.</p>

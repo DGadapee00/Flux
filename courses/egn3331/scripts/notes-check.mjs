@@ -6,6 +6,7 @@
  * Every \( \) and \[ \] typesets.
  * Every section but the formula sheet has a worked example. No word count (DECISIONS.md, D16) and no
  * fixed box at the end of each section (D30, D32): boxes follow the content, as in PHY 2049.
+ * Every "Unit N" is <span data-unit="id">Unit N</span>, with that unit's number in the catalog.
  * Every textbook citation (Roylance §2.1, Roylance Ch 4) is one src/data/textbook.js gives.
  */
 import fs from 'node:fs';
@@ -50,6 +51,12 @@ for (const [key, set] of Object.entries(NOTES)) {
     continue;
   }
   const html = fs.readFileSync(file, 'utf8');
+  const pointed = html.replace(/<span data-unit="(u\d+)">Unit (\d+)<\/span>/g, (m, id, n) => {
+    const to = EXAMS.find((e) => e.id === id);
+    if (!to || to.n !== Number(n)) fail(name, `"${m}" points at the wrong unit`);
+    return '';
+  });
+  for (const m of pointed.matchAll(/\bUnits? \d+.{0,40}/g)) fail(name, `"${m[0]}" has no data-unit, so nothing checks its number`);
   if (html.includes('$')) fail(name, 'a dollar sign is not a math delimiter in the notes');
 
   const found = [...html.matchAll(/<section class="topic" id="([^"]+)">\s*<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({

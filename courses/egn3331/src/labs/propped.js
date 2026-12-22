@@ -20,9 +20,9 @@ const KN = 1000;
 const E = 200e9;
 
 const SCENARIOS = [
-  { id: 'held', name: 'Propped, 4 kN/m', w: 4e3, L: 3, b: 0.04, h: 0.08, released: false },
-  { id: 'long', name: 'Propped, twice the span', w: 4e3, L: 6, b: 0.04, h: 0.08, released: false },
-  { id: 'free', name: 'Prop removed', w: 4e3, L: 3, b: 0.04, h: 0.08, released: true },
+  { id: 'held', name: 'Propped, 2 kN/m', w: 2e3, L: 3, b: 0.04, h: 0.08, released: false },
+  { id: 'long', name: 'Propped, twice the span', w: 2e3, L: 6, b: 0.04, h: 0.08, released: false },
+  { id: 'free', name: 'Prop removed', w: 2e3, L: 3, b: 0.04, h: 0.08, released: true },
 ];
 
 function apply(id, state) {
@@ -92,7 +92,7 @@ export default defineLab({
   },
   controls() {
     return `
-      ${slider('pr-w', 'uniform load (kN/m)', 4, 0.5, 12, 0.1)}
+      ${slider('pr-w', 'uniform load (kN/m)', 2, 0.5, 12, 0.1)}
       ${slider('pr-l', 'span (m)', 3, 1.5, 6, 0.1)}
       ${slider('pr-h', 'depth (mm)', 80, 40, 160, 1)}
       <p class="tiny">Fixed at the left, simple support at the right, unless the prop is removed. E is 200 GPa. The width is 40 mm.</p>`;

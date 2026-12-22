@@ -592,9 +592,9 @@ export const SETUPS = {
         lab: 'propped',
         scenario: 'held',
         read: (c) => ({
-          R: [c.R / 1000, 4.5],
-          M: [c.Mwall / 1000, -4.5],
-          drop: [c.drop * 1000, 5.14],
+          R: [c.R / 1000, 2.25],
+          M: [c.Mwall / 1000, -2.25],
+          drop: [c.drop * 1000, 2.57],
           xMax: [c.xMax, 1.735],
         }),
       },
@@ -602,13 +602,13 @@ export const SETUPS = {
         tag: 'twice the span',
         lab: 'propped',
         scenario: 'long',
-        read: (c) => ({ R: [c.R / 1000, 9], M: [c.Mwall / 1000, -18] }),
+        read: (c) => ({ R: [c.R / 1000, 4.5], M: [c.Mwall / 1000, -9] }),
       },
       {
         tag: 'the prop removed',
         lab: 'propped',
         scenario: 'free',
-        read: (c) => ({ drop: [c.drop * 1000, 118.7], M: [c.Mwall / 1000, -18], R: [c.R / 1000, 0] }),
+        read: (c) => ({ drop: [c.drop * 1000, 59.3], M: [c.Mwall / 1000, -9], R: [c.R / 1000, 0] }),
       },
     ],
     s8: [

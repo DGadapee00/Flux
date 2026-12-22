@@ -1,7 +1,8 @@
 # EGN 3331 refactor: stress you can see standing on the cut
 
-Status: proposed. The owner asked on 22 Dec 2026 for a review of Mechanics of Materials and a plan
-before any change. Nothing in the course has changed yet.
+Status: agreed 22 Dec 2026. The owner said yes to the new order and to retiring the twelve labs. The
+course is for the summer term and there is no syllabus yet, so coverage stays as it is until one
+arrives. The mistakes below are fixed and the new order is in. Units are rebuilt one at a time.
 
 ## What the review covered
 
@@ -61,7 +62,7 @@ notes lose derivations that already work.
 
 ## The order
 
-| Now | Proposed |
+| Before | Now |
 |---|---|
 | 1 Stress | 1 Stress |
 | 2 Strain and material behaviour | 2 Strain and material behaviour |
@@ -81,7 +82,7 @@ as in Dynamics, so saved progress and links keep working.
 ## The labs: 44 become 32
 
 Nine are 3D, because the third axis carries a quantity. A link to a retired lab opens the lab that
-took it over. Numbers below are the proposed units.
+took it over. Numbers below are the new units.
 
 ### Units 1 to 3: stress, strain, axial load
 

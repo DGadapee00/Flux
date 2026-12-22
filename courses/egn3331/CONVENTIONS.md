@@ -2,7 +2,7 @@
 
 - **Citations.** Every citation goes through `src/data/textbook.js`: problems use `cite(topic)`,
   and notes write the same strings, which notes-check verifies. The "Ch" numbers in the practice
-  list are the course pack's (D11), not Roylance's.
+  list are the usual chapters of the subject, not Roylance's.
 - **Units.** Values inside a problem are SI base units. English problems go through
   `subjects/src/convert.js`. Unit 1 has two in kip and inches, and the shackle pin in pounds and
   inches. The shackle takes 2200 lbf for each catalog tonne. Unit 11 works the adjustable column
@@ -25,13 +25,16 @@
   Mohr's element, the axial load, the tension coupon, the torque, the crane rope's catch) keep
   their clock in the state and take Play and Space from the engineering shell's `motion.js`.
 - **Problems.** Every template carries principle tags from `src/problems/principles.js` (tags
-  only, D34), a second method by another route, and steps that show the working, not just the
+  only), a second method by another route, and steps that show the working, not just the
   results. Every numeric template has traps, and problems-check requires each trap to catch its
   own mistake in three versions of four. Every choice option has a `why`. Core results also ask
   for a symbolic answer (`sym` in `kit.js`), checked by value, units and grading. Each unit has at
   least three level-3 templates. Loads are realistic for the material: the built-up beam is three
   dressed 2×6 boards at 3 kN, not a stress no timber carries.
-- **Order.** The eleven units follow the spine the owner confirmed (2.001, then Hibbeler for
-  transverse shear and buckling), with the topics D37 adds. All eleven units pass the
-  scorecard. The R3c rework is done except the printed-answer worked cases, which wait on OCW
-  access.
+- **Order.** Stress, strain, axial load, torsion, bending, transverse shear, vessels, transformation
+  and failure, deflection, buckling, energy: the owner's order of 22 December 2026. Nothing uses a
+  formula before its unit. Ids kept their old numbers, so `u9` is Unit 4. Notes write a unit as
+  `<span data-unit="u9">Unit 4</span>`, and notes-check compares the number with the catalog.
+- **Strength.** No version of a problem loads its part past yield unless yield is the question.
+  `src/problems/limits.js` gives the fraction of strength each problem uses, and why the others have
+  none. problems-check fails on a loaded problem that is in neither list.

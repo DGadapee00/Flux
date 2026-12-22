@@ -6,7 +6,7 @@
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">EGN 3331 · Mechanics of Materials · Unit 8 · Ch 12</p>
+  <p class="eyebrow">EGN 3331 · Mechanics of Materials · <span data-unit="u8">Unit 9</span> · Ch 12</p>
   <h1>Beam deflection</h1>
   <p class="lede">The moment tells the curvature. Integrate twice and the supports fix the two constants. Brackets turn a beam of many loads into one equation, and a table of single loads answers most beams by addition. A support too many is closed by the same addition: the redundant must undo the deflection it prevents.</p>
   <div class="legend">
@@ -33,7 +33,7 @@
 
 <section class="topic" id="s1">
 <h2><span class="n">01</span>Integrating the curvature</h2>
-<p>Unit 6 found that a moment bends a beam to a curvature \(1/\rho = M/EI\). Deflection is that curvature, added up along the beam. Take \(y\) upward and the sagging moment as positive, the same signs as the shear and moment labs.</p>
+<p><span data-unit="u6">Unit 5</span> found that a moment bends a beam to a curvature \(1/\rho = M/EI\). Deflection is that curvature, added up along the beam. Take \(y\) upward and the sagging moment as positive, the same signs as the shear and moment labs.</p>
 <div class="box why"><span class="tag">From curvature to the elastic curve</span>
 <p>A curve \(y(x)\) has curvature \(y''/(1 + y'^{2})^{3/2}\). Beam slopes are small, a few hundredths of a radian, so the denominator is 1 to within a tenth of a percent. A sagging span is a local minimum of \(y\), so \(y''\) is positive where the moment is positive. The signs agree:</p>
 \[
@@ -178,23 +178,23 @@ R = \frac{3wL}{8}
 \]
 <p>The wall moment that remains is \(wL^{2}/2 - RL = wL^{2}/8\), hogging, a quarter of the free value. The lowest point is not at midspan. Its distance back from the prop is \(L(1 + \sqrt{33})/16\).</p>
 <div class="box ex"><span class="tag">Worked example · the prop</span>
-<p>The lab's beam is again 40 mm by 80 mm, E is 200 GPa, the span is 3 m, and the load is 4 kN/m. The prop, the wall moment, and the largest drop are</p>
+<p>The lab's beam is again 40 mm by 80 mm, E is 200 GPa, the span is 3 m, and the load is 2 kN/m. The prop, the wall moment, and the largest drop are</p>
 \[
-R = 4.5\ \mathrm{kN}
+R = \tfrac{3}{8}(2)(3) = 2.25\ \mathrm{kN}
 \]
 \[
-M = -4.5\ \mathrm{kN \cdot m}
+M = -\tfrac{1}{8}(2)(3)^2 = -2.25\ \mathrm{kN \cdot m}
 \]
 \[
-\delta = 5.14\ \mathrm{mm}
+\delta = 2.57\ \mathrm{mm}
 \]
 <p>The lowest point is at 1.735 m, not at 1.5 m. The pink line is the prop, which does not move. The check is a finite-difference solution of EI y'' = M with R kept as an unknown.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · twice the span</span>
-<p>The same load on a 6 m span doubles the prop, to 9 kN, because R grows with L. The wall moment grows with L², from −4.5 kN·m to −18 kN·m. The drop grows with L⁴. It is not another doubling.</p>
+<p>The same load on a 6 m span doubles the prop, to 4.5 kN, because \(R\) grows with \(L\). The wall moment grows with \(L^2\), from −2.25 kN·m to −9 kN·m. The drop grows with \(L^4\), sixteen times.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the prop removed</span>
-<p>Take the prop away on the 3 m beam. The tip drops 118.7 mm and the wall moment is −18 kN·m, which is wL²/2. The prop had been holding that whole tip drop, and it had been carrying three quarters of that wall moment away.</p>
+<p>Take the prop away on the 3 m beam. The tip drops \(wL^4/8EI = 59.3\) mm and the wall moment is \(-wL^2/2 = -9\) kN·m, a stress of 211 MPa. The prop had been holding that whole tip drop, and it had been carrying three quarters of that wall moment away.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>\(wL/2\) is a simple-span reaction, not this prop. \(wL\) is the whole load, which the wall carries only when the tip is free. \(wL^{2}/12\) is the end moment of a beam fixed at both ends, Section 7. This far end is pinned, so its moment is zero and the wall keeps \(wL^{2}/8\).</p>

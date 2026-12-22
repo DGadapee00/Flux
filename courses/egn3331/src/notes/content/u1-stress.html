@@ -6,7 +6,7 @@
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">EGN 3331 · Mechanics of Materials · Unit 1 · Ch 1</p>
+  <p class="eyebrow">EGN 3331 · Mechanics of Materials · <span data-unit="u1">Unit 1</span> · Ch 1</p>
   <h1>Stress</h1>
   <p class="lede">Statics finds the forces on a body. Mechanics of materials asks what those forces do inside it. The first answer is stress: force per unit area, on a chosen plane, at a chosen point. These notes cut bodies open, find the internal loads, and turn them into normal and shear stress in bars, trusses and pinned joints. A catalog shackle puts the pin equation on a rated part. They end with the factor of safety, which turns a stress into a design. Every number is computed by the course's library and checked a second way.</p>
   <div class="legend">
@@ -67,7 +67,7 @@
 <p>Reactions from the whole body. Then one piece, three equations, three internal loads. Check with the other piece when the numbers matter.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The method treats each piece as rigid while it balances the forces. Real pieces deform, and for a statically determinate body that makes no difference to the loads. For an indeterminate body, deformation decides how the load splits, and Unit 3 adds it. The internal loads are also resultants. They say nothing yet about how the force spreads over the cut. That is what stress does.</p>
+<p>The method treats each piece as rigid while it balances the forces. Real pieces deform, and for a statically determinate body that makes no difference to the loads. For an indeterminate body, deformation decides how the load splits, and <span data-unit="u3">Unit 3</span> adds it. The internal loads are also resultants. They say nothing yet about how the force spreads over the cut. That is what stress does.</p>
 </div>
 <p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec1/">2.001 lecture 1</a> and <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec2/">lecture 2</a> review forces, moments and equilibrium.</p>
 </section>
@@ -85,7 +85,7 @@
 \[
 \sigma = \frac{P}{A}
 \]
-<p>The moment of that uniform stress about any axis through the centroid is zero. That is why the load must pass through the centroid. A load off the centroid adds bending, which Unit 5 treats.</p>
+<p>The moment of that uniform stress about any axis through the centroid is zero. That is why the load must pass through the centroid. A load off the centroid adds bending, which <span data-unit="u6">Unit 5</span> treats.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a rod in tension</span>
 <p>A solid rod of diameter 20 mm carries 20 kN in tension. Its area is \(\pi (20)^2/4 = 314.2\ \text{mm}^2\).</p>
@@ -101,7 +101,7 @@
 \]
 <p>Check in SI. 10 kip is 44.48 kN, and 1 in is 25.4 mm, so the area is 506.7 mm². The stress is \(44\,480/506.7 = 87.79\) MPa. One ksi is 6.895 MPa, and \(12.73 \times 6.895 = 87.79\) MPa. The two routes agree.</p>
 </div>
-<p>Compression is the same formula with a negative sign. A short post under 36 kN on 450 mm² carries \(\sigma = -80\) MPa. A long, slender member in compression can fail by buckling first, at a far lower stress. Unit 11 treats that.</p>
+<p>Compression is the same formula with a negative sign. A short post under 36 kN on 450 mm² carries \(\sigma = -80\) MPa. A long, slender member in compression can fail by buckling first, at a far lower stress. <span data-unit="u11">Unit 10</span> treats that.</p>
 <div class="box key"><span class="tag">The rule</span>
 <p>Internal normal force over the area it acts on. Keep the sign: tension positive, compression negative. Newtons and square millimetres give MPa.</p>
 </div>
@@ -167,7 +167,7 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 <p>The stress depends on the plane. For a bar in tension, \(\sigma\) peaks on the cross-section and \(\tau\) peaks at 45°, with half the size.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The formulas assume uniform stress on the cut, so they hold away from the ends. They cover a uniaxial load only. A body under several loads has a general plane stress state, and Unit 8 rotates that with the full transformation and Mohr's circle. The formulas also say nothing about strength. Whether a plane fails depends on the material, and a glue, a weld or a grain boundary can be weaker on one plane than the rest.</p>
+<p>The formulas assume uniform stress on the cut, so they hold away from the ends. They cover a uniaxial load only. A body under several loads has a general plane stress state, and <span data-unit="u5">Unit 8</span> rotates that with the full transformation and Mohr's circle. The formulas also say nothing about strength. Whether a plane fails depends on the material, and a glue, a weld or a grain boundary can be weaker on one plane than the rest.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The cut is longer than the cross-section. Dividing the force by the cross-section leaves out that extra area, and the stress comes out high.</p>
@@ -180,7 +180,7 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 <p>That makes the stress simple. The force is constant along the member, so is the area, and \(\sigma = F/A\) holds everywhere away from the pins. The work is in finding \(F\).</p>
 <div class="box why"><span class="tag">Why the forces do not depend on the areas</span>
 <p>A statically determinate truss has as many equilibrium equations as unknowns: two per joint, against the member forces and three reactions. The equations hold the geometry and the loads, and nothing else. The areas and the material never appear. So the forces are fixed before a single member is sized, and changing an area changes only that member's stress.</p>
-<p>An indeterminate truss has more members than the equations can solve. Its forces depend on the members' stiffness, \(EA/L\). Unit 3 treats that case.</p>
+<p>An indeterminate truss has more members than the equations can solve. Its forces depend on the members' stiffness, \(EA/L\). <span data-unit="u3">Unit 3</span> treats that case.</p>
 </div>
 <p>The lab's truss is a three-panel Pratt truss. Panels are 2 m wide and the truss is 2 m deep. A, B, C and D run along the bottom; E sits above B and F above C. It is pinned at A, rests on a roller at D, and carries P at B and 2P at C.</p>
 <div class="box ex"><span class="tag">Worked example · the lab's truss</span>
@@ -203,7 +203,7 @@ P_\tau = \frac{5 \times 400}{\sin 60^\circ \cos 60^\circ} = 4.62\ \text{kN}
 <p>Solve the truss for its forces, by joints or by sections. Then divide each force by its own member's area. Compare stresses, never forces, to find the critical member.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Real joints are bolted or welded, not frictionless pins, so members carry some bending near the joints. The members' own weight acts along their length, not at the joints. Both effects are usually small for a slender truss. A compression member can also buckle long before it yields. FD at 118 MPa may be safe against yield yet still too slender, and Unit 11 checks that.</p>
+<p>Real joints are bolted or welded, not frictionless pins, so members carry some bending near the joints. The members' own weight acts along their length, not at the joints. Both effects are usually small for a slender truss. A compression member can also buckle long before it yields. FD at 118 MPa may be safe against yield yet still too slender, and <span data-unit="u11">Unit 10</span> checks that.</p>
 </div>
 <p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec3/">2.001 lecture 3</a> applies the equilibrium equations to planar trusses.</p>
 </section>

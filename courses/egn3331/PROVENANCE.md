@@ -1,9 +1,9 @@
 # Provenance
 
 EGN 3331 Mechanics of Materials lives in this folder. There is no earlier repo to snapshot. The
-course is written here. Unit 1 is in; Phase R stopped the course at that first slice.
+course is written here, all eleven units of it.
 
-## Textbook (docs/history/guidance-2026-11-02/DECISIONS.md, D14)
+## Textbook
 
 | Source | Licence | Used for |
 |---|---|---|
@@ -17,15 +17,13 @@ the collected Engineering LibreTexts edition's, which keeps the same titles and 
 Topics the modules do not treat (bearing stress, the factor of safety, statically indeterminate
 axial members, thermal stress, combined loading, column buckling) are cited by topic only.
 
-The course pack sets which topics are covered and in what order (D11). Nothing from the pack ships.
+The owner takes the course in the summer term and has no syllabus yet. The topics are the ones a first
+course covers. Check them against the syllabus when it arrives.
 
 ## What course material is here
 
-Unit 1 is stress. The labs are an axially loaded bar cut on an inclined plane (`cut`), a Pratt
-truss with member areas the student sets (`truss-stress`), and a pinned lap joint or clevis
-(`pins`). The problems cover internal loads by the method of sections, average normal stress in SI
-and English units, stress on an inclined plane, a glued scarf joint, truss member stress and
-sizing, pins in double shear, shear against bearing, and the factor of safety.
+`src/data/catalog.js` lists the units and their labs. Real parts (a shackle, a brace rod, a propane
+cylinder, a steel column and others) keep their cited figures in `src/data/`, each with its source.
 
 All numbers in the problems are generated. Worked cases use numbers computed for this bank and
 cite the section their method comes from. No textbook example or problem number is copied or
@@ -33,7 +31,7 @@ invented.
 
 ## Notes
 
-`src/notes/content/u1-stress.html` is written for Flux. It cites Roylance by section through the
+The notes in `src/notes/content/` are written for Flux. They cite Roylance by section through the
 same map; `scripts/notes-check.mjs` fails on a citation the map does not give.
 
 ## Instructor material
