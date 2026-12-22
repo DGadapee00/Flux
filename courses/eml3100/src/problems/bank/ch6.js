@@ -1,8 +1,7 @@
 /**
  * Chapter 6: cycles and the second law. Heat engines, refrigerators, the Carnot limit,
- * a claim that may be impossible, and the Brayton cycle. 16.050 posts no solutions, so every
- * worked case is a Flux computation, cited to OpenStax or to Yan Ch 6, and checked a second way:
- * rankine temperatures, the Clausius sum against the efficiency test, ∫P dv against R T ln(v2/v1),
+ * a claim that may be impossible, and the Brayton cycle. Every worked case is a Flux computation,
+ * cited to OpenStax or to Yan Ch 6. Its second method is rankine temperatures, the Clausius sum against the efficiency test, ∫P dv against R T ln(v2/v1),
  * and ∫c_p dT against the enthalpy polynomials.
  */
 import { J_PER_BTU } from '@flux/subjects/convert.js';
@@ -17,6 +16,7 @@ import {
   gas,
   heatByCp,
 } from '@flux/subjects/thermo';
+import { braytonByTable } from '../../data/air-table.js';
 import { celsius, choice, cite, fahrenheit, kase, mc, num, problem, range } from '../kit.js';
 
 const AIR = gas('air');
@@ -49,7 +49,7 @@ const ch6 = [
     title: 'Efficiency of a heat engine',
     exam: 'u4',
     ch: '6',
-    lab: 'claims',
+    lab: null,
     src: cite('heat-engines'),
     topics: ['heat-engine', 'second-law'],
     principles: ['cycle-balance'],
@@ -87,15 +87,6 @@ const ch6 = [
       String.raw`$\eta = W/Q_H = ${sig($.W / KJ)}/${sig($.QH / KJ)} = ${sig($.W / $.QH)}$.`,
     ],
     second: ($) => ({ eta: 1 - $.QL / $.QH, QL: ($.QH - $.W) / KJ }),
-    sim: {
-      scenario: 'fair',
-      setup(s, $) {
-        s.QH = $.QH / KJ;
-        s.QL = $.QL / KJ;
-        s.W = $.W / KJ;
-      },
-      read: (c) => ({ eta: c.eta, QL: c.QL }),
-    },
     cases: [kase(cite('heat-engines'), { QH: 500, f: 0.4 }, { eta: 0.4, QL: 300 })],
   }),
 
@@ -104,17 +95,19 @@ const ch6 = [
     title: 'COP of a refrigerator',
     exam: 'u4',
     ch: '6',
-    lab: 'claims',
+    lab: null,
     src: cite('refrigerators'),
     topics: ['refrigerator'],
     principles: ['cycle-balance'],
     variety: ['unknown'],
     level: 1,
     vars: {
-      QL: range(100, 800, 20, 'kJ', KJ),
-      W: range(40, 200, 10, 'kJ', KJ),
+      QL: range(200, 800, 20, 'kJ', KJ),
+      W: range(40, 300, 10, 'kJ', KJ),
     },
     derive: ($) => ({ QH: $.QL + $.W }),
+    // Household machines move more heat than the work they take, and none beats a COP of 8.
+    valid: ($) => $.QL >= 1.2 * $.W && $.QL <= 8 * $.W,
     text: (T) => String.raw`A refrigerator removes ${T.QL} kJ from a cold space. The work input for that cycle is ${T.W} kJ. Find the coefficient of performance.`,
     parts: [
       num('cop', ($) => $.QL / $.W, '', {
@@ -134,15 +127,6 @@ const ch6 = [
       String.raw`$\mathrm{COP_R} = Q_L/W = ${sig($.QL / KJ)}/${sig($.W / KJ)} = ${sig($.QL / $.W)}$.`,
     ],
     second: ($) => ({ cop: ($.QH - $.W) / $.W }),
-    sim: {
-      scenario: 'fridge',
-      setup(s, $) {
-        s.QH = $.QH / KJ;
-        s.QL = $.QL / KJ;
-        s.W = $.W / KJ;
-      },
-      read: (c) => ({ cop: c.copR }),
-    },
     cases: [kase(cite('refrigerators'), { QL: 400, W: 80 }, { cop: 5 })],
   }),
 
@@ -351,7 +335,7 @@ const ch6 = [
     title: 'Brayton cycle with variable specific heat',
     exam: 'u4',
     ch: '6',
-    lab: 'carnot',
+    lab: 'brayton',
     src: cite('brayton'),
     topics: ['brayton'],
     principles: ['brayton'],
@@ -374,10 +358,11 @@ const ch6 = [
       const carnot = 1 - $.T1 / $.T3;
       return b.T3 > b.T2 + 50 && spread([b.eta, cold, carnot]) && spread([b.wnet, b.wt, b.qin]);
     },
-    text: (T) => String.raw`Air enters the compressor of an ideal Brayton cycle at ${T.T1} K and 100 kPa. The pressure ratio is ${T.rp} and the turbine inlet is ${T.tC3} °C. Use the air tables, so $c_p$ varies. Find the efficiency and the net work per kilogram.`,
+    text: (T) => String.raw`Air enters the compressor of an ideal Brayton cycle at ${T.T1} K and 100 kPa. The pressure ratio is ${T.rp} and the turbine inlet is ${T.tC3} °C. Use the air table in the notes, so $c_p$ varies. Find the efficiency and the net work per kilogram.`,
     parts: [
       num('eta', ($) => brayton(AIR, { T1: $.T1, p1: P_INLET, rp: $.rp, T3: $.T3 }).eta, '', {
         label: 'thermal efficiency',
+        alt: ($) => braytonByTable($.T1, $.rp, $.T3).eta,
         traps: [
           [($) => braytonColdAir($.rp, AIR.gamma($.T1)), 'That holds c_p at the inlet value. Across this temperature rise c_p increases, and the efficiency comes out lower.'],
           [($) => 1 - $.T1 / $.T3, 'That is the Carnot limit between the coldest and hottest temperatures. The Brayton cycle rejects heat well above T_1, so it stays under that limit.'],
@@ -386,6 +371,7 @@ const ch6 = [
       num('w', ($) => brayton(AIR, { T1: $.T1, p1: P_INLET, rp: $.rp, T3: $.T3 }).wnet, 'kJ/kg', {
         scale: KJ,
         label: 'net work',
+        alt: ($) => braytonByTable($.T1, $.rp, $.T3).w,
         traps: [
           [($) => brayton(AIR, { T1: $.T1, p1: P_INLET, rp: $.rp, T3: $.T3 }).wt, 'That is the turbine work alone. The compressor uses part of it, so the net work is smaller.'],
           [($) => brayton(AIR, { T1: $.T1, p1: P_INLET, rp: $.rp, T3: $.T3 }).qin, 'That is the heat added in the combustor. The cycle also rejects heat, and the net work is what remains.'],
@@ -394,7 +380,7 @@ const ch6 = [
     ],
     hints: [
       'The two isentropic machines fix T_2 and T_4. The heat transfers are enthalpy changes of air at those temperatures.',
-      String.raw`$q_{in} = h_3 - h_2$, $q_{out} = h_4 - h_1$, and $\eta = 1 - q_{out}/q_{in}$. The net work equals $q_{in} - q_{out}$.`,
+      String.raw`Along a compression without losses, $p_r$ grows by the pressure ratio. Read $h$ beside it. Then $q_{in} = h_3 - h_2$, $q_{out} = h_4 - h_1$ and $\eta = 1 - q_{out}/q_{in}$. The net work equals $q_{in} - q_{out}$.`,
     ],
     steps: ($, sig) => {
       const b = brayton(AIR, { T1: $.T1, p1: P_INLET, rp: $.rp, T3: $.T3 });
@@ -411,12 +397,11 @@ const ch6 = [
       return { eta: 1 - qout / qin, w: (qin - qout) / KJ };
     },
     sim: {
-      scenario: 'brayton',
+      scenario: 'station',
       setup(s, $) {
         s.T1 = $.T1;
         s.rp = $.rp;
         s.T3 = $.T3;
-        s.p1 = P_INLET;
       },
       read: (c) => ({ eta: c.etaB, w: c.wB }),
     },
@@ -594,11 +579,11 @@ const ch6 = [
         ['fridge', 'a refrigerator, lifting heat out of a cold space'],
         ['heatpump', 'a heat pump, delivering heat to a warm space'],
       ),
-      tH: celsius(100, 400, 50),
-      tL: celsius(0, 40, 10),
+      tH: celsius(45, 95, 5),
+      tL: celsius(0, 40, 5),
     },
     derive: ($) => ({ TH: fromC($.tH), TL: fromC($.tL) }),
-    valid: ($) => $.TH > $.TL + 30,
+    valid: ($) => $.TH > $.TL + 15,
     text: (T) => String.raw`The device is ${T.device}. It runs between ${T.tL} °C and ${T.tH} °C. Which expression is its reversible limit?`,
     parts: [
       mc('form', [
@@ -633,8 +618,8 @@ const ch6 = [
       read: () => ({}),
     },
     cases: [
-      kase(cite('heat-engines'), { device: 'engine', tH: 200, tL: 20 }, { form: 'engine' }),
-      kase(cite('heat-engines'), { device: 'heatpump', tH: 200, tL: 20 }, { form: 'heatpump' }),
+      kase(cite('heat-engines'), { device: 'engine', tH: 60, tL: 20 }, { form: 'engine' }),
+      kase(cite('heat-engines'), { device: 'heatpump', tH: 60, tL: 20 }, { form: 'heatpump' }),
     ],
   }),
 
@@ -693,7 +678,7 @@ const ch6 = [
       call: classifyByLimit({ kind: 'engine', TH: $.TH, TL: $.TL, QH: $.QH, QL: $.QL, W: $.W }),
     }),
     sim: {
-      scenario: 'fair',
+      scenario: 'coal',
       setup(s, $) {
         s.kind = 'engine';
         s.TH = $.TH;
@@ -729,11 +714,11 @@ const ch6 = [
         ['ref', 'the heat removed per unit of work'],
         ['eng', 'the work produced per unit of heat absorbed'],
       ),
-      tH: celsius(100, 250, 25),
+      tH: celsius(45, 95, 5),
       tL: celsius(0, 40, 5),
     },
     derive: ($) => ({ TH: fromC($.tH), TL: fromC($.tL) }),
-    valid: ($) => $.TH > $.TL + 20,
+    valid: ($) => $.TH > $.TL + 15,
     text: (T) => String.raw`A reversible device operates between ${T.tL} °C and ${T.tH} °C. You want ${T.which}. Which expression gives that limit?`,
     parts: [
       mc('form', [
@@ -769,8 +754,8 @@ const ch6 = [
       read: () => ({}),
     },
     cases: [
-      kase(cite('carnot'), { which: 'eng', tH: 200, tL: 20 }, { form: 'eng' }),
-      kase(cite('carnot'), { which: 'ref', tH: 200, tL: 20 }, { form: 'ref' }),
+      kase(cite('carnot'), { which: 'eng', tH: 60, tL: 20 }, { form: 'eng' }),
+      kase(cite('carnot'), { which: 'ref', tH: 60, tL: 20 }, { form: 'ref' }),
     ],
   }),
 
