@@ -7,6 +7,7 @@
  */
 import { SAT_P_GRID, SAT_T_GRID, compressedTable, superheatTable, toC } from '@flux/subjects/thermo';
 import { R134A, WATER } from '@flux/subjects/thermo/fluids.js';
+import { AIR_ROWS } from '../data/air-table.js';
 
 const C0 = 273.15;
 const KJ = 1e-3;
@@ -51,6 +52,7 @@ export const TABLES = {
   'water-liquid': () => compressedTable().map((b) => block(b, true)).join(''),
   'r134a-sat-t': () => byT(R134A, steps(-40, 100, 4).map((t) => t + C0)),
   'r134a-vapour': () => R_PRESSURES.map((p) => block(rGas(p))).join(''),
+  'air': () => table(['T, K', 'T, °C', 'h, kJ/kg', 'p<sub>r</sub>'], AIR_ROWS.map(({ T, h, pr }) => [String(T), fix(1)(T - C0), fix(1)(h), sig(4)(pr)])),
 };
 
 /** Put each table where the notes ask for it: `<div data-table="water-sat-t"></div>`. */

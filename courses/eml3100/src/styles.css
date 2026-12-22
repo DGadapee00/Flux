@@ -187,3 +187,7 @@ body.work-first .vessel figcaption {
   cursor: pointer;
   padding: 7px 0;
 }
+/* A link inside a worked example takes the colour of the other links in the notes. */
+.nt-doc :is(p, li) a {
+  color: var(--blue);
+}
