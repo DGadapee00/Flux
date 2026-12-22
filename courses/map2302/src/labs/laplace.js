@@ -244,7 +244,7 @@ export default defineScene({
     stage.say(tags.piece, name || '');
     const pick = h.lines[s.kind === 'cycle' ? 0 : 1];
     if (pick) { const t = pick[0] + (s.kind === 'cycle' ? 1.7 * s.on : 0.45 * (s.long - pick[0])); tags.piece.position.set(X(min(t, 0.85 * s.long)), Y(pick[1](min(t, 0.85 * s.long))) - 0.32, 0); }
-    stage.show(tags.piece, !!pick && flat);
+    stage.show(tags.piece, !!pick && flat && (s.kind === 'load' ? s.load : s.F) > 0);
 
     // The strip: the force or the switch, with the ball that sets it.
     strip.draw(tap ? [[0, 0], [s.long, 0]] : corners(switches(s), 0, s.long), flat);
@@ -313,7 +313,7 @@ export default defineScene({
       return (s.x0 || s.v0 ? term('left from the start', u(c.free)) + term('from the push', u(c.x - c.free), CSS.teal) : '') + total('x', u(c.x)) + term('velocity', `${steady(c.v, max(abs(s.x0) * c.wn, c.kick, c.still * c.wn) / 50)} m/s`, CSS.green) + (c.kick ? term('jump J/m', `${n(c.kick)} m/s`, CSS.gold) : term('settles at F/k', u(c.still))) + term('time since', `${n(max(0, s.t - s.delay))} s`, CSS.gold);
     }
     const u = s.kind === 'cycle' ? '°C' : 'rad/s';
-    return term('drive now', `${n(c.input)}`, CSS.gold) + term('loss a y', `−${n(s.a * c.y)}`) + total(s.kind === 'cycle' ? 'y′' : 'ω′', n(c.v)) + term(s.kind === 'cycle' ? 'above the room' : 'speed', `${n(c.y)} ${u}`, CSS.yellow) + (s.kind === 'cycle' ? term('settles between', `${n(c.low)} and ${n(c.high)} ${u}`) : term('settles at', `${n(c.still)} ${u}`));
+    return term('drive now', `${n(c.input)}`, CSS.gold) + term('loss a y', n(-s.a * c.y + 0)) + total(s.kind === 'cycle' ? 'y′' : 'ω′', n(c.v)) + term(s.kind === 'cycle' ? 'above the room' : 'speed', `${n(c.y)} ${u}`, CSS.yellow) + (s.kind === 'cycle' ? term('settles between', `${n(c.low)} and ${n(c.high)} ${u}`) : term('settles at', `${n(c.still)} ${u}`));
   },
   coach: (s) => ({
     impulse: { title: 'A tap changes the speed, not the place', body: 'The hammer is gone before the machine has moved. What it leaves is a speed of J/m, and from then on the motion is free. That ringing is the impulse response.' },

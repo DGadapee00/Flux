@@ -323,7 +323,7 @@ export default [
   }),
 
   nc({
-    id: 'u3.ring-poles', title: 'Read a tuner from its ringing', topics: ['transfer'], lab: 'radio-tuner', level: 3,
+    id: 'u3.ring-poles', title: 'Read a tuner from its ringing', topics: ['transfer'], level: 3,
     vars: { f: range(40, 80, 20), L: range(5, 15, 5), tau: choice([0.1, '0.1'], [0.2, '0.2'], [0.4, '0.4'], [0.5, '0.5']) },
     derive: ($) => { const al = 1 / ($.tau * 1e-3), w = 2 * PI * $.f * 1e3, w0 = hypot(al, w); return { al, w, w0, R: 2 * ($.L / 1000) * al, Q: w0 / (2 * al) }; },
     text: (T) => `The signal into a tuner stops. The voltage on its capacitor goes on ringing at ${T.f} kHz, and the size of the ringing falls to 37% (a factor 1/e) in ${T.tau} ms. The coil is ${T.L} mH. The tuner is a series circuit with H(s)=1/(LCs²+RCs+1). Find the real part of its poles, its resistance, and Q=ω₀L/R.`,
@@ -360,8 +360,6 @@ export default [
       const w0 = sqrt(S / L);
       return { re: -R / (2 * L), R, Q: S / hypot(S - L * w0 * w0, R * w0) };
     },
-    // The lab stays on its own tuner. Its sliders would show this one's resistance.
-    sim: { scenario: 'ring', setup() {}, read: () => ({}) },
     cases: [check({ f: 60, L: 10, tau: 0.2 }, { re: -5000, R: 100 })],
   }),
 ];

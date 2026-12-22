@@ -142,9 +142,9 @@ export default defineScene({
         }
         const [a, b] = across(s);
         let w = min(max(h.win.inv('x', value.x), a), b);
-        const sigma = min(max(h.win.inv('z', value.z), -deep(s) * 0.96), -deep(s) * (isRadio(s) ? 0.04 : 0.03));
+        let sigma = min(max(h.win.inv('z', value.z), -deep(s) * 0.96), -deep(s) * (isRadio(s) ? 0.04 : 0.03));
         const [p, q] = h.pair;
-        if (p[1] === 0 && p[0] - q[0] < -1e-9 * p[0] === false) {
+        if (p[1] === 0 && p[0] - q[0] > 1e-9 * abs(p[0])) {
           // Two separate poles on the real axis: one moves, the other stays.
           const other = h.pair[1 - part.i][0];
           s.R = -s.L * (sigma + other);
@@ -152,7 +152,12 @@ export default defineScene({
           return;
         }
         if (part.i) w = -w;
-        if (!isRadio(s)) w = abs(w) < 1.5 ? 0 : max(0, w);
+        if (!isRadio(s)) {
+          w = abs(w) < 1.5 ? 0 : max(0, w);
+          // Nearer the origin than this, the spring would be too weak to stand a machine on.
+          const far = hypot(sigma, w);
+          if (far < 8) { sigma *= 8 / far; w *= 8 / far; }
+        }
         s.R = -2 * s.L * sigma;
         s.C = 1 / (s.L * (sigma * sigma + w * w));
       },
@@ -161,13 +166,13 @@ export default defineScene({
   },
   sliders: [
     ['R', 'Resistance R (Ω)', [20, 500, 1], CSS.green],
-    ['Cp', 'Capacitance C (pF)', [450, 1250, 1], CSS.blue],
+    ['Cp', 'Capacitance C (pF)', [400, 1300, 1], CSS.blue],
     ['Lm', 'Inductance L (mH)', [5, 20, 0.1]],
     ['c', 'Damping c (N s/m)', [80, 4500, 10], CSS.green],
     ['k', 'Stiffness k (N/m)', [4000, 90000, 500], CSS.blue],
     ['sig', 'Signal', (s) => (isRadio(s) ? [46, 74, 0.1] : [-46, 46, 0.5]), CSS.yellow],
   ],
-  get: (s, key) => ({ R: s.R, Cp: s.C * 1e12, Lm: s.L * 1000, c: s.R, k: 1 / s.C, sig: isRadio(s) ? signal(s) / 2000 / PI : signal(s) })[key],
+  get: (s, key) => ({ R: s.R, Cp: s.C * 1e12, Lm: s.L * 1000, c: round(s.R), k: round(1 / s.C), sig: isRadio(s) ? signal(s) / 2000 / PI : signal(s) })[key],
   set(s, key, v) {
     if (key === 'R' || key === 'c') s.R = v;
     if (key === 'Cp') s.C = v / 1e12;
@@ -357,7 +362,7 @@ export default defineScene({
       const ps = poles(s);
       return term('poles', ps[0][1] ? `${n(ps[0][0])} ± ${n(ps[0][1])}i` : `${n(ps[0][0])} and ${n(ps[1][0])}`, CSS.green) + term('ω₀', `${n(c.w0)} rad/s`) + term('damping ratio ζ', n(1 / (2 * c.Q))) + total('gain at the signal', `×${n(c.gain)}`) + term('highest gain', `×${n(c.crest)}`, CSS.yellow);
     }
-    return term('tuned to f₀', `${n(c.f0 / 1000)} kHz`) + term('Q = ω₀L/R', n(c.Q)) + term('width f₀/Q', `${n(c.f0 / c.Q / 1000)} kHz`) + (map(s) ? total('60 kHz over 66 kHz', n(c.here / c.there)) : total('on the capacitor', `${n(c.VC * 1000)} mV`)) + term('fades in 2L/R', `${n(c.tau * 1000)} ms`, CSS.green);
+    return term('tuned to f₀', `${n(c.f0 / 1000)} kHz`) + term('Q = ω₀L/R', n(c.Q)) + term('width f₀/Q', `${n(c.f0 / c.Q / 1000)} kHz`) + (map(s) ? total('60 kHz over 66 kHz', n(c.here / c.there)) : total('on the capacitor', `${steady(c.VC * 1000, max(0.01, c.here * s.V * 20))} mV`)) + term('fades in 2L/R', `${n(c.tau * 1000)} ms`, CSS.green);
   },
   coach: (s, c) => (!map(s) ? { title: 'The price of being choosy', body: 'The swing takes several time constants to build, and as long again to die away. A sharper tuner picks its station better and answers more slowly.' }
     : !isRadio(s) ? poles(s)[0][1] ? { title: 'Two peaks, one mirror of the other', body: 'The poles are the roots you found in Unit 2. The curve along the front edge is the mount’s response to a drive. Pull the poles back and its peak sinks.' }
