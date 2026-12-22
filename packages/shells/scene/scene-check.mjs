@@ -11,7 +11,7 @@
 export async function checkScenes({ browser, base, course, exams, loadLab, problemsForLab }) {
   const only = process.env.SCENES?.split(',');
   const labs = [];
-  for (const unit of exams) for (const id of unit.labs.filter((x) => !only || only.includes(x))) { const lab = await loadLab(id); if (lab.scene) labs.push({ unit: unit.id, id, lab }); }
+  for (const unit of exams) for (const id of unit.labs) { const lab = await loadLab(id); if (lab.scene) labs.push({ unit: unit.id, id, lab }); }
   const fails = [];
   let seen = 0;
 
@@ -114,7 +114,8 @@ export async function checkScenes({ browser, base, course, exams, loadLab, probl
     await context.close();
   }
 
-  const jobs = [...labs.flatMap((l) => [390, 1280].map((width) => () => check({ ...l, width }))), ...labs.map((l) => () => still(l))];
+  const run = labs.filter((l) => !only || only.includes(l.id));
+  const jobs = [...run.flatMap((l) => [390, 1280].map((width) => () => check({ ...l, width }))), ...run.map((l) => () => still(l))];
   await Promise.all([0, 1, 2].map(async () => { while (jobs.length) await jobs.shift()(); }));
-  return { labs: labs.length, seen, fails };
+  return { labs: run.length, seen, fails };
 }
