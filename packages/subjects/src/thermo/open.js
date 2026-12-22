@@ -7,7 +7,7 @@
  * efficiency in every small step, dh = e v dp. That is a choice: the balance fixes only its two ends.
  */
 import { gas, isentropicT } from './idealgas.js';
-import { waterP, waterTP } from './water.js';
+import { satP, waterP, waterTP } from './water.js';
 import { tFromH } from './flow.js';
 
 const { abs, exp, log, max, min, sqrt } = Math;
@@ -137,7 +137,18 @@ export const isenthalp = (fl, h, p1, p2, n = 60) => Array.from({ length: n + 1 }
 
 /** What a stream is made of: temperature from enthalpy and back, at the pressure it flows at. */
 export const STREAM = {
-  water: (p) => ({ h: (T) => waterTP(T, p).h, T: (h) => waterP(p, 'h', h).T, cp: (T) => waterTP(T, p).cp }),
+  water(p) {
+    const edge = satP(p);
+    // Liquid: Newton's steps on h, whose slope is c_p. It is many times quicker than a search. Each step
+    // stays a hair below boiling, because at the boiling point itself the state can round to vapour.
+    const top = edge.T - 1e-6;
+    const liquid = (h) => {
+      let T = min(top, 273.15 + h / 4190);
+      for (let i = 0; i < 8; i++) { const r = waterTP(T, p); const d = (h - r.h) / r.cp; T = min(top, T + d); if (abs(d) < 1e-10 * T) break; }
+      return T;
+    };
+    return { h: (T) => waterTP(T, p).h, T: (h) => (h < edge.hf ? liquid(h) : h <= edge.hg ? edge.T : waterP(p, 'h', h).T), cp: (T) => waterTP(T, p).cp };
+  },
   air: () => ({ h: AIR.h, T: (h) => tFromH(AIR, h), cp: AIR.cp }),
 };
 

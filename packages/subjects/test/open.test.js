@@ -128,3 +128,11 @@ test('the most heat two streams can pass is where their lines first touch', () =
   // Side by side they can only meet in the middle, so less heat passes.
   assert.ok(mostHeat({ hot, cold, parallel: true }) < 0.8 * most);
 });
+
+test('water just below its boiling point reads as hot liquid, at every pressure', () => {
+  for (let p = 5e3; p <= 6e5; p += 5e3) {
+    const { hf, T } = satP(p);
+    const water = STREAM.water(p);
+    for (const below of [1e-9, 1e-6, 1e-3, 1, 100]) near(water.T(hf - below), T - below / 4200, 2e-4, `${p} Pa, ${below} J/kg below`);
+  }
+});
