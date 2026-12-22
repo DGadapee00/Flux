@@ -1,332 +1,237 @@
-import { plateDiskInertia, rodAboutAxis, shapeMoments } from '@flux/subjects/mechanics/inertia.js';
+/**
+ * Shows the inertia of a body about every axis at once. The body lies on the floor and the bowl above it is the
+ * inertia about each place: IG + m d². Its lowest point stands over the mass centre, whatever the shape. The yellow
+ * post is the axis. It walks across the body, or goes where you put it.
+ *
+ * compute() adds the parts, each with its own md². verify() adds r² dm over thousands of small masses.
+ */
+import { bodyOf, inertiaAt, inertiaBySum } from '@flux/subjects/mechanics/kinetics-runs.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { CSS, M, THREE, createStage, grip, steel } from '@flux/shells/scene/stage.js';
+import { createWindow, roundTicks } from '@flux/shells/scene/window.js';
+import { WALK, axisTo, half, xAt } from '../scene/axis.js';
+import { createBowl } from '../scene/bowl.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { createLink, take } from '../scene/parts.js';
+import { createLines } from '../scene/bodies.js';
 import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, chartIn, circle, dot, hidden, label, line, poly, sceneIn, seg, split } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { PLAY, advance } from './motion.js';
-import { bindSlider, showField, slider } from './widgets.js';
 
-const SCENARIOS = [
-  { id: 'rod', name: 'Slender rod', mode: 'rod', mass: 6, length: 2, offset: 1 },
-  { id: 'spread', name: 'Same mass', mode: 'spread', mass: 2, radius: 0.5 },
-  {
-    id: 'composite',
-    name: 'Plate and disk',
-    mode: 'composite',
-    plateM: 5,
-    plateW: 0.6,
-    plateH: 0.4,
-    diskM: 2,
-    diskR: 0.1,
-    diskX: 0.2,
-    axisX: 0,
-  },
+const { PI, abs, cos, max, min, round, sin } = Math;
+const N = 160;
+const T = WALK;
+const FAR = 30;
+const base = { ay: 0, t: 0 };
+const scenarios = [
+  { id: 'rod', short: 'A rod', name: 'A slender rod', kind: 'rod', mass: 6, length: 2, ...base },
+  { id: 'hoop', short: 'A hoop', name: 'A hoop', kind: 'hoop', mass: 2, radius: 0.5, ...base },
+  { id: 'disk', short: 'A disk', name: 'A solid disk', kind: 'disk', mass: 2, radius: 0.5, ...base },
+  { id: 'sphere', short: 'A ball', name: 'A solid ball', kind: 'sphere', mass: 2, radius: 0.5, ...base },
+  { id: 'plate', short: 'Plate and disk', name: 'A plate with a disk fixed to it', kind: 'plate', plateM: 5, plateW: 0.6, plateH: 0.4, diskM: 2, diskR: 0.1, diskX: 0.2, ...base },
+  { id: 'hole', short: 'With a hole', name: 'A disk with a hole cut in it', kind: 'hole', mass: 12, radius: 0.3, holeR: 0.1, holeX: 0.12, ...base },
 ];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  state.scenarioId = sc.id;
-  state.mode = sc.mode;
-  state.mass = sc.mass ?? state.mass ?? 6;
-  state.length = sc.length ?? state.length ?? 2;
-  state.offset = sc.offset ?? state.offset ?? 0;
-  state.radius = sc.radius ?? state.radius ?? 0.5;
-  state.plateM = sc.plateM ?? state.plateM ?? 5;
-  state.plateW = sc.plateW ?? state.plateW ?? 0.6;
-  state.plateH = sc.plateH ?? state.plateH ?? 0.4;
-  state.diskM = sc.diskM ?? state.diskM ?? 2;
-  state.diskR = sc.diskR ?? state.diskR ?? 0.1;
-  state.diskX = sc.diskX ?? state.diskX ?? 0.2;
-  state.axisX = sc.axisX ?? state.axisX ?? 0;
-  state.t = 0;
-  state.anim = { playing: false };
-  state.show = { play: false };
+const KEYS = { rod: ['mass', 'length'], plate: ['plateM', 'plateW', 'plateH', 'diskM', 'diskR', 'diskX'], hole: ['mass', 'radius', 'holeR', 'holeX'] };
+const keysOf = (s) => KEYS[s.kind] || ['mass', 'radius'];
+const floorOf = (s) => { const w = (s.kind === 'rod' ? 3.25 : 3.6) * half(s); return { x: [-w / 2, w / 2], z: [-0.375 * w, 0.375 * w] }; };
+/** The bowl's height in view. The three round bodies share one, so that their bowls compare. */
+function topOf(s) {
+  const b = bodyOf(['hoop', 'disk', 'sphere'].includes(s.kind) ? { ...s, kind: 'hoop' } : s);
+  return 1.1 * (b.IG + b.m * (1.12 * half(s)) ** 2);
 }
 
-/** The torque every body gets under Play, so that only I decides how fast each spins up. */
-const TORQUE = 2;
-const T_END = 3;
+function build(ctx) {
+  const stage = createStage(ctx);
+  const win = createWindow(stage, {
+    x: { name: 'x', unit: 'm', at: [-3.9, 3.9] }, y: { name: 'I', unit: 'kg·m²', color: CSS.teal, at: [-1.8, 1.9], n: 4 }, z: { name: 'y', unit: 'm', at: [2.925, -2.925], n: 4 },
+  });
+  const flat = createWindow(stage, { x: { name: 'from the mass centre', unit: 'm', at: [FAR - 4.2, FAR + 4.2] }, y: { name: 'I', unit: 'kg·m²', color: CSS.teal, at: [-2.6, 2.5] } });
+  const solid = (g, color = 0x646b72) => { const o = stage.add(new THREE.Mesh(g, steel())); o.material.color.set(color); return o; };
+  const dot = (r, color, answer = false) => { const o = stage.add(new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), new THREE.MeshBasicMaterial({ color })), answer); o.renderOrder = 8; return o; };
+  const disk = () => { const g = new THREE.CylinderGeometry(1, 1, 1, 72); return g; };
+  const line = (color, width, opacity, answer = true) => createLines(stage, { color, width, opacity, answer, most: 180 });
+  const post = (color, width = 4) => createLink(stage, { color, width, opacity: 1 });
+  const mark = dot(0.12, M.yellow);
+  const tag = (rank, more = {}) => stage.tag('', { cls: 'part', rank, ...more });
+  return {
+    stage, win, flat, mark, centre: dot(0.1, M.teal, true), tip: dot(0.1, M.yellow, true),
+    box: solid(new THREE.BoxGeometry(1, 1, 1)), hoop: solid(new THREE.TorusGeometry(1, 0.045, 14, 90)), disk: solid(disk()), ball: solid(new THREE.SphereGeometry(1, 48, 32)), extra: solid(disk(), 0x8d979d), holed: solid(new THREE.BufferGeometry()),
+    bowl: createBowl(stage, win), trace: createTrace(stage, N + 1, M.yellow),
+    // The axis stands in two parts: IG in teal, then md² in yellow.
+    posts: [post(M.teal), post(M.yellow)], flatPosts: [post(M.teal, 5), post(M.yellow, 5)], level: line(M.teal, 1.8, 0.7), curve: line(M.white, 3, 0.9), spot: dot(0.12, M.yellow, true),
+    arm: line(M.yellow, 1.6, 0.8), ring: line(M.teal, 1.8, 0.75), pull: grip(mark, 0.5),
+    tags: {
+      I: tag(9, { answer: true, color: CSS.yellow }), low: tag(7, { answer: true, color: CSS.teal }), k: tag(6, { answer: true, color: CSS.teal }), d: tag(6, { given: true }),
+      own: tag(8, { answer: true, color: CSS.teal }), shift: tag(8, { answer: true, color: CSS.yellow }), hint: stage.tag('Move the axis', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+const unit = (I) => `${fig(I)} kg·m²`;
 
-/**
- * Mass moment of inertia (Hibbeler §17.1): a rod about axes along it, three shapes of one mass and
- * radius, and a plate carrying a disk. Shows that I grows with the square of each piece's distance
- * from the axis, so the same mass resists spinning up more when it sits far out, and that the
- * parallel-axis term m d² is what moving an axis adds. Play gives every body the same 2 N·m and lets
- * it spin: θ = ½(M/I)t².
- *
- * Recompute: the closed forms and the parallel-axis theorem. Check: each moment by integration.
- */
-
-const rot = ([x, y], [cx, cy], a) => [cx + (x - cx) * Math.cos(a) - (y - cy) * Math.sin(a), cy + (x - cx) * Math.sin(a) + (y - cy) * Math.cos(a)];
-
-export default defineLab({
-  id: 'inertia',
-  exam: 'u6',
-  title: 'Inertia',
-  app: false,
-  gapLimit: 1e-4,
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  sweep: (state) => (state.mode === 'rod' ? { key: 'offset', lo: 0, hi: 2 } : state.mode === 'composite' ? { key: 'diskX', lo: 0, hi: 0.6 } : { key: 'radius', lo: 0.15, hi: 0.8 }),
-  hint: 'I grows with the square of the distance from the axis. The mass can stay the same.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('rod', s);
-    return s;
+export default defineScene({
+  id: 'inertia', exam: 'u6', title: 'Inertia', hint: 'Pull the yellow axis anywhere on the body.', gapLimit: 1e-3, scenarios,
+  scene: {
+    views: {
+      space: { label: '3D', dir: [0.42, 0.62, 0.9], at: [0, -0.3, 0.1], w: 5.8, h: 4.3 },
+      above: { label: 'The body', flat: true, dir: [0, 1, 0.001], at: [-0.1, 0, 0.2], w: 5, h: 4 },
+      along: { label: 'Against distance', flat: true, dir: [0, 0, 1], at: [FAR - 0.1, -0.25, 0], w: 5.3, h: 3.8 },
+    },
+    hand: {
+      parts: (h) => [{ grip: h.pull, axis: 'xz' }],
+      down(s, h) { take(s, h); },
+      move(s, h, at) {
+        const { win } = h;
+        const [x, y] = [win.inv('x', at.x), win.inv('z', at.z)];
+        const R = half(s);
+        // It settles on the body's middle line, so that the plain cases are easy to find.
+        const step = R / 50;
+        axisTo(s, round(x / step) * step, abs(y) < 0.05 * R ? 0 : round(min(1, max(-1, y / R)) * 50) / 50 * R * (s.kind === 'rod' ? 0.7 : 1));
+      },
+      up(s, h) { h.held = false; },
+    },
   },
-  applyScenario: apply,
-  controls() {
-    return `
-      ${slider('in-mass', 'mass (kg)', 6, 1, 12, 0.5)}
-      ${slider('in-length', 'length (m)', 2, 0.6, 4, 0.1)}
-      ${slider('in-offset', 'axis from centre (m)', 1, 0, 2, 0.05)}
-      ${slider('in-radius', 'radius (m)', 0.5, 0.15, 0.8, 0.05)}
-      ${slider('in-disk-m', 'disk mass (kg)', 2, 0.5, 6, 0.5)}
-      ${slider('in-disk-x', 'disk position (m)', 0.2, 0, 0.6, 0.05)}
-      ${slider('in-axis', 'axis (m)', 0, -0.3, 0.3, 0.05)}
-      <p class="tiny">Gold marks the axis, seen end on. The hoop is on the left, the disk in the middle, the sphere on the right. Play gives every body the same 2 N·m about its axis: the larger I, the slower it spins up.</p>`;
+  sliders: [
+    ['ax', 'Axis, right of the middle (m)', (s) => [-half(s), half(s), half(s) / 100], CSS.yellow], ['ay', 'Axis, above the middle (m)', (s) => [-half(s), half(s), half(s) / 100], CSS.yellow],
+    ['mass', 'Mass (kg)', [0.5, 16, 0.5]], ['length', 'Length (m)', [0.5, 3.2, 0.1]], ['radius', 'Radius (m)', [0.2, 0.8, 0.05]],
+    ['holeR', 'Radius of the hole (m)', (s) => [0.02, 0.6 * s.radius, 0.01]], ['holeX', 'The hole, right of the middle (m)', (s) => [0, max(0, 0.98 * s.radius - s.holeR), 0.01]],
+    ['plateM', 'Plate (kg)', [1, 10, 0.5]], ['plateW', 'Plate width (m)', [0.3, 1, 0.05]], ['plateH', 'Plate height (m)', [0.1, 0.7, 0.05]], ['diskM', 'Disk (kg)', [0, 6, 0.5]], ['diskR', 'Disk radius (m)', [0.02, 0.15, 0.01]], ['diskX', 'The disk, right of the middle (m)', (s) => [0, s.plateW / 2, 0.01]],
+  ],
+  get: (s, key) => (key === 'ax' ? Number(xAt(s).toFixed(6)) : s[key]),
+  set(s, key, v) {
+    const x = xAt(s);
+    if (key === 'ax') axisTo(s, v, s.ay);
+    else { s[key] = v; axisTo(s, x, s.ay); }
   },
-  bind(api) {
-    const link = (id, key) => bindSlider(id, (s, val) => { s[key] = val; }, api);
-    link('in-mass', 'mass');
-    link('in-length', 'length');
-    link('in-offset', 'offset');
-    link('in-radius', 'radius');
-    link('in-disk-m', 'diskM');
-    link('in-disk-x', 'diskX');
-    link('in-axis', 'axisX');
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    const off = document.getElementById('in-offset');
-    if (off) off.max = String(Math.max(0.05, Number(state.length) / 2 || 0.05));
-    set('in-mass', state.mass);
-    set('in-length', state.length);
-    set('in-offset', state.offset);
-    set('in-radius', state.radius);
-    set('in-disk-m', state.diskM);
-    set('in-disk-x', state.diskX);
-    set('in-axis', state.axisX);
-    const rod = state.mode === 'rod';
-    const spread = state.mode === 'spread';
-    const composite = state.mode === 'composite';
-    showField('in-mass', rod || spread);
-    showField('in-length', rod);
-    showField('in-offset', rod);
-    showField('in-radius', spread);
-    showField('in-disk-m', composite);
-    showField('in-disk-x', composite);
-    showField('in-axis', composite);
-  },
-  tick(dt, state) {
-    return advance(state, dt, { lo: 0, hi: T_END, rate: 1 });
-  },
-  compute(state) {
-    const computed = {};
-    if (state.mode === 'spread') {
-      const row = shapeMoments(Number(state.mass) || 0, Number(state.radius) || 0);
-      Object.assign(computed, {
-        I: row.hoop,
-        hoop: row.hoop,
-        disk: row.disk,
-        sphere: row.sphere,
-        which: row.which,
-        gap: row.gap,
-        mass: Number(state.mass) || 0,
-        parallel: 0,
-        center: row.disk,
-        end: row.hoop,
-      });
-      return computed;
-    }
-    if (state.mode === 'composite') {
-      const row = plateDiskInertia({
-        plateM: Number(state.plateM) || 0,
-        plateW: Number(state.plateW) || 0,
-        plateH: Number(state.plateH) || 0,
-        diskM: Number(state.diskM) || 0,
-        diskR: Number(state.diskR) || 0,
-        diskX: Number(state.diskX) || 0,
-        axisX: Number(state.axisX) || 0,
-      });
-      Object.assign(computed, {
-        I: row.I,
-        hoop: 0,
-        disk: 0,
-        sphere: 0,
-        which: '',
-        gap: row.gap,
-        mass: row.mass,
-        parallel: row.parallel,
-        center: 0,
-        end: 0,
-        series: Array.from({ length: 25 }, (_, i) => {
-          const x = (0.6 * i) / 24;
-          return [x, plateDiskInertia({ plateM: Number(state.plateM) || 0, plateW: Number(state.plateW) || 0, plateH: Number(state.plateH) || 0, diskM: Number(state.diskM) || 0, diskR: Number(state.diskR) || 0, diskX: x, axisX: Number(state.axisX) || 0 }).I];
-        }),
-      });
-      return computed;
-    }
-    const length = Number(state.length) || 0;
-    const offset = Math.min(Math.max(0, Number(state.offset) || 0), length / 2);
-    const row = rodAboutAxis(Number(state.mass) || 0, length, offset);
-    Object.assign(computed, {
-      I: row.I,
-      hoop: 0,
-      disk: 0,
-      sphere: 0,
-      which: '',
-      gap: row.gap,
-      mass: Number(state.mass) || 0,
-      parallel: row.parallel,
-      center: row.center,
-      end: row.end,
-      offset,
-      series: Array.from({ length: 25 }, (_, i) => {
-        const d = (length / 2) * (i / 24);
-        return [d, rodAboutAxis(Number(state.mass) || 0, length, d).I];
-      }),
-    });
-    return computed;
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [left, right] = veiled ? [B.free, null] : split(B.free, 0.55);
-    const t = Math.min(Math.max(Number(state.t) || 0, 0), T_END);
-    const turn = (I) => (I > 1e-12 ? (0.5 * TORQUE * t * t) / I : 0);
-    const axisMark = (S, p) => {
-      circle(S, p, 0.035 * (S.span || 1), { stroke: C.gold, width: 2, fill: alpha(C.gold, 0.5) });
-    };
-    if (state.mode === 'spread') {
-      const R = Math.max(Number(state.radius) || 0.2, 0.1);
-      const S = sceneIn(B, left, { x0: -4 * R, x1: 4 * R, y0: -2 * R, y1: 1.4 * R });
-      S.span = R * 2;
-      const xs = [-2.6 * R, 0, 2.6 * R];
-      const Is = [c.hoop, c.disk, c.sphere];
-      const names = ['hoop', 'disk', 'sphere'];
-      xs.forEach((x, i) => {
-        const fill = i === 0 ? null : alpha(C.text, i === 1 ? 0.18 : 0.1);
-        circle(S, [x, 0], R, { stroke: i === 0 ? C.teal : C.text, width: i === 0 ? 4 : 2, fill });
-        const a = -turn(Is[i]);
-        for (let j = 0; j < 2; j++) seg(S, [x, 0], rot([x + R, 0], [x, 0], a + j * Math.PI), { color: C.gold, width: 2 });
-        axisMark(S, [x, 0]);
-        label(S, names[i], [x, -R], { color: C.muted, dy: 14 });
-        if (!veiled) label(S, `${fig(Is[i])} kg·m²`, [x, -R], { color: C.muted, dy: 28 });
-      });
-      if (veiled) return;
-      const P = chartIn(B, right, { lo: 0, hi: 3 }, { lo: 0, hi: Math.max(...Is) * 1.2 });
-      axes(P, { xLabel: 'hoop | disk | sphere, one mass and radius', yLabel: 'I (kg·m²)', xFmt: () => '' });
-      Is.forEach((I, i) => poly(P, [[i + 0.2, 0], [i + 0.8, 0], [i + 0.8, I], [i + 0.2, I]], { fill: alpha(i === 0 ? C.teal : C.text, 0.6), stroke: null }));
-      return;
-    }
-    if (state.mode === 'composite') {
-      const w = Number(state.plateW) || 0.6;
-      const ht = Number(state.plateH) || 0.4;
-      const dx = Number(state.diskX) || 0;
-      const r = Number(state.diskR) || 0.1;
-      const ax = Number(state.axisX) || 0;
-      const reach = Math.hypot(Math.max(Math.abs(-w / 2 - ax), Math.abs(w / 2 - ax), Math.abs(dx - ax) + r), ht / 2) * 1.15;
-      const S = sceneIn(B, left, { x0: ax - reach, x1: ax + reach, y0: -reach, y1: reach });
-      S.span = reach;
-      const a = -turn(c.I);
-      const O = [ax, 0];
-      poly(S, [[-w / 2, -ht / 2], [w / 2, -ht / 2], [w / 2, ht / 2], [-w / 2, ht / 2]].map((p) => rot(p, O, a)), { fill: alpha(C.teal, 0.25), stroke: C.teal, width: 2 });
-      circle(S, rot([dx, 0], O, a), r, { stroke: C.text, width: 2, fill: alpha(C.text, 0.3) });
-      seg(S, O, rot([dx, 0], O, a), { color: alpha(C.gold, 0.6), width: 1, dash: [4, 3] });
-      axisMark(S, O);
-      if (veiled) return;
-      const ys = c.series.map((q) => q[1]);
-      const P = chartIn(B, right, { lo: 0, hi: 0.6 }, { lo: 0, hi: Math.max(...ys) * 1.15 });
-      axes(P, { xLabel: 'disk position (m)', yLabel: 'I about the axis (kg·m²)' });
-      line(P, c.series, { color: C.text, width: 2.5 });
-      dot(P, dx, c.I, { color: C.yellow, r: 5 });
-      return;
-    }
-    const L = Math.max(Number(state.length) || 0, 0.2);
-    const x = c.offset;
-    const reach = (L / 2 + x) * 1.12;
-    const S = sceneIn(B, left, { x0: x - reach, x1: x + reach, y0: -reach, y1: reach });
-    S.span = L;
-    const a = -turn(c.I);
-    const O = [x, 0];
-    seg(S, rot([-L / 2, 0], O, a), rot([L / 2, 0], O, a), { color: C.teal, width: 7 });
-    dot(S, ...rot([0, 0], O, a), { color: C.text, r: 3 });
-    axisMark(S, O);
-    if (!veiled) label(S, `d = ${fig(x)} m from G`, [x, -reach], { color: C.muted, dy: -12 });
-    if (veiled) return;
-    // I against the axis's distance from the centre: I_G + m d², a parabola.
-    const ys = c.series.map((q) => q[1]);
-    const P = chartIn(B, right, { lo: 0, hi: L / 2 }, { lo: 0, hi: Math.max(...ys) * 1.15 });
-    axes(P, { xLabel: 'axis distance d from G (m)', yLabel: 'I (kg·m²)' });
-    line(P, [[0, c.center], [L / 2, c.center]], { color: alpha(C.text, 0.4), width: 1, dash: [4, 4] });
-    label(P, 'I_G', [0, c.center], { color: C.muted, align: 'left', dx: 4, dy: -8 });
-    line(P, c.series, { color: C.teal, width: 2.5 });
-    dot(P, x, c.I, { color: C.yellow, r: 5 });
-  },
-  law: () => [String.raw`I=I_G+md^2`],
-  liveRows(state, c) {
-    if (state.mode === 'spread') {
-      return [
-        kv('hoop', `${fig(c.hoop)} kg·m²`),
-        kv('disk', `${fig(c.disk)} kg·m²`),
-        kv('sphere', `${fig(c.sphere)} kg·m²`),
-      ].join('');
-    }
-    if (state.mode === 'composite') {
-      return [
-        kv('I', `${fig(c.I)} kg·m²`),
-        kv('disk md²', `${fig(c.parallel)} kg·m²`),
-        kv('mass', `${fig(c.mass)} kg`),
-      ].join('');
-    }
-    return [
-      kv('I', `${fig(c.I)} kg·m²`),
-      kv('centre', `${fig(c.center)} kg·m²`),
-      kv('end', `${fig(c.end)} kg·m²`),
-    ].join('');
-  },
-  readout(state, c) {
-    if (state.mode === 'spread') {
-      return cells([
-        ['hoop', fig(c.hoop)],
-        ['disk', fig(c.disk)],
-        ['sphere', fig(c.sphere)],
-      ]);
-    }
-    if (state.mode === 'composite') {
-      return cells([
-        ['I', fig(c.I)],
-        ['md²', fig(c.parallel)],
-        ['mass kg', fig(c.mass)],
-      ]);
-    }
-    return cells([
-      ['I', fig(c.I)],
-      ['centre', fig(c.center)],
-      ['end', fig(c.end)],
-    ]);
-  },
-  coach(state, c) {
-    if (state.mode === 'spread') {
-      return {
-        title: 'Same mass, different distance',
-        body: `Each body is ${fig(c.mass)} kg. The hoop is ${fig(c.hoop)} kg·m², the disk is ${fig(c.disk)}, and the sphere is ${fig(c.sphere)}. The hoop keeps every bit of mass at the rim.`,
-      };
-    }
-    if (state.mode === 'composite') {
-      return {
-        title: 'Sliding the disk changes I',
-        body: `The mass stays ${fig(c.mass)} kg. The disk's parallel-axis term is ${fig(c.parallel)} kg·m², and the total about the gold axis is ${fig(c.I)} kg·m².`,
-      };
-    }
+  hidden: (s, key) => !['ax', 'ay'].includes(key) && !keysOf(s).includes(key),
+  note: 'The teal part of the post is the inertia about the mass centre. The yellow part is md². The teal ring is as far out as all the mass would have to sit: the radius of gyration k.',
+  ...clock({ end: () => T, watch: T }),
+  sweep: () => ({ key: 'ay', lo: -0.3, hi: 0.3 }),
+  compute(s) {
+    const b = bodyOf(s);
+    const p = [xAt(s), s.ay];
+    const q = inertiaAt(b, p);
+    const round3 = keysOf(s).length === 2 && s.kind !== 'rod' ? Object.fromEntries(['hoop', 'disk', 'sphere'].map((kind) => [kind, bodyOf({ ...s, kind }).IG])) : {};
     return {
-      title: 'The axis, not the mass',
-      body: `The mass stays ${fig(c.mass)} kg. About the centre, I is ${fig(c.center)} kg·m². About the end it is ${fig(c.end)}. This axis gives ${fig(c.I)}.`,
+      t: s.t, tEnd: T, x: p[0], y: p[1], I: q.I, IG: b.IG, shift: q.I - b.IG, d: q.d, k: q.k, m: b.m, gx: b.G[0], gy: b.G[1], kG: inertiaAt(b, b.G).k,
+      center: b.IG, end: s.kind === 'rod' ? inertiaAt(b, [s.length / 2, 0]).I : null, ...round3, which: 'hoop',
+      parallel: q.rows[1]?.shift ?? 0, part: q.rows[1] ? q.rows[1].own + q.rows[1].shift : 0, first: q.rows[0].own + q.rows[0].shift, removed: s.kind === 'hole' ? -b.parts[1].m : 0,
     };
+  },
+  verify(s, c) {
+    const by = inertiaBySum(bodyOf(s), [c.x, c.y], 160);
+    // And by the theorem from the mass centre, against the sum of the parts.
+    return max(abs(by - c.I), abs(c.IG + c.m * c.d ** 2 - c.I)) / c.I;
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, win, flat, tags } = h;
+    const b = bodyOf(s);
+    const top = topOf(s);
+    if (!h.held) win.fit({ ...floorOf(s), y: [0, top] }, h.kind !== s.kind);
+    const face = win.face(ctx);
+    const { X, Y, Z } = win;
+    const low = win.at.y[0];
+    const U = (win.at.x[1] - win.at.x[0]) / (win.goal.x[1] - win.goal.x[0]);
+    const on = ([x, y], up = 0) => [X(x), low + up, Z(y)];
+
+    // The body, lying on the floor.
+    const show = { rod: [h.box], hoop: [h.hoop], disk: [h.disk], sphere: [h.ball], plate: [h.box, h.extra], hole: [h.holed] }[s.kind];
+    for (const o of [h.box, h.hoop, h.disk, h.ball, h.extra, h.holed]) o.visible = show.includes(o);
+    if (s.kind === 'rod') { h.box.scale.set(s.length * U, 0.12, 0.16); h.box.position.set(...on([0, 0], 0.06)); }
+    if (s.kind === 'plate') { h.box.scale.set(s.plateW * U, 0.1, s.plateH * U); h.box.position.set(...on([0, 0], 0.05)); h.extra.scale.set(s.diskR * U, 0.12, s.diskR * U); h.extra.position.set(...on([s.diskX, 0], 0.16)); h.extra.visible = s.diskM > 0; }
+    if (s.kind === 'hoop') { h.hoop.scale.set(s.radius * U, s.radius * U, 1.4); h.hoop.rotation.x = PI / 2; h.hoop.position.set(...on([0, 0], 0.07)); }
+    if (s.kind === 'disk') { h.disk.scale.set(s.radius * U, 0.12, s.radius * U); h.disk.position.set(...on([0, 0], 0.06)); }
+    if (s.kind === 'sphere') { h.ball.scale.set(s.radius * U, 0.35, s.radius * U); h.ball.position.set(...on([0, 0], 0)); }
+    if (s.kind === 'hole') {
+      const key = [s.radius, s.holeR, s.holeX].join();
+      if (h.cut !== key) {
+        h.cut = key;
+        const shape = new THREE.Shape().absarc(0, 0, s.radius, 0, 2 * PI);
+        shape.holes.push(new THREE.Path().absarc(s.holeX, 0, s.holeR, 0, 2 * PI, true));
+        h.holed.geometry.dispose();
+        h.holed.geometry = new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: false, curveSegments: 48 });
+      }
+      h.holed.rotation.x = -PI / 2;
+      h.holed.scale.set(U, U, 0.12);
+      h.holed.position.set(...on([0, 0], 0));
+    }
+
+    h.bowl.draw(b.G, b.IG, b.m, roundTicks(0, top, 6).list);
+    h.bowl.skin.visible = !face.above;
+    const lift = 0.2;
+    const p = [c.x, c.y];
+    h.mark.position.set(...on(p, lift));
+    h.pull.visible = !ctx.blind;
+    h.mark.visible = true;
+    h.centre.position.set(...on(b.G, lift));
+    h.centre.visible = c.d * U > 0.16;
+    h.arm.draw([on(b.G, lift), on(p, lift)]);
+    const [x, , z] = on(p);
+    if (face.above) for (const o of h.posts) o.hide(); else { h.posts[0].set([x, low, z], [x, Y(b.IG), z]); if (c.shift > 1e-4 * top) h.posts[1].set([x, Y(b.IG), z], [x, Y(c.I), z]); else h.posts[1].hide(); }
+    h.tip.position.set(x, Y(c.I), z);
+    h.tip.visible = !face.above;
+    // Its walk, cut across the bowl.
+    const walk = Array.from({ length: N + 1 }, (_, i) => { const u = xAt(s, (i / N) * T); return [X(u), face.above ? low + 0.05 : Y(inertiaAt(b, [u, s.ay]).I), Z(s.ay)]; });
+    h.trace.draw(walk, (s.t / T) * N);
+    h.trace.dot.visible = false;
+    const around = Array.from({ length: 73 }, (_, i) => [c.x + c.k * cos((i * PI) / 36), c.y + c.k * sin((i * PI) / 36)]);
+    const seen = ([u, v]) => u >= win.goal.x[0] && u <= win.goal.x[1] && v >= win.goal.z[0] && v <= win.goal.z[1];
+    const chains = [[]];
+    for (const q of around) if (seen(q)) chains.at(-1).push(on(q, 0.03)); else if (chains.at(-1).length) chains.push([]);
+    h.ring.draw(...chains);
+
+    stage.say(tags.I, unit(c.I));
+    tags.I.position.set(x + (c.x > 0.6 * half(s) ? -0.95 : 0.95), Y(c.I) + 0.12, z);
+    stage.show(tags.I, !face.above);
+    stage.say(tags.low, 'mass centre');
+    tags.low.position.set(X(b.G[0]), low + (face.above ? lift : 0.02), Z(b.G[1]) + 0.42);
+    stage.show(tags.low, c.d * U > 0.9 || face.above);
+    stage.say(tags.d, `${fig(c.d)} m`);
+    tags.d.position.set((X(b.G[0]) + x) / 2, low + lift, (Z(b.G[1]) + z) / 2 - 0.32);
+    stage.show(tags.d, face.above && c.d * U > 0.9 && !ctx.blind);
+    stage.say(tags.k, `k ${fig(c.k)} m`);
+    const edge = [[0, 1], [0, -1], [1, 0], [-1, 0]].map(([u, v]) => [c.x + 1.1 * c.k * u, c.y + 1.1 * c.k * v]).find(seen) || p;
+    tags.k.position.set(...on(edge, 0.05));
+    stage.show(tags.k, face.above);
+    tags.hint.position.set(0, -1.2, 2.4);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+
+    // The same numbers against distance from the mass centre.
+    const far = half(s) * 1.15;
+    flat.fit({ x: [0, far], y: [0, 1.05 * (b.IG + b.m * far * far)] }, h.kind !== s.kind);
+    flat.face({ ...ctx, camera: LOOK, controls: AIM });
+    const put = (d, I) => [flat.X(d), flat.Y(I), 0.05];
+    h.curve.draw(Array.from({ length: 61 }, (_, i) => { const d = (far * i) / 60; return put(d, b.IG + b.m * d * d); }));
+    h.level.draw([put(0, b.IG), put(far, b.IG)]);
+    const here = min(c.d, far);
+    h.flatPosts[0].set(put(here, 0), put(here, b.IG));
+    if (c.shift > 1e-4 * top) h.flatPosts[1].set(put(here, b.IG), put(here, b.IG + b.m * here ** 2)); else h.flatPosts[1].hide();
+    h.spot.position.set(...put(here, b.IG + b.m * here ** 2));
+    const side = here > 0.7 * far ? -1 : 1;
+    stage.say(tags.own, `about the mass centre ${fig(b.IG)}`);
+    tags.own.position.set(FAR + (here > 0.5 * far ? -2.2 : 2.1), flat.Y(b.IG) - 0.28, 0.1);
+    stage.say(tags.shift, `md² ${fig(c.shift)}`);
+    tags.shift.position.set(flat.X(here) + 0.85 * side, (flat.Y(b.IG) + flat.Y(b.IG + b.m * here ** 2)) / 2 + 0.1, 0.1);
+    stage.show(tags.shift, flat.Y(b.IG + b.m * here ** 2) - flat.Y(b.IG) > 0.9);
+    h.kind = s.kind;
+    return [];
+  },
+  law: () => [String.raw`I=\textcolor{#5cd0b3}{I_G}+\textcolor{#f4d345}{md^2}`, String.raw`I=mk^2`],
+  liveRows(s, c) {
+    const parts = s.kind === 'plate' ? term('the plate’s share', unit(c.first)) + term('the disk’s share', unit(c.part)) : s.kind === 'hole' ? term('with no hole', unit(c.first)) + term('the hole takes away', unit(-c.part)) : '';
+    return parts + term('about the mass centre', unit(c.IG), CSS.teal) + term('from it to the axis', `${fig(c.d)} m`) + term('md²', unit(c.shift), CSS.yellow) + term('k', `${fig(c.k)} m`) + total('I', unit(c.I));
+  },
+  coach(s, c) {
+    if (s.kind === 'rod') return { title: 'Four times harder from the end', body: `About its middle the rod has ${unit(c.IG)}. About an end it has ${unit(c.end)}. Nothing about the rod changed. Its mass is further from the axis, and distance counts squared.` };
+    if (s.kind === 'plate') return { title: 'The lowest point is the mass centre', body: `Not the middle of the plate. The disk pulls the mass centre ${fig(c.gx)} m to the right, and the bowl goes with it. Parts add, but each must first be moved to the one axis.` };
+    if (s.kind === 'hole') return { title: 'A hole is a part with negative mass', body: `It takes away ${fig(c.removed)} kg, with its own inertia and its own md². The mass centre moves ${fig(abs(c.gx))} m away from the hole, and the bowl’s lowest point moves with it.` };
+    const say = { hoop: 'All of its mass is at the rim, so I = mR². No body of this mass and radius has more.', disk: 'Half of what the hoop has, ½mR², because most of its mass is nearer the middle.', sphere: 'Two fifths of mR², the least of the three. Much of a ball is close to its axis.' }[s.kind];
+    return { title: 'The same bowl, set lower', body: `${say} About its middle it is ${unit(c.IG)}. The three bowls have one shape, because md² depends only on the mass.` };
   },
 });
+// The flat picture is always read from the front, whichever way the floor is turned.
+const LOOK = new THREE.PerspectiveCamera();
+LOOK.position.set(0, 0, 10);
+LOOK.updateMatrixWorld();
+const AIM = { target: new THREE.Vector3() };

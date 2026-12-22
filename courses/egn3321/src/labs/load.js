@@ -22,6 +22,7 @@ const loaders = {
   coriolis: () => import('./coriolis.js'),
   rolling: () => import('./rolling.js'),
   inertia: () => import('./inertia.js'),
+  'tip-slide': () => import('./tip-slide.js'),
   pendulum: () => import('./pendulum.js'),
   'roll-slip': () => import('./roll-slip.js'),
   race: () => import('./race.js'),
@@ -30,7 +31,6 @@ const loaders = {
   strike: () => import('./strike.js'),
   // Application labs: flat labs, app: true.
   gearbox: () => import('./gearbox.js'),
-  hoist: () => import('./hoist.js'),
   tipover: () => import('./tipover.js'),
   wheelchair: () => import('./wheelchair.js'),
   bat: () => import('./bat.js'),

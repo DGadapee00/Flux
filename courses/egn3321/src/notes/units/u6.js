@@ -8,10 +8,10 @@ export default {
   sections: [
     { id: 's1', n: 1, title: 'Mass moment of inertia', lab: 'inertia', ch: ['17'], topics: ['inertia'], home: true },
     { id: 's2', n: 2, title: 'Composite bodies', lab: 'inertia', ch: ['17'], topics: ['composite'] },
-    { id: 's3', n: 3, title: 'Translation', lab: null, ch: ['17'], topics: ['crate'] },
+    { id: 's3', n: 3, title: 'Translation', lab: 'tip-slide', ch: ['17'], topics: ['crate'], home: true },
     { id: 's4', n: 4, title: 'Rotation about a fixed axis', lab: 'pendulum', ch: ['17'], topics: ['pin'], home: true },
     { id: 's5', n: 5, title: 'General plane motion', lab: 'roll-slip', ch: ['17'], topics: ['roll', 'slip'], home: true },
-    { id: 's6', n: 6, title: 'Application: a traction elevator', lab: 'hoist', ch: ['17'], topics: ['pin'], problems: ['u6.17.hoist'], home: true },
+    { id: 's6', n: 6, title: 'Application: a traction elevator', lab: null, ch: ['17'], topics: ['pin'], problems: ['u6.17.hoist'] },
     { id: 's7', n: 7, title: 'Formula sheet', lab: null, ch: [] },
   ],
 };

@@ -58,7 +58,7 @@ export const EXAMS = [
     title: 'Rigid-body kinetics',
     chapters: '17',
     date: 'Ch 17',
-    labs: ['inertia', 'pendulum', 'roll-slip', 'hoist'],
+    labs: ['inertia', 'tip-slide', 'pendulum', 'roll-slip'],
     coming: [],
   },
   {
@@ -102,12 +102,12 @@ export const LAB_META = {
   coriolis: { id: 'coriolis', exam: 'u5', title: 'Coriolis' },
   rolling: { id: 'rolling', exam: 'u5', title: 'Rolling' },
   inertia: { id: 'inertia', exam: 'u6', title: 'Inertia' },
-  pendulum: { id: 'pendulum', exam: 'u6', title: 'Pendulum' },
+  'tip-slide': { id: 'tip-slide', exam: 'u6', title: 'Slide or tip' },
+  pendulum: { id: 'pendulum', exam: 'u6', title: 'Pinned bar' },
   'roll-slip': { id: 'roll-slip', exam: 'u6', title: 'Roll or slip' },
   race: { id: 'race', exam: 'u7', title: 'Race' },
   linkage: { id: 'linkage', exam: 'u7', title: 'Linkage' },
   gearbox: { id: 'gearbox', exam: 'u5', title: 'Gears' },
-  hoist: { id: 'hoist', exam: 'u6', title: 'Elevator', app: true },
   tipover: { id: 'tipover', exam: 'u7', title: 'Tip-over' },
   wheelchair: { id: 'wheelchair', exam: 'u7', title: 'Wheelchair', app: true },
   spin: { id: 'spin', exam: 'u8', title: 'Spin' },
@@ -116,7 +116,7 @@ export const LAB_META = {
 };
 
 /** Labs that were folded into another. An old link opens the lab that took the idea over. */
-export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox' };
+export const MOVED = { train: 'rectilinear', highway: 'curve', helmet: 'impulse', stopping: 'collar', bike: 'gearbox', hoist: 'pendulum' };
 
 export const CHAPTER_TITLES = {
   1: 'Units and significant figures',

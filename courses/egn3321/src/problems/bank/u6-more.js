@@ -1,6 +1,6 @@
 /**
  * Unit 6 beyond the original drills: four conceptual questions, each option with its own reason,
- * and the unit's application, a traction elevator's car, counterweight and sheave (the `hoist` lab).
+ * and the unit's application, a traction elevator's car, counterweight and sheave (notes, section 6).
  */
 import { barPin, centralInertia, diskInertiaIntegral } from '@flux/subjects/mechanics/inertia.js';
 import { inertiaRodCenter, inertiaRodEnd } from '@flux/subjects/mechanics/rotation.js';
@@ -263,7 +263,7 @@ const more = [
     title: 'Application: a traction elevator',
     exam: 'u6',
     ch: '17',
-    lab: 'hoist',
+    lab: null,
     src: 'Hibbeler §17.4',
     topics: ['pin'],
     // Structure: the torque a start needs, or the start a torque gives; the car above or below balance.
@@ -344,13 +344,6 @@ const more = [
       }
       const s = hoistBySystem({ ...$.spec, M: $.Mgiven });
       return { q: s.a, T: s.T2 };
-    },
-    sim: {
-      scenario: 'full',
-      setup(s, $) {
-        Object.assign(s, { car: $.car, load: $.load, a: $.acc, q: 0.45, r: $.r, I: $.I, t: 0.01 });
-      },
-      read: (c, s, $) => ($.find === 'torque' ? { q: c.Mup, T: c.T1up } : { q: s.a, T: c.T2up }),
     },
     cases: [
       kase('Hibbeler §17.4', { find: 'torque', car: 1000, load: 1000, a: 1, r: 0.3, I: 12 }, {

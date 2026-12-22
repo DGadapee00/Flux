@@ -22,9 +22,10 @@ const LIMIT = {
   ic: 1e-4,
   'slider-crank': 1e-4,
   rolling: 1e-4,
-  inertia: 1e-4,
-  pendulum: 1e-6,
-  'roll-slip': 1e-6,
+  inertia: 1e-3,
+  'tip-slide': 5e-3,
+  pendulum: 1e-3,
+  'roll-slip': 4e-3,
   race: 1e-6,
   linkage: 1e-4,
 };

@@ -60,3 +60,13 @@ What each rebuilt part replaced. The design is
 | `unit-5/bike.js` | The road bike as its own lab. It is now a case of Gears. Old links to it open Gears |
 | `unit-5/u5-rigid-kinematics.html`, `unit-5/u5-setups.js` | The notes before the new labs, and their lab setups |
 | `unit-5/u5-predictions.js` | All of the course's predictions before the Unit 5 labs changed |
+
+## Unit 6
+
+| File | What it was |
+|---|---|
+| `unit-6/inertia.js` | One axis on a slider and a flat curve. The lab is now a bowl over the body, for an axis put anywhere |
+| `unit-6/pendulum.js`, `unit-6/roll-slip.js` | Flat drawings with a slider for the pose. They are now scenes that move and that you pull |
+| `unit-6/hoist.js` | The traction elevator as its own lab. It stays in the notes and in practice. Old links to it open Pinned bar |
+| `unit-6/u6-rigid-kinetics.html`, `unit-6/u6-setups.js` | The notes before the new labs, and their lab setups |
+| `unit-6/u6-predictions.js` | All of the course's predictions before the Unit 6 labs changed |

@@ -35,11 +35,13 @@ Chapter 16: belts and gears, absolute motion, relative velocity, the instantaneo
 rolling, relative acceleration, and rotating axes (§16.8). The numbers are generated and
 cited by section.
 
-Unit 6 is planar kinetics of a rigid body. The labs are mass moments of composite
-bodies (`inertia`), a bar or plate released about a pin (`pendulum`), and roll or
-slip on an incline (`roll-slip`). The problems cover Hibbeler Dynamics Chapter 17:
-mass moments, a crate that slides or tips, pin reactions, and roll or slip, in SI
-and in US customary units. The numbers are generated and cited by section.
+Unit 6 is planar kinetics of a rigid body. The labs are the inertia of a body about any
+axis (`inertia`), a crate that slides or tips (`tip-slide`, on a floor and on a braking truck),
+a bar, a plate and a rod with a ball on a pin (`pendulum`), and a wheel or a ball that rolls or
+slips (`roll-slip`). The traction elevator is a worked example in the notes and a practice
+problem. The problems cover Hibbeler Dynamics Chapter 17: moments of inertia, translation,
+rotation about a fixed axis and general plane motion. The numbers are generated and cited by
+section.
 
 Unit 7 is work and energy of a rigid body. The labs are a hoop, disk, and sphere
 racing down an incline (`race`) and a pinned bar or a rod in two slots

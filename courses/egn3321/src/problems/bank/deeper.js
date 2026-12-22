@@ -236,7 +236,7 @@ const deeper = [
     title: 'A wheel pulled at its centre or over its top',
     exam: 'u6',
     ch: '17',
-    lab: null,
+    lab: 'roll-slip',
     src: 'Hibbeler §17.5',
     topics: ['roll', 'slip'],
     // Structure: where the pull acts decides which way friction points. Then forward (P given,
@@ -299,6 +299,14 @@ const deeper = [
         else hi = mid;
       }
       return { q: lo, a: wheelBySystem($, lo).a };
+    },
+    sim: {
+      scenario: 'pull',
+      setup(s, $) {
+        const P = $.find === 'f' ? $.P : pulledWheel($).Pmax * (1 - 1e-9);
+        Object.assign(s, { kr: $.kr, mass: $.m, radius: $.R, mu: $.mu, P, e: $.at === 'centre' ? 0 : $.R, asks: $.find === 'P' ? 'P' : '' });
+      },
+      read: (c, s, $) => ({ q: $.find === 'f' ? c.fs : (s.P * c.limit) / c.need, a: c.a }),
     },
     cases: [kase('Hibbeler §17.5', { at: 'centre', find: 'f', m: 2, R: 0.25, kr: Math.SQRT1_2, P: 6, mu: 0.3 }, { q: -2, a: 2 })],
   }),

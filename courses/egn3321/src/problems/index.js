@@ -20,6 +20,7 @@ import u5More from './bank/u5-more.js';
 import u5D36 from './bank/u5-d36.js';
 import u5Chains from './bank/u5-chains.js';
 import u6More from './bank/u6-more.js';
+import u6Chains from './bank/u6-chains.js';
 import u7More from './bank/u7-more.js';
 import ch19 from './bank/ch19.js';
 import formulas from './bank/formulas.js';
@@ -34,7 +35,7 @@ import { PRINCIPLE_TAGS } from './principles.js';
  * one file per unit, and are folded in here so the app and the checker see the same thing. Each
  * template's principle tags come from src/problems/principles.js.
  */
-export const PROBLEMS = foldCoaching(applyPrincipleTags([...units, ...ch12, ...u1Polar, ...u1More, ...u1Chains, ...ch13, ...u2D36, ...u2More, ...u2Chains, ...ch15, ...u4More, ...u4Chains, ...ch14, ...u3More, ...u3Chains, ...ch16, ...u5D36, ...u5More, ...u5Chains, ...ch17, ...u6More, ...ch18, ...u7More, ...ch19, ...formulas, ...deeper], PRINCIPLE_TAGS), coaching);
+export const PROBLEMS = foldCoaching(applyPrincipleTags([...units, ...ch12, ...u1Polar, ...u1More, ...u1Chains, ...ch13, ...u2D36, ...u2More, ...u2Chains, ...ch15, ...u4More, ...u4Chains, ...ch14, ...u3More, ...u3Chains, ...ch16, ...u5D36, ...u5More, ...u5Chains, ...ch17, ...u6More, ...u6Chains, ...ch18, ...u7More, ...ch19, ...formulas, ...deeper], PRINCIPLE_TAGS), coaching);
 
 const byIdMap = new Map(PROBLEMS.map((p) => [p.id, p]));
 

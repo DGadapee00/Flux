@@ -65,7 +65,7 @@
 <div class="box key"><span class="tag">Key</span>
 <p>A slender rod is \(mL^2/12\) about its centre and \(mL^2/3\) about one end. Shift from \(G\), never between two other axes.</p>
 </div>
-<p>In the Inertia lab, slide the axis along the rod. \(I\) is smallest at the centre and grows with the square of the offset.</p>
+<p>In the Inertia lab, pull the yellow axis along the rod. The teal part of its post is \(I_G\), and it never changes. The yellow part is \(md^2\), and its tip draws a parabola. Move the axis anywhere, and the parabola becomes a bowl.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>These shapes are the standard rod, hoop, disk, and solid sphere, each uniform. A different mass distribution needs its own integral. In the plane only one axis matters. In three dimensions a body has a full inertia tensor, which this course leaves out.</p>
 </div>
@@ -92,7 +92,7 @@
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Subtracting only the hole's centre moment. The hole's share is \(0.0067 + 0.0192 = 0.0259\) kg·m², and most of it is \(md^2\). Dropping that leaves 0.533 kg·m² instead of 0.514. The hole is off the axis, and its offset counts as much as anyone's. Hibbeler §17.1.</p>
 </div>
-<p>In the Inertia lab, the composite scenario moves the disk across the plate. Its \(md^2\) term dominates once it is far from the axis.</p>
+<p>In the Inertia lab, choose the plate and disk and find the lowest point of the bowl. It stands over the mass centre of the two together, not over the middle of the plate. Do the same for the disk with a hole.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>Every part is moved onto one axis, perpendicular to the plate. An axis in some other direction is left out. So are fillets, bolts, and every small feature a drawing would show.</p>
 </div>
@@ -129,6 +129,10 @@
 <p>A 1500 kg car has its mass centre 0.5 m up, 1.2 m behind the front axle and 1.4 m ahead of the rear, on a 2.6 m wheelbase. At rest the front axle carries \(14{,}715(1.4/2.6) = 7920\) N and the rear 6790 N.</p>
 <p>Accelerating at 3 m/s² needs 4500 N of drive at the road. That force acts 0.5 m below \(G\), so \(\Sigma M_G = 0\) shifts \(ma h/L = 865\) N of load onto the rear axle. The rear now carries 7660 N, and the front 7060 N.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a motorcycle on its front brake</span>
+<p>A motorcycle and rider have their mass centre 0.6 m up and 0.7 m behind the front contact. The wheels are 1.4 m apart, and \(\mu = 0.9\). The back wheel lifts when the weight's moment about the front contact is used up: \(mgb = mah\), so \(a = 9.81(0.7)/0.6 = 11.4\) m/s².</p>
+<p>Before that, the front tyre carries \(N = m(g(0.7) + 0.6a)/1.4\). It skids when \(0.9N = ma\), at \(a = 0.9(9.81)(0.7)/(1.4 - 0.54) = 7.19\) m/s². The skid comes first. A stickier tyre, or a rider who sits up, lifts the back wheel instead.</p>
+</div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Checking only the slide. The tall crate's friction limit is 98.1 N, but it tips at 49.05 N and never slides. Find both forces; the smaller one happens. Hibbeler §17.3.</p>
 </div>
@@ -138,6 +142,7 @@
 <div class="box key"><span class="tag">Key</span>
 <p>\(\Sigma M_G = 0\) while the body is still translating. About any other point, \(\Sigma M\) equals the moment of \(m\vec a_G\), not zero. The normal reaches the front corner at the tip. Acceleration moves load toward the back of a car and the front of a braking one.</p>
 </div>
+<p>In the Slide or tip lab, pull the yellow dot to push the crate. As the push grows, the green arrow walks toward the front corner. Raise the push until the crate tips instead of sliding.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The crate and the car are rigid. The car's suspension, which lets the body pitch, is left out. So the load shifts at once, not after a short settling. The crate's corner is sharp; a real one rounds and crushes a little.</p>
 </div>
@@ -169,6 +174,10 @@
 <div class="box ex"><span class="tag">Worked example · a square plate</span>
 <p>A 2 kg square plate, 0.4 m on a side, is pinned at a corner and released from rest. The pin holds 7.36 N horizontally and 12.26 N vertically. \(\alpha = 18.39\ \mathrm{rad/s^2}\).</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a falling stick beats a falling coin</span>
+<p>A 1 m stick is pinned at one end and let go level. \(\alpha = 3g/(2L) = 14.7\) rad/s², so its free end starts down at \(L\alpha = 14.7\) m/s². That is one and a half times \(g\). A coin resting on that end is left behind. Two thirds of the way out, \(x\alpha = g\), and a coin there stays with the stick at first.</p>
+<p>Nothing is broken. The pin pushes up with only \(mg/4\), and the parts of the stick near the pin are held back. Their weight helps to pull the far end down.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · a bar in feet</span>
 <p>A bar weighs 32.2 lb and is 4 ft long. Released from rest while horizontal, the pin holds 8.05 lb. \(\alpha = 12.08\ \mathrm{rad/s^2}\). Here \(g = 32.2\ \mathrm{ft/s^2}\).</p>
 </div>
@@ -181,7 +190,7 @@
 <div class="box key"><span class="tag">Key</span>
 <p>Moments about the pin give \(\alpha\). The pin components then come from the motion of \(G\): \(r\alpha\) along the path and \(r\omega^2\) toward the pin.</p>
 </div>
-<p>In the Pendulum lab, set the angle and the angular speed. The pin components are split into the part that holds the weight and the part that turns \(G\).</p>
+<p>In the Pinned bar lab, pull the free end up and let go. The tip of the pin's arrow draws a curve round the pin. Where the curve is inside the dashed ring, the pin gives less than the weight. The second view shows the same instant as forces on one side and \(m\vec a_G\) on the other.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>Friction in the pin bearing is left out, and so is air drag on the swinging body. Both would slowly drain the swing. The pin is also rigid: it does not deflect under load.</p>
 </div>
@@ -211,6 +220,10 @@
 <div class="box ex"><span class="tag">Worked example · a disk pulled at its centre</span>
 <p>A 2 kg disk on level ground is pulled forward at its centre by 6 N. Friction must spin it up, so it acts backward at the contact. With \(k = 1/2\): \(6 - f = 2a\) and \(fR = \tfrac12(2)R^2(a/R)\), so \(f = a\). Then \(a = 2\) m/s² and \(f = 2\) N. A third of the pull goes into spinning the disk.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · a ball that slides, then rolls</span>
+<p>A solid ball is sent along a level floor at 3.5 m/s without any spin, with \(\mu = 0.2\). While it slides, friction is \(\mu mg\), backward. It slows the centre: \(v = 3.5 - \mu g t\). Its moment spins the ball up: \(\mu mgR = \tfrac25mR^2\alpha\), so \(\omega R = \tfrac52\mu g t\).</p>
+<p>The two match when \(3.5 = \tfrac72\mu g t\), at \(t = 0.51\) s. By then \(v = 3.5 - 1.0 = 2.5\) m/s, five sevenths of the start, and it has gone \(\tfrac12(3.5 + 2.5)(0.51) = 1.53\) m. From there it rolls, and friction drops to zero. A rougher floor ends the skid sooner at the same 2.5 m/s.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · a sphere in feet</span>
 <p>A 10 lb solid sphere rolls down a 20° ramp. With \(k = 2/5\), \(a = (5/7)(32.2)\sin 20^\circ = 7.87\) ft/s². The weight cancels. Rolling needs \(f/N = (2/7)\tan 20^\circ = 0.104\), so any \(\mu_s\) above that keeps it rolling.</p>
 </div>
@@ -223,7 +236,7 @@
 <div class="box key"><span class="tag">Key</span>
 <p>Compare the friction rolling needs with \(\mu N\). Under the limit, it rolls. Over the limit, it slips.</p>
 </div>
-<p>In the Roll or slip lab, lower \(\mu\) until the hoop slips. The readout switches from the rolling formula to \(\mu N\), and \(a\) jumps up.</p>
+<p>In the Roll or slip lab, tip the ground by its yellow end. The white ribbon is how far the wheel has gone, and the teal one is how much of its rim has met the ground. They match while it rolls. Past the slope where the two friction curves cross, they part.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>Friction is Coulomb: one static limit, then a constant kinetic value. Rolling resistance is left out. The body and the incline are rigid, so they touch at a point. A real tyre flattens into a patch, and the road's push sits a little ahead of the centre, which slowly drains the roll.</p>
 </div>
@@ -280,7 +293,6 @@ M = r\,(m_1 - m_2)\,g + \left(m_1 + m_2 + \frac{I}{r^2}\right) a\,r .
 <div class="box key"><span class="tag">Key</span>
 <p>The counterweight cancels weight, not inertia. Cruising torque goes as \(m_1 - m_2\). Starting torque adds \((m_1 + m_2 + I/r^2)\,a\,r\), whatever the load.</p>
 </div>
-<p>In the Elevator lab, the three scenarios are the first three examples. Sweep the load and watch the cruising line cross zero at 450 kg. Play the run and watch the rope tensions change as the car speeds up and slows.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The rope is massless, inextensible and never slips. Real hoist ropes stretch, so the car bounces a little at each start. In a tall building the ropes weigh as much as a load and shift the balance as the car climbs; chains under the car cancel that. Real drives also limit the jerk, the rate of change of acceleration. Rail friction and motor losses are left out.</p>
 </div>
@@ -293,11 +305,12 @@ M = r\,(m_1 - m_2)\,g + \left(m_1 + m_2 + \frac{I}{r^2}\right) a\,r .
 <li>Hoop: \(mR^2\). Disk: \(\frac{1}{2}mR^2\). Solid sphere: \(\frac{2}{5}mR^2\).</li>
 <li>Plate, about its centre: \(I_G = \frac{1}{12}m(w^2+h^2)\).</li>
 <li>Parallel axis, from the mass centre: \(I = I_G + md^2\). Radius of gyration: \(I = mk^2\).</li>
-<li>Translation: \(\Sigma\vec F = m\vec a_G\) and \(\Sigma M_G = 0\).</li>
+<li>Translation: \(\Sigma\vec F = m\vec a_G\) and \(\Sigma M_G = 0\). A uniform crate on a braking bed slides at \(\mu g\) and tips at \(gb/h\).</li>
 <li>Fixed pin: \(\Sigma M_O = I_O\alpha\), then \(\Sigma\vec F = m\vec a_G\), with \(a_t = r\alpha\) and \(a_n = r\omega^2\).</li>
 <li>Horizontal bar, released from rest: the pin holds \(mg/4\). At the bottom of the swing: \(5mg/2\).</li>
 <li>Rolling without slip: \(a = g\sin\theta/(1+k_G^2/R^2)\).</li>
 <li>That roll needs \(f = mg\sin\theta\cdot k/(1+k)\), with \(k = k_G^2/R^2\). It slips when this \(f\) exceeds \(\mu N\).</li>
+<li>Sent sliding without spin at \(v_0\): it rolls at \(v_0/(1+k)\), after \(t = \dfrac{k}{1+k}\,\dfrac{v_0}{\mu g}\).</li>
 <li>Car, counterweight and sheave: \(M = r(m_1 - m_2)g + (m_1 + m_2 + I/r^2)\,a\,r\), with \(T_1 = m_1(g + a)\) and \(T_2 = m_2(g - a)\).</li>
 <li>\(g = 9.81\ \mathrm{m/s^2}\). A US problem uses \(g = 32.2\ \mathrm{ft/s^2}\).</li>
 </ul>

@@ -21,6 +21,7 @@ import {
   inertiaRodEnd,
   inertiaSphere,
 } from '@flux/subjects/mechanics/rotation.js';
+import { axisTo } from '../../scene/axis.js';
 import { choice, kase, mc, num, problem, range } from '../kit.js';
 
 const DEG = Math.PI / 180;
@@ -120,7 +121,7 @@ const ch17 = [
       setup(s, $) {
         s.mass = $.m;
         s.length = $.L;
-        s.offset = $.d;
+        axisTo(s, $.d);
       },
       // The lab's I is about its axis, which the setup puts at d.
       read: (c) => ({ center: c.center, end: c.I }),
@@ -181,7 +182,7 @@ const ch17 = [
       return { hoop, disk, sphere, which };
     },
     sim: {
-      scenario: 'spread',
+      scenario: 'hoop',
       setup(s, $) {
         s.mass = $.m;
         s.radius = $.R;
@@ -236,7 +237,7 @@ const ch17 = [
       I: plateInertiaIntegral($.mp, $.w, $.h, $.ax, 0) + diskAboutIntegral($.md, $.r, $.d, 0, $.ax, 0),
     }),
     sim: {
-      scenario: 'composite',
+      scenario: 'plate',
       setup(s, $) {
         s.plateM = $.mp;
         s.plateW = $.w;
@@ -244,7 +245,7 @@ const ch17 = [
         s.diskM = $.md;
         s.diskR = $.r;
         s.diskX = $.d;
-        s.axisX = $.ax;
+        axisTo(s, $.ax);
       },
       read: (c) => ({ I: c.I }),
     },
@@ -259,7 +260,7 @@ const ch17 = [
     title: 'Disk with a hole',
     exam: 'u6',
     ch: '17',
-    lab: null,
+    lab: 'inertia',
     src: 'Hibbeler §17.1',
     topics: ['composite'],
     // Structure: the mass given is the disk before the hole, or the part that remains.
@@ -284,13 +285,21 @@ const ch17 = [
       const row = diskWithHole({ mass: $.full, radius: $.R, holeRadius: $.r, holeOffset: $.d });
       return [
         ...($.given === 'after' ? [String.raw`The full disk: $m/(1-r^2/R^2)=${sig($.full)}\ \mathrm{kg}$.`] : []),
-        String.raw`The hole removes ${sig(row.removed)}\ \mathrm{kg}. Its moment about the disk centre is ${sig(row.hole)}\ \mathrm{kg\cdot m^2}.`,
+        String.raw`The hole removes $${sig(row.removed)}\ \mathrm{kg}$. Its moment about the disk centre is $${sig(row.hole)}\ \mathrm{kg\cdot m^2}$.`,
         String.raw`What remains: $I=${sig(row.I)}\ \mathrm{kg\cdot m^2}$.`,
       ];
     },
     second: ($) => ({
       I: diskHoleIntegral({ mass: $.full, radius: $.R, holeRadius: $.r, holeOffset: $.d }),
     }),
+    sim: {
+      scenario: 'hole',
+      setup(s, $) {
+        Object.assign(s, { mass: $.full, radius: $.R, holeR: $.r, holeX: $.d });
+        axisTo(s, 0);
+      },
+      read: (c) => ({ I: c.I }),
+    },
     cases: [
       kase('Hibbeler §17.1', { m: 12, R: 0.3, r: 0.1, d: 0.12, given: 'before' }, { I: 0.5141333333333332 }),
       kase('Hibbeler §17.1', { m: 12, R: 0.3, r: 0.1, d: 0.12, given: 'after' }, { I: 0.5784 }),
@@ -302,7 +311,7 @@ const ch17 = [
     title: 'Crate slides or tips',
     exam: 'u6',
     ch: '17',
-    lab: null,
+    lab: 'tip-slide',
     src: 'Hibbeler §17.3',
     topics: ['crate'],
     vars: {
@@ -347,6 +356,13 @@ const ch17 = [
         tip: row.Ptip,
         mode: row.first === 'slip' ? 'slide' : 'tip',
       };
+    },
+    sim: {
+      scenario: 'low',
+      setup(s, $) {
+        Object.assign(s, { m: $.m, b: $.b, h: $.h, hp: $.hp, mu: $.mu });
+      },
+      read: (c) => ({ slide: c.slide, tip: c.tip, mode: c.mode }),
     },
     cases: [
       kase('Hibbeler §17.3', { m: 40, b: 0.5, h: 0.5, mu: 0.25, where: 'top' }, { slide: 98.1, tip: 196.2, mode: 'slide' }),
