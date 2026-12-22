@@ -11,7 +11,6 @@ import { LAB_META } from '../src/data/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
-const LIMIT = { nozzle: 1e-5, devices: 1e-8 };
 const OUT_LABEL = '<b>What the course model leaves out.</b>';
 const NAMED = /tesla|rheem|bosch|stiebel|rinnai|navien|ecosmart/i;
 
@@ -36,7 +35,7 @@ for (const [i, id] of written.entries()) if (written.indexOf(id) !== i) fails.pu
 
 for (const id of Object.keys(LAB_META)) {
   const lab = await loadLab(id);
-  const limit = lab.gapLimit ?? LIMIT[id];
+  const limit = lab.gapLimit;
   if (!['plot2d', 'scene3d'].includes(lab.kind)) fails.push(`${id}: kind ${lab.kind}, want plot2d or scene3d`);
   // A scene lab keeps its second method off the page, in verify(). A flat lab puts it in c.gap.
   const gapOf = (s, c) => (lab.verify ? lab.verify(s, c) : c.gap);

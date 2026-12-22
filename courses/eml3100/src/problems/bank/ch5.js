@@ -21,9 +21,9 @@ const MPA = 1e6;
 const KJ = 1e3;
 /** One gallon per minute, in m³/s. */
 const GPM = M3_PER_GAL_US / 60;
-/** The inlet area the nozzle lab uses, m². */
+/** The duct's area, m². */
 const A_LAB = 0.01;
-/** Water-heater line pressure, the lab's assumption, Pa. */
+/** The water main's pressure at a heater, chosen, Pa. */
 const P_LINE = 400e3;
 
 const rel = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-12);
@@ -116,8 +116,9 @@ const ch5 = [
       return { v: 1 / rho, mdot: rho * A_LAB * $.V };
     },
     sim: {
-      scenario: 'subsonic',
+      scenario: 'shop',
       setup(s, $) {
+        s.A1 = A_LAB;
         s.T1 = $.T;
         s.p1 = $.p;
         s.V1 = $.V;
@@ -314,7 +315,7 @@ const ch5 = [
     // Second route: V₂² = V₁² − 2∫v dp along the isentrope, and T₂ from the exit enthalpy.
     second: airSecond,
     sim: {
-      scenario: 'subsonic',
+      scenario: 'shop',
       setup(s, $) {
         s.T1 = $.T1;
         s.p1 = $.p1;
@@ -439,7 +440,7 @@ const ch5 = [
     },
     second: airSecond,
     sim: {
-      scenario: 'diffuser',
+      scenario: 'intake',
       setup(s, $) {
         s.T1 = $.T1;
         s.p1 = $.p1;
@@ -588,7 +589,7 @@ const ch5 = [
       return { x2: (lo + hi) / 2, T2: toC(s2.T) };
     },
     sim: {
-      scenario: 'flash',
+      scenario: 'throttle',
       setup(s, $) {
         s.T1 = $.T1;
         s.p1 = $.p1;
@@ -605,7 +606,7 @@ const ch5 = [
     title: 'Mixing hot and cold water',
     exam: 'u3',
     ch: '5',
-    lab: 'devices',
+    lab: 'heater',
     src: cite('control-volume'),
     topics: ['control-volume', 'mixing'],
     variety: ['unknown'],
@@ -662,12 +663,12 @@ const ch5 = [
       scenario: 'mixer',
       setup(s, $) {
         s.mh = $.mh;
-        s.Th = $.Th;
+        s.Thi = $.Th;
         s.mc = $.mc;
-        s.Tc = $.Tc;
+        s.Tci = $.Tc;
         s.p = $.p;
       },
-      read: (c) => ({ T3: toC(c.T2) }),
+      read: (c) => ({ T3: toC(c.T3) }),
     },
     cases: [kase(cite('control-volume'), { mh: 1, tCh: 60, mc: 2, tCc: 15, p: 200 }, { m3: 3, T3: 29.99 })],
   }),
@@ -678,7 +679,7 @@ const ch5 = [
     title: 'Water-to-water heat exchanger',
     exam: 'u3',
     ch: '5',
-    lab: 'devices',
+    lab: 'heater',
     src: cite('control-volume'),
     topics: ['control-volume', 'heat-exchanger'],
     variety: ['unknown'],
@@ -733,19 +734,20 @@ const ch5 = [
     // Second route: each side as ṁ ∫ c_p dT; the cold outlet is found by bisection.
     second: ($) => {
       const cp = (T) => waterTP(T, $.p).cp;
-      const Q = $.mh * simpson(cp, $.Tho, $.Thi);
+      const Q = $.mh * simpson(cp, $.Tho, $.Thi, 40);
       let lo = $.Tci;
       let hi = $.Thi;
-      for (let i = 0; i < 100; i++) {
+      for (let i = 0; i < 50; i++) {
         const mid = (lo + hi) / 2;
-        if ($.mc * simpson(cp, $.Tci, mid) < Q) lo = mid;
+        if ($.mc * simpson(cp, $.Tci, mid, 40) < Q) lo = mid;
         else hi = mid;
       }
       return { Q: Q / KJ, Tco: toC((lo + hi) / 2) };
     },
     sim: {
-      scenario: 'exchanger',
+      scenario: 'radiator',
       setup(s, $) {
+        s.cold = 'water';
         s.mh = $.mh;
         s.Thi = $.Thi;
         s.Tho = $.Tho;
@@ -753,7 +755,7 @@ const ch5 = [
         s.Tci = $.Tci;
         s.p = $.p;
       },
-      read: (c) => ({ Q: c.Qx, Tco: toC(c.T2) }),
+      read: (c) => ({ Q: c.Q, Tco: toC(c.Tco) }),
     },
     cases: [kase(cite('control-volume'), { mh: 1, tChi: 90, tCho: 50, mc: 1.5, tCci: 15, p: 300 }, { Q: 167.6, Tco: 41.72 })],
   }),
@@ -817,7 +819,7 @@ const ch5 = [
       return { mdot, Q: Q / KJ, P: Q / $.eta / KJ };
     },
     sim: {
-      scenario: 'shower',
+      scenario: 'heater',
       setup(s, $) {
         s.gpm = $.gpm / GPM;
         s.Tin = $.Tin;

@@ -1,315 +1,254 @@
-import {
-  fromC, gas, mixP, tFromH, throttleByJouleThomson, toC, waterP, waterTP,
-} from '@flux/subjects/thermo';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, layout, note } from './diagram.js';
-import { defineLab } from './define.js';
-import { bindSlider, showField, slider } from './widgets.js';
-
 /**
- * Shows that every steady-flow device is the same balance, Σ ṁh in + Q̇ = Σ ṁh out + Ẇ, with a
- * different term switched on: a turbine turns enthalpy into work, a compressor does the reverse, a
- * throttle moves nothing but pressure (so h stays put, and steam cools slightly while an ideal gas
- * does not change at all), a mixing chamber averages enthalpy by mass flow, and a heat exchanger
- * hands enthalpy from one stream to the other. Two columns of stacked energy flows, in and out, are
- * always the same height. Second method, per device: h = u + Pv, ∫c_p dT by Simpson's rule, the
- * Joule–Thomson coefficient integrated along the isenthalp, or a bisection on the outlet T.
+ * Shows what a steady-flow device does to enthalpy. The ground is h over pressure and temperature. A valve
+ * passes no heat and no work, so the state walks along one level. A turbine takes the state downhill and
+ * the height it loses is the work per kilogram. A compressor carries it up. A feed pump raises
+ * the pressure nearly a thousand times and hardly climbs, because a liquid's v is so small.
+ *
+ * Every state is the library's: IAPWS-IF97 for water, Tillner-Roth and Baehr for R-134a, NASA's c_p for
+ * air. Kinetic and potential energy are left out, and no device loses heat. The path inside a turbine or a
+ * compressor is a choice, with even losses all the way. The balance fixes only its ends. The flows and the
+ * ends are chosen. verify() writes h as u + Pv for steam, integrates c_p for air and v dp for the pump, and
+ * walks the Joule–Thomson slope for dry steam in a valve.
  */
+import { fromC, gas, integrateVdp, isentropicT, throttleByJouleThomson, toC, waterP } from '@flux/subjects/thermo';
+import { AIR_FLOW, devicePath, isenthalp } from '@flux/subjects/thermo/open.js';
+import { R134A, WATER } from '@flux/subjects/thermo/fluids.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { Arrow, CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
+import { createGround } from '../scene/enthalpy.js';
+import { defineScene, term, total } from '../scene/lab.js';
+import { celsius, num, pressure } from '../scene/units.js';
 
+const { abs, max, min } = Math;
 const AIR = gas('air');
-const KW = 1e3;
-const rel = (a, b) => Math.abs(a - b) / Math.max(Math.abs(b), 1e-12);
-/** Air's enthalpy is measured from 0 °C so the bars start near zero. */
-const H_AIR_REF = AIR.h(273.15);
-const hAir = (T) => AIR.h(T) - H_AIR_REF;
-
-/** ∫ f dx by Simpson's rule. */
-function simpson(f, a, b, n = 200) {
-  const h = (b - a) / n;
-  let sum = f(a) + f(b);
-  for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h);
-  return (sum * h) / 3;
-}
-
-const SCENARIOS = [
-  { id: 'turbine', name: 'Steam turbine', device: 'turbine', m: 2, p1: 3e6, T1: fromC(400), p2: 10e3, x2: 0.9 },
-  { id: 'compressor', name: 'Air compressor', device: 'compressor', m: 1, T1: fromC(27), T2: fromC(247) },
-  { id: 'throttle', name: 'Throttling steam', device: 'throttle', fluid: 'steam', m: 1, p1: 2e6, T1: fromC(300), p2: 100e3 },
-  { id: 'throttle-air', name: 'Throttling air', device: 'throttle', fluid: 'air', m: 1, p1: 500e3, T1: fromC(27), p2: 100e3 },
-  { id: 'flash', name: 'Throttling hot liquid water', device: 'throttle', fluid: 'liquid', m: 1, p1: 1.5e6, T1: fromC(180), p2: 100e3 },
-  { id: 'mixer', name: 'Mixing hot and cold water', device: 'mixer', mh: 1, Th: fromC(60), mc: 2, Tc: fromC(15), p: 200e3 },
-  { id: 'exchanger', name: 'Heat exchanger', device: 'exchanger', mh: 1, Thi: fromC(90), Tho: fromC(50), mc: 1.5, Tci: fromC(15), p: 300e3 },
+const FL = { water: WATER, r134a: R134A, air: AIR_FLOW };
+const scenarios = [
+  { id: 'turbine', short: 'Turbine', name: 'A power-station turbine', device: 'turbine', fluid: 'water', m: 50, p1: 8e6, T1: fromC(500), p2: 10e3, x2: 0.9, T2: null },
+  { id: 'compressor', short: 'Compressor', name: 'A shop air compressor', device: 'compressor', fluid: 'air', m: 0.1, p1: 100e3, T1: fromC(20), p2: 800e3, x2: null, T2: fromC(300) },
+  { id: 'pump', short: 'Feed pump', name: 'The pump that feeds the boiler', device: 'pump', fluid: 'water', m: 50, p1: 10e3, T1: fromC(45), p2: 8e6, x2: null, T2: null },
+  { id: 'fridge', short: 'Fridge valve', name: "A refrigerator's expansion valve", device: 'valve', fluid: 'r134a', sat: true, m: 0.01, p1: null, T1: fromC(35), p2: 132.7e3, x2: null, T2: null },
+  { id: 'throttle', short: 'Steam valve', name: 'A valve that lowers steam pressure', device: 'valve', fluid: 'water', m: 0.5, p1: 2e6, T1: fromC(300), p2: 100e3, x2: null, T2: null },
+  { id: 'air', short: 'Air valve', name: 'Compressed air through a valve', device: 'valve', fluid: 'air', m: 0.1, p1: 800e3, T1: fromC(27), p2: 100e3, x2: null, T2: null },
 ];
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  const { name, ...rest } = sc;
-  for (const k of ['m', 'p1', 'T1', 'p2', 'x2', 'T2', 'mh', 'mc', 'Th', 'Tc', 'Thi', 'Tho', 'Tci', 'p', 'fluid']) delete state[k];
-  Object.assign(state, { scenarioId: sc.id, ...rest });
+const inletOf = (s) => {
+  const fl = FL[s.fluid];
+  if (!s.sat) return { ...fl.tp(s.T1, s.p1), T: s.T1, p: s.p1 };
+  const r = fl.sat(s.T1);
+  return { ...r.f, T: s.T1, p: r.p, x: 0 };
+};
+/** The least enthalpy a turbine can leave with, and the least a compressor can: no losses at all. */
+const ideal = (s, one) => (s.fluid === 'air' ? AIR.h(isentropicT(AIR, one.T, one.p, s.p2)) : waterP(s.p2, 's', one.s).h);
+function outletOf(s, one) {
+  const fl = FL[s.fluid];
+  if (s.device === 'valve') return { ...fl.ph(s.p2, one.h), p: s.p2 };
+  if (s.device === 'pump') return { ...fl.ph(s.p2, ideal(s, one)), p: s.p2 };
+  if (s.x2 != null) return { ...fl.mix(fl.tsat(s.p2), s.x2), p: s.p2 };
+  return { ...fl.tp(s.T2, s.p2), T: s.T2, p: s.p2 };
 }
-
-const seg = (label, value, kind) => ({ label, value, kind });
-
-function turbine(s) {
-  const one = waterTP(s.T1, s.p1);
-  const two = mixP(s.p2, s.x2);
-  const W = s.m * (one.h - two.h);
-  const alt = s.m * ((one.u + s.p1 * one.v) - (two.u + s.p2 * two.v));
-  return {
-    key: { name: 'shaft power', value: W, unit: 'kW' },
-    ins: [seg('steam in', s.m * one.h, 'stream')],
-    outs: [seg('steam out', s.m * two.h, 'stream'), seg('shaft work', W, 'work')],
-    W, Q: 0, T2: two.T, x2: s.x2, dh: two.h - one.h,
-    gap: rel(W, alt),
-    rows: [kv('$h_1 - h_2$', `${fig((one.h - two.h) / KW)} kJ/kg`), kv('$\\dot W = \\dot m(h_1-h_2)$', `${fig(W / KW)} kW`), kv('$h = u + Pv$ route', `${fig(alt / KW)} kW`)],
-  };
-}
-
-function compressor(s) {
-  const W = s.m * (AIR.h(s.T2) - AIR.h(s.T1));
-  const alt = s.m * simpson((T) => AIR.cp(T), s.T1, s.T2);
-  return {
-    key: { name: 'shaft power in', value: W, unit: 'kW' },
-    ins: [seg('air in', s.m * hAir(s.T1), 'stream'), seg('shaft work in', W, 'work')],
-    outs: [seg('air out', s.m * hAir(s.T2), 'stream')],
-    W: -W, Q: 0, T2: s.T2, x2: null, dh: AIR.h(s.T2) - AIR.h(s.T1),
-    gap: rel(W, alt),
-    rows: [kv('$h_2 - h_1$', `${fig((AIR.h(s.T2) - AIR.h(s.T1)) / KW)} kJ/kg`), kv('$\\dot W_{in} = \\dot m(h_2-h_1)$', `${fig(W / KW)} kW`), kv('$\\dot m\\int c_p\\,dT$, Simpson', `${fig(alt / KW)} kW`)],
-  };
-}
-
-function throttle(s) {
-  if (s.fluid === 'air') {
-    const h1 = AIR.h(s.T1);
-    const T2 = tFromH(AIR, h1);
-    return {
-      key: { name: 'temperature change', value: T2 - s.T1, unit: 'K' },
-      ins: [seg('air in', s.m * hAir(s.T1), 'stream')],
-      outs: [seg('air out', s.m * hAir(T2), 'stream')],
-      W: 0, Q: 0, T2, x2: null, dh: 0, dT: T2 - s.T1,
-      gap: Math.abs(T2 - s.T1) / s.T1,
-      rows: [kv('$h_2 = h_1$ gives $T_2$', `${fig(toC(T2))} °C`), kv('$\\Delta T$', `${fig(T2 - s.T1)} K`)],
-    };
+const kept = new Map();
+function pathOf(s, one, two) {
+  const key = [s.fluid, s.device, one.T, one.p, two.p, two.h].join();
+  if (!kept.has(key)) {
+    if (kept.size > 30) kept.clear();
+    const fl = FL[s.fluid];
+    kept.set(key, s.device === 'valve' ? isenthalp(fl, one.h, one.p, two.p) : devicePath(fl, one, two));
   }
-  const one = waterTP(s.T1, s.p1);
-  const two = waterP(s.p2, 'h', one.h);
-  const wet = two.x != null;
-  // Second method: a single-phase exit, by integrating the Joule–Thomson coefficient along the isenthalp; a flash, by rebuilding h from the mixture.
-  const gap = wet ? rel(mixP(s.p2, two.x).h, one.h) : rel(throttleByJouleThomson(s.T1, s.p1, s.p2), two.T);
+  return kept.get(key);
+}
+const range = (s) => ({ turbine: [4e3, 0.6 * s.p1], compressor: [1.3 * (s.p1 || 1), 1.8e6], pump: [1e5, 15e6], valve: s.fluid === 'r134a' ? [6e4, 0.98 * R134A.psat(s.T1)] : [s.fluid === 'air' ? 25e3 : 5e3, 0.98 * s.p1] }[s.device]);
+function keep(s) {
+  const [a, b] = range(s);
+  s.p2 = min(b, max(a, s.p2));
+  if (s.device !== 'turbine' && s.device !== 'compressor') return;
+  const one = inletOf(s);
+  aim(s, one, outletOf(s, one).h);
+}
+/** Put the exit at enthalpy h, no better than a device without losses. */
+function aim(s, one, h) {
+  const least = ideal(s, one);
+  const most = s.device === 'turbine' ? one.h - 0.02 * (one.h - least) : AIR.h(fromC(395));
+  const r = FL[s.fluid].ph(s.p2, min(most, max(least, h)));
+  const wet = r.x > 0 && r.x < 1;
+  Object.assign(s, { x2: wet ? r.x : null, T2: wet ? null : r.T });
+}
+const WATCH = 7;
+const time = clock({ end: () => WATCH, watch: WATCH });
+const ease = (f) => f * f * (3 - 2 * f);
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const N = 49;
+  const trace = createTrace(stage, 200);
+  const line = (color, width, opacity) => stage.add(fatLine([0, 0, 0, 0, 0, 0], { color, width, opacity }), true);
+  const arrow = stage.add(new Arrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, M.teal, undefined, undefined, 0.055), true);
+  const [first, last] = [stage.bead(0.11, M.white, false), stage.bead(0.15, M.yellow)];
+  for (const o of [first, last]) { o.renderOrder = 7; Object.assign(o.material, { depthTest: false, transparent: true }); }
   return {
-    key: wet ? { name: 'vapour fraction', value: two.x, unit: '' } : { name: 'temperature change', value: two.T - s.T1, unit: 'K' },
-    ins: [seg('water in', s.m * one.h, 'stream')],
-    outs: [seg('water out', s.m * two.h, 'stream')],
-    W: 0, Q: 0, T2: two.T, x2: wet ? two.x : null, dh: 0, dT: two.T - s.T1,
-    gap,
-    rows: [
-      kv('$h_2 = h_1$', `${fig(one.h / KW)} kJ/kg`),
-      kv('exit', wet ? `$x = ${fig(two.x)}$, ${fig(toC(two.T))} °C` : `${fig(toC(two.T))} °C`),
-      kv(wet ? '$h_f + x h_{fg}$' : '$\\int\\mu_{JT}\\,dp$ route, $T_2$', wet ? `${fig(mixP(s.p2, two.x).h / KW)} kJ/kg` : `${fig(toC(throttleByJouleThomson(s.T1, s.p1, s.p2)))} °C`),
-    ],
+    stage, trace, arrow, first, last, N, grounds: {}, level: line(M.white, 1.8, 0.7), grip: grip(last, 0.6),
+    tags: {
+      one: stage.tag('', { cls: 'part', rank: 7, given: true }),
+      two: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
+      work: stage.tag('', { cls: 'part', color: CSS.teal, rank: 8, answer: true }),
+      level: stage.tag('one level: h does not change', { cls: 'part', rank: 6, answer: true }),
+      now: stage.tag('', { cls: 'part', color: CSS.yellow, rank: 5, answer: true }),
+      hint: stage.tag('Drag the exit', { cls: 'hint', rank: 8 }),
+    },
+    offered: true,
   };
 }
+const power = (W) => (abs(W) < 999.5 ? `${num(W)} W` : abs(W) < 999.5e3 ? `${num(W / 1e3)} kW` : `${num(W / 1e6)} MW`);
+const perKg = (J) => `${num(abs(J) / 1e3)} kJ/kg`;
 
-function mixer(s) {
-  const h = (T) => waterTP(T, s.p).h;
-  const hh = h(s.Th);
-  const hc = h(s.Tc);
-  const m3 = s.mh + s.mc;
-  const h3 = (s.mh * hh + s.mc * hc) / m3;
-  const T3 = waterP(s.p, 'h', h3).T;
-  // Second method: solve Σ ṁ (h(T) − h_in) = 0 for T by bisection.
-  let lo = Math.min(s.Th, s.Tc);
-  let hi = Math.max(s.Th, s.Tc);
-  for (let i = 0; i < 200; i++) {
-    const mid = (lo + hi) / 2;
-    if (s.mh * (h(mid) - hh) + s.mc * (h(mid) - hc) < 0) lo = mid;
-    else hi = mid;
-  }
-  return {
-    key: { name: 'outlet temperature', value: toC(T3), unit: '°C' },
-    ins: [seg('hot in', s.mh * hh, 'stream'), seg('cold in', s.mc * hc, 'stream')],
-    outs: [seg('mixed out', m3 * h3, 'stream')],
-    W: 0, Q: 0, T2: T3, x2: null, dh: 0,
-    gap: rel(T3, (lo + hi) / 2),
-    rows: [kv('$\\dot m_3 = \\dot m_h + \\dot m_c$', `${fig(m3)} kg/s`), kv('$h_3 = \\dfrac{\\dot m_hh_h + \\dot m_ch_c}{\\dot m_3}$', `${fig(h3 / KW)} kJ/kg`), kv('$T_3$', `${fig(toC(T3))} °C`)],
-  };
-}
-
-function exchanger(s) {
-  const hOf = (T) => waterTP(T, s.p).h;
-  const cpOf = (T) => waterTP(T, s.p).cp;
-  const Q = s.mh * (hOf(s.Thi) - hOf(s.Tho));
-  const hCo = hOf(s.Tci) + Q / s.mc;
-  const Tco = waterP(s.p, 'h', hCo).T;
-  // Second method: each stream's enthalpy change as ∫ cp dT.
-  const QhNum = s.mh * simpson(cpOf, s.Tho, s.Thi);
-  const QcNum = s.mc * simpson(cpOf, s.Tci, Tco);
-  return {
-    key: { name: 'cold outlet', value: toC(Tco), unit: '°C' },
-    ins: [seg('hot in', s.mh * hOf(s.Thi), 'stream'), seg('cold in', s.mc * hOf(s.Tci), 'stream')],
-    outs: [seg('hot out', s.mh * hOf(s.Tho), 'stream'), seg('cold out', s.mc * hCo, 'stream')],
-    W: 0, Q: 0, T2: Tco, x2: null, dh: 0, Qx: Q,
-    gap: Math.max(rel(QhNum, Q), rel(QcNum, Q)),
-    rows: [kv('heat handed over, $\\dot Q = \\dot m_h\\Delta h_h$', `${fig(Q / KW)} kW`), kv('$\\dot m_c\\int c_p\\,dT$, cold side', `${fig(QcNum / KW)} kW`), kv('$T_{c,out}$', `${fig(toC(Tco))} °C`)],
-  };
-}
-
-const SOLVERS = { turbine, compressor, throttle, mixer, exchanger };
-
-/** Which sliders each device shows, and what they move. */
-const CONTROLS = [
-  { id: 'dv-m', key: 'm', label: 'mass flow ṁ (kg/s)', show: ['turbine', 'compressor', 'throttle'], lo: 0.1, hi: 10, step: 0.1 },
-  { id: 'dv-x2', key: 'x2', label: 'exit quality x₂', show: ['turbine'], lo: 0.7, hi: 1, step: 0.005 },
-  { id: 'dv-T1', key: 'T1', label: 'inlet temperature T₁ (°C)', show: ['compressor'], lo: -20, hi: 100, step: 1, c: true },
-  { id: 'dv-T2', key: 'T2', label: 'exit temperature T₂ (°C)', show: ['compressor'], lo: 40, hi: 400, step: 1, c: true },
-  { id: 'dv-p2', key: 'p2', label: 'exit pressure P₂ (kPa)', show: ['throttle'], lo: 20, hi: 400, step: 1, k: 1e3 },
-  { id: 'dv-mh', key: 'mh', label: 'hot flow ṁ_h (kg/s)', show: ['mixer', 'exchanger'], lo: 0.1, hi: 5, step: 0.05 },
-  { id: 'dv-mc', key: 'mc', label: 'cold flow ṁ_c (kg/s)', show: ['mixer', 'exchanger'], lo: 0.1, hi: 6, step: 0.05 },
-  { id: 'dv-Tho', key: 'Tho', label: 'hot outlet T (°C)', show: ['exchanger'], lo: 20, hi: 85, step: 1, c: true },
-];
-
-/** The slider's range for this state: the exit pressure of a throttle stays below its inlet. */
-function rangeOf(ctl, state) {
-  if (ctl.key === 'p2') return [20, Math.floor((state.p1 / 1e3) * 0.95)];
-  if (ctl.key === 'mc' && state.device === 'exchanger') {
-    // The cold stream cannot leave hotter than the hot stream enters.
-    return [0.35, 6];
-  }
-  return [ctl.lo, ctl.hi];
-}
-
-function sweepKey(state) {
-  return { turbine: 'x2', compressor: 'T2', throttle: 'p2', mixer: 'mc', exchanger: 'Tho' }[state.device];
-}
-
-export default defineLab({
-  id: 'devices',
-  exam: 'u3',
-  title: 'Steady-flow devices',
-  hint: 'Two columns, energy in and energy out, always the same height. Change a device and see which term moves.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('turbine', s);
-    return s;
+export default defineScene({
+  id: 'devices', exam: 'u3', title: 'Turbine, pump and valve', hint: 'Drag the yellow exit state.', gapLimit: 1e-6, scenarios,
+  scene: {
+    views: {
+      space: { label: '3D', dir: [0.62, 0.5, 0.8], at: [0, -0.3, 0], w: 6.1, h: 5.4 },
+      map: { label: 'Map', flat: true, dir: [0, 1, 0.001], at: [-0.35, 0, 0.35], w: 5.6, h: 4 },
+      drop: { label: 'P–h chart', flat: true, dir: [0, 0, 1], at: [-0.35, -0.1, 0], w: 5.6, h: 3.9 },
+    },
+    hand: {
+      parts: (h) => [{ grip: h.grip, axis: h.free && !h.above ? 'xy' : 'x' }],
+      down(s, h) {
+        h.offered = false;
+        s.t = WATCH;
+        Object.assign(s.run, { playing: false, stopAt: null, touched: true });
+      },
+      move(s, h, at) {
+        const g = h.ground;
+        const x = typeof at === 'object' ? at.x : at;
+        const { p: [a, b] } = g.limit;
+        const one = inletOf(s);
+        const two = outletOf(s, one);
+        s.p2 = a * (b / a) ** ((x + 4.4) / 8.8);
+        const [lo, hi] = range(s);
+        s.p2 = min(hi, max(lo, s.p2));
+        if (h.free) aim(s, one, typeof at === 'object' ? g.inv(at.y) : two.h);
+      },
+    },
   },
-  applyScenario: apply,
-  sweep(state) {
-    const key = sweepKey(state);
-    const ctl = CONTROLS.find((c) => c.key === key);
-    const [lo, hi] = rangeOf(ctl, state);
-    const k = ctl.k ?? 1;
-    return { key, lo: ctl.c ? fromC(lo) : lo * k, hi: ctl.c ? fromC(hi) : hi * k };
+  sliders: [
+    ['p2', 'Pressure at the exit (kPa)', (s) => { const [a, b] = range(s).map((p) => Math.log10(p)); return [Number(a.toFixed(3)), Number(b.toFixed(3)), 0.005]; }, CSS.yellow, 1e-3],
+    ['x2', 'Quality at the exit', [0.6, 1, 0.005], CSS.yellow],
+    ['T2', 'Temperature at the exit (°C)', [20, 395, 1], CSS.yellow],
+    ['T1', 'Temperature in (°C)', (s) => ({ water: s.device === 'pump' ? [10, 45, 1] : [220, 600, 1], r134a: [10, 60, 1], air: [0, 60, 1] }[s.fluid])],
+    ['p1', 'Pressure in (kPa)', (s) => (s.fluid === 'water' ? [500, 10000, 50] : [100, 1500, 10])],
+    ['m', 'Mass flow (kg/s)', (s) => (s.m > 5 ? [5, 200, 1] : [0.01, 5, 0.01])],
+  ],
+  hidden: (s, key) => (key === 'x2' ? s.device !== 'turbine' : key === 'T2' ? s.device !== 'compressor' : key === 'p1' ? s.sat || s.device === 'pump' || s.device === 'compressor' : key === 'm' ? s.fluid === 'r134a' : false),
+  get: (s, key) => (key === 'p2' ? Math.log10(s.p2) : key === 'T1' || key === 'T2' ? Number(toC(s[key] ?? s.T1).toFixed(2)) : key === 'p1' ? (s.p1 || 0) / 1e3 : key === 'x2' ? Number((s.x2 ?? 1).toFixed(4)) : s[key]),
+  set(s, key, value) {
+    s.t = WATCH;
+    s.run.playing = false;
+    if (key === 'p2') s.p2 = 10 ** value;
+    else if (key === 'T1') s.T1 = fromC(value);
+    else if (key === 'p1') s.p1 = value * 1e3;
+    else if (key === 'x2') Object.assign(s, { x2: min(value, 0.99999), T2: null });
+    else if (key === 'T2') s.T2 = fromC(value);
+    else s.m = value;
+    keep(s);
   },
-  controls() {
-    return `${CONTROLS.map((c) => slider(c.id, c.label, c.lo, c.lo, c.hi, c.step)).join('')}
-      <p class="tiny">Steady flow, kinetic and potential energy neglected. Enthalpy is measured from 0 °C for air and from liquid water at 0.01 °C for water. Work out of the fluid is positive.</p>`;
+  note: 'Drag the exit state. Drag the empty space to turn the view.',
+  ...time,
+  sweep(s) { const [lo, hi] = range(s); return { key: 'p2', lo, hi, log: true }; },
+  compute(s) {
+    const one = inletOf(s);
+    const two = outletOf(s, one);
+    const w = s.device === 'valve' ? 0 : one.h - two.h;
+    return { W: s.m * w, w, h1: one.h, h2: two.h, dh: two.h - one.h, T1: one.T, T2: two.T, p1: one.p, x2: two.x ?? null, v1: one.v };
   },
-  bind(api) {
-    for (const c of CONTROLS) {
-      bindSlider(c.id, (s, v) => { s[c.key] = c.c ? fromC(v) : v * (c.k ?? 1); }, api);
+  verify(s, c) {
+    const one = inletOf(s);
+    const two = outletOf(s, one);
+    const size = max(abs(c.w), 1e3);
+    if (s.device === 'pump') return abs(integrateVdp((p) => waterP(p, 's', one.s).v, one.p, s.p2, 100) + c.w) / size;
+    if (s.fluid === 'air') {
+      // ∫ c_p dT by Simpson's rule. Through a valve the temperature has to come back unchanged.
+      const n = 400;
+      const d = (c.T2 - c.T1) / n;
+      let sum = AIR.cp(c.T1) + AIR.cp(c.T2);
+      for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * AIR.cp(c.T1 + i * d);
+      return abs((sum * d) / 3 + c.w) / size;
     }
+    if (s.device === 'turbine') return abs(one.u + one.p * one.v - (two.u + two.p * two.v) - c.w) / size;
+    if (c.x2 !== null) { const { f, g } = FL[s.fluid].sat(c.T2); return abs(f.u + s.p2 * f.v + c.x2 * (g.u + s.p2 * g.v - f.u - s.p2 * f.v) - c.h1) / c.h1; }
+    // Starting close to the boiling line, the first steps of the slope need to be short.
+    return abs(throttleByJouleThomson(one.T, one.p, s.p2, 400) - c.T2) / c.T2;
   },
-  syncControls(state) {
-    for (const c of CONTROLS) {
-      const on = c.show.includes(state.device);
-      showField(c.id, on);
-      const el = document.getElementById(c.id);
-      if (!el || !on) continue;
-      const [lo, hi] = rangeOf(c, state);
-      el.min = String(lo);
-      el.max = String(hi);
-      el.step = String(c.step);
-      const raw = state[c.key];
-      const shown = c.c ? toC(raw) : raw / (c.k ?? 1);
-      if (document.activeElement !== el) el.value = String(Number(shown.toPrecision(5)));
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, tags } = h;
+    h.grounds[s.fluid] ||= createGround(stage, s.fluid);
+    for (const [id, g] of Object.entries(h.grounds)) if (id !== s.fluid) g.show(false);
+    if (h.ground !== h.grounds[s.fluid]) { h.ground = h.grounds[s.fluid]; h.ground.show(true); }
+    const g = h.ground;
+    const face = g.face(ctx);
+    h.above = face.above;
+    h.free = s.device === 'turbine' || s.device === 'compressor';
+    const one = inletOf(s);
+    const two = outletOf(s, one);
+    const path = pathOf(s, one, two);
+    const up = 0.03;
+    const at = (r) => { const q = g.at(r); return [q[0], q[1] + up, q[2]]; };
+    const points = path.map(at);
+    const f = ctx.blind ? 0 : ease(min(1, (s.t ?? WATCH) / WATCH));
+    const u = f * (points.length - 1);
+    h.trace.draw(points, u);
+    const i = min(points.length - 2, Math.floor(u));
+    const mix = (k) => path[i][k] + (u - i) * (path[i + 1][k] - path[i][k]);
+    const done = f > 0.995;
+    h.trace.dot.visible = !done;
+    const [A, B] = [at(one), at(two)];
+    h.first.position.set(...A);
+    h.last.position.set(...B);
+
+    // The level it came in at, and the height between that and the state now.
+    const here = points[i].map((v, k) => v + (u - i) * (points[i + 1][k] - v));
+    const flat = s.device === 'valve';
+    const w = one.h - mix('h');
+    updateFatLine(h.level, [...A, here[0], A[1], here[2]]);
+    h.level.visible = !flat && !face.above;
+    const fall = A[1] - here[1];
+    h.arrow.visible = !flat && !face.above && abs(fall) > 0.16;
+    if (h.arrow.visible) {
+      h.arrow.position.set(here[0], A[1], here[2]);
+      h.arrow.setDirection(new THREE.Vector3(0, -Math.sign(fall), 0));
+      h.arrow.setLength(abs(fall));
     }
+    stage.say(tags.work, `work ${w >= 0 ? 'out' : 'in'} ${perKg(w)}`);
+    const pumping = s.device === 'pump';
+    tags.work.position.set(here[0] + (here[0] < -2 ? 1.6 : -1.5), pumping ? here[1] + 0.95 : (A[1] + here[1]) / 2, here[2]);
+    stage.show(tags.work, !flat && !face.above && (h.arrow.visible || pumping));
+
+    stage.say(tags.one, `in: ${pressure(one.p)}, ${celsius(one.T)}`);
+    const right = A[0] > 1.6;
+    tags.one.position.set(A[0] + (right ? -0.9 : 0.2), A[1] + (face.above ? 0 : flat || A[1] < 2.2 ? 0.5 : 0.42), A[2] - (face.above ? 0.42 : 0));
+    stage.say(tags.two, `${pressure(two.p)}, ${celsius(two.T)}${two.x > 0 && two.x < 1 ? `, x = ${two.x.toFixed(2)}` : ''}`);
+    tags.two.position.set(B[0] + (B[0] < -1.5 ? 1.2 : B[0] > 2 ? -1 : 0), B[1] - (face.above ? 0 : 0.5), B[2] + (face.above ? 0.45 : 0));
+    stage.show(tags.level, flat && !face.end && done);
+    const mid = points[points.length >> 1];
+    tags.level.position.set(mid[0], mid[1] + (face.above ? 0 : 0.36), mid[2] - (face.above ? 0.36 : 0));
+    stage.say(tags.now, `${pressure(mix('p'))}, ${celsius(mix('T'))}`);
+    tags.now.position.set(here[0], here[1] + (face.above ? 0 : 0.45), here[2] - (face.above ? 0.4 : 0));
+    stage.show(tags.now, !done && f > 0.05);
+    tags.hint.position.set(B[0] + (B[0] < -2 ? 1.2 : 0), B[1] - (face.above ? 0 : 1.05), B[2] + (face.above ? 1 : 0));
+    stage.show(tags.hint, h.offered && !ctx.blind && done);
+    return [];
   },
-  compute(state) {
-    const r = SOLVERS[state.device](state);
-    const inTotal = r.ins.reduce((a, x) => a + x.value, 0);
-    const outTotal = r.outs.reduce((a, x) => a + x.value, 0);
-    return { device: state.device, fluid: state.fluid ?? null, ...r, inTotal, outTotal, balance: Math.abs(inTotal - outTotal) / Math.max(Math.abs(inTotal), 1) };
-  },
-  draw(canvas, state, c) {
-    const top = Math.max(c.inTotal, c.outTotal) / KW;
-    const lo = Math.min(0, ...[...c.ins, ...c.outs].map((x) => x.value / KW));
-    const P = layout(canvas, { lo: 0, hi: 3, log: false }, { lo: lo * 1.1, hi: top * 1.12, log: false }, { left: 56, right: 14, top: 26, bottom: 30 });
-    const { ctx, box, X, Y } = P;
-    ctx.save();
-    ctx.strokeStyle = C.axis;
-    ctx.beginPath();
-    ctx.moveTo(box.x0, box.y0);
-    ctx.lineTo(box.x0, box.y1);
-    ctx.stroke();
-    ctx.fillStyle = C.muted;
-    ctx.font = "italic 12px Inter, system-ui, sans-serif";
-    ctx.textAlign = 'left';
-    ctx.fillText('energy flow (kW)', box.x0 - 46, box.y0 - 8);
-    ctx.restore();
-    const colour = { stream: C.teal, work: C.yellow, heat: C.gold };
-    const column = (parts, x0, x1, title) => {
-      let acc = 0;
-      parts.forEach((p, i) => {
-        const a = acc;
-        acc += p.value / KW;
-        ctx.fillStyle = alpha(colour[p.kind], i % 2 ? 0.55 : 0.8);
-        const y0 = Y(Math.max(a, acc));
-        ctx.fillRect(X(x0), y0, X(x1) - X(x0), Math.abs(Y(a) - Y(acc)));
-        ctx.fillStyle = C.bg;
-        ctx.font = '11px Inter, system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        const mid = Y((a + acc) / 2);
-        if (Math.abs(Y(a) - Y(acc)) > 16) ctx.fillText(`${p.label}: ${fig(p.value / KW)}`, (X(x0) + X(x1)) / 2, mid);
-      });
-      ctx.fillStyle = C.text;
-      ctx.font = '12px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'top';
-      ctx.fillText(`${title} ${fig(acc)} kW`, (X(x0) + X(x1)) / 2, box.y1 + 6);
-    };
-    column(c.ins, 0.25, 1.25, 'in');
-    column(c.outs, 1.75, 2.75, 'out');
-    // A thin bridge across the tops: the two columns are the same height.
-    ctx.save();
-    ctx.strokeStyle = alpha(C.text, 0.5);
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(X(1.25), Y(c.inTotal / KW));
-    ctx.lineTo(X(1.75), Y(c.outTotal / KW));
-    ctx.stroke();
-    ctx.restore();
-    note(P, 'in = out', 1.5, Math.max(c.inTotal, c.outTotal) / KW, { align: 'center', dx: 0, dy: -8, color: C.muted });
-  },
-  law: () => [String.raw`\sum\dot m\,h_{in}+\dot Q=\sum\dot m\,h_{out}+\dot W`, String.raw`\textstyle\sum\dot m_{in}=\sum\dot m_{out}`],
-  liveRows: (state, c) => c.rows.join(''),
-  readout(state, c) {
-    const k = c.key;
-    const first = { name: k.name, value: `${fig(k.unit === 'kW' ? k.value / KW : k.value)} ${k.unit}`.trim() };
-    return cells([
-      [first.name, first.value],
-      ['energy in', `${fig(c.inTotal / KW)} kW`],
-      ['energy out', `${fig(c.outTotal / KW)} kW`],
-      ['balance', c.balance < 1e-9 ? 'closes' : `${fig(c.balance)}`],
-    ]);
-  },
-  coach(state, c) {
-    if (c.device === 'turbine') {
-      return { title: 'Work from enthalpy', body: String.raw`With no heat and little kinetic energy, $\dot W = \dot m(h_1 - h_2)$. The drier the exhaust, the higher $h_2$ and the less work: ${fig(c.W / KW)} kW here.` };
-    }
-    if (c.device === 'compressor') {
-      return { title: 'Work in, enthalpy up', body: String.raw`The compressor is the turbine run backward: $\dot W_{in} = \dot m(h_2 - h_1)$. For air the enthalpy rise is $\int c_p\,dT$, ${fig(c.dh / KW)} kJ/kg.` };
-    }
-    if (c.device === 'throttle') {
-      if (c.fluid === 'air') return { title: 'Nothing changes but the pressure', body: 'An ideal gas’s enthalpy depends on temperature only. With $h_2 = h_1$ the temperature does not move, however large the pressure drop.' };
-      if (c.x2 != null) return { title: 'The liquid flashes', body: String.raw`The pressure falls below the liquid's saturation pressure, so part of it boils. $h$ is unchanged, and the vapour fraction rises to $${fig(c.x2)}$.` };
-      return { title: 'Steam cools a little', body: String.raw`$h_2 = h_1$, but steam is not an ideal gas, so the temperature falls by $${fig(-c.dT)}$ K. The Joule–Thomson coefficient says by how much.` };
-    }
-    if (c.device === 'mixer') {
-      return { title: 'An average by mass flow', body: String.raw`The outlet enthalpy is the flow-weighted mean of the inlets, so the outlet temperature sits nearer the larger stream: $${fig(toC(c.T2))}$ °C.` };
-    }
-    return { title: 'Enthalpy changes hands', body: String.raw`No heat leaves the exchanger and no work enters it. What the hot stream gives up, $${fig(c.Qx / KW)}$ kW, the cold stream takes.` };
+  law: (s) => [String.raw`\dot Q-\dot W=\dot m\,(h_2-h_1)`, { turbine: String.raw`\dot Q=0:\quad \dot W=\dot m\,(h_1-h_2)`, compressor: String.raw`\dot Q=0:\quad \dot W_{\text{in}}=\dot m\,(h_2-h_1)`, pump: String.raw`w_{\text{in}}\approx v\,(P_2-P_1)`, valve: String.raw`\dot Q=\dot W=0:\quad h_2=h_1` }[s.device]],
+  liveRows: (s, c) => term('enthalpy in h₁', perKg(c.h1), CSS.gold) + term('enthalpy out h₂', perKg(c.h2), CSS.gold)
+    + term('temperature out', celsius(c.T2)) + (c.x2 === null ? '' : term('quality out', c.x2.toFixed(3)))
+    + (s.device === 'valve' ? total('work', 'none') : term(`work ${c.w >= 0 ? 'out' : 'in'} per kg`, perKg(c.w), CSS.teal) + total(`power ${c.w >= 0 ? 'out' : 'in'}`, power(abs(c.W)))),
+  coach(s, c) {
+    if (s.device === 'turbine') return { title: 'Height lost is work done', body: `Each kilogram leaves ${perKg(c.w)} lower than it came, and the shaft takes all of it. ${num(s.m)} kg every second makes ${power(c.W)}. On the way down the steam reaches the boiling cliff and some of it turns to water, so the exit lies part of the way down.` };
+    if (s.device === 'compressor') return { title: 'Work lifts the enthalpy', body: `For an ideal gas the ground is level along the pressure, so h and T climb together. The motor pays ${perKg(c.w)}, and the air leaves at ${celsius(c.T2)}. That is why a compressor has a cooler after it.` };
+    if (s.device === 'pump') return { title: 'Squeezing a liquid costs little', body: `The pressure rises ${num(s.p2 / c.p1)} times and the height hardly changes. Work in is about v times the rise in pressure, and a liquid's v is small: ${perKg(c.w)} here. Vapour has a far larger v, so a turbine gives back far more than its feed pump takes.` };
+    if (s.fluid === 'air') return { title: 'Level ground', body: 'A valve keeps h. For an ideal gas h depends on temperature alone, so keeping h keeps T. The pressure is gone and no work was done for it.' };
+    if (s.fluid === 'r134a') return { title: 'Cold from a valve', body: `Warm liquid goes in. At the low pressure it can only stay liquid if it is much colder, so ${num((c.x2 ?? 0) * 100, 2)}% of it boils and takes its heat from the rest. It leaves at ${celsius(c.T2)} with the same h, and nothing was pumped out.` };
+    return c.x2 !== null ? { title: 'Hot liquid flashes', body: `The level leads into the boiling cliff. ${num(c.x2 * 100, 2)}% of the water turns to steam, and the rest cools to the boiling temperature at the new pressure.` }
+      : { title: 'Along the level line', body: `No heat and no work, so h stays the same. Steam's level lines slope a little, so it cools from ${celsius(c.T1)} to ${celsius(c.T2)}. The pressure is spent and nothing is gained from it.` };
   },
 });

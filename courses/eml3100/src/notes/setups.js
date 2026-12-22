@@ -224,114 +224,174 @@ export const SETUPS = {
   u3: {
     s1: [
       {
-        tag: 'air in a duct',
+        tag: 'Method · Air in a duct',
         lab: 'nozzle',
-        scenario: 'subsonic',
-        read: (c) => ({ mdot: [c.mdot, 1.568] }),
+        scenario: 'shop',
+        setup(s) {
+          Object.assign(s, { T1: fromC(127), p1: 600e3, V1: 30, p2: 400e3, A1: 0.01 });
+        },
+        read: (c) => ({ mdot: [c.mdot, 1.567] }),
+      },
+      {
+        tag: 'Situation · How much air a nozzle uses',
+        lab: 'nozzle',
+        scenario: 'shop',
+        read: (c) => ({ mdot: [c.mdot, 0.01664] }),
       },
     ],
     s2: [
       {
-        tag: 'a steam turbine',
+        tag: 'Method · A steam turbine',
         lab: 'devices',
         scenario: 'turbine',
+        setup(s) {
+          Object.assign(s, { m: 2, p1: 3e6, T1: fromC(400) });
+        },
         read: (c) => ({ W: [c.W / KJ, 1774], T2: [toC(c.T2), 45.81] }),
       },
     ],
     s3: [
       {
-        tag: 'an air compressor',
+        tag: 'Situation · A power-station turbine',
+        lab: 'devices',
+        scenario: 'turbine',
+        read: (c) => ({ w: [c.w / KJ, 1054.7], W: [c.W / 1e6, 52.7] }),
+      },
+      {
+        tag: 'Situation · The pump that feeds the boiler',
+        lab: 'devices',
+        scenario: 'pump',
+        read: (c) => ({ w: [-c.w / KJ, 8.07], W: [-c.W / KJ, 403] }),
+      },
+      {
+        tag: 'Method · An air compressor',
         lab: 'devices',
         scenario: 'compressor',
+        setup(s) {
+          Object.assign(s, { m: 1, T1: fromC(27), T2: fromC(247), p2: 500e3 });
+        },
         read: (c) => ({ W: [-c.W / KJ, 223.6] }),
       },
       {
-        tag: 'a wetter exhaust',
+        tag: 'Situation · Where a shop compressor\'s electricity goes',
         lab: 'devices',
-        scenario: 'turbine',
-        setup(s) {
-          s.x2 = 0.8;
-        },
-        read: (c) => ({ W: [c.W / KJ, 2252] }),
+        scenario: 'compressor',
+        read: (c) => ({ w: [-c.w / KJ, 285.7], W: [-c.W / KJ, 28.57] }),
       },
     ],
     s4: [
       {
-        tag: 'a converging nozzle',
+        tag: 'Situation · A shop air nozzle',
         lab: 'nozzle',
-        scenario: 'subsonic',
+        scenario: 'shop',
+        read: (c) => ({ V2: [c.V2, 501.5], T2: [c.T2, 168], neckP: [c.neckP / KJ, 370.6], neckV: [c.neckV, 313.5], neck: [c.neck * 1e4, 0.1005] }),
+      },
+      {
+        tag: 'Method · A converging nozzle',
+        lab: 'nozzle',
+        scenario: 'shop',
+        setup(s) {
+          Object.assign(s, { T1: 400, p1: 600e3, V1: 30, p2: 400e3, A1: 0.01 });
+        },
         read: (c) => ({ V2: [c.V2, 298.1], T2: [toC(c.T2), 83.35], A2: [c.A2 * 1e4, 13.45], M2: [c.M2, 0.788] }),
       },
       {
-        tag: 'expanding to 100 kPa',
-        lab: 'nozzle',
-        scenario: 'supersonic',
-        read: (c) => ({ V2: [c.V2, 568.5], T2: [c.T2, 239.9], A2: [c.A2 * 1e4, 19.0], M2: [c.M2, 1.83] }),
-      },
-      {
-        tag: 'a diffuser',
-        lab: 'nozzle',
-        scenario: 'diffuser',
-        read: (c) => ({ V2: [c.V2, 151.1], T2: [c.T2, 319.7], A2: [c.A2 * 1e4, 141.1] }),
-      },
-      {
-        tag: 'steam through a nozzle',
+        tag: 'Method · Steam through a nozzle',
         lab: 'nozzle',
         scenario: 'steam',
         read: (c) => ({ V2: [c.V2, 773.4], dh: [-c.dh / KJ, 298.3], x2: [c.x2, 0.9895] }),
       },
+      {
+        tag: 'Situation · A jet engine\'s intake',
+        lab: 'nozzle',
+        scenario: 'intake',
+        read: (c) => ({ V2: [c.V2, 132.8], T2: [c.T2, 245.5], A2: [c.A2, 1.484], mdot: [c.mdot, 103.4] }),
+      },
     ],
     s5: [
       {
-        tag: 'throttling steam',
+        tag: 'Method · Throttling steam',
         lab: 'devices',
         scenario: 'throttle',
         read: (c) => ({ T2: [toC(c.T2), 274.9] }),
       },
       {
-        tag: 'hot liquid flashes',
+        tag: 'Method · Throttling air',
         lab: 'devices',
-        scenario: 'flash',
-        read: (c) => ({ x2: [c.x2, 0.1533], T2: [toC(c.T2), 99.61] }),
+        scenario: 'air',
+        read: (c) => ({ T2: [toC(c.T2), 27.0] }),
       },
       {
-        tag: 'throttling air',
+        tag: 'Situation · A refrigerator\'s expansion valve',
         lab: 'devices',
-        scenario: 'throttle-air',
-        read: (c) => ({ T2: [toC(c.T2), 27.0] }),
+        scenario: 'fridge',
+        read: (c) => ({ x2: [c.x2, 0.354], T2: [toC(c.T2), -20], h: [c.h1 / KJ, 100.9] }),
+      },
+      {
+        tag: 'Situation · Steam from a hot drain',
+        lab: 'devices',
+        scenario: 'throttle',
+        setup(s) {
+          Object.assign(s, { T1: fromC(180), p1: 1.5e6 });
+        },
+        read: (c) => ({ x2: [c.x2, 0.1533], T2: [toC(c.T2), 99.61] }),
       },
     ],
     s6: [
       {
-        tag: 'hot and cold water',
-        lab: 'devices',
+        tag: 'Method · Hot and cold water',
+        lab: 'heater',
         scenario: 'mixer',
-        read: (c) => ({ T2: [toC(c.T2), 29.99] }),
+        setup(s) {
+          Object.assign(s, { mh: 1, mc: 2 });
+        },
+        read: (c) => ({ T3: [toC(c.T3), 29.99] }),
       },
       {
-        tag: 'a heat exchanger',
-        lab: 'devices',
-        scenario: 'exchanger',
-        read: (c) => ({ Q: [c.Qx / KJ, 167.6], T2: [toC(c.T2), 41.72] }),
+        tag: 'Situation · Setting a shower tap',
+        lab: 'heater',
+        scenario: 'mixer',
+        setup(s) {
+          Object.assign(s, { mh: 0.0818, mc: 0.0782 });
+        },
+        read: (c) => ({ T3: [toC(c.T3), 38.0], m: [c.m3, 0.16] }),
+      },
+      {
+        tag: 'Situation · A car radiator',
+        lab: 'heater',
+        scenario: 'radiator',
+        read: (c) => ({ Q: [c.Q / KJ, 50.4], Tco: [toC(c.Tco), 56.3], most: [c.most / KJ, 104.7] }),
+      },
+      {
+        tag: 'Situation · A power station\'s condenser',
+        lab: 'heater',
+        scenario: 'condenser',
+        read: (c) => ({ Q: [c.Q / 1e6, 107.6], Tco: [toC(c.Tco), 25.3] }),
       },
     ],
     s7: [
       {
-        tag: 'one shower',
+        tag: 'Situation · One shower',
         lab: 'heater',
-        scenario: 'shower',
+        scenario: 'heater',
+        setup(s) {
+          s.Tin = fromC(15);
+        },
         read: (c) => ({ Q: [c.Q / KJ, 22.33], P: [c.elec / KJ, 22.79], maxGpm: [c.maxGpm, 2.96] }),
       },
       {
-        tag: 'a shower in winter',
+        tag: 'Situation · The same shower in winter',
         lab: 'heater',
-        scenario: 'winter',
+        scenario: 'heater',
         read: (c) => ({ P: [c.elec / KJ, 29.56], Tout: [toC(c.Tout), 45.1], maxGpm: [c.maxGpm, 2.28] }),
       },
       {
-        tag: 'two showers',
+        tag: 'Situation · Two showers at once',
         lab: 'heater',
-        scenario: 'two',
+        scenario: 'heater',
+        setup(s) {
+          Object.assign(s, { Tin: fromC(15), gpm: 5, rated: 36e3 });
+        },
         read: (c) => ({ P: [c.elec / KJ, 45.58], Tout: [toC(c.Tout), 41.8], maxGpm: [c.maxGpm, 3.95] }),
       },
     ],

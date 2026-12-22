@@ -21,3 +21,13 @@ What each rebuilt unit replaced. The design is
 | `unit-2/kettle.js` | Boiling on a coil. A kettle is now one case of `balance`, and its cited coil figures are only here |
 | `unit-2/u2-first-law.html`, `unit-2/u2-setups.js` | The notes with the old worked examples, and their lab setups |
 | `unit-2/u2-predictions.js` | The predictions for the three old labs |
+
+## Unit 3
+
+| File | What it was |
+|---|---|
+| `unit-3/nozzle.js` | The area an air or steam nozzle needs, as a curve against pressure |
+| `unit-3/devices.js` | Turbine, compressor, valves, mixer and heat exchanger as two bars of energy. The mixer and the exchanger are now cases of `heater`, beside a radiator and a condenser |
+| `unit-3/heater.js` | The tankless water heater alone, as power against flow. It is now one case of the heat exchanger lab |
+| `unit-3/u3-control-volumes.html`, `unit-3/u3-setups.js` | The notes with the old worked examples, and their lab setups |
+| `unit-3/u3-predictions.js` | The predictions for the three old labs |
