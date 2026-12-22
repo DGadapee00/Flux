@@ -1,16 +1,17 @@
 /**
- * Opens the hub in headless Chrome at 380px, 720px and 1280px.
- * Fails if the page scrolls sideways, if a subject card or a course link is missing or points at
- * the wrong place, if a card moves at rest or under reduced motion, if a card's animation does not
- * finish when hovered, if the Progress backup did not mount, or if following a course link or a
- * card does not land on that course's app.
+ * Opens the hub in headless Chrome at 380px, 860px and 1280px.
+ * Fails if the page scrolls sideways or past one screen, if a course link is missing or points at the
+ * wrong place, if a subject does not bring up its own picture by pointer, tap or keyboard, if the
+ * Progress backup did not mount, if a new visitor sees a Continue line, or if a course link, a
+ * picture's lab link or the Continue link does not land where it says.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
-import { builtCourses, latestBuilt, visibleTracks } from '../src/tracks.js';
+import { PLATES, plateHref } from '../src/plates.js';
+import { builtCourses, visibleTracks } from '../src/tracks.js';
 
 const siteRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const chromeBin = process.env.CHROME || 'google-chrome';
@@ -159,19 +160,22 @@ async function readHub(page) {
     page,
     `(() => {
       const tracks = [...document.querySelectorAll('[data-track]')];
-      const grid = document.querySelector('#tracks');
-      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+      const plate = document.querySelector('#plate').getBoundingClientRect();
+      const shown = (el) => el.getClientRects().length > 0;
       return {
         scroll: document.documentElement.scrollWidth,
         client: document.documentElement.clientWidth,
-        cols,
+        height: document.documentElement.scrollHeight,
         ids: tracks.map((el) => el.dataset.track),
-        opens: tracks.map((el) => el.querySelector('.track-open')?.href ?? null),
+        on: tracks.filter((el) => el.classList.contains('on')).map((el) => el.dataset.track),
         built: [...document.querySelectorAll('a.course-link')].map((a) => ({ id: a.dataset.course, href: a.href })),
+        listed: [...document.querySelectorAll('a.course-link')].filter(shown).length,
         unbuilt: [...document.querySelectorAll('.unbuilt')].map((el) => el.textContent),
-        motions: tracks.map((el) => el.dataset.motion),
-        staged: tracks.filter((el) => el.querySelector('.stage')).map((el) => el.dataset.track),
-        firstCardTop: tracks[0] ? tracks[0].getBoundingClientRect().top : -1,
+        plate: { left: plate.left, top: plate.top, width: plate.width, height: plate.height },
+        picture: [...document.querySelectorAll('#plate img.on')].map((img) => ({ src: img.getAttribute('src'), ready: img.complete && img.naturalWidth > 0 })),
+        caption: document.querySelector('#plate-caption').textContent,
+        opens: document.querySelector('#plate-open').href,
+        resume: document.querySelector('#continue').hidden ? null : document.querySelector('#continue').href,
         backup: document.querySelectorAll('#backup button').length,
       };
     })()`,
@@ -179,7 +183,7 @@ async function readHub(page) {
 }
 
 /**
- * Card hrefs are absolute in the DOM. A relative href is the platform copy on this hub.
+ * Hrefs are absolute in the DOM. A relative href is the platform copy on this hub.
  * @param {string} href
  * @param {string} base
  */
@@ -187,30 +191,22 @@ function resolvedHref(href, base) {
   return new URL(href, base).href;
 }
 
-function assertHub(width, metrics, hub) {
-  const expectedCols = width >= 1040 ? 3 : width >= 720 ? 2 : 1;
+/** On a phone or a narrow window the picture is on top and one subject is open. */
+const NARROW = 860;
+
+function assertHub(width, height, metrics, hub) {
   if (metrics.scroll > metrics.client + 1) {
     throw new Error(`${width}px scrolls sideways (${metrics.scroll} > ${metrics.client})`);
   }
-  if (metrics.firstCardTop < 0 || metrics.firstCardTop > (width === 380 ? 780 : 900)) {
-    throw new Error(`${width}px: the first subject card is not on the first screen`);
-  }
+  if (metrics.height > height + 1) throw new Error(`${width}×${height}: the page is ${metrics.height}px tall, not one screen`);
   if (metrics.backup < 2) throw new Error(`${width}px: the Progress backup did not mount`);
-  if (metrics.cols !== expectedCols) {
-    throw new Error(`${width}px has ${metrics.cols} columns, expected ${expectedCols}`);
-  }
-  const shown = visibleTracks();
-  const ids = shown.map((track) => track.id);
+  const ids = visibleTracks().map((track) => track.id);
   if (JSON.stringify(metrics.ids) !== JSON.stringify(ids)) {
     throw new Error(`tracks are ${metrics.ids.join(', ')}`);
   }
-  shown.forEach((track, i) => {
-    const latest = latestBuilt(track);
-    const expected = latest ? resolvedHref(latest.href, hub) : null;
-    if (metrics.opens[i] !== expected) {
-      throw new Error(`${track.id} opens ${metrics.opens[i]}, expected ${expected}`);
-    }
-  });
+  if (width <= NARROW ? metrics.plate.top !== 0 || metrics.plate.left !== 0 : metrics.plate.left < width / 2 || metrics.plate.height !== height) {
+    throw new Error(`${width}px: the picture is at ${JSON.stringify(metrics.plate)}`);
+  }
   for (const course of builtCourses()) {
     const row = metrics.built.find((item) => item.id === course.id);
     const expected = resolvedHref(course.href, hub);
@@ -218,30 +214,35 @@ function assertHub(width, metrics, hub) {
       throw new Error(`${course.id} link is ${row ? row.href : 'missing'}, expected ${expected}`);
     }
   }
+  if (width > NARROW && metrics.listed !== builtCourses().length) throw new Error(`${width}px shows ${metrics.listed} courses`);
   if (metrics.unbuilt.some((text) => !text.includes('not built yet'))) {
     throw new Error('an unbuilt course is missing its label');
   }
 }
 
-/**
- * @param {Cdp} page
- * @param {string} id
- */
-async function hoverTrack(page, id) {
-  await evalJson(page, `document.querySelector('[data-track="${id}"]').scrollIntoView({ block: 'center' })`);
-  await delay(120);
-  await evalJson(
-    page,
-    `document.querySelector('[data-track="${id}"]').dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }))`,
-  );
-  const deadline = Date.now() + 3000;
-  let motion = '';
-  while (Date.now() < deadline) {
-    motion = await evalJson(page, `document.querySelector('[data-track="${id}"]').dataset.motion`);
-    if (motion === 'held') return;
+/** The page shows this subject: its row, its picture, its caption and its link. */
+async function assertSubject(page, track, hub) {
+  const plate = PLATES[track.id];
+  const deadline = Date.now() + 5000;
+  let m;
+  do {
+    m = await readHub(page);
+    if (m.on.join() === track.id && m.picture.length === 1 && m.picture[0].ready) break;
     await delay(50);
-  }
-  throw new Error(`${id} did not finish, motion=${motion}`);
+  } while (Date.now() < deadline);
+  const want = { on: track.id, src: plate.src, caption: plate.caption, opens: resolvedHref(plateHref(plate), hub) };
+  const got = { on: m.on.join(), src: m.picture[0]?.ready ? m.picture[0].src : null, caption: m.caption, opens: m.opens };
+  if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${track.id} shows ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+  return m;
+}
+
+/** Moves a real pointer onto a subject's name, or taps it. */
+async function point(page, id, press) {
+  const at = await evalJson(page, `(() => { const r = document.querySelector('[data-track="${id}"] button').getBoundingClientRect(); return { x: r.left + 40, y: r.top + r.height / 2 }; })()`);
+  await page.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...at });
+  if (!press) return;
+  await page.send('Input.dispatchMouseEvent', { type: 'mousePressed', button: 'left', clickCount: 1, ...at });
+  await page.send('Input.dispatchMouseEvent', { type: 'mouseReleased', button: 'left', clickCount: 1, ...at });
 }
 
 async function main() {
@@ -280,106 +281,71 @@ async function main() {
     await page.open();
     await page.send('Page.enable');
     await page.send('Runtime.enable');
-    // Headless Chrome reports pointer: none, so a card would play on scroll.
-    // The hover check needs a fine pointer. prefers-reduced-motion stays real.
-    await page.send('Page.addScriptToEvaluateOnNewDocument', {
-      source: `(() => {
-        const orig = window.matchMedia.bind(window);
-        window.matchMedia = (query) => {
-          if (query === '(hover: hover) and (pointer: fine)') {
-            return {
-              matches: true,
-              media: query,
-              onchange: null,
-              addListener() {},
-              removeListener() {},
-              addEventListener() {},
-              removeEventListener() {},
-              dispatchEvent() { return false; },
-            };
-          }
-          return orig(query);
-        };
-      })();`,
-    });
-
     fs.mkdirSync(outDir, { recursive: true });
     const hub = 'http://127.0.0.1:5173/';
 
-    for (const width of [380, 720, 1280]) {
-      await page.send('Emulation.setDeviceMetricsOverride', {
-        width,
-        height: width === 380 ? 780 : 900,
-        deviceScaleFactor: 1,
-        mobile: width < 700,
-      });
-      await page.send('Emulation.setEmulatedMedia', { features: [] });
+    for (const [width, height] of [[380, 844], [860, 900], [1280, 800]]) {
+      await page.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 700 });
       await navigate(page, hub);
       await evalJson(page, 'document.fonts ? document.fonts.ready : null');
       await delay(250);
       const metrics = await readHub(page);
-      assertHub(width, metrics, hub);
-      if (metrics.motions.some((motion) => motion !== 'still')) {
-        throw new Error(`${width}px rest frame is moving (${metrics.motions.join(', ')})`);
+      if (metrics.resume) throw new Error('a new visitor sees a Continue line');
+      assertHub(width, height, metrics, hub);
+      const shot = await page.send('Page.captureScreenshot', { format: 'png' });
+      fs.writeFileSync(path.join(outDir, `hub-${width}.png`), Buffer.from(shot.data, 'base64'));
+      for (const track of [...visibleTracks()].reverse()) {
+        await point(page, track.id, width <= NARROW);
+        const m = await assertSubject(page, track, hub);
+        assertHub(width, height, m, hub);
+        if (width <= NARROW && m.listed !== track.courses.filter((c) => c.href).length) throw new Error(`${width}px: ${track.id} lists ${m.listed} courses`);
       }
-      if (width === 380 || width === 1280) {
-        const shot = await page.send('Page.captureScreenshot', { format: 'png' });
-        fs.writeFileSync(path.join(outDir, `hub-${width}.png`), Buffer.from(shot.data, 'base64'));
-        // A hovered card plays its animation through to the held frame.
-        for (const track of visibleTracks()) {
-          if (!metrics.staged.includes(track.id)) continue;
-          await hoverTrack(page, track.id);
-        }
-      }
-      console.log(`${width}px: ${metrics.ids.length} subjects, ${metrics.built.length} courses, ${metrics.cols} column${metrics.cols === 1 ? '' : 's'}`);
+      console.log(`${width}×${height}: ${metrics.ids.length} subjects, ${metrics.built.length} courses, every subject brings up its picture`);
     }
 
-    await page.send('Emulation.setDeviceMetricsOverride', {
-      width: 380,
-      height: 780,
-      deviceScaleFactor: 1,
-      mobile: true,
-    });
-    await page.send('Emulation.setEmulatedMedia', {
-      features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
-    });
+    // By keyboard: Tab from the top reaches a subject and changes the picture.
     await navigate(page, hub);
-    for (const track of visibleTracks()) {
-      if (!(await evalJson(page, `!!document.querySelector('[data-track="${track.id}"] .stage')`))) continue;
-      await evalJson(
-        page,
-        `document.querySelector('[data-track="${track.id}"]').scrollIntoView({ block: 'center' })`,
-      );
-      await delay(80);
-      await evalJson(
-        page,
-        `document.querySelector('[data-track="${track.id}"]').dispatchEvent(new PointerEvent('pointerenter', { bubbles: true }))`,
-      );
+    const keys = { key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 };
+    for (let i = 0; i < 40; i += 1) {
+      await page.send('Input.dispatchKeyEvent', { type: 'keyDown', ...keys });
+      await page.send('Input.dispatchKeyEvent', { type: 'keyUp', ...keys });
+      if (await evalJson(page, `document.activeElement.closest('[data-track]')?.dataset.track === 'thermal'`)) break;
     }
-    await delay(400);
-    const reduced = await readHub(page);
-    for (const motion of reduced.motions) {
-      if (motion !== 'still') throw new Error(`reduced motion played a card (${reduced.motions.join(', ')})`);
-    }
-    console.log('380px reduced motion stays on the still frame');
-    await page.send('Emulation.setEmulatedMedia', { features: [] });
+    await assertSubject(page, visibleTracks().find((track) => track.id === 'thermal'), hub);
+    console.log('the keyboard changes the picture');
 
-    await navigate(page, hub);
     for (const course of builtCourses()) {
       const prefix = resolvedHref(course.href, hub).replace(/\/$/, '');
+      await navigate(page, hub);
       await evalJson(page, `document.querySelector('a.course-link[data-course="${course.id}"]').click()`);
       const landed = await waitForPrefix(page, prefix);
       console.log(`${course.id} → ${landed}`);
-      await navigate(page, hub);
     }
     for (const track of visibleTracks()) {
-      const latest = latestBuilt(track);
-      const prefix = resolvedHref(latest.href, hub).replace(/\/$/, '');
-      await evalJson(page, `document.querySelector('a.track-open[data-track-open="${track.id}"]').click()`);
-      const landed = await waitForPrefix(page, prefix);
-      console.log(`${track.id} card → ${landed}`);
       await navigate(page, hub);
+      await point(page, track.id, false);
+      await assertSubject(page, track, hub);
+      await evalJson(page, `document.querySelector('#plate-open').click()`);
+      const landed = await waitForPrefix(page, resolvedHref(plateHref(PLATES[track.id]), hub));
+      console.log(`${track.id} picture → ${landed}`);
     }
+
+    // A returning visitor: the newest saved problem names the course and is one click away.
+    await navigate(page, hub);
+    await evalJson(page, `(() => {
+      const save = (id, items) => localStorage.setItem('flux.' + id + '.problems.v1', JSON.stringify({ v: 1, items }));
+      save('eml3100', { 'u2.4.series': { box: 1, seen: 1, right: 1, last: 5000, lastSeed: 6 } });
+      save('statics', { 'r4.cable-design': { box: 1, seen: 1, right: 0, last: 4000, lastSeed: 2 } });
+    })()`);
+    await navigate(page, hub);
+    const back = await assertSubject(page, visibleTracks().find((track) => track.id === 'thermal'), hub);
+    assertHub(1280, 800, back, hub);
+    if (back.resume !== `${hub}eml3100/#/?p=u2.4.series&s=6`) throw new Error(`Continue goes to ${back.resume}`);
+    await evalJson(page, `document.querySelector('#continue').click()`);
+    await waitForPrefix(page, `${hub}eml3100/#/eml3100/u2/`);
+    const landed = await evalJson(page, 'location.href');
+    if (!landed.endsWith('?p=u2.4.series&s=6')) throw new Error(`Continue landed on ${landed}`);
+    console.log(`Continue → ${landed}`);
     console.log('smoke ok');
   } finally {
     chrome.kill('SIGKILL');

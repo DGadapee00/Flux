@@ -1,0 +1,335 @@
+/*
+ * The hub: near-black or paper ground, condensed display type, a serif for reading, mono for meta.
+ * Light and dark follow the system; data-theme on <html> overrides it.
+ */
+:root {
+  --bg: #0b0c0e;
+  --panel: #131418;
+  --line: #2a2c31;
+  --fg: #ece6e2;
+  --muted: #aaa39e;
+  --dim: #8f8983;
+  --focus: #ece6e2;
+  --accent: #58c4dd;
+  --stage: #0b0c0e;
+  --display: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  /*
+   * The type scale: six sizes, each with one job. Sans (--display) for headings, names and
+   * controls; serif (--body) for reading text; mono for numbers, metadata and small capitals.
+   */
+  --fs-hero: clamp(30px, 5vw, 40px); /* the wordmark */
+  --fs-title: clamp(24px, 3.4vw, 28px); /* a section's title */
+  --fs-sub: 20px; /* every subheading */
+  --fs-body: 16px; /* reading text, and names in lists */
+  --fs-ui: 14px; /* buttons, captions */
+  --fs-meta: 12px; /* numbers, metadata, small-capital labels */
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6f5f2;
+    --panel: #ffffff;
+    --line: #dcd8d2;
+    --fg: #1d1c1a;
+    --muted: #5d5853;
+    --dim: #6f6963;
+    --focus: #1d1c1a;
+      --accent: #1a7590;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f5f2;
+  --panel: #ffffff;
+  --line: #dcd8d2;
+  --fg: #1d1c1a;
+  --muted: #5d5853;
+  --dim: #6f6963;
+  --focus: #1d1c1a;
+  --accent: #1a7590;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--body);
+  font-size: var(--fs-body);
+  line-height: 1.55;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--dim);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-block: 20px 40px;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* ---------- Header ---------- */
+
+.brand {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.mark {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  margin-top: 2px;
+}
+
+.brand-text {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: var(--fs-hero);
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.lede {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--muted);
+}
+
+/* ---------- Courses and progress ---------- */
+
+.section {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  scroll-margin-top: 12px;
+}
+
+.section h2 {
+  margin: 0 0 6px;
+  font-family: var(--display);
+  font-size: var(--fs-title);
+  font-weight: 700;
+}
+
+.section > p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+#tracks {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  #tracks {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 1040px) {
+  #tracks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-family: var(--display);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--accent);
+}
+
+/* Progress sits under Courses: a subheading, not a second page title. */
+.backup h2 {
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+
+.track-open {
+  color: inherit;
+  text-decoration: none;
+}
+
+.track-open::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.track-open:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The card animations are drawn for a dark ground, so the stage stays dark in both themes. */
+.stage {
+  width: 100%;
+  aspect-ratio: 320 / 168;
+  background: var(--stage);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stage svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.courses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.courses li {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+  font-size: var(--fs-body);
+}
+
+.course-link {
+  position: relative;
+  z-index: 1;
+  color: var(--fg);
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.course-link:hover,
+.course-link:focus-visible {
+  color: var(--accent);
+}
+
+.course-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.courses .term {
+  align-self: center;
+  color: var(--muted);
+  font: var(--fs-meta)/1.4 var(--mono);
+}
+
+.unbuilt {
+  color: var(--dim);
+}
+
+.soon {
+  color: var(--dim);
+  font-size: var(--fs-meta);
+}
+
+.backup .flux-files button {
+  font: 600 var(--fs-ui) var(--display);
+  color: var(--fg);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 44px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.backup .flux-files { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.backup .flux-files-msg {
+  font-family: var(--display);
+  color: var(--muted);
+}
+
+footer {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--dim);
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  .stage * {
+    animation: none !important;
+  }
+}

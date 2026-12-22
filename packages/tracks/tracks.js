@@ -5,7 +5,7 @@
  * Statics is EGN 3311 and MAC 2313 was Spring 2026 (DECISIONS.md, D5).
  * Codes for courses that are not built yet are the Florida common numbers from the plan.
  * EGN 3321, EGN 3331 and EML 3100 are the codes on the owner's course packs (docs/history/PLAN-2026-10-18.md, Phase 8).
- * A track with no built course is not a hub card. It stays in this list, and the card
+ * A track with no built course is not on the hub. It stays in this list, and the subject
  * appears when one of its courses has an href. Course headers read the same list.
  */
 export const TRACKS = [
@@ -100,18 +100,6 @@ export const TRACKS = [
 ];
 
 /**
- * The last built course in degree order. The card opens this one. Null when none is built.
- * @param {{ courses: { href: string|null }[] }} track
- */
-export function latestBuilt(track) {
-  let found = null;
-  for (const course of track.courses) {
-    if (course.href) found = course;
-  }
-  return found;
-}
-
-/**
  * @param {{ courses: { href: string|null }[] }[]} [tracks]
  */
 export function builtCourses(tracks = TRACKS) {
@@ -119,7 +107,7 @@ export function builtCourses(tracks = TRACKS) {
 }
 
 /**
- * Hub cards. A track with nothing built yet is left off the page.
+ * Hub subjects. A track with nothing built yet is left off the page.
  * @param {typeof TRACKS} [tracks]
  */
 export function visibleTracks(tracks = TRACKS) {

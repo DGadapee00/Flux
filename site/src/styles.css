@@ -1,56 +1,46 @@
 /*
- * The hub: near-black or paper ground, condensed display type, a serif for reading, mono for meta.
- * Light and dark follow the system; data-theme on <html> overrides it.
+ * The hub: the courses on the left, one lab picture on the right. The type and the dark ground are
+ * the courses' own. Light and dark follow the system; data-theme on <html> overrides it. The picture
+ * stays on black in both, because the labs are drawn on black.
  */
+@font-face {
+  font-family: 'Flux Serif';
+  src: url('katex/dist/fonts/KaTeX_Main-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   --bg: #0b0c0e;
-  --panel: #131418;
-  --line: #2a2c31;
   --fg: #ece6e2;
   --muted: #aaa39e;
-  --dim: #8f8983;
-  --focus: #ece6e2;
+  --line: #26282c;
   --accent: #58c4dd;
-  --stage: #0b0c0e;
-  --display: 'IBM Plex Sans Condensed', 'Arial Narrow', system-ui, sans-serif;
-  --body: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  /*
-   * The type scale: six sizes, each with one job. Sans (--display) for headings, names and
-   * controls; serif (--body) for reading text; mono for numbers, metadata and small capitals.
-   */
-  --fs-hero: clamp(30px, 5vw, 40px); /* the wordmark */
-  --fs-title: clamp(24px, 3.4vw, 28px); /* a section's title */
-  --fs-sub: 20px; /* every subheading */
-  --fs-body: 16px; /* reading text, and names in lists */
-  --fs-ui: 14px; /* buttons, captions */
-  --fs-meta: 12px; /* numbers, metadata, small-capital labels */
+  --bad: #fc6255;
+  --plate: #0b0c0e;
+  --serif: 'Flux Serif', 'Latin Modern Roman', Georgia, serif;
+  --sans: Inter, system-ui, -apple-system, sans-serif;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     --bg: #f6f5f2;
-    --panel: #ffffff;
-    --line: #dcd8d2;
     --fg: #1d1c1a;
     --muted: #5d5853;
-    --dim: #6f6963;
-    --focus: #1d1c1a;
-      --accent: #1a7590;
+    --line: #dcd8d2;
+    --accent: #1a7590;
+    --bad: #b3261e;
     color-scheme: light;
   }
 }
 
 :root[data-theme='light'] {
   --bg: #f6f5f2;
-  --panel: #ffffff;
-  --line: #dcd8d2;
   --fg: #1d1c1a;
   --muted: #5d5853;
-  --dim: #6f6963;
-  --focus: #1d1c1a;
+  --line: #dcd8d2;
   --accent: #1a7590;
+  --bad: #b3261e;
   color-scheme: light;
 }
 
@@ -58,278 +48,370 @@
 *::before,
 *::after {
   box-sizing: border-box;
+  min-width: 0;
 }
 
-html,
 body {
   margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--body);
-  font-size: var(--fs-body);
-  line-height: 1.55;
-}
-
-body {
-  overflow-x: hidden;
+  font: 14px/1.4 var(--sans);
 }
 
 a {
   color: inherit;
-  text-decoration-color: var(--dim);
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 a:hover {
-  text-decoration-color: currentColor;
+  color: var(--accent);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-.wrap {
-  max-width: 1240px;
-  margin: 0 auto;
-  padding-block: 20px 40px;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-
-/* ---------- Header ---------- */
-
-.brand {
-  display: flex;
-  gap: 14px;
-  align-items: flex-start;
-}
-
-.mark {
-  width: 40px;
-  height: 40px;
-  flex: none;
-  margin-top: 2px;
-}
-
-.brand-text {
-  display: grid;
-  gap: 6px;
-  min-width: 0;
-}
-
-h1 {
-  margin: 0;
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: var(--fs-hero);
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-}
-
-.lede {
-  margin: 0;
-  max-width: 66ch;
-  color: var(--muted);
-}
-
-/* ---------- Courses and progress ---------- */
-
-.section {
-  border-top: 1px solid var(--line);
-  padding-top: 22px;
-  scroll-margin-top: 12px;
-}
-
-.section h2 {
-  margin: 0 0 6px;
-  font-family: var(--display);
-  font-size: var(--fs-title);
-  font-weight: 700;
-}
-
-.section > p {
-  margin: 0 0 14px;
-  color: var(--muted);
-  max-width: 60ch;
-}
-
-#tracks {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-
-@media (min-width: 720px) {
-  #tracks {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-}
-
-@media (min-width: 1040px) {
-  #tracks {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.card {
-  position: relative;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 14px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  font-family: var(--display);
-}
-
-.card:hover,
-.card:focus-within {
-  border-color: var(--accent);
-}
-
-/* Progress sits under Courses: a subheading, not a second page title. */
-.backup h2 {
-  font-size: var(--fs-sub);
-  font-weight: 600;
-}
-
-.card h2 {
-  margin: 0;
-  font-size: var(--fs-sub);
-  font-weight: 600;
-}
-
-.track-open {
-  color: inherit;
-  text-decoration: none;
-}
-
-.track-open::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.track-open:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* The card animations are drawn for a dark ground, so the stage stays dark in both themes. */
-.stage {
-  width: 100%;
-  aspect-ratio: 320 / 168;
-  background: var(--stage);
-  border-radius: 4px;
-  overflow: hidden;
+[hidden] {
+  display: none !important;
 }
 
-.stage svg {
+/* ---------- The courses ---------- */
+
+.index {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 44px 16px max(44px, env(safe-area-inset-left, 0px));
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  flex: none;
+}
+
+h1 {
+  margin: 0;
+  font: 400 26px/1 var(--serif);
+  letter-spacing: 0.12em;
+}
+
+.continue {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 11px 0;
+  color: var(--muted);
+}
+
+.continue b {
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#tracks {
+  columns: 2;
+  column-gap: 44px;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 24px 0 8px;
+}
+
+.subject {
+  break-inside: avoid;
+  padding-bottom: 20px;
+}
+
+.subject h2 {
+  margin: 0 0 5px;
+  font: 400 21px/1.2 var(--serif);
+}
+
+.subject h2 button {
   display: block;
   width: 100%;
-  height: 100%;
+  padding: 7px 0 8px;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s;
 }
 
-.courses {
+.subject.on h2 button {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.subject ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
 }
 
-.courses li {
-  min-width: 0;
+.course-link,
+.unbuilt {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 2px 10px;
-  font-size: var(--fs-body);
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
 }
 
-.course-link {
-  position: relative;
-  z-index: 1;
-  color: var(--fg);
-  text-decoration: none;
-  min-height: 44px;
+.code,
+.unbuilt {
+  color: var(--muted);
+}
+
+.code {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.foot {
   display: flex;
   align-items: center;
-}
-
-.course-link:hover,
-.course-link:focus-visible {
-  color: var(--accent);
-}
-
-.course-link:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.courses .term {
-  align-self: center;
+  gap: 18px;
   color: var(--muted);
-  font: var(--fs-meta)/1.4 var(--mono);
+  font-size: 13px;
 }
 
-.unbuilt {
-  color: var(--dim);
+.foot > a {
+  margin-left: auto;
+  padding: 12px 0;
 }
 
-.soon {
-  color: var(--dim);
-  font-size: var(--fs-meta);
+.foot .flux-hub {
+  display: block;
 }
 
-.backup .flux-files button {
-  font: 600 var(--fs-ui) var(--display);
-  color: var(--fg);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  min-height: 44px;
-  padding: 8px 14px;
-  cursor: pointer;
-}
-
-.backup .flux-files { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-
-.backup .flux-files-msg {
-  font-family: var(--display);
-  color: var(--muted);
-}
-
-footer {
-  font-family: var(--mono);
-  font-size: var(--fs-meta);
-  color: var(--dim);
-  border-top: 1px solid var(--line);
-  padding-top: 14px;
-}
-
-footer p {
+.foot .flux-files {
+  gap: 0 18px;
   margin: 0;
 }
 
-footer a {
+.foot .flux-files button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--muted);
+  text-underline-offset: 4px;
+}
+
+.foot .flux-files-msg {
+  flex: 1 1 auto;
+  font: inherit;
   color: var(--muted);
+}
+
+.foot .flux-files-msg.is-bad {
+  color: var(--bad);
+}
+
+/* ---------- The picture ---------- */
+
+.plate {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--plate);
+  color: #ece6e2;
+}
+
+.plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.45s;
+}
+
+.plate img.whole {
+  object-fit: contain;
+}
+
+.plate img.on {
+  opacity: 1;
+}
+
+.caption {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  padding: 90px 32px 24px;
+  background: linear-gradient(transparent, var(--plate) 62%);
+}
+
+.caption p {
+  margin: 0;
+  color: #aaa39e;
+  font-size: 13px;
+}
+
+.caption b {
+  display: block;
+  font-weight: 400;
+  font-size: 17px;
+  color: #ece6e2;
+}
+
+.caption a {
+  padding: 11px 0;
+  color: #58c4dd;
+  white-space: nowrap;
+}
+
+.caption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 1160px) {
+  body {
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  }
+
+  .index {
+    padding-inline: 28px;
+  }
+
+  #tracks {
+    column-gap: 28px;
+  }
+}
+
+/* ---------- A phone: the picture on top, one subject open ---------- */
+
+@media (max-width: 860px) {
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .index {
+    flex: 1;
+    min-height: 0;
+    padding: 0 max(18px, env(safe-area-inset-right, 0px)) 8px max(18px, env(safe-area-inset-left, 0px));
+  }
+
+  .top {
+    position: absolute;
+    top: 8px;
+    left: 18px;
+    right: 18px;
+    z-index: 1;
+    color: #ece6e2;
+  }
+
+  .continue {
+    color: #aaa39e;
+  }
+
+  .continue b {
+    color: #58c4dd;
+  }
+
+  .plate {
+    position: relative;
+    order: -1;
+    flex: none;
+    height: 248px;
+  }
+
+  .plate img {
+    inset: 36px 0 auto;
+    height: 168px;
+    object-fit: contain;
+  }
+
+  .caption {
+    padding: 0 18px 4px;
+    background: none;
+  }
+
+  .caption b {
+    font-size: 15px;
+  }
+
+  #tracks {
+    columns: auto;
+    max-width: none;
+    margin: 0;
+    padding: 4px 0 0;
+  }
+
+  .subject {
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .subject h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .subject h2 button {
+    min-height: 44px;
+    border: 0;
+  }
+
+  .subject ul {
+    display: none;
+    padding-bottom: 8px;
+  }
+
+  .subject.on ul {
+    display: block;
+  }
+
+  .course-link,
+  .unbuilt {
+    min-height: 40px;
+  }
+
+  .foot {
+    margin-top: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
-  }
-
-  .stage * {
-    animation: none !important;
   }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { builtCourses, latestBuilt, TRACKS, trackSiblings, visibleTracks } from '../src/tracks.js';
+import { builtCourses, TRACKS, trackSiblings, visibleTracks } from '../src/tracks.js';
 
 const LIVE = {};
 
@@ -38,7 +38,7 @@ const PLATFORM_HREF = {
 const PLATFORM = 'https://flux-study.pages.dev/';
 const DIST = path.resolve(import.meta.dirname, '../../site/dist');
 
-/** Tracks whose first course is not built yet. Their cards list the courses and open nothing. */
+/** Tracks whose first course is not built yet. The hub lists the courses without links. */
 const UNBUILT_TRACKS = [];
 
 test('seven tracks in order, each with a built course unless it is still to come', () => {
@@ -70,16 +70,7 @@ test('seven tracks in order, each with a built course unless it is still to come
   }
 });
 
-test('the card opens the latest built course, and D5 is on the list', () => {
-  assert.equal(latestBuilt(TRACKS[0]).id, 'nuclear');
-  assert.equal(latestBuilt(TRACKS[1]).id, 'egn3203');
-  assert.equal(latestBuilt(TRACKS[1]).term, null);
-  assert.equal(latestBuilt(TRACKS[2]).id, 'egn3331');
-  assert.equal(latestBuilt(TRACKS[2]).code, 'EGN 3331');
-  assert.equal(latestBuilt(TRACKS[3]).id, 'sta3032');
-  assert.equal(latestBuilt(TRACKS[4]).id, 'eml4140');
-  assert.equal(latestBuilt(TRACKS[5]).id, 'eel3111');
-  assert.equal(latestBuilt(TRACKS[6]).id, 'dome');
+test('the built courses, in hub order', () => {
   assert.deepEqual(
     builtCourses().map((course) => course.id),
     ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'bench', 'design', 'satellite', 'dome'],
