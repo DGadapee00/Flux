@@ -70,6 +70,20 @@ h2 i { display: block; font: 400 15px/1 var(--sans); color: var(--accent); margi
 .key { margin-top: 20px; font-size: 14.5px; }
 .key div { display: grid; grid-template-columns: 64px 1fr; padding: 5px 0; }
 .key dt { color: var(--accent); }
+/* The N² grid. A lit square belongs to the chosen part. */
+.wide { grid-column: 1 / -1; }
+.n2 > p { margin: 0; padding: 14px 18px 0; font-size: 15px; }
+.n2 > .fine { padding: 0 18px 16px; max-width: 72ch; font-size: 13.5px; }
+.grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1px; margin: 16px 18px; background: var(--line); border: 1px solid var(--line); }
+.sq { display: grid; place-items: center; min-height: 84px; padding: 8px 10px; font: 14px/1.35 var(--sans); text-align: center; color: var(--muted); background: var(--panel); border: 0; }
+button.sq { cursor: pointer; }
+button.sq:hover { color: var(--fg); }
+.sq.part { font: 400 19px/1.2 var(--serif); color: var(--fg); background: var(--bg); }
+.sq.on { color: var(--fg); background: color-mix(in srgb, var(--fg) 9%, var(--panel)); }
+.sq.part.on { box-shadow: inset 0 0 0 1px var(--fg); }
+.sq.ours { color: var(--accent); }
+.sq small { display: block; margin-top: 4px; font-size: 12.5px; }
+.said { display: none; }
 .figure.narrow { max-width: 420px; margin: auto; }
 .sheet .figure { max-width: 480px; margin: auto; padding: 18px 18px 4px; }
 #prove .figure { max-width: 520px; }
@@ -144,6 +158,18 @@ summary { padding: 12px 0; cursor: pointer; }
   .rows > div { grid-template-columns: 80px 1fr; }
   .rows .by { grid-column: 2; }
   #student .rows > div { grid-template-columns: 1fr; }
+  /* Too narrow for words in the squares: a dot marks a filled one, and the words go below. */
+  .grid { margin: 14px 0; border-inline: 0; }
+  .sq { min-height: 56px; padding: 2px; }
+  .sq.part { font: 500 11.5px/1.25 var(--sans); }
+  .sq.hand span { width: 11px; height: 11px; border-radius: 50%; overflow: hidden; text-indent: 40px; white-space: nowrap; background: var(--muted); opacity: 0.55; }
+  .sq.hand small { display: none; }
+  .sq.hand.on span { background: var(--fg); opacity: 1; }
+  .sq.hand.ours span { background: var(--accent); }
+  .said { display: grid; gap: 18px; min-height: 330px; align-content: start; padding: 4px 18px 18px; font-size: 15px; }
+  .said h3 { font-size: 18px; }
+  .said dl > div { display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .said dt { color: var(--muted); }
   .katex { font-size: 1em; }
   .track { grid-template-columns: 1fr; }
   .track li { border-top: 0; border-left: 1px solid var(--muted); padding: 0 0 16px 20px; margin-left: 6px; }

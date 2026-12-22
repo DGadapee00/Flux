@@ -4,6 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { applySetup, createLabRouter } from '@flux/core';
 import { flangeLabs, flangeNumbers } from '@flux/subjects/design/flange.js';
+import { HANDS, PARTS, nSquared, sentences } from '../src/rocket/grid.js';
+import { schematic } from '../src/rocket/drawings.js';
 import { LABS, labHref } from '../src/rocket/labs.js';
 import { STEPS } from '../src/rocket/steps.js';
 
@@ -104,6 +106,27 @@ test('the labs give the numbers the page prints', async () => {
   assert.equal(got.sampling.fa, n.sensor.ghost);
   near(got.capability.cp, n.capability.cp, 0.02, 'groove capability');
   assert.equal(got.orifice.overRange, false, 'the meter can read the flow');
+});
+
+test('the N² grid has a square for every pair, and names only what the other sheets name', () => {
+  const ids = PARTS.map(([id]) => id);
+  const n2 = ids.length ** 2;
+  assert.equal(nSquared().match(/class="sq/g).length, n2);
+  for (const [from, to, what] of HANDS) {
+    assert.ok(ids.includes(from) && ids.includes(to) && from !== to, `${from} to ${to}`);
+    assert.ok(what);
+  }
+  assert.equal(new Set(HANDS.map(([a, b]) => `${a} ${b}`)).size, HANDS.length, 'one line for each pair');
+  for (const id of ids) {
+    assert.ok(HANDS.some(([from]) => from === id), `${id} gives something`);
+    assert.ok(HANDS.some(([, to]) => to === id), `${id} needs something`);
+  }
+  for (const [tag] of HANDS.map((h) => h[2]).join(' ').matchAll(/[A-Z]{2}-\d\d/g)) assert.ok(schematic().includes(tag), `${tag} is on the schematic`);
+  assert.match(nSquared(), new RegExp(`${HANDS.length} of the ${n2 - ids.length}`));
+  const said = sentences(['feed']);
+  assert.equal(said.gives.length + said.needs.length, HANDS.filter(([a, b]) => a === 'feed' || b === 'feed').length);
+  assert.deepEqual(sentences(['feed', 'engine']).gives.map(([name]) => name), ['Engine']);
+  assert.equal(sentences(['feed', 'engine']).needs.length, 0);
 });
 
 test('the page keeps to the house rules: no em dash, no filler, no step without its document', () => {

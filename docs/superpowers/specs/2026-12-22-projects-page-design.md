@@ -29,7 +29,7 @@ One part, ten steps, read from top to bottom. Each step has the same four things
 | Step | What it leaves | Lab it opens |
 |---|---|---|
 | 1. What the part must do | Requirement and how it will be verified | Design: Verification |
-| 2. Where it sits | Product tree, interface drawing | none |
+| 2. Where it sits | Product tree, interface drawing, N² grid | none |
 | 3. The fluid system | Schematic (P&ID) | Design: Valve, Orifice meter |
 | 4. Pick a design | Trade table | Design: Decision |
 | 5. Size it | Stress note, margin of safety | Design: Bolted joint. Tank Dome: Weld land sizing |
