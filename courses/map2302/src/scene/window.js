@@ -66,12 +66,15 @@ export function createWindow(stage, axes) {
   let stale = false;
 
   function rule() {
-    const r = Object.fromEntries(keys.map((k) => [k, roundTicks(...goal[k], axes[k].n || (k === 'x' ? 6 : 5))]));
+    // Round in the unit that is shown, not in the one underneath.
+    const times = (k) => axes[k].times || 1;
+    const shown = (k) => goal[k].map((v) => v * times(k));
+    const r = Object.fromEntries(keys.map((k) => [k, roundTicks(...shown(k), axes[k].n || (k === 'x' ? 6 : 5))]));
     // Lines at the ticks and half way between them, measured where the window is now.
     const lines = (k) => {
       const { step, list } = r[k];
-      const major = list.map((v) => put(k, v));
-      const minor = roundTicks(...goal[k], (goal[k][1] - goal[k][0]) / (step / 2)).list.map((v) => put(k, v)).filter((u) => !major.some((m) => Math.abs(m - u) < 1e-6));
+      const major = list.map((v) => put(k, v / times(k)));
+      const minor = roundTicks(...shown(k), (shown(k)[1] - shown(k)[0]) / (step / 2)).list.map((v) => put(k, v / times(k))).filter((u) => !major.some((m) => Math.abs(m - u) < 1e-6));
       const [a, b] = [Math.min(...at[k]) - 1e-6, Math.max(...at[k]) + 1e-6];
       return [minor, major].map((l) => l.filter((u) => u >= a && u <= b));
     };
@@ -86,8 +89,8 @@ export function createWindow(stage, axes) {
       ticks[k].forEach((o, i) => {
         const v = r[k].list[i];
         o.userData.live = v !== undefined && !axes[k].bare;
-        o.userData.value = v ?? 0;
-        if (v !== undefined) stage.say(o, signed(Number((v * (axes[k].times || 1)).toPrecision(6))));
+        o.userData.value = (v ?? 0) / times(k);
+        if (v !== undefined) stage.say(o, signed(v));
       });
     }
   }

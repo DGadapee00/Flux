@@ -28,7 +28,7 @@ export const SYLLABUS = Object.freeze({
     { sec: '6.3', title: 'Undetermined coefficients and the annihilator method', unit: 'u2', notes: ['s14'], lab: 'higher-order' },
     { sec: '6.4', title: 'Method of variation of parameters', unit: 'u2', notes: ['s14'], lab: 'resonance' },
     { sec: '7.2', title: 'Definition of the Laplace transform', unit: 'u3', notes: ['s7'], lab: 'laplace' },
-    { sec: '7.3', title: 'Properties of the Laplace transform', unit: 'u3', notes: ['s7', 's13'], lab: 'laplace-rules' },
+    { sec: '7.3', title: 'Properties of the Laplace transform', unit: 'u3', notes: ['s7', 's13'], lab: 'laplace' },
     { sec: '7.5', title: 'Solving linear equations with Laplace transforms', unit: 'u3', notes: ['s8', 's9'], lab: 'laplace' },
   ],
 });

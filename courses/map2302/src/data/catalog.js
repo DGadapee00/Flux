@@ -25,7 +25,7 @@ export const EXAMS = [
     "title": "Fourier series and Laplace transforms",
     "chapters": chapterSpan(3),
     "date": null,
-    "labs": ["fourier","laplace","convolution","radio-tuner","laplace-rules"],
+    "labs": ["fourier","laplace","convolution","radio-tuner"],
     "coming": []
   },
   {
@@ -39,7 +39,6 @@ export const EXAMS = [
   }
 ];
 export const LAB_META = {
-  'laplace-rules': { id: 'laplace-rules', exam: 'u3', title: 'Transform rules' },
   'higher-order': { id: 'higher-order', exam: 'u2', title: 'Rail on ballast' },
   'cauchy-euler': { id: 'cauchy-euler', exam: 'u2', title: 'Pipe wall' },
   'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Two tanks' },
@@ -49,9 +48,9 @@ export const LAB_META = {
   linearize: { id: 'linearize', exam: 'u4', title: 'Linearization limits' },
   'normal-modes': { id: 'normal-modes', exam: 'u4', title: 'Coupled normal modes' },
   'phase-portrait': { id: 'phase-portrait', exam: 'u4', title: 'Linear phase portrait' },
-  'radio-tuner': { id: 'radio-tuner', exam: 'u3', title: 'Radio clock tuner', app: true },
-  convolution: { id: 'convolution', exam: 'u3', title: 'Convolution memory' },
-  laplace: { id: 'laplace', exam: 'u3', title: 'Steps, impulses and poles' },
+  'radio-tuner': { id: 'radio-tuner', exam: 'u3', title: 'Radio tuner', app: true },
+  convolution: { id: 'convolution', exam: 'u3', title: 'Memory' },
+  laplace: { id: 'laplace', exam: 'u3', title: 'Taps and switches' },
   fourier: { id: 'fourier', exam: 'u3', title: 'Fourier synthesis' },
   rlc: { id: 'rlc', exam: 'u2', title: 'Series circuit' },
   suspension: { id: 'suspension', exam: 'u2', title: 'Car suspension', app: true },
@@ -63,7 +62,7 @@ export const LAB_META = {
   'slope-field': { id: 'slope-field', exam: 'u1', title: 'Slope field' },
 };
 /** Labs that were retired, and the lab that took over the topic. Old links still open something. */
-export const RETIRED = { variation: 'resonance', euler: 'slope-field', coffee: 'first-order-response' };
+export const RETIRED = { variation: 'resonance', euler: 'slope-field', coffee: 'first-order-response', 'laplace-rules': 'laplace' };
 export { CHAPTER_TITLES };
 export function examById(id){return EXAMS.find(e=>e.id===id)||EXAMS[0];}
 export function examForLab(){return EXAMS[0];}
