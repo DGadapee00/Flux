@@ -4,7 +4,7 @@ export default {
  {id:'ph-repeat',scenario:'scalar',ask:'Both eigenvalues are −1 and every direction is a track. Change the top right entry from 0 to 1. The eigenvalues stay −1. Is every direction still a track?',apply(s){s.A[1]=1;},watch:[{id:'complete',label:'every direction a track?',get:c=>c.type==='scalar sink'}],mode:'bool',expect:{complete:false},why:'Now A + I is not zero, and it sends only (1, 0) to zero. One track is left. The other solutions carry a factor t.'},
  ],
  'normal-modes':[
- {id:'nm-mixture',scenario:'roof',ask:'Only the roof is pulled. Floor 1 is let go from its middle. Is only one mode in the motion?',apply(s){s.t=0;},watch:[{id:'single',label:'only one mode?',get:c=>Math.abs(c.slow*c.fast)<1e-12}],mode:'bool',expect:{single:false},why:'The start (0, 30) is 10 × (1, 2) − 10 × (1, −1). Floor 1 starts in the middle because the two modes cancel there, not because they are absent.'},
+ {id:'nm-mixture',scenario:'roof',ask:'Only the roof is pulled. The floor is let go from its middle. Is only one mode in the motion?',apply(s){s.t=0;},watch:[{id:'single',label:'only one mode?',get:c=>Math.abs(c.slow*c.fast)<1e-12}],mode:'bool',expect:{single:false},why:'The start (0, 30) is 10 × (1, 2) − 10 × (1, −1). Floor 1 starts in the middle because the two modes cancel there, not because they are absent.'},
  {id:'nm-frequency',scenario:'roof',ask:'Pull the roof half as far. What happens to the slow mode’s frequency?',apply(s){s.x20/=2;},watch:[{id:'w1',label:'slow frequency ω₁',get:c=>c.w1}],mode:'dir',expect:{w1:'same'},why:'The masses and stiffnesses set the frequencies. The pull sets only how much of each mode there is.'},
  ],
  linearize:[

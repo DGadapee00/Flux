@@ -32,7 +32,7 @@ const scenarios = [
 const time = clock({ end: (s) => s.long, watch: 9 });
 const NAMES = {
   matrix: { x: { name: 'x', unit: '', times: 1 }, y: { name: 'y', unit: '', times: 1 }, z: { unit: 's' } },
-  tanks: { x: { name: 'tank 1', unit: 'kg', times: 1 }, y: { name: 'tank 2', unit: 'kg', times: 1 }, z: { unit: 'min' } },
+  tanks: { x: { name: 'first tank', unit: 'kg', times: 1 }, y: { name: 'second tank', unit: 'kg', times: 1 }, z: { unit: 'min' } },
   robot: { x: { name: 'lean', unit: '°', times: DEG }, y: { name: 'lean rate', unit: '°/s', times: DEG }, z: { unit: 's' } },
 };
 

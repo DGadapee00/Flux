@@ -75,7 +75,7 @@ export default [
       [($) => frame($)[$.which === 'slow' ? 'w2' : 'w1'], 'That is the other mode. Check which root is lower.'],
       [($) => sqrt((1000 * ($.which === 'slow' ? $.k1 : $.k2)) / ($.which === 'slow' ? $.m1 : $.m2)), 'That treats one storey as if the other were not there. The floors are coupled.'],
     ] })],
-    hints: ['Use det(K−ω²M)=0.', 'Floor 1 is held by both storeys, so its entry in K is k₁+k₂.', 'One MN/m over one tonne is 1000 s⁻².'],
+    hints: ['Use det(K−ω²M)=0.', 'The floor is held by both storeys, so its entry in K is k₁+k₂.', 'One MN/m over one tonne is 1000 s⁻².'],
     steps: ($, f) => {
       const q = squares($), l = $.which === 'slow' ? q.low : q.high;
       return [
@@ -170,7 +170,7 @@ export default [
     steps: ($, f) => {
       const u = $.b * $.t, E = exp(-$.a * $.t), d = $.entry === 'diagonal';
       return [
-        String.raw`The trace is ${f(-2 * $.a)} and the determinant ${f($.a ** 2 + $.b ** 2)}, so the eigenvalues are $-${f($.a)}\pm ${lin([$.b, 'i'])}$.`,
+        String.raw`The trace is $${f(-2 * $.a)}$ and the determinant ${f($.a ** 2 + $.b ** 2)}, so the eigenvalues are $-${f($.a)}\pm ${lin([$.b, 'i'])}$.`,
         String.raw`Put $B=${lin([1, 'A'], [$.a, 'I'])}=${mat([$.a, 1, -($.a ** 2 + $.b ** 2), -$.a])}$. Its square is $-${f($.b ** 2)}I$.`,
         String.raw`So $e^{At}=e^{${lin([-$.a, 't'])}}\left[I\cos ${lin([$.b, 't'])}+\tfrac1{${f($.b)}}B\sin ${lin([$.b, 't'])}\right]$. It is $I$ at $t=0$, and its derivative there is $A$.`,
         d ? String.raw`Upper left at ${f($.t)}: $${f(E)}\left[\cos${f(u)}+\tfrac{${f($.a)}}{${f($.b)}}\sin${f(u)}\right]=${f(expm2($.A, $.t)[0])}$.` : String.raw`Upper right at ${f($.t)}: $${f(E)}\cdot\tfrac1{${f($.b)}}\sin${f(u)}=${f(expm2($.A, $.t)[1])}$.`,
@@ -193,7 +193,7 @@ export default [
     ] })],
     hints: ['Write the matrix for the state (θ, θ′).', 'Its determinant is negative whatever the motor’s setting is.', 'A quantity that grows as e^(λt) doubles in ln 2/λ.'],
     steps: ($, f) => [
-      String.raw`The matrix is $${mat([0, 1, $.k, -$.c])}$, with trace ${f(-$.c)} and determinant ${f(-$.k)}.`,
+      String.raw`The matrix is $${mat([0, 1, $.k, -$.c])}$, with trace $${f(-$.c)}$ and determinant $${f(-$.k)}$.`,
       String.raw`So $${lin([1, String.raw`\lambda^2`], [$.c, String.raw`\lambda`], [-$.k, ''])}=0$. The product of the roots is negative, so one of them is positive. Resisting the motion slows the fall and cannot stop it.`,
       $.unknown === 'rate' ? String.raw`$\lambda=\tfrac12(-${f($.c)}+\sqrt{${f($.c ** 2 + 4 * $.k)}})=${f($.r)}$ each second.` : String.raw`$\lambda=\tfrac12(-${f($.c)}+\sqrt{${f($.c ** 2 + 4 * $.k)}})$ is ${f($.r)}. Doubling needs $e^{\lambda t}=2$, so $t=\ln2/\lambda=${f(LN2 / $.r)}$ s.`,
     ],
@@ -206,7 +206,7 @@ export default [
   nc({
     id: 'u4.prey-cycle', title: 'How long a cycle takes', topics: ['linearization'], lab: 'linearize', level: 3,
     vars: { a: range(0.6, 1.2, 0.2), b: range(0.4, 0.5, 0.1), c: range(0.6, 1, 0.2), d: range(0.2, 0.25, 0.05), u: range(0.2, 0.6, 0.2) },
-    text: (T, $) => `Prey x, in thousands, and predators y, in hundreds, follow x′=${lin([$.a, 'x'], [-$.b, 'xy'])} and y′=${lin([-$.c, 'y'], [$.d, 'xy'])}, with t in years. Both are in balance until ${T.u} thousand prey are added. Linearize at the balance. How many years does one cycle take? How far above its balance does y rise, in hundreds?`,
+    text: (T, $) => String.raw`Prey $x$, in thousands, and predators $y$, in hundreds, follow $x'=${lin([$.a, 'x'], [-$.b, 'xy'])}$ and $y'=${lin([-$.c, 'y'], [$.d, 'xy'])}$, with $t$ in years. Both are in balance until ${T.u} thousand prey are added. Linearize at the balance. How many years does one cycle take? How far above its balance does $y$ rise, in hundreds?`,
     parts: [
       part('period', ($) => (2 * PI) / sqrt($.a * $.c), 'length of a cycle (years)', [
         [($) => 1 / sqrt($.a * $.c), 'That is the time for one radian. A cycle is 2π of them.'],
@@ -283,7 +283,7 @@ export default [
     id: 'u4.clock-drive', title: 'The push that sets the swing', topics: ['limit-cycles'], lab: 'clock-pendulum', level: 3,
     vars: { beat: range(1, 2, 0.5), beta: range(0.05, 0.15, 0.05), J: range(0.5, 1.5, 0.5), u0: range(12, 18, 2), n: range(3, 6, 1) },
     derive: ($) => ({ q: kept($), u: $.J / (1 - kept($)) }),
-    text: (T) => `A clock’s pendulum passes the bottom once every ${T.beat} s. Between passes, friction makes its speed at the bottom fade as e^(−${T.beta}t). At each pass the clock adds ${T.J}°/s in the direction of motion. What speed does it settle on just after a push? It is started wide, at ${T.u0}°/s just after a push. What is its speed just after ${T.n} more pushes?`,
+    text: (T) => String.raw`A clock’s pendulum passes the bottom once every ${T.beat} s. Between passes, friction makes its speed at the bottom fade as $e^{-${T.beta}t}$. At each pass the clock adds ${T.J}°/s in the direction of motion. What speed does it settle on just after a push? It is started wide, at ${T.u0}°/s just after a push. What is its speed just after ${T.n} more pushes?`,
     parts: [
       part('steady', ($) => $.u, 'steady speed after a push (°/s)', [
         [($) => $.u - $.J, 'That is the speed just before the push. Add the push.'],

@@ -33,7 +33,7 @@ export function modes(s) {
 
 const FLOOR = -2.6;
 const [ONE, TWO] = [-0.6, 1.4];
-const HOME = -5.3;
+const HOME = -5.9;
 const HALF = 0.85;
 
 function build(ctx) {
@@ -41,7 +41,7 @@ function build(ctx) {
   const win = createWindow(stage, {
     x: { name: 'time', unit: 's', n: 5, at: [-2.3, 5.7] },
     y: { name: 'roof', color: CSS.gold, n: 5, at: [-2.6, 2.2] },
-    z: { name: 'floor 1', color: CSS.blue, n: 5, at: [2.4, -2.4] },
+    z: { name: 'floor', color: CSS.blue, n: 5, at: [2.4, -2.4] },
   });
   const slab = (color) => {
     const g = stage.add(new THREE.Group());
@@ -75,9 +75,9 @@ export default defineScene({
   id: 'normal-modes', exam: 'u4', title: 'Two-storey frame', hint: 'Pull a floor sideways and let go.', gapLimit: 1e-6, scenarios,
   scene: {
     views: {
-      space: { label: '3D', dir: [0.4, 0.3, 0.88], at: [-0.75, -0.2, 0], w: 7.3, h: 4.2 },
-      graph: { label: 'Time graph', flat: true, dir: [0, 0, 1], at: [-0.9, -0.2, 0], w: 7.2, h: 3.7 },
-      pair: { label: 'Roof against floor 1', flat: true, dir: [1, 0, 0], at: [0, -0.3, 0], w: 3.6, h: 3.5 },
+      space: { label: '3D', dir: [0.4, 0.3, 0.88], at: [-1.05, -0.2, 0], w: 7.9, h: 4.2 },
+      graph: { label: 'Time graph', flat: true, dir: [0, 0, 1], at: [-1.2, -0.2, 0], w: 7.8, h: 3.7 },
+      pair: { label: 'Roof against floor', flat: true, dir: [1, 0, 0], at: [0, -0.3, 0], w: 3.6, h: 3.5 },
     },
     hand: {
       parts: (h) => (h.floors[0].visible ? h.grips.map((o, i) => ({ grip: o, axis: 'x', i })) : []),
@@ -97,7 +97,7 @@ export default defineScene({
     },
   },
   sliders: [
-    ['M1', 'Floor 1 (t)', [5, 60, 1], CSS.blue],
+    ['M1', 'Floor (t)', [5, 60, 1], CSS.blue],
     ['M2', 'Roof (t)', [5, 60, 1], CSS.gold],
     ['K1', 'Ground storey (MN/m)', [0.5, 8, 0.1]],
     ['K2', 'Upper storey (MN/m)', [0.5, 8, 0.1]],
@@ -185,7 +185,7 @@ export default defineScene({
 
     const len = (v) => (s.big ? `${steady(v * 1000, room * 300)} mm` : `${signed(Number(v.toPrecision(3)))} m`);
     const dot = run.dot.position;
-    stage.say(tags.two, seen.end ? `floor 1 ${len(x1)}, roof ${len(x2)}` : len(x2));
+    stage.say(tags.two, seen.end ? `floor ${len(x1)}, roof ${len(x2)}` : len(x2));
     tags.two.element.style.color = seen.end ? CSS.yellow : CSS.gold;
     if (shown) tags.two.position.set(HOME, TWO + 0.5, 0);
     else tags.two.position.copy(dot).add(new THREE.Vector3(0, 0.36, 0));
@@ -211,7 +211,7 @@ export default defineScene({
     const n = (v) => signed(Number(v.toPrecision(3)));
     const len = (v) => (s.big ? `${steady(v * 1000, s.most * 300)} mm` : `${n(v)} m`);
     const shape = (r) => `(1, ${n(r)})`;
-    return term('floor 1', len(c.x1), CSS.blue) + term('roof', len(c.x2), CSS.gold) + total('slow ω₁', `${n(c.w1)} rad/s`) + term('its shape', shape(c.r1), CSS.teal) + term('fast ω₂', `${n(c.w2)} rad/s`) + term('its shape', shape(c.r2), CSS.green) + term('energy', s.big ? `${n(c.energy / 1000)} kJ` : `${n(c.energy)} J`);
+    return term('floor', len(c.x1), CSS.blue) + term('roof', len(c.x2), CSS.gold) + total('slow ω₁', `${n(c.w1)} rad/s`) + term('its shape', shape(c.r1), CSS.teal) + term('fast ω₂', `${n(c.w2)} rad/s`) + term('its shape', shape(c.r2), CSS.green) + term('energy', s.big ? `${n(c.energy / 1000)} kJ` : `${n(c.energy)} J`);
   },
   coach(s) {
     const [p, q] = modes(s).map((m) => Math.hypot(m.a, m.b) * max(1, abs(m.r)));

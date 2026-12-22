@@ -67,7 +67,7 @@
 <p>Two masses linked by a spring generally exchange motion. Force balance gives \(M x''+Kx=0\), where \(M=\operatorname{diag}(m_1,m_2)\) and \(K=\left[\begin{smallmatrix}k_1+k_c&-k_c\\-k_c&k_3+k_c\end{smallmatrix}\right]\). A common-frequency trial x=v cos(ωt) gives Kv=ω²Mv.</p>
 <p>Unequal masses require a generalised eigenproblem. Set q=M¹ᐟ²x. Then \(q''+M^{-1/2}KM^{-1/2}q=0\). The transformed stiffness is symmetric. Its orthonormal eigenvectors project both initial displacement and initial velocity into independent scalar oscillators. Transform back only after solving both sets of modal coefficients.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · The roof is pulled and let go</span>
-<p>A steel frame has a 20 t floor and a 10 t roof. Its ground storey has a sideways stiffness of 4 MN/m and its upper storey 2 MN/m. The roof is held 30 mm to the side, with floor 1 held at its middle, and both are let go. Find the two natural frequencies, and where the floors are after 0.1 s.</p>
+<p>A steel frame has a 20 t floor and a 10 t roof. Its ground storey has a sideways stiffness of 4 MN/m and its upper storey 2 MN/m. The roof is held 30 mm to the side, with the floor held at its middle, and both are let go. Find the two natural frequencies, and where the floors are after 0.1 s.</p>
 <ol>
 <li><b>Write both matrices.</b> In tonnes and MN/m, \(M=\begin{pmatrix}20&0\\0&10\end{pmatrix}\) and \(K=\begin{pmatrix}6&-2\\-2&2\end{pmatrix}\). One MN/m over one tonne is 1000 s⁻².</li>
 <li><b>Find the frequencies.</b> Put \(\omega^2=1000\lambda\). Then \((6-20\lambda)(2-10\lambda)-4=0\) gives \(200\lambda^2-100\lambda+8=0\), so \(\lambda=0.1\) or \(0.4\). The frequencies are \(\omega_1=\sqrt{100}=10\) and \(\omega_2=\sqrt{400}=20\) rad/s, or 1.59 and 3.18 Hz.</li>
@@ -76,7 +76,7 @@
 <li><b>Recombine.</b> \(x_1=10\cos10t-10\cos20t\) and \(x_2=20\cos10t+10\cos20t\).</li>
 <li><b>Evaluate.</b> \(x_1(0.1)=10\cos1-10\cos2\approx9.56449\) mm and \(x_2(0.1)=20\cos1+10\cos2\approx6.64458\) mm.</li>
 </ol>
-<p>Floor 1 started in the middle because the two modes cancelled there. A tenth of a second later they no longer cancel, and it has moved nearly 10 mm. The energy is \(\frac12(2\times10^6)(0.03)^2=900\) J, all of it in the upper storey at the start. Each mode keeps its own share of it. The masses and stiffnesses are chosen.</p>
+<p>The floor started in the middle because the two modes cancelled there. A tenth of a second later they no longer cancel, and it has moved nearly 10 mm. The energy is \(\frac12(2\times10^6)(0.03)^2=900\) J, all of it in the upper storey at the start. Each mode keeps its own share of it. The masses and stiffnesses are chosen.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Situation · A soft ground floor</span>
 <p>The same frame is changed. Walls are taken out of the ground storey to make a shop, and its stiffness falls from 4 to 1 MN/m. How does the slow mode change, and which storey bends the most in it?</p>
