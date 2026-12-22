@@ -502,7 +502,7 @@ const chains = [
   }),
 
   problem({
-    id: 'u7.18.about-where', title: 'Where ½Iω² is all of it', kind: 'conceptual', ...unit({ lab: null, src: 'Hibbeler §18.1', topics: ['linkage', 'energy'], principles: ['rigid-energy'] }),
+    id: 'u7.18.about-where', title: 'All the kinetic energy in one term', kind: 'conceptual', ...unit({ lab: null, src: 'Hibbeler §18.1', topics: ['linkage', 'energy'], principles: ['rigid-energy'] }),
     vars: { body: choice(...Object.entries(ABOUT).map(([k, b]) => [k, b.text])) },
     text: (T) => `Take ${T.body}. About which point can you write its whole kinetic energy as one term, ½Iω²?`,
     parts: [

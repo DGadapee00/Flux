@@ -195,7 +195,7 @@ const ch15 = [
     valid: ($) => $.mb < $.M,
     derive: ($) => ({ V: ($.mb * $.vb) / ($.mb + $.M) }),
     text: (T, $, sig) => ($.find === 'bullet'
-      ? String.raw`A ${T.mb} kg bullet embeds in a ${T.M} kg block at rest on smooth ice. Just after, the block and bullet move together at ${sig($.V)} m/s. Find ${T.find}.`
+      ? String.raw`A ${T.mb} kg bullet embeds in a ${T.M} kg block at rest on smooth ice. After the impact the block and bullet move together at ${sig($.V)} m/s. Find ${T.find}.`
       : String.raw`A ${T.mb} kg bullet moving at ${T.vb} m/s embeds in a ${T.M} kg block at rest on smooth ice. Find ${T.find}.`),
     parts: [
       num('v', ($) => ($.find === 'bullet' ? ($.V * ($.mb + $.M)) / $.mb : collide1D($.mb, $.M, $.vb, 0, 0).v1), 'm/s', {
@@ -266,7 +266,7 @@ const ch15 = [
       return [
         String.raw`$m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2$.`,
         String.raw`$v_2 - v_1 = e(u_1 - u_2)$.`,
-        String.raw`The speeds are ${sig(hit.v1)} m/s and ${sig(hit.v2)} m/s.`,
+        String.raw`Together, $v_1 = ${sig(hit.v1)}$ m/s and $v_2 = ${sig(hit.v2)}$ m/s.`,
       ];
     },
     second: ($) => solveLine($.m1, $.m2, $.u1, $.u2, $.e),
@@ -315,8 +315,8 @@ const ch15 = [
     ],
     level: 3,
     hints: ['Split the incoming velocity into a normal part and a tangent part. The tangent part is unchanged.',
-      "The normal part of the first body is u cos theta. Apply momentum and restitution to the normal parts only.",
-      "The tangent speed is u sin theta. Do not multiply that part by e.",
+      "The normal part of the first body’s velocity is u cos θ. Apply momentum and restitution to the normal parts only.",
+      "The tangent speed is u sin θ. Do not multiply that part by e.",
     ],
     steps: ($, sig) => {
       const th = $.theta * DEG;
@@ -325,7 +325,7 @@ const ch15 = [
       return [
         String.raw`Normal part of the first speed: $u_1\cos\theta = ${sig(un1)}\ \mathrm{m/s}$.`,
         String.raw`The tangent part stays ${sig($.u1 * Math.sin(th))} m/s.`,
-        String.raw`The normal speeds after impact are ${sig(hit.v1)} m/s and ${sig(hit.v2)} m/s.`,
+        String.raw`Along the line of impact, momentum and restitution give $v_{1n} = ${sig(hit.v1)}$ m/s and $v_{2n} = ${sig(hit.v2)}$ m/s.`,
       ];
     },
     second: ($) => {
@@ -404,7 +404,7 @@ const ch15 = [
 
   problem({
     id: 'u4.15.rocket',
-    title: 'Rocket in gravity',
+    title: 'Speed gained in a rocket’s burn',
     exam: 'u4',
     ch: '15',
     lab: 'rocket',
@@ -480,7 +480,7 @@ const ch15 = [
     ],
     level: 2,
     hints: ['The equation is the same in US customary units. The mass is in slugs, and g is 32.2 ft/s².',
-      "The burned mass is m0 minus mf. Divide by the burn rate, then subtract g times the burn time from ve times the log of the mass ratio.",
+      "The burned mass is m₀ − m_f. Divide it by the burn rate for the burn time t_b. Then Δv = vₑ ln(m₀/m_f) − g t_b.",
     ],
     steps: ($, sig) => {
       const row = rocketDeltaV({ m0: $.m0, mf: $.mf, ve: $.ve, mdot: $.mdot, g: $.g });

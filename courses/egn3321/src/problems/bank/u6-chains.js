@@ -242,7 +242,7 @@ const chains = [
       ] }),
     ],
     level: 2,
-    hints: ['Take moments about the pin. Its own force has no moment there.', 'The mass centre moves with aG = αL/2. Which level forces give it that?', 'O can point either way. It is zero when the force acts two thirds of the way down.'],
+    hints: ['Take moments about the pin. Its own force has no moment there.', 'The mass centre moves with a_G = αL/2. Which level forces give it that?', 'O can point either way. It is zero when the force acts two thirds of the way down.'],
     steps: ($, sig) => {
       const r = struck($);
       return [

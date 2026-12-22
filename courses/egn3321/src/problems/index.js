@@ -31,13 +31,14 @@ import { foldCoaching } from '@flux/shells/practice/coaching.js';
 import { applyPrincipleTags } from '@flux/shells/practice/principles.js';
 import coaching from './coaching/index.js';
 import { PRINCIPLE_TAGS } from './principles.js';
+import { answerFirst } from './kit.js';
 
 /*
  * Traps, wrong-option explanations and extra hints live beside the bank (src/problems/coaching/),
  * one file per unit, and are folded in here so the app and the checker see the same thing. Each
  * template's principle tags come from src/problems/principles.js.
  */
-export const PROBLEMS = foldCoaching(applyPrincipleTags([...units, ...ch12, ...u1Polar, ...u1More, ...u1Chains, ...ch13, ...u2D36, ...u2More, ...u2Chains, ...ch15, ...u4More, ...u4Chains, ...ch14, ...u3More, ...u3Chains, ...ch16, ...u5D36, ...u5More, ...u5Chains, ...ch17, ...u6More, ...u6Chains, ...ch18, ...u7More, ...u7Chains, ...ch19, ...u8Chains, ...formulas, ...deeper], PRINCIPLE_TAGS), coaching);
+export const PROBLEMS = foldCoaching(applyPrincipleTags([...units, ...ch12, ...u1Polar, ...u1More, ...u1Chains, ...ch13, ...u2D36, ...u2More, ...u2Chains, ...ch15, ...u4More, ...u4Chains, ...ch14, ...u3More, ...u3Chains, ...ch16, ...u5D36, ...u5More, ...u5Chains, ...ch17, ...u6More, ...u6Chains, ...ch18, ...u7More, ...u7Chains, ...ch19, ...u8Chains, ...formulas, ...deeper], PRINCIPLE_TAGS), coaching).map(answerFirst);
 
 const byIdMap = new Map(PROBLEMS.map((p) => [p.id, p]));
 

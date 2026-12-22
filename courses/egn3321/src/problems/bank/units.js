@@ -157,7 +157,7 @@ const units = [
     steps: ($, sig) => {
       void sig;
       const ok = homogeneous($.eq);
-      return [ok ? 'Each term has the same dimensions, so the equation is homogeneous.' : 'The terms do not all have the same dimensions, so the equation is not homogeneous.'];
+      return [HOMO_WHY[$.eq], ok ? 'So the equation is homogeneous.' : 'So the equation is not homogeneous.'];
     },
     second: ($) => ({ homo: homogeneous($.eq) ? 1 : 0 }),
     cases: [kase('Hibbeler Statics §1.4', { eq: 'bad' }, { homo: 0 })],

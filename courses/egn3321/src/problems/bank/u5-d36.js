@@ -4,7 +4,7 @@
  * cart. Second methods differentiate the geometry numerically.
  */
 import { rotatingAxes, slottedRocker, slottedRockerNumeric } from '@flux/subjects/mechanics/rotating.js';
-import { choice, kase, num, problem, range } from '../kit.js';
+import { choice, kase, num, problem, range, sum } from '../kit.js';
 
 const DEG = Math.PI / 180;
 
@@ -128,14 +128,14 @@ const more = [
     topics: ['rotating'],
     vars: {
       walk: choice(
-        ['out', 'walks straight out from the centre'],
-        ['in', 'walks straight in toward the centre'],
-        ['with', 'walks round the rim the way the platform turns'],
-        ['against', 'walks round the rim against the turn'],
+        ['out', 'walks straight out from the centre, at a steady pace relative to the platform'],
+        ['in', 'walks straight in toward the centre, at a steady pace relative to the platform'],
+        ['with', 'walks round the rim the way the platform turns, at a steady pace relative to the platform'],
+        ['against', 'walks round the rim against the turn, at a steady pace relative to the platform'],
         ['still', 'stands still on the platform'],
       ),
     },
-    text: (T) => `A playground turntable turns counterclockwise at a steady rate. A child on it ${T.walk}, at a steady pace relative to the platform. Which way does the Coriolis part of the child's acceleration, 2Ω × v_rel, point?`,
+    text: (T) => `A playground turntable turns counterclockwise at a steady rate. A child on it ${T.walk}. Which way does the Coriolis part of the child's acceleration, 2Ω × v_rel, point?`,
     parts: [
       pick('way', 'the Coriolis acceleration', [
         ['ahead', 'sideways, the way the platform turns', 'Ω × v_rel turns v_rel a quarter turn the way the platform spins. Walking out, v_rel points out, so the Coriolis term points ahead: the platform must push the child forward.'],
@@ -177,7 +177,7 @@ const more = [
       aCart: range(1, 4, 1, 'm/s²'),
     },
     valid: ($) => Math.abs($.u) > 1e-9,
-    text: (T, $) => String.raw`A rod turns about ${T.base}${$.base === 'cart' ? `, and the cart accelerates at ${T.aCart} m/s² along the line the rod points at this instant` : ''}. The rod turns at $\Omega = ${T.W}$ rad/s counterclockwise, with $\dot\Omega = ${T.Wd}$ rad/s². A collar on the rod is ${T.rho} m from the pin, sliding outward along it at ${T.u} m/s and speeding up along it at ${T.b} m/s². Find the collar's acceleration along the rod and across it.`,
+    text: (T, $) => String.raw`A rod turns about ${T.base}${$.base === 'cart' ? `, and the cart accelerates at ${T.aCart} m/s² along the line the rod points at this instant` : ''}. The rod turns at $\Omega = ${T.W}$ rad/s counterclockwise, with $\dot\Omega = ${T.Wd}$ rad/s². A collar on the rod is ${T.rho} m from the pin, sliding ${$.u > 0 ? 'outward' : 'inward'} along it at ${Math.abs($.u)} m/s. ${$.b === 0 ? 'That speed is steady' : `Measured on the rod, it accelerates ${$.b > 0 ? 'outward' : 'inward'} at ${Math.abs($.b)} m/s²`}. Find the collar's acceleration along the rod and across it.`,
     parts: [
       num('ax', ($) => cartRod($).a[0], 'm/s²', { label: 'acceleration along the rod (outward positive)' }),
       num('ay', ($) => cartRod($).a[1], 'm/s²', { label: 'acceleration across the rod (counterclockwise positive)' }),
@@ -191,8 +191,8 @@ const more = [
       const c = cartRod($);
       const t = c.terms;
       return [
-        String.raw`Along the rod: $a_A + a_{rel} - \Omega^2\rho = ${sig(t.aA[0])} + ${sig($.b)} - ${sig($.W * $.W * $.rho)} = ${sig(c.a[0])}$ m/s².`,
-        String.raw`Across it: $\dot\Omega\rho + 2\Omega v_{rel} = ${sig(t.tangential[1])} + ${sig(t.coriolis[1])} = ${sig(c.a[1])}$ m/s².`,
+        String.raw`Along the rod: $a_A + a_{rel} - \Omega^2\rho = ${sum(sig, t.aA[0], $.b, -$.W * $.W * $.rho)} = ${sig(c.a[0])}$ m/s².`,
+        String.raw`Across it: $\dot\Omega\rho + 2\Omega v_{rel} = ${sum(sig, t.tangential[1], t.coriolis[1])} = ${sig(c.a[1])}$ m/s².`,
       ];
     },
     second: ($) => {

@@ -317,7 +317,7 @@ const chains = [
       const r = block($);
       return [
         String.raw`The swing: $V = \sqrt{2gh} = ${sig(r.V)}$ m/s.`,
-        String.raw`The hit: $mu = (m + M)V$, so $u = ${sig(r.m + $.M)}(${sig(r.V)})/${sig(r.m)} = ${sig(r.u)}$ m/s.`,
+        String.raw`The hit: $mu = (m + M)V$, so $u = ${sig(r.m + $.M)}(${sig(r.V)})/${r.m} = ${sig(r.u)}$ m/s.`,
         String.raw`The bullet had $${sig(0.5 * r.m * r.u ** 2)}$ J and the swing has $${sig(0.5 * (r.m + $.M) * r.V ** 2)}$ J. The wood took the rest.`,
       ];
     },
@@ -358,7 +358,7 @@ const chains = [
     exam: 'u3', ch: '14', kind: 'conceptual', lab: 'paths', src: 'Hibbeler §14.5', topics: ['path', 'energy'], principles: ['energy', 'newton'],
     vars: { ask: choice(['speed', 'Who is faster at the bottom?'], ['time', 'Who gets there first?']) },
     text: (T) => `Two smooth water slides start at the same height and end at the same height, and both are the same length. Slide A is steep first and nearly level after. Slide B is nearly level first and steep after. Two children let go together. ${T.ask}`,
-    parts: [pick('ans', 'the answer is', [
+    parts: [pick('ans', 'it is', [
       ['A', 'the child on A', 'A is steep first, so that child gains speed early and is ahead all the way. At the bottom both have dropped the same height.'],
       ['B', 'the child on B', 'B ends steep, but that child has crawled along the first half.'],
       ['same', 'neither: it is the same', 'The drop is the same, so the speed at the bottom is. The time is not: it depends on how early the speed comes.'],

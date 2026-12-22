@@ -12,7 +12,7 @@
  * this module only calls api.openInLab(inst) and reads api.computed / api.slice().
  */
 import { NO_PLUS_C, constantOfIntegration } from '@flux/core';
-import { mathProse, tex } from './shared.js';
+import { labLine, mathLine, tex } from './shared.js';
 import { createLoop } from '../practice/loop.js';
 
 const EXAM_MINUTES = 50;
@@ -23,7 +23,7 @@ const SET_SIZE = 5;
 const esc = (s) =>
   String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 /** Bank prose: escaped, with `$…$` typeset — the same markup the lab panels use. */
-const prose = (s) => mathProse(s);
+const prose = mathLine;
 
 const KIND_LABEL = { numeric: 'Numeric', conceptual: 'Concept', derivation: 'Derivation' };
 const STATUS_LABEL = {
@@ -737,7 +737,7 @@ export function createPractice(api, bank) {
       return `<div class="pb-banner warn"><span>You changed the setup, so the lab no longer matches this problem.</span><button type="button" class="linkish" data-act="restore">Reset to the problem</button></div>`;
     }
     if (!cur.finished && !cur.peeked) {
-      return `<div class="pb-banner"><span>The ${esc(labTitle)} lab shows this setup. Its numbers are hidden until you solve it.</span><button type="button" class="linkish" data-act="peek" title="Counts as a peek: this attempt won't count as a clean solve">Peek</button></div>`;
+      return `<div class="pb-banner"><span>${labLine(esc(labTitle), cur.tpl)}</span><button type="button" class="linkish" data-act="peek" title="Counts as a peek: this attempt won't count as a clean solve">Peek</button></div>`;
     }
     if (cur.tpl.sim?.read) {
       return `<div class="pb-banner good"><span>The lab is live: its numbers are shown next to your answers. Change the setup to explore.</span>${loop.labButton(cur, api.labId())}</div>`;

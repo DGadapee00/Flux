@@ -516,7 +516,7 @@ const chains = [
     vars: { look: choice(['far', 'far down the road, so the gun looks almost along it'], ['slant', 'where the gun looks across the road at 45°'], ['beside', 'straight across from the gun, at right angles to the road']) },
     text: (T) => `A car drives along a straight road at a steady speed. A radar gun beside it reads only how fast its distance to the car changes. The car is ${T.look}. What does the gun read?`,
     parts: [pick('reads', 'the reading', [
-      ['true', 'very nearly the car’s speed', 'This is when almost all of the velocity lies along the line of sight.'],
+      ['true', 'almost the car’s speed', 'This is when almost all of the velocity lies along the line of sight.'],
       ['low', 'clearly less than the car’s speed, but not zero', 'This is when the velocity has a part along the line of sight and a part across it. The gun misses the part across.'],
       ['zero', 'zero', 'This is when the car moves square to the line of sight, so the distance is not changing.'],
       ['high', 'more than the car’s speed', 'A part of the velocity is never larger than the whole, so the gun cannot read high.'],

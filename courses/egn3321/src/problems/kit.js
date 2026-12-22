@@ -43,6 +43,46 @@ export const sym = (id, expr, vars, get, o = {}) => ({
   label: o.label ?? null,
 });
 
+/** "A 80 kg" reads "an 80 kg". A number takes "an" before 8, 11 and 18, in text or in `$…$`. */
+export const articles = (s) => s.replace(/\b([Aa]) (?=\$?(?:8|1[18](?!\d)))/g, '$1n ');
+
+/**
+ * A sum as TeX: each term is a number and what follows its size. A zero term drops out and a
+ * negative one is subtracted, so line([-1, ''], [3, 't'], [0, 't^2']) reads -1 + 3t.
+ */
+export const line = (...terms) =>
+  terms
+    .filter(([c]) => c !== 0)
+    .map(([c, rest], i) => {
+      const size = Math.abs(c);
+      const body = typeof rest === 'function' ? rest(size) : `${size === 1 && rest ? '' : size}${rest}`;
+      return `${i ? (c < 0 ? ' - ' : ' + ') : c < 0 ? '-' : ''}${body}`;
+    })
+    .join('') || '0';
+
+/** A sum of rounded numbers: a negative one is subtracted, so sum(sig, 2, -3) reads 2 - 3. */
+export const sum = (sig, ...xs) => xs.map((x, i) => (i ? `${x < 0 ? ' - ' : ' + '}${sig(Math.abs(x))}` : sig(x))).join('');
+
+/**
+ * The solution of a concept question opens with the right option and its reason. With two
+ * questions in one, it opens with both answers and the steps give the reasons. Used on the bank
+ * once the coaching is folded in.
+ */
+export function answerFirst(tpl) {
+  if (tpl.kind !== 'conceptual' || !tpl.parts.every((q) => q.kind === 'choice' && !q.multi)) return tpl;
+  const read = (x, ...args) => (typeof x === 'function' ? x(...args) : x);
+  const steps = ($, sig, T) => {
+    const right = tpl.parts.map((q) => read(q.options, $).find((o) => o.value === read(q.correct, $)));
+    const names = right.map((o) => read(o.label, T, $));
+    const why = read(right[0].why, $)?.replace(/^Right: ([a-z]?)/, (_, c) => c.toUpperCase());
+    const first = names.length === 1
+      ? `The answer: ${names[0]}.${why ? ` ${why}` : ''}`
+      : `The answers: ${names.map((n, i) => `${tpl.parts[i].label}, ${n}`).join('; ')}.`;
+    return [first, ...tpl.steps($, sig, T)];
+  };
+  return { ...tpl, steps };
+}
+
 export function problem(spec) {
   return {
     level: 1,
@@ -55,6 +95,9 @@ export function problem(spec) {
     sim: null,
     cases: [],
     ...spec,
+    ...(spec.text ? { text: (...args) => articles(spec.text(...args)) } : {}),
+    // A sum that comes to nothing leaves a rounding crumb such as 4e-15. The solution shows 0.
+    ...(spec.steps ? { steps: ($, sig, T) => spec.steps($, (x, n) => sig(Math.abs(x) < 1e-9 ? 0 : x, n), T) } : {}),
   };
 }
 

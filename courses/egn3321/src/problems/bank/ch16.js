@@ -177,7 +177,7 @@ const ch16 = [
     ],
     level: 1,
     hints: ['Work in feet and radians per second. An open belt does not reverse the rotation.',
-      "The belt speed is the driver radius in feet times omega in rad/s. Divide by the driven radius for its angular velocity.",
+      "The belt speed is r₁ω₁, in feet and rad/s. Divide it by r₂ for the driven angular velocity.",
     ],
     steps: ($, sig) => [
       String.raw`Belt speed: $r_1\omega_1 = ${sig($.r1 * $.w1)}\ \mathrm{ft/s}$.`,
@@ -217,13 +217,15 @@ const ch16 = [
     ],
     level: 2,
     hints: ['Write the slider coordinate from the crank angle and the rod angle. Differentiate that coordinate.',
-      "The rod angle satisfies sin phi = (r/l) sin theta. Differentiate x = r cos theta + l cos phi, and keep omega equal to the crank rate.",
+      "The rod’s angle has sin φ = (r/ℓ) sin θ. Differentiate x = r cos θ + ℓ cos φ, with ω the crank’s rate.",
     ],
     steps: ($, sig) => {
       const row = sliderCrank({ r: $.r, l: $.l, theta: $.theta * DEG, omega: $.omega, alpha: 0 });
+      const phi = Math.asin(($.r * Math.sin($.theta * DEG)) / $.l);
       return [
-        String.raw`$\sin\phi=(r/\ell)\sin\theta$, and $x=${sig(row.x)}\ \mathrm{m}$.`,
-        String.raw`Differentiating $x$ gives $v=${sig(row.v)}\ \mathrm{m/s}$.`,
+        String.raw`$\sin\varphi = (r/\ell)\sin\theta$ gives $\varphi = ${sig(phi / DEG)}^\circ$, so $x = r\cos\theta + \ell\cos\varphi = ${sig(row.x)}$ m.`,
+        String.raw`Differentiate the first: $\dot\varphi = r\omega\cos\theta/(\ell\cos\varphi) = ${sig(($.r * $.omega * Math.cos($.theta * DEG)) / ($.l * Math.cos(phi)))}$ rad/s.`,
+        String.raw`Then $v = -r\omega\sin\theta - \ell\dot\varphi\sin\varphi = ${sig(row.v)}$ m/s.`,
       ];
     },
     second: ($) => {
@@ -273,8 +275,8 @@ const ch16 = [
       num('vy', ($) => relativeVelocity({ x: $.vax, y: $.vay, z: 0 }, $.omega, { x: $.rx, y: $.ry, z: 0 }).y, 'm/s', { label: 'y component of v_B' }),
     ],
     level: 2,
-    hints: ['Add omega cross r to the velocity of A. That cross product is perpendicular to the bar.',
-      "With omega counterclockwise, the cross product is (−omega y, omega x). Add that vector to the velocity of A.",
+    hints: ['Add ω × r to the velocity of A. That product is perpendicular to the bar.',
+      "With ω counterclockwise and r = (x, y) from A to B, ω × r = (−ωy, ωx).",
     ],
     steps: ($, sig) => {
       const row = relativeVelocity({ x: $.vax, y: $.vay, z: 0 }, $.omega, { x: $.rx, y: $.ry, z: 0 });
@@ -328,7 +330,7 @@ const ch16 = [
     ],
     level: 2,
     hints: ['The instantaneous centre is the corner across from the ladder. Divide the foot speed by the height of the top.',
-      "The top speed is omega times the horizontal reach of the ladder. That reach is the distance from the corner to the top.",
+      "The speed of the top is ω times the horizontal reach of the ladder. That reach is the distance from the corner to the top.",
     ],
     steps: ($, sig) => {
       const row = ladder($.L, $.theta, $.v);
@@ -382,7 +384,7 @@ const ch16 = [
     ],
     level: 1,
     hints: ['The contact point is the instantaneous centre. The top is two radii away, so it moves at twice the centre speed.',
-      "Measure the mark from the contact point. Its speed is omega times its distance to that point.",
+      "Measure the mark from the contact point. Its speed is ω times its distance from that point.",
     ],
     steps: ($, sig) => {
       const row = rollingPoint({ radius: $.R, speed: $.v, phi: $.phi * DEG });
@@ -426,14 +428,20 @@ const ch16 = [
     ],
     level: 3,
     hints: ['Differentiate the slider position a second time. Zero velocity at a dead centre does not make the acceleration zero.',
-      "The product rule on the angle leaves an omega-squared term in that second derivative.",
-      "At a dead centre the velocity is zero. That omega-squared term in the acceleration remains.",
+      "The product rule leaves a term with ω² in that second derivative.",
+      "At a dead centre the velocity is zero, but the ω² term is not.",
     ],
     steps: ($, sig) => {
       const row = sliderCrank({ r: $.r, l: $.l, theta: $.theta * DEG, omega: $.omega, alpha: $.alpha });
+      const [s, c] = [Math.sin($.theta * DEG), Math.cos($.theta * DEG)];
+      const phi = Math.asin(($.r * s) / $.l);
+      const phid = ($.r * $.omega * c) / ($.l * Math.cos(phi));
+      const phidd = ($.r * ($.alpha * c - $.omega ** 2 * s) + $.l * phid ** 2 * Math.sin(phi)) / ($.l * Math.cos(phi));
       return [
-        String.raw`$a_B = a_A + \alpha\times r - \omega^2 r$.`,
-        String.raw`The slider acceleration is ${sig(row.a)} m/s².`,
+        String.raw`$x = r\cos\theta + \ell\cos\varphi$ with $\ell\sin\varphi = r\sin\theta$, so $\varphi = ${sig(phi / DEG)}^\circ$.`,
+        String.raw`$\dot\varphi = r\omega\cos\theta/(\ell\cos\varphi) = ${sig(phid)}$ rad/s.`,
+        String.raw`$\ddot\varphi = (r\alpha\cos\theta - r\omega^2\sin\theta + \ell\dot\varphi^2\sin\varphi)/(\ell\cos\varphi) = ${sig(phidd)}$ rad/s².`,
+        String.raw`$\ddot x = -r\alpha\sin\theta - r\omega^2\cos\theta - \ell\ddot\varphi\sin\varphi - \ell\dot\varphi^2\cos\varphi = ${sig(row.a)}$ m/s².`,
       ];
     },
     second: ($) => ({ a: sliderDiff($).a }),

@@ -2,7 +2,7 @@
  * Unit 2 additions (D36): pulley constraints (Hibbeler §12.9) with forces (§13.4), drag and terminal
  * speed (§13.4; 8.01SC 14.x), and the polar equations of motion (§13.6). Each opens its lab.
  */
-import { quadraticFall, rk4Line } from '@flux/subjects/mechanics/drag.js';
+import { rk4Line } from '@flux/subjects/mechanics/drag.js';
 import { polarComponents, polarNumeric } from '@flux/subjects/mechanics/polar.js';
 import { tackle, tackleSpeed } from '@flux/subjects/mechanics/pulley.js';
 import { G, choice, kase, num, problem, range } from '../kit.js';
@@ -233,7 +233,7 @@ const more = [
       moment: choice(
         ['release', 'at the instant they are let go'],
         ['partway', 'when each is falling at 10 m/s'],
-        ['terminal', 'after a very long fall, each at its own steady speed'],
+        ['terminal', 'after a long fall, each at its own steady speed'],
       ),
     },
     text: (T) => `Two balls of the same size and shape are dropped together from a tall tower. One is a baseball; the other is steel, eight times as heavy. Air drag acts on both. Compare their accelerations ${T.moment}.`,

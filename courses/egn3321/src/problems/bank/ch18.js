@@ -159,8 +159,8 @@ const ch18 = [
       num('total', ($) => rollKE($).total, 'J', { label: 'total' }),
     ],
     level: 2,
-    hints: ['Translation is one half m v squared. Rotation uses k = I over m R squared, and rolling sets omega = v/R.',
-      "For rolling, omega is v over R. The spin term is then one half k m v squared, with k = I_G over m R squared.",
+    hints: ['Translation is ½mv². Rotation is ½I_Gω², and rolling sets ω = v/R.',
+      "With k = I_G/(mR²), the rotation is ½kmv².",
     ],
     steps: ($, sig) => {
       const row = rollKE($);
@@ -213,7 +213,7 @@ const ch18 = [
     ],
     level: 2,
     hints: ['Mass and radius cancel. Compare 1 + k for a sphere (k = 2/5), a disk (k = 1/2), and a hoop (k = 1).',
-      "Set the drop in height equal to one half m v squared times (1 + k). Mass and radius cancel. The smallest k finishes first.",
+      "Energy gives mgh = ½mv²(1 + k). Mass and radius cancel. The smallest k finishes first.",
     ],
     steps: ($, sig) => {
       const row = raceByHand($);
@@ -246,7 +246,7 @@ const ch18 = [
 
   problem({
     id: 'u7.18.race-ft',
-    title: 'A sphere in US customary units',
+    title: 'A rolling body in US customary units',
     exam: 'u7',
     ch: '18',
     lab: null,
@@ -262,8 +262,8 @@ const ch18 = [
       num('v', ($) => Math.sqrt((2 * G_FT * $.s * 0.5) / (1 + ROLL_K[$.shape])), 'ft/s', { label: 'speed' }),
     ],
     level: 2,
-    hints: ['A sphere has k = 2/5, a disk 1/2, a hoop 1. The weight cancels, and g is 32.2 ft/s squared.',
-      "The height dropped is the slope length times sin of 30 degrees. Set m g times it equal to one half m v squared times (1 + k).",
+    hints: ['A sphere has k = 2/5, a disk 1/2, a hoop 1. The weight cancels, and g is 32.2 ft/s².',
+      "The height dropped is s sin 30°. Then mgs sin 30° = ½mv²(1 + k).",
     ],
     steps: ($, sig) => {
       const k = ROLL_K[$.shape];
@@ -304,15 +304,15 @@ const ch18 = [
       num('vG', ($) => barRelease($).vG, 'm/s', { label: 'speed of G' }),
     ],
     level: 2,
-    hints: ['Only the weight does work: the pin does not move. I about the pin is m L squared over 3.',
-      "Find how far the centre has dropped: L/2 at the bottom, and (L/2) sin 30° when the bar is 30° below the horizontal. Set m g times that drop equal to one half I_O omega squared.",
+    hints: ['Only the weight does work: the pin does not move. About the pin, I_O = mL²/3.',
+      "Find how far the centre has dropped: L/2 at the bottom, and (L/2) sin 30° when the bar is 30° below the horizontal. Set mg times that drop equal to ½I_Oω².",
     ],
     steps: ($, sig) => {
       const row = barByHand($);
       const drop = $.at === 'bottom' ? 'L/2' : String.raw`(L/2)\sin 30^\circ = L/4`;
       return [
         String.raw`The centre drops $${drop}$, and $I_O=mL^2/3$.`,
-        String.raw`$\tfrac{1}{2}I_O\omega^2=mg\cdot${drop.split('=').pop().trim()}$, so $\omega=${sig(row.omega)}\ \mathrm{rad/s}$.`,
+        String.raw`$\tfrac{1}{2}I_O\omega^2=mg\cdot ${drop.split('=').pop().trim()}$, so $\omega=${sig(row.omega)}\ \mathrm{rad/s}$.`,
         String.raw`$v_G=\omega L/2=${sig(row.vG)}\ \mathrm{m/s}$.`,
       ];
     },
@@ -353,9 +353,9 @@ const ch18 = [
       num('omega', ($) => coupleRelease($).omega, 'rad/s', { label: 'angular speed' }),
     ],
     level: 3,
-    hints: ['The spring work is one half kappa times (pi/2) squared. Its sign depends on whether the bar turns toward the spring’s rest angle or away from it.',
-      "Add the spring work, with its sign, to m g times (L/2). That sum is the kinetic energy at the bottom.",
-      "The angle in the spring is pi/2 radians. I_O is m L squared over 3, and omega is the square root of 2T over I_O.",
+    hints: ['The size of the spring’s work is ½κ(π/2)². Its sign depends on whether the bar turns toward the spring’s rest angle or away from it.',
+      "Add the spring’s work, with its sign, to mgL/2. That sum is the kinetic energy at the bottom.",
+      "Use radians: a right angle is π/2. Then T = ½I_Oω², with I_O = mL²/3.",
     ],
     steps: ($, sig) => {
       const row = coupleByHand($);
@@ -400,9 +400,9 @@ const ch18 = [
       num('vG', ($) => slotsRelease($).vG, 'm/s', { label: 'speed of G' }),
     ],
     level: 3,
-    hints: ['The instantaneous centre is the corner opposite the rod. I about that corner is m L squared over 3.',
-      "The centre drops (L/2) times (sin of theta1 minus sin of theta2). Set m g times that drop equal to one half I omega squared.",
-      "The mass centre is L/2 from the corner, so the speed of G is omega times L/2.",
+    hints: ['The instantaneous centre is the corner opposite the rod. About that corner, I_IC = mL²/3.',
+      "The centre drops (L/2)(sin θ₁ − sin θ₂). Set mg times that drop equal to ½I_ICω².",
+      "The mass centre is L/2 from the corner, so v_G = ωL/2.",
     ],
     steps: ($, sig) => {
       const row = slotsByHand($);
@@ -451,8 +451,8 @@ const ch18 = [
     ],
     level: 3,
     hints: ['The spring natural length equals the rod. It is compressed when the rod is steep, so it speeds the fall.',
-      "At angle theta the spring length is L cos theta, so the compression is L minus L cos theta.",
-      "Include the drop in spring energy with the drop of the centre. I about the corner is still m L squared over 3.",
+      "At angle θ the spring’s length is L cos θ, so its compression is L − L cos θ.",
+      "Include the drop in spring energy with the drop of the centre. About the corner, I_IC is still mL²/3.",
     ],
     steps: ($, sig) => {
       const row = springByHand($);
@@ -503,7 +503,7 @@ const ch18 = [
       num('share', ($) => hillWheel($).share, '%', { label: 'share that is translation' }),
     ],
     level: 2,
-    hints: ['No slipping means the contact point does no work, so only gravity does. Start from rest: T equals m g h.',
+    hints: ['No slipping means the contact point does no work, so only gravity does. From rest, T = mgh.',
       'T = ½ m v² + ½ m k² ω², with ω = v/R. Solve that for v, and the translation share is the first term over the sum.',
     ],
     steps: ($, sig) => {

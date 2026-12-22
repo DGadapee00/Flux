@@ -18,6 +18,6 @@
 - **Second methods.** Every answer has one: v as ∂g/∂P, h as u + Pv, T by bisection on the
   saturation equation, boundary work by Simpson's rule, the mass of air by moles, English units
   computed in English units.
-- **Labs** are plot2d. `compute` is pure; `draw` paints the diagram inside the space the panels
-  leave (`labs/diagram.js`). Each lab declares `sweep(state)`, and labs-check moves that slider
+- **Labs** are flat graphs (`defineLab`), or a surface in 3D where two inputs set the answer
+  (`defineScene3d`). `compute` is pure and the drawing only reads it. Each lab declares `sweep(state)`, and labs-check moves that slider
   end to end.

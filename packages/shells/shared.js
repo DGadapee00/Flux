@@ -15,6 +15,26 @@ const { tex, mathText, mathProse, escapeHTML } = createTex(TEX_MACROS);
 
 export { tex, mathText, mathProse, escapeHTML };
 
+/**
+ * Practice text. Math between `$…$` is typeset. Outside it, a subscript or an exponent written in
+ * plain text (a_r, v_B/A, e^(−t/τ)) is set as one, and a negative number takes a true minus. The
+ * rest is escaped.
+ */
+export function mathLine(s) {
+  return String(s ?? '')
+    .split(/(\$[^$]*\$)/)
+    .map((piece, i) => (i % 2 ? mathProse(piece) : plainMath(escapeHTML(piece))))
+    .join('');
+}
+
+const plainMath = (html) =>
+  html
+    .replace(/\^(?:\(((?:[^()]|\([^()]*\))*)\)|\{([^{}]*)\}|([−-]?[\p{L}\p{Nd}]+))/gu, (_, a, b, c) => `<sup>${a ?? b ?? c}</sup>`)
+    // The slash belongs to the subscript only in a relative quantity: v_B/A, not v_A/v_B or I_O/M.
+    .replace(/(?<=[varω])_([A-Z]\/[A-Z](?:,[xyz])?)(?![_\p{L}\p{Nd}])/gu, '<sub>$1</sub>')
+    .replace(/(?<=[\p{L}\p{M}\p{N})])_([\p{L}\p{Nd}]+)/gu, '<sub>$1</sub>')
+    .replace(/(^|[\s(=≈×])-(?=\d)/g, '$1−');
+
 /** A displayed (centered) equation inside an explainer body. */
 export const eq = (src) => ({ eq: src });
 
@@ -56,3 +76,7 @@ export function matchClass(pct) {
 export function setLawEl(el, lines) {
   el.innerHTML = (lines || []).map((l) => `<div class="law-row">${tex(l)}</div>`).join('');
 }
+
+/** What the practice panel says about the lab beside an unsolved problem: its setup, or only its idea. */
+export const labLine = (title, tpl) =>
+  `The ${title} lab ${tpl.sim ? 'shows this setup' : 'covers the same idea'}. Its numbers are hidden until you solve it.`;

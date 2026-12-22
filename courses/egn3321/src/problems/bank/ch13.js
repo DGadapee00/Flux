@@ -129,13 +129,13 @@ const ch13 = [
         return [
           String.raw`On the table only the string pulls $m_1$ along: $T = m_1 a$. For $m_2$: $m_2 g - T = m_2 a$.`,
           String.raw`Add them: $a = \dfrac{m_2}{m_1 + m_2} g = ${sig(row.a)}\ \mathrm{m/s^2}$.`,
-          String.raw`$T = m_1 a = ${sig(row.T)}\ \mathrm{N}$, less than the hanging weight ${sig($.m2 * G)}\ \mathrm{N}$.`,
+          String.raw`$T = m_1 a = ${sig(row.T)}\ \mathrm{N}$, less than the hanging weight, $${sig($.m2 * G)}\ \mathrm{N}$.`,
         ];
       }
       return [
         String.raw`$a = \dfrac{m_2 - m_1}{m_1 + m_2} g = ${sig(row.a)}\ \mathrm{m/s^2}$.`,
         String.raw`$T = \dfrac{2 m_1 m_2}{m_1 + m_2} g = ${sig(row.T)}\ \mathrm{N}$.`,
-        String.raw`The weight of $m_2$ is ${sig($.m2 * G)}\ \mathrm{N}$. Those two forces agree only when $a = 0$.`,
+        String.raw`The weight of $m_2$ is $${sig($.m2 * G)}\ \mathrm{N}$. Those two forces agree only when $a = 0$.`,
       ];
     },
     second($) {
@@ -194,7 +194,7 @@ const ch13 = [
     ],
     level: 2,
     hints: ['Compare mg sinθ with μₛN before using μₖ. From rest, friction is kinetic only if the block slides.',
-      "The normal is the weight times cos theta. If it slides, the downhill acceleration is g sin theta minus mu_k g cos theta.",
+      "The normal is mg cos θ. If it slides, the downhill acceleration is g sin θ − μₖ g cos θ.",
     ],
     steps: ($, sig) => {
       const row = inclineBlock($, G);
@@ -268,11 +268,14 @@ const ch13 = [
     ],
     steps: ($, sig) => {
       const row = hangingIncline({ block: $.m, hang: $.M, thetaDeg: $.theta, muk: $.muk, mus: $.mus, g: G, v0: 0 });
+      const th = $.theta * DEG;
+      const pull = ($.M - $.m * Math.sin(th)) * G;
       return [
+        String.raw`At rest the unbalanced pull is $Mg - mg\sin\theta = ${sig(pull)}$ N. Static friction can hold $\mu_smg\cos\theta = ${sig($.mus * $.m * G * Math.cos(th))}$ N.`,
         row.holds
           ? String.raw`Static friction holds the system, so $a = 0$ and $T = Mg = ${sig(row.T)}\ \mathrm{N}$.`
-          : String.raw`It slides. $a = ${sig(row.a)}\ \mathrm{m/s^2}$ and $T = M(g - a) = ${sig(row.T)}\ \mathrm{N}$.`,
-        String.raw`The hanging weight is ${sig($.M * G)}\ \mathrm{N}.`,
+          : String.raw`${row.a > 0 ? 'So the hanging mass descends' : 'So the block slides down'}. For the pair, $Mg - mg\sin\theta ${row.a > 0 ? '-' : '+'} \mu_kmg\cos\theta = (M + m)a$ gives $a = ${sig(row.a)}\ \mathrm{m/s^2}$.`,
+        ...(row.holds ? [] : [String.raw`For the hanging mass, $T = M(g - a) = ${sig(row.T)}\ \mathrm{N}$.`]),
       ];
     },
     second: ($) => towSecond($),
@@ -321,16 +324,19 @@ const ch13 = [
     ],
     level: 3,
     hints: ['With no friction there is one speed, √(ρ g tanθ). Friction down the bank raises the maximum. Friction up the bank lowers the minimum.',
-      "Resolve the normal and the friction into horizontal and vertical parts. The vertical sum is zero. The horizontal sum is mass times v squared over the radius.",
+      "Resolve the normal and the friction into horizontal and vertical parts. The vertical sum is zero. The horizontal sum is mv²/ρ.",
       "Friction up the bank and friction down the bank are two free-body diagrams. Each one has its own speed.",
     ],
     steps: ($, sig) => {
       const row = bankedCurve({ mass: $.m, radius: $.R, thetaDeg: $.theta, mu: $.mu, g: G });
       const at = bankedCurve({ mass: $.m, radius: $.R, thetaDeg: $.theta, speed: row.vMax, mu: $.mu, g: G });
       return [
-        String.raw`The no-friction speed is ${sig(row.vDesign)}\ \mathrm{m/s}.`,
-        String.raw`With friction the band is ${sig(row.vMin)} to ${sig(row.vMax)}\ \mathrm{m/s}.`,
-        String.raw`At the top of that band, $N = ${sig(at.N)}\ \mathrm{N}$.`,
+        String.raw`With no friction, $v = \sqrt{Rg\tan\theta} = ${sig(row.vDesign)}$ m/s.`,
+        String.raw`Fastest, with friction down the bank: $v^2 = Rg\,\dfrac{\tan\theta + \mu_s}{1 - \mu_s\tan\theta}$, so $v = ${sig(row.vMax)}$ m/s.`,
+        row.vMin > 0
+          ? String.raw`Slowest, with friction up the bank: $v^2 = Rg\,\dfrac{\tan\theta - \mu_s}{1 + \mu_s\tan\theta}$, so $v = ${sig(row.vMin)}$ m/s.`
+          : String.raw`$\tan\theta$ is no more than $\mu_s$, so friction holds the car on the bank even at rest: the slowest speed is 0.`,
+        String.raw`At the fastest speed the upright forces give $N = \dfrac{mg}{\cos\theta - \mu_s\sin\theta} = ${sig(at.N)}\ \mathrm{N}$.`,
       ];
     },
     second: ($) => bankSecond($),
@@ -387,7 +393,7 @@ const ch13 = [
       const row = verticalLoop({ mass: $.m, radius: $.R, speedBottom: loopVb($), phiDeg: $.phi, g: G });
       return [
         ...($.given === 'drop' ? [String.raw`At the bottom, $v_b = \sqrt{2gh} = ${sig(loopVb($))}\ \mathrm{m/s}$.`] : []),
-        String.raw`The drop from the start is ${sig(row.drop)}\ \mathrm{m}, so $v = ${sig(row.speed)}\ \mathrm{m/s}$.`,
+        String.raw`The drop from the start is ${sig(row.drop)} m, so $v = ${sig(row.speed)}\ \mathrm{m/s}$.`,
         String.raw`$N = m(v^2/\rho + g\cos\phi) = ${sig(row.N)}\ \mathrm{N}$.`,
       ];
     },
@@ -432,13 +438,13 @@ const ch13 = [
     ],
     level: 2,
     hints: ['The spring force is kx along the rod. The rod force cancels the part of the weight perpendicular to the rod.',
-      "Along the rod, the downhill part of the weight minus k x equals mass times acceleration. x is the stretch, measured down the rod from the unstretched point.",
+      "Along the rod, mg sin θ − kx = ma. x is the stretch, measured down the rod from the unstretched point.",
     ],
     steps: ($, sig) => {
       const row = springCollar({ mass: $.m, k: $.k, x: $.x, thetaDeg: $.theta, g: G });
       return [
         ...($.given === 'length' ? [String.raw`The stretch is the length less the free length: $x = ${sig(0.3 + $.x)} - 0.300 = ${sig($.x)}\ \mathrm{m}$.`] : []),
-        String.raw`The spring force is ${sig(row.spring)}\ \mathrm{N} up the rod when the stretch is positive.`,
+        String.raw`The spring is ${row.spring < 0 ? 'squeezed, so it pushes down' : 'stretched, so it pulls up'} the rod: ${sig(Math.abs(row.spring))} N.`,
         String.raw`$a = g\sin\theta - (k/m) x = ${sig(row.a)}\ \mathrm{m/s^2}$.`,
         String.raw`$N = mg\cos\theta = ${sig(row.N)}\ \mathrm{N}$.`,
       ];
@@ -472,15 +478,15 @@ const ch13 = [
     ],
     level: 2,
     hints: ['The US customary mass unit in F = ma is the slug. The weight is m times 32.2.',
-      "The normal is the weight times cos theta. Test static friction against the downhill part of the weight before using mu_k.",
+      "The normal is mg cos θ. Test static friction against the downhill part of the weight before using μₖ.",
     ],
     steps: ($, sig) => {
       const row = blockMotion($, G_FT);
       return [
-        String.raw`The weight is ${sig($.m * G_FT)}\ \mathrm{lb}. $N = ${sig(row.N)}\ \mathrm{lb}$.`,
+        String.raw`The weight is ${sig($.m * G_FT)} lb, and $N = ${sig(row.N)}\ \mathrm{lb}$.`,
         row.a === 0
-          ? 'Static friction holds the block, so the acceleration is zero.'
-          : String.raw`$a = ${sig(row.a)}\ \mathrm{ft/s^2}$ down the plane.`,
+          ? String.raw`$mg\sin\theta = ${sig($.m * G_FT * Math.sin($.theta * DEG))}$ lb is no more than $\mu_sN = ${sig($.mus * row.N)}$ lb, so static friction holds it and $a = 0$.`
+          : String.raw`$mg\sin\theta = ${sig($.m * G_FT * Math.sin($.theta * DEG))}$ lb is more than $\mu_sN = ${sig($.mus * row.N)}$ lb, so it slides: $a = g(\sin\theta - \mu_k\cos\theta) = ${sig(row.a)}\ \mathrm{ft/s^2}$.`,
       ];
     },
     second: ($) => blockByFriction($, G_FT),

@@ -1,7 +1,7 @@
 # Provenance
 
 EML 3100 Thermodynamics lives in this folder. There is no earlier repo to snapshot. The course is
-written here, unit by unit. Units 1 and 2 are in.
+written here, unit by unit. All five units are in.
 
 ## Textbooks (docs/history/guidance-2026-11-02/DECISIONS.md, D13)
 
@@ -29,15 +29,30 @@ copied.
 
 ## What course material is here
 
-Unit 1 is pure substances and ideal gases (Yan Ch 2–3). The lab is a P–v and T–v diagram of water
-(`phase`) with the saturation dome and three paths: an isobar, a rigid tank and an isotherm. The
-problems cover phases, quality, table interpolation, the ideal-gas law in SI and English units,
-and the compressibility factor of steam.
+Unit 1 is pure substances and ideal gases (Yan Ch 2 and 3). The labs are a manometer
+(`manometer`), a substance on its own surface of pressure, volume and temperature (`phase`), and
+the compressibility factor of a gas (`real-gas`). The problems cover pressure, phases, quality,
+property tables, the ideal-gas law in SI and English units, and when a gas is ideal.
 
-Unit 2 is the first law for closed systems (Yan Ch 4). The lab is a piston–cylinder (`piston`)
-with air at constant pressure, constant temperature, or polytropic, and steam at constant
-pressure. The problems cover boundary work in SI and English units, rigid tanks of steam, steam at
-constant pressure, and air with temperature-dependent specific heats.
+Unit 2 is the first law for closed systems (Yan Ch 4). The labs are a piston and cylinder with
+its P–v graph (`piston`), an energy balance that runs for a day (`balance`), and two bodies that
+come to one temperature (`quench`). The problems cover boundary work, polytropic processes,
+specific heats, solids and liquids, and steam in tanks and cylinders.
+
+Unit 3 is mass and energy for control volumes (Yan Ch 5). The labs are a nozzle (`nozzle`),
+steady-flow devices on an enthalpy surface (`devices`), and two streams that pass heat
+(`heater`). The problems cover mass flow, turbines, compressors, pumps, nozzles, throttles,
+mixing and heat exchangers.
+
+Unit 4 is cycles and the second law (Yan Ch 6). The labs are the Carnot cycle (`carnot`), what
+the second law allows (`claims`), the best a heat pump can do (`ac`), and a gas turbine
+(`brayton`). The problems cover heat engines, refrigerators, the Carnot limit, claims to check,
+and the ideal gas turbine.
+
+Unit 5 is entropy (Yan Ch 6). The labs are two bodies coming to one temperature (`equilibrium`),
+heat as an area on a T–s graph (`ts`), isentropic efficiency (`efficiency`), and the entropy made
+in a wall (`wall`). The problems cover the entropy of steam, liquids and gases, isentropic
+efficiency, and lost work.
 
 All numbers in the problems are generated. Worked cases use numbers computed for this bank and
 cite the section their method comes from. No textbook example or problem number is copied or

@@ -16,7 +16,9 @@
  *   8. a `why` on every option of every choice part
  *   9. at least two traps per numeric template, each a value the grader rejects with its own
  *      message in at least 3 of 4 versions (a trap that lands on the answer teaches nothing)
- *  10. a third of each unit conceptual (the standard asks 25%), and 60% of the bank varied by structure
+ *  10. at least 25% of each unit conceptual, and 60% of the bank varied by structure
+ *  11. plain words outside the TeX: no stray TeX, no symbol spelled out, no "+ -" in a sum, and a
+ *      concept solution that opens with its answer
  */
 import { dimEqual, formatDim, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { LAB_META, EXAMS } from '../src/data/catalog.js';
@@ -62,8 +64,17 @@ function checkRender(tpl, inst) {
     ...r.hints,
   ];
   const blob = strings.join('\n');
+  if (tpl.kind === 'conceptual' && r.parts.every((p) => p.options) && !/^The answers?: /.test(r.steps[0])) {
+    err(tpl.id, `the solution does not open with the answer: ${r.steps[0]}`);
+  }
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
   for (const s of strings) {
+    const words = s.replace(/\$[^$]*\$/g, ' ');
+    if (/[$\\]/.test(words)) err(tpl.id, `TeX outside its dollar signs: ${s}`);
+    if (/\b(theta|omega|alpha|mu_[ks]|sqrt|cdot)\b/i.test(words)) err(tpl.id, `a symbol spelled out: ${s}`);
+    if (/\b(L|R|r|k|m|v) squared\b/.test(words)) err(tpl.id, `a power spelled out: ${s}`);
+    if (/[+−-] [-−]\s?\d/.test(s)) err(tpl.id, `a sum with two signs together: ${s}`);
+    if (/\b[Aa] \$?(8|11|18)(?!\d)/.test(s)) err(tpl.id, `"a" where "an" belongs: ${s}`);
     if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
   }
 }

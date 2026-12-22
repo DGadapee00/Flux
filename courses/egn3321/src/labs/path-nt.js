@@ -143,7 +143,7 @@ export default defineScene({
   },
   sliders: [
     ['speed', 'Speed at the marked instant (m/s)', (s) => (s.speed < 6 && s.c > 0.2 ? [0.5, 10, 0.1] : [2, 40, 0.5]), CSS.yellow],
-    ['at', 'Rate the speed changes, a_t (m/s²)', [-6, 6, 0.1], CSS.green],
+    ['at', 'Rate the speed changes (m/s²)', [-6, 6, 0.1], CSS.green],
     ['c', 'How sharp the road is', (s) => (s.shape === 'sine' ? [1, 14, 0.1] : s.c > 0.2 ? [0.2, 3, 0.05] : [0.004, 0.08, 0.001])],
   ],
   set(s, key, v) {
@@ -259,7 +259,7 @@ export default defineScene({
     return [{ object: h.car, r: 0.2 }];
   },
   law: () => [String.raw`\textcolor{#83c167}{a_t=\dot v}\qquad\textcolor{#58c4dd}{a_n=\frac{v^2}{\rho}}`, String.raw`\rho=\frac{(1+y'^2)^{3/2}}{|y''|}`],
-  liveRows: (s, c) => term('speed', `${fig(c.v)} m/s`, CSS.yellow) + term('radius', `${c.rho > 1e6 ? 'straight' : `${fig(c.rho)} m`}`) + term('along, a_t', `${fig(c.at)} m/s²`, CSS.green) + term('across, a_n', `${fig(c.an)} m/s²`, CSS.blue)
+  liveRows: (s, c) => term('speed', `${fig(c.v)} m/s`, CSS.yellow) + term('radius', `${c.rho > 1e6 ? 'straight' : `${fig(c.rho)} m`}`) + term('along the road', `${fig(c.at)} m/s²`, CSS.green) + term('across it', `${fig(c.an)} m/s²`, CSS.blue)
     + total('acceleration', `${fig(c.magA)} m/s²`),
   coach(s, c) {
     if (s.shape === 'sine') return { title: 'Zero in the middle of the S', body: `The speed never changes, so every bit of the acceleration is across the road. It points into each bend, and it drops to zero where the road swaps sides, because there the road is straight for an instant. Here it is ${fig(c.an)} m/s².` };

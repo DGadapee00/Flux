@@ -1,23 +1,25 @@
 # Provenance
 
 EGN 3321 Dynamics lives in this folder. There is no earlier public repo to snapshot.
-The course is written here, unit by unit. Units 1 through 7 are in.
+The course is written here, unit by unit. All eight units are in.
 
 ## What course material is here
 
-Unit 1 is particle kinematics. The labs are rectilinear motion, normal and tangential
-components, and relative motion on translating axes. The problems cover Hibbeler
-Statics §1.3–1.6 (units, homogeneity, significant figures) and Hibbeler Dynamics
-Chapter 12 (rectilinear motion, erratic graphs, projectiles, n–t, relative motion).
-Each template cites the section in `src`. The numbers are generated. No textbook
-example number is copied or invented.
+Unit 1 is particle kinematics. The labs are motion graphs (`rectilinear`), a projectile
+(`projectile`), a car on a curved road (`path-nt`), a collar on a turning arm (`polar`), and
+two bodies seen from one of them (`relative`). The problems cover Hibbeler Statics §1.3–1.6
+(units, homogeneity, significant figures) and Hibbeler Dynamics Chapter 12 (rectilinear
+motion, erratic graphs, projectiles, normal and tangential components, polar coordinates,
+relative motion). Each template cites the section in `src`. The numbers are generated. No
+textbook example number is copied or invented.
 
-Unit 2 is particle kinetics: force and acceleration. The labs are blocks and pulleys
-(`fma`) and a banked curve with a vertical loop (`curve`). The problems cover
-Hibbeler Dynamics Chapter 13. The numbers are generated and cited by section.
+Unit 2 is particle kinetics: force and acceleration. The labs are a block on a slope
+(`fma`), pulleys (`pulleys`), drag (`drag`), a banked curve (`curve`) and a vertical loop
+(`loop`). The problems cover Hibbeler Dynamics Chapter 13. The numbers are generated and cited by section.
 
-Unit 3 is impulse and momentum (id `u4`). The labs are an F–t area (`impulse`), central and
-oblique impact (`impact`), and a rocket at constant burn rate (`rocket`, §15.9).
+Unit 3 is impulse and momentum (id `u4`). The labs are a force pulse and its
+area (`impulse`), central and oblique impact (`impact`), and a rocket with one or two stages
+(`rocket`, §15.9).
 The problems cover Hibbeler Dynamics Chapter 15: impulse, recoil, a bullet and a
 block, central and oblique impact, angular momentum of a particle, and the rocket
 in SI and in US customary units. The numbers are generated and cited by section.
@@ -56,9 +58,9 @@ swung bat (`strike`). The problems cover Hibbeler Dynamics Chapter 19: angular m
 angular impulse, conservation of angular momentum and eccentric impact. The rules for the
 bat and the ball are cited in the notes. The numbers are generated and cited by section.
 
-The notes for Units 1 through 8 are rewritten from the section list. They are not a
-transcription. A common-mistake box names a mistake a student would make by trusting
-a common slip, and it cites the section.
+The notes are written from the section list. They are not a
+transcription. A common-mistake box names a mistake students make there, and it
+cites the section.
 
 ## What is not here
 
@@ -66,6 +68,6 @@ The owner's course pack set the coverage and the order. It is copyrighted. It is
 in this folder: no PDF, no instructor notes, no worked example copied from the pack,
 and no pack wording. There is no `incoming/` folder.
 
-Sections the pack does not name stay out. See `CONVENTIONS.md`.
+`CONVENTIONS.md` lists the two sections that are left out.
 
 Student names, grades, and submissions are not in this folder.

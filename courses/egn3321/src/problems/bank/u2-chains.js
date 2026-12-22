@@ -225,7 +225,7 @@ const chains = [
 
   problem({
     id: 'u2.13.hill',
-    title: 'Over a crest, or through a dip, with numbers',
+    title: 'The road’s push on a crest or in a dip',
     exam: 'u2', ch: '13', lab: 'loop', src: 'Hibbeler §13.5', topics: ['loop'], principles: ['newton', 'curv-kin'],
     vars: { spot: choice(['crest', 'the top of a crest'], ['dip', 'the foot of a dip']), m: range(900, 1800, 100, 'kg'), R: range(40, 90, 5, 'm'), v: range(10, 20, 1, 'm/s') },
     valid: ($) => $.v ** 2 < 0.85 * G * $.R,

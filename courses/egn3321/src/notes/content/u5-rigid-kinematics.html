@@ -127,34 +127,34 @@ v = r\omega, \qquad a_t = r\alpha, \qquad a_n = r\omega^2.
 <p class="lead-in">Section 2's algebra grows with every link. Relative velocity avoids it: know one point's velocity and the spin, and you know them all. Most linkage problems use this tool.</p>
 <p>Two points of a rigid body differ by a rotation. The velocity of B is the velocity of A plus \(\omega\) crossed with the vector from A to B.</p>
 <div class="box why"><span class="tag">Why</span>
-<p>Positions add: \(\vec r_B = \vec r_A + \vec r_{B/A}\). A rigid body keeps the length of \(\vec r_{B/A}\) fixed, so that vector can only turn. A vector of fixed length turning at \(\omega\) changes at \(\omega\times\vec r_{B/A}\), perpendicular to itself. Differentiate the sum.</p>
+<p>Positions add: \(\vec r_B = \vec r_A + \vec r_{B/A}\). A rigid body keeps the length of \(\vec r_{B/A}\) fixed, so that vector can only turn. A vector of fixed length turning at \(\omega\) changes at \(\vec\omega\times\vec r_{B/A}\), perpendicular to itself. Differentiate the sum.</p>
 </div>
 \[
-\vec v_B = \vec v_A + \omega\times\vec r_{B/A}.
+\vec v_B = \vec v_A + \vec\omega\times\vec r_{B/A}.
 \]
 <p>Any point of the body can serve as A. Choose the one whose velocity is known completely, such as a pin on a crank or a point on a guide. Choose B where one direction is known, such as a slider. Each vector equation gives two scalar equations, so it can find two unknowns: usually \(\omega\) and one speed.</p>
 <div class="box ex"><span class="tag">Worked example · a bar</span>
 <p>Point A moves at (1, 0.5) m/s. Point B is 0.4 m to the right and 0.3 m up. \(\omega\) is 2 rad/s counterclockwise. The velocity of B is (0.4, 1.3) m/s.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the ladder by relative velocity</span>
-<p>The same 4 m ladder at 60°. Take A at the foot, moving at (2, 0) m/s, and B at the top, which can only move vertically. Then \(\vec r_{B/A} = (-2, 3.46)\) m. The cross product gives \(\omega\mathbf{k}\times\vec r_{B/A} = (-3.46\omega, -2\omega)\).</p>
+<p>The same 4 m ladder at 60°. Take A at the foot, moving at (2, 0) m/s, and B at the top, which can only move vertically. Then \(\vec r_{B/A} = (-2, 3.46)\) m. The cross product gives \(\omega\hat k\times\vec r_{B/A} = (-3.46\omega, -2\omega)\).</p>
 <p>B has no horizontal velocity, so \(2 - 3.46\omega = 0\), and \(\omega = 0.577\) rad/s. Then \(v_{B,y} = -2(0.577) = -1.155\) m/s. Geometry and relative velocity agree.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a wheel's top, relatively</span>
-<p>A wheel of radius \(R\) rolls with its centre at \(v\) and \(\omega = -v/R\) (clockwise). Take A at the centre. The top is at \(\vec r_{B/A} = (0, R)\). Then \(\omega\mathbf{k}\times(0, R) = (-\omega R, 0) = (v, 0)\). So the top moves at \(v + v = 2v\). The bottom, at \((0, -R)\), gets \(v - v = 0\). Section 4 reaches both from the instantaneous centre.</p>
+<p>A wheel of radius \(R\) rolls with its centre at \(v\) and \(\omega = -v/R\) (clockwise). Take A at the centre. The top is at \(\vec r_{B/A} = (0, R)\). Then \(\omega\hat k\times(0, R) = (-\omega R, 0) = (v, 0)\). So the top moves at \(v + v = 2v\). The bottom, at \((0, -R)\), gets \(v - v = 0\). Section 4 reaches both from the instantaneous centre.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Dropping the minus sign in \(\omega\mathbf{k}\times(x, y) = (-\omega y,\ \omega x)\). For the bar, the rotation adds \((-0.6, 0.8)\) m/s. With the sign lost it adds \((0.6, 0.8)\), and B moves at \((1.6, 1.3)\) m/s instead of \((0.4, 1.3)\). That arrow is not perpendicular to the bar, which a rigid bar forbids. Hibbeler §16.5.</p>
+<p>Dropping the minus sign in \(\omega\hat k\times(x, y) = (-\omega y,\ \omega x)\). For the bar, the rotation adds \((-0.6, 0.8)\) m/s. With the sign lost it adds \((0.6, 0.8)\), and B moves at \((1.6, 1.3)\) m/s instead of \((0.4, 1.3)\). That arrow is not perpendicular to the bar, which a rigid bar forbids. Hibbeler §16.5.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Leaving out \(\vec v_A\). The rotation term is B's velocity relative to A. On its own it gives \((-0.6, 0.8)\) m/s for the bar, the velocity B would have if A were pinned.</p>
 </div>
 <div class="box key"><span class="tag">Key</span>
-<p>Positive \(\omega\) is counterclockwise: \(\omega\mathbf{k}\times(x, y) = (-\omega y,\ \omega x)\). Each constraint, such as a guide or a pin, gives one scalar equation.</p>
+<p>Positive \(\omega\) is counterclockwise: \(\omega\hat k\times(x, y) = (-\omega y,\ \omega x)\). Each constraint, such as a guide or a pin, gives one scalar equation.</p>
 </div>
 <p>In the Centre lab, the free bar is the bar of the first example. Slide the yellow dot from A to B and watch the velocity turn and change length. The difference from A grows in step with the distance.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The body is rigid, so the distance from A to B is fixed. A body that bends would need another term in the relative velocity. The equation also assumes plane motion: one \(\omega\), along \(\mathbf{k}\).</p>
+<p>The body is rigid, so the distance from A to B is fixed. A body that bends would need another term in the relative velocity. The equation also assumes plane motion: one \(\omega\), along \(\hat k\).</p>
 </div>
 <p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/28-2-introduction-to-translation-and-rotation/" target="_blank" rel="noopener">28.2 Introduction to Translation and Rotation</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/35-1-translation-and-rotation-of-a-wheel/" target="_blank" rel="noopener">35.1 Translation and Rotation of a Wheel</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/velocity-acceleration-and-rotational-motion/" target="_blank" rel="noopener">Lecture 2, Velocity, Acceleration, and Rotational Motion</a>.</p>
 </section>
@@ -163,7 +163,7 @@ v = r\omega, \qquad a_t = r\alpha, \qquad a_n = r\omega^2.
 <p class="lead-in">Relative velocity still needs vector algebra at each point. The instantaneous centre removes it. Every speed becomes a distance times \(\omega\), so a linkage can be solved with a sketch and a ruler.</p>
 <p>The instantaneous centre is the point of the body, or of its extension, whose velocity is zero at this instant. Every other point moves perpendicular to the line drawn from the centre, with speed \(\omega\) times that distance.</p>
 <div class="box why"><span class="tag">Why</span>
-<p>Put A at the instantaneous centre, where \(\vec v_A = 0\). The relative velocity equation leaves \(\vec v_B = \omega\times\vec r_{B/IC}\). So every point moves perpendicular to its line from the centre, at \(\omega\) times its distance. Turned around, the perpendiculars to two known velocities meet at the centre.</p>
+<p>Put A at the instantaneous centre, where \(\vec v_A = 0\). The relative velocity equation leaves \(\vec v_B = \vec\omega\times\vec r_{B/IC}\). So every point moves perpendicular to its line from the centre, at \(\omega\) times its distance. Turned around, the perpendiculars to two known velocities meet at the centre.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a sliding ladder</span>
 <p>A 4 m ladder leans at 60° to the floor. The foot moves out at 2 m/s. The centre is the corner across from the ladder. \(\omega\) is 0.577 rad/s. The top falls at 1.155 m/s.</p>
@@ -179,7 +179,7 @@ v = r\omega, \qquad a_t = r\alpha, \qquad a_n = r\omega^2.
 <p>The ladder's midpoint, at 60°, is 2 m from the instantaneous centre, the half-diagonal of the rectangle the ladder spans. It moves at \(2 \times 0.577 = 1.155\) m/s, perpendicular to that line. Every point on the ladder is at a different distance, so every point has a different speed.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a free bar</span>
-<p>Take the bar of section 3 again. A moves at (1, 0.5) m/s and \(\omega = 2\) rad/s. The centre is square to A\'s velocity, at a distance \(v_A/\omega = 1.118/2 = 0.559\) m. In components it is at \((-0.5/2,\ 1/2) = (-0.25, 0.5)\) m from A.</p>
+<p>Take the bar of section 3 again. A moves at (1, 0.5) m/s and \(\omega = 2\) rad/s. The centre is square to A's velocity, at a distance \(v_A/\omega = 1.118/2 = 0.559\) m. In components it is at \((-0.5/2,\ 1/2) = (-0.25, 0.5)\) m from A.</p>
 <p>B is at (0.4, 0.3) m, so it is \(\sqrt{0.65^2 + 0.2^2} = 0.68\) m from the centre and moves at \(2(0.68) = 1.36\) m/s. That is the length of (0.4, 1.3). Nothing holds the bar at its centre: the point lies off the bar, in empty space.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a four-bar</span>
@@ -201,12 +201,12 @@ v = r\omega, \qquad a_t = r\alpha, \qquad a_n = r\omega^2.
 <section class="topic" id="s5">
 <h2><span class="n">05</span>Relative acceleration</h2>
 <p class="lead-in">The instantaneous centre gives velocities, not accelerations, because the centre itself accelerates. To find accelerations, differentiate the relative velocity equation. The result has three pieces, and Unit 6 needs it in every force problem.</p>
-<p>The acceleration of B adds three pieces: the acceleration of A, the tangential piece \(\alpha\times r\), and the centripetal piece \(-\omega^2 r\).</p>
+<p>The acceleration of B adds three pieces: the acceleration of A, the tangential piece \(\vec\alpha\times\vec r\), and the centripetal piece \(-\omega^2 r\).</p>
 <div class="box why"><span class="tag">Why</span>
-<p>Differentiate \(\mathbf{v}_B = \mathbf{v}_A + \omega\times\mathbf{r}\). The product rule gives two new pieces. One is \(\dot\omega\times\mathbf{r} = \alpha\times\mathbf{r}\), tangent to the relative position. The other is \(\omega\times(\omega\times\mathbf{r})\), which in the plane is \(-\omega^2\mathbf{r}\), toward A.</p>
+<p>Differentiate \(\vec v_B = \vec v_A + \vec\omega\times\vec r\). The product rule gives two new pieces. One is \(\dot{\vec\omega}\times\vec r = \vec\alpha\times\vec r\), tangent to the relative position. The other is \(\vec\omega\times(\vec\omega\times\vec r)\), which in the plane is \(-\omega^2\vec r\), toward A.</p>
 </div>
 \[
-\vec a_B = \vec a_A + \alpha\times\vec r - \omega^2\vec r.
+\vec a_B = \vec a_A + \vec\alpha\times\vec r - \omega^2\vec r.
 \]
 <div class="box ex"><span class="tag">Worked example · the outer dead centre</span>
 <p>The 0.2 m crank and 0.8 m rod are fully extended. \(\omega\) is 10 rad/s and \(\alpha\) is 0. The slider speed is 0. The acceleration is −25 m/s².</p>
@@ -422,18 +422,17 @@ v = r\omega, \qquad a_t = r\alpha, \qquad a_n = r\omega^2.
 <li>Open belt, same sense: \(r_1\omega_1 = r_2\omega_2\). External gears flip the sign.</li>
 <li>Gears: \(r = mN/2\), so \(\omega_2/\omega_1 = N_1/N_2\). A compound train multiplies its stages. An idler's teeth cancel.</li>
 <li>Chain drive: \(\omega_r/\omega_f = N_f/N_r\); chain speed \(N_f\,p\,n_f\). A wheel on the cog's axle moves its rim at \(\omega_r D/2\).</li>
-<li>\(\vec v_B = \vec v_A + \omega\times\vec r_{B/A}\).</li>
-<li>\(\vec a_B = \vec a_A + \alpha\times\vec r - \omega^2\vec r\).</li>
+<li>\(\vec v_B = \vec v_A + \vec\omega\times\vec r_{B/A}\).</li>
+<li>\(\vec a_B = \vec a_A + \vec\alpha\times\vec r - \omega^2\vec r\).</li>
 <li>The instantaneous centre is where the perpendiculars to two velocities meet. Use it for velocities only.</li>
 <li>Rolling without slip: contact speed 0, top speed \(2v\), rim acceleration \(v^2/R\) toward the centre. \(a_G = R\alpha\).</li>
 <li>Slider-crank: \(\sin\phi = (r/\ell)\sin\theta\), and \(x = r\cos\theta + \ell\cos\phi\).</li>
-<li>Angles on the sliders are in degrees. The derivatives use radians. 1 rpm is \(2\pi/60\) rad/s.</li>
-<li>A belt may be stated in feet. The speed ratio is the same.</li>
+<li>Every rate uses radians. 1 rpm is \(2\pi/60\) rad/s.</li>
 <li>Rotating axes: \(\vec a_B = \vec a_A + \dot{\vec\Omega}\times\vec r + \vec\Omega\times(\vec\Omega\times\vec r) + 2\vec\Omega\times\vec v_{rel} + \vec a_{rel}\).</li>
 </ul>
-<p>A slipping belt and a wheel that both rolls and slides stay out.</p>
+<p>The formulas leave out a slipping belt, and a wheel that rolls and slides at once.</p>
 </section>
 </main>
-<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 16, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view. Every worked answer was recomputed.</footer>
+<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 16, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view.</footer>
 </body>
 </html>

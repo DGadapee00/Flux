@@ -155,7 +155,7 @@ const more = [
 
   problem({
     id: 'u2.13.friction-dir',
-    title: 'Which way does friction point?',
+    title: 'Friction on a block on a slope',
     exam: 'u2',
     ch: '13',
     kind: 'conceptual',

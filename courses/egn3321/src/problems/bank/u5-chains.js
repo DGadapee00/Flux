@@ -102,7 +102,7 @@ const chains = [
 
   problem({
     id: 'u5.16.flange',
-    title: 'The part of a train that goes backward',
+    title: 'The flange below the rail',
     exam: 'u5', ch: '16', lab: 'rolling', src: 'Hibbeler §16.6', topics: ['rolling', 'ic'], principles: ['rolling', 'rel-velocity'],
     vars: { R: range(0.4, 0.52, 0.02, 'm'), e: range(26, 36, 1, 'mm'), v: range(10, 50, 2, 'm/s') },
     text: (T) => `A train runs at ${T.v} m/s. Its wheels roll without slip on the rail at a radius of ${T.R} m. A flange on each wheel reaches ${T.e} mm further out, so it hangs that far below the top of the rail. Find the speed of the flange’s lowest point, and of its highest point.`,
@@ -306,7 +306,7 @@ const chains = [
     ], ($) => ($.from === 'floor' ? 'straight' : Number($.way) > 0 ? 'right' : 'left'))],
     level: 2,
     hints: ['Start on the floor. What force acts on the puck?', 'Then sit on the table. The puck’s path is straight, and your paper turns under it.'],
-    steps: ($) => ['No level force acts, so from the floor the puck goes straight at a steady speed.', $.from === 'floor' ? 'That is the answer: the table’s turning does not reach the puck.' : `The table turns ${Number($.way) > 0 ? 'counterclockwise, so on it the path curls the other way, to the right' : 'clockwise, so on it the path curls the other way, to the left'}.`],
+    steps: ($) => ['No level force acts, so from the floor the puck goes straight at a steady speed.', $.from === 'floor' ? 'The table’s turning does not reach the puck.' : `The table turns ${Number($.way) > 0 ? 'counterclockwise, so on it the path curls the other way, to the right' : 'clockwise, so on it the path curls the other way, to the left'}.`],
     // Second: follow the puck in both pictures and see which way the path turns.
     second($) {
       const run = tableRun({ kind: 'coast', r0: 0.8, u: 0.6, W: Number($.way), R: 2 });

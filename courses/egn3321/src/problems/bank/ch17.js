@@ -18,7 +18,6 @@ import {
   inertiaDisk,
   inertiaHoop,
   inertiaRodCenter,
-  inertiaRodEnd,
   inertiaSphere,
 } from '@flux/subjects/mechanics/rotation.js';
 import { axisTo } from '../../scene/axis.js';
@@ -167,7 +166,7 @@ const ch17 = [
     ],
     level: 1,
     hints: ['A hoop is mR², a disk is half of that, and a solid sphere is (2/5)mR².',
-      "Divide each moment by m R squared if you want to compare shape alone. The hoop's factor is 1, the disk's is 1/2, and the sphere's is 2/5.",
+      "Divide each moment by mR² to compare shape alone. The hoop's factor is 1, the disk's is 1/2, and the sphere's is 2/5.",
     ],
     steps: ($, sig) => [
       String.raw`Hoop: $mR^2=${sig(inertiaHoop($.m, $.R))}\ \mathrm{kg\cdot m^2}$.`,
@@ -402,9 +401,15 @@ const ch17 = [
     ],
     steps: ($, sig) => {
       const row = barParts($, G);
+      const th = ($.theta * Math.PI) / 180;
+      const across = ($.m * G * Math.sin(th)) / 4;
+      const inward = ($.L / 2) * $.omega * $.omega;
+      const along = $.m * (G * Math.cos(th) + inward);
       return [
         String.raw`$I_O=\frac{1}{3}mL^2$, so $\alpha=\frac{3g\sin\theta}{2L}=${sig(row.alpha)}\ \mathrm{rad/s^2}$.`,
-        String.raw`$a_G$ has $(L/2)\alpha$ along the path and $(L/2)\omega^2=${sig(($.L / 2) * $.omega * $.omega)}\ \mathrm{m/s^2}$ toward the pin. From $\Sigma F=ma_G$, the pin force is $${sig(row.pin)}\ \mathrm{N}$.`,
+        String.raw`Across the bar $a_G = \alpha L/2$, so the pin gives $O_t = mg\sin\theta - m\alpha L/2 = ${sig(across)}$ N.`,
+        String.raw`Along the bar $a_G = \omega^2L/2 = ${sig(inward)}\ \mathrm{m/s^2}$ toward the pin, so $O_n = mg\cos\theta + m\omega^2L/2 = ${sig(along)}$ N.`,
+        String.raw`Together, $O = \sqrt{O_t^2 + O_n^2} = ${sig(row.pin)}$ N.`,
       ];
     },
     second: ($) => barComponents($, $.m, G),
@@ -460,7 +465,10 @@ const ch17 = [
       return [
         String.raw`Mass: $W/g=${sig(mass)}\ \mathrm{slug}$.`,
         String.raw`$\alpha=3g\sin\theta/(2L)=${sig(Math.abs(row.alpha))}\ \mathrm{rad/s^2}$.`,
-        String.raw`The pin holds $${sig(row.pin)}\ \mathrm{lb}$${$.th === 90 ? ', a quarter of the weight' : ''}.`,
+        String.raw`Across the bar $a_G = \alpha L/2$, so the pin gives $W\sin\theta - ma_G = \tfrac14W\sin\theta = ${sig(($.W * Math.sin(($.th * Math.PI) / 180)) / 4)}$ lb.`,
+        $.th === 90
+          ? 'Along the bar nothing moves and the weight has no part, so that is the whole pin force: a quarter of the weight.'
+          : String.raw`Along the bar nothing accelerates, so the pin gives $W\cos\theta = ${sig($.W * Math.cos(($.th * Math.PI) / 180))}$ lb. Together, $${sig(row.pin)}$ lb.`,
       ];
     },
     second: ($) => {
@@ -499,8 +507,8 @@ const ch17 = [
     ],
     level: 3,
     hints: ['Rolling needs friction m g sin θ times k/(1+k), with k = I/(mR²). If that exceeds μN, friction is μN and the body slips.',
-      "Compute k from the shape first: 1 for a hoop, 1/2 for a disk, 2/5 for a sphere. Then compare the friction rolling needs with mu times the normal.",
-      "When it slips, write the force equation and the moment equation separately. Do not set a equal to alpha R.",
+      "Compute k from the shape first: 1 for a hoop, 1/2 for a disk, 2/5 for a sphere. Then compare the friction rolling needs with μN.",
+      "When it slips, write the force equation and the moment equation separately. Do not set a = αR.",
     ],
     steps: ($, sig) => {
       const row = rollParts($);

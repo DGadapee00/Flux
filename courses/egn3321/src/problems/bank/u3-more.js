@@ -124,10 +124,9 @@ const more = [
     hints: ['At a steady speed, the pull equals the weight.',
       'Work is force times distance. Power is work divided by time.',
     ],
-    steps: ($) => [
+    steps: () => [
       String.raw`Pull $= mg = 490.5$ N for both. Work $= mg\,h = 2{,}943$ J for both.`,
       String.raw`Power: A gives $2{,}943/4 = 736$ W; B gives $2{,}943/2 = 1{,}472$ W.`,
-      { work: 'So the work is the same.', power: 'So B’s power is twice A’s.', force: 'So the force is the same.' }[$.asked],
     ],
     second: ($) => ({ ratio: ratioKey(liftRatio($.asked)) }),
     cases: [kase('Hibbeler §14.4', { asked: 'power' }, { ratio: 'x2' })],

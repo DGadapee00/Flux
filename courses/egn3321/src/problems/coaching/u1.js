@@ -113,11 +113,11 @@ export default {
         [($) => Math.abs(polarRates($).r * polarRates($).thd), 'That is v_θ alone. The collar also slides along the arm: v_r = ṙ.'],
       ],
       ar: [
-        [($) => polarRates($).rdd, 'That is r̈ alone. The radial line turns, and that adds −$r\\dot\\theta^2$.'],
-        [($) => polarRates($).rdd + polarRates($).r * polarRates($).thd ** 2, 'Check the sign: turning pulls toward the pivot, so a_r = r̈ − $r\\dot\\theta^2$.'],
+        [($) => polarRates($).rdd, 'That is $\\ddot r$ alone. The radial line turns, and that adds $-r\\dot\\theta^2$.'],
+        [($) => polarRates($).rdd + polarRates($).r * polarRates($).thd ** 2, 'Check the sign: turning pulls toward the pivot, so $a_r = \\ddot r - r\\dot\\theta^2$.'],
       ],
       ath: [
-        [($) => polarRates($).r * polarRates($).thdd + polarRates($).rd * polarRates($).thd, 'The $\\dot r\\dot\\theta$ term comes in twice: once from differentiating $r\\dot\\theta$, once from the turning e_r. It is $2\\dot r\\dot\\theta$.'],
+        [($) => polarRates($).r * polarRates($).thdd + polarRates($).rd * polarRates($).thd, 'The $\\dot r\\dot\\theta$ term comes in twice: once from differentiating $r\\dot\\theta$, once from the radial direction turning. It is $2\\dot r\\dot\\theta$.'],
         [($) => polarRates($).r * polarRates($).thdd, 'That leaves out $2\\dot r\\dot\\theta$, the part that comes from sliding along a turning line.'],
       ],
     },
@@ -129,12 +129,12 @@ export default {
         [($) => ($.way === 'away' ? 1 : -1) * $.u * Math.sin($.phi * DEG), 'That uses sin φ. The line of sight makes φ with the road, so the part along it is u cos φ.'],
       ],
       thd: [
-        [($) => $.u / ($.d / Math.sin($.phi * DEG)), 'That turns the line with the whole speed. Only the part across the line of sight, u sin φ, turns it: $\\dot\\theta$ = u sin φ / r.'],
+        [($) => $.u / ($.d / Math.sin($.phi * DEG)), 'That turns the line with the whole speed. Only the part across the line of sight, u sin φ, turns it: $\\dot\\theta = u\\sin\\varphi/r$.'],
         [($) => ($.u * Math.cos($.phi * DEG)) / ($.d / Math.sin($.phi * DEG)), 'That uses u cos φ, the part along the line of sight, which only changes the range. The part across it, u sin φ, turns the line.'],
       ],
       rdd: [
-        [() => 0, 'The car does not accelerate, but r̈ is not its acceleration. a_r = r̈ − $r\\dot\\theta^2$ = 0 gives r̈ = $r\\dot\\theta^2$.'],
-        [($) => ($.u * $.u * Math.sin($.phi * DEG)) / $.d, 'That is u²/r. Only the speed across the line of sight counts: r̈ = $r\\dot\\theta^2$ = (u sin φ)²/r.'],
+        [() => 0, 'The car does not accelerate, but $\\ddot r$ is not its acceleration. $a_r = \\ddot r - r\\dot\\theta^2 = 0$ gives $\\ddot r = r\\dot\\theta^2$.'],
+        [($) => ($.u * $.u * Math.sin($.phi * DEG)) / $.d, 'That is u²/r. Only the speed across the line of sight counts: $\\ddot r = r\\dot\\theta^2 = (u\\sin\\varphi)^2/r$.'],
       ],
     },
   },

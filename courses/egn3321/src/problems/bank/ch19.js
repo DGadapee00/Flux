@@ -479,7 +479,7 @@ const ch19 = [
 
   problem({
     id: 'u8.19.free-bar',
-    title: 'A ball strikes a bar on ice',
+    title: 'A puck strikes a bar on ice',
     exam: 'u8',
     ch: '19',
     lab: 'strike',
@@ -619,7 +619,7 @@ const ch19 = [
     ],
     steps: ($) => [
       'The ice is smooth, so no torque acts about the vertical axis: H = Iω is kept.',
-      $.way === 'in' ? 'Pulling in lowers I, so ω = H/I rises and T = H²/2I rises.' : 'Spreading out raises I, so ω = H/I falls and T = H²/2I falls.',
+      $.way === 'in' ? 'I falls, so ω = H/I and T = H²/2I both rise.' : 'I rises, so ω = H/I and T = H²/2I both fall.',
     ],
     second: ($) => ({ what: skaterChange($.way, true) }),
     sim: {
@@ -659,7 +659,9 @@ const ch19 = [
       'An impulse at a point has no moment about that point.',
     ],
     steps: ($) => [
-      $.support === 'pin' ? 'The pin acts during the blow, so linear momentum changes. Its impulse passes through the pin, so the angular momentum about the pin is kept.' : 'Nothing outside acts during the blow, so the linear momentum and the angular momentum about any fixed point are kept.',
+      $.support === 'pin'
+        ? String.raw`About the pin: $mud = mvd + I_O\omega$. The pin's impulse $J$ is in the other equation: $mu + J = mv + Mv_G$.`
+        : String.raw`On ice: $mu = mv + Mv_G$, and about the line of the blow through the bar's middle $mua = mva + I_G\omega$.`,
       'With e < 1, kinetic energy is lost.',
     ],
     second: ($) => {
@@ -693,7 +695,7 @@ const ch19 = [
     text: (T) => `A uniform bat swung about the hands meets ${T.pitch} pitch. Along the bat, where does the ball leave fastest?`,
     parts: [
       pick('where', 'the best contact point', [
-        ['end', 'at the very end, which moves fastest', 'The end moves fastest, but little of the bat’s inertia backs it: struck there, the bat gives way and much of the swing goes into the bat’s recoil.'],
+        ['end', 'at the end, which moves fastest', 'The end moves fastest, but little of the bat’s inertia backs it: struck there, the bat gives way and much of the swing goes into the bat’s recoil.'],
         ['cp', 'exactly at the centre of percussion, two-thirds out', 'At the centre of percussion the hands feel nothing. That is about comfort; the exit speed peaks a little farther out, where the bat moves faster.'],
         ['beyond', 'a little beyond the centre of percussion, toward the end', 'Moving out, the bat’s speed rises but its effective mass at the contact falls. The two balance a little past two-thirds: for a uniform bat, about 0.8 of its length.'],
         ['inside', 'between the hands and the centre of percussion', 'Close to the hands the bat moves slowly, so the ball leaves slowly: a jammed swing.'],

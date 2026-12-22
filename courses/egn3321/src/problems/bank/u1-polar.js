@@ -5,7 +5,7 @@
  * y = r sin θ numerically (polarNumeric).
  */
 import { polarComponents, polarNumeric, straightPass } from '@flux/subjects/mechanics/polar.js';
-import { choice, kase, num, problem, range, sym } from '../kit.js';
+import { choice, kase, num, problem, range, sym, sum } from '../kit.js';
 
 const DEG = Math.PI / 180;
 
@@ -88,7 +88,7 @@ const polar = [
     },
     text: (T, $) => ($.given === 'laws'
       ? String.raw`A collar slides along a slotted arm. Its distance from the pivot is $r = ${T.c}\,t^2$ m and the arm's angle is $\theta = ${T.k}\,t^2$ rad, with $t$ in seconds. Find the collar's speed and the radial and transverse parts of its acceleration at $t = ${T.t}$ s.`
-      : String.raw`At one instant a collar on a turning arm is at $r = ${T.R}$ m, sliding outward at $\dot r = ${T.u}$ m/s and speeding up along the arm at $\ddot r = ${T.b}$ m/s². The arm turns at $\dot\theta = ${T.w}$ rad/s with $\ddot\theta = ${T.al}$ rad/s². Find the collar's speed and the radial and transverse parts of its acceleration.`),
+      : String.raw`A collar slides along a turning arm. At one instant $r = ${T.R}$ m, $\dot r = ${T.u}$ m/s and $\ddot r = ${T.b}$ m/s², with $\dot\theta = ${T.w}$ rad/s and $\ddot\theta = ${T.al}$ rad/s². Find the collar's speed and the radial and transverse parts of its acceleration.`),
     parts: [
       num('v', ($) => solve($).v, 'm/s', { label: 'speed' }),
       num('ar', ($) => solve($).ar, 'm/s²', { label: 'radial acceleration a_r (outward positive)' }),
@@ -96,9 +96,9 @@ const polar = [
     ],
     level: 2,
     hints: [
-      'In polar components, v_r = ṙ and v_θ = $r\\dot\\theta$. Each unit vector turns as θ changes.',
-      'Differentiating the turning unit vectors adds −$r\\dot\\theta^2$ to the radial part and $2\\dot r\\dot\\theta$ to the transverse part.',
-      'a_r = r̈ − $r\\dot\\theta^2$ and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$. Find r, ṙ, r̈, $\\dot\\theta$ and $\\ddot\\theta$ first.',
+      'In polar components, $v_r = \\dot r$ and $v_\\theta = r\\dot\\theta$. Each unit vector turns as θ changes.',
+      'Differentiating the turning unit vectors adds $-r\\dot\\theta^2$ to the radial part and $2\\dot r\\dot\\theta$ to the transverse part.',
+      '$a_r = \\ddot r - r\\dot\\theta^2$ and $a_\\theta = r\\ddot\\theta + 2\\dot r\\dot\\theta$. Find $r$, $\\dot r$, $\\ddot r$, $\\dot\\theta$ and $\\ddot\\theta$ first.',
     ],
     steps: ($, sig) => {
       const m = polarState($);
@@ -109,7 +109,7 @@ const polar = [
           : String.raw`The instant gives $r$, $\dot r$, $\ddot r$, $\dot\theta$ and $\ddot\theta$ directly.`,
         String.raw`$v_r = \dot r = ${sig(p.vr)}$ m/s and $v_\theta = r\dot\theta = ${sig(p.vth)}$ m/s, so $v = ${sig(p.v)}$ m/s.`,
         String.raw`$a_r = \ddot r - r\dot\theta^2 = ${sig(m.rdd)} - ${sig(m.r)}(${sig(m.thd)})^2 = ${sig(p.ar)}$ m/s².`,
-        String.raw`$a_\theta = r\ddot\theta + 2\dot r\dot\theta = ${sig(m.r * m.thdd)} + ${sig(2 * m.rd * m.thd)} = ${sig(p.ath)}$ m/s².`,
+        String.raw`$a_\theta = r\ddot\theta + 2\dot r\dot\theta = ${sum(sig, m.r * m.thdd, 2 * m.rd * m.thd)} = ${sig(p.ath)}$ m/s².`,
       ];
     },
     second: ($) => {
@@ -157,9 +157,9 @@ const polar = [
     ],
     level: 3,
     hints: [
-      'The car does not accelerate, so a_r = r̈ − $r\\dot\\theta^2$ = 0 and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$ = 0.',
-      'Split the car’s velocity along the line of sight (that is ṙ) and across it (that is $r\\dot\\theta$). The range is r = d / sin φ.',
-      'With ṙ and $\\dot\\theta$ known, a_r = 0 gives r̈ = $r\\dot\\theta^2$.',
+      'The car does not accelerate, so $a_r = \\ddot r - r\\dot\\theta^2 = 0$ and $a_\\theta = r\\ddot\\theta + 2\\dot r\\dot\\theta = 0$.',
+      'Split the car’s velocity along the line of sight (that is $\\dot r$) and across it (that is $r\\dot\\theta$). The range is r = d / sin φ.',
+      'With $\\dot r$ and $\\dot\\theta$ known, $a_r = 0$ gives $\\ddot r = r\\dot\\theta^2$.',
     ],
     steps: ($, sig) => {
       const p = radar($);
@@ -212,18 +212,18 @@ const polar = [
       pick('dir', 'the direction of the collar’s acceleration', [
         ['zero', 'it does not accelerate', 'Only a collar moving in a straight line at a steady speed has no acceleration. Any turning of the arm needs an inward part, $r\\dot\\theta^2$.'],
         ['in', 'straight toward the pivot', 'Inward is the $r\\dot\\theta^2$ part, there whenever the arm turns. If the collar also slides, $2\\dot r\\dot\\theta$ adds a sideways part.'],
-        ['in-ahead', 'toward the pivot and ahead, the way the arm turns', 'Sliding out at ṙ > 0 on an arm turning at $\\dot\\theta$ > 0 gives $2\\dot r\\dot\\theta$ > 0: the arm pushes the collar forward to give it the larger sideways speed it needs farther out.'],
-        ['in-behind', 'toward the pivot and back, against the turn', 'Sliding in, ṙ < 0, so $2\\dot r\\dot\\theta$ < 0. The collar arrives with more sideways speed than the arm has there, and the arm holds it back.'],
+        ['in-ahead', 'toward the pivot and ahead, the way the arm turns', 'Sliding out at $\\dot r > 0$ on an arm turning at $\\dot\\theta > 0$ gives $2\\dot r\\dot\\theta > 0$: the arm pushes the collar forward to give it the larger sideways speed it needs farther out.'],
+        ['in-behind', 'toward the pivot and back, against the turn', 'Sliding in, $\\dot r < 0$, so $2\\dot r\\dot\\theta < 0$. The collar arrives with more sideways speed than the arm has there, and the arm holds it back.'],
       ], ($) => dirClosed($.scene)),
     ],
     level: 1,
     hints: [
-      'With steady rates, r̈ = 0 and $\\ddot\\theta$ = 0. What is left of a_r = r̈ − $r\\dot\\theta^2$ and a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$?',
-      'The inward part needs $\\dot\\theta$ ≠ 0. The sideways part needs both ṙ ≠ 0 and $\\dot\\theta$ ≠ 0, and takes the sign of $\\dot r\\dot\\theta$.',
+      'With steady rates, $\\ddot r = 0$ and $\\ddot\\theta = 0$. What is left of $a_r = \\ddot r - r\\dot\\theta^2$ and $a_\\theta = r\\ddot\\theta + 2\\dot r\\dot\\theta$?',
+      'The inward part needs $\\dot\\theta \\ne 0$. The sideways part needs both $\\dot r \\ne 0$ and $\\dot\\theta \\ne 0$, and takes the sign of $\\dot r\\dot\\theta$.',
     ],
     steps: ($) => [
-      'With steady rates, a_r = −$r\\dot\\theta^2$ and a_θ = $2\\dot r\\dot\\theta$.',
-      { out: '$\\dot\\theta$ ≠ 0 gives an inward part; ṙ > 0 makes $2\\dot r\\dot\\theta$ point ahead.', in: '$\\dot\\theta$ ≠ 0 gives an inward part; ṙ < 0 makes $2\\dot r\\dot\\theta$ point back.', fixed: 'ṙ = 0, so only −$r\\dot\\theta^2$ is left: straight toward the pivot.', still: '$\\dot\\theta$ = 0 removes both terms: a straight line at a steady speed.' }[$.scene],
+      'With steady rates, $a_r = -r\\dot\\theta^2$ and $a_\\theta = 2\\dot r\\dot\\theta$.',
+      { out: 'The arm turns, so there is an inward part. $\\dot r > 0$ makes $2\\dot r\\dot\\theta$ point ahead.', in: 'The arm turns, so there is an inward part. $\\dot r < 0$ makes $2\\dot r\\dot\\theta$ point back.', fixed: '$\\dot r = 0$, so only $-r\\dot\\theta^2$ is left: straight toward the pivot.', still: '$\\dot\\theta = 0$ removes both terms: a straight line at a steady speed.' }[$.scene],
     ],
     second: ($) => ({ dir: dirNumeric($.scene) }),
     sim: {
@@ -262,8 +262,8 @@ const polar = [
     ],
     level: 2,
     hints: [
-      'a_θ = $r\\ddot\\theta$ + $2\\dot r\\dot\\theta$. Write each of r, ṙ, $\\dot\\theta$ and $\\ddot\\theta$ in the given symbols.',
-      'With r = ct, ṙ = c. A steady arm has $\\ddot\\theta$ = 0; a speeding arm has $\\ddot\\theta$ = α and $\\dot\\theta$ = αt.',
+      '$a_\\theta = r\\ddot\\theta + 2\\dot r\\dot\\theta$. Write each of $r$, $\\dot r$, $\\dot\\theta$ and $\\ddot\\theta$ in the given symbols.',
+      'With $r = ct$, $\\dot r = c$. A steady arm has $\\ddot\\theta = 0$; a speeding arm has $\\ddot\\theta = \\alpha$ and $\\dot\\theta = \\alpha t$.',
     ],
     steps: ($) => ($.arm === 'steady'
       ? [String.raw`$r = ct$, $\dot r = c$, $\dot\theta = \omega$, $\ddot\theta = 0$.`, String.raw`$a_\theta = r\ddot\theta + 2\dot r\dot\theta = 0 + 2c\omega$.`]

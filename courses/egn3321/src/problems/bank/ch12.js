@@ -7,7 +7,7 @@ import {
   relativeNumeric,
   rk4Pieces,
 } from '@flux/subjects/mechanics/path.js';
-import { G, choice, kase, mc, num, problem, range, sym } from '../kit.js';
+import { G, choice, kase, line, mc, num, problem, range, sym } from '../kit.js';
 
 function polyAt($) {
   const t = $.t;
@@ -66,7 +66,7 @@ function curveOf($) {
 const ch12 = [
   problem({
     id: 'u1.12.polynomial',
-    title: 'Polynomial position',
+    title: 'Position given as a polynomial',
     exam: 'u1',
     ch: '12',
     lab: 'rectilinear',
@@ -79,7 +79,9 @@ const ch12 = [
       j: range(-2, 2, 0.5, 'm/s³'),
       t: range(1, 5, 0.5, 's'),
     },
-    text: (T) => String.raw`A particle's position, in metres with $t$ in seconds, is $s = ${T.s0} + (${T.v0})t + \frac{1}{2}(${T.a})t^2 + \frac{1}{6}(${T.j})t^3$. Find $s$, $v$ and $a$ at $t = ${T.t}\ \mathrm{s}$, and the formula for $v(t)$.`,
+    // Both powers are there, or it is not the polynomial of the title.
+    valid: ($) => $.a !== 0 && $.j !== 0,
+    text: (T, $) => String.raw`A particle's position, in metres with $t$ in seconds, is $s = ${line([$.s0, ''], [$.v0, 't'], [$.a, (c) => `\\tfrac12(${c})t^2`], [$.j, (c) => `\\tfrac16(${c})t^3`])}$. Find $s$, $v$ and $a$ at $t = ${T.t}\ \mathrm{s}$, and the formula for $v(t)$.`,
     parts: [
       num('s', ($) => polyAt($).s, 'm', { label: 'position' }),
       num('v', ($) => polyAt($).v, 'm/s', { label: 'velocity' }),
@@ -96,8 +98,8 @@ const ch12 = [
     steps: ($, sig) => {
       const row = polyAt($);
       return [
-        String.raw`$v = ${sig($.v0)} + (${sig($.a)})t + \frac{1}{2}(${sig($.j)})t^2$.`,
-        String.raw`$a = ${sig($.a)} + (${sig($.j)})t$.`,
+        String.raw`$v = ${line([$.v0, ''], [$.a, 't'], [$.j, (c) => `\\tfrac12(${c})t^2`])}$.`,
+        String.raw`$a = ${line([$.a, ''], [$.j, 't'])}$.`,
         String.raw`At $t = ${sig($.t)}\ \mathrm{s}$: $s = ${sig(row.s)}\ \mathrm{m}$, $v = ${sig(row.v)}\ \mathrm{m/s}$, $a = ${sig(row.a)}\ \mathrm{m/s^2}$.`,
       ];
     },
@@ -267,8 +269,13 @@ const ch12 = [
     ],
     steps: ($, sig) => {
       const row = erratic($);
+      const dts = [$.dt1, $.dt2, $.dt3];
+      let v = $.v0;
+      const ends = [$.a1, $.a2, $.a3].map((a, i) => (v += a * dts[i]));
+      const moves = ends.map((w, i) => ((w + (i ? ends[i - 1] : $.v0)) / 2) * dts[i]);
       return [
-        String.raw`Add $a\,\Delta t$ on each step to update $v$.`,
+        String.raw`Add $a\,\Delta t$ on each step: $v$ goes from ${[$.v0, ...ends].map((x) => sig(x)).join(' to ')} m/s.`,
+        String.raw`Each step adds its mean velocity times its time: ${moves.map((x) => sig(x)).join(', then ')} m.`,
         String.raw`At the end, $s = ${sig(row.s)}\ \mathrm{m}$ and $v = ${sig(row.v)}\ \mathrm{m/s}$.`,
       ];
     },
@@ -464,7 +471,7 @@ const ch12 = [
     derive: ($) => ($.given === 'roads' ? { vay: 0, aay: 0, vbx: 0, abx: 0 } : {}),
     valid: ($) => Math.hypot($.vbx - $.vax, $.vby - $.vay) > 0.5 && ($.given === 'xy' || ($.vax !== 0 && $.vby !== 0)),
     text: (T, $) => ($.given === 'roads'
-      ? String.raw`Car A drives along an east–west road (east is $+x$) at $${T.vax}$ m/s, changing speed at $${T.aax}$ m/s². Car B drives along a north–south road (north is $+y$) at $${T.vby}$ m/s, changing speed at $${T.aby}$ m/s². Find the relative velocity and the relative acceleration of B with respect to A, in components.`
+      ? String.raw`Car A drives along an east–west road (east is $+x$). Its velocity is $${T.vax}$ m/s and its acceleration is $${T.aax}$ m/s². Car B drives along a north–south road (north is $+y$). Its velocity is $${T.vby}$ m/s and its acceleration is $${T.aby}$ m/s². Find the relative velocity and the relative acceleration of B with respect to A, in components.`
       : String.raw`Particle A has $\vec v_A = (${T.vax})\,\hat{\imath} + (${T.vay})\,\hat{\jmath}$ m/s and $\vec a_A = (${T.aax})\,\hat{\imath} + (${T.aay})\,\hat{\jmath}$ m/s². Particle B has $\vec v_B = (${T.vbx})\,\hat{\imath} + (${T.vby})\,\hat{\jmath}$ m/s and $\vec a_B = (${T.abx})\,\hat{\imath} + (${T.aby})\,\hat{\jmath}$ m/s². Find the relative velocity and the relative acceleration of B with respect to A.`),
     parts: [
       num('vx', ($) => $.vbx - $.vax, 'm/s', { label: 'v_B/A,x' }),

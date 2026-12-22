@@ -152,8 +152,8 @@ const more = [
     steps: ($) => {
       const row = barPin({ mass: 1, length: 2, ...PIN_CASE[$.when] });
       return [
-        `Take m = 1 kg and L = 2 m. The pin force is ${row.pin.toFixed(2)} N against a weight of ${G.toFixed(2)} N: ${row.ratio.toFixed(2)} times the weight.`,
-        'At release the centre falls at 3g/4; hanging, it does not accelerate; at the bottom it moves on a circle with a_G = (L/2)ω² = 1.5g, toward the pin.',
+        { release: 'At release α = 3g/(2L), so the centre falls at αL/2 = 3g/4.', hang: 'Hanging still, a_G = 0.', bottom: 'At the bottom ω² = 3g/L, so a_G = (L/2)ω² = 1.5g, up toward the pin.' }[$.when],
+        `From ΣF = m a_G, the pin holds ${row.ratio === 1 ? 'the weight' : `${row.ratio.toFixed(2)} times the weight`}.`,
       ];
     },
     // Second: from the component form of the bar's equations, not the ratio itself.
@@ -167,7 +167,7 @@ const more = [
 
   problem({
     id: 'u6.17.friction-way',
-    title: 'Which way does friction point?',
+    title: 'Friction under a rolling disk',
     exam: 'u6',
     ch: '17',
     kind: 'conceptual',
@@ -196,9 +196,13 @@ const more = [
     ],
     steps: ($) => {
       const f = rollingFriction({ ...FRICTION[$.kind], k: 0.5 });
+      const force = $.kind === 'downhill' ? 'mg sin θ' : 'P';
+      if ($.kind === 'coast') return ['Along the floor f = ma, and a = 0.'];
       return [
-        'With k = I/(mR²) = 1/2, ma = P + W + f and Iα = Ph − fR, with a = αR.',
-        `Solving, f = (Ph − kR(P + W))/(R(1 + k)) = ${f.toFixed(3)} per unit push. ${f > 1e-12 ? 'Positive: friction points with the motion.' : f < -1e-12 ? 'Negative: friction points against the motion.' : 'Zero: no friction.'}`,
+        $.kind === 'top'
+          ? 'Take friction forward as positive. Along the floor P + f = ma, and about the centre PR − fR = ½mR²α.'
+          : `Take friction forward as positive. Along the ground ${force} + f = ma, and about the centre −fR = ½mR²α.`,
+        `Rolling sets a = αR. Then f = ${f < 0 ? '−' : ''}${force}/3, so it points ${f < 0 ? 'back' : 'forward'}.`,
       ];
     },
     // Second: the acceleration of the bottom point with no friction. Friction opposes its slide.

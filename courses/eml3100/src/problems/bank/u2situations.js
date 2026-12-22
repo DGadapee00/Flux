@@ -17,6 +17,8 @@ const P_ATM = 101325;
 const C_W = 4180;
 const CV = 718;
 const CP = 1005;
+/** The article before a mass: an 8 kg part, an 11 kg part. */
+const an = (m) => (Math.floor(m) === 8 || Math.floor(m) === 11 ? 'An' : 'A');
 
 function simpson(f, a, b, n = 400) {
   const h = (b - a) / n;
@@ -709,7 +711,7 @@ export default [
     },
     derive: ($) => { const c1 = METALS[$.metal].c; const [A, B] = [$.m1 * c1, $.m2 * C_W]; const Tf = (A * $.tC1 + B * $.tC2) / (A + B); return { c1, A, B, Tf, Q: A * ($.tC1 - Tf) }; },
     valid: ($) => $.Tf < 90 && $.Tf > $.tC2 + 6 && !($.metal === 'lead' && $.tC1 > 300),
-    text: (T, $) => String.raw`A ${T.m1} kg ${T.metal} part at ${T.tC1} °C is dropped into ${T.m2} kg of water at ${T.tC2} °C in an insulated tank. Take $c = ${$.c1 / 1e3}$ kJ/(kg·K) for ${T.metal} and 4.18 for water. Where do both settle, and how much heat crosses?`,
+    text: (T, $) => String.raw`${an($.m1)} ${T.m1} kg ${T.metal} part at ${T.tC1} °C is dropped into ${T.m2} kg of water at ${T.tC2} °C in an insulated tank. Take $c = ${$.c1 / 1e3}$ kJ/(kg·K) for ${T.metal} and 4.18 for water. Where do both settle, and how much heat crosses?`,
     parts: [
       num('Tf', ($) => $.Tf, '°C', {
         label: 'final temperature',
@@ -813,7 +815,7 @@ export default [
     },
     derive: ($) => { const A = $.m1 * 452; const B = $.m2 * C_W; const plain = (A * $.tC1 + B * $.tC2) / (A + B); const extra = A * ($.tC1 - 100) - B * (100 - $.tC2); return { A, B, plain, extra, boiled: extra / 2257e3 }; },
     valid: ($) => $.plain > 115 && $.boiled < 0.6 * $.m2,
-    text: (T) => String.raw`A ${T.m1} kg steel part at ${T.tC1} °C, with $c = 0.452$ kJ/(kg·K), is dropped into ${T.m2} kg of water at ${T.tC2} °C in an insulated tank open to the air. Water has $c = 4.18$ kJ/(kg·K), boils at 100 °C and takes $h_{fg} = 2257$ kJ/kg. Find the final temperature of the steel, and the mass of water that boils away.`,
+    text: (T, $) => String.raw`${an($.m1)} ${T.m1} kg steel part at ${T.tC1} °C, with $c = 0.452$ kJ/(kg·K), is dropped into ${T.m2} kg of water at ${T.tC2} °C in an insulated tank open to the air. Water has $c = 4.18$ kJ/(kg·K), boils at 100 °C and takes $h_{fg} = 2257$ kJ/kg. Find the final temperature of the steel, and the mass of water that boils away.`,
     parts: [
       num('Tf', () => 100, '°C', {
         label: 'final temperature',

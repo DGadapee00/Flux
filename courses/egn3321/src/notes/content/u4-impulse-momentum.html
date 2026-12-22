@@ -191,10 +191,10 @@ v_{n2} - v_{n1} = e(u_{n1} - u_{n2}).
 <section class="topic" id="s5">
 <h2><span class="n">05</span>Angular momentum</h2>
 <p class="lead-in">Linear momentum ignores where a force acts. Take moments about a point, and you get angular momentum. It is conserved when no outside moment acts, which is why a body on a shortening string speeds up.</p>
-<p>The angular momentum of a particle about a point is \(\mathbf{r} \times m\mathbf{v}\). The moment arm is measured from that point to the particle.</p>
+<p>The angular momentum of a particle about a point is \(\vec r \times m\vec v\). The moment arm is measured from that point to the particle.</p>
 <div class="box why"><span class="tag">Why</span>
-<p>Angular momentum about a point is \(\mathbf{r}\times m\mathbf{v}\). In the plane the cross product has one component, \(m(xv_y - yv_x)\).</p>
-<p>Differentiate it: \(\dot{\mathbf{H}} = \dot{\mathbf{r}}\times m\mathbf{v} + \mathbf{r}\times m\dot{\mathbf{v}}\). The first term is \(\mathbf{v}\times m\mathbf{v} = 0\). The second is \(\mathbf{r}\times\mathbf{F}\), the moment. So the moment about a fixed point is the rate of change of angular momentum about it. If the moment is zero, \(\mathbf{H}\) is constant.</p>
+<p>Angular momentum about a point is \(\vec r\times m\vec v\). In the plane the cross product has one component, \(m(xv_y - yv_x)\).</p>
+<p>Differentiate it: \(\dot{\vec H} = \dot{\vec r}\times m\vec v + \vec r\times m\dot{\vec v}\). The first term is \(\vec v\times m\vec v = 0\). The second is \(\vec r\times\vec F\), the moment. So the moment about a fixed point is the rate of change of angular momentum about it. If the moment is zero, \(\vec H\) is constant.</p>
 </div>
 \[
 L_z = m(xv_y - yv_x), \qquad \sum M_O = \dot H_O.
@@ -210,10 +210,10 @@ L_z = m(xv_y - yv_x), \qquad \sum M_O = \dot H_O.
 <p>A 0.5 kg particle sits at the end of a light 1.2 m arm, pivoted at the other end, on a horizontal table. A motor at the pivot applies a 2 N·m moment for 3 s. The angular impulse is 6 N·m·s, which equals the change in \(H = mrv\). From rest, \(v = 6/(0.5 \times 1.2) = 10\) m/s.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Writing \(\mathbf{v}\times\mathbf{r}\). The order sets the sign. For the passing particle it gives \(-3\) kg·m²/s, the wrong sense of turning. The position comes first: \(\mathbf{r}\times m\mathbf{v}\). Hibbeler §15.5.</p>
+<p>Writing \(\vec v\times\vec r\). The order sets the sign. For the passing particle it gives \(-3\) kg·m²/s, the wrong sense of turning. The position comes first: \(\vec r\times m\vec v\). Hibbeler §15.5.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Using \(|\mathbf{r}|\) as the moment arm. The arm is the perpendicular distance from the point to the line of the velocity. For the passing particle, \(|\mathbf{r}| = 0.5\) m, but the arm is \(H/(mv) = 3/(2 \times 3.16) = 0.474\) m. Only when \(\mathbf{v}\) is square to \(\mathbf{r}\), as on a circle, are the two the same.</p>
+<p>Using \(|\vec r|\) as the moment arm. The arm is the perpendicular distance from the point to the line of the velocity. For the passing particle, \(|\vec r| = 0.5\) m, but the arm is \(H/(mv) = 3/(2 \times 3.16) = 0.474\) m. Only when \(\vec v\) is square to \(\vec r\), as on a circle, are the two the same.</p>
 </div>
 <p class="another-view"><strong>Another view.</strong> MIT OCW 8.01SC (Fall 2016), <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/32-1-angular-momentum-for-a-point-particle/" target="_blank" rel="noopener">32.1 Angular Momentum for a Point Particle</a>, <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/34-1-torque-causes-angular-momentum-to-change-point-particle/" target="_blank" rel="noopener">34.1 Torque Causes Angular Momentum to Change - Point Particle</a>; 2.003SC (Fall 2011), <a href="https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-torque/" target="_blank" rel="noopener">Lecture 3, Angular Momentum and Torque</a>.</p>
 </section>
@@ -318,11 +318,10 @@ m\,dv = -v_e\,dm - mg\,dt.
 <li>Rocket: \(\Delta v = v_e\ln(m_0/m_f) - gt_b\), with \(t_b = (m_0 - m_f)/\dot m\). One logarithm for each stage.</li>
 <li>Drop on an anvil: \(\int F\,dt - mg\tau = m(1 + e)v_0\). The area is \(kF_{pk}\tau\), \(k = 2/\pi\) for a half-sine, 1 for a flat pulse.</li>
 <li>This unit uses \(g = 9.81\) m/s², or \(32.2\) ft/s². The slug is the US mass.</li>
-<li>Steady flow, §15.8, stays out.</li>
 </ul>
-<p>Steady flow of a fluid stream stays out. Drag on the rocket, and a burn rate that changes, stay out of the formulas above.</p>
+<p>The formulas leave out drag on the rocket, and a burn rate that changes.</p>
 </section>
 </main>
-<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 15, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view. Every worked answer was recomputed.</footer>
+<footer>Written for Flux from Hibbeler, Engineering Mechanics: Dynamics, Chapter 15, cited by section, with MIT OCW 8.01SC and 2.003SC as Another view.</footer>
 </body>
 </html>

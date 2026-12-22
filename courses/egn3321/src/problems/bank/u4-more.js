@@ -239,15 +239,15 @@ const more = [
     // Structure: the peak of a given pulse, or the shortest pulse that passes; the pulse is a half-sine or flat.
     vars: {
       find: choice(['peak', 'peak'], ['tau', 'shortest']),
-      shape: choice(['half-sine', 'a half-sine'], ['square', 'flat (square)']),
+      shape: choice(['half-sine', 'shaped like a half-sine'], ['square', 'that is flat from start to end']),
       h: range(1.2, 2.4, 0.2, 'm'),
       tau: range(3, 12, 1, 'ms'),
       e: range(0, 0.4, 0.1, ''),
     },
     derive: ($) => ({ v0: Math.sqrt(2 * G * $.h) }),
     text: (T, $) => ($.find === 'peak'
-      ? String.raw`In a drop test like CPSC's, a helmet on a 5.0 kg headform falls ${T.h} m onto a steel anvil. The liner stops it in ${T.tau} ms with a force pulse shaped like ${T.shape}, and it rebounds at ${T.e} of its impact speed. Find the impulse the anvil gives and the peak acceleration in g.`
-      : String.raw`In a drop test like CPSC's, a helmet on a 5.0 kg headform falls ${T.h} m onto a steel anvil and rebounds at ${T.e} of its impact speed. Its liner gives a force pulse shaped like ${T.shape}. The standard fails it above 300 g. Find the impulse the anvil gives over a 6 ms pulse, and the shortest pulse that keeps the peak at 300 g.`),
+      ? String.raw`In a drop test like CPSC's, a helmet on a 5.0 kg headform falls ${T.h} m onto a steel anvil. The liner stops it in ${T.tau} ms with a force pulse ${T.shape}, and it rebounds at ${T.e} of its impact speed. Find the impulse the anvil gives and the peak acceleration in g.`
+      : String.raw`In a drop test like CPSC's, a helmet on a 5.0 kg headform falls ${T.h} m onto a steel anvil and rebounds at ${T.e} of its impact speed. Its liner gives a force pulse ${T.shape}. The standard fails it above 300 g. Find the impulse the anvil gives over a 6 ms pulse, and the shortest pulse that keeps the peak at 300 g.`),
     parts: [
       num('J', ($) => stopPulse({ m: 5, v0: $.v0, e: $.e, tau: ($.find === 'peak' ? $.tau : 6) / 1000, shape: $.shape }).J, 'N·s', { label: 'impulse from the anvil' }),
       num('q', ($) => ($.find === 'peak'
@@ -256,8 +256,8 @@ const more = [
     ],
     level: 2,
     hints: [
-      'The drop fixes the momentum change: from v0 = √(2gh) down to e·v0 up. The anvil’s impulse supplies it, and the weight’s too.',
-      '∫F dt − mgτ = m(1 + e)v0. For a half-sine, ∫F dt = 2F_pk τ/π; for a flat pulse, F_pk τ.',
+      'The drop fixes the momentum change: from v₀ = √(2gh) down to e·v₀ up. The anvil’s impulse supplies it, and the weight’s too.',
+      '∫F dt − mgτ = m(1 + e)v₀. For a half-sine, ∫F dt = 2F_pk τ/π; for a flat pulse, F_pk τ.',
       'The peak in g is F_pk/(mg).',
     ],
     steps: ($, sig) => {

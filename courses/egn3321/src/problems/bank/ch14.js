@@ -108,8 +108,8 @@ const ch14 = [
       num('speed', ($) => collarPath({ mass: $.m, k: $.k, thetaDeg: $.theta, points: [$.x1, $.x2], v1: $.v1, mu: 0, g: G }).speed, 'm/s', { label: 'speed at the end' }),
     ],
     level: 2,
-    hints: ['The spring work is one half k times the change in the square of the stretch. Gravity uses the height change along the rod.',
-      "x is measured down the rod from the unstretched point, so the stretch equals x. Gravity does m g sin theta times (x2 minus x1).",
+    hints: ['The spring’s work is ½k(x₁² − x₂²). Gravity uses the height change along the rod.',
+      "x is measured down the rod from the unstretched point, so the stretch equals x. Gravity does mg sin θ (x₂ − x₁).",
     ],
     steps: ($, sig) => {
       const row = collarPath({ mass: $.m, k: $.k, thetaDeg: $.theta, points: [$.x1, $.x2], v1: $.v1, mu: 0, g: G });
@@ -157,15 +157,15 @@ const ch14 = [
       num('speed', ($) => collarPath({ mass: $.m, k: $.k, thetaDeg: $.theta, points: [$.x1, $.x2], v1: $.v1, mu: $.mu, g: G }).speed, 'm/s', { label: 'speed at the end' }),
     ],
     level: 2,
-    hints: ['Add the friction work: minus the kinetic coefficient times the normal times the distance. The spring work is unchanged.',
-      "The normal is m g cos theta, because the spring lies along the rod. On one leg, friction work is minus mu_k times that normal times the distance.",
+    hints: ['Add the work of friction, −μₖN times the distance. The spring’s work is unchanged.',
+      "The spring lies along the rod, so the normal is mg cos θ. On one leg, friction does −μₖ mg cos θ times the distance.",
     ],
     steps: ($, sig) => {
       const row = collarPath({ mass: $.m, k: $.k, thetaDeg: $.theta, points: [$.x1, $.x2], v1: $.v1, mu: $.mu, g: G });
       return [
-        String.raw`The spring still does ${sig(row.spring)}\ \mathrm{J}.`,
-        String.raw`Friction does ${sig(row.friction)}\ \mathrm{J} over ${sig(Math.abs($.x2 - $.x1))}\ \mathrm{m}.`,
-        String.raw`The speed at the end is ${sig(row.speed)}\ \mathrm{m/s}.`,
+        String.raw`Spring: $\tfrac12k(x_1^2 - x_2^2) = ${sig(row.spring)}$ J. Weight: $mg\sin\theta\,(x_2 - x_1) = ${sig(row.gravity)}$ J.`,
+        String.raw`Friction: $-\mu_kmg\cos\theta\,(${sig(Math.abs($.x2 - $.x1))}) = ${sig(row.friction)}$ J.`,
+        String.raw`$\tfrac12mv_2^2 = \tfrac12mv_1^2 + \sum U = ${sig(0.5 * $.m * row.speed ** 2)}$ J, so $v_2 = ${sig(row.speed)}$ m/s.`,
       ];
     },
     second: ($) => ({ speed: slideSpeed($, G, $.mu) }),
@@ -208,15 +208,15 @@ const ch14 = [
       num('x', ($) => springStop({ mass: $.m, k: $.k, v: contactSpeed($), mu: $.mu, g: G }), 'm', { label: 'compression' }),
     ],
     level: 2,
-    hints: ['Set the final kinetic energy to zero. Friction does minus mu m g times the compression, and the spring stores one half k x squared.',
+    hints: ['Set the final kinetic energy to zero. Friction does −μₖmg over the whole slide, and the spring stores ½kx².',
       "The compression appears in the spring term and in the friction term. Bring both to one side and keep the positive root.",
     ],
     steps: ($, sig) => {
       const x = springStop({ mass: $.m, k: $.k, v: contactSpeed($), mu: $.mu, g: G });
       return [
         ...($.start === 'gap' ? [String.raw`Over the gap, friction takes $\mu_k mg d$: the block meets the spring at $v_c = \sqrt{v^2 - 2\mu_k g d} = ${sig(contactSpeed($))}$ m/s.`] : []),
-        String.raw`$\tfrac{1}{2}mv_c^2 = \tfrac{1}{2}kx^2 + \mu mgx$.`,
-        String.raw`The compression is ${sig(x)}\ \mathrm{m}.`,
+        String.raw`$\tfrac{1}{2}mv_c^2 = \tfrac{1}{2}kx^2 + \mu_k mgx$.`,
+        String.raw`The compression is ${sig(x)} m.`,
       ];
     },
     second: ($) => ({ x: stopRoot($) }),
@@ -257,7 +257,9 @@ const ch14 = [
       const F = pull($);
       const P = power(F, $.v);
       return [
-        String.raw`The pull is ${sig(F)}\ \mathrm{N}.`,
+        $.route === 'hoist'
+          ? String.raw`At a steady speed the pull equals the weight: $F = mg = ${sig(F)}$ N.`
+          : String.raw`At a steady speed the pull balances the weight's part and friction: $F = mg(\sin\theta + \mu_k\cos\theta) = ${sig(F)}$ N.`,
         String.raw`Output power: $P = Fv = ${sig(P)}\ \mathrm{W}$.`,
         String.raw`Input power: $P/\eta = ${sig(P / $.eta)}\ \mathrm{W}$.`,
       ];
@@ -448,8 +450,9 @@ const ch14 = [
     steps: ($, sig) => {
       const row = collarPath({ mass: $.m, k: $.k, thetaDeg: $.theta, points: [$.x1, $.x2], v1: $.v1, mu: $.mu, g: G_FT });
       return [
-        String.raw`Spring ${sig(row.spring)} ft·lb, gravity ${sig(row.gravity)} ft·lb, friction ${sig(row.friction)} ft·lb.`,
-        String.raw`The speed at the end is ${sig(row.speed)} ft/s.`,
+        String.raw`Spring: $\tfrac12k(x_1^2 - x_2^2) = ${sig(row.spring)}$ ft·lb. Weight: $mg\sin\theta\,(x_2 - x_1) = ${sig(row.gravity)}$ ft·lb.`,
+        String.raw`Friction: $-\mu_kmg\cos\theta\,(${sig(Math.abs($.x2 - $.x1))}) = ${sig(row.friction)}$ ft·lb.`,
+        String.raw`$\tfrac12mv_2^2 = \tfrac12mv_1^2 + \sum U = ${sig(0.5 * $.m * row.speed ** 2)}$ ft·lb, so $v_2 = ${sig(row.speed)}$ ft/s.`,
       ];
     },
     second: ($) => ({ speed: slideSpeed($, G_FT, $.mu) }),
@@ -480,7 +483,7 @@ const ch14 = [
     ],
     level: 2,
     hints: ['Locked together, the cars keep their total momentum. Find the common velocity in the observer’s own frame.',
-      'T is one half m v² for each car before, and for the pair after. Change frame on the velocities, before squaring them.',
+      'T is ½mv² for each car before, and for the pair after. Change frame on the velocities, before squaring them.',
     ],
     steps: ($, sig) => {
       const e = frameEnergy($);

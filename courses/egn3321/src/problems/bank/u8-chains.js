@@ -239,7 +239,7 @@ const chains = [
       num('h', ($) => cue($).h * 1000, 'mm', { label: 'height above the table', traps: [
         [($) => cue($).k * $.R * 1000, 'That is the height above the centre. Add R to measure from the table.'],
         [($) => $.R * 1000, 'Struck through the centre it only slides. It needs a moment about the centre to start it turning.'],
-        [($) => 2 * $.R * 1000, 'At the very top the blow would spin it too fast, and it would slip.'],
+        [($) => 2 * $.R * 1000, 'At the top the blow would spin it too fast, and it would slip.'],
       ] }),
       num('v', ($) => cue($).v, 'm/s', { label: 'speed of its centre', traps: [
         [($) => cue($).v / (1 + cue($).k), 'The table gives no impulse here, so the cue’s impulse alone is mv.'],
@@ -514,7 +514,7 @@ const chains = [
 
   // Questions with no sums.
   problem({
-    id: 'u8.19.table-ask', title: 'Three things happen to a turntable', kind: 'conceptual', ...unit({ lab: null, src: 'Hibbeler §19.3', topics: ['spin'], principles: ['angular-cons'] }),
+    id: 'u8.19.table-ask', title: 'One change on a turntable', kind: 'conceptual', ...unit({ lab: null, src: 'Hibbeler §19.3', topics: ['spin'], principles: ['angular-cons'] }),
     vars: { what: choice(...Object.entries(TABLE).map(([k, b]) => [k, b.text])) },
     text: (T) => `A turntable turns freely, with no motor and no friction. Then ${T.what}. What happens to the speed of the turntable?`,
     parts: [
@@ -643,7 +643,7 @@ const chains = [
     ],
     level: 2,
     hints: ['The rod is light, so H = 2mr²ω, and it stays.', 'Write the quantity with r and H only.'],
-    steps: ($) => [String.raw`$H = 2mr^2\omega$ stays, so $\omega \propto 1/r^2$.`, { w: 'That is the answer.', v: String.raw`$v = \omega r \propto 1/r$.`, F: String.raw`$F = m\omega^2r \propto 1/r^3$. That is why the last part of the pull is the hardest.` }[$.ask]],
+    steps: ($) => [String.raw`$H = 2mr^2\omega$ stays, so $\omega \propto 1/r^2$.`, { w: 'No other power of r is left.', v: String.raw`$v = \omega r \propto 1/r$.`, F: String.raw`$F = m\omega^2r \propto 1/r^3$. That is why the last part of the pull is the hardest.` }[$.ask]],
     second($) {
       const run = pullRun({ I0: 1e-9, m: 1, r1: 1, r2: $.f, w1: 1 });
       const [a, b] = [run.at(0), run.at(99)];
