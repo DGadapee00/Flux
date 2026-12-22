@@ -32,4 +32,14 @@ What each rebuilt unit replaced. The design is
 | `u3-fourier-laplace.html`, `u3-setups.js` | The notes with the 15 old worked examples, and their lab setups |
 | `u3-problems.js`, `u3-methods.js`, `u3-predictions.js` | The problems and predictions before the rewrite |
 
+## Unit 4
+
+| File | What it was |
+|---|---|
+| `limit-cycle.js` | The attracting cycles lab. Its cycle is now in `clock-pendulum` |
+| `phase-portrait.js`, `normal-modes.js`, `linearize.js`, `clock-pendulum.js` | The labs before they became scenes. The clock had a drawn face |
+| `figure.js`, `motion-figure.js`, `widgets.js`, `draw.js` | The drawing helpers that only the old labs used |
+| `u4-systems.html`, `u4-setups.js` | The notes with the 13 old worked examples, and their lab setups |
+| `u4-problems.js`, `u4-coaching.js`, `u4-predictions.js` | The problems, hints and predictions before the rewrite |
+
 To bring a lab back, copy it to `courses/map2302/src/labs/`, then add it to `load.js` and `catalog.js`.

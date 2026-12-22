@@ -57,8 +57,8 @@ One unit per stacked PR, based on the previous branch. Never set standard true.
 ## Units being rebuilt
 
 The course is being rebuilt one unit at a time, by the design in
-`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Units 1 and 2 are done and accepted.
-Unit 3 is done and waits for the owner's review. What they replaced is in `docs/history/map2302-refactor-2026-12/`.
+`docs/superpowers/specs/2026-12-21-map2302-refactor-design.md`. Units 1 to 3 are done and accepted.
+Unit 4 is done and waits for the owner's review. What they replaced is in `docs/history/map2302-refactor-2026-12/`.
 
 Unit 1 has six scene labs, 48 templates, fourteen predictions and 24 worked examples. 12 of those are
 situations and 12 are bare methods for the exam.
@@ -69,6 +69,10 @@ opens in a lab.
 
 Unit 3 has four scene labs, 47 templates, eight predictions and 18 worked examples. 10 of those are
 situations and 8 are bare methods for the exam. The radio tuner cites NIST for the 60 kHz carrier.
+
+Unit 4 has four scene labs, 35 templates, eight predictions and 22 worked examples. 13 of those are
+situations and 9 are bare methods for the exam. The pendulum clock takes its 4 s swing from Parliament's
+Great Clock facts. Its friction and push are chosen.
 
 ### Scene labs
 
@@ -84,6 +88,7 @@ A scene lab draws its solution as the main picture. The shared parts are in `src
 | `window.js` | Axes in real units, the bright past and the faint future of a curve |
 | `strip.js` | A line above the window for a force or a switch, with a level to drag |
 | `vessel.js` | A tank with water, salt and a jet |
+| `plane.js`, `landscape.js` | A phase plane whose depth is time. A sheet of heights with level lines |
 | `phase.js`, `pushes.js` | A curve in time, position and velocity. Any force as a row of pushes |
 | `verify.js` | The second method, for the tests only |
 
@@ -99,5 +104,3 @@ or problems. Its own labs and notes sections fill what the OCW spine leaves out:
 substitutions, tanks, buildings and drag (Unit 1); variation of parameters, Cauchy–Euler and
 reduction of order, higher-order equations and annihilators (Unit 2); and transform rules (Unit 3).
 
-Unit 4: five labs including the drawn pendulum clock, ten predictions, 31 templates
-(29% conceptual), and thirteen lab-linked notes examples. The full measured scorecard passes.

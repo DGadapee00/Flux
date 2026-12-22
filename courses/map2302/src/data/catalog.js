@@ -34,7 +34,7 @@ export const EXAMS = [
     "title": "First-order systems",
     "chapters": chapterSpan(4),
     "date": null,
-    "labs": ["phase-portrait","normal-modes","linearize","limit-cycle","clock-pendulum"],
+    "labs": ["phase-portrait","normal-modes","linearize","clock-pendulum"],
     "coming": []
   }
 ];
@@ -44,10 +44,9 @@ export const LAB_META = {
   'first-order-models': { id: 'first-order-models', exam: 'u1', title: 'Two tanks' },
   'exact-substitution': { id: 'exact-substitution', exam: 'u1', title: 'Level curves' },
   'clock-pendulum': { id: 'clock-pendulum', exam: 'u4', title: 'Pendulum clock', app: true },
-  'limit-cycle': { id: 'limit-cycle', exam: 'u4', title: 'Attracting cycles' },
-  linearize: { id: 'linearize', exam: 'u4', title: 'Linearization limits' },
-  'normal-modes': { id: 'normal-modes', exam: 'u4', title: 'Coupled normal modes' },
-  'phase-portrait': { id: 'phase-portrait', exam: 'u4', title: 'Linear phase portrait' },
+  linearize: { id: 'linearize', exam: 'u4', title: 'Linearization' },
+  'normal-modes': { id: 'normal-modes', exam: 'u4', title: 'Two-storey frame' },
+  'phase-portrait': { id: 'phase-portrait', exam: 'u4', title: 'Phase portrait' },
   'radio-tuner': { id: 'radio-tuner', exam: 'u3', title: 'Radio tuner', app: true },
   convolution: { id: 'convolution', exam: 'u3', title: 'Memory' },
   laplace: { id: 'laplace', exam: 'u3', title: 'Taps and switches' },
@@ -62,7 +61,7 @@ export const LAB_META = {
   'slope-field': { id: 'slope-field', exam: 'u1', title: 'Slope field' },
 };
 /** Labs that were retired, and the lab that took over the topic. Old links still open something. */
-export const RETIRED = { variation: 'resonance', euler: 'slope-field', coffee: 'first-order-response', 'laplace-rules': 'laplace' };
+export const RETIRED = { variation: 'resonance', euler: 'slope-field', coffee: 'first-order-response', 'laplace-rules': 'laplace', 'limit-cycle': 'clock-pendulum' };
 export { CHAPTER_TITLES };
 export function examById(id){return EXAMS.find(e=>e.id===id)||EXAMS[0];}
 export function examForLab(){return EXAMS[0];}

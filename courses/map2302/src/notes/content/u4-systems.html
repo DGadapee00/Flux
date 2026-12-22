@@ -7,7 +7,17 @@
 <p>A second-order equation needs position and velocity to determine its future. Introduce v=x′. Then \(mx''+cx'+kx=F\) becomes \(x'=v\), \(v'=(F-cv-kx)/m\). A scalar second-order equation is therefore a two-state first-order system.</p>
 \[\mathbf z'=A\mathbf z+\mathbf b(t),\qquad \mathbf z=\begin{pmatrix}x\\v\end{pmatrix},\quad A=\begin{pmatrix}0&1\\-k/m&-c/m\end{pmatrix},\quad \mathbf b=\begin{pmatrix}0\\F/m\end{pmatrix}.\]
 <p>The order of state coordinates matters. Matrix multiplication means row-by-column dot products. A column of A tells where its corresponding coordinate basis vector is sent. Changing the coordinate order changes both the matrix and the interpretation of its output.</p>
-<div class="box ex"><span class="tag">Worked example · One equation, two coordinates</span>
+<div class="box ex"><span class="tag">Worked example · Situation · Two tanks in one vector</span>
+<p>These are the two rinse tanks of Unit 1. Water runs at 5 L/min through a 100 L tank and then through a 50 L tank. Tank 1 starts with 20 kg of salt and tank 2 with none. Write the pair as one system. Later the tanks hold 10 kg and 5 kg. How fast is each one changing then?</p>
+<ol>
+<li><b>Balance tank 1.</b> It loses \(\frac{5}{100}=0.05\) of its salt each minute, so \(a'=-0.05a\).</li>
+<li><b>Balance tank 2.</b> It gains what tank 1 loses, and loses \(\frac{5}{50}=0.1\) of its own. So \(b'=0.05a-0.1b\).</li>
+<li><b>Write one equation.</b> \(\begin{pmatrix}a\\b\end{pmatrix}'=\begin{pmatrix}-0.05&0\\0.05&-0.1\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}\). The zero says that tank 2 never acts on tank 1.</li>
+<li><b>Put the state in.</b> Row 1 gives \(-0.05(10)=-0.5\) kg/min. Row 2 gives \(0.05(10)-0.1(5)=0\).</li>
+</ol>
+<p>Tank 1 is losing half a kilogram a minute. Tank 2 is at its peak: as much salt comes in as goes out. The matrix turns any state into its rate of change. It did not need the solution, or the time. In the lab the path is level at that point, 13.9 minutes in.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · One equation, two coordinates</span>
 <p>Write \(x''+2x'+2x=0\) as a first-order system. Then solve it with \(x(0)=1\), \(v(0)=0\) and find the state at \(t=1\).</p>
 <ol>
 <li><b>Name the state.</b> Put \(v=x'\). Then \(v'=x''=-2x-2v\).</li>
@@ -26,7 +36,19 @@
 <p class="lead-in">In Unit 2, an exponential trial gave the characteristic roots. The same trial on a system gives eigenvalues and eigenvectors. Each pair is a direction the motion keeps and a rate along it. With them, a coupled system splits into independent pieces.</p>
 <p>Try a mode \(\mathbf z=e^{\lambda t}\mathbf v\). Substitution leaves \(A\mathbf v=\lambda\mathbf v\). A nonzero vector exists only when det(A−λI)=0. The eigenvalue gives the growth rate; its eigenvector gives a direction that the linear flow preserves.</p>
 <div class="box why"><span class="tag">Derivation · Modal coordinates</span><p>If independent eigenvectors form P, then AP=PΛ. Write z=Pw. Because P is constant, Pw′=APw=PΛw, so w′=Λw. Each modal coordinate evolves independently. Initial weights are \(w_0=P^{-1}z_0\), not the physical coordinates copied unchanged.</p></div>
-<div class="box ex"><span class="tag">Worked example · Match the direction to the rate</span>
+<div class="box ex"><span class="tag">Worked example · Situation · What the two tanks have in common at the end</span>
+<p>Find the eigenvectors of the tank system. Use them to find the salt in each tank after 30 minutes. What does the ratio of the two amounts tend to?</p>
+<ol>
+<li><b>Read the eigenvalues.</b> The matrix is triangular, so they are on the diagonal: \(-0.05\) and \(-0.1\) each minute.</li>
+<li><b>Find the slow direction.</b> Row 2 of \(A+0.05I\) gives \(0.05a-0.05b=0\), so \(\mathbf v_1=(1,1)\).</li>
+<li><b>Find the fast direction.</b> Row 1 of \(A+0.1I\) gives \(0.05a=0\), so \(\mathbf v_2=(0,1)\). Tank 1 is empty along it.</li>
+<li><b>Split the start.</b> \((20,0)=20(1,1)-20(0,1)\).</li>
+<li><b>Let each part run.</b> \(a=20e^{-0.05t}\) and \(b=20e^{-0.05t}-20e^{-0.1t}\).</li>
+<li><b>Evaluate.</b> \(a(30)=20e^{-1.5}\approx4.46260\) kg and \(b(30)=20e^{-1.5}-20e^{-3}\approx3.46686\) kg.</li>
+</ol>
+<p>The fast part dies first. What is left lies along \((1,1)\), so the two amounts become equal. Tank 2 is half the size, so in the end its water is twice as salty. The slow eigenvector says this before any number is worked out.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Match the direction to the rate</span>
 <p>Find the eigenvalues and eigenvectors of \(A=\begin{pmatrix}2&-4\\1&-3\end{pmatrix}\). Then solve \(\mathbf z'=A\mathbf z\) from \((4,1)\) and find the state at \(t=1\).</p>
 <ol>
 <li><b>Find the eigenvalues.</b> The trace is −1 and the determinant is \(2(-3)-(-4)(1)=-2\). So \(\lambda^2+\lambda-2=(\lambda-1)(\lambda+2)=0\), and \(\lambda=1\) or \(-2\).</li>
@@ -44,20 +66,31 @@
 <p class="lead-in">Two masses joined by a spring are coupled: each one moves the other. Eigenvectors find the special motions in which both move at one frequency. Any release is a mix of those normal modes, which explains how energy passes back and forth.</p>
 <p>Two masses linked by a spring generally exchange motion. Force balance gives \(M x''+Kx=0\), where \(M=\operatorname{diag}(m_1,m_2)\) and \(K=\left[\begin{smallmatrix}k_1+k_c&-k_c\\-k_c&k_3+k_c\end{smallmatrix}\right]\). A common-frequency trial x=v cos(ωt) gives Kv=ω²Mv.</p>
 <p>Unequal masses require a generalised eigenproblem. Set q=M¹ᐟ²x. Then \(q''+M^{-1/2}KM^{-1/2}q=0\). The transformed stiffness is symmetric. Its orthonormal eigenvectors project both initial displacement and initial velocity into independent scalar oscillators. Transform back only after solving both sets of modal coefficients.</p>
-<div class="box ex"><span class="tag">Worked example · One displaced mass excites two modes</span>
-<p>Two 1 kg masses each have a 2 N/m spring to ground. A 1 N/m spring joins them. Release them at rest from \((1,0)\) m. Find both positions at \(t=1\) s, and the energy.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The roof is pulled and let go</span>
+<p>A steel frame has a 20 t floor and a 10 t roof. Its ground storey has a sideways stiffness of 4 MN/m and its upper storey 2 MN/m. The roof is held 30 mm to the side, with floor 1 held at its middle, and both are let go. Find the two natural frequencies, and where the floors are after 0.1 s.</p>
 <ol>
-<li><b>Write the stiffness matrix.</b> \(K=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}\) and \(M=I\).</li>
-<li><b>Find the frequencies.</b> \((3-\omega^2)^2-1=0\) gives \(\omega^2=2\) or 4. So \(\omega_1=\sqrt2\approx1.41421\) and \(\omega_2=2\) rad/s.</li>
-<li><b>Find the shapes.</b> \(\omega^2=2\) gives \((1,1)\): the masses move together. \(\omega^2=4\) gives \((1,-1)\): they move oppositely.</li>
-<li><b>Split the release.</b> \((1,0)=\frac12(1,1)+\frac12(1,-1)\). The masses start at rest, so only cosines appear.</li>
-<li><b>Recombine.</b> \(x_1=\frac12(\cos\sqrt2t+\cos2t)\) and \(x_2=\frac12(\cos\sqrt2t-\cos2t)\).</li>
-<li><b>Evaluate.</b> \(x_1(1)=\frac12(\cos\sqrt2+\cos2)\approx-0.130102\) m and \(x_2(1)=\frac12(\cos\sqrt2-\cos2)\approx0.286045\) m.</li>
+<li><b>Write both matrices.</b> In tonnes and MN/m, \(M=\begin{pmatrix}20&0\\0&10\end{pmatrix}\) and \(K=\begin{pmatrix}6&-2\\-2&2\end{pmatrix}\). One MN/m over one tonne is 1000 s⁻².</li>
+<li><b>Find the frequencies.</b> Put \(\omega^2=1000\lambda\). Then \((6-20\lambda)(2-10\lambda)-4=0\) gives \(200\lambda^2-100\lambda+8=0\), so \(\lambda=0.1\) or \(0.4\). The frequencies are \(\omega_1=\sqrt{100}=10\) and \(\omega_2=\sqrt{400}=20\) rad/s, or 1.59 and 3.18 Hz.</li>
+<li><b>Find the shapes.</b> \(\lambda=0.1\) gives \(4v_1-2v_2=0\), so \((1,2)\): both floors go the same way. \(\lambda=0.4\) gives \(-2v_1-2v_2=0\), so \((1,-1)\): they go opposite ways.</li>
+<li><b>Split the pull.</b> \((0,30)=10(1,2)-10(1,-1)\) in millimetres. The start is at rest, so only cosines appear.</li>
+<li><b>Recombine.</b> \(x_1=10\cos10t-10\cos20t\) and \(x_2=20\cos10t+10\cos20t\).</li>
+<li><b>Evaluate.</b> \(x_1(0.1)=10\cos1-10\cos2\approx9.56449\) mm and \(x_2(0.1)=20\cos1+10\cos2\approx6.64458\) mm.</li>
 </ol>
-<p>Energy at release is \(\frac12(2)(1)^2+\frac12(1)(1)^2=1.5\) J, in the ground spring and the coupling spring. Each mode keeps its own share, 0.5 J and 1 J, so the total stays 1.5 J. The energy of one mass does not stay constant.</p>
+<p>Floor 1 started in the middle because the two modes cancelled there. A tenth of a second later they no longer cancel, and it has moved nearly 10 mm. The energy is \(\frac12(2\times10^6)(0.03)^2=900\) J, all of it in the upper storey at the start. Each mode keeps its own share of it. The masses and stiffnesses are chosen.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A soft ground floor</span>
+<p>The same frame is changed. Walls are taken out of the ground storey to make a shop, and its stiffness falls from 4 to 1 MN/m. How does the slow mode change, and which storey bends the most in it?</p>
+<ol>
+<li><b>Write the new stiffness.</b> \(K=\begin{pmatrix}3&-2\\-2&2\end{pmatrix}\) in MN/m.</li>
+<li><b>Find the lower root.</b> \((3-20\lambda)(2-10\lambda)-4=0\) gives \(200\lambda^2-70\lambda+2=0\). The lower root is \(\lambda=\frac{70-\sqrt{3300}}{400}\approx0.0313859\).</li>
+<li><b>Find the frequency.</b> \(\omega_1=\sqrt{1000(0.0313859)}\approx5.60231\) rad/s. It was 10.</li>
+<li><b>Find the shape.</b> Row 1 gives \(v_2=\frac{3-20(0.0313859)}{2}\approx1.18614\). The shape was \((1,2)\) and is now \((1,1.186)\).</li>
+<li><b>Compare the storeys.</b> Of a roof movement of 1.186, the ground storey bends by 1. That is \(\frac{1}{1.18614}\approx0.843\) of the whole. Before, it was \(\frac12\).</li>
+</ol>
+<p>The two floors now move almost as one block on weak legs. Whatever shakes the building slowly, the ground storey takes 84% of the sway. Engineers call this a soft storey. The mode shape shows it, and the frequency alone does not.</p>
 </div>
 <div class="box why"><span class="tag">Derivation · Energy of the coupled system</span><p>Energy is \(E=(m_1v_1^2+m_2v_2^2)/2+k_1x_1^2/2+k_3x_2^2/2+k_c(x_1-x_2)^2/2\). Differentiate and substitute both force equations. Each spring-power term cancels its kinetic counterpart, leaving E′=0. Individual mass energies need not stay constant.</p></div>
-<div class="box ex"><span class="tag">Worked example · Unequal masses need unequal mode vectors</span>
+<div class="box ex"><span class="tag">Worked example · Method · Unequal masses need unequal mode vectors</span>
 <p>Take \(m_1=2\), \(m_2=1\), \(k_1=4\), \(k_c=2\) and \(k_3=0\) in SI units. Release from \((1,-1)\) m with velocities \((0,6)\) m/s. Find both positions at \(t=1\) s.</p>
 <ol>
 <li><b>Write both matrices.</b> \(K=\begin{pmatrix}6&-2\\-2&2\end{pmatrix}\) and \(M=\begin{pmatrix}2&0\\0&1\end{pmatrix}\).</li>
@@ -75,7 +108,17 @@
 <p class="lead-in">A formula gives one trajectory at a time. A phase portrait shows them all. The trace and determinant of the matrix tell you its shape: saddle, node, spiral or centre. That lets you judge stability at a glance.</p>
 <p>For A with trace T and determinant D, the characteristic equation is λ²−Tλ+D=0. D&lt;0 gives opposite-sign real roots and a saddle. D&gt;0 with T&lt;0 gives decay; T&gt;0 gives growth. The discriminant T²−4D distinguishes a real node from a spiral.</p>
 <p>When T=0 and D&gt;0, a real linear two-state system has a centre. When D=0 or the discriminant vanishes, inspect the full matrix. A zero-real-part defective block can grow polynomially. These boundary cases cannot be labelled safely from a generic diagram alone.</p>
-<div class="box ex"><span class="tag">Worked example · Same roots, different geometry</span>
+<div class="box ex"><span class="tag">Worked example · Situation · A balancing robot, falling and held up</span>
+<p>A two-wheeled robot leans by \(\theta\). With its motor off, \(\theta''=16\theta\). With its motor on, the motor pushes back in proportion to the lean and to the lean rate: \(\theta''=(16-41)\theta-6\theta'\). It starts at rest, leaning 0.05 rad (2.9°). Classify each case, and find the lean after 0.5 s.</p>
+<ol>
+<li><b>Classify it with the motor off.</b> \(A=\begin{pmatrix}0&1\\16&0\end{pmatrix}\) has determinant \(-16\). It is a saddle, with \(\lambda=\pm4\).</li>
+<li><b>Find that lean.</b> The start is half on each track, so \(\theta=0.05\cosh4t\). At 0.5 s it is \(0.05\cosh2\approx0.188110\) rad, or 10.8°.</li>
+<li><b>Classify it with the motor on.</b> \(A=\begin{pmatrix}0&1\\-25&-6\end{pmatrix}\) has trace \(-6\) and determinant 25. The discriminant is \(6^2-4(25)=-64\). It is a spiral sink, with \(\lambda=-3\pm4i\).</li>
+<li><b>Find that lean.</b> Fitting the start gives \(\theta=0.05e^{-3t}(\cos4t+\frac34\sin4t)\). At 0.5 s it is \(0.05e^{-1.5}(\cos2+\frac34\sin2)\approx0.00296569\) rad, or 0.17°.</li>
+</ol>
+<p>The motor needs more than 16 to change the sign of the determinant. The rate term then makes the trace negative. Each number has one job. With the rate term missing, the robot would rock for ever. The number 16 is chosen. It is \(g\) over an effective height of 0.61 m.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Same roots, different geometry</span>
 <p>Compare \(A_1=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}\) with \(A_2=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}\). Solve \(\mathbf z'=A\mathbf z\) for each from \((0,1)\), and evaluate at \(t=1\).</p>
 <ol>
 <li><b>Compare the numbers.</b> Both have trace −2 and determinant 1. Both have the double eigenvalue −1.</li>
@@ -92,7 +135,18 @@
 <p class="lead-in">Eigenvectors fail when a matrix has too few of them. The matrix exponential always works. It is one matrix that carries any initial state to its later state, as \(e^{at}\) did for one equation.</p>
 <div class="box key"><span class="tag">Definition · The identity-normalised fundamental matrix</span><p>Define \(e^{At}=I+At+A^2t^2/2!+\cdots\). Differentiating the convergent series gives E′=AE and E(0)=I. Thus the IVP solution is z=E(t)z₀. If Φ is another fundamental matrix, \(E(t)=\Phi(t)\Phi(0)^{-1}\).</p></div>
 <p>A scalar matrix commutes with everything. Put τ=tr(A)/2 and B=A−τI. Cayley–Hamilton gives B²=δI, where δ=τ²−det(A). Separate even and odd powers. For δ&gt;0, \(E=e^{\tau t}[I\cosh(\sqrt\delta t)+B\sinh(\sqrt\delta t)/\sqrt\delta]\). For δ&lt;0 use cosine and sine. At δ=0 the expression becomes \(e^{\tau t}(I+tB)\). No eigenvalue-gap division is needed.</p>
-<div class="box ex"><span class="tag">Worked example · Growth and rotation together</span>
+<div class="box ex"><span class="tag">Worked example · Situation · A shove at the robot</span>
+<p>The robot stands upright with its motor on, so \(A=\begin{pmatrix}0&1\\-25&-6\end{pmatrix}\). A shove gives it a lean rate of 0.4 rad/s. Find \(e^{At}\), and the lean and lean rate 0.2 s later.</p>
+<ol>
+<li><b>Remove half the trace.</b> \(\tau=-3\), so \(B=A+3I=\begin{pmatrix}3&1\\-25&-3\end{pmatrix}\).</li>
+<li><b>Square it.</b> The diagonal entries of \(B^2\) are \(9-25=-16\) and the others are zero, so \(B^2=-16I\).</li>
+<li><b>Write the exponential.</b> \(e^{At}=e^{-3t}\left[I\cos4t+\frac14B\sin4t\right]\).</li>
+<li><b>Apply it to the shove.</b> \(\mathbf z_0=(0,0.4)\) picks out the second column: \(\theta=0.1e^{-3t}\sin4t\) and \(\theta'=0.4e^{-3t}(\cos4t-\frac34\sin4t)\).</li>
+<li><b>Evaluate.</b> \(\theta(0.2)=0.1e^{-0.6}\sin0.8\approx0.0393693\) rad, or 2.3°. \(\theta'(0.2)=0.4e^{-0.6}(\cos0.8-\frac34\sin0.8)\approx0.0348363\) rad/s.</li>
+</ol>
+<p>The lean is almost at its greatest, since the rate is nearly zero. The same matrix answers every other start. A lean uses its first column, a shove its second, and both together use both. That is what the exponential saves: one calculation, any start.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Growth and rotation together</span>
 <p>Find \(e^{At}\) for \(A=\begin{pmatrix}1&1\\-4&1\end{pmatrix}\). Then find the state at \(t=1\) from \(\mathbf z_0=(1,2)\).</p>
 <ol>
 <li><b>Remove half the trace.</b> \(\tau=\frac12(1+1)=1\), so \(B=A-I=\begin{pmatrix}0&1\\-4&0\end{pmatrix}\).</li>
@@ -112,16 +166,17 @@
 <p>For z′=f(z), an equilibrium satisfies every component of f=0. A nullcline sets one derivative to zero; it need not be an equilibrium. Intersections of all nullclines supply candidates. Check domain restrictions before interpreting them physically.</p>
 <p>For predator–prey equations x′=ax−bxy and y′=−cy+dxy, factoring gives the origin and positive coexistence (c/d,a/b). At coexistence the Jacobian is \(\left[\begin{smallmatrix}0&-bc/d\\ad/b&0\end{smallmatrix}\right]\), with eigenvalues ±i√(ac). These imaginary roots alone do not prove nonlinear closed orbits.</p>
 <div class="box why"><span class="tag">Derivation · An invariant supplies more information</span><p>For positive populations define \(H=dx-c\ln x+by-a\ln y\). Differentiate along solutions. Substitution cancels the growth and interaction terms, so H′=0. Near the positive equilibrium its Hessian is positive definite. Nearby level sets are closed curves, providing nonlinear information beyond the Jacobian.</p></div>
-<div class="box ex"><span class="tag">Worked example · Coexistence and its nearby orbit</span>
-<p>Take \(x'=x-xy\) and \(y'=-y+xy\). Find the equilibria. Release from \((1.3,1)\) and compare the tangent model with the nonlinear state at \(t=3\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Predators and prey near balance</span>
+<p>Prey \(x\), in thousands, and predators \(y\), in hundreds, follow \(x'=x-0.5xy\) and \(y'=-0.75y+0.25xy\), with time in years. Find where both are steady. They start at 4 thousand and 2 hundred. How long is a cycle near the balance, and what does the linear model say after 3 years?</p>
 <ol>
-<li><b>Find the equilibria.</b> \(x(1-y)=0\) and \(y(x-1)=0\) give \((0,0)\) and \((1,1)\).</li>
-<li><b>Find the Jacobian.</b> \(J=\begin{pmatrix}1-y&-x\\y&x-1\end{pmatrix}\). At \((1,1)\) it is \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), with eigenvalues \(\pm i\).</li>
-<li><b>Run the tangent model.</b> The offset starts at \((0.3,0)\) and rotates: \((0.3\cos t,0.3\sin t)\). At \(t=3\), \(x\approx1+0.3\cos3\approx0.703002\) and \(y\approx1+0.3\sin3\approx1.042336\).</li>
-<li><b>Run the nonlinear model.</b> It has no elementary formula in \(t\). RK4 gives about \((0.750186,0.994428)\).</li>
-<li><b>Test both with the invariant.</b> \(H=x-\ln x+y-\ln y\) starts at \(1.3-\ln1.3+1\approx2.03764\). At the nonlinear state, \(0.750186-\ln0.750186+0.994428-\ln0.994428\approx2.03764\), the same. At the tangent state \(H\approx2.05627\).</li>
+<li><b>Find the balance.</b> \(1-0.5y=0\) gives \(y=2\). \(-0.75+0.25x=0\) gives \(x=3\).</li>
+<li><b>Find the Jacobian.</b> \(J=\begin{pmatrix}1-0.5y&-0.5x\\0.25y&-0.75+0.25x\end{pmatrix}\). At \((3,2)\) it is \(\begin{pmatrix}0&-1.5\\0.5&0\end{pmatrix}\).</li>
+<li><b>Find the cycle.</b> \(\lambda^2=-0.75\), so \(\omega=\sqrt{0.75}\approx0.866025\) and the period is \(\frac{2\pi}{0.866025}\approx7.2552\) years.</li>
+<li><b>Run the linear model.</b> The offset starts at \((1,0)\). So \(x=3+\cos\omega t\) and \(y=2+\frac{0.5}{\omega}\sin\omega t\). At 3 years \(x\approx2.14410\) and \(y\approx2.29858\).</li>
+<li><b>Compare with the true motion.</b> Stepping the full equations gives about \((2.22892,2.18864)\).</li>
+<li><b>Test both with the invariant.</b> \(H=0.25x-0.75\ln x+0.5y-\ln y\) starts at \(1-0.75\ln4+1-\ln2\approx0.267132\). At the true state it is still 0.267132. At the linear state it is about 0.280983.</li>
 </ol>
-<p>The nonlinear state stays on its level curve and the tangent state drifts off it. The eigenvalues \(\pm i\) only suggest closed orbits. The invariant proves them. The orbit is closed, but it is not an exact circle.</p>
+<p>The linear model gets the cycle about right and misses the numbers by a few percent. The eigenvalues only suggest that the orbit closes. The invariant proves it. Start further from balance and the loop is no longer near an ellipse. The rates are chosen, not field data.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span><p>This ideal ecology uses constant coefficients, continuous populations and bilinear encounters. Seasonal change, carrying capacity, demographic randomness and spatial structure are absent. Its chosen values are not field data.</p></div>
 <p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/nonlinear-systems/">OCW nonlinear systems</a>; Lebl §§8.1,8.3.</p></section>
@@ -129,7 +184,18 @@
 <p class="lead-in">Near an equilibrium, a nonlinear field looks linear. The Jacobian gives that linear model, and Part I classifies it. A theorem says when the classification carries over to the nonlinear system.</p>
 <p>Let z=z*+η near an equilibrium z*. Taylor expansion gives \(f(z_*+\eta)=J\eta+O(\|\eta\|^2)\), because f(z*)=0. The Jacobian J contains partial derivatives evaluated at the equilibrium. This is a tangent approximation to the vector field, not a replacement valid throughout the plane.</p>
 <div class="box key"><span class="tag">Theorem · Hyperbolic local behaviour</span><p>For a smooth autonomous system, an equilibrium is hyperbolic when no Jacobian eigenvalue has zero real part. Its nearby stability and qualitative orbit geometry persist under sufficiently small nonlinear terms. This does not promise equal numerical trajectories or global basins.</p></div>
-<div class="box ex"><span class="tag">Worked example · The omitted term leaves a measurable difference</span>
+<div class="box ex"><span class="tag">Worked example · Situation · A pendulum let go from 60°</span>
+<p>A 1 m pendulum follows \(\theta''=-g\sin\theta\) with \(g=9.80665\). Linearize it at rest. It is let go from 60°. Where do the true motion and the linear one put it after 5 s? Try 10° as well.</p>
+<ol>
+<li><b>Write the system.</b> \(\theta'=v\) and \(v'=-g\sin\theta\). At rest \(\theta=0\) and \(v=0\).</li>
+<li><b>Find the Jacobian.</b> The derivative of \(-g\sin\theta\) is \(-g\cos\theta\), which is \(-g\) at rest. So \(J=\begin{pmatrix}0&1\\-g&0\end{pmatrix}\).</li>
+<li><b>Solve the linear model.</b> \(\theta=\theta_0\cos\omega t\) with \(\omega=\sqrt{9.80665}\approx3.13156\) rad/s.</li>
+<li><b>Evaluate it at 5 s.</b> \(\cos(15.65778)\approx-0.998741\). From 60° it gives \(60(-0.998741)\approx-59.9\)°. From 10° it gives \(10(-0.998741)\approx-9.99\)°.</li>
+<li><b>Compare with the true motion.</b> Stepping the full equation gives \(-26.8\)° from 60°, and \(-9.97\)° from 10°.</li>
+</ol>
+<p>After two and a half swings the 60° pendulum is 33° behind the model. The 10° one is a fiftieth of a degree behind. The model leaves out \(\theta-\sin\theta\approx\frac{\theta^3}{6}\). At six times the angle that is \(6^3=216\) times as large. Linear does not mean wrong. It means near.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · The omitted term leaves a measurable difference</span>
 <p>Take \(x'=y\) and \(y'=-x+x^2-0.3y\). Classify the origin. Release from \((0.3,0)\) and compare the tangent model with the nonlinear state at \(t=3\).</p>
 <ol>
 <li><b>Find the Jacobian.</b> Differentiate, then evaluate: \(J=\begin{pmatrix}0&1\\-1+2x&-0.3\end{pmatrix}=\begin{pmatrix}0&1\\-1&-0.3\end{pmatrix}\) at the origin.</li>
@@ -148,7 +214,18 @@
 <p class="lead-in">Linearization has a blind spot. When the linear model is a centre, the nonlinear terms decide the outcome. This section shows one centre that can attract, repel or stay neutral. It tells you when you need more than the Jacobian.</p>
 <p>Consider \(x'=-y+ax(x^2+y^2)\), \(y'=x+ay(x^2+y^2)\). Every value of a has the same Jacobian \(\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]\) at the origin. Linearisation therefore gives a centre for every a.</p>
 <p>Differentiate r²=x²+y². The rotational terms cancel, leaving \(2rr'=2ar^4\), so r′=ar³ and θ′=1. Integrating gives \(r=r_0/\sqrt{1-2ar_0^2t}\) while the denominator is positive. Negative a attracts, positive a repels, and zero a preserves circles. Identical linear eigenvalues allow all three conclusions.</p>
-<div class="box ex"><span class="tag">Worked example · The same centre can conceal repulsion</span>
+<div class="box ex"><span class="tag">Worked example · Situation · Air drag that the Jacobian cannot see</span>
+<p>The same pendulum swings in air, which takes \(0.25\,v|v|\) from its acceleration. It is let go from 60°. What does the Jacobian say about the drag? How far does the first swing reach on the other side?</p>
+<ol>
+<li><b>Differentiate the drag.</b> The slope of \(v|v|\) is \(2|v|\), which is 0 at rest. The Jacobian is the same as with no air. It is a centre, and it says that the swing never fades.</li>
+<li><b>Use the speed squared.</b> Put \(u=v^2\). While the pendulum moves toward negative angles, \(u'=2vv'\) turns into \(\frac{du}{d\theta}=-2g\sin\theta+0.5u\). This is linear in \(u\).</li>
+<li><b>Solve it.</b> \(u=g(1.6\cos\theta+0.8\sin\theta)+Ce^{\theta/2}\). Substituting back confirms it.</li>
+<li><b>Fit the start.</b> \(u=0\) at \(\theta=\frac{\pi}{3}\), where the bracket is \(1.6(0.5)+0.8(0.866025)=1.49282\). So \(C=-1.49282\,ge^{-\pi/6}\).</li>
+<li><b>Find where it stops.</b> At \(-\theta_1\) the speed is zero again: \(1.6\cos\theta_1-0.8\sin\theta_1=1.49282e^{-(\pi/3+\theta_1)/2}\). Halving the interval gives \(\theta_1\approx0.762785\) rad, or 43.7°.</li>
+</ol>
+<p>One swing has taken 16° off the pendulum, and the linear model says none. Where the Jacobian is a centre, look at what it left out. Near rest the drag is tiny, so the last small swings fade slowly. They still fade. The drag figure is chosen.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · The same centre can conceal repulsion</span>
 <p>Take \(x'=-y+ax(x^2+y^2)\) and \(y'=x+ay(x^2+y^2)\) with \(a=0.5\). Start at \((0.3,0)\). Find the state at \(t=3\).</p>
 <ol>
 <li><b>See what the linear model says.</b> The cubic terms vanish from the Jacobian. The tangent model is a pure rotation, and its radius stays 0.3.</li>
@@ -165,7 +242,18 @@
 <p class="lead-in">Some oscillators settle onto one closed orbit from any nearby start. That orbit is a limit cycle. No linear system has one, so a clock's steady swing needs a nonlinear model.</p>
 <div class="box key"><span class="tag">Definition · An isolated periodic orbit</span><p>A limit cycle is a closed nonconstant trajectory isolated from other periodic trajectories. It may attract, repel, or attract from only one side. A centre instead has a continuous family of neighbouring periodic orbits.</p></div>
 <p>Use the normal form \(x'=(\mu-r^2)x-y\), \(y'=x+(\mu-r^2)y\). The radial equation is r′=μr−r³, while θ′=1. For μ&gt;0, r′ is positive below √μ and negative above it. Thus r=√μ is an attracting cycle surrounding a repelling equilibrium. With μ≤0, no positive-radius equilibrium exists.</p>
-<div class="box ex"><span class="tag">Worked example · Different starts approach one orbit</span>
+<div class="box ex"><span class="tag">Worked example · Situation · The push that sets the swing</span>
+<p>A tower clock’s pendulum has \(\frac gL=2.46740\) s⁻² and friction \(\beta=0.1\) s⁻¹. Each time it passes the bottom, the clock adds 1.25°/s to its speed. What swing does it settle on, and does the start matter?</p>
+<ol>
+<li><b>Find what a beat keeps.</b> Between pushes the motion is a fading sinusoid with \(\omega=\sqrt{2.46740-0.01}\approx1.56761\) rad/s. A beat lasts \(\frac{\pi}{\omega}\approx2.00407\) s and keeps the fraction \(q=e^{-0.1(2.00407)}\approx0.818398\) of the speed.</li>
+<li><b>Follow the speed after each push.</b> \(u_{n+1}=qu_n+1.25\). Friction takes a share. The push adds a fixed amount.</li>
+<li><b>Find the speed that repeats.</b> \(u=qu+1.25\) gives \(u=\frac{1.25}{1-0.818398}\approx6.8832\)°/s.</li>
+<li><b>Turn it into an angle.</b> From that speed the pendulum rises to \(3.98\)°, which the lab marks in green.</li>
+<li><b>Test another start.</b> The distance from the steady speed obeys \(u_{n+1}-u=q(u_n-u)\). It shrinks by the same factor on every beat, from above or below.</li>
+</ol>
+<p>Started at 1° or at 6°, the clock ends at 3.98°. Below that swing the push adds more than friction takes, and above it less. One loop is left. That is a limit cycle, and it is why a clock can be started by hand. The one exception is a pendulum at dead rest, which is never pushed. The friction and the push are chosen, and much larger than a real clock’s.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Different starts approach one orbit</span>
 <p>Take the normal form with \(\mu=1\), so \(r'=r-r^3\) and \(\theta'=1\). Find \(r(5)\) from \(r_0=0.3\), then from \(r_0=2\).</p>
 <ol>
 <li><b>Find the cycle.</b> \(r(1-r^2)=0\) gives the radius \(r=1\). Below it \(r'>0\), and above it \(r'&lt;0\).</li>
@@ -175,7 +263,7 @@
 <li><b>Start inside.</b> \(1/0.3^2-1\approx10.1111\). So \(r(5)=\frac{1}{\sqrt{1+10.1111e^{-10}}}\approx0.999771\).</li>
 <li><b>Start outside.</b> \(1/2^2-1=-0.75\). So \(r(5)=\frac{1}{\sqrt{1-0.75e^{-10}}}\approx1.000017\).</li>
 </ol>
-<p>Both starts approach the same circle, one from below and one from above. That is what separates a limit cycle from a centre, where each start keeps its own circle. The lab marks successive returns to the positive \(x\) axis, so you can see convergence and not only a closed trace.</p>
+<p>Both starts approach the same circle, one from below and one from above. That is what separates a limit cycle from a centre, where each start keeps its own circle. The lab draws the cycle in green, so you can see the path close in on it.</p>
 </div>
 <p>Return crossings are a useful numerical diagnostic. They are not a universal existence proof. In planar problems, trapping regions and the Poincaré–Bendixson theorem can establish periodic motion when their hypotheses hold. A divergence of one strict sign throughout a simply connected region rules out closed orbits there by the Bendixson criterion.</p>
 <div class="box out"><span class="tag">What the model leaves out</span><p>This radial normal form is chosen for an exact comparison. Real oscillators can have amplitude-dependent frequency, multiple cycles or slow variables. Its fixed angular speed is a modelling convenience.</p></div>
@@ -184,29 +272,39 @@
 <p class="lead-in">A two-state system has limits on how complicated its motion can be. Add a third state, such as a drive phase, and those limits fall away. This section says when chaos is possible and what evidence it takes to claim it.</p>
 <p>A smooth autonomous two-state flow cannot cross its own trajectories where uniqueness holds. Under the usual bounded planar-flow hypotheses, long-term limit sets obey strong restrictions. A complicated-looking planar curve alone is not evidence of a chaotic attractor.</p>
 <p>Three-state systems and periodically forced oscillators escape those two-dimensional autonomous restrictions. For a driven pendulum, include drive phase φ′=Ω to form an autonomous three-state system. Suitable forcing and damping can produce sensitive dependence on initial state. Nonlinearity makes this possible, not inevitable.</p>
-<div class="box ex"><span class="tag">Worked example · A driven pendulum has an extra state</span>
-<p>The clock lab's driven case is \(\theta''+0.06\theta'+(g/L)\sin\theta=0.05\cos\Omega t\), with \(\beta=0.03\) s⁻¹ and \(\Omega=\pi/2\approx1.5708\) rad/s. Show that \((\theta,\omega)\) is not a full state. Then find one that is.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Two shaken pendulums, half a degree apart</span>
+<p>A pendulum is shaken by a steady rhythm: \(\theta''+0.5\theta'+\sin\theta=1.15\cos\frac23t\). Show that angle and speed are not its whole state. Then compare two of them, let go at rest from 0.2 rad and from half a degree more.</p>
 <ol>
-<li><b>Pick one point.</b> Take \(\theta=0\) and \(\omega=0\). The equation becomes \(\theta''=0.05\cos\Omega t\).</li>
-<li><b>Visit it at two times.</b> At \(t=0\), \(\theta''=0.05\) rad/s². At \(t=2\) s, \(\Omega t=\pi\) and \(\theta''=0.05\cos\pi=-0.05\) rad/s².</li>
-<li><b>Draw the conclusion.</b> The same angle and velocity lead to opposite accelerations. Two numbers do not determine the future.</li>
-<li><b>Add the drive phase.</b> Let \(\phi=\Omega t\). Then \(\theta'=\omega\), \(\omega'=0.05\cos\phi-0.06\omega-(g/L)\sin\theta\) and \(\phi'=\Omega\).</li>
-<li><b>Count the states.</b> Time no longer appears on the right side. The system is autonomous with three states, so trajectories may cross in the \((\theta,\omega)\) plane without breaking uniqueness.</li>
+<li><b>Pick one point.</b> Take \(\theta=0\) and \(\theta'=0\). The equation becomes \(\theta''=1.15\cos\frac23t\).</li>
+<li><b>Visit it at two times.</b> At \(t=0\) this is 1.15. At \(t=\frac{3\pi}{2}\approx4.71\) it is \(1.15\cos\pi=-1.15\). The same angle and speed lead to opposite accelerations.</li>
+<li><b>Add the missing state.</b> Let \(\phi=\frac23t\). Then \(\theta'=v\), \(v'=1.15\cos\phi-0.5v-\sin\theta\) and \(\phi'=\frac23\). Three states, and no time on the right side.</li>
+<li><b>Follow the pair.</b> RK4 gives the gap between them: 0.5° at the start, 1.8° at 20 s, 5.7° at 40 s and 158° at 45 s.</li>
 </ol>
-<p>Three states make chaos possible. They do not make it happen. The lab plots one forced trajectory with the drive phase starting at zero, and makes no claim of chaos from it.</p>
+<p>Paths may cross in the plane of angle and speed, because the third state differs where they do. For 40 s the two pendulums agree. After that, knowing one says nothing about the other. The equation has no chance in it, and a second integration with finer steps gives the same paths. This is sensitive dependence over one stretch of time. It does not prove that the motion is chaotic for ever. Other settings, such as weaker shaking, keep the pair together.</p>
 </div>
 <p>To investigate chaos, compare converged trajectories from nearby initial states and use an appropriate long-term diagnostic. Step-size error can also separate computations. A finite plot or a positive separation over a short interval does not by itself establish sensitive dependence on a bounded attractor.</p>
 <div class="box out"><span class="tag">What the model leaves out</span><p>This unit treats chaos qualitatively, as mapped in the OCW spine. It does not certify a chaotic parameter region or estimate a Lyapunov exponent. Numerical evidence and analytical claims remain distinct.</p></div>
 <p>Read: Lebl §8.5. The OCW final is cumulative across all four units, not a separate “Exam 4”.</p></section>
-<div class="part"><div class="eyebrow">Part III</div><h2>Timekeeping</h2><p>A pendulum clock uses every idea in this unit. Its small swings are the linear centre of Part I. Its large swings are nonlinear, and their period depends on amplitude. Friction drains energy, so a drive must replace it. Part III works through each effect on one real clock.</p></div>
+<div class="part"><div class="eyebrow">Part III</div><h2>Timekeeping</h2><p>A pendulum clock uses every idea in this unit. Its small swings are the linear centre of Part I. Its large swings are nonlinear, and their period depends on amplitude. Friction drains energy, so a push must replace it. Part III works through each effect on one tower clock.</p></div>
 <section class="topic" id="s11"><h2><span class="n">11</span>A pendulum clock</h2>
 <p class="lead-in">The fitted length comes first, because every later number depends on it. Energy then gives the period at any amplitude. The work balance shows why the clock needs a drive.</p>
 <p><a href="https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/great-clock-facts/">Parliament gives a 2 s beat and 4.4 m overall pendulum length for the Great Clock</a>. A beat is half a full oscillation. Fit the teaching point-mass length to a small-angle period of 4 s: \(L_{eff}=g[4/(2\pi)]^2\approx3.97449\) m using standard gravity. Overall hardware length is not a pivot-to-centre-of-mass measurement.</p>
 <p>Torque balance divided by mL² gives \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\). Here β and F are chosen damping and angular-acceleration inputs. F is not the actual clock escapement law. Near zero, sin θ≈θ gives the linear centre when damping and drive vanish.</p>
 <div class="box why"><span class="tag">Derivation · Energy and the amplitude-dependent period</span><p>Without damping or drive, multiply by θ′ to obtain constant \(E=\omega^2/2+(g/L)(1-\cos\theta)\). At release from amplitude A, solve energy for angular speed and integrate dt=dθ/ω over a quarter cycle. Substituting \(\sin(\theta/2)=\sin(A/2)\sin\phi\) removes the turning-point singularity:</p>
 \[T=4\sqrt{L/g}\int_0^{\pi/2}\frac{d\phi}{\sqrt{1-\sin^2(A/2)\sin^2\phi}}.\]
-<p>The integrand exceeds one at nonzero A, proving a longer period than the small-angle limit. With damping and drive, energy instead obeys \(E'=\omega[F\cos\Omega t-2\beta\omega]\). The lab checks this work balance as well as integration refinement.</p></div>
-<div class="box ex"><span class="tag">Worked example · Large amplitude delays the teaching pendulum</span>
+<p>The integrand exceeds one at nonzero A, proving a longer period than the small-angle limit. With damping and drive, energy instead obeys \(E'=\omega[F\cos\Omega t-2\beta\omega]\). The tests check this work balance on every setting of the lab.</p></div>
+<div class="box ex"><span class="tag">Worked example · Situation · What a wider swing costs a clock</span>
+<p>The clock keeps time for tiny swings, with a period of 4 s. It really swings 4° each side. How much time does it lose in a day? What happens if the swing falls to 3°?</p>
+<ol>
+<li><b>Put the angle in radians.</b> \(4\frac{\pi}{180}\approx0.0698132\).</li>
+<li><b>Use the first correction.</b> For a small swing \(m=\sin^2\frac A2\approx\frac{A^2}{4}\), so \(\frac{T}{T_0}\approx1+\frac{A^2}{16}\).</li>
+<li><b>Evaluate it.</b> \(\frac{0.0698132^2}{16}\approx0.00030462\). Each swing takes 4.00122 s.</li>
+<li><b>Turn it into a day.</b> \(86400(0.00030462)\approx26.3\) s lost each day.</li>
+<li><b>Change the swing.</b> At 3° the correction is \(\frac{9}{16}\) of that, so \(26.3(\frac{9}{16})\approx14.8\) s.</li>
+</ol>
+<p>A fixed loss can be cured by shortening the pendulum. The change cannot. If the swing drops from 4° to 3°, the clock gains 11.5 s a day. This is why a clock needs its limit cycle: a steady push holds the swing, and the swing holds the time.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Large amplitude delays the teaching pendulum</span>
 <p>At the fitted length, \(g/L=(\pi/2)^2\approx2.46740\) s⁻². With no damping or drive, find the period for releases from 0.1 rad and 1.2 rad. Then compare the large swing with the linear model at \(t=1\) s.</p>
 <ol>
 <li><b>Find the reference.</b> For small angles, \(T_0=\frac{2\pi}{\pi/2}=4\) s.</li>
@@ -215,20 +313,19 @@
 <li><b>Use it at 1.2 rad.</b> \(m=\sin^2(0.6)\approx0.318821\), and the three terms give \(1+\frac{0.318821}{4}+\frac{9(0.318821)^2}{64}\approx1.09400\). The later terms still matter. Quadrature of the full integral gives 1.09821, so \(T=4(1.09821)=4.39284\) s.</li>
 <li><b>Compare at 1 s.</b> The linear model is at \(1.2\cos(\pi/2)=0\). The nonlinear pendulum needs \(4.39284/4=1.09821\) s to reach the bottom, so it is still on its way down. RK4 gives \(\theta\approx0.173523\) rad and \(\omega\approx-1.75286\) rad/s.</li>
 </ol>
-<p>Check with energy: \(\omega^2/2=(g/L)(\cos\theta-\cos A)\). So the speed is \(\sqrt{2(2.46740)(\cos0.173523-\cos1.2)}\approx1.75286\) rad/s, which matches. In the lab the gold linear rod and the blue nonlinear bob separate visibly.</p>
+<p>Check with energy: \(\omega^2/2=(g/L)(\cos\theta-\cos A)\). So the speed is \(\sqrt{2(2.46740)(\cos0.173523-\cos1.2)}\approx1.75286\) rad/s, which matches. In the lab the start sits high on the bowl, where the slope is gentler than a spring’s.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · Damping requires a sustaining input</span>
-<p>Release the pendulum from 0.5 rad at rest with \(\beta=0.15\) s⁻¹ and no drive. With \(g/L=2.46740\) s⁻², find its energy at the start and after one small-angle period of 4 s.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · The weight has run down</span>
+<p>The pushes stop with the pendulum at 6°. Friction is \(\beta=0.1\) s⁻¹ and \(\frac gL=2.46740\) s⁻². How much energy is left after one full swing? How long until it swings only 1°?</p>
 <ol>
-<li><b>Find the starting energy.</b> \(E(0)=2.46740(1-\cos0.5)\approx0.302053\) s⁻². This is energy divided by \(mL^2\).</li>
-<li><b>Find the loss rate.</b> With no drive, \(E'=-2\beta\omega^2=-0.3\omega^2\). It is never positive.</li>
-<li><b>Estimate the loss.</b> Over a cycle, about half the energy is kinetic, so \(\omega^2\) averages about \(E\). Then \(E'\approx-0.3E\) and \(E(4)\approx0.302053e^{-1.2}\approx0.0910\) s⁻².</li>
-<li><b>Integrate the full equation.</b> RK4 gives \(\theta\approx0.269771\) rad and \(\omega\approx0.0380351\) rad/s at 4 s.</li>
-<li><b>Find the energy there.</b> \(E(4)\approx\frac{0.0380351^2}{2}+2.46740(1-\cos0.269771)\approx0.089964\) s⁻².</li>
+<li><b>Find the starting energy.</b> For small swings the energy, divided by \(mL^2\), is \(\frac12\frac gL\theta^2\). With \(\theta=0.104720\) rad it is \(\frac12(2.46740)(0.104720)^2\approx0.0135290\) s⁻².</li>
+<li><b>Find the loss in one swing.</b> The angle fades as \(e^{-0.1t}\), so at each turning point the energy fades as \(e^{-0.2t}\). One full swing takes \(2(2.00407)=4.00814\) s and leaves \(e^{-0.2(4.00814)}\approx0.448598\) of it.</li>
+<li><b>Evaluate.</b> \(0.0135290(0.448598)\approx0.00606908\) s⁻².</li>
+<li><b>Find the time to 1°.</b> \(6e^{-0.1t}=1\) gives \(t=10\ln6\approx17.9\) s.</li>
 </ol>
-<p>The estimate and the integration agree to about 1%. The pendulum keeps only \(0.089964/0.302053\approx0.298\) of its energy after one period. Its period barely changes while this happens. A steady period does not keep a clock going. Something must replace the lost energy.</p>
+<p>More than half the energy goes in one swing, and the period does not change at all. A steady tick is no sign that a clock will go on. Its energy is what runs out. A real tower clock loses far less on each swing, and still stops when its weight reaches the floor.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span><p>Do not use the 2 s beat as a full period, or use 4.4 m as the effective point-mass length. The displayed conservative period is a model reference; it is not a prediction of the Great Clock’s actual daily error.</p></div>
-<div class="box out"><span class="tag">What the model leaves out</span><p>The Great Clock is a compound mechanism. The drawing omits its mass distribution, actual escapement, compensation, friction laws and air effects. Damping and drive are illustrative choices. No real clock accuracy claim follows from this model.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>The Great Clock is a compound mechanism. The lab leaves out its mass distribution, actual escapement, compensation, friction laws and air effects. The friction and the push are chosen. No real clock accuracy claim follows from this model.</p></div>
 <p class="bridge">The course has moved from one equation to a state, from exact modes to local approximations, and from a formula to a model with stated limits. Use the cumulative final practice to choose among those tools.</p></section>
-<div class="part"><div class="eyebrow">Reference</div><h2>Relations derived above</h2></div><section class="topic" id="s12"><h2><span class="n">12</span>Formula sheet</h2><ul><li>Companion state: \(A=\left[\begin{smallmatrix}0&1\\-k/m&-c/m\end{smallmatrix}\right]\).</li><li>Eigenmodes: \(Av=\lambda v\), \(z=e^{\lambda t}v\); characteristic polynomial λ²−tr(A)λ+det(A).</li><li>Matrix IVP: \(z=e^{At}z_0\), \(e^{At}=\Phi(t)\Phi(0)^{-1}\).</li><li>Repeated defective mode: \(e^{\lambda t}(tv+w)\), \((A-\lambda I)w=v\).</li><li>Coupled oscillators: \(Kv=\omega^2Mv\), mass-weighted stiffness \(M^{-1/2}KM^{-1/2}\).</li><li>Linearization: \(\eta'=J(z_*)\eta+O(\|\eta\|^2)\). Imaginary eigenvalues require nonlinear analysis.</li><li>Radial cycle normal form: r′=μr−r³, θ′=1; positive attracting radius √μ when μ&gt;0.</li><li>Pendulum: \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\); small-angle T₀=2π√(L/g).</li><li>Clock: full period is twice its beat duration; effective length follows from the period target.</li></ul></section></main>
+<div class="part"><div class="eyebrow">Reference</div><h2>Relations derived above</h2></div><section class="topic" id="s12"><h2><span class="n">12</span>Formula sheet</h2><ul><li>Companion state: \(A=\left[\begin{smallmatrix}0&1\\-k/m&-c/m\end{smallmatrix}\right]\).</li><li>Eigenmodes: \(Av=\lambda v\), \(z=e^{\lambda t}v\); characteristic polynomial λ²−tr(A)λ+det(A).</li><li>Matrix IVP: \(z=e^{At}z_0\), \(e^{At}=\Phi(t)\Phi(0)^{-1}\).</li><li>Repeated defective mode: \(e^{\lambda t}(tv+w)\), \((A-\lambda I)w=v\).</li><li>Coupled oscillators: \(Kv=\omega^2Mv\), mass-weighted stiffness \(M^{-1/2}KM^{-1/2}\).</li><li>Linearization: \(\eta'=J(z_*)\eta+O(\|\eta\|^2)\). Imaginary eigenvalues require nonlinear analysis.</li><li>Radial cycle normal form: r′=μr−r³, θ′=1; positive attracting radius √μ when μ&gt;0.</li><li>Pendulum: \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\); small-angle T₀=2π√(L/g).</li><li>A clock pushed by J on each beat: it settles where the speed after a push is \(J/(1-e^{-\beta\pi/\omega})\), with \(\omega=\sqrt{g/L-\beta^2}\).</li><li>Clock: full period is twice its beat duration; effective length follows from the period target.</li></ul></section></main>

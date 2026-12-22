@@ -137,6 +137,7 @@ export function createWindow(stage, axes) {
     const front = fz > 0.985;
     const end = fx > 0.97;
     const above = fy > 0.97;
+    const turned = above && Math.abs(right.z) > 0.7;
     const shade = (pair, a) => {
       for (const [o, base] of pair) {
         o.material.opacity = base * a;
@@ -159,7 +160,7 @@ export function createWindow(stage, axes) {
     }
     const [yx, yz] = best;
     const out = above ? 0 : 0.32;
-    const place = { x: (u) => [u, y0 - out, zx + (above ? 0.35 : 0)], y: (u) => [yx - right.x * 0.42, u, yz - right.z * 0.42], z: (u) => [xz - (above ? 0.42 : 0), y0 - out, u] };
+    const place = turned ? { x: (u) => [u, y0, at.z[0] - 0.4], y: (u) => [yx, u, yz], z: (u) => [at.x[0] - 0.35, y0, u] } : { x: (u) => [u, y0 - out, zx + (above ? 0.35 : 0)], y: (u) => [yx - right.x * 0.42, u, yz - right.z * 0.42], z: (u) => [xz - (above ? 0.42 : 0), y0 - out, u] };
     const on = { x: !end, y: !above, z: !!axes.z && !front };
     for (const k of keys) {
       for (const o of ticks[k]) {
@@ -170,15 +171,15 @@ export function createWindow(stage, axes) {
       stage.show(names[k], on[k]);
     }
     const mid = (k) => (at[k][0] + at[k][1]) / 2;
-    names.x.position.set(...(above ? [mid('x'), y0, zx + 0.8] : [mid('x'), y0 - 0.78, zx]));
+    names.x.position.set(...(turned ? [at.x[1] + 0.4, y0, at.z[0]] : above ? [mid('x'), y0, zx + 0.8] : [mid('x'), y0 - 0.78, zx]));
     names.y.position.set(yx, y1 + 0.42, yz);
-    if (names.z) names.z.position.set(...(above ? [xz, y0, zFar - 0.45] : [xz, y0 - 0.78, mid('z')]));
+    if (names.z) names.z.position.set(...(turned ? [at.x[0] - 0.8, y0, mid('z')] : above ? [xz, y0, zFar - 0.45] : [xz, y0 - 0.78, mid('z')]));
     setFatSegments(frame, [
-      ...(end ? [] : [at.x[0], y0, zx, at.x[1], y0, zx]),
+      ...(end ? [] : turned ? [at.x[0], y0, at.z[0], at.x[1], y0, at.z[0]] : [at.x[0], y0, zx, at.x[1], y0, zx]),
       ...(above ? [] : [yx, y0, yz, yx, y1, yz]),
-      ...(axes.z && !front ? [xz, y0, at.z[0], xz, y0, at.z[1]] : []),
+      ...(axes.z && !front ? (turned ? [at.x[0], y0, at.z[0], at.x[0], y0, at.z[1]] : [xz, y0, at.z[0], xz, y0, at.z[1]]) : []),
     ]);
-    return { front, end, above, right, looking, moved, still: keys.every((k) => range[k][0] === goal[k][0] && range[k][1] === goal[k][1]) };
+    return { front, end, above, turned, right, looking, moved, still: keys.every((k) => range[k][0] === goal[k][0] && range[k][1] === goal[k][1]) };
   }
   return { fit, label, flat, face, X, Y, Z, inv, at, range, goal, ticks, names };
 }
@@ -187,8 +188,8 @@ export function createWindow(stage, axes) {
  * One motion across a window: a bright line from the start to now, a faint one to the end, and a dot
  * at now. `point(t)` gives a place in the scene. Extra lines ride along in their own colour.
  */
-export function createRun(stage, { n = 320, extras = [] } = {}) {
-  const lines = [{ color: M.yellow, width: 4.4 }, ...extras].map(({ color, width = 2.6 }) => ({
+export function createRun(stage, { n = 320, width = 4.4, extras = [] } = {}) {
+  const lines = [{ color: M.yellow, width }, ...extras].map(({ color, width = 2.6 }) => ({
     past: stage.strand(n, () => 1, { width, color }),
     ahead: stage.strand(n, () => 0.34, { width: Math.min(2.2, width), color }),
   }));

@@ -1,0 +1,234 @@
+<header class="top"><div class="eyebrow">MAP 2302 · Unit 4 · OCW 18.03SC Fall 2011 Unit IV · Lebl §§3.1–3.8, 8.1–8.5</div><h1>First-order systems</h1><p class="lede">Units 1 to 3 followed one unknown function. Two coupled masses, two species or a driven pendulum need several numbers to describe their state at once. This unit writes any such problem as a first-order system for a state vector. Part I solves linear systems with eigenvalues and draws every motion in the phase plane. Part II turns to nonlinear systems, where linear tools describe only the neighbourhood of an equilibrium, and shows what they miss. Part III puts both on a pendulum clock.</p>
+<div class="legend"><span><i style="background:var(--field)"></i>Worked example</span><span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation / theorem</span><span><i style="background:var(--ok)"></i>Definition</span><span><i style="background:var(--copper)"></i>Common mistake</span><span>Model limits</span></div>
+<nav class="toc" aria-label="Contents"><h3>Part I · Linear state and modes</h3><a href="#s1"><span>1</span>From an equation to a state</a><a href="#s2"><span>2</span>Eigenvalues and eigenvectors</a><a href="#s3"><span>3</span>Coupled normal modes</a><a href="#s4"><span>4</span>Phase portraits</a><a href="#s5"><span>5</span>Matrix exponentials</a><h3>Part II · Nonlinear geometry</h3><a href="#s6"><span>6</span>Equilibria and nonlinear models</a><a href="#s7"><span>7</span>Linearization</a><a href="#s8"><span>8</span>What a linear centre cannot decide</a><a href="#s9"><span>9</span>Limit cycles</a><a href="#s10"><span>10</span>Chaos and the scope of a portrait</a><h3>Part III · Timekeeping</h3><a href="#s11"><span>11</span>A pendulum clock</a><h3>Reference</h3><a href="#s12"><span>12</span>Formula sheet</a></nav></header><main>
+<div class="part"><div class="eyebrow">Part I</div><h2>Linear state and modes</h2><p>An equation of order two is already a system of two first-order equations. Part I makes that step, then solves linear systems in general. Eigenvalues give the modes, as roots did in Unit 2. The phase portrait shows every motion at once. The matrix exponential gives one formula for any start.</p></div>
+<section class="topic" id="s1"><h2><span class="n">1</span>From an equation to a state</h2>
+<p class="lead-in">Units 1 to 3 kept one unknown function. Coupled masses, two-loop circuits and two species need several. Packing them into one state vector gives a single first-order system, and every later section works on that form.</p>
+<p>A second-order equation needs position and velocity to determine its future. Introduce v=x′. Then \(mx''+cx'+kx=F\) becomes \(x'=v\), \(v'=(F-cv-kx)/m\). A scalar second-order equation is therefore a two-state first-order system.</p>
+\[\mathbf z'=A\mathbf z+\mathbf b(t),\qquad \mathbf z=\begin{pmatrix}x\\v\end{pmatrix},\quad A=\begin{pmatrix}0&1\\-k/m&-c/m\end{pmatrix},\quad \mathbf b=\begin{pmatrix}0\\F/m\end{pmatrix}.\]
+<p>The order of state coordinates matters. Matrix multiplication means row-by-column dot products. A column of A tells where its corresponding coordinate basis vector is sent. Changing the coordinate order changes both the matrix and the interpretation of its output.</p>
+<div class="box ex"><span class="tag">Worked example · One equation, two coordinates</span>
+<p>Write \(x''+2x'+2x=0\) as a first-order system. Then solve it with \(x(0)=1\), \(v(0)=0\) and find the state at \(t=1\).</p>
+<ol>
+<li><b>Name the state.</b> Put \(v=x'\). Then \(v'=x''=-2x-2v\).</li>
+<li><b>Write the matrix.</b> \(\begin{pmatrix}x\\v\end{pmatrix}'=\begin{pmatrix}0&1\\-2&-2\end{pmatrix}\begin{pmatrix}x\\v\end{pmatrix}\).</li>
+<li><b>Find the roots.</b> \(r^2+2r+2=0\) gives \(r=-1\pm i\). The matrix has the same characteristic polynomial, with trace −2 and determinant 2.</li>
+<li><b>Fit the data.</b> \(x=e^{-t}(A\cos t+B\sin t)\). Then \(A=1\) and \(v(0)=-A+B=0\), so \(B=1\).</li>
+<li><b>Find the second coordinate.</b> Differentiate \(x=e^{-t}(\cos t+\sin t)\). The cosines cancel and \(v=-2e^{-t}\sin t\).</li>
+<li><b>Evaluate.</b> \(x(1)=e^{-1}(\cos1+\sin1)\approx0.508326\) and \(v(1)=-2e^{-1}\sin1\approx-0.619120\).</li>
+</ol>
+<p>Check with the second row at \(t=0\): \(v'=-2(1)-2(0)=-2\). Differentiating the formula for \(v\) also gives \(-2\) there. One point in the phase plane holds both numbers, and they are all the system needs to find its future.</p>
+</div>
+<p>Elimination can reverse the process. Differentiate one component equation and use the other to remove its second variable. This recovers a scalar equation when the coupling permits it. The matrix view avoids repeating elimination for every initial vector.</p>
+<div class="box fix"><span class="tag">Common mistake</span><p>The companion matrix’s lower row has restoring coefficients −k/m and −c/m. It is not the row of positive coefficients from the original left-hand side. Keep the chosen coordinate order throughout.</p></div>
+<p>Read: Lebl §§3.1–3.3. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linear-systems-introduction/">OCW linear systems</a>.</p></section>
+<section class="topic" id="s2"><h2><span class="n">2</span>Eigenvalues and eigenvectors</h2>
+<p class="lead-in">In Unit 2, an exponential trial gave the characteristic roots. The same trial on a system gives eigenvalues and eigenvectors. Each pair is a direction the motion keeps and a rate along it. With them, a coupled system splits into independent pieces.</p>
+<p>Try a mode \(\mathbf z=e^{\lambda t}\mathbf v\). Substitution leaves \(A\mathbf v=\lambda\mathbf v\). A nonzero vector exists only when det(A−λI)=0. The eigenvalue gives the growth rate; its eigenvector gives a direction that the linear flow preserves.</p>
+<div class="box why"><span class="tag">Derivation · Modal coordinates</span><p>If independent eigenvectors form P, then AP=PΛ. Write z=Pw. Because P is constant, Pw′=APw=PΛw, so w′=Λw. Each modal coordinate evolves independently. Initial weights are \(w_0=P^{-1}z_0\), not the physical coordinates copied unchanged.</p></div>
+<div class="box ex"><span class="tag">Worked example · Match the direction to the rate</span>
+<p>Find the eigenvalues and eigenvectors of \(A=\begin{pmatrix}2&-4\\1&-3\end{pmatrix}\). Then solve \(\mathbf z'=A\mathbf z\) from \((4,1)\) and find the state at \(t=1\).</p>
+<ol>
+<li><b>Find the eigenvalues.</b> The trace is −1 and the determinant is \(2(-3)-(-4)(1)=-2\). So \(\lambda^2+\lambda-2=(\lambda-1)(\lambda+2)=0\), and \(\lambda=1\) or \(-2\).</li>
+<li><b>Find the direction for \(\lambda=1\).</b> The first row of \(A-I\) gives \(v_1-4v_2=0\), so \(\mathbf v=(4,1)\).</li>
+<li><b>Find the direction for \(\lambda=-2\).</b> The first row of \(A+2I\) gives \(4v_1-4v_2=0\), so \(\mathbf v=(1,1)\).</li>
+<li><b>Split the start.</b> \((4,1)\) is the first eigenvector itself, so its weights are 1 and 0. The solution is \(\mathbf z=e^t(4,1)\).</li>
+<li><b>Evaluate.</b> \(x(1)=4e\approx10.8731\) and \(y(1)=e\approx2.71828\).</li>
+</ol>
+<p>Check: \(A(4,1)=(8-4,\,4-3)=(4,1)\), which is 1 times the vector. Pairing \((4,1)\) with −2 would need \(A(4,1)=(-8,-2)\), which is false.</p>
+</div>
+<p>For a complex pair a±ib, take real and imaginary parts of a complex mode to obtain two real solutions. The flow rotates while its amplitude scales as exp(at). No real eigenline exists for a genuine complex pair, although the real two-dimensional solution space is complete.</p>
+<div class="box fix"><span class="tag">Common mistake</span><p>Repeated eigenvalues do not guarantee independent eigenvectors. Count the nullspace dimension of A−λI. A two-dimensional repeated eigenvalue has a full eigenbasis only when A is scalar.</p></div>
+<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/matrix-methods-eigenvalues-and-normal-modes/">OCW eigenvalues and normal modes</a>; Lebl §3.4.</p></section>
+<section class="topic" id="s3"><h2><span class="n">3</span>Coupled normal modes</h2>
+<p class="lead-in">Two masses joined by a spring are coupled: each one moves the other. Eigenvectors find the special motions in which both move at one frequency. Any release is a mix of those normal modes, which explains how energy passes back and forth.</p>
+<p>Two masses linked by a spring generally exchange motion. Force balance gives \(M x''+Kx=0\), where \(M=\operatorname{diag}(m_1,m_2)\) and \(K=\left[\begin{smallmatrix}k_1+k_c&-k_c\\-k_c&k_3+k_c\end{smallmatrix}\right]\). A common-frequency trial x=v cos(ωt) gives Kv=ω²Mv.</p>
+<p>Unequal masses require a generalised eigenproblem. Set q=M¹ᐟ²x. Then \(q''+M^{-1/2}KM^{-1/2}q=0\). The transformed stiffness is symmetric. Its orthonormal eigenvectors project both initial displacement and initial velocity into independent scalar oscillators. Transform back only after solving both sets of modal coefficients.</p>
+<div class="box ex"><span class="tag">Worked example · One displaced mass excites two modes</span>
+<p>Two 1 kg masses each have a 2 N/m spring to ground. A 1 N/m spring joins them. Release them at rest from \((1,0)\) m. Find both positions at \(t=1\) s, and the energy.</p>
+<ol>
+<li><b>Write the stiffness matrix.</b> \(K=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}\) and \(M=I\).</li>
+<li><b>Find the frequencies.</b> \((3-\omega^2)^2-1=0\) gives \(\omega^2=2\) or 4. So \(\omega_1=\sqrt2\approx1.41421\) and \(\omega_2=2\) rad/s.</li>
+<li><b>Find the shapes.</b> \(\omega^2=2\) gives \((1,1)\): the masses move together. \(\omega^2=4\) gives \((1,-1)\): they move oppositely.</li>
+<li><b>Split the release.</b> \((1,0)=\frac12(1,1)+\frac12(1,-1)\). The masses start at rest, so only cosines appear.</li>
+<li><b>Recombine.</b> \(x_1=\frac12(\cos\sqrt2t+\cos2t)\) and \(x_2=\frac12(\cos\sqrt2t-\cos2t)\).</li>
+<li><b>Evaluate.</b> \(x_1(1)=\frac12(\cos\sqrt2+\cos2)\approx-0.130102\) m and \(x_2(1)=\frac12(\cos\sqrt2-\cos2)\approx0.286045\) m.</li>
+</ol>
+<p>Energy at release is \(\frac12(2)(1)^2+\frac12(1)(1)^2=1.5\) J, in the ground spring and the coupling spring. Each mode keeps its own share, 0.5 J and 1 J, so the total stays 1.5 J. The energy of one mass does not stay constant.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Energy of the coupled system</span><p>Energy is \(E=(m_1v_1^2+m_2v_2^2)/2+k_1x_1^2/2+k_3x_2^2/2+k_c(x_1-x_2)^2/2\). Differentiate and substitute both force equations. Each spring-power term cancels its kinetic counterpart, leaving E′=0. Individual mass energies need not stay constant.</p></div>
+<div class="box ex"><span class="tag">Worked example · Unequal masses need unequal mode vectors</span>
+<p>Take \(m_1=2\), \(m_2=1\), \(k_1=4\), \(k_c=2\) and \(k_3=0\) in SI units. Release from \((1,-1)\) m with velocities \((0,6)\) m/s. Find both positions at \(t=1\) s.</p>
+<ol>
+<li><b>Write both matrices.</b> \(K=\begin{pmatrix}6&-2\\-2&2\end{pmatrix}\) and \(M=\begin{pmatrix}2&0\\0&1\end{pmatrix}\).</li>
+<li><b>Find the frequencies.</b> With \(\lambda=\omega^2\), \(\det(K-\lambda M)=(6-2\lambda)(2-\lambda)-4=2(\lambda-1)(\lambda-4)\). So \(\omega_1=1\) and \(\omega_2=2\) rad/s.</li>
+<li><b>Find the shapes.</b> \(\lambda=1\) gives \(4v_1-2v_2=0\), so \((1,2)\). \(\lambda=4\) gives \(-2v_1-2v_2=0\), so \((1,-1)\).</li>
+<li><b>Split the position.</b> \((1,-1)=0(1,2)+1(1,-1)\). These are the cosine weights.</li>
+<li><b>Split the velocity.</b> \((0,6)=2(1,2)-2(1,-1)\). Divide each weight by its frequency to get the sine weights, \(2/1=2\) and \(-2/2=-1\).</li>
+<li><b>Recombine and evaluate.</b> \(x_1=2\sin t+\cos2t-\sin2t\) and \(x_2=4\sin t-\cos2t+\sin2t\). At 1 s, \(x_1=2\sin1+\cos2-\sin2\approx0.357498\) m and \(x_2=4\sin1-\cos2+\sin2\approx4.69133\) m.</li>
+</ol>
+<p>Check: the shapes are perpendicular only when weighted by mass, \(2(1)(1)+1(2)(-1)=0\). The plain dot product is \(1-2=-1\). Projecting without the masses would give wrong weights. This chosen teaching motion is not a measured device.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>Point masses and linear springs omit friction, finite-size impacts, spring mass and amplitude-dependent stiffness. Frequencies are independent of mode amplitude only within this linear model.</p></div>
+<p>Read: Lebl §3.6; OCW matrix methods and normal modes.</p></section>
+<section class="topic" id="s4"><h2><span class="n">4</span>Phase portraits</h2>
+<p class="lead-in">A formula gives one trajectory at a time. A phase portrait shows them all. The trace and determinant of the matrix tell you its shape: saddle, node, spiral or centre. That lets you judge stability at a glance.</p>
+<p>For A with trace T and determinant D, the characteristic equation is λ²−Tλ+D=0. D&lt;0 gives opposite-sign real roots and a saddle. D&gt;0 with T&lt;0 gives decay; T&gt;0 gives growth. The discriminant T²−4D distinguishes a real node from a spiral.</p>
+<p>When T=0 and D&gt;0, a real linear two-state system has a centre. When D=0 or the discriminant vanishes, inspect the full matrix. A zero-real-part defective block can grow polynomially. These boundary cases cannot be labelled safely from a generic diagram alone.</p>
+<div class="box ex"><span class="tag">Worked example · Same roots, different geometry</span>
+<p>Compare \(A_1=\begin{pmatrix}-1&0\\0&-1\end{pmatrix}\) with \(A_2=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}\). Solve \(\mathbf z'=A\mathbf z\) for each from \((0,1)\), and evaluate at \(t=1\).</p>
+<ol>
+<li><b>Compare the numbers.</b> Both have trace −2 and determinant 1. Both have the double eigenvalue −1.</li>
+<li><b>Count the eigenvectors.</b> \(A_1+I\) is the zero matrix, so every direction is an eigenvector. \(A_2+I=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) has only \((1,0)\).</li>
+<li><b>Solve the first system.</b> Each coordinate decays alone, so \(\mathbf z=(0,e^{-t})\).</li>
+<li><b>Solve the second system.</b> The second row gives \(y=e^{-t}\). The first is then \(x'+x=e^{-t}\), so \((e^tx)'=1\) and \(x=te^{-t}\).</li>
+<li><b>Evaluate.</b> At \(t=1\), \(e^{-1}\approx0.367879\). The first state is about \((0,0.367879)\). The second is about \((0.367879,0.367879)\).</li>
+</ol>
+<p>Check with the generalised vector: \(\mathbf w=(0,1)\) satisfies \((A_2+I)\mathbf w=(1,0)\), so the solution is \(e^{-t}(t\mathbf v+\mathbf w)\), as found. Both states decay, but trace and determinant cannot tell the two portraits apart.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span><p>Zero eigenvalues do not imply bounded trajectories. The matrix [0,1;0,0] gives x=t, y=1 from (0,1), while the zero matrix keeps every state fixed. Their trace and determinant are identical.</p></div>
+<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/">OCW phase portraits</a>; Lebl §3.5.</p></section>
+<section class="topic" id="s5"><h2><span class="n">5</span>Matrix exponentials</h2>
+<p class="lead-in">Eigenvectors fail when a matrix has too few of them. The matrix exponential always works. It is one matrix that carries any initial state to its later state, as \(e^{at}\) did for one equation.</p>
+<div class="box key"><span class="tag">Definition · The identity-normalised fundamental matrix</span><p>Define \(e^{At}=I+At+A^2t^2/2!+\cdots\). Differentiating the convergent series gives E′=AE and E(0)=I. Thus the IVP solution is z=E(t)z₀. If Φ is another fundamental matrix, \(E(t)=\Phi(t)\Phi(0)^{-1}\).</p></div>
+<p>A scalar matrix commutes with everything. Put τ=tr(A)/2 and B=A−τI. Cayley–Hamilton gives B²=δI, where δ=τ²−det(A). Separate even and odd powers. For δ&gt;0, \(E=e^{\tau t}[I\cosh(\sqrt\delta t)+B\sinh(\sqrt\delta t)/\sqrt\delta]\). For δ&lt;0 use cosine and sine. At δ=0 the expression becomes \(e^{\tau t}(I+tB)\). No eigenvalue-gap division is needed.</p>
+<div class="box ex"><span class="tag">Worked example · Growth and rotation together</span>
+<p>Find \(e^{At}\) for \(A=\begin{pmatrix}1&1\\-4&1\end{pmatrix}\). Then find the state at \(t=1\) from \(\mathbf z_0=(1,2)\).</p>
+<ol>
+<li><b>Remove half the trace.</b> \(\tau=\frac12(1+1)=1\), so \(B=A-I=\begin{pmatrix}0&1\\-4&0\end{pmatrix}\).</li>
+<li><b>Square it.</b> \(B^2=-4I\), so \(\delta=-4\). The negative value calls for cosine and sine with frequency 2.</li>
+<li><b>Write the exponential.</b> \(e^{At}=e^t\left[I\cos2t+\frac12B\sin2t\right]=e^t\begin{pmatrix}\cos2t&\frac12\sin2t\\-2\sin2t&\cos2t\end{pmatrix}\).</li>
+<li><b>Multiply by the start.</b> \(x=e^t(\cos2t+\sin2t)\) and \(y=e^t(-2\sin2t+2\cos2t)\).</li>
+<li><b>Evaluate.</b> \(x(1)=e(\cos2+\sin2)\approx1.34052\) and \(y(1)=e(2\cos2-2\sin2)\approx-7.20586\).</li>
+</ol>
+<p>Check at \(t=0\): the matrix is \(I\). The first row of \(A\mathbf z_0\) is \(1+2=3\), and differentiating \(x\) at 0 gives \(1+0+0+2=3\). The factor \(e^t\) comes from the real part 1 and makes the state grow. The imaginary part 2 makes it rotate.</p>
+</div>
+<p>A defective eigenvalue also admits a generalised vector w satisfying (A−λI)w=v. The second solution is \(e^{\lambda t}(tv+w)\). Multiplying the eigenvector alone by t misses the w contribution required by the coupled equation.</p>
+<div class="box fix"><span class="tag">Common mistake</span><p>A fundamental matrix need not equal the matrix exponential until its initial matrix is normalised to I. Matrix factors generally do not commute; multiply Φ(0)⁻¹ on the right.</p></div>
+<p>Read: Lebl §§3.7–3.8. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/matrix-exponentials/">OCW matrix exponentials</a>.</p></section>
+<div class="part"><div class="eyebrow">Part II</div><h2>Nonlinear geometry</h2><p>Real systems are rarely linear. Predators and prey, a pendulum at large swings and an oscillator that sustains itself all break linearity. Part II keeps the state idea and asks what survives. Near an equilibrium, linearization borrows the results of Part I. Away from one, new behaviour appears: closed orbits that attract, and motion that never settles into a pattern.</p></div>
+<section class="topic" id="s6"><h2><span class="n">6</span>Equilibria and nonlinear models</h2>
+<p class="lead-in">A nonlinear system has no general formula. Its equilibria are still easy to find, and they organise the rest of the picture. A predator–prey model shows how a conserved quantity can say more than the local picture does.</p>
+<p>For z′=f(z), an equilibrium satisfies every component of f=0. A nullcline sets one derivative to zero; it need not be an equilibrium. Intersections of all nullclines supply candidates. Check domain restrictions before interpreting them physically.</p>
+<p>For predator–prey equations x′=ax−bxy and y′=−cy+dxy, factoring gives the origin and positive coexistence (c/d,a/b). At coexistence the Jacobian is \(\left[\begin{smallmatrix}0&-bc/d\\ad/b&0\end{smallmatrix}\right]\), with eigenvalues ±i√(ac). These imaginary roots alone do not prove nonlinear closed orbits.</p>
+<div class="box why"><span class="tag">Derivation · An invariant supplies more information</span><p>For positive populations define \(H=dx-c\ln x+by-a\ln y\). Differentiate along solutions. Substitution cancels the growth and interaction terms, so H′=0. Near the positive equilibrium its Hessian is positive definite. Nearby level sets are closed curves, providing nonlinear information beyond the Jacobian.</p></div>
+<div class="box ex"><span class="tag">Worked example · Coexistence and its nearby orbit</span>
+<p>Take \(x'=x-xy\) and \(y'=-y+xy\). Find the equilibria. Release from \((1.3,1)\) and compare the tangent model with the nonlinear state at \(t=3\).</p>
+<ol>
+<li><b>Find the equilibria.</b> \(x(1-y)=0\) and \(y(x-1)=0\) give \((0,0)\) and \((1,1)\).</li>
+<li><b>Find the Jacobian.</b> \(J=\begin{pmatrix}1-y&-x\\y&x-1\end{pmatrix}\). At \((1,1)\) it is \(\begin{pmatrix}0&-1\\1&0\end{pmatrix}\), with eigenvalues \(\pm i\).</li>
+<li><b>Run the tangent model.</b> The offset starts at \((0.3,0)\) and rotates: \((0.3\cos t,0.3\sin t)\). At \(t=3\), \(x\approx1+0.3\cos3\approx0.703002\) and \(y\approx1+0.3\sin3\approx1.042336\).</li>
+<li><b>Run the nonlinear model.</b> It has no elementary formula in \(t\). RK4 gives about \((0.750186,0.994428)\).</li>
+<li><b>Test both with the invariant.</b> \(H=x-\ln x+y-\ln y\) starts at \(1.3-\ln1.3+1\approx2.03764\). At the nonlinear state, \(0.750186-\ln0.750186+0.994428-\ln0.994428\approx2.03764\), the same. At the tangent state \(H\approx2.05627\).</li>
+</ol>
+<p>The nonlinear state stays on its level curve and the tangent state drifts off it. The eigenvalues \(\pm i\) only suggest closed orbits. The invariant proves them. The orbit is closed, but it is not an exact circle.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>This ideal ecology uses constant coefficients, continuous populations and bilinear encounters. Seasonal change, carrying capacity, demographic randomness and spatial structure are absent. Its chosen values are not field data.</p></div>
+<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/nonlinear-systems/">OCW nonlinear systems</a>; Lebl §§8.1,8.3.</p></section>
+<section class="topic" id="s7"><h2><span class="n">7</span>Linearization</h2>
+<p class="lead-in">Near an equilibrium, a nonlinear field looks linear. The Jacobian gives that linear model, and Part I classifies it. A theorem says when the classification carries over to the nonlinear system.</p>
+<p>Let z=z*+η near an equilibrium z*. Taylor expansion gives \(f(z_*+\eta)=J\eta+O(\|\eta\|^2)\), because f(z*)=0. The Jacobian J contains partial derivatives evaluated at the equilibrium. This is a tangent approximation to the vector field, not a replacement valid throughout the plane.</p>
+<div class="box key"><span class="tag">Theorem · Hyperbolic local behaviour</span><p>For a smooth autonomous system, an equilibrium is hyperbolic when no Jacobian eigenvalue has zero real part. Its nearby stability and qualitative orbit geometry persist under sufficiently small nonlinear terms. This does not promise equal numerical trajectories or global basins.</p></div>
+<div class="box ex"><span class="tag">Worked example · The omitted term leaves a measurable difference</span>
+<p>Take \(x'=y\) and \(y'=-x+x^2-0.3y\). Classify the origin. Release from \((0.3,0)\) and compare the tangent model with the nonlinear state at \(t=3\).</p>
+<ol>
+<li><b>Find the Jacobian.</b> Differentiate, then evaluate: \(J=\begin{pmatrix}0&1\\-1+2x&-0.3\end{pmatrix}=\begin{pmatrix}0&1\\-1&-0.3\end{pmatrix}\) at the origin.</li>
+<li><b>Classify it.</b> \(\lambda^2+0.3\lambda+1=0\) gives \(\lambda=-0.15\pm i\omega\) with \(\omega=\sqrt{1-0.0225}\approx0.988686\). The origin is a spiral sink. Neither real part is zero, so the verdict holds for the nonlinear system.</li>
+<li><b>Solve the tangent model.</b> \(x=0.3e^{-0.15t}\left(\cos\omega t+\frac{0.15}{\omega}\sin\omega t\right)\).</li>
+<li><b>Evaluate it at \(t=3\).</b> \(\omega t\approx2.96606\), so \(x\approx0.3e^{-0.45}(\cos2.96606+0.151717\sin2.96606)\approx-0.183281\). Its derivative gives \(y\approx-0.033788\).</li>
+<li><b>Run the nonlinear model.</b> RK4 gives about \((-0.141150,-0.073201)\).</li>
+<li><b>Measure the difference.</b> The states differ by \(\sqrt{0.042131^2+0.039413^2}\approx0.057692\).</li>
+</ol>
+<p>The local verdict survives and the numbers do not. The dropped term is quadratic, so a smaller start helps quickly. From \((0.15,0)\) the difference at \(t=3\) is about 0.0127, less than a quarter of the first.</p>
+</div>
+<p>The same undamped polynomial model has another equilibrium at (1,0). Its Jacobian has lower-left entry +1, so determinant is negative and the point is a saddle. Finding one stable equilibrium does not classify the whole vector field.</p>
+<div class="box fix"><span class="tag">Common mistake</span><p>Differentiate first, then evaluate at the selected equilibrium. For −x+x² the derivative is −1+2x, not −1+x. A local stability theorem does not prove global accuracy.</p></div>
+<p>Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/">OCW linearization near critical points</a>; Lebl §§8.1–8.2.</p></section>
+<section class="topic" id="s8"><h2><span class="n">8</span>What a linear centre cannot decide</h2>
+<p class="lead-in">Linearization has a blind spot. When the linear model is a centre, the nonlinear terms decide the outcome. This section shows one centre that can attract, repel or stay neutral. It tells you when you need more than the Jacobian.</p>
+<p>Consider \(x'=-y+ax(x^2+y^2)\), \(y'=x+ay(x^2+y^2)\). Every value of a has the same Jacobian \(\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]\) at the origin. Linearisation therefore gives a centre for every a.</p>
+<p>Differentiate r²=x²+y². The rotational terms cancel, leaving \(2rr'=2ar^4\), so r′=ar³ and θ′=1. Integrating gives \(r=r_0/\sqrt{1-2ar_0^2t}\) while the denominator is positive. Negative a attracts, positive a repels, and zero a preserves circles. Identical linear eigenvalues allow all three conclusions.</p>
+<div class="box ex"><span class="tag">Worked example · The same centre can conceal repulsion</span>
+<p>Take \(x'=-y+ax(x^2+y^2)\) and \(y'=x+ay(x^2+y^2)\) with \(a=0.5\). Start at \((0.3,0)\). Find the state at \(t=3\).</p>
+<ol>
+<li><b>See what the linear model says.</b> The cubic terms vanish from the Jacobian. The tangent model is a pure rotation, and its radius stays 0.3.</li>
+<li><b>Find the radial equation.</b> \(rr'=xx'+yy'=ar^4\), so \(r'=0.5r^3\). The angle obeys \(\theta'=1\).</li>
+<li><b>Separate.</b> \(r^{-3}\,dr=0.5\,dt\) gives \(\frac{1}{r^2}=\frac{1}{r_0^2}-t\).</li>
+<li><b>Evaluate the radius.</b> \(r(3)=\frac{1}{\sqrt{1/0.3^2-3}}\approx0.351123\).</li>
+<li><b>Place the point.</b> \(\theta=3\) rad, so \(x=0.351123\cos3\approx-0.347610\) and \(y=0.351123\sin3\approx0.0495505\).</li>
+</ol>
+<p>The radius has grown by about 17%, so the origin repels. The linear centre gave no sign of it. The growth rate at the start is only \(0.5(0.3)^3=0.0135\) per second. A short numerical trace could pass for a closed circle, but \(r\) becomes infinite at \(t=1/0.3^2\approx11.1\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span><p>Purely imaginary Jacobian eigenvalues do not prove nonlinear stability. Seek an invariant, a radial equation, higher-order terms or another argument. A centre is a conclusion about the linearisation until additional evidence is supplied.</p></div>
+<p>The conservative pendulum below has an energy invariant and genuine surrounding periodic orbits. Adding damping changes that conclusion. “Looks circular” is not a stability proof.</p></section>
+<section class="topic" id="s9"><h2><span class="n">9</span>Limit cycles</h2>
+<p class="lead-in">Some oscillators settle onto one closed orbit from any nearby start. That orbit is a limit cycle. No linear system has one, so a clock's steady swing needs a nonlinear model.</p>
+<div class="box key"><span class="tag">Definition · An isolated periodic orbit</span><p>A limit cycle is a closed nonconstant trajectory isolated from other periodic trajectories. It may attract, repel, or attract from only one side. A centre instead has a continuous family of neighbouring periodic orbits.</p></div>
+<p>Use the normal form \(x'=(\mu-r^2)x-y\), \(y'=x+(\mu-r^2)y\). The radial equation is r′=μr−r³, while θ′=1. For μ&gt;0, r′ is positive below √μ and negative above it. Thus r=√μ is an attracting cycle surrounding a repelling equilibrium. With μ≤0, no positive-radius equilibrium exists.</p>
+<div class="box ex"><span class="tag">Worked example · Different starts approach one orbit</span>
+<p>Take the normal form with \(\mu=1\), so \(r'=r-r^3\) and \(\theta'=1\). Find \(r(5)\) from \(r_0=0.3\), then from \(r_0=2\).</p>
+<ol>
+<li><b>Find the cycle.</b> \(r(1-r^2)=0\) gives the radius \(r=1\). Below it \(r'>0\), and above it \(r'&lt;0\).</li>
+<li><b>Change the variable.</b> Let \(s=r^2\). Then \(s'=2rr'=2s(1-s)\), a logistic equation.</li>
+<li><b>Make it linear.</b> Let \(w=1/s\). Then \(w'=-2(w-1)\), so \(w=1+(w_0-1)e^{-2t}\).</li>
+<li><b>Return to \(r\).</b> \(r=\left[1+(r_0^{-2}-1)e^{-2t}\right]^{-1/2}\).</li>
+<li><b>Start inside.</b> \(1/0.3^2-1\approx10.1111\). So \(r(5)=\frac{1}{\sqrt{1+10.1111e^{-10}}}\approx0.999771\).</li>
+<li><b>Start outside.</b> \(1/2^2-1=-0.75\). So \(r(5)=\frac{1}{\sqrt{1-0.75e^{-10}}}\approx1.000017\).</li>
+</ol>
+<p>Both starts approach the same circle, one from below and one from above. That is what separates a limit cycle from a centre, where each start keeps its own circle. The lab marks successive returns to the positive \(x\) axis, so you can see convergence and not only a closed trace.</p>
+</div>
+<p>Return crossings are a useful numerical diagnostic. They are not a universal existence proof. In planar problems, trapping regions and the Poincaré–Bendixson theorem can establish periodic motion when their hypotheses hold. A divergence of one strict sign throughout a simply connected region rules out closed orbits there by the Bendixson criterion.</p>
+<div class="box out"><span class="tag">What the model leaves out</span><p>This radial normal form is chosen for an exact comparison. Real oscillators can have amplitude-dependent frequency, multiple cycles or slow variables. Its fixed angular speed is a modelling convenience.</p></div>
+<p>Read: Lebl §8.4. Another view: <a href="https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/limitations-of-the-linear-limit-cycles-and-chaos/">OCW limit cycles and limits of linear models</a>.</p></section>
+<section class="topic" id="s10"><h2><span class="n">10</span>Chaos and the scope of a portrait</h2>
+<p class="lead-in">A two-state system has limits on how complicated its motion can be. Add a third state, such as a drive phase, and those limits fall away. This section says when chaos is possible and what evidence it takes to claim it.</p>
+<p>A smooth autonomous two-state flow cannot cross its own trajectories where uniqueness holds. Under the usual bounded planar-flow hypotheses, long-term limit sets obey strong restrictions. A complicated-looking planar curve alone is not evidence of a chaotic attractor.</p>
+<p>Three-state systems and periodically forced oscillators escape those two-dimensional autonomous restrictions. For a driven pendulum, include drive phase φ′=Ω to form an autonomous three-state system. Suitable forcing and damping can produce sensitive dependence on initial state. Nonlinearity makes this possible, not inevitable.</p>
+<div class="box ex"><span class="tag">Worked example · A driven pendulum has an extra state</span>
+<p>The clock lab's driven case is \(\theta''+0.06\theta'+(g/L)\sin\theta=0.05\cos\Omega t\), with \(\beta=0.03\) s⁻¹ and \(\Omega=\pi/2\approx1.5708\) rad/s. Show that \((\theta,\omega)\) is not a full state. Then find one that is.</p>
+<ol>
+<li><b>Pick one point.</b> Take \(\theta=0\) and \(\omega=0\). The equation becomes \(\theta''=0.05\cos\Omega t\).</li>
+<li><b>Visit it at two times.</b> At \(t=0\), \(\theta''=0.05\) rad/s². At \(t=2\) s, \(\Omega t=\pi\) and \(\theta''=0.05\cos\pi=-0.05\) rad/s².</li>
+<li><b>Draw the conclusion.</b> The same angle and velocity lead to opposite accelerations. Two numbers do not determine the future.</li>
+<li><b>Add the drive phase.</b> Let \(\phi=\Omega t\). Then \(\theta'=\omega\), \(\omega'=0.05\cos\phi-0.06\omega-(g/L)\sin\theta\) and \(\phi'=\Omega\).</li>
+<li><b>Count the states.</b> Time no longer appears on the right side. The system is autonomous with three states, so trajectories may cross in the \((\theta,\omega)\) plane without breaking uniqueness.</li>
+</ol>
+<p>Three states make chaos possible. They do not make it happen. The lab plots one forced trajectory with the drive phase starting at zero, and makes no claim of chaos from it.</p>
+</div>
+<p>To investigate chaos, compare converged trajectories from nearby initial states and use an appropriate long-term diagnostic. Step-size error can also separate computations. A finite plot or a positive separation over a short interval does not by itself establish sensitive dependence on a bounded attractor.</p>
+<div class="box out"><span class="tag">What the model leaves out</span><p>This unit treats chaos qualitatively, as mapped in the OCW spine. It does not certify a chaotic parameter region or estimate a Lyapunov exponent. Numerical evidence and analytical claims remain distinct.</p></div>
+<p>Read: Lebl §8.5. The OCW final is cumulative across all four units, not a separate “Exam 4”.</p></section>
+<div class="part"><div class="eyebrow">Part III</div><h2>Timekeeping</h2><p>A pendulum clock uses every idea in this unit. Its small swings are the linear centre of Part I. Its large swings are nonlinear, and their period depends on amplitude. Friction drains energy, so a drive must replace it. Part III works through each effect on one real clock.</p></div>
+<section class="topic" id="s11"><h2><span class="n">11</span>A pendulum clock</h2>
+<p class="lead-in">The fitted length comes first, because every later number depends on it. Energy then gives the period at any amplitude. The work balance shows why the clock needs a drive.</p>
+<p><a href="https://www.parliament.uk/about/living-heritage/building/palace/big-ben/facts-figures/great-clock-facts/">Parliament gives a 2 s beat and 4.4 m overall pendulum length for the Great Clock</a>. A beat is half a full oscillation. Fit the teaching point-mass length to a small-angle period of 4 s: \(L_{eff}=g[4/(2\pi)]^2\approx3.97449\) m using standard gravity. Overall hardware length is not a pivot-to-centre-of-mass measurement.</p>
+<p>Torque balance divided by mL² gives \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\). Here β and F are chosen damping and angular-acceleration inputs. F is not the actual clock escapement law. Near zero, sin θ≈θ gives the linear centre when damping and drive vanish.</p>
+<div class="box why"><span class="tag">Derivation · Energy and the amplitude-dependent period</span><p>Without damping or drive, multiply by θ′ to obtain constant \(E=\omega^2/2+(g/L)(1-\cos\theta)\). At release from amplitude A, solve energy for angular speed and integrate dt=dθ/ω over a quarter cycle. Substituting \(\sin(\theta/2)=\sin(A/2)\sin\phi\) removes the turning-point singularity:</p>
+\[T=4\sqrt{L/g}\int_0^{\pi/2}\frac{d\phi}{\sqrt{1-\sin^2(A/2)\sin^2\phi}}.\]
+<p>The integrand exceeds one at nonzero A, proving a longer period than the small-angle limit. With damping and drive, energy instead obeys \(E'=\omega[F\cos\Omega t-2\beta\omega]\). The lab checks this work balance as well as integration refinement.</p></div>
+<div class="box ex"><span class="tag">Worked example · Large amplitude delays the teaching pendulum</span>
+<p>At the fitted length, \(g/L=(\pi/2)^2\approx2.46740\) s⁻². With no damping or drive, find the period for releases from 0.1 rad and 1.2 rad. Then compare the large swing with the linear model at \(t=1\) s.</p>
+<ol>
+<li><b>Find the reference.</b> For small angles, \(T_0=\frac{2\pi}{\pi/2}=4\) s.</li>
+<li><b>Expand the period integral.</b> Put \(m=\sin^2(A/2)\). Expanding the root and averaging over the quarter cycle gives \(\frac{T}{T_0}\approx1+\frac m4+\frac{9m^2}{64}\).</li>
+<li><b>Use it at 0.1 rad.</b> \(m=\sin^2(0.05)\approx0.00249792\), so \(T\approx4(1+0.00249792/4)\approx4.00250\) s.</li>
+<li><b>Use it at 1.2 rad.</b> \(m=\sin^2(0.6)\approx0.318821\), and the three terms give \(1+\frac{0.318821}{4}+\frac{9(0.318821)^2}{64}\approx1.09400\). The later terms still matter. Quadrature of the full integral gives 1.09821, so \(T=4(1.09821)=4.39284\) s.</li>
+<li><b>Compare at 1 s.</b> The linear model is at \(1.2\cos(\pi/2)=0\). The nonlinear pendulum needs \(4.39284/4=1.09821\) s to reach the bottom, so it is still on its way down. RK4 gives \(\theta\approx0.173523\) rad and \(\omega\approx-1.75286\) rad/s.</li>
+</ol>
+<p>Check with energy: \(\omega^2/2=(g/L)(\cos\theta-\cos A)\). So the speed is \(\sqrt{2(2.46740)(\cos0.173523-\cos1.2)}\approx1.75286\) rad/s, which matches. In the lab the gold linear rod and the blue nonlinear bob separate visibly.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Damping requires a sustaining input</span>
+<p>Release the pendulum from 0.5 rad at rest with \(\beta=0.15\) s⁻¹ and no drive. With \(g/L=2.46740\) s⁻², find its energy at the start and after one small-angle period of 4 s.</p>
+<ol>
+<li><b>Find the starting energy.</b> \(E(0)=2.46740(1-\cos0.5)\approx0.302053\) s⁻². This is energy divided by \(mL^2\).</li>
+<li><b>Find the loss rate.</b> With no drive, \(E'=-2\beta\omega^2=-0.3\omega^2\). It is never positive.</li>
+<li><b>Estimate the loss.</b> Over a cycle, about half the energy is kinetic, so \(\omega^2\) averages about \(E\). Then \(E'\approx-0.3E\) and \(E(4)\approx0.302053e^{-1.2}\approx0.0910\) s⁻².</li>
+<li><b>Integrate the full equation.</b> RK4 gives \(\theta\approx0.269771\) rad and \(\omega\approx0.0380351\) rad/s at 4 s.</li>
+<li><b>Find the energy there.</b> \(E(4)\approx\frac{0.0380351^2}{2}+2.46740(1-\cos0.269771)\approx0.089964\) s⁻².</li>
+</ol>
+<p>The estimate and the integration agree to about 1%. The pendulum keeps only \(0.089964/0.302053\approx0.298\) of its energy after one period. Its period barely changes while this happens. A steady period does not keep a clock going. Something must replace the lost energy.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span><p>Do not use the 2 s beat as a full period, or use 4.4 m as the effective point-mass length. The displayed conservative period is a model reference; it is not a prediction of the Great Clock’s actual daily error.</p></div>
+<div class="box out"><span class="tag">What the model leaves out</span><p>The Great Clock is a compound mechanism. The drawing omits its mass distribution, actual escapement, compensation, friction laws and air effects. Damping and drive are illustrative choices. No real clock accuracy claim follows from this model.</p></div>
+<p class="bridge">The course has moved from one equation to a state, from exact modes to local approximations, and from a formula to a model with stated limits. Use the cumulative final practice to choose among those tools.</p></section>
+<div class="part"><div class="eyebrow">Reference</div><h2>Relations derived above</h2></div><section class="topic" id="s12"><h2><span class="n">12</span>Formula sheet</h2><ul><li>Companion state: \(A=\left[\begin{smallmatrix}0&1\\-k/m&-c/m\end{smallmatrix}\right]\).</li><li>Eigenmodes: \(Av=\lambda v\), \(z=e^{\lambda t}v\); characteristic polynomial λ²−tr(A)λ+det(A).</li><li>Matrix IVP: \(z=e^{At}z_0\), \(e^{At}=\Phi(t)\Phi(0)^{-1}\).</li><li>Repeated defective mode: \(e^{\lambda t}(tv+w)\), \((A-\lambda I)w=v\).</li><li>Coupled oscillators: \(Kv=\omega^2Mv\), mass-weighted stiffness \(M^{-1/2}KM^{-1/2}\).</li><li>Linearization: \(\eta'=J(z_*)\eta+O(\|\eta\|^2)\). Imaginary eigenvalues require nonlinear analysis.</li><li>Radial cycle normal form: r′=μr−r³, θ′=1; positive attracting radius √μ when μ&gt;0.</li><li>Pendulum: \(\theta''+2\beta\theta'+(g/L)\sin\theta=F\cos\Omega t\); small-angle T₀=2π√(L/g).</li><li>Clock: full period is twice its beat duration; effective length follows from the period target.</li></ul></section></main>

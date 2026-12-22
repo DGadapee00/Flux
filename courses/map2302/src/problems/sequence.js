@@ -135,13 +135,13 @@ export const CHAPTERS = [
   ] },
 
   { ch: '4.1', title: 'Systems and eigenvalues', stages: [
-    ['From an equation to a system', ['u4.companion']],
+    ['From an equation to a system', ['u4.companion', 'u4.tank-system']],
     ['Eigenvalues, then eigenvectors', ['u4.roots', 'u4.eigenline']],
     ['Derive the formulas', ['u4.derive-eigen']],
   ] },
   { ch: '4.2', title: 'Normal modes', stages: [
     ['Split a motion into modes', ['u4.mode-weights', 'u4.mode-mixture']],
-    ['Find the modes, then the motion', ['u4.mode-frequencies', 'u4.coupled-state']],
+    ['Find the modes, then the motion', ['u4.mode-frequencies', 'u4.frame-stiffness', 'u4.coupled-state']],
     ['Derive the formulas', ['u4.derive-modes']],
   ] },
   { ch: '4.3', title: 'Phase portraits and matrix exponentials', stages: [
@@ -151,14 +151,14 @@ export const CHAPTERS = [
   ] },
   { ch: '4.4', title: 'Equilibria and linearization', stages: [
     ['Find the equilibria', ['u4.prey-equilibrium']],
-    ['Linearize there', ['u4.jacobian', 'u4.saddle-rate']],
+    ['Linearize there', ['u4.jacobian', 'u4.saddle-rate', 'u4.prey-cycle', 'u4.clock-length']],
     ['What linearization cannot decide', ['u4.hyperbolic', 'u4.cubic-radius']],
     ['Derive the formulas', ['u4.derive-prey']],
   ] },
   { ch: '4.5', title: 'Limit cycles and the pendulum clock', stages: [
-    ['Attracting cycles', ['u4.cycle-vs-centre', 'u4.cycle-radius']],
+    ['Attracting cycles', ['u4.cycle-vs-centre', 'u4.cycle-radius', 'u4.clock-drive']],
     ['What a plane cannot show', ['u4.chaos-scope']],
-    ['Application: a pendulum clock', ['u4.clock-length', 'u4.pendulum-period', 'u4.clock-model']],
+    ['Application: a pendulum clock', ['u4.pendulum-period', 'u4.clock-model']],
     ['Derive the formulas', ['u4.derive-cycle', 'u4.derive-rod']],
   ] },
 ];

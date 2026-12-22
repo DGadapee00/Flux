@@ -29,28 +29,10 @@ export default {
       "Then exp(Nt)=I+tN; differentiate the product if rate is requested."
     ]
   },
-  "u4.exponential-entry": {
-    "hints": [
-      "The matrix exponential is the fundamental matrix whose value at zero is I.",
-      "Normalize independent solutions by their initial matrix before reading an entry."
-    ]
-  },
   "u4.mode-weights": {
     "hints": [
       "Write the initial vector as a linear combination of the two mode vectors.",
       "Add the coordinate equations to eliminate the second weight."
-    ]
-  },
-  "u4.mode-frequencies": {
-    "hints": [
-      "Use det(K−ω²M)=0.",
-      "Solve the quadratic for ω² and take positive square roots in the requested order."
-    ]
-  },
-  "u4.coupled-state": {
-    "hints": [
-      "Project both positions and velocities onto the mass-weighted mode basis.",
-      "Each modal coordinate has cosine and sine terms before transforming back."
     ]
   },
   "u4.jacobian": {
@@ -89,12 +71,6 @@ export default {
       "Substitute sin(θ/2)=sin(A/2)sin φ to remove the turning-point singularity."
     ]
   },
-  "u4.saddle-rate": {
-    "hints": [
-      "Form the characteristic equation λ²+cλ−1=0.",
-      "Use the positive root, then convert an exponential growth rate to doubling time if requested."
-    ]
-  },
   "u4.repeated-basis": {
     "hints": [
       "Compute the nullspace of A−λI.",
@@ -117,24 +93,6 @@ export default {
     "hints": [
       "Check the desired initial value of exp(At).",
       "A constant right factor preserves the fundamental-matrix equation."
-    ]
-  },
-  "u4.mode-mixture": {
-    "hints": [
-      "Expand the initial displacement in the two mode directions.",
-      "A pure mode has a fixed displacement ratio throughout motion."
-    ]
-  },
-  "u4.hyperbolic": {
-    "hints": [
-      "Check whether any eigenvalue lies on the imaginary axis.",
-      "Hyperbolicity supports local conclusions; a centre requires nonlinear information."
-    ]
-  },
-  "u4.cycle-vs-centre": {
-    "hints": [
-      "Test whether the periodic orbit is isolated.",
-      "Compare how nearby trajectories behave, not only whether one curve closes."
     ]
   },
   "u4.chaos-scope": {

@@ -1,7 +1,8 @@
 /**
  * The hand. A lab's `hand` lists what can be held; each part moves along one axis of the scene, or
  * with two axes, such as 'xy' or 'xz', over the plane they span. Then `move` gets both, as { x, y }.
- * A press on anything else turns the view.
+ * A part marked `here` is a whole plane: its body jumps to where it was pressed. A press on anything
+ * else turns the view.
  */
 import * as THREE from 'three';
 
@@ -53,8 +54,9 @@ export function createGrab({ camera, controls, canvas, current }) {
     got.part.grip.getWorldPosition(pos);
     held = { ...got, id: e.pointerId, from: pos.clone(), offset: 0 };
     held.offset = along(e, got.part) ?? 0;
-    if (typeof held.offset === 'object') for (const k in held.offset) held.offset[k] -= pos[k];
+    if (typeof held.offset === 'object') for (const k in held.offset) held.offset[k] = got.part.here ? 0 : held.offset[k] - pos[k];
     got.hand.down(got.s, got.handle, got.part);
+    if (got.part.here) { const at = along(e, got.part); if (at) got.hand.move(got.s, got.handle, at, got.part); }
     canvas.style.cursor = 'grabbing';
   }, true);
   canvas.addEventListener('pointermove', (e) => {

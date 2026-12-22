@@ -8,7 +8,6 @@ const loaders = {
   'first-order-models': () => import('./first-order-models.js'),
   'exact-substitution': () => import('./exact-substitution.js'),
   'clock-pendulum': () => import('./clock-pendulum.js'),
-  'limit-cycle': () => import('./limit-cycle.js'),
   linearize: () => import('./linearize.js'),
   'normal-modes': () => import('./normal-modes.js'),
   'phase-portrait': () => import('./phase-portrait.js'),

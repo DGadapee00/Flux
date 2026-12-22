@@ -232,7 +232,26 @@ Unit 3 goes from 15 examples to 18. 10 are situations and 8 are method examples:
 In practice, `delay-rule` and `periodic` keep their ids, because the skill is the same. They are now a
 valve on a pipe and a heater on a timer.
 
-Unit 4 gets the same table at the start of its own stage.
+Unit 4 goes from 13 examples to 22. 13 are situations and 9 are method examples:
+
+| Now | Becomes |
+|---|---|
+| One equation, two coordinates | Stays as a method example, with a new situation: two tanks in one vector |
+| Match the direction to the rate | Stays as a method example, with a new situation: what the two tanks have in common at the end |
+| One displaced mass excites two modes | The roof is pulled and let go, and a new one: a soft ground floor |
+| Unequal masses need unequal mode vectors | Stays as a method example |
+| Same roots, different geometry | Stays as a method example, with a new situation: a balancing robot, falling and held up |
+| Growth and rotation together | Stays as a method example, with a new situation: a shove at the robot |
+| Coexistence and its nearby orbit | Predators and prey near balance |
+| The omitted term leaves a measurable difference | Stays as a method example, with a new situation: a pendulum let go from 60° |
+| The same centre can conceal repulsion | Stays as a method example, with a new situation: air drag that the Jacobian cannot see |
+| Different starts approach one orbit | Stays as a method example, with a new situation: the push that sets the swing |
+| A driven pendulum has an extra state | Two shaken pendulums, half a degree apart |
+| Large amplitude delays the teaching pendulum | Stays as a method example, with a new situation: what a wider swing costs a clock |
+| Damping requires a sustaining input | The weight has run down |
+
+In practice, seven problems keep their ids and move to the frame, the robot, the pendulum and the clock.
+Four are new. `clock-length` moves to chapter 4.4, because a clock's length comes from linearizing it.
 
 ## Practice
 
