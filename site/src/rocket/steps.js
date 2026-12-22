@@ -1,5 +1,6 @@
 import { FLANGE as F, flangeLabs, flangeNumbers } from '@flux/subjects/design/flange.js';
 import { boltedJoint } from '@flux/subjects/design/joints.js';
+import { nSquared } from './grid.js';
 import { frontView, groove, proofChart, rocket, schematic, sectionView } from './drawings.js';
 
 /**
@@ -48,7 +49,7 @@ export const STEPS = [
     name: 'Place',
     title: 'Agree where it begins and ends',
     text: `<p>The rocket is split into parts that one person can own. Our flange is the last piece of the feed team’s line. The engine team owns what it bolts to.</p>
-      <p>Where two teams meet, both sign one sheet. Neither may change it alone.</p>`,
+      <p>Where two teams meet, both sign one sheet. Neither may change it alone. The grid below finds every such meeting, so that none is forgotten.</p>`,
     doc: `<div class="pair"><div class="figure">${rocket()}</div>${sheet('Interface: oxygen line to engine', 'ICD-007, Rev A', rows([
       ['Bolts', `${F.bolts}, ¼ inch, on a ${F.boltCircle.toFixed(3)} inch circle`],
       ['Seal', 'Feed team brings the groove and the seal. Engine team brings a flat face.'],
@@ -56,6 +57,7 @@ export const STEPS = [
       ['Push', 'The line may push on the engine with up to 150 lbf'],
       ['Sensor', 'PT-02 on the line, 0.5 to 4.5 V, read by the engine'],
     ]))}</div>`,
+    wide: nSquared(),
     labs: [],
     skip: 'Both parts are made exactly right, and they do not fit.',
   },
@@ -195,6 +197,7 @@ export const SOURCES = [
   ['NASA Systems Engineering Handbook, 4.2', 'https://www.nasa.gov/reference/4-2-technical-requirements-definition/', 'how a requirement is written, and why it says “shall”'],
   ['NASA Systems Engineering Handbook, 5.3', 'https://www.nasa.gov/reference/5-3-product-verification/', 'the four ways to prove one, and what qualification and acceptance tests are for'],
   ['NASA Systems Engineering Handbook, 6.3', 'https://www.nasa.gov/reference/6-3-interface-management/', 'interface control documents'],
+  ['Wikipedia, N2 chart', 'https://en.wikipedia.org/wiki/N2_chart', 'how the grid of step 2 is laid out and read'],
   ['NASA Systems Engineering Handbook, 6.5', 'https://www.nasa.gov/reference/6-5-configuration-management/', 'baselines, and how a released design changes'],
   ['Wikipedia, Titanium', 'https://en.wikipedia.org/wiki/Titanium', 'why a fresh titanium surface and liquid oxygen do not mix'],
 ];

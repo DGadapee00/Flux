@@ -1,5 +1,6 @@
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
+import { mountGrid } from './grid.js';
 import { LABS, labHref } from './labs.js';
 import { SOURCES, STEPS, STUDENT } from './steps.js';
 
@@ -27,6 +28,7 @@ page.innerHTML = `
     <div class="words"><h2><i>${i + 1}</i>${s.title}</h2>${s.text}
       <p class="skip"><b>Without it</b> ${s.skip}</p></div>
     <div class="doc">${s.doc}</div>
+    ${s.wide ? `<div class="wide">${s.wide}</div>` : ''}
     ${labLinks(s.labs)}
   </section>`).join('')}
   <section class="step" id="student">
@@ -39,6 +41,7 @@ page.innerHTML = `
     <details><summary>Sources</summary><ul>${SOURCES.map(([name, url, why]) => `<li><a href="${url}">${name}</a>: ${why}.</li>`).join('')}</ul></details>
   </footer>`;
 
+mountGrid(page.querySelector('.n2'));
 for (const el of page.querySelectorAll('[data-tex]')) katex.render(el.dataset.tex, el, { displayMode: true });
 
 rail.innerHTML = STEPS.map((s, i) => `<a href="#${s.id}"><i>${i + 1}</i> ${s.name}</a>`).join('');
