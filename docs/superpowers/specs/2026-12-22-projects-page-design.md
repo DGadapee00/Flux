@@ -1,6 +1,6 @@
 # Projects: one page that follows one part
 
-**Status:** plan only. The owner asked for it on 22 December 2026. No project course has changed.
+**Status:** plan agreed on 22 December 2026, not built. No project course has changed.
 
 ## What it is for
 
@@ -90,8 +90,8 @@ Both stay untouched until the owner says.
 
 Each stage stops for review.
 
-## For the owner to decide
+## Decided by the owner, 22 December 2026
 
-1. Should Satellite stay as its own line? The plan says yes.
-2. Should Bench go? The plan says yes.
-3. Should the part stay a rocket flange? The plan says yes. It touches the most steps.
+1. Satellite stays as its own line.
+2. Bench goes, archived whole as above.
+3. The part stays a rocket flange.
