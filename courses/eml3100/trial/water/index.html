@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heating water: trial lab</title>
+    <meta name="claude:search" content="An interactive 3D thermodynamics lab. Heat one kilogram of water and follow it across its surface of pressure, volume and temperature, which turns into the P-v, T-v or P-T diagram. A cylinder shows its true volume. Dark, with sliders for pressure and tank fill. Also known as a PVT surface or phase diagram simulator." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="c" aria-label="The surface of water states over volume and temperature, with the path of one heated kilogram drawn on it"></canvas>
+
+      <div id="views" class="bar" role="group" aria-label="View">
+        <button type="button" data-view="space">3D</button>
+        <button type="button" data-view="pv">P–v</button>
+        <button type="button" data-view="tv">T–v</button>
+        <button type="button" data-view="pt">P–T</button>
+      </div>
+
+      <div id="sheet">
+        <section id="eq-panel" class="panel">
+          <h1>Heating water</h1>
+          <div id="eq"></div>
+          <dl id="live"></dl>
+          <h2 id="coach-title"></h2>
+          <p id="coach"></p>
+        </section>
+
+        <section id="controls" class="panel">
+          <div class="seg" id="presets" role="group" aria-label="Case">
+            <button type="button" data-case="pan">1 atm</button>
+            <button type="button" data-case="boiler">Boiler</button>
+            <button type="button" data-case="super">Supercritical</button>
+            <button type="button" data-case="tank">Sealed tank</button>
+          </div>
+          <label class="slider" id="f-p"><span>Pressure</span><output id="p-out"></output><input id="s-p" type="range" min="-2" max="1.602" step="0.002" /></label>
+          <label class="slider" id="f-fill"><span>Liquid in the cold tank</span><output id="fill-out"></output><input id="s-fill" type="range" min="1" max="90" step="0.5" /></label>
+          <div class="row">
+            <button type="button" class="btn" id="play"></button>
+            <button type="button" class="btn" id="slow" aria-pressed="false">¼ speed</button>
+          </div>
+          <p class="note">Drag the yellow dot along its path. Drag the empty space to turn the view.</p>
+          <figure id="vessel">
+            <canvas id="cyl" aria-label="One kilogram of water in its cylinder, to scale"></canvas>
+            <figcaption><strong id="litres"></strong><span id="scale"></span></figcaption>
+          </figure>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
