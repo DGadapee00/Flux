@@ -51,3 +51,11 @@ test('the brace rod is now a case of Tension test, and its old links open it', (
     assert.equal(route.labId, 'tension-test');
   }
 });
+
+test('the welded rail is now a case of Between walls, and its old links open it', () => {
+  for (const hash of [`#/${COURSE}/u3/rail`, '#/u3/rail?p=u3.4.gap&s=0', `#/${COURSE}/rail`]) {
+    const route = parseRoute(hash);
+    assert.equal(route.examId, 'u3');
+    assert.equal(route.labId, 'indeterminate');
+  }
+});

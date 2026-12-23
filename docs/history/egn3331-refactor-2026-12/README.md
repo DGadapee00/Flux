@@ -29,3 +29,16 @@ What each rebuilt part replaced. The design is
 | `unit-2/brace.js` | The brace rod as its own lab. It is now a case of Tension test |
 | `unit-2/u2-strain.html`, `unit-2/u2-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-2/u2-predictions.js` | The predictions for the old labs |
+
+## Unit 3
+
+| File | What it was |
+|---|---|
+| `unit-3/axial.js` | The stepped and tapered bars, set with sliders beside a chart. Now you pull the bar, and its slices move where the chart says |
+| `unit-3/indeterminate.js` | A bar between two walls under one load. It now takes heat and a gap as well |
+| `unit-3/rail.js` | The welded rail as its own lab. It is now a case of Between walls |
+| `unit-3/bridle.js` | The rope bridle, with its angle measured from the beam. Now you spread the legs by hand, the angle is measured from the vertical, and a wall bracket is a case of it |
+| `unit-3/crack.js` | A hole and a crack beside a chart. The plate now shows the force going round the hole, line by line |
+| `unit-3/u3-axial.html`, `unit-3/u3-setups.js` | The notes for the old labs, and their lab setups |
+| `unit-3/u3-predictions.js` | The predictions for the old labs |
+| `unit-3/ch4.js` | The fourteen problems written for the old labs. All fourteen are still in the course, with ten more |

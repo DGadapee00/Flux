@@ -1,211 +1,239 @@
-import { M_PER_IN, N_PER_LBF, PA_PER_PSI } from '@flux/subjects/convert.js';
-import { holeInStrip, kirsch, ktEllipse, ktStrip, ktTip } from '@flux/subjects/mechanics/deformation.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, arrow, axes, begin, chartIn, circle, dot, hidden, label, line, panes, poly, sceneIn, seg } from './diagram.js';
-import { defineLab } from './define.js';
-import { bindSlider, leavesOut, showField, slider } from './widgets.js';
-
 /**
- * Shows that the peak stress at an opening is set by how sharp it is across the load, not by its
- * size: a 2 in crack in a skin panel concentrates the stress dozens of times, and a 0.098 in hole
- * drilled at each tip, the mechanic's stop-drill, cuts that to a few. A round hole in a wide plate
- * is always 3, at any size. A bolt hole in a narrow bar is less than 3 on the net section.
+ * Shows that the pull a hole takes away must go round it, and that a sharper end crowds more of it into less metal.
+ * The lines are lines of force: the same force runs between any two of them. So where they crowd the stress is high.
+ * What sets the peak is how sharp the end is, not how big the hole is.
  *
- * Cited: number 40 and number 30 drills are 0.098 in and 0.1285 in (the number-drill series);
- * stop-drilling a crack tip with one of them is standard sheet-metal repair practice. A 3/4 in
- * bolt takes a 13/16 in standard hole (AISC Specification, Table J3.3). The skin stress, the
- * crack length, the sharp-crack tip radius and the bar's load are assumed. Recompute: Inglis's
- * 1 + 2√(a/ρ), Kirsch for the round hole, Heywood's fit on a strip. Second method: the ellipse
- * form 1 + 2a/b with b = √(aρ), and Kirsch evaluated at the edge.
+ * compute() uses Inglis's 1 + 2a/b for an ellipse in a wide plate, and Heywood's fit to the measured curve for a round
+ * hole in a strip. verify() finds the peak from the whole stress field in subjects/mechanics/hole.js, which knows only
+ * equilibrium, compatibility and the free edge. For the strip the fit itself is good to about 2 percent.
+ *
+ * A number 40 drill is 0.098 in (the number-drill series). The loads, the plates and the tip radius of the sharp crack are assumed.
  */
+import { M_PER_IN, PA_PER_PSI } from '@flux/subjects/convert.js';
+import { holeInStrip, ktEllipse, ktTip } from '@flux/subjects/mechanics/deformation.js';
+import { ellipseHole, stripHole } from '@flux/subjects/mechanics/hole.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { steady } from '@flux/shells/scene/number.js';
+import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createArea, ladder, take } from '@flux/shells/scene/parts.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { DARK, createPlate, createStress } from '../scene/solid.js';
+import { defineScene, mover, term, total } from '../scene/lab.js';
+import { fig } from '../ui/format.js';
 
+const { abs, cos, max, min, round, sin, sqrt, PI } = Math;
 const IN = M_PER_IN;
-const KSI = 1000 * PA_PER_PSI;
-const KIP = 1000 * N_PER_LBF;
-const SHARP = 0.001 * IN;
-const DRILL40 = 0.098 * IN;
-const DRILL30 = 0.1285 * IN;
-const OUT = 'The plate is elastic and thin, and the crack is an ellipse in the limit. A real crack tip is ragged, and the visible end is not the true tip, which is why the drill goes a little past it. Aluminium yields in a small zone at a sharp tip, so the elastic peak overstates the stress but correctly ranks the danger. A stop hole slows a fatigue crack; it does not repair it, and the panel still needs a patch.';
+const MM = 1e-3;
+const KSI = 1e3 * PA_PER_PSI;
 
-const SCENARIOS = [
-  { id: 'crack', name: 'A 2 in crack in a skin panel', mode: 'crack', S: 10 * KSI, a: 1 * IN, rho: SHARP },
-  { id: 'drill40', name: 'Stop-drilled with a #40 drill', mode: 'crack', S: 10 * KSI, a: 1 * IN, rho: DRILL40 / 2 },
-  { id: 'hole', name: 'A round hole in a wide skin', mode: 'hole', S: 10 * KSI, a: 0.25 * IN, rho: 0.25 * IN },
-  { id: 'bolt', name: 'A bolt hole in a flat bar', mode: 'bolt', S: 10 * KSI, a: (13 / 32) * IN, rho: (13 / 32) * IN, P: 5 * KIP },
+const wide = { kind: 'wide', us: false, S: 40e6, a: 0.01, ratio: 1, ends: 8, start: 1, big: 12, w: 0.06, d: 0.012, thick: 0.01, P: 30e3, given: 'Sa' };
+const cracked = { ...wide, us: true, S: 10 * KSI, a: IN, ratio: sqrt(1000), ends: sqrt(1000), big: 40 };
+const strip = { ...wide, kind: 'strip', ends: 0.03, given: 'Pd' };
+const scenarios = [
+  { id: 'hole', short: 'Round hole', name: 'A round hole in a wide plate', ...wide },
+  { id: 'crack', short: 'Crack', name: 'A 2 in crack in a wide sheet', ...cracked },
+  { id: 'drill40', short: 'Drilled ends', name: 'The crack with a 0.098 in hole at each end', ...cracked, ratio: sqrt(1 / 0.049), ends: sqrt(1 / 0.049) },
+  { id: 'strip', short: 'Narrow bar', name: 'A round hole in a bar 60 mm wide', ...strip },
+  { id: 'slot', name: 'A slot 20 mm long and 4 mm high', ...wide, ratio: 5 },
+  { id: 'along', name: 'The same slot along the pull', ...wide, a: 0.002, ratio: 0.2, start: 0.2, ends: 1 },
 ];
+const narrow = (s) => s.kind === 'strip';
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, mode: sc.mode, S: sc.S, a: sc.a, rho: sc.rho, P: sc.P ?? 10 * KIP, bar: null });
-}
-
-/** The flat bar: 2 in by 1/4 in A36, a 13/16 in standard hole for a 3/4 in bolt. */
-const BAR = { w: 2 * IN, t: 0.25 * IN, d: (13 / 16) * IN };
-
-/** The bar in use: the cited one, unless a problem has set its own as state.bar. */
-const barOf = (state) => state.bar || BAR;
-
-export function peakAt(state) {
-  if (state.mode === 'bolt') {
-    const b = barOf(state);
-    const h = holeInStrip(state.P, b.w, b.d, b.t);
-    const second = ktStrip(b.d, b.w) * (state.P / ((b.w - b.d) * b.t));
-    return { Kt: h.Kt, nominal: h.net, peak: h.peak, gap: Math.abs(second - h.peak) / h.peak, gross: h.gross };
+// The field for a shape is found once and kept while the shape stays.
+const kept = new Map();
+function fieldOf(s) {
+  const key = narrow(s) ? `s${(s.d / s.w).toFixed(4)}` : `e${s.ratio.toFixed(5)}`;
+  if (!kept.has(key)) {
+    if (kept.size > 60) kept.clear();
+    // In units of the bar's width, or of the hole's half-length.
+    kept.set(key, narrow(s) ? stripHole(Number((s.d / s.w).toFixed(4)), 1) : ellipseHole(1, 1 / s.ratio));
   }
-  const a = Math.max(state.a, 1e-6);
-  const rho = Math.min(Math.max(state.rho, 1e-7), a);
-  const Kt = ktTip(a, rho);
-  // Second method: the same ellipse written with its half-width b = √(aρ); for a circle, Kirsch at the edge.
-  const second = state.mode === 'hole' ? kirsch(1, a, a, 90).st : ktEllipse(a, Math.sqrt(a * rho));
-  return { Kt, nominal: state.S, peak: Kt * state.S, gap: Math.abs(second - Kt) / Kt, gross: state.S };
+  return kept.get(key);
 }
+const nets = (s) => holeInStrip(s.P, s.w, s.d, s.thick);
 
-function member(B, rect, state, c, veiled) {
-  if (state.mode === 'bolt') {
-    const S = sceneIn(B, rect, { x0: -2.6, x1: 2.6, y0: -1.6, y1: 1.6 }, 14);
-    const bar = barOf(state);
-    const w = bar.w / IN;
-    poly(S, [[-1.8, -w / 2], [1.8, -w / 2], [1.8, w / 2], [-1.8, w / 2]], { fill: alpha(C.text, 0.1), stroke: C.text, width: 1.5 });
-    circle(S, [0, 0], bar.d / IN / 2, { stroke: C.text, width: 1.5 });
-    arrow(S, [1.8, 0], 0, 24, { color: C.pink });
-    arrow(S, [-1.8, 0], Math.PI, 24, { color: C.pink });
-    if (!veiled) {
-      dot(S, 0, bar.d / IN / 2, { color: C.gold, r: 5 });
-      label(S, `peak ${fig(c.peak / KSI)} ksi`, [0, w / 2], { color: C.gold, dy: -12 });
-      label(S, state.bar ? `${fig(bar.w * 1000)} × ${fig(bar.t * 1000)} mm bar, ${fig(bar.d * 1000)} mm hole` : '2 in × 1/4 in bar, 13/16 in hole', [0, -w / 2], { color: C.dim, dy: 16 });
+const Y = 1.42; // the middle line of the plate
+const TALL = 1.15;
+const HALF = 3.2;
+const GRAPH = [-2.6, -0.58];
+const LINES = 7;
+const N = 28;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const line = (color, width, opacity, answer = true, most = 200) => createLines(stage, { color, width, opacity, answer, most });
+  const tag = (rank, more = {}) => stage.tag('', { cls: 'part', rank, ...more });
+  const [top, tip] = [stage.bead(0.1, M.white, false), stage.bead(0.1, M.white, false)];
+  return {
+    stage, plate: createPlate(stage, { edge: 0 }), hole: createPlate(stage, { most: 72, color: DARK, edge: 0.8, z: 0.05 }), sides: line(M.white, 2, 0.8, false), round: line(M.white, 1.4, 0.7, false),
+    pull: [1, -1].map(() => createStress(stage, { color: M.yellow, answer: false })), flow: line(M.white, 1.6, 0.6, true, 2 * LINES * 2 * N + 8), cut: line(M.white, 1.3, 0.4, false),
+    map: createWindow(stage, { x: { name: 'distance from the middle', unit: 'mm', at: [-HALF, HALF], n: 6 }, y: { name: '', at: GRAPH, n: 4 } }),
+    area: [1, -1].map(() => createArea(stage, { n: 220, color: M.red, opacity: 0.5 })), edge: line(M.white, 2, 0.85, true, 500), far: line(M.yellow, 1.6, 0.8, false), rail: line(M.white, 1.2, 0.3, false),
+    peak: [1, -1].map(() => stage.bead(0.08, M.red)), top, tip, holds: [grip(top, 0.42), grip(tip, 0.42)],
+    tags: { S: tag(9, { given: true, color: CSS.yellow }), peak: stage.tag('', { cls: 'live', rank: 9, answer: true, color: CSS.red }), name: tag(6), far: tag(5, { color: CSS.yellow, given: true }), size: tag(7, { given: true }), hint: stage.tag('', { cls: 'hint', rank: 3 }) },
+    offered: true,
+  };
+}
+const str = (s, x) => (s.us ? `${fig(x / KSI)} ksi` : `${fig(x / 1e6)} MPa`);
+const len = (s, x) => (s.us ? `${fig(x / IN)} in` : `${fig(x / MM)} mm`);
+const pull = (s) => `${fig(s.P / 1e3)} kN`;
+const main = mover('ratio', { from: (s) => s.start, to: (s) => s.ends, watch: 8 });
+const other = mover('d', { from: (s) => 0.1 * s.w, to: (s) => s.ends, watch: 7 });
+const pick = (s) => (narrow(s) ? other : main);
+
+export default defineScene({
+  id: 'crack', exam: 'u3', title: 'Hole and crack', hint: 'Push the top of the hole down to squeeze it into a crack. Drag its end to make it longer.', gapLimit: 1e-6, scenarios,
+  scene: {
+    views: { plate: { label: 'The plate', flat: true, dir: [0, 0, 1], at: [0, -0.1, 0], w: 4, h: 3.45 } },
+    hand: {
+      parts: (h) => [{ grip: h.holds[0], axis: 'y', key: 'b' }, { grip: h.holds[1], axis: 'x', key: 'a' }],
+      down(s, h) { take(s, h); h.from = null; },
+      move(s, h, at, part) {
+        h.from ??= { at, a: s.a, b: s.a / s.ratio, d: s.d };
+        const d = (at - h.from.at) / h.K;
+        if (narrow(s)) { s.d = min(0.5 * s.w, max(0.05 * s.w, h.from.d + 2 * d)); s.d = s.us ? round((s.d / IN) * 32) / 32 * IN : round(s.d / MM) * MM; return; }
+        if (part.key === 'b') s.ratio = min(s.big, max(0.2, s.a / max(1e-9, h.from.b + d)));
+        else { const step = s.us ? 0.05 * IN : MM; s.a = min(5 * step * 8, max(step, round((h.from.a + d) / step) * step)); }
+      },
+      up(s, h) { h.held = false; },
+    },
+  },
+  sliders: [
+    ['ratio', 'How many times longer than high', (s) => [0.2, s.big, 0.1]], ['a', 'Half the length of the hole (mm)', [1, 40, 1]], ['ai', 'Half the length of the crack (in)', [0.05, 2, 0.05]],
+    ['S', 'Stress far from the hole (MPa)', [5, 100, 1], CSS.yellow], ['Si', 'Stress far from the crack (ksi)', [1, 20, 0.5], CSS.yellow],
+    ['d', 'Diameter of the hole (mm)', (s) => [0.05 * s.w * 1e3, 0.5 * s.w * 1e3, 0.5]], ['w', 'Width of the bar (mm)', [20, 100, 1]], ['P', 'Load (kN)', [1, 60, 1], CSS.yellow],
+  ],
+  get: (s, key) => ({ ratio: s.ratio, a: s.a / MM, ai: s.a / IN, S: s.S / 1e6, Si: s.S / KSI, d: s.d / MM, w: s.w / MM, P: s.P / 1e3 })[key],
+  set(s, key, v) {
+    if (key === 'ai') s.a = v * IN; else if (key === 'Si') s.S = v * KSI; else s[key] = v * { ratio: 1, a: MM, S: 1e6, d: MM, w: MM, P: 1e3 }[key];
+    if (key === 'w') s.d = min(s.d, 0.5 * s.w);
+  },
+  hidden: (s, key) => (narrow(s) ? !['d', 'w', 'P'].includes(key) : ['d', 'w', 'P', ...(s.us ? ['a', 'S'] : ['ai', 'Si'])].includes(key)),
+  note: 'The same force runs between any two neighbouring lines. The stress is drawn for metal that has not yielded.',
+  moves: true,
+  pace: (s) => pick(s).pace(s), begin: (s) => pick(s).begin(s), seek: (s) => pick(s).seek(s), replay: (s) => pick(s).replay(s), tick: (dt, s) => pick(s).tick(dt, s),
+  sweep: (s) => (narrow(s) ? { key: 'd', lo: 0.05 * s.w, hi: 0.5 * s.w } : { key: 'ratio', lo: 0.2, hi: s.big }),
+  compute(s) {
+    if (narrow(s)) {
+      const h = nets(s);
+      return { Kt: h.Kt, nominal: h.net, gross: h.gross, peak: h.peak, rho: s.d / 2, a: s.d / 2, b: s.d / 2, ratio: 1 };
     }
-    return;
-  }
-  const a = state.a / IN;
-  const span = Math.max(1.6, 1.6 * a);
-  const S = sceneIn(B, rect, { x0: -span, x1: span, y0: -0.75 * span, y1: 0.75 * span }, 14);
-  poly(S, [[-span, -0.6 * span], [span, -0.6 * span], [span, 0.6 * span], [-span, 0.6 * span]], { fill: alpha(C.text, 0.08), stroke: C.muted });
-  if (state.mode === 'hole') {
-    circle(S, [0, 0], a, { stroke: C.text, width: 1.5 });
-  } else {
-    seg(S, [-a, 0], [a, 0], { color: C.text, width: 2 });
-    const r = state.rho / IN;
-    if (r > 0.01) for (const x of [-a, a]) circle(S, [x, 0], r, { stroke: C.text, width: 1.5 });
-  }
-  // The far-field load, up and down.
-  for (const x of [-0.6 * span, 0, 0.6 * span]) {
-    arrow(S, [x, 0.6 * span], Math.PI / 2, 22, { color: C.pink, width: 2 });
-    arrow(S, [x, -0.6 * span], -Math.PI / 2, 22, { color: C.pink, width: 2 });
-  }
-  if (!veiled) {
-    dot(S, a, 0, { color: C.gold, r: 5 });
-    label(S, `${fig(c.peak / KSI)} ksi`, [a, 0], { color: C.gold, dx: 10, dy: -12, align: 'left' });
-    label(S, `far field ${fig(state.S / KSI)} ksi`, [0, 0.6 * span], { color: C.pink, dy: -28 });
-  }
-}
+    const b = s.a / s.ratio;
+    const Kt = 1 + 2 * s.ratio;
+    return { Kt, nominal: s.S, gross: s.S, peak: Kt * s.S, rho: (b * b) / s.a, a: s.a, b, ratio: s.ratio };
+  },
+  verify(s, c) {
+    const f = fieldOf(s);
+    if (narrow(s)) {
+      const net = f.middle(s.d / s.w / 2) * (1 - s.d / s.w); // the field was found for a gross stress of 1
+      const apart = abs(net / c.Kt - 1);
+      return apart > 0.025 ? apart : abs(c.nominal * (s.w - s.d) * s.thick - s.P) / s.P + abs(c.peak / c.nominal - c.Kt);
+    }
+    return max(abs(f.middle(1) - c.Kt), abs(ktTip(c.a, c.rho) - c.Kt), abs(ktEllipse(c.a, c.b) - c.Kt)) / c.Kt;
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, tags, map } = h;
+    const fresh = h.was !== s.scenarioId;
+    const tells = (k) => !ctx.blind || s.given.includes(k);
+    const thin = narrow(s);
+    // Scene units for each metre. A bar fills the width. In a wide plate the hole keeps about one size.
+    const want = thin ? (2 * HALF * 0.86) / s.w : 1.05 / ladder(s.a);
+    if (fresh || !h.held) h.goal = want;
+    h.K = fresh || !h.K ? h.goal : h.K + (h.goal - h.K) * min(1, 7 * ctx.dt);
+    const K = h.K;
+    const side = thin ? (K * s.w) / 2 : HALF;
+    const [a, b] = [K * c.a, K * c.b];
+    h.plate.draw([[-side, Y - TALL], [side, Y - TALL], [side, Y + TALL], [-side, Y + TALL]]);
+    h.sides.draw(...(thin ? [[[-side, Y - TALL, 0.1], [-side, Y + TALL, 0.1]], [[side, Y - TALL, 0.1], [side, Y + TALL, 0.1]]] : []));
+    h.hole.draw(Array.from({ length: 72 }, (_, i) => { const t = (2 * PI * i) / 72; return [a * cos(t), Y + min(b, TALL) * sin(t)]; }));
+    // The circle that fits the end of the hole. Its radius is what sets the peak.
+    const r = K * c.rho;
+    h.round.draw(...(!thin && s.ratio > 1.6 && r > 0.012 ? [arc(a - r, Y, r, 0, 2 * PI, 36), arc(r - a, Y, r, 0, 2 * PI, 36)].map((l) => l.map(([x, y]) => [x, y, 0.2])) : []));
 
-export default defineLab({
-  id: 'crack',
-  exam: 'u3',
-  title: 'Stop-drilled crack',
-  app: true,
-  hint: 'The peak is Kt times the nominal stress. Kt = 1 + 2√(a/ρ): a sharp crack is huge, a drilled tip is small, a round hole is 3.',
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('crack', s);
-    return s;
-  },
-  applyScenario: apply,
-  sweep: (state) => (state.mode === 'bolt'
-    ? { key: 'P', lo: 1 * KIP, hi: 20 * KIP }
-    : { key: 'S', lo: 2 * KSI, hi: 20 * KSI }),
-  controls() {
-    return `
-      ${slider('ck-s', 'far-field stress (ksi)', 10, 2, 20, 0.5)}
-      ${slider('ck-a', 'crack half-length or hole radius (in)', 1, 0.1, 2, 0.05)}
-      ${slider('ck-r', 'tip radius (in)', 0.049, 0.001, 0.25, 0.001)}
-      ${slider('ck-p', 'bar load (kip)', 5, 1, 20, 0.5)}
-      <p class="tiny">Cited: #40 drill 0.098 in, #30 drill 0.1285 in; 13/16 in standard hole for a 3/4 in bolt (AISC Table J3.3). The skin stress, the crack, the sharp tip radius (0.001 in) and the bar load are assumed.</p>`;
-  },
-  bind(api) {
-    bindSlider('ck-s', (s, v) => { s.S = v * KSI; }, api);
-    bindSlider('ck-a', (s, v) => { s.a = v * IN; if (s.mode === 'hole') s.rho = s.a; }, api);
-    bindSlider('ck-r', (s, v) => { if (s.mode === 'crack') s.rho = v * IN; }, api);
-    bindSlider('ck-p', (s, v) => { s.P = v * KIP; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    set('ck-s', state.S / KSI);
-    set('ck-a', state.a / IN);
-    set('ck-r', state.rho / IN);
-    set('ck-p', state.P / KIP);
-    showField('ck-s', state.mode !== 'bolt');
-    showField('ck-a', state.mode !== 'bolt');
-    showField('ck-r', state.mode === 'crack');
-    showField('ck-p', state.mode === 'bolt');
-  },
-  compute(state) {
-    const r = peakAt(state);
-    return { ...r, a: state.a, rho: state.rho, aIn: state.a / IN, rhoIn: state.rho / IN };
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [D, R] = panes(B, 0.46);
-    member(B, D, state, c, veiled);
-    if (veiled) return;
-    if (state.mode === 'bolt') {
-      const P = chartIn(B, R, { lo: 0.05, hi: 0.6 }, { lo: 2, hi: 3.05 });
-      axes(P, { xLabel: 'hole diameter / bar width', yLabel: 'Kt on the net section' });
-      const pts = [];
-      for (let i = 0; i <= 50; i++) {
-        const r = 0.05 + (0.55 * i) / 50;
-        pts.push([r, ktStrip(r, 1)]);
+    // The pull on the far edges, a yellow block of even height.
+    [1, -1].forEach((k, i) => h.pull[i].normal([-side, Y + k * TALL], [side, Y + k * TALL], [0, k], 0.34, { gap: 0.62 }));
+    stage.say(tags.S, thin ? pull(s) : str(s, s.S));
+    tags.S.position.set(0, Y + TALL + 0.53, 0.4);
+    stage.show(tags.S, tells(thin ? 'P' : 'S'));
+
+    // Lines of force, found once for each shape: x where the force carried since the middle line is the line's own share.
+    const f = fieldOf(s);
+    const unit = thin ? 1 / (K * s.w) : 1 / (K * s.a); // field units for each scene unit
+    const key = [s.kind, unit.toPrecision(7), thin ? (s.d / s.w).toFixed(4) : s.ratio.toFixed(5)].join();
+    if (key !== h.key) {
+      h.key = key;
+      const chains = [];
+      for (let k = 0; k < LINES; k++) {
+        const share = ((k + 0.5) / LINES) * side * unit;
+        const quarter = [];
+        for (let i = 0; i <= N; i++) {
+          const y = TALL * (i / N) ** 1.6;
+          let lo = f.edge(y * unit);
+          let hi = max(side * unit, lo) * 1.6 + 0.4;
+          if (thin) hi = side * unit;
+          for (let j = 0; j < 22; j++) { const m = (lo + hi) / 2; if (f.flow(m, y * unit) < share) lo = m; else hi = m; }
+          quarter.push([(lo + hi) / 2 / unit, y]);
+        }
+        const whole = [...quarter.slice(1).reverse().map(([x, y]) => [x, -y]), ...quarter];
+        for (const m of [1, -1]) chains.push(whole.map(([x, y]) => [m * min(x, HALF + 0.05), Y + y, 0.12]));
       }
-      line(P, pts, { color: C.gold, width: 3 });
-      dot(P, barOf(state).d / barOf(state).w, c.Kt, { color: C.gold, r: 5 });
-      return;
+      h.flow.draw(...chains);
     }
-    // Kt against the tip radius, for this crack length, on a log-like scale of ρ/a.
-    const a = state.a;
-    const P = chartIn(B, R, { lo: -3, hi: 0 }, { lo: 0, hi: Math.max(70, c.Kt * 1.1) });
-    axes(P, { xLabel: 'log₁₀(tip radius / half-length)', yLabel: 'Kt' });
-    const pts = [];
-    for (let i = 0; i <= 60; i++) {
-      const x = -3 + (3 * i) / 60;
-      pts.push([x, ktTip(1, 10 ** x)]);
-    }
-    line(P, pts, { color: C.gold, width: 3 });
-    line(P, [[-3, 3], [0, 3]], { color: C.teal, width: 1.5, dash: [6, 4] });
-    // The two stop-drill sizes, for comparison.
-    for (const r of [DRILL40 / 2, DRILL30 / 2]) {
-      const x = Math.log10(Math.min(r / a, 1));
-      if (x >= -3) dot(P, x, ktTip(a, r), { color: C.teal, r: 4 });
-    }
-    dot(P, Math.max(-3, Math.log10(Math.min(state.rho / a, 1))), c.Kt, { color: C.gold, r: 6 });
+
+    // The stress across the middle line, on the same width.
+    const small = s.us ? IN : MM;
+    const big = s.us ? KSI : 1e6;
+    const look = `${s.us}${ctx.blind}`;
+    if (look !== h.look) map.label({ x: { unit: s.us ? 'in' : 'mm' }, y: { bare: ctx.blind } });
+    h.look = look;
+    const top = c.peak / big;
+    if (!h.held || fresh || top > map.goal.y[1]) map.fit({ y: [0, max(1.12 * ladder(top), 3.4 * (c.gross / big))] }, fresh);
+    const width = HALF / K / small;
+    map.fit({ x: [-width, width] }, true);
+    map.face(ctx);
+    const S = c.gross / big;
+    const sigma = (x) => S * f.middle(x * unit); // x in scene units
+    // More points where it is steep: the step grows from the edge outward.
+    const at = (v) => a + (side - a) * v ** 3;
+    h.area.forEach((o, i) => { const m = i ? -1 : 1; o.draw((v) => { const x = at(v); return [m * x, map.Y(0), min(GRAPH[1] + 0.05, map.Y(sigma(x))), 0.02]; }); });
+    const rim = Array.from({ length: 121 }, (_, i) => { const x = at(i / 120); return [x, min(GRAPH[1] + 0.05, map.Y(sigma(x))), 0.05]; });
+    h.edge.draw([[a, map.Y(0), 0.05], ...rim], [[-a, map.Y(0), 0.05], ...rim.map(([x, y, z]) => [-x, y, z])]);
+    h.far.draw(...Array.from({ length: 26 }, (_, i) => [[-HALF + (i * 2 * HALF) / 26, map.Y(S), 0.06], [-HALF + ((i + 0.55) * 2 * HALF) / 26, map.Y(S), 0.06]]));
+    h.far.o.visible = !ctx.blind;
+    h.rail.draw(...[a, -a].map((x) => [[x, Y, 0.02], [x, GRAPH[0], 0.02]]));
+    h.cut.draw([[-side, Y, 0.08], [-a, Y, 0.08]], [[a, Y, 0.08], [side, Y, 0.08]]);
+    h.peak.forEach((o, i) => o.position.set(i ? -a : a, min(GRAPH[1], map.Y(sigma(a))), 0.2));
+    stage.say(tags.peak, s.us ? `${steady(c.peak / KSI, 50)} ksi` : `${steady(c.peak / 1e6, 50)} MPa`);
+    tags.peak.position.set(a + (a > 1.9 ? -0.75 : 0.85), min(GRAPH[1] - 0.12, map.Y(top) + 0.02), 0.4);
+    stage.say(tags.name, `stress on the middle line (${s.us ? 'ksi' : 'MPa'})`);
+    tags.name.center.set(0, 0.5);
+    tags.name.position.set(-HALF - 0.35, GRAPH[1] + 0.27, 0);
+    stage.say(tags.far, thin ? 'with no hole' : 'far away');
+    tags.far.position.set(-0, map.Y(S) + 0.2, 0.3);
+    stage.show(tags.far, !ctx.blind && 2 * a > 1.1);
+    stage.say(tags.size, thin ? `${len(s, s.d)} in ${len(s, s.w)}` : `${len(s, 2 * s.a)} long`);
+    tags.size.position.set(0, Y - max(0.3, min(b, TALL) + 0.24), 0.4);
+    stage.show(tags.size, tells(thin ? 'd' : 'a') && b < 0.75);
+
+    h.top.position.set(0, Y + min(b, TALL), 0.4);
+    h.tip.position.set(a, Y, 0.4);
+    h.top.visible = h.holds[0].visible = !ctx.blind && !thin;
+    h.tip.visible = h.holds[1].visible = !ctx.blind;
+    stage.say(tags.hint, thin ? 'Pull the white dot out' : 'Push the top dot down');
+    tags.hint.position.set(0, Y - TALL + 0.2, 0.5);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    h.was = s.scenarioId;
+    return [];
   },
-  law: () => [String.raw`K_t = 1 + 2\sqrt{a/\rho}`],
-  liveRows(state, c) {
-    return [
-      kv('Kt', fig(c.Kt)),
-      kv('nominal', `${fig(c.nominal / KSI)} ksi`),
-      kv('peak', `${fig(c.peak / KSI)} ksi`),
-      state.mode === 'bolt' ? kv('gross stress', `${fig(c.gross / KSI)} ksi`) : kv('tip radius', `${fig(c.rhoIn)} in`),
-    ].join('');
+  law: (s) => (s && narrow(s) ? [String.raw`\sigma_{\text{net}}=\frac{P}{(w-d)\,t}`, String.raw`K_t=2+\left(1-\frac dw\right)^3`] : [String.raw`K_t=1+\frac{2a}{b}=1+2\sqrt{\frac a\rho}`]),
+  liveRows: (s, c) => (narrow(s) ? term('with no hole, P/wt', str(s, c.gross)) + term('net, P/(w − d)t', str(s, c.nominal)) : term('far from the hole', str(s, s.S), CSS.yellow) + term('half-length a', len(s, c.a)) + term('radius at the end, ρ', len(s, c.rho))) + term('K<sub>t</sub>', fig(c.Kt)) + total('peak', str(s, c.peak)),
+  coach(s, c) {
+    if (narrow(s)) return { title: 'Two things happen at once', body: `The hole takes ${fig((100 * s.d) / s.w)}% of the width, so the metal left carries ${str(s, c.nominal)} on average. At the edge of the hole it is ${fig(c.Kt)} times that. A wider hole lowers K but raises the average faster.` };
+    if (s.ratio > 12) return { title: 'A sharp end', body: `The far stress is ${str(s, s.S)}. At a tip of radius ${len(s, c.rho)} the elastic answer is ${str(s, c.peak)}. No sheet reaches that: a small spot yields and the crack grows. Drilling a round hole at each end blunts it.` };
+    if (s.ratio < 0.7) return { title: 'Turned along the pull', body: `The lines hardly bend to pass it. K is ${fig(c.Kt)}, close to 1. The same slot turned across the pull has K = ${fig(1 + 2 / s.ratio)}.` };
+    if (abs(s.ratio - 1) < 0.03) return { title: 'A round hole is always 3', body: `The edge carries ${str(s, c.peak)}, three times ${str(s, s.S)}. Drag the end out and make the hole bigger. The peak does not change, and it reaches further into the plate.` };
+    return { title: 'The end sets the peak', body: `The hole is ${fig(s.ratio)} times longer than it is high, so K = 1 + 2 × ${fig(s.ratio)} = ${fig(c.Kt)}. The thin circle shows how round the end is. Its radius is ${len(s, c.rho)}.` };
   },
-  readout(state, c) {
-    return cells([
-      ['Kt', fig(c.Kt)],
-      ['peak', `${fig(c.peak / KSI)} ksi`],
-      ['nominal', `${fig(c.nominal / KSI)} ksi`],
-    ]);
-  },
-  coach: leavesOut(OUT, (state, c) => ({
-    title: state.mode === 'bolt' ? 'A bolt hole in a flat bar' : state.mode === 'hole' ? 'A round hole: always 3' : 'Sharpness sets the peak',
-    body: state.mode === 'bolt'
-      ? String.raw`The hole takes ${fig((100 * barOf(state).d) / barOf(state).w)}% of the width. On the net section the stress is ${fig(c.nominal / KSI)} ksi and Kt is ${fig(c.Kt)}, so the edge of the hole sees ${fig(c.peak / KSI)} ksi.`
-      : state.mode === 'hole'
-        ? String.raw`A round hole of any size in a wide plate triples the stress at its edge: ${fig(c.peak / KSI)} ksi from ${fig(state.S / KSI)} ksi. Size only sets how far the raised stress reaches.`
-        : String.raw`A crack ${fig((2 * state.a) / IN)} in long with a tip radius of ${fig(c.rhoIn)} in has Kt = ${fig(c.Kt)}: the tip sees ${fig(c.peak / KSI)} ksi. A #40 drill at each tip makes the radius 0.049 in and Kt ${fig(ktTip(state.a, DRILL40 / 2))}.`,
-  })),
 });

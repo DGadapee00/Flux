@@ -168,76 +168,41 @@ export const SETUPS = {
   },
   u3: {
     s1: [
-      {
-        tag: 'a uniform bar at 20 kN',
-        lab: 'axial',
-        scenario: 'uniform',
-        read: (c) => ({ delta: [c.delta * 1e3, 0.7] }),
-      },
+      { tag: 'one force all along', lab: 'axial', scenario: 'uniform', read: (c) => ({ delta: [c.delta * 1e3, 0.7], stress: [c.s1 / 1e6, 100] }) },
     ],
     s2: [
-      {
-        tag: 'the stepped bar',
-        lab: 'axial',
-        scenario: 'step',
-        read: (c) => ({ delta: [c.delta * 1e3, 0.613], Nmax: [c.Nmax / 1e3, 32] }),
-      },
-      {
-        tag: 'the tapered bar',
-        lab: 'axial',
-        scenario: 'taper',
-        read: (c) => ({ delta: [c.delta * 1e3, 0.1432] }),
-      },
+      { tag: 'the stepped bar', lab: 'axial', scenario: 'step', read: (c) => ({ delta: [c.delta * 1e3, 0.613], first: [c.first * 1e3, 0.213], N1: [c.N1 / 1e3, 32] }) },
+      { tag: 'pushed back at the step', lab: 'axial', scenario: 'back', read: (c) => ({ delta: [c.delta * 1e3, 0.2], first: [c.first * 1e3, -0.2], still: [c.still, 0.7] }) },
+      { tag: 'steel, then aluminium', lab: 'axial', scenario: 'metals', read: (c) => ({ delta: [c.delta * 1e3, 0.771], second: [c.second * 1e3, 0.571], stress: [c.s2 / 1e6, 80] }) },
+      { tag: 'the tapered bar', lab: 'axial', scenario: 'taper', read: (c) => ({ delta: [c.delta * 1e3, 0.143], most: [c.most / 1e6, 95.5] }) },
+    ],
+    s3: [
+      { tag: 'two rope legs', lab: 'bridle', scenario: 'two', read: (c) => ({ N: [c.side / N_PER_LBF, 1155], grow: [c.grow / M_PER_IN, 0.0445], drop: [c.drop / M_PER_IN, 0.0513] }) },
+      { tag: 'the legs spread to 60°', lab: 'bridle', scenario: 'flat', read: (c) => ({ N: [c.side / N_PER_LBF, 2000], grow: [c.grow / M_PER_IN, 0.133], drop: [c.drop / M_PER_IN, 0.267] }) },
+      { tag: 'a wall bracket', lab: 'bridle', scenario: 'bracket', read: (c) => ({ N1: [c.side / 1e3, 50], N2: [c.other / 1e3, -40], across: [c.u * 1e3, -1], drop: [c.drop * 1e3, 3.94] }) },
     ],
     s4: [
-      {
-        tag: 'the load near the left wall',
-        lab: 'indeterminate',
-        scenario: 'left',
-        read: (c) => ({ left: [c.left / 1e3, 16], right: [c.right / 1e3, 4] }),
-      },
-      {
-        tag: 'the load at midspan',
-        lab: 'indeterminate',
-        scenario: 'mid',
-        read: (c) => ({ left: [c.left / 1e3, 10], right: [c.right / 1e3, 10] }),
-      },
+      { tag: 'the load near the left wall', lab: 'indeterminate', scenario: 'left', read: (c) => ({ left: [c.left / 1e3, 16], right: [c.right / 1e3, 4], u: [c.u * 1e3, 0.08] }) },
+      { tag: 'the load at midspan', lab: 'indeterminate', scenario: 'mid', read: (c) => ({ left: [c.left / 1e3, 10], u: [c.u * 1e3, 0.125] }) },
+    ],
+    s5: [
+      { tag: 'a third rope leg', lab: 'bridle', scenario: 'three', read: (c) => ({ mid: [c.middle / N_PER_LBF, 870], side: [c.side / N_PER_LBF, 652], drop: [c.drop / M_PER_IN, 0.029] }) },
+      { tag: 'three steel hangers', lab: 'bridle', scenario: 'hangers', read: (c) => ({ mid: [c.middle / 1e3, 26.1], side: [c.side / 1e3, 19.6], drop: [c.drop * 1e3, 0.522] }) },
+      { tag: 'the hangers spread to 60°', lab: 'bridle', scenario: 'hangers', setup(s) { s.theta = 60; }, read: (c) => ({ mid: [c.middle / 1e3, 48], side: [c.side / 1e3, 12], stress: [c.stressMid / 1e6, 160] }) },
     ],
     s6: [
-      {
-        tag: 'a held rail at +30 °C',
-        lab: 'rail',
-        scenario: 'summer',
-        read: (c) => ({ stress: [c.stress / 1e6, -70.2], free: [c.free * 1e3, 7.02] }),
-      },
-      {
-        tag: 'the same rail in ksi',
-        lab: 'rail',
-        scenario: 'summer',
-        setup(s) {
-          s.gap = 0;
-          s.L = 20;
-          s.dT = 50 / 1.8;
-        },
-        read: (c) => ({ stress: [c.stress / (1000 * PA_PER_PSI), -9.43] }),
-      },
+      { tag: 'a held rail, 30 °C hotter', lab: 'indeterminate', scenario: 'summer', read: (c) => ({ stress: [c.stress / 1e6, -70.2], free: [c.free * 1e3, 7.02] }) },
+      { tag: 'the same rail in °F', lab: 'indeterminate', scenario: 'summer', setup(s) { s.dT = 50 / 1.8; s.us = true; }, read: (c) => ({ stress: [c.stress / (1e3 * PA_PER_PSI), -9.43] }) },
     ],
     s7: [
-      {
-        tag: 'the gap still open',
-        lab: 'rail',
-        scenario: 'joint',
-        read: (c) => ({ stress: [c.stress / 1e6, 0], free: [c.free * 1e3, 4.68] }),
-      },
-      {
-        tag: 'past the closing temperature',
-        lab: 'rail',
-        scenario: 'joint',
-        setup(s) {
-          s.dT = 40;
-        },
-        read: (c) => ({ stress: [c.stress / 1e6, -33.6], closeAt: [c.closeAt, 25.6] }),
-      },
+      { tag: 'the gap still open', lab: 'indeterminate', scenario: 'joint', setup(s) { s.dT = 20; }, read: (c) => ({ stress: [c.stress / 1e6, 0], free: [c.free * 1e3, 4.68] }) },
+      { tag: 'past the closing point', lab: 'indeterminate', scenario: 'joint', read: (c) => ({ stress: [c.stress / 1e6, -33.6], closeAt: [c.closeAt, 25.6] }) },
+    ],
+    s8: [
+      { tag: 'two round holes', lab: 'crack', scenario: 'hole', read: (c) => ({ Kt: [c.Kt, 3], peak: [c.peak / 1e6, 120] }) },
+      { tag: 'one slot, two ways round', lab: 'crack', scenario: 'slot', read: (c) => ({ Kt: [c.Kt, 11], peak: [c.peak / 1e6, 440] }) },
+      { tag: 'drilling the ends of a crack', lab: 'crack', scenario: 'drill40', read: (c) => ({ Kt: [c.Kt, 10.0], peak: [c.peak / (1e3 * PA_PER_PSI), 100] }) },
+      { tag: 'a hole in a narrow bar', lab: 'crack', scenario: 'strip', read: (c) => ({ Kt: [c.Kt, 2.51], net: [c.nominal / 1e6, 62.5], peak: [c.peak / 1e6, 157] }) },
     ],
   },
   u4: {
@@ -929,11 +894,6 @@ export const SETUPS = {
 const LBF = N_PER_LBF;
 const KSI = 1000 * PA_PER_PSI;
 const DEVICE_SETUPS = {
-  u3: {
-    s3: [{ tag: 'a two-leg rope bridle', lab: 'bridle', scenario: 'two', read: (c) => ({ T: [c.side / LBF, 1155], drop: [c.drop / M_PER_IN, 0.0513] }) }],
-    s5: [{ tag: 'a third leg on the bridle', lab: 'bridle', scenario: 'three', read: (c) => ({ mid: [c.middle / LBF, 870], side: [c.side / LBF, 652], drop: [c.drop / M_PER_IN, 0.029] }) }],
-    s8: [{ tag: 'stop-drilling a crack', lab: 'crack', scenario: 'drill40', read: (c) => ({ Kt: [c.Kt, 10.0], peak: [c.peak / KSI, 100] }) }],
-  },
   u4: {
     s6: [{ tag: 'a rosette glued 20° off', lab: 'gauges', scenario: 'tilted', read: (c) => ({ a: [c.ra * 1e6, 176], hoop: [c.hoop / 1000, 18.5] }) }],
     s7: [{ tag: 'torque gauges on a motor shaft', lab: 'gauges', scenario: 'shaft', read: (c) => ({ T: [c.T, 180], tau: [c.txy, 644], c: [c.rc * 1e6, 28.9] }) }],

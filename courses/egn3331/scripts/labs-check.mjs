@@ -11,9 +11,6 @@ import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
 const LIMIT = {
-  axial: 1e-8,
-  indeterminate: 1e-12,
-  rail: 1e-9,
   strain3: 1e-9,
   vessel: 1e-12,
   tank: 1e-12,
@@ -36,8 +33,6 @@ const LIMIT = {
   drop: 1e-6,
   buckling: 1e-3,
   column: 1e-9,
-  bridle: 1e-9,
-  crack: 1e-9,
   gauges: 1e-9,
   fracture: 1e-9,
   flitch: 1e-9,

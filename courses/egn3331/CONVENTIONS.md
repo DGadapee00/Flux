@@ -10,7 +10,7 @@
 - **Figures.** Three significant figures, four when the leading digit is 1, as in Dynamics.
   Grading accepts 2%.
 - **Signs.** Tension is positive. On an inclined plane, θ is the angle between the bar's axis and
-  the plane's normal. Internal loads: N positive in tension, V positive when it acts downward on
+  the plane's normal. A bar at a hanging joint is measured from the vertical. Internal loads: N positive in tension, V positive when it acts downward on
   the left piece's face, M positive when the beam sags.
 - **Colours.** A load is yellow, tension red, compression blue, shear green, and what you hold to
   change the picture white. A stress takes the colour of its sign. Stretch that
@@ -19,7 +19,7 @@
 - **Second methods.** Every answer has one: the stress transformation against the inclined-plane
   formulas, the method of joints against the method of sections, a pin's segments against
   V = P/n, bisection on an allowable, and English problems worked in English units.
-- **Rebuilt labs** (Units 1 and 2 so far) are scenes: `src/scene/lab.js` holds what they share, `src/scene/solid.js`
+- **Rebuilt labs** (Units 1 to 3 so far) are scenes: `src/scene/lab.js` holds what they share, `src/scene/solid.js`
   the plates, stresses and loads, and `packages/shells/scene/` the stage. The answer is the picture. You act
   on the part itself, it moves when it opens, and what is under it lines up with it. `compute` is pure
   and `verify` is the second method. In practice nothing on the picture may give an answer away:

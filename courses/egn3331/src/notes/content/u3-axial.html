@@ -8,21 +8,21 @@
 <header class="top">
   <p class="eyebrow">EGN 3331 · Mechanics of Materials · <span data-unit="u3">Unit 3</span> · Ch 4</p>
   <h1>Axial load</h1>
-  <p class="lede">A bar pulled along its axis gets longer by the sum of \(NL/AE\). When both ends are held, statics is one equation short, and a temperature change produces stress even though the length does not change.</p>
+  <p class="lede"><span data-unit="u2">Unit 2</span> gave the stretch of one plain bar. These notes add those stretches up. The sum says how far the end of a bar moves, and where a joint goes. It also gives the missing equation when a bar is held at both ends.</p>
   <div class="legend">
-    <span><i class="swatch" style="background: var(--teal)"></i>Displacement, and the right-wall reaction</span>
-    <span><i class="swatch" style="background: var(--gold)"></i>The step, and the left-wall reaction</span>
-    <span><i class="swatch" style="background: var(--yellow)"></i>The point you are on</span>
-    <span><i class="swatch" style="background: var(--pink)"></i>The axial load</span>
+    <span><i class="swatch" style="background: var(--yellow)"></i>A load, and what a wall does to the bar</span>
+    <span><i class="swatch" style="background: var(--red)"></i>A pull</span>
+    <span><i class="swatch" style="background: var(--blue)"></i>A push</span>
+    <span><i class="swatch" style="background: var(--text)"></i>How far something moves</span>
   </div>
   <nav class="toc">
-    <a href="#s1"><span>01</span>Elongation of a uniform bar</a>
+    <a href="#s1"><span>01</span>Adding up the slices</a>
     <a href="#s2"><span>02</span>Steps and tapers</a>
-    <a href="#s3"><span>03</span>How a truss joint moves</a>
+    <a href="#s3"><span>03</span>How a joint moves</a>
     <a href="#s4"><span>04</span>A bar between two walls</a>
     <a href="#s5"><span>05</span>Three bars and one joint</a>
-    <a href="#s6"><span>06</span>Thermal stress</a>
-    <a href="#s7"><span>07</span>A joint that must close</a>
+    <a href="#s6"><span>06</span>Heat in a held bar</a>
+    <a href="#s7"><span>07</span>A gap that must close</a>
     <a href="#s8"><span>08</span>Stress at a hole</a>
     <a href="#s9"><span>09</span>Formula sheet</a>
   </nav>
@@ -30,406 +30,489 @@
 <main>
 
 <div class="part">
-<h3>Part 1 · How far the end moves <span class="sub">| uniform | step | taper | truss joint</span></h3>
+<h3>Part 1 · How far it moves <span class="sub">| slices | steps and tapers | a joint</span></h3>
 
 <section class="topic" id="s1">
-<h2><span class="n">01</span>Elongation of a uniform bar</h2>
-<p>On a uniform bar the internal force \(N\) is the same at every cross-section, and so is the area. The strain is \(N/AE\). Multiply by the length and the end has moved:</p>
+<h2><span class="n">01</span>Adding up the slices</h2>
+<p>Cut a bar into thin slices. Each slice stretches by its own strain times its own length. A slice also rides on every slice between it and the wall. So the slice at \(x\) moves by all the stretch behind it.</p>
+<div class="box why"><span class="tag">From one slice to the whole bar</span>
+<p><span data-unit="u2">Unit 2</span> gave the strain of a slice: the stress over the modulus. The stress is the internal force \(N\) over the area. A slice \(dx\) long therefore stretches by</p>
+\[
+d\delta = \frac{N}{AE}\,dx
+\]
+<p>Add the slices from the wall to the end:</p>
+\[
+\delta = \int_0^L \frac{N}{AE}\,dx
+\]
+<p>Where the force, the area and the metal stay the same, the sum is one product:</p>
 \[
 \delta = \frac{NL}{AE}
 \]
-<p>Roylance §1.1 introduces this as the elastic elongation. Double the force or the length and the elongation doubles. Double the area or the modulus and it halves. The stress \(N/A\) does not contain \(L\) or \(E\).</p>
-<div class="box why"><span class="tag">Where the sum comes from</span>
-<p>Slice the bar into short pieces of length \(dx\). Each piece sees the internal force at that station and stretches by \(N\,dx/AE\). Add the pieces:</p>
-\[
-\delta = \int_0^L \frac{N(x)}{A(x)\,E}\,dx
-\]
-<p>When \(N\), \(A\) and \(E\) are constant the integral is the fraction above. When they jump, split the integral at the jump and add the pieces. That is the whole of this unit's deformation work.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a uniform bar at 20 kN</span>
-<p>The Axial bar lab's uniform case is a steel bar with \(E = 200\) GPa, area 200 mm² and a tension of 20 kN. The first segment is 0.8 m and the second is 0.6 m, with the same area and no load at the join, so the bar is 1.4 m of one cross-section. The stress is 100 MPa. With \(P\) in kN, \(L\) in m, \(A\) in mm² and \(E\) in GPa, \(PL/(AE)\) equals 0.000700 m, which is</p>
+<p>\(N\) is the internal force, not the load. To find it, cut the bar at the slice and balance the part past the cut. Tension is positive, so a piece in compression has a negative \(\delta\). Roylance §1.1 is the matching reading.</p>
+<div class="box ex"><span class="tag">Worked example · one force all along</span>
+<p>A steel bar 1.4 m long has an area of 200 mm². A load of 20 kN pulls its end. Cut it anywhere: the part past the cut carries the 20 kN load, so \(N = 20\) kN at every slice. With \(E = 200\) GPa, or 200,000 N/mm²,</p>
 \[
-\delta = 0.700\ \mathrm{mm}
+\delta = \frac{\textcolor{#fc6255}{(20000)}(1400)}{(200)(200000)} = 0.700\ \mathrm{mm}
 \]
-<p>The lab's end dot sits on that displacement.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · one truss member</span>
-<p>The same fraction is the change of length of a truss member, once the method of joints has given the force. A member carrying 30 kN in tension, 2 m long, with area 200 mm² and \(E = 200\) GPa, lengthens by \(PL/AE\):</p>
-\[
-\delta = 1.50\ \mathrm{mm}
-\]
-<p>A joint moves by whatever displacement makes every member's \(NL/AE\) fit together. <span data-unit="u1">Unit 1</span> found the forces. This unit supplies the change of length. Section 3 fits the joints together. This unit's lab draws one bar, which is the member.</p>
+<p>The stress is \(20000/200 = 100\) MPa. That is below the 250 MPa yield of mild steel, so the bar springs back.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Feet, inches, millimetres and metres do not mix inside \(NL/AE\). Leaving a length in millimetres while \(A\) is in square metres multiplies the elongation by 1000. Reporting the stress, in MPa, as if it were the elongation forgets the factor \(L/E\).</p>
+<p>Keep one set of units inside \(NL/AE\). Newtons, millimetres and N/mm² give millimetres. A length left in metres makes the answer a thousand times too small.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The bar is straight, the load is along the axis, and the material is still on the elastic line. A load off the axis adds bending. Past yield the modulus in this fraction is no longer \(E\). A truss joint is taken as a pin, so a member carries force and no moment.</p>
+<p>The load acts along the middle of the bar, and the metal is below yield. A load off the middle also bends the bar. Close to where a load is applied the stress is uneven, but it evens out within about one width.</p>
 </div>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">02</span>Steps and tapers</h2>
-<p>A step in the load, or in the area, is a corner in the integral. Cut the bar there. On each side \(N\) and \(A\) are constant, so each side contributes its own \(NL/AE\). The end displacement is the sum. The internal-force diagram, not the external load alone, is what enters \(N\).</p>
-<div class="box why"><span class="tag">A taper is not the average area</span>
-<p>A circular bar whose diameter runs linearly from \(d_0\) to \(d_1\) has a constant force and a changing area. Put \(A = \pi d(x)^{2}/4\) into the integral. The result is</p>
+<p>A load part of the way along, a change of area, or a change of metal splits the bar into pieces. Inside each piece nothing changes, so each gives one \(NL/AE\). The end moves by their sum:</p>
 \[
-\delta = \frac{4PL}{\pi E d_0 d_1}
+\delta = \sum \frac{NL}{AE}
 \]
-<p>The product \(d_0 d_1\) is not the square of the average diameter, and it is not the average of the two end areas. Those two shortcuts both miss, because \(1/d^{2}\) is not a straight line.</p>
-</div>
+<p>A load pulls only on the metal between itself and the wall. The metal past it never feels it.</p>
 <div class="box ex"><span class="tag">Worked example · the stepped bar</span>
-<p>The lab's stepped bar has \(E = 200\) GPa. The first segment is 0.4 m long and 300 mm². The second is 0.6 m long and 150 mm². A tension of 12 kN pulls at the step and 20 kN pulls the free end. The first segment carries both loads, so \(N_1 = 32\) kN and \(\delta_1 = 0.213\) mm. The second segment carries only the end load, so \(N_2 = 20\) kN and \(\delta_2 = 0.400\) mm. The free end moves</p>
+<p>A steel bar is fixed at the left. Its first piece is 0.4 m long with 300 mm². Its second is 0.6 m long with 150 mm². One load of 12 kN pulls at the step and another of 20 kN pulls at the end.</p>
+<p>Cut the first piece. Both loads act past the cut, so \(N_1 = 12 + 20 = 32\) kN. Cut the second. Only the end load is past it, so \(N_2 = 20\) kN.</p>
 \[
-\delta = 0.613\ \mathrm{mm}
+\begin{aligned}
+\delta_1 &= \frac{\textcolor{#fc6255}{(32000)}(400)}{(300)(200000)} = 0.213\ \mathrm{mm}\\[2pt]
+\delta_2 &= \frac{\textcolor{#fc6255}{(20000)}(600)}{(150)(200000)} = 0.400\ \mathrm{mm}
+\end{aligned}
 \]
-<p>The largest internal force is 32 kN. The gold line on the lab chart is the step, and the slope of the displacement changes there.</p>
+<p>The end moves \(0.213 + 0.400 = 0.613\) mm. The step moves only 0.213 mm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · pushed back at the step</span>
+<p>Keep the bar and the 20 kN at its end. Now push at the step with 50 kN, toward the wall. Past a cut in the first piece the two loads point opposite ways: \(N_1 = 20 - 50 = -30\) kN.</p>
+\[
+\begin{aligned}
+\delta_1 &= \frac{\textcolor{#58c4dd}{(-30000)}(400)}{(300)(200000)} = -0.200\ \mathrm{mm}\\[2pt]
+\delta_2 &= +0.400\ \mathrm{mm}
+\end{aligned}
+\]
+<p>The step moves 0.200 mm toward the wall and the end moves 0.200 mm away from it. Somewhere between them a slice has not moved. The second piece needs half its length to win back 0.200 mm, so that slice is 0.3 m past the step.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · steel, then aluminium</span>
+<p>Two bars of 250 mm² are joined end to end, each 0.5 m long. The one at the wall is steel and the other is aluminium, with \(E = 70\) GPa. A load of 20 kN pulls the end. Both carry 20 kN, so both are at 80 MPa.</p>
+\[
+\begin{aligned}
+\delta_{\text{steel}} &= \frac{(80)(500)}{200000} = 0.200\ \mathrm{mm}\\[2pt]
+\delta_{\text{alum}} &= \frac{(80)(500)}{70000} = 0.571\ \mathrm{mm}
+\end{aligned}
+\]
+<p>The end moves 0.771 mm. The aluminium gives almost three quarters of it.</p>
+</div>
+<div class="box why"><span class="tag">A taper</span>
+<p>In a tapered bar the area changes at every slice, so the integral has to be done. Take a round bar whose diameter runs in a straight line from \(d_0\) at the wall to \(d_1\) at the end:</p>
+\[
+d = d_0 + (d_1 - d_0)\frac{x}{L}
+\]
+<p>The area is \(\pi d^2/4\), and \(dx = L\,dd/(d_1 - d_0)\). So</p>
+\[
+\begin{aligned}
+\delta &= \frac{4\textcolor{#f4d345}{P}}{\pi E}\int_0^L\frac{dx}{d^{2}}\\[2pt]
+&= \frac{4\textcolor{#f4d345}{P}}{\pi E}\cdot\frac{L}{d_1-d_0}\left(\frac{1}{d_0}-\frac{1}{d_1}\right)\\[2pt]
+&= \frac{4\textcolor{#f4d345}{P}L}{\pi E\,d_0d_1}
+\end{aligned}
+\]
+<p>Swap \(d_0\) and \(d_1\) and nothing changes. The bar stretches as much with its thin end at the wall.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the tapered bar</span>
-<p>The lab's taper runs from 40 mm diameter to 20 mm over 0.6 m, with a tension of 30 kN and \(E = 200\) GPa. The closed form gives</p>
+<p>A round steel bar 0.6 m long tapers from 40 mm to 20 mm. A load of 30 kN pulls the thin end.</p>
 \[
-\delta = 0.1432\ \mathrm{mm}
+\delta = \frac{4(30000)(600)}{\pi(200000)(40)(20)} = 0.143\ \mathrm{mm}
 \]
-<p>An average of the two end areas gives a different number, and so does a constant bar at the 30 mm mean diameter. The lab checks the closed form against a numerical integral of \(P/(AE)\).</p>
+<p>A plain bar at the middle diameter, 30 mm, would give 0.127 mm. That is too small, because the thin end stretches more than the thick end saves. The largest stress is at the thin end: \(30000/314 = 95.5\) MPa.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The step load does not run through the whole bar. It joins \(N\) only on the side between the step and the support. Using the end load on both segments drops \(Q\). Using the smaller area for the whole length, or averaging the two end areas of a taper, answers a different bar.</p>
+<p>Do not put the end load on every piece and forget the load at the step. Do not average the two end areas of a taper either. The stretch follows \(1/A\), and the average of \(1/A\) is not one over the average of \(A\).</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>A real step has a fillet. The stress at the fillet is higher than \(N/A\), which is the stress-concentration problem and not this integral. The taper formula assumes the diameter changes in a straight line and the force stays on the axis. A shoulder that is abrupt is a step, not a taper.</p>
+<p>A real step has a rounded corner, and the stress there is higher than \(N/A\). Section 8 deals with that. The effect on the stretch is small. The taper formula is good for a gentle taper, where the stress is close to even across each slice.</p>
 </div>
 </section>
 
 <section class="topic" id="s3">
-<h2><span class="n">03</span>How a truss joint moves</h2>
-<p>A truss joint hangs on two bars. Statics gives each bar its force, and \(NL/AE\) gives each bar its change of length. The joint has to land where both bars, changed, still reach it. That condition fixes how far it moves.</p>
-<div class="box why"><span class="tag">One projection per bar</span>
-<p>Let the joint move by \(u\) across and \(v\) up. Bar \(i\) points from its fixed pin to the joint along the unit vector \(\mathbf{e}_i = (\cos\theta_i, \sin\theta_i)\). For a small move, the bar's change of length is the part of the move along the bar:</p>
+<h2><span class="n">03</span>How a joint moves</h2>
+<p>Hang a load from a pin held by two bars. Statics gives each bar its force, and \(NL/AE\) gives each bar its change of length. The pin then sits at the one place where both bars, with their new lengths, still meet.</p>
+<div class="box why"><span class="tag">The stretch is the part of the move along the bar</span>
+<p>Let the joint move by a small amount. Split that move into a part along the bar and a part across it. The part along the bar changes its length. The part across it only swings the bar. So for a bar that leans \(\theta\) from the vertical, under a joint that drops by \(v\),</p>
 \[
-\delta_i = u\cos\theta_i + v\sin\theta_i
+\delta = v\cos\theta \qquad\text{and}\qquad v = \frac{\delta}{\cos\theta}
 \]
-<p>The part of the move across the bar only swings it about its pin. To first order that does not change its length. Two bars give two equations, and \(u\) and \(v\) follow. A bar in compression has a negative \(\delta\).</p>
+<p>The joint moves further than the bar stretches. In the lab, the thick white line is the stretch and the dashed line is the swing.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a 3-4-5 bracket</span>
-<p>A level bar 2 m long and a slanted bar from a pin 1.5 m up the wall meet at a joint 2 m out. The slanted bar is 2.5 m long. Both are steel, 400 mm², and the joint carries 30 kN down. Vertical equilibrium at the joint gives the slanted bar \(30/0.6\), so 50 kN in tension. Horizontal equilibrium gives the level bar \(50\times 0.8\), so 40 kN in compression. Their changes of length are</p>
+<div class="box ex"><span class="tag">Worked example · two rope legs</span>
+<p>A load of 2000 lb hangs from a beam on two legs of 1/2 in wire rope. Each leans 30° from the vertical, and the joint is 4 ft below the beam. The Caltrans Falsework Manual gives the rope 0.118 in² of metal and \(E = 12.2\times10^{6}\) psi. Up and down, the two legs hold the load:</p>
 \[
-\delta_h = -1.00\ \mathrm{mm}
+\textcolor{#fc6255}{N} = \frac{\textcolor{#f4d345}{P}}{2\cos\theta} = \frac{2000}{2\cos 30^\circ} = 1155\ \mathrm{lb}
 \]
+<p>Each leg is \(48/\cos 30^\circ = 55.4\) in long. It stretches by</p>
 \[
-\delta_s = +1.56\ \mathrm{mm}
+\delta = \frac{(1155)(55.4)}{(0.118)(12.2\times10^{6})} = 0.0445\ \mathrm{in}
 \]
-<p>The level bar lies along \(x\), so \(u = -1.00\) mm: the joint moves toward the wall. The slanted bar points along \((0.8, -0.6)\) from its pin, so \(0.8u - 0.6v = 1.5625\) mm. Then \(-0.6v = 2.3625\) mm, and the joint drops</p>
-\[
-v = -3.94\ \mathrm{mm}
-\]
-<p>The drop is larger than either bar's change of length. A slanted bar swings, so a small stretch along it becomes a larger move across it.</p>
+<p>The joint drops \(0.0445/\cos 30^\circ = 0.0513\) in.</p>
 </div>
-<div class="box why"><span class="tag">The energy check</span>
-<p>The load rises from zero, so it does work \(\tfrac12 P|v|\). The bars store \(N^{2}L/2AE\) each. The two must match:</p>
+<div class="box ex"><span class="tag">Worked example · the legs spread to 60°</span>
+<p>Keep the load and the height. Now \(\cos 60^\circ = 0.5\), so each leg pulls \(2000/(2\times 0.5) = 2000\) lb. That is the whole load, in both legs. Each leg is 96 in long and stretches 0.133 in. The joint drops \(0.133/0.5 = 0.267\) in, five times as far as before.</p>
+</div>
+<div class="box why"><span class="tag">A joint that also moves sideways</span>
+<p>Two different bars give two equations. Let the joint move \(u\) to the right and \(v\) up. A bar that points from its fixed pin to the joint along \((\cos\beta, \sin\beta)\) changes length by</p>
 \[
-\tfrac12 (30\ \mathrm{kN})(3.94\ \mathrm{mm}) = 59.1\ \mathrm{J}
+\delta = u\cos\beta + v\sin\beta
 \]
-<p>The level bar stores 20.0 J and the slanted bar 39.1 J, which add to 59.1 J. <span data-unit="u10">Unit 11</span> turns this balance into a method that finds a displacement without drawing the joint at all.</p>
+<p>Write it once for each bar and solve for \(u\) and \(v\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a wall bracket</span>
+<p>A level bar 2 m long and a slanted bar from a pin 1.5 m higher on the wall meet at a joint. The slanted bar is 2.5 m long. Both are steel with 400 mm², and 30 kN hangs from the joint. The slanted bar rises 1.5 in 2.5, so its upright part is 0.6 of its pull. Its level part is 0.8.</p>
+\[
+\begin{aligned}
+\textcolor{#fc6255}{N_1} &= \frac{30}{0.6} = 50\ \mathrm{kN}\\[2pt]
+\textcolor{#58c4dd}{N_2} &= -(0.8)(50) = -40\ \mathrm{kN}
+\end{aligned}
+\]
+<p>The slanted bar is pulled and the level bar is pressed. Their changes of length are</p>
+\[
+\begin{aligned}
+\delta_1 &= \frac{(50000)(2500)}{(400)(200000)} = +1.56\ \mathrm{mm}\\[2pt]
+\delta_2 &= \frac{(-40000)(2000)}{(400)(200000)} = -1.00\ \mathrm{mm}
+\end{aligned}
+\]
+<p>The level bar points straight along \(u\), so \(u = -1.00\) mm. The slanted bar points from its pin along \((0.8, -0.6)\):</p>
+\[
+\begin{aligned}
+0.8(-1.00) - 0.6v &= 1.56\\[2pt]
+v &= -3.94\ \mathrm{mm}
+\end{aligned}
+\]
+<p>The joint drops 3.94 mm and moves 1.00 mm toward the wall.</p>
+</div>
+<div class="box why"><span class="tag">A check with energy</span>
+<p>The load grows from zero, so its work is half the load times the drop: \(\tfrac12(30)(3.94) = 59.1\) J. Each bar stores \(N^2L/2AE\), which is 39.1 J in the slanted bar and 20.0 J in the level one. They add to 59.1 J. <span data-unit="u10">Unit 11</span> builds a method on this.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The drop is not the slanted bar's stretch. Dividing that stretch by \(\sin\theta\) alone gives 2.60 mm, which leaves out the level bar's shortening. A bar in compression shortens, so its \(\delta\) carries a minus sign into the equations. Mixing that sign up moves the joint the wrong way.</p>
+<p>The drop is not the stretch of the slanted bar. On the bracket, dividing that stretch by 0.6 gives 2.60 mm, and that is still short, because the level bar changed length too.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The moves are small next to the bars, so statics uses the undeformed shape and each bar's length change is one projection. The pins turn without friction. A slender bar in compression could buckle first, which is <span data-unit="u11">Unit 10</span>.</p>
+<p>The moves are tiny next to the bars, so statics uses the shape before loading. The pins turn freely. A long thin bar that is pressed could bow out sideways first. That is <span data-unit="u11">Unit 10</span>.</p>
 </div>
-<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec9/">2.001 lecture 9</a> finds truss joint displacements the same way, bar by bar. Roylance §2.1 writes the same solve as a stiffness matrix.</p>
-<div class="box ex"><span class="tag">Worked example · a two-leg rope bridle</span>
-<p>A hoist hangs 2,000 lb from a beam on two legs of 1/2 in wire rope. Each leg leans 60° from the beam, and the hook sits 4 ft below it. The rope's metallic area is 0.118 in², and \(E = 12.2\times10^{6}\) psi. By symmetry each leg holds half the load vertically:</p>
-\[
-T = \frac{P}{2\sin 60^\circ} = 1155\ \mathrm{lb}
-\]
-<p>Each leg is \(4/\sin 60^\circ = 4.62\) ft long, so it stretches \(TL/AE = 0.0445\) in. The hook moves straight down, and a leg's stretch is the part of that drop along it, \(\delta = v\sin 60^\circ\). The hook drops</p>
-\[
-v = \frac{0.0445}{\sin 60^\circ} = 0.0513\ \mathrm{in}
-\]
-<p>Each leg works at a quarter of the rope's 4,600 lb rated load.</p>
-</div>
+<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec9/">2.001 lecture 9</a> finds the movement of truss joints the same way, bar by bar. Roylance §2.1 writes it with matrices.</p>
 </section>
 </div>
 
 <div class="part">
-<h3>Part 2 · Held ends <span class="sub">| two walls | three bars | temperature | gap</span></h3>
+<h3>Part 2 · Held at both ends <span class="sub">| two walls | three bars | heat | a gap</span></h3>
 
 <section class="topic" id="s4">
 <h2><span class="n">04</span>A bar between two walls</h2>
-<p>Fix both ends of a bar and apply a load somewhere in the span. Equilibrium says the two wall reactions add to the load. That is one equation and two unknowns. The bar is statically indeterminate. The extra fact is kinematic: the walls do not move, so the shortening of one segment equals the lengthening of the other.</p>
-<div class="box why"><span class="tag">Stiffness splits the load</span>
-<p>Call the load \(P\) and put it a distance \(a\) from the left wall. The bar length is \(L\). The left segment is a spring of stiffness \(AE/a\), and the right segment is a spring of stiffness \(AE/(L-a)\). The load splits in proportion to those stiffnesses:</p>
+<p>Hold a bar at both ends and pull on it somewhere between. The two walls together hold the load. That is one equation, and there are two unknown forces. Statics alone cannot finish. The bar is called statically indeterminate.</p>
+<p>The missing equation comes from the walls. They do not move. So what one side stretches, the other side must shorten.</p>
+<div class="box why"><span class="tag">Solving with the stretch</span>
+<p>The load \(\textcolor{#f4d345}{P}\) acts a distance \(a\) from the left wall, on a bar of length \(L\). The left wall pulls with \(R_L\) and the right wall pushes with \(R_R\):</p>
 \[
-R_L = P\frac{L-a}{L}
+R_L + R_R = \textcolor{#f4d345}{P}
 \]
+<p>The left side is stretched by \(R_L\) and the right side is shortened by \(R_R\), by the same amount:</p>
 \[
-R_R = P\frac{a}{L}
+\frac{R_L\,a}{AE} = \frac{R_R\,(L-a)}{AE}
 \]
-<p>The shorter side is the stiffer side, so it carries more of \(P\). At midspan the two lengths match and each wall carries \(P/2\). The area and the modulus cancel, as long as both segments are the same bar.</p>
+<p>Solve the two together:</p>
+\[
+R_L = \textcolor{#f4d345}{P}\,\frac{L-a}{L}, \qquad R_R = \textcolor{#f4d345}{P}\,\frac{a}{L}
+\]
+<p>The area and the modulus cancel, because both sides are the same bar.</p>
 </div>
+<p>A short side is stiff: it needs a large force for a given stretch. Both sides change length by the same amount, so the short side takes more of the load.</p>
 <div class="box ex"><span class="tag">Worked example · the load near the left wall</span>
-<p>The lab's bar is 2 m long, 400 mm², \(E = 200\) GPa, with \(P = 20\) kN. Place the load at \(a = 0.4\) m. The product \(AE\) is 80 MN, so the left stiffness is \(80/0.4\):</p>
+<p>A steel bar 2 m long, 400 mm² in area, is held between two walls. A load of 20 kN acts 0.4 m from the left wall.</p>
 \[
-k_L = 200\ \mathrm{MN/m}
+\begin{aligned}
+R_L &= 20\times\frac{1.6}{2} = 16\ \mathrm{kN}\\[2pt]
+R_R &= 20\times\frac{0.4}{2} = 4\ \mathrm{kN}
+\end{aligned}
 \]
-<p>Divided by the 1.6 m right-hand length, the right stiffness is 50 MN/m. The left wall carries \(20\times 200/(200+50)\):</p>
+<p>The left side is pulled to \(16000/400 = 40\) MPa. The right side is pressed to 10 MPa. Check the two changes of length:</p>
 \[
-R_L = 16\ \mathrm{kN}
+\frac{(40)(400)}{200000} = \frac{(10)(1600)}{200000} = 0.080\ \mathrm{mm}
 \]
-<p>and the right wall carries the remaining 4 kN. The force method \(P(L-a)/L = 20\times 1.6/2\) gives the same 16 kN. The two methods are the lab's check.</p>
+<p>They match, so both ends stay on their walls.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the load at midspan</span>
-<p>Move the same 20 kN to \(a = 1\) m. Each segment is 1 m long and each stiffness is 80 MN/m. The reactions are 10 kN and 10 kN. Sliding the load off centre is what makes the shares unequal. Doubling \(P\) doubles both reactions and leaves the shares alone.</p>
+<p>Move the load to 1 m. The two sides are equally long and equally stiff, so each wall takes 10 kN. The loaded point now moves \((25)(1000)/200000 = 0.125\) mm. With the right wall taken away it would move twice as far.</p>
+</div>
+<div class="box why"><span class="tag">Side by side</span>
+<p>Two parts can also share a load side by side, such as a rod inside a tube with a stiff plate on top. Now both shorten by the same amount over the same length, so both have the same strain. Each carries its own \(EA\varepsilon\), and the two add to the load:</p>
+\[
+\textcolor{#f4d345}{P} = (E_1A_1 + E_2A_2)\,\varepsilon
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · a steel rod in an aluminium tube</span>
+<p>A steel rod of 300 mm² stands in an aluminium tube of 600 mm². Both are 0.5 m long, and a plate presses on both with 60 kN. The products \(EA\) are 60 MN and 42 MN.</p>
+\[
+\varepsilon = \frac{60\ \mathrm{kN}}{(60+42)\ \mathrm{MN}} = 0.588\times10^{-3}
+\]
+<p>The steel is at \(200\times0.588 = 118\) MPa and the aluminium at \(70\times0.588 = 41.2\) MPa. Both shorten \(0.588\times0.5 = 0.294\) mm. The steel has half the area of the aluminium and carries more of the load.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Half the load is the answer only at midspan. Using the near length in the numerator assigns the larger share to the longer, softer side. The two reactions have to add to \(P\). If they do not, one of them was copied from the other.</p>
+<p>Half the load for each wall is right only at midspan. If the larger share lands on the longer side, \(a\) and \(L-a\) have been swapped.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The walls are rigid and the bar is uniform. A support that sinks, or a second bar of a different area, changes the stiffnesses and the split. Temperature is not in this section. A temperature change on a bar already held at both ends is Section 6. It produces reactions with no external \(P\) at all.</p>
+<p>The walls are rigid. A wall that gives a little takes less of the load, and the other wall takes more.</p>
 </div>
-<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec7/">2.001 lecture 7</a> treats static indeterminacy as one equation short, closed by a displacement condition.</p>
+<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec7/">2.001 lecture 7</a> treats these bars as one equation short, closed by a condition on the movement.</p>
 </section>
 
 <section class="topic" id="s5">
 <h2><span class="n">05</span>Three bars and one joint</h2>
-<p>Give the joint a third bar. A pin joint has two equilibrium equations, and now there are three bar forces. The truss is statically indeterminate, like the bar between two walls. The fix is the same: ask how the joint moves, and make every bar agree with that one move.</p>
-<div class="box why"><span class="tag">The stiffer path takes more</span>
-<p>Hang a joint from a ceiling on three bars of the same area and modulus. The middle bar is vertical and \(L\) long. The two side bars lean out at \(\theta\) from the vertical, so each is \(L/\cos\theta\) long. By symmetry the joint only drops, by \(\Delta\). The middle bar stretches by \(\Delta\). A side bar stretches by the part of the drop along it, \(\Delta\cos\theta\), over its longer length. Its strain is \(\cos^{2}\theta\) times the middle bar's, and so is its force:</p>
+<p>Hang the joint on a third bar. The joint still has two equations of balance, and now there are three pulls to find. As with the two walls, the movement gives the missing equation. The joint has one drop, and every bar must agree with it.</p>
+<div class="box why"><span class="tag">The drop decides the shares</span>
+<p>Take three equal bars from a beam to one joint. The middle one is upright and \(L\) long. The outer two lean \(\theta\) from the vertical, so each is \(L/\cos\theta\) long. The joint drops by \(v\). The middle bar stretches by all of it. An outer bar stretches by \(v\cos\theta\), over its longer length. So the strain of an outer bar is \(\cos^2\theta\) times that of the middle bar. The bars are alike, so the pulls follow the strains:</p>
 \[
-N_s = N_m\cos^{2}\theta
+\textcolor{#fc6255}{N_s} = \textcolor{#fc6255}{N_m}\cos^{2}\theta
 \]
-<p>Vertical equilibrium is \(N_m + 2N_s\cos\theta = P\). Put the compatibility in and solve:</p>
+<p>Balance up and down is \(N_m + 2N_s\cos\theta = P\). Put the first into the second:</p>
 \[
-N_m = \frac{P}{1 + 2\cos^{3}\theta}
+\textcolor{#fc6255}{N_m} = \frac{\textcolor{#f4d345}{P}}{1+2\cos^{3}\theta}
 \]
-<p>At \(\theta = 0\) the bars are parallel and each carries \(P/3\). As the sides lean out they get longer and point away from the load, and the middle bar takes more.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · three hangers at 30°</span>
-<p>The middle bar is 1.2 m, the sides lean 30°, every bar is 300 mm² of steel, and \(P = 60\) kN. Then \(\cos^{3}30^\circ = 0.650\) and</p>
+<div class="box ex"><span class="tag">Worked example · a third rope leg</span>
+<p>Go back to the two rope legs at 30° with 2000 lb. Add a third leg of the same rope, straight down, 48 in long. Here \(\cos^{3}30^\circ = 0.650\).</p>
 \[
-N_m = 26.1\ \mathrm{kN}
+\begin{aligned}
+\textcolor{#fc6255}{N_m} &= \frac{2000}{1+2(0.650)} = 870\ \mathrm{lb}\\[2pt]
+\textcolor{#fc6255}{N_s} &= (0.750)(870) = 652\ \mathrm{lb}
+\end{aligned}
 \]
-<p>Each side carries \(0.75\times 26.1 = 19.6\) kN. The check is equilibrium: \(26.1 + 2(19.6)(0.866) = 60.0\) kN. The stresses are 87.0 MPa in the middle and 65.2 MPa at the sides. The joint drops \(N_mL/AE = 0.522\) mm.</p>
+<p>The middle leg takes 43% of the load, not a third. The joint drops by the stretch of the middle leg:</p>
+\[
+v = \frac{(870)(48)}{(0.118)(12.2\times10^{6})} = 0.0290\ \mathrm{in}
+\]
+<p>With two legs it dropped 0.0513 in.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · splay the sides to 60°</span>
-<p>Lean the side bars out to 60°. Now \(\cos^{3}60^\circ = 0.125\), so the middle bar carries \(60/1.25 = 48\) kN. Each side carries \(0.25\times 48 = 12\) kN. The middle bar's stress rises to 160 MPa. Wide-splayed side bars barely help hold a vertical load.</p>
+<div class="box ex"><span class="tag">Worked example · three steel hangers</span>
+<p>Three steel bars of 300 mm² hold 60 kN. The middle one is 1.2 m long, and the outer two lean 30°.</p>
+\[
+\begin{aligned}
+\textcolor{#fc6255}{N_m} &= \frac{60}{2.30} = 26.1\ \mathrm{kN}\\[2pt]
+\textcolor{#fc6255}{N_s} &= (0.750)(26.1) = 19.6\ \mathrm{kN}
+\end{aligned}
+\]
+<p>The stresses are 87.0 MPa and 65.2 MPa. The drop is \((87.0)(1200)/200000 = 0.522\) mm. Check the balance: \(26.1 + 2(19.6)(0.866) = 60.0\) kN.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the hangers spread to 60°</span>
+<p>Now \(\cos^{3}60^\circ = 0.125\). The middle bar takes \(60/1.25 = 48\) kN and each outer bar \(0.25\times 48 = 12\) kN. The middle bar is at 160 MPa. Outer bars that lean this far hardly help.</p>
 </div>
 <div class="box why"><span class="tag">Any number of bars</span>
-<p>Section 3's projection works for every bar at once. Bar \(i\) pulls with \(N_i = k_i\,\mathbf{e}_i\cdot\mathbf{d}\), where \(k_i = AE/L\). Equilibrium of the joint is then</p>
-\[
-\Big(\sum_i k_i\,\mathbf{e}_i\mathbf{e}_i^{\mathsf T}\Big)\mathbf{d} = \mathbf{F}
-\]
-<p>That is a 2×2 solve for the joint move, however many bars there are. Two bars or ten, determinate or not, it is the same step. The course's checks solve the bracket and the three hangers this way and reach the same forces.</p>
+<p>The same idea works for any set of bars. Guess a movement of the joint. It gives each bar a stretch, and each stretch gives a pull, \(AE/L\) times the stretch. Then choose the movement that makes the pulls balance the load. The lab's check does this, with no formula for three bars.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>An even split, \(P/3\), holds only when the bars are parallel. Writing \(1 + 2\cos\theta\) forgets that the side bar is longer and that its force acts at an angle: the three cosines come from the projection, the length and the equilibrium. Saying the side bar stretches \(\Delta/\cos\theta\) projects the wrong way.</p>
+<p>Do not split the load three ways. That holds only for upright bars. Do not write \(1 + 2\cos\theta\) either. One cosine is for the direction of the pull, one for the part of the drop along the bar, and one for the extra length.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The ceiling is rigid, the bars are elastic, and they share one \(A\) and \(E\). Different bars change each \(k_i\) and break the symmetry, so the joint moves sideways too. If the middle bar yields first, the side bars pick up the rest. That plastic story is outside this course.</p>
+<p>The bars are alike and the beam does not bend. With different bars the joint also moves sideways, and the shares come from solving for both movements.</p>
 </div>
-<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec10/">2.001 lecture 10</a> closes indeterminate trusses with one displacement condition per extra bar.</p>
-<div class="box ex"><span class="tag">Worked example · a third leg on the bridle</span>
-<p>Add a vertical leg of the same rope from the beam straight down to the bridle's hook. It is 4 ft long, and the side legs lean 30° from it. The three-bar result applies with \(\theta = 30^\circ\):</p>
-\[
-N_m = \frac{2000}{1 + 2\cos^{3}30^\circ} = 870\ \mathrm{lb}
-\]
-<p>Each side carries \(\cos^{2}30^\circ\) of that, 652 lb. The short vertical leg takes 43% of the load, not a third. The hook now drops \(N_mL/AE = 0.0290\) in, a little over half its two-leg drop.</p>
-</div>
+<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec10/">2.001 lecture 10</a> solves trusses with extra bars by one condition on the movement for each extra bar.</p>
 </section>
 
 <section class="topic" id="s6">
-<h2><span class="n">06</span>Thermal stress</h2>
-<p>A free bar of length \(L\) grows by \(\alpha\Delta T\, L\) when the temperature rises. Fasten the ends so the length cannot change. The anchors have to push that growth back. The mechanical strain is \(-\alpha\Delta T\), and the stress is</p>
+<h2><span class="n">06</span>Heat in a held bar</h2>
+<p>A bar that is free to grow gets longer when it warms. The coefficient of thermal expansion \(\alpha\) is the strain for each degree:</p>
 \[
-\sigma = -E\alpha\Delta T
+\delta_T = \alpha\,\Delta T\,L
 \]
-<p>Heating gives compression. Cooling gives tension. The length cancelled: a longer rail grows more, and the stretch that undoes that growth is larger by the same factor. The area cancelled too. A larger rail carries a larger force at the same stress.</p>
-<div class="box why"><span class="tag">The spring check</span>
-<p>Treat the rail as a spring \(k = AE/L\). The displacement the anchors impose is \(-\alpha\Delta T\, L\). The force is \(k\) times that displacement, and the stress is the force divided by \(A\):</p>
+<p>A free bar feels no stress from this. Hold both ends and it cannot grow. The walls push it back to its old length, and that push is a real stress.</p>
+<div class="box why"><span class="tag">Undoing the growth</span>
+<p>Let the bar grow, then press it back. The press must give a strain of \(-\alpha\Delta T\). By Hooke's law the stress is</p>
 \[
-\sigma = \frac{1}{A}\left(\frac{AE}{L}\right)(-\alpha\Delta T\, L) = -E\alpha\Delta T
+\textcolor{#58c4dd}{\sigma} = -E\,\alpha\,\Delta T
 \]
-<p>The two paths agree. Neither one contains \(L\) or \(A\).</p>
+<p>There is no length in it. A longer bar wants to grow more, but there is more of it to squeeze. There is no area in it either. A thicker bar pushes harder on the walls at the same stress.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a held rail at +30 °C</span>
-<p>The AISC specification takes \(E = 29{,}000\) ksi for structural steel, and a thermal coefficient of \(6.5\times 10^{-6}\) per °F. That coefficient is \(11.7\times 10^{-6}\) per °C. The 20 m length in the Welded rail lab is assumed. At a rise of 30 °C the free expansion \(\alpha\Delta T L\) is</p>
+<p>Heating a held bar presses it. Cooling a held bar pulls it.</p>
+<div class="box ex"><span class="tag">Worked example · a held rail, 30 °C hotter</span>
+<p>A welded steel rail cannot change length. The AISC specification takes \(E = 29{,}000\) ksi, which is 200 GPa, and \(\alpha = 6.5\times10^{-6}\) per °F. A change of 1 °C is a change of 1.8 °F, so \(\alpha = 11.7\times10^{-6}\) per °C. Take 20 m of rail. If it were free it would grow</p>
 \[
-7.02\ \mathrm{mm}
+\delta_T = (11.7\times10^{-6})(30)(20{,}000) = 7.02\ \mathrm{mm}
 \]
-<p>The stress, with \(E\alpha = 2.34\) MPa/°C, is \(-(2.34)(30)\):</p>
+<p>Held, it is pressed to</p>
 \[
-\sigma = -70.2\ \mathrm{MPa}
+\begin{aligned}
+\textcolor{#58c4dd}{\sigma} &= -(200{,}000)(11.7\times10^{-6})(30)\\[2pt]
+&= -70.2\ \mathrm{MPa}
+\end{aligned}
 \]
-<p>The minus sign is compression. The same rise on a 40 m rail still gives \(-70.2\) MPa. The free expansion doubles, and the stress does not.</p>
+<p>At 40 m it would want to grow 14.0 mm, and the stress would still be \(-70.2\) MPa.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · the same rail in ksi</span>
-<p>Work the product in the units AISC publishes. A rise of 50 °F uses \(6.5\times 10^{-6}\) per °F, not the per-°C figure. The product \(-E\alpha\Delta T\) is</p>
+<div class="box ex"><span class="tag">Worked example · the same rail in °F</span>
+<p>The rail warms by 50 °F. Keep to the American units throughout:</p>
 \[
-\sigma = -9.43\ \mathrm{ksi}
+\begin{aligned}
+\textcolor{#58c4dd}{\sigma} &= -(29{,}000)(6.5\times10^{-6})(50)\\[2pt]
+&= -9.43\ \mathrm{ksi}
+\end{aligned}
 \]
-<p>Fifty degrees Fahrenheit is \(50/1.8\) degrees Celsius. The lab, which is drawn in °C, reaches the same stress when the slider sits there. A per-°C coefficient used on a Fahrenheit number is too large by 1.8.</p>
+<p>That is 65.0 MPa. A change of 50 °F is \(50/1.8 = 27.8\) °C. The 32 in the usual conversion belongs to a temperature, not to a change of temperature.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The sign follows the temperature. A rise is compression in a held bar, not tension. The coefficient has to match the degree: \(6.5\times 10^{-6}\) belongs with °F, and \(11.7\times 10^{-6}\) belongs with °C. Multiplying by the length puts a length into an answer that does not have one.</p>
+<p>Match the coefficient to the degree: \(6.5\times10^{-6}\) goes with °F and \(11.7\times10^{-6}\) with °C. Do not multiply the stress by the length.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>\(\alpha\) and \(E\) are taken as constant. A large swing in temperature moves both. The rail is not allowed to buckle, and the anchors are rigid. A real continuously welded rail is laid at a neutral temperature, can lift off the ties, and sheds some force into the ballast. The lab states that limit in its own words.</p>
+<p>The ends are taken as rigid and the rail as straight. A real rail that gets hot enough can bow sideways out of line. That is <span data-unit="u11">Unit 10</span>.</p>
 </div>
-<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec14/">2.001 lecture 15</a> adds temperature to the stress-strain relation. The per-°C form of the stress is the one-dimensional case.</p>
+<p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec14/">2.001 lecture 15</a> adds temperature to the law between stress and strain.</p>
 </section>
 
 <section class="topic" id="s7">
-<h2><span class="n">07</span>A joint that must close</h2>
-<p>A gap changes the story. The rail expands freely until the free expansion equals the gap. Up to that temperature the stress is zero. Past it, only the extra expansion is pushed back. The closing temperature is</p>
+<h2><span class="n">07</span>A gap that must close</h2>
+<p>Leave a gap at one end. The bar grows freely until it closes the gap. Up to then it touches nothing and has no stress. After that, the wall holds back only the growth past the gap.</p>
+<div class="box why"><span class="tag">Two stages</span>
+<p>The gap closes when the free growth equals it:</p>
 \[
-\Delta T_{\mathrm{close}} = \frac{\mathrm{gap}}{\alpha L}
+\Delta T_{\text{close}} = \frac{\text{gap}}{\alpha L}
 \]
-<p>and the stress after that is \(-E\) times the extra shortening over \(L\). A gap is one-sided. Cooling opens it further and does not pull on the joint.</p>
-<div class="box ex"><span class="tag">Worked example · the gap still open</span>
-<p>The lab's joint is a 20 m rail with a 6 mm gap. At a rise of 20 °C the free expansion \(\alpha\Delta T L\) is</p>
+<p>Past that, the part held back is \(\alpha\Delta T L\) less the gap. As a strain it is that length over \(L\):</p>
 \[
-4.68\ \mathrm{mm}
+\textcolor{#58c4dd}{\sigma} = -E\,\frac{\alpha\,\Delta T\,L-\text{gap}}{L}
 \]
-<p>4.68 mm is less than 6 mm, so the ends have not met. The stress is 0. Using \(-E\alpha\Delta T\) here invents a compression the joint cannot carry yet.</p>
+<p>Check which stage you are in before using it. If the top line is negative the gap is still open, and the stress is zero.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · past the closing temperature</span>
-<p>The same gap closes at \(\mathrm{gap}/(\alpha L)\):</p>
+<div class="box ex"><span class="tag">Worked example · the gap still open</span>
+<p>The 20 m rail has a 6 mm gap at its end and warms by 20 °C. It grows</p>
 \[
-\Delta T_{\mathrm{close}} = 25.6^\circ\mathrm{C}
+\delta_T = (11.7\times10^{-6})(20)(20{,}000) = 4.68\ \mathrm{mm}
 \]
-<p>At a rise of 40 °C the free expansion is 9.36 mm. The extra 3.36 mm is what the anchors shorten. Then \(-E\) times that shortening over the length is</p>
+<p>That is less than 6 mm. The rail touches nothing, so the stress is zero.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · past the closing point</span>
+<p>The gap closes at a rise of</p>
 \[
-\sigma = -33.6\ \mathrm{MPa}
+\Delta T_{\text{close}} = \frac{6}{(11.7\times10^{-6})(20{,}000)} = 25.6\ ^\circ\mathrm{C}
 \]
-<p>The no-gap stress at 40 °C would be \(-93.6\) MPa. The gap has removed the part of the expansion that was free. The dashed line on the lab chart is the closing temperature.</p>
+<p>At a rise of 40 °C the free growth is 9.36 mm. The wall holds back \(9.36 - 6 = 3.36\) mm:</p>
+\[
+\textcolor{#58c4dd}{\sigma} = -(200{,}000)\frac{3.36}{20{,}000} = -33.6\ \mathrm{MPa}
+\]
+<p>With no gap it would be \(-93.6\) MPa.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Ignoring the gap reports \(-E\alpha\Delta T\) while the joint is still open, which is zero, or past closure, where only the extra expansion counts. A per-°F coefficient on a Celsius rise is a second, separate miss. The free expansion in millimetres is a length, not a stress in MPa.</p>
+<p>Do not use \(-E\alpha\Delta T\) for a bar with a gap. It ignores the growth that was free. A gap also works one way only. Cooling opens it wider and causes no stress.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The gap is a clean opening that closes all at once. A real joint has play, friction and a fastener that is not rigid. The section and the 6 mm gap in the lab are assumed. Buckling under the compression, and the neutral temperature the rail was laid at, are outside this one-dimensional bar.</p>
+<p>The gap closes all at once and the wall behind it is rigid. In a real joint the faces are not quite flat, so contact comes on more gently.</p>
 </div>
 </section>
-
 </div>
 
 <div class="part">
-<h3>Part 3 · Where the stress gathers <span class="sub">| hole | slot | strip | formulas</span></h3>
+<h3>Part 3 · Where the stress crowds <span class="sub">| holes | cracks | Reference</span></h3>
 
 <section class="topic" id="s8">
 <h2><span class="n">08</span>Stress at a hole</h2>
-<p>\(N/A\) is an average. Near a hole the lines of force bend around the opening and crowd its edge. The stress there is a multiple of the average. The multiple is the stress-concentration factor:</p>
+<p>Drill a hole in a plate and pull. The hole can carry nothing, so the force that ran through it has to go round. It crowds past the edge of the hole. There the stress is higher than the average. The ratio is the stress-concentration factor:</p>
 \[
-K_t = \frac{\sigma_{\max}}{\sigma_{\mathrm{nom}}}
+K_t = \frac{\sigma_{\text{peak}}}{\sigma_{\text{nom}}}
 \]
-<p>\(K_t\) is defined on a stated nominal stress. Change which area the nominal uses and \(K_t\) changes with it.</p>
-<div class="box why"><span class="tag">The circular hole</span>
-<p>Pull a wide plate with a stress \(S\) along \(x\). Drill a hole of radius \(a\). The elastic solution, due to Kirsch and worked in Roylance §5.1, gives the hoop stress on the hole's edge as</p>
+<p>Always ask which nominal stress a factor goes with. In a wide plate it is the stress far from the hole. In a narrow bar it is the average over the metal left beside the hole.</p>
+<div class="box why"><span class="tag">A round hole</span>
+<p>In a wide plate under a stress \(S\), the stress beside a round hole of radius \(a\), at a distance \(r\) from its middle, is</p>
 \[
-\sigma_\theta = S\,(1 - 2\cos 2\theta)
+\sigma = S\left(1+\frac{a^{2}}{2r^{2}}+\frac{3a^{4}}{2r^{4}}\right)
 \]
-<p>with \(\theta\) measured from the load axis. Across the load, at \(\theta = 90^\circ\), that is \(3S\). On the load axis it is \(-S\), a compression. Along the line across the load the stress is</p>
-\[
-\sigma = S\left(1 + \frac{a^{2}}{2r^{2}} + \frac{3a^{4}}{2r^{4}}\right)
-\]
-<p>It is \(3S\) at the edge, \(1.22S\) one radius out and \(1.07S\) two radii out. The peak is local. The extra stress under that bump adds up to \(S\,a\) per unit thickness. That is exactly the force the hole removed from the section. Equilibrium still holds.</p>
+<p>This is Kirsch's result, worked in Roylance §5.1. At the edge \(r = a\), so the bracket is \(1 + 0.5 + 1.5 = 3\). At \(r = 2a\) it has fallen to 1.22. The rise is local.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a pinhole and a large hole</span>
-<p>A wide steel plate carries 40 MPa. A 2 mm hole and a 20 mm hole both see 120 MPa at the edge. The 3 contains no size. The size sets how far the bump reaches: 1.22 times the far stress sits 2 mm from the small hole's centre and 20 mm from the large one's.</p>
+<div class="box ex"><span class="tag">Worked example · two round holes</span>
+<p>A wide plate carries 40 MPa. At the edge of a 2 mm hole the stress is \(3\times 40 = 120\) MPa. At the edge of a 20 mm hole it is also 120 MPa. The size cancels. What the larger hole changes is how far the raised stress reaches.</p>
 </div>
-<div class="box why"><span class="tag">Sharpness, not size</span>
-<p>Inglis solved the elliptical hole. With half-axis \(a\) across the load and \(b\) along it, the peak is</p>
+<div class="box why"><span class="tag">The shape of the end</span>
+<p>For an ellipse with half-length \(a\) across the pull and half-height \(b\) along it, Inglis found</p>
 \[
-K_t = 1 + \frac{2a}{b}
+K_t = 1+\frac{2a}{b}
 \]
-<p>A circle has \(a = b\) and gives 3 again. The tip radius of the ellipse is \(\rho = b^{2}/a\), so the same result reads \(1 + 2\sqrt{a/\rho}\). A crack has a tip radius near zero and a very large \(K_t\). Drilling a small hole at a crack tip raises \(\rho\). That is why a stop hole slows a crack in a windshield or a skin panel.</p>
+<p>The radius at the end of the ellipse is \(\rho = b^{2}/a\). In terms of it,</p>
+\[
+K_t = 1+2\sqrt{\frac{a}{\rho}}
+\]
+<p>Squeeze the ellipse and \(\rho\) goes to zero, so the peak climbs without limit. That is a crack.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · one slot, two ways round</span>
-<p>An elliptical slot 20 mm long and 4 mm wide sits in a wide plate at 40 MPa. Across the load, \(a = 10\) mm and \(b = 2\) mm, so \(K_t = 11\) and the edge sees</p>
+<p>An elliptical slot is 20 mm long and 4 mm high, in a wide plate at 40 MPa. Across the pull, \(a = 10\) mm and \(b = 2\) mm:</p>
 \[
-\sigma_{\max} = 440\ \mathrm{MPa}
+K_t = 1+\frac{2(10)}{2} = 11, \qquad \sigma_{\text{peak}} = 440\ \mathrm{MPa}
 \]
-<p>That is past the 250 MPa yield of A36 steel. Turn the slot to run along the load. Now \(a = 2\) mm and \(b = 10\) mm, so \(K_t = 1.4\) and the edge sees 56 MPa. The same cut differs by a factor of 7.9 with its orientation.</p>
+<p>Mild steel yields at 250 MPa, so a small spot at each end yields. Turn the slot along the pull. Now \(a = 2\) mm and \(b = 10\) mm, so \(K_t = 1.4\) and the peak is 56 MPa.</p>
 </div>
-<div class="box why"><span class="tag">A hole in a strip</span>
-<p>A real bar is not infinitely wide. A hole of diameter \(d\) in a strip of width \(w\) and thickness \(t\) leaves the net area \((w-d)t\). Measured \(K_t\) curves, on the net stress \(P/((w-d)t)\), follow Heywood's fit closely:</p>
+<div class="box ex"><span class="tag">Worked example · drilling the ends of a crack</span>
+<p>A crack 2 in long runs across a sheet at 10 ksi. Take the radius at its tip as 0.001 in. With \(a = 1\) in,</p>
 \[
-K_t = 2 + \left(1 - \frac{d}{w}\right)^{3}
+K_t = 1+2\sqrt{\frac{1}{0.001}} = 64.2
 \]
-<p>As \(d/w\) goes to zero it returns to 3. A wider hole lowers \(K_t\) on the net stress. The net stress itself rises faster, so the peak still grows.</p>
+<p>On paper the tip is at 642 ksi. No sheet can carry that, so the tip yields and the crack grows a little with each load. A mechanic drills a 0.098 in hole at each end, which is a number 40 drill. The radius is now 0.049 in:</p>
+\[
+K_t = 1+2\sqrt{\frac{1}{0.049}} = 10.0
+\]
+<p>The peak falls to 100 ksi. Taking metal away made the sheet safer.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a bolt hole in a flat bar</span>
-<p>A steel bar 60 mm wide and 10 mm thick has a 12 mm hole and carries 30 kN. The net area is 480 mm², so the net stress is 62.5 MPa. With \(d/w = 0.2\), \(K_t = 2 + 0.8^{3} = 2.51\), and</p>
+<div class="box why"><span class="tag">A hole in a narrow bar</span>
+<p>A hole of diameter \(d\) in a bar of width \(w\) and thickness \(t\) leaves an area of \((w-d)t\). The average stress there is the net stress. Measurements on the net stress follow Heywood's fit:</p>
 \[
-\sigma_{\max} = 157\ \mathrm{MPa}
+K_t = 2+\left(1-\frac{d}{w}\right)^{3}
 \]
-<p>The second view is the wide-plate estimate: the gross stress is 50 MPa, and three times that is 150 MPa. The finite width adds about 5%.</p>
+<p>For a tiny hole it gives 3 again.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a hole in a narrow bar</span>
+<p>A bar 60 mm wide and 10 mm thick has a 12 mm hole and carries 30 kN.</p>
+\[
+\begin{aligned}
+\sigma_{\text{net}} &= \frac{30000}{(60-12)(10)} = 62.5\ \mathrm{MPa}\\[2pt]
+K_t &= 2+(1-0.2)^{3} = 2.51\\[2pt]
+\sigma_{\text{peak}} &= (2.51)(62.5) = 157\ \mathrm{MPa}
+\end{aligned}
+\]
+<p>Drill the hole to 24 mm. \(K_t\) falls to 2.22, but the net stress climbs to 83.3 MPa. The peak climbs to 185 MPa.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>\(K_t\) multiplies the nominal stress it was measured on. Heywood's factor on the gross stress gives 126 MPa here, which is low. Three is the wide-plate circle only. A slot across the load is far worse, and the same slot along the load is milder. In a wide plate a bigger round hole does not raise the peak.</p>
+<p>Heywood's factor goes with the net stress. On the full width, \(30000/600 = 50\) MPa, it would give 126 MPa, which is too low. And 3 is for a round hole in a wide plate only.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The plate is elastic and thin. Under one steady load a ductile metal yields in a small zone at the edge and spreads the load, so the peak matters most for fatigue and for brittle materials. Shoulder fillets and grooves have their own \(K_t\) charts, which this course does not reproduce. Plastic redistribution is outside the course.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · stop-drilling a crack</span>
-<p>A fatigue crack 2 in long runs across an aluminium skin panel stressed to 10 ksi. Its tip radius is about 0.001 in. Treat it as a thin ellipse with \(a = 1\) in:</p>
-\[
-K_t = 1 + 2\sqrt{\frac{1}{0.001}} = 64.2
-\]
-<p>Elastically the tip would see 642 ksi. A mechanic drills a 0.098 in hole, a number 40 drill, at each tip. Now \(\rho = 0.049\) in:</p>
-\[
-K_t = 1 + 2\sqrt{\frac{1}{0.049}} = 10.0
-\]
-<p>The peak falls sixfold, to 100 ksi. That still yields a small zone, but a blunt notch grows a fatigue crack far more slowly than a sharp one.</p>
+<p>The metal is below yield everywhere. In a steel bar under one steady pull, a small spot at the edge yields and passes load to its neighbours, so the bar does not fail there. Under repeated loads, or in a brittle metal, the peak decides. The crack is drawn as an ellipse whose end has the same radius as the real one.</p>
 </div>
 </section>
 
 <section class="topic" id="s9">
 <h2><span class="n">09</span>Formula sheet</h2>
-<p>Elongation of one piece, and the sum along the bar:</p>
+<p>One piece of a bar, and a whole bar:</p>
 \[
-\delta = \frac{NL}{AE}
+\delta = \frac{NL}{AE}, \qquad \delta = \int_0^L\frac{N}{AE}\,dx
+\]
+<p>A round bar with a straight taper:</p>
+\[
+\delta = \frac{4\textcolor{#f4d345}{P}L}{\pi E\,d_0d_1}
+\]
+<p>A joint on two equal bars, each leaning \(\theta\) from the vertical:</p>
+\[
+N = \frac{\textcolor{#f4d345}{P}}{2\cos\theta}, \qquad v = \frac{\delta}{\cos\theta}
+\]
+<p>The same with a third, upright bar:</p>
+\[
+N_m = \frac{\textcolor{#f4d345}{P}}{1+2\cos^{3}\theta}, \qquad N_s = N_m\cos^{2}\theta
+\]
+<p>A bar between two walls, and two parts side by side:</p>
+\[
+R_L = \textcolor{#f4d345}{P}\,\frac{L-a}{L}, \qquad \textcolor{#f4d345}{P} = (E_1A_1+E_2A_2)\,\varepsilon
+\]
+<p>Heat in a held bar, without a gap and with one:</p>
+\[
+\sigma = -E\alpha\Delta T, \qquad \sigma = -E\,\frac{\alpha\Delta TL-\text{gap}}{L}
+\]
+<p>A hole: an ellipse in a wide plate, and a round hole in a narrow bar on the net stress:</p>
+\[
+K_t = 1+\frac{2a}{b} = 1+2\sqrt{\frac{a}{\rho}}
 \]
 \[
-\delta = \int_0^L \frac{N}{AE}\,dx
+K_t = 2+\left(1-\frac{d}{w}\right)^{3}
 \]
-<p>A linear taper of a circular bar:</p>
-\[
-\delta = \frac{4PL}{\pi E d_0 d_1}
-\]
-<p>A bar fixed at both ends, load \(P\) a distance \(a\) from the left:</p>
-\[
-R_L = P\frac{L-a}{L}
-\]
-\[
-R_R = P - R_L
-\]
-<p>A truss joint: each bar's change of length is the joint move projected on the bar. Three symmetric hangers:</p>
-\[
-\delta_i = u\cos\theta_i + v\sin\theta_i
-\]
-\[
-N_m = \frac{P}{1+2\cos^{3}\theta}
-\]
-<p>A fastened bar with a temperature change, and the temperature that closes a gap:</p>
-\[
-\sigma = -E\alpha\Delta T
-\]
-\[
-\Delta T_{\mathrm{close}} = \frac{\mathrm{gap}}{\alpha L}
-\]
-<p>Stress concentration: a circular hole in a wide plate, an elliptical hole, and a hole in a strip on the net stress:</p>
-\[
-K_t = 3
-\]
-\[
-K_t = 1 + \frac{2a}{b}
-\]
-\[
-K_t = 2 + \left(1 - \frac{d}{w}\right)^{3}
-\]
-<p>Citations: Roylance §1.1 for the elastic elongation, Roylance §2.1 for truss joints, and Roylance §5.1 for the hole. Indeterminate bars and thermal stress are cited by those topic names. The modulus and the thermal coefficient are the AISC values for structural steel. The lengths, areas and the joint gap drawn in the labs are assumed.</p>
+<p>Sources: Roylance §1.1 for the stretch of a bar, §2.1 for the movement of a joint and §5.1 for the hole. The modulus and the thermal coefficient of steel are the AISC values. The rope is from the Caltrans Falsework Manual. The other lengths, areas and loads are assumed.</p>
 </section>
 </div>
 </main>

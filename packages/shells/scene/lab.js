@@ -64,6 +64,8 @@ export const createDefineScene = (defineLab) => function defineScene(spec) {
         const input = el(key);
         const on = !spec.hidden?.(s, key);
         el(`${key}-field`).hidden = !on;
+        // A hidden slider keeps its own range. Stretched to fit a scenario that does not use it, its steps would no longer be round.
+        if (!on) continue;
         if (typeof range === 'function') {
           const [min, max, step] = range(s).map(String);
           // A fractional step was freed when the number box was added, so a typed or preset value is kept exactly.
@@ -72,7 +74,8 @@ export const createDefineScene = (defineLab) => function defineScene(spec) {
         }
         const value = read(s, key);
         if (input === document.activeElement && Math.abs(Number(input.value) - value) < 1e-9) continue;
-        if (value < Number(input.min)) input.min = String(value);
+        // Steps count from the lower end, so an odd lower end would pull every later value off.
+        if (value < Number(input.min)) Object.assign(input, { min: String(value), step: 'any' });
         if (value > Number(input.max)) input.max = String(value);
         input.value = String(value);
       }

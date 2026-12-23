@@ -87,3 +87,8 @@ body.scene-lab .pred-head h3 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* A link inside the notes. */
+.nt-doc :is(p, li) a {
+  color: var(--teal);
+}

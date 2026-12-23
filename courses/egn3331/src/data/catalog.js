@@ -8,7 +8,7 @@
 export const EXAMS = [
   { id: 'u1', n: 1, title: 'Stress', chapters: '1', date: 'Ch 1', labs: ['cut', 'truss-stress', 'pins'], coming: [] },
   { id: 'u2', n: 2, title: 'Strain and material behaviour', chapters: '2, 3', date: 'Ch 2–3', labs: ['tension-test', 'poisson'], coming: [] },
-  { id: 'u3', n: 3, title: 'Axial load', chapters: '4', date: 'Ch 4', labs: ['axial', 'indeterminate', 'rail', 'bridle', 'crack'], coming: [] },
+  { id: 'u3', n: 3, title: 'Axial load', chapters: '4', date: 'Ch 4', labs: ['axial', 'indeterminate', 'bridle', 'crack'], coming: [] },
   { id: 'u9', n: 4, title: 'Torsion', chapters: '5', date: 'Ch 5', labs: ['torsion', 'twist', 'motor', 'tubes'], coming: [] },
   { id: 'u6', n: 5, title: 'Bending', chapters: '6', date: 'Ch 6', labs: ['diagrams', 'flexure', 'joist', 'flitch', 'purlin', 'bandsaw'], coming: [] },
   { id: 'u7', n: 6, title: 'Transverse shear', chapters: '7', date: 'Ch 7', labs: ['shear', 'nails', 'header', 'strut'], coming: [] },
@@ -26,8 +26,9 @@ export const LAB_META = {
   'tension-test': { id: 'tension-test', exam: 'u2', title: 'Tension test' },
   poisson: { id: 'poisson', exam: 'u2', title: 'Poisson and shear' },
   axial: { id: 'axial', exam: 'u3', title: 'Axial bar' },
-  indeterminate: { id: 'indeterminate', exam: 'u3', title: 'Indeterminate bar' },
-  rail: { id: 'rail', exam: 'u3', title: 'Welded rail', app: true },
+  indeterminate: { id: 'indeterminate', exam: 'u3', title: 'Between walls' },
+  bridle: { id: 'bridle', exam: 'u3', title: 'Hanging joint' },
+  crack: { id: 'crack', exam: 'u3', title: 'Hole and crack' },
   strain3: { id: 'strain3', exam: 'u4', title: 'Three-dimensional Hooke' },
   vessel: { id: 'vessel', exam: 'u4', title: 'Thin-walled vessel' },
   tank: { id: 'tank', exam: 'u4', title: 'Propane cylinder', app: true },
@@ -50,8 +51,6 @@ export const LAB_META = {
   drop: { id: 'drop', exam: 'u10', title: 'Crane rope', app: true },
   buckling: { id: 'buckling', exam: 'u11', title: 'Buckling' },
   column: { id: 'column', exam: 'u11', title: 'Steel column', app: true },
-  bridle: { id: 'bridle', exam: 'u3', title: 'Hoist bridle', app: true },
-  crack: { id: 'crack', exam: 'u3', title: 'Stop-drilled crack', app: true },
   gauges: { id: 'gauges', exam: 'u4', title: 'Strain gauges', app: true },
   fracture: { id: 'fracture', exam: 'u5', title: 'Cast iron or steel', app: true },
   flitch: { id: 'flitch', exam: 'u6', title: 'Flitch beam', app: true },
@@ -65,7 +64,7 @@ export const LAB_META = {
 };
 
 /** A lab folded into another. A link to the old one opens the one that took it in. */
-export const MOVED = { shackle: 'pins', brace: 'tension-test' };
+export const MOVED = { shackle: 'pins', brace: 'tension-test', rail: 'indeterminate' };
 
 export const CHAPTER_TITLES = {
   1: 'Stress',

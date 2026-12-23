@@ -1,205 +1,219 @@
-import { barElongation, taperedElongation } from '@flux/subjects/mechanics/materials.js';
-import { fig } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { PLAY, advance, playing } from '@flux/shells/engineering/motion.js';
-import { C, alpha, arrow, axes, begin, chartIn, dot, hidden, label, line, panes, sceneIn, stretchedBar, wall } from './diagram.js';
-import { defineLab } from './define.js';
-import { bindSlider, showField, slider } from './widgets.js';
-
 /**
- * Shows that the displacement of a bar is the running sum of NL/AE, so the internal-force
- * diagram, not the external load alone, sets how far the free end moves.
+ * Shows that each slice of a bar moves by the strain added up from the wall to that slice. The strain at a slice
+ * is N/AE with the internal force there, so a load part way along changes only the slices behind it.
  *
- * Second method: Simpson's rule on ∫ N/(AE) dx against the closed sum, and against
- * 4PL/(π E d0 d1) for a linear taper.
+ * compute() adds NL/AE piece by piece, and uses the closed form for a taper. verify() adds N dx/AE over thin
+ * slices with Simpson's rule, up to the point held and up to the end.
+ *
+ * E is 200 GPa for steel and 70 GPa for aluminium. The lengths, areas and loads are assumed.
  */
+import { circleArea } from '@flux/subjects/mechanics/materials.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { signed, steady } from '@flux/shells/scene/number.js';
+import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
+import { ladder, take } from '@flux/shells/scene/parts.js';
+import { createLoad } from '../scene/solid.js';
+import { createBar, createStrip } from '../scene/bar.js';
+import { defineScene, mover, term, total } from '../scene/lab.js';
+import { fig } from '../ui/format.js';
 
-const E = 200e9;
+const { PI, abs, max, min, round, sign: sgn } = Math;
+const KN = 1e3;
+const MM = 1e-3;
+const MM2 = 1e-6;
+const steel = 200e9;
+const alum = 70e9;
 
-const SCENARIOS = [
-  { id: 'uniform', name: 'Uniform bar', kind: 'step', P: 20e3, Q: 0, L1: 0.8, A1: 200e-6, A2: 200e-6 },
-  { id: 'step', name: 'Stepped bar', kind: 'step', P: 20e3, Q: 12e3, L1: 0.4, A1: 300e-6, A2: 150e-6 },
-  { id: 'taper', name: 'Tapered bar', kind: 'taper', P: 30e3, Q: 0, L1: 0.6, A1: 0.04, A2: 0.02 },
+const base = { kind: 'step', P: 20 * KN, Q: 12 * KN, L1: 0.4, L2: 0.6, A1: 300 * MM2, A2: 150 * MM2, E1: steel, E2: steel, d0: 0.04, d1: 0.02, x: 1, given: 'PQ' };
+const scenarios = [
+  { id: 'step', short: 'Stepped', name: 'A step, and a load at the step', ...base },
+  { id: 'back', short: 'Pushed back', name: 'The step is pushed the other way', ...base, Q: -50 * KN },
+  { id: 'metals', short: 'Two metals', name: 'Steel, then aluminium', ...base, Q: 0, L1: 0.5, L2: 0.5, A1: 250 * MM2, A2: 250 * MM2, E2: alum },
+  { id: 'taper', short: 'Tapered', name: 'A round bar that tapers', ...base, kind: 'taper', P: 30 * KN, Q: 0, L1: 0.6, L2: 0, x: 0.6 },
+  { id: 'uniform', name: 'One area all along', ...base, Q: 0, L1: 0.8, L2: 0.6, A1: 200 * MM2, A2: 200 * MM2, x: 1.4 },
 ];
+const longOf = (s) => (s.kind === 'taper' ? s.L1 : s.L1 + s.L2);
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, {
-    scenarioId: sc.id, kind: sc.kind, P: sc.P, Q: sc.Q, L1: sc.L1, A1: sc.A1, A2: sc.A2,
-    vis: 1, anim: { playing: false }, show: { play: false },
-  });
+/** The internal force, the area and E at x. A cut on the step belongs to the piece behind it. */
+function slice(s, x) {
+  if (s.kind === 'taper') return { N: s.P, A: circleArea(s.d0 + ((s.d1 - s.d0) * x) / s.L1), E: s.E1 };
+  return x <= s.L1 * (1 + 1e-12) ? { N: s.P + s.Q, A: s.A1, E: s.E1 } : { N: s.P, A: s.A2, E: s.E2 };
+}
+const strainAt = (s, x) => { const q = slice(s, x); return q.N / (q.A * q.E); };
+/** How far the slice at x moves. For a taper, the sum of dx/d² from 0 to x is x/(d₀ d). */
+function moveOf(s, x) {
+  if (s.kind === 'taper') return (4 * s.P * x) / (PI * s.E1 * s.d0 * (s.d0 + ((s.d1 - s.d0) * x) / s.L1));
+  const near = min(x, s.L1);
+  return ((s.P + s.Q) * near) / (s.A1 * s.E1) + (s.P * max(0, x - s.L1)) / (s.A2 * s.E2);
 }
 
-function simpson(f, a, b, n = 800) {
-  if (b <= a) return 0;
-  const h = (b - a) / n;
-  let sum = f(a) + f(b);
-  for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h);
-  return (sum * h) / 3;
+const X0 = -3.1;
+const WIDE = 5.5;
+const Y = 2.35;
+const REACH = 0.42; // how far the slice that moves most is drawn to move
+const FULL = 250e6;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const ends = [X0, X0 + WIDE];
+  const tag = (rank, more = {}) => stage.tag('', { cls: 'part', rank, ...more });
+  const dot = stage.bead(0.11, M.white);
+  return {
+    stage, bar: createBar(stage, { x0: X0, wide: WIDE, y: Y }),
+    strain: createStrip(stage, { x: ends, y: [-0.35, 0.85], name: 'strain N/AE', unit: 'millistrain' }),
+    moved: createStrip(stage, { x: ends, y: [-2.65, -1.15], name: 'how far the slice moves', unit: 'mm', foot: 'distance from the wall (m)' }),
+    end: createLoad(stage, { hold: true }), step: createLoad(stage, { hold: true }),
+    went: createLines(stage, { color: M.white, width: 3.2, opacity: 0.95, answer: true }), ahead: createLines(stage, { color: M.white, width: 1.6, opacity: 0.3, answer: true }),
+    cut: createLines(stage, { color: M.white, width: 1.5, opacity: 0.55, answer: true }), dot, hold: grip(dot, 0.5),
+    tags: { one: tag(6, { given: true }), two: tag(6, { given: true }), N: tag(8, { answer: true }), u: stage.tag('', { cls: 'live', rank: 9, answer: true }), hint: stage.tag('', { cls: 'hint', rank: 3 }) },
+    offered: true,
+  };
 }
+const kn = (x) => `${signed(x / KN)} kN`;
+const mm = (x) => `${signed(x / MM)} mm`;
 
-function profile(state) {
-  const L = state.kind === 'taper' ? state.L1 : state.L1 + 0.6;
-  if (state.kind === 'taper') {
-    const d0 = state.A1;
-    const d1 = state.A2;
-    const delta = taperedElongation(state.P, L, E, d0, d1);
-    const quad = simpson((x) => {
-      const d = d0 + (d1 - d0) * (x / L);
-      const A = (Math.PI * d * d) / 4;
-      return state.P / (A * E);
-    }, 0, L);
-    const samples = [];
-    let run = 0;
-    for (let i = 0; i <= 40; i++) {
-      const x = (L * i) / 40;
-      const d = d0 + (d1 - d0) * (x / L);
-      const A = (Math.PI * d * d) / 4;
-      if (i) run += (state.P / (A * E)) * (L / 40);
-      samples.push([x, run]);
-    }
-    return { delta, quad, L, Nmax: state.P, samples, gap: Math.abs(delta - quad) / Math.max(Math.abs(delta), 1e-12) };
-  }
-  const L2 = 0.6;
-  const segs = [
-    { N: state.P + state.Q, L: state.L1, A: state.A1, E },
-    { N: state.P, L: L2, A: state.A2, E },
-  ];
-  const delta = barElongation(segs);
-  const quad = simpson((x) => (state.P + state.Q) / (state.A1 * E), 0, state.L1)
-    + simpson((x) => state.P / (state.A2 * E), state.L1, state.L1 + L2);
-  const N = (x) => (x <= state.L1 ? state.P + state.Q : state.P);
-  const A = (x) => (x <= state.L1 ? state.A1 : state.A2);
-  const samples = [];
-  let run = 0;
-  const total = state.L1 + L2;
-  for (let i = 0; i <= 40; i++) {
-    const x = (total * i) / 40;
-    if (i) {
-      const xm = x - total / 80;
-      run += (N(xm) / (A(xm) * E)) * (total / 40);
-    }
-    samples.push([x, run]);
-  }
-  return { delta, quad, L: total, Nmax: state.P + state.Q, samples, gap: Math.abs(delta - quad) / Math.max(Math.abs(delta), 1e-12) };
-}
-
-export default defineLab({
-  id: 'axial',
-  exam: 'u3',
-  title: 'Axial bar',
-  hint: 'The free end moves by the sum of NL/AE. A step in the force, or in the area, changes the slope of that sum.',
-  keys: { ' ': 'sweep' },
-  toggles: [PLAY],
-  // Play applies the load in the drawing, from nothing to its full value; the numbers stay at full load.
-  tick(dt, state) {
-    return advance(state, dt, { lo: 0, hi: 1.25, rate: 0.5, key: 'vis' });
+export default defineScene({
+  id: 'axial', exam: 'u3', title: 'Axial bar', hint: 'Pull either yellow dot to change a load. Slide the white dot along the bar.', gapLimit: 1e-8, scenarios,
+  scene: {
+    views: { bar: { label: 'The bar', flat: true, dir: [0, 0, 1], at: [0.15, -0.12, 0], w: 4.05, h: 3.45 } },
+    hand: {
+      parts: (h) => [{ grip: h.end.grip, axis: 'x', key: 'P' }, { grip: h.step.grip, axis: 'x', key: 'Q' }, { grip: h.hold, axis: 'x', key: 'x' }],
+      down(s, h) { take(s, h); h.from = null; },
+      move(s, h, at, part) {
+        h.from ??= { at, v: s[part.key] };
+        const d = at - h.from.at;
+        if (part.key === 'x') s.x = min(longOf(s), max(0, round((h.from.v + (d / WIDE) * longOf(s)) * 100) / 100));
+        else s[part.key] = min(60 * KN, max(-60 * KN, round((h.from.v + d * h.force) / KN) * KN));
+      },
+      up(s, h) { h.held = false; },
+    },
   },
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('step', s);
-    return s;
+  sliders: [
+    ['x', 'Point on the bar (m from the wall)', (s) => [0, longOf(s), 0.01]],
+    ['P', 'Load at the end (kN)', [-60, 60, 1], CSS.yellow], ['Q', 'Load at the step (kN)', [-60, 60, 1], CSS.yellow],
+    ['L1', 'Length of the first piece (m)', [0.2, 1.2, 0.05]], ['A1', 'Area of the first piece (mm²)', [100, 600, 10]], ['A2', 'Area of the second piece (mm²)', [100, 600, 10]],
+    ['d0', 'Diameter at the wall (mm)', [14, 60, 1]], ['d1', 'Diameter at the end (mm)', [14, 60, 1]], ['E2', 'E of the second piece (GPa)', [40, 220, 1]],
+  ],
+  get: (s, key) => s[key] / { x: 1, P: KN, Q: KN, L1: 1, A1: MM2, A2: MM2, d0: MM, d1: MM, E2: 1e9 }[key],
+  set(s, key, v) {
+    const far = s.x >= longOf(s) - 1e-9;
+    s[key] = v * { x: 1, P: KN, Q: KN, L1: 1, A1: MM2, A2: MM2, d0: MM, d1: MM, E2: 1e9 }[key];
+    if (key === 'L1' && far) s.x = longOf(s);
   },
-  applyScenario: apply,
-  sweep(state) {
-    return { key: 'P', lo: 0, hi: state.kind === 'taper' ? 60e3 : 40e3 };
-  },
-  controls() {
-    return `
-      ${slider('ax-P', 'end load P (kN)', 20, 0, 60, 1)}
-      ${slider('ax-Q', 'step load Q (kN)', 12, 0, 40, 1)}
-      <p class="tiny">The bar is fixed at the left. P pulls the free end. Q pulls at the step. E = 200 GPa. On the taper, the two diameters replace the two areas. The drawing exaggerates the stretch; gold ticks are fixed points of the material, and they spread most where N/AE is largest. Play applies the load.</p>`;
-  },
-  bind(api) {
-    bindSlider('ax-P', (s, v) => { s.P = v * 1e3; }, api);
-    bindSlider('ax-Q', (s, v) => { s.Q = v * 1e3; }, api);
-  },
-  syncControls(state) {
-    const set = (id, val) => {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    };
-    showField('ax-Q', state.kind !== 'taper');
-    set('ax-P', state.P / 1e3);
-    set('ax-Q', state.Q / 1e3);
-  },
-  compute(state) {
-    const p = profile(state);
-    return { ...p, P: state.P, Q: state.Q, kind: state.kind };
-  },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const veiled = hidden();
-    const [top, bottom] = panes(B, 0.5, { long: true });
-    const lam = playing(state) ? Math.min(1, Number(state.vis) || 0) : 1;
-    const taper = state.kind === 'taper';
-    // Depth drawn from the size of the section: the square root of the area, or the diameter.
-    const size = taper
-      ? (x) => (state.A1 + (state.A2 - state.A1) * (x / c.L))
-      : (x) => Math.sqrt(x <= state.L1 ? state.A1 : state.A2);
-    const big = taper ? Math.max(state.A1, state.A2) : Math.sqrt(Math.max(state.A1, state.A2));
-    const half = (x) => (0.16 * c.L * size(x)) / big;
-    // Displacement along the bar, from the samples; drawn so the free end moves a tenth of L.
-    const u = (x) => {
-      const s = c.samples;
-      const i = Math.min(s.length - 2, Math.max(0, Math.floor((x / c.L) * (s.length - 1))));
-      const [x0, u0] = s[i];
-      const [x1, u1] = s[i + 1];
-      return lam * (u0 + ((u1 - u0) * (x - x0)) / Math.max(x1 - x0, 1e-12));
-    };
-    const k = c.delta > 0 ? (0.1 * c.L) / c.delta : 1;
-    const S = sceneIn(B, top, { x0: -0.06 * c.L, x1: 1.3 * c.L, y0: -0.24 * c.L, y1: 0.24 * c.L }, 8);
-    wall(S, 0, -0.22 * c.L, 0.22 * c.L, { side: -1 });
-    stretchedBar(S, c.L, half, u, { k, n: 10 });
-    const end = c.L + k * u(c.L);
-    if (state.P > 0) arrow(S, [end, 0], 0, 26 + 18 * lam, { color: C.pink });
-    if (!taper && state.Q > 0) {
-      const xs = state.L1 + k * u(state.L1);
-      arrow(S, [xs, half(state.L1) + 0.03 * c.L], 0, 16 + 12 * lam, { color: C.pink });
-      arrow(S, [xs, -half(state.L1) - 0.03 * c.L], 0, 16 + 12 * lam, { color: C.pink });
-      if (!veiled) label(S, `Q ${fig((lam * state.Q) / 1e3)} kN`, [xs, half(state.L1)], { color: C.pink, dy: -16 });
-    }
-    if (!veiled) label(S, `P ${fig((lam * state.P) / 1e3)} kN`, [end, 0], { color: C.pink, dx: 30, dy: -14 });
-    if (S.k * c.L > 240) label(S, `stretch drawn ×${fig(k)}`, [0, -0.22 * c.L], { color: C.dim, align: 'left', dy: 6 });
-    if (veiled) return;
-
-    const yHi = Math.max(...c.samples.map((p) => p[1]), 1e-6) * 1.15;
-    const P = chartIn(B, bottom, { lo: 0, hi: c.L }, { lo: 0, hi: yHi * 1e3 });
-    axes(P, { xLabel: 'x (m)', yLabel: 'displacement (mm)' });
-    line(P, c.samples.map(([x, v]) => [x, v * 1e3]), { color: C.teal, width: 3 });
-    if (!taper) {
-      line(P, [[state.L1, 0], [state.L1, yHi * 1e3]], { color: alpha(C.gold, 0.8), width: 2, dash: [5, 4] });
-    }
-    dot(P, c.L, c.delta * 1e3, { color: C.yellow, r: 5 });
-  },
-  law: () => [String.raw`\delta=\sum\frac{NL}{AE}`],
-  liveRows(state, c) {
-    return [
-      kv('end displacement', `${fig(c.delta * 1e3)} mm`),
-      kv('integral check', `${fig(c.quad * 1e3)} mm`),
-      kv('largest internal force', `${fig(c.Nmax / 1e3)} kN`),
-      kv('length', `${fig(c.L)} m`),
-    ].join('');
-  },
-  readout(state, c) {
-    return cells([
-      ['δ end', `${fig(c.delta * 1e3)} mm`],
-      ['∫ N/AE', `${fig(c.quad * 1e3)} mm`],
-      ['N max', `${fig(c.Nmax / 1e3)} kN`],
-      ['length', `${fig(c.L)} m`],
-    ]);
-  },
-  coach(state, c) {
-    if (state.kind === 'taper') {
-      return {
-        title: 'A taper is not the average area',
-        body: String.raw`The end moves ${fig(c.delta * 1e3)} mm. The closed form is $4PL/(\pi E d_0 d_1)$. An average of the two end areas misses it, because $1/d^2$ is not linear.`,
-      };
-    }
+  hidden: (s, key) => (s.kind === 'taper' ? ['Q', 'L1', 'A1', 'A2', 'E2'].includes(key) : key === 'd0' || key === 'd1' || (key === 'E2' && s.scenarioId !== 'metals')),
+  note: 'The movement is drawn many times too large. The small marks beside the bar are where the slices began.',
+  ...mover('x', { to: longOf, watch: 7 }),
+  sweep: (s) => ({ key: 'x', lo: 0, hi: longOf(s) }),
+  compute(s) {
+    const L = longOf(s);
+    const x = min(L, max(0, s.x));
+    const q = slice(s, x);
+    const stresses = s.kind === 'taper' ? [s.P / circleArea(s.d0), s.P / circleArea(s.d1)] : [(s.P + s.Q) / s.A1, s.P / s.A2];
+    const forces = s.kind === 'taper' ? [s.P] : [s.P + s.Q, s.P];
+    const at = s.kind === 'taper' ? L : s.L1;
     return {
-      title: 'The displacement adds up',
-      body: String.raw`Each slice contributes $N\,dx/AE$. The gold line is the step. The free end has moved ${fig(c.delta * 1e3)} mm, which is the whole sum.`,
+      L, x, N: q.N, strain: q.N / (q.A * q.E), stress: q.N / q.A, u: moveOf(s, x), delta: moveOf(s, L), first: moveOf(s, at), second: moveOf(s, L) - moveOf(s, at),
+      Nmax: max(...forces.map(abs)), N1: forces[0], N2: forces.at(-1), s1: stresses[0], s2: stresses[1], most: max(...stresses.map(abs)),
+      // Where a slice has not moved at all, when the bar is pushed back and then pulled out again.
+      still: s.kind !== 'taper' && (s.P + s.Q) * s.P < 0 && moveOf(s, L) * s.P > 0 ? s.L1 + (abs(s.P + s.Q) * s.L1 * s.A2 * s.E2) / (s.A1 * s.E1 * abs(s.P)) : 0,
     };
+  },
+  verify(s, c) {
+    const simpson = (a, b, n = 400) => { if (b - a < 1e-12) return 0; const h = (b - a) / n; const f = (x) => strainAt(s, min(b, max(a + 1e-10, x))); let sum = f(a) + f(b); for (let i = 1; i < n; i++) sum += (i % 2 ? 4 : 2) * f(a + i * h); return (sum * h) / 3; };
+    const upTo = (x) => (s.kind === 'taper' ? simpson(0, x) : simpson(0, min(x, s.L1)) + simpson(s.L1, max(x, s.L1)));
+    const size = max(abs(c.first), abs(c.second), 1e-9);
+    return max(abs(upTo(c.x) - c.u), abs(upTo(c.L) - c.delta), c.still ? abs(upTo(c.still)) : 0) / size;
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, tags } = h;
+    const fresh = h.was !== s.scenarioId;
+    const tells = (k) => !ctx.blind || s.given.includes(k);
+    const taper = s.kind === 'taper';
+    const u = (x) => moveOf(s, x);
+    // The movement and the loads keep one scale while a hand is on them.
+    const big = max(abs(c.delta), abs(c.first), 0.02 * MM);
+    if (fresh || !h.held) h.goal = REACH / ladder(big);
+    h.gain = fresh || !h.gain ? h.goal : h.gain + (h.goal - h.gain) * min(1, 7 * ctx.dt);
+    if (fresh || !h.held) h.force = ladder(max(abs(s.P), 0.6 * abs(s.Q), 5 * KN)) / 0.75;
+    const go = (f) => (ctx.blind ? 0 : max(-0.5, min(0.62, h.gain * u(f * c.L))));
+
+    const deep = (a) => 0.16 + 0.4 * (a / (taper ? 0.05 : 500 * MM2));
+    const f1 = taper ? 1 : s.L1 / c.L;
+    h.bar.draw(taper
+      ? [{ a: 0, b: 1, ha: deep(s.d0), hb: deep(s.d1), stress: c.s2 }]
+      : [{ a: 0, b: f1, ha: deep(s.A1), hb: deep(s.A1), stress: c.s1 }, { a: f1, b: 1, ha: deep(s.A2), hb: deep(s.A2), stress: c.s2 }], go, FULL);
+    h.bar.wall(0, X0, -1, 0.72);
+
+    // A load is an arrow along the bar's middle line. Pushing, its head is on the bar.
+    const put = (o, x, F, text, side) => {
+      const long = abs(F) / h.force;
+      if (F >= 0) o.set([x, Y], [1, 0], long, text, side); else o.set([x + long, Y], [-1, 0], long, text, side, 0);
+      o.knob.visible = o.grip.visible = !ctx.blind;
+    };
+    const tip = X0 + WIDE + go(1);
+    put(h.end, tip + 0.03, s.P, tells('P') ? kn(abs(s.P)) : '', [0.1, 0.36]);
+    const at = X0 + f1 * WIDE + go(f1);
+    if (taper) { h.step.hide(); h.step.grip.visible = false; } else {
+      put(h.step, at, s.Q, s.Q && tells('Q') ? kn(abs(s.Q)) : '', [-sgn(s.Q) * 0.3, deep(max(s.A1, s.A2)) + 0.28]);
+      if (s.scenarioId === 'metals' || (ctx.blind && !s.Q)) { h.step.knob.visible = h.step.grip.visible = false; }
+    }
+
+    // What the question gives, under each piece.
+    const word = s.scenarioId === 'metals' ? [`E = ${fig(s.E1 / 1e9)} GPa`, `E = ${fig(s.E2 / 1e9)} GPa`] : [`${fig(s.A1 / MM2)} mm²`, `${fig(s.A2 / MM2)} mm²`];
+    stage.say(tags.one, taper ? `${fig(s.d0 / MM)} mm` : word[0]);
+    stage.say(tags.two, taper ? `${fig(s.d1 / MM)} mm` : word[1]);
+    const under = Y - 0.76;
+    tags.one.position.set(taper ? X0 + 0.55 : X0 + (f1 * WIDE) / 2, under, 0.3);
+    tags.two.position.set(taper ? X0 + WIDE - 0.3 : X0 + ((1 + f1) * WIDE) / 2, under, 0.3);
+    stage.show(tags.two, taper || s.L2 > 0);
+
+    // The strain, and under it the same strain added up from the wall.
+    const { strain, moved } = h;
+    const e = (x) => strainAt(s, x) * 1e3;
+    const ends = [e(0), e(c.L)];
+    const span = (list) => { const [lo, hi] = [min(0, ...list), max(0, ...list)]; const w = max(hi - lo, 1e-3); return [lo < 0 ? lo - 0.15 * w : 0, hi + 0.18 * w]; };
+    if (!h.held || fresh) {
+      strain.map.fit({ x: [0, c.L], y: span(ends) }, fresh);
+      moved.map.fit({ x: [0, c.L], y: span([c.first / MM, c.delta / MM]) }, fresh);
+    }
+    strain.face(ctx);
+    moved.face(ctx);
+    strain.fill(e, c.x);
+    strain.outline(e, c.L);
+    const spot = (x) => [moved.map.X(x), moved.map.Y(u(x) / MM), 0.1];
+    const run = (a, b) => { const list = Array.from({ length: 41 }, (_, i) => a + ((b - a) * i) / 40); if (!taper && a < s.L1 && b > s.L1) list.push(s.L1); return list.sort((p, q) => p - q).map(spot); };
+    h.went.draw(run(0, c.x));
+    h.ahead.draw(run(c.x, c.L));
+    h.dot.position.set(...spot(c.x).slice(0, 2), 0.3);
+    h.hold.visible = !ctx.blind;
+    const here = strain.map.X(c.x);
+    const on = here + go(c.x / c.L);
+    const half = taper ? deep(s.d0 + ((s.d1 - s.d0) * c.x) / c.L) : deep(c.x <= s.L1 ? s.A1 : s.A2);
+    h.cut.draw([[on, Y + half + 0.06, 0.4], [on, Y - half - 0.06, 0.4], [here, under + 0.2, 0.2]], [[here, strain.map.at.y[1], 0.1], [here, h.dot.position.y, 0.1]]);
+    stage.say(tags.N, `N = ${kn(c.N)}`);
+    tags.N.element.style.color = c.N < 0 ? CSS.blue : CSS.red;
+    tags.N.position.set(min(X0 + WIDE - 0.6, max(X0 + 3.55, here)), strain.map.at.y[1] + 0.26, 0.3);
+    stage.say(tags.u, `${steady(c.u / MM, max(abs(c.first), abs(c.delta)) / MM / 6)} mm`);
+    const low = h.dot.position.y > moved.map.at.y[1] - 0.45;
+    tags.u.position.set(h.dot.position.x + (c.x > 0.55 * c.L ? -0.75 : 0.75), h.dot.position.y + (low ? 0.05 : 0.3), 0.3);
+    stage.say(tags.hint, 'Pull a yellow dot, or slide the white one');
+    tags.hint.position.set(0.9, Y + 0.98, 0.5);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    h.was = s.scenarioId;
+    return [];
+  },
+  law: (s) => (s?.kind === 'taper' ? [String.raw`\delta=\int_0^L\frac{P\,dx}{AE}=\frac{4PL}{\pi E d_0d_1}`] : [String.raw`\delta=\sum\frac{NL}{AE}`]),
+  liveRows: (s, c) => (s.kind === 'taper'
+    ? term('N, everywhere', kn(c.N), c.N < 0 ? CSS.blue : CSS.red) + term('stress at this slice', `${fig(c.stress / 1e6)} MPa`) + term('this slice moves', mm(c.u))
+    : term('N in the first piece', kn(c.N1), c.N1 < 0 ? CSS.blue : CSS.red) + term('N in the second', kn(c.N2), c.N2 < 0 ? CSS.blue : CSS.red) + term('first piece', mm(c.first)) + term('second piece', mm(c.second))) + total('the end moves', mm(c.delta)),
+  coach(s, c) {
+    if (c.most > FULL) return { title: 'Past yield', body: `The stress reaches ${fig(c.most / 1e6)} MPa. Mild steel yields at 250 MPa, so NL/AE no longer holds. Lower a load or thicken the bar.` };
+    if (s.kind === 'taper') return { title: 'Most of the stretch is at the thin end', body: `The force is ${kn(s.P)} at every slice. The area is not the same, so the strain climbs from ${fig(1e3 * strainAt(s, 0))} millistrain at the wall to ${fig(1e3 * strainAt(s, c.L))} at the end. The lower curve gets steeper as it goes.` };
+    if (s.scenarioId === 'metals' && !s.Q) return { title: 'Same force, two slopes', body: `Both pieces carry ${kn(s.P)}. The second metal has an E of ${fig(s.E2 / 1e9)} GPa against 200 for steel, so its piece stretches ${fig(c.second / c.first)} times as much. The stress does not care which metal it is.` };
+    if (c.still) return { title: 'In, then out again', body: `The first piece carries ${kn(c.N1)}, so it is pressed and every slice of it moves toward the wall. The second is pulled and moves the other way. The slice ${fig(c.still)} m from the wall has not moved at all.` };
+    if (!s.Q) return { title: 'One force all along', body: `With no load between the ends, N is ${kn(s.P)} at every slice. The lower line is straight wherever the area stays the same.` };
+    return { title: 'A load is felt only behind it', body: `The load at the step pulls on the first piece and not on the second. So N is ${kn(c.N1)} up to the step and ${kn(c.N2)} after it. The lower curve is the coloured area added up from the wall.` };
   },
 });
