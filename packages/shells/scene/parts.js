@@ -51,7 +51,7 @@ export function createAim(stage, { color = M.white, css = '', rank = 8, reach = 
   };
 }
 
-/** A straight track with its own round numbers. `fit(lo, hi)` sets its ends; `X(s)` places a point. */
+/** A straight track with its own round numbers. `fit(lo, hi)` sets its ends; `X(s)` places a point. Without a `name` the lab writes its own. */
 export function createRuler(stage, { x: [a, b], y, name, unit, most = 9 }) {
   let range = [0, 1];
   let drawn = '';
@@ -77,7 +77,7 @@ export function createRuler(stage, { x: [a, b], y, name, unit, most = 9 }) {
       if (key === drawn) return;
       drawn = key;
       line.visible = marks.visible = true;
-      stage.show(title, true);
+      stage.show(title, !!name);
       const { list } = roundTicks(lo, hi, 6);
       setFatSegments(marks, list.flatMap((s) => [X(s), y - 0.07, 0, X(s), y + 0.07, 0]));
       ticks.forEach((o, i) => {

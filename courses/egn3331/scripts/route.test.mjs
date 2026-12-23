@@ -43,3 +43,11 @@ test('the shackle is now a case of Pins, and its old links open Pins', () => {
     assert.equal(route.labId, 'pins');
   }
 });
+
+test('the brace rod is now a case of Tension test, and its old links open it', () => {
+  for (const hash of [`#/${COURSE}/u2/brace`, `#/${COURSE}/brace`]) {
+    const route = parseRoute(hash);
+    assert.equal(route.examId, 'u2');
+    assert.equal(route.labId, 'tension-test');
+  }
+});

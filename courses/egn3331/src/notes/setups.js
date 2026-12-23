@@ -102,12 +102,8 @@ export const SETUPS = {
         tag: 'a measured stretch',
         lab: 'tension-test',
         scenario: 'steel',
-        setup(s) {
-          s.material = 'steel';
-          s.eps = 0.001;
-          s.unload = 0;
-        },
-        read: (c) => ({ eps: [c.eps * 1e3, 1] }),
+        setup(s) { s.eps = s.peak = 0.001; },
+        read: (c) => ({ eps: [c.eps * 1e3, 1], delta: [c.delta * 1e3, 0.2] }),
       },
     ],
     s2: [
@@ -115,18 +111,14 @@ export const SETUPS = {
         tag: 'on the elastic line',
         lab: 'tension-test',
         scenario: 'steel',
-        setup(s) {
-          s.material = 'steel';
-          s.eps = 0.0005;
-          s.unload = 0;
-        },
+        setup(s) { s.eps = s.peak = 0.0005; },
         read: (c) => ({ stress: [c.stress / 1e6, 100] }),
       },
       {
         tag: 'the brace at 8 kip',
-        lab: 'brace',
+        lab: 'tension-test',
         scenario: 'service',
-        read: (c) => ({ delta: [c.delta / M_PER_IN, 0.0749] }),
+        read: (c) => ({ delta: [c.delta / M_PER_IN, 0.0749], stress: [c.stress / (1e3 * PA_PER_PSI), 18.1] }),
       },
     ],
     s3: [
@@ -136,40 +128,41 @@ export const SETUPS = {
         scenario: 'steel',
         read: (c) => ({ lat: [c.lateral * 1e6, -300], vol: [c.linear * 1e6, 400] }),
       },
+      {
+        tag: 'a cork',
+        lab: 'poisson',
+        scenario: 'cork',
+        read: (c) => ({ lat: [c.lateral * 1e6, 0], vol: [c.linear * 1e6, -1000] }),
+      },
     ],
     s4: [
+      {
+        tag: 'the shear modulus of steel',
+        lab: 'poisson',
+        scenario: 'shear',
+        read: (c) => ({ G: [c.G / 1e9, 76.9], gamma: [c.gamma * 1e3, 1.3], half: [c.diagonal * 1e3, 0.65] }),
+      },
+    ],
+    s5: [
       {
         tag: 'the offset yield',
         lab: 'tension-test',
         scenario: 'alum',
-        setup(s) {
-          s.material = 'alum';
-          s.eps = 276e6 / 68.9e9 + 0.002;
-          s.unload = 0;
-        },
-        read: (c) => ({ stress: [c.stress / 1e6, 276] }),
+        read: (c) => ({ stress: [c.stress / 1e6, 276], eps: [c.eps, 0.00601], set: [c.set, 0.002] }),
       },
       {
         tag: 'energy up to yield',
         lab: 'tension-test',
         scenario: 'steel',
-        setup(s) {
-          s.material = 'steel';
-          s.eps = 250e6 / 200e9;
-          s.unload = 0;
-        },
+        setup(s) { s.eps = s.peak = 250e6 / 200e9; },
         read: (c) => ({ energy: [c.energy / 1e3, 156.3] }),
       },
       {
-        tag: 'unloading from 10 millistrain',
+        tag: 'letting go at 10 millistrain',
         lab: 'tension-test',
         scenario: 'yielded',
-        setup(s) {
-          s.material = 'steel';
-          s.eps = 0.01;
-          s.unload = 0;
-        },
-        read: (c) => ({ set: [c.set * 1e6, 8310], stress: [c.stress / 1e6, 338] }),
+        setup(s) { s.eps = 0; },
+        read: (c) => ({ set: [c.set * 1e6, 8310], most: [c.most / 1e6, 338] }),
       },
     ],
   },

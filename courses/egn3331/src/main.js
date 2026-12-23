@@ -364,7 +364,8 @@ function sceneFrame(lab, s, dt) {
   ctx.dt = dt;
   host.syncViews(lab, s);
   if (grab.held) app.dirty = true;
-  if (!blind() && lab.tick(dt, s, computed, ctx) && (hudWait -= dt) <= 0) app.dirty = true;
+  // The panel follows a few times a second, and once more when the run stops, so it ends on the last value.
+  if (!blind() && lab.tick(dt, s, computed, ctx) && ((hudWait -= dt) <= 0 || !s.run.playing)) app.dirty = true;
   rig.step(dt);
   host.place();
   recompute();

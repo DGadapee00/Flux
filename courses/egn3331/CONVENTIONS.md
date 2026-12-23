@@ -13,12 +13,13 @@
   the plane's normal. Internal loads: N positive in tension, V positive when it acts downward on
   the left piece's face, M positive when the beam sags.
 - **Colours.** A load is yellow, tension red, compression blue, shear green, and what you hold to
-  change the picture white. A stress takes the colour of its sign. Units not rebuilt yet still use
+  change the picture white. A stress takes the colour of its sign. Stretch that
+  springs back is teal and stretch that stays is purple. Units not rebuilt yet still use
   the old set: force pink, normal stress gold, shear stress teal.
 - **Second methods.** Every answer has one: the stress transformation against the inclined-plane
   formulas, the method of joints against the method of sections, a pin's segments against
   V = P/n, bisection on an allowable, and English problems worked in English units.
-- **Rebuilt labs** (Unit 1 so far) are scenes: `src/scene/lab.js` holds what they share, `src/scene/solid.js`
+- **Rebuilt labs** (Units 1 and 2 so far) are scenes: `src/scene/lab.js` holds what they share, `src/scene/solid.js`
   the plates, stresses and loads, and `packages/shells/scene/` the stage. The answer is the picture. You act
   on the part itself, it moves when it opens, and what is under it lines up with it. `compute` is pure
   and `verify` is the second method. In practice nothing on the picture may give an answer away:

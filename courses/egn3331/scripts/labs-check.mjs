@@ -11,9 +11,6 @@ import { loadLab } from '../src/labs/load.js';
 import { mathProse } from '../src/ui/shared.js';
 
 const LIMIT = {
-  'tension-test': 1e-6,
-  poisson: 1e-9,
-  brace: 1e-9,
   axial: 1e-8,
   indeterminate: 1e-12,
   rail: 1e-9,

@@ -7,7 +7,7 @@
 
 export const EXAMS = [
   { id: 'u1', n: 1, title: 'Stress', chapters: '1', date: 'Ch 1', labs: ['cut', 'truss-stress', 'pins'], coming: [] },
-  { id: 'u2', n: 2, title: 'Strain and material behaviour', chapters: '2, 3', date: 'Ch 2–3', labs: ['tension-test', 'poisson', 'brace'], coming: [] },
+  { id: 'u2', n: 2, title: 'Strain and material behaviour', chapters: '2, 3', date: 'Ch 2–3', labs: ['tension-test', 'poisson'], coming: [] },
   { id: 'u3', n: 3, title: 'Axial load', chapters: '4', date: 'Ch 4', labs: ['axial', 'indeterminate', 'rail', 'bridle', 'crack'], coming: [] },
   { id: 'u9', n: 4, title: 'Torsion', chapters: '5', date: 'Ch 5', labs: ['torsion', 'twist', 'motor', 'tubes'], coming: [] },
   { id: 'u6', n: 5, title: 'Bending', chapters: '6', date: 'Ch 6', labs: ['diagrams', 'flexure', 'joist', 'flitch', 'purlin', 'bandsaw'], coming: [] },
@@ -24,8 +24,7 @@ export const LAB_META = {
   'truss-stress': { id: 'truss-stress', exam: 'u1', title: 'Truss stress' },
   pins: { id: 'pins', exam: 'u1', title: 'Pins' },
   'tension-test': { id: 'tension-test', exam: 'u2', title: 'Tension test' },
-  poisson: { id: 'poisson', exam: 'u2', title: 'Poisson' },
-  brace: { id: 'brace', exam: 'u2', title: 'Brace rod', app: true },
+  poisson: { id: 'poisson', exam: 'u2', title: 'Poisson and shear' },
   axial: { id: 'axial', exam: 'u3', title: 'Axial bar' },
   indeterminate: { id: 'indeterminate', exam: 'u3', title: 'Indeterminate bar' },
   rail: { id: 'rail', exam: 'u3', title: 'Welded rail', app: true },
@@ -66,7 +65,7 @@ export const LAB_META = {
 };
 
 /** A lab folded into another. A link to the old one opens the one that took it in. */
-export const MOVED = { shackle: 'pins' };
+export const MOVED = { shackle: 'pins', brace: 'tension-test' };
 
 export const CHAPTER_TITLES = {
   1: 'Stress',

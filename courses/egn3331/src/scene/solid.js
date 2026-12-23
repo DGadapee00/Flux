@@ -58,15 +58,16 @@ function stroke(out, a, b, z, head = 0.11) {
 /**
  * A stress on a straight cut from `a` to `b`. `normal` stands it on the cut: a filled block as tall as the stress,
  * with arrows that leave the face in tension and press on it in compression. `along` lays arrows on the cut.
+ * A stress that the question gives is not an answer, so pass `answer: false` and practice keeps it.
  */
-export function createStress(stage, { color, most = 60, z = 0.3, n = 40 } = {}) {
+export function createStress(stage, { color, most = 60, z = 0.3, n = 40, answer = true } = {}) {
   const pos = new Float32Array((n + 1) * 6);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   g.setIndex(Array.from({ length: n }, (_, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat());
-  const fill = stage.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false })), true);
+  const fill = stage.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false })), answer);
   fill.frustumCulled = false;
-  const lines = stage.add(fatSegments(new Array(most * 18).fill(0), { color, width: 2.4, opacity: 0.95 }), true);
+  const lines = stage.add(fatSegments(new Array(most * 18).fill(0), { color, width: 2.4, opacity: 0.95 }), answer);
   const set = (out) => { lines.visible = out.length > 0; setFatSegments(lines, out); };
   const paint = (c) => { fill.material.color.set(c); lines.material.color.set(c); };
   return {

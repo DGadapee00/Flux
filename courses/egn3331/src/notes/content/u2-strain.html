@@ -8,241 +8,326 @@
 <header class="top">
   <p class="eyebrow">EGN 3331 · Mechanics of Materials · <span data-unit="u2">Unit 2</span> · Ch 2–3</p>
   <h1>Strain and material behaviour</h1>
-  <p class="lede">Stress says how hard the material is pushed. Strain says how much it moves. These notes connect the two for a bar pulled along its axis, then read a tension curve through yield, unloading, creep and fatigue. Every number is computed by the course's library and checked a second way.</p>
+  <p class="lede">Stress says how hard the metal is pulled. Strain says how far it moves. The material connects the two. These notes start with a bar that springs back, then pull it until it does not.</p>
   <div class="legend">
-    <span><i class="swatch" style="background: var(--gold)"></i>Normal stress and the elastic slope</span>
-    <span><i class="swatch" style="background: var(--teal)"></i>Strain, lateral contraction, volume change</span>
-    <span><i class="swatch" style="background: var(--yellow)"></i>The point you are on</span>
-    <span><i class="swatch" style="background: var(--pink)"></i>The axial load</span>
+    <span><i class="swatch" style="background: var(--yellow)"></i>The load</span>
+    <span><i class="swatch" style="background: var(--red)"></i>A pull, and a side that grows</span>
+    <span><i class="swatch" style="background: var(--blue)"></i>A push, and a side that shrinks</span>
+    <span><i class="swatch" style="background: var(--green)"></i>Shear</span>
+    <span><i class="swatch" style="background: var(--teal)"></i>Stretch that springs back</span>
+    <span><i class="swatch" style="background: #b58bc8"></i>Stretch that stays</span>
   </div>
   <nav class="toc">
     <a href="#s1"><span>01</span>Strain</a>
     <a href="#s2"><span>02</span>Hooke's law</a>
     <a href="#s3"><span>03</span>Poisson's ratio</a>
-    <a href="#s4"><span>04</span>The tension curve</a>
-    <a href="#s5"><span>05</span>Creep and fatigue</a>
-    <a href="#s6"><span>06</span>Formula sheet</a>
+    <a href="#s4"><span>04</span>Shear and G</a>
+    <a href="#s5"><span>05</span>The tension curve</a>
+    <a href="#s6"><span>06</span>Creep and fatigue</a>
+    <a href="#s7"><span>07</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
-<h3>Part 1 · Strain and Hooke's law <span class="sub">| how much it moves | a straight line | Reference</span></h3>
+<h3>Part 1 · Strain and Hooke's law <span class="sub">| how far it moves | a straight line | Reference</span></h3>
 
 <section class="topic" id="s1">
 <h2><span class="n">01</span>Strain</h2>
-<p>Strain is a change of length compared with the length the body had. It has no units. A stretch of 0.2 mm in a 200 mm bar is the same strain as a stretch of 2 mm in a 2 m bar.</p>
-<div class="box why"><span class="tag">Where the definition comes from</span>
-<p>Take a line of original length \(L_0\). After the load it is \(L\). The change is \(\Delta L = L - L_0\). The engineering normal strain uses the original length as the yardstick:</p>
+<p>A long bar stretches more than a short one under the same stress. To compare them, divide the stretch by the length. That ratio is the strain. It has no units.</p>
+<div class="box why"><span class="tag">The definition</span>
+<p>A line of length \(L_0\) becomes \(L\) under load. Its engineering normal strain is the change over the length it started with:</p>
 \[
-\varepsilon = \frac{\Delta L}{L_0}
+\varepsilon = \frac{L - L_0}{L_0} = \frac{\Delta L}{L_0}
 \]
-<p>A positive \(\varepsilon\) is a stretch. A negative one is a shortening. The definition uses the original length, so two bars of different size can be compared.</p>
+<p>A stretch is positive. A shortening is negative. Metals below yield strain by about a thousandth, so a handy unit is the millistrain, 0.001. A microstrain, µε, is a millionth.</p>
 </div>
-<p>Shear strain is the change of a right angle. For a small angle, in radians,</p>
+<div class="box why"><span class="tag">Shear strain</span>
+<p>A normal strain changes a length. A shear strain changes a right angle. Hold the bottom edge of a plate of height \(h\) and slide its top edge by \(\delta\). The corner loses the angle</p>
 \[
 \gamma \approx \tan\gamma = \frac{\delta}{h}
 \]
-<p>where \(\delta\) is the sideways slide of a face and \(h\) is the height of that face. The small-angle step is the idealisation. A large rotation needs the tangent left in.</p>
+<p>in radians. The step from the tangent to the angle is safe while the angle is small.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · a measured stretch</span>
-<p>A bar 200 mm long stretches 0.20 mm. The engineering strain is</p>
+<p>A bar 200 mm long stretches 0.20 mm. The strain is</p>
 \[
 \varepsilon = \frac{0.20}{200} = 0.001
 \]
-<p>That is 1 millistrain, or 0.1%. The Tension test lab plots this strain on the horizontal axis.</p>
+<p>That is 1 millistrain, or 0.1%. The same strain in a 2 m bar is a stretch of 2 mm.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Percent and decimal strain are not the same number. 0.1% is a strain of 0.001. 0.001 reported as a percent is 100 times too small. 0.1 reported as millistrain is 10 times too small: 0.1% is 1 millistrain.</p>
+<p>Percent, decimal and millistrain are three ways to write one strain. 0.1% is 0.001, and that is 1 millistrain. Write the unit each time.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Engineering strain divides by the original length. Once the stretch is large, the current length is the better yardstick, and that is true strain. These notes stay with engineering strain. It matches the small-strain Hooke's law in the next section.</p>
+<p>Engineering strain always divides by the first length. Once a bar has stretched a lot, the length it has now is the better yardstick. That is true strain. These notes stay with small strains, where the two agree.</p>
 </div>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">02</span>Hooke's law</h2>
-<p>In the straight part of a tension curve, stress and strain stay in proportion. The slope is Young's modulus \(E\):</p>
+<p>Pull a metal bar gently and stress and strain grow together, in a fixed ratio. That ratio is Young's modulus \(E\), the first slope of the tension curve:</p>
 \[
-\sigma = E\varepsilon, \qquad \varepsilon = \frac{\sigma}{E}
+\textcolor{#fc6255}{\sigma} = E\varepsilon, \qquad \varepsilon = \frac{\textcolor{#fc6255}{\sigma}}{E}
 \]
-<p>Roylance §1.1 introduces this as the elastic response. \(E\) is a property of the material. A stiffer material has a larger \(E\), so the same stress produces less strain.</p>
-<div class="box why"><span class="tag">From the bar to the elongation</span>
-<p>On a uniform bar the stress is \(P/A\) and the strain is the same at every cross-section. The stretch of a length \(L\) is strain times length:</p>
+<p>\(E\) belongs to the material, not to the bar. Steel is about 200 GPa and aluminium about 70. So 200 MPa stretches steel by 1 millistrain and aluminium by nearly 3. Roylance §1.1 is the matching reading.</p>
+<div class="box why"><span class="tag">From the strain to the stretch</span>
+<p>In a uniform bar under a load \(P\) the stress is \(P/A\) everywhere, so the strain is the same everywhere. The stretch is that strain times the length:</p>
 \[
-\delta = \varepsilon L = \frac{PL}{AE}
+\delta = \varepsilon L = \frac{\textcolor{#f4d345}{P}L}{AE}
 \]
-<p>Double the load, or the length, and the elongation doubles. Double the area, or the modulus, and it halves. The stress itself does not depend on \(L\) or \(E\).</p>
+<p>Twice the load or twice the length gives twice the stretch. Twice the area or twice the modulus gives half. The yield strength is not in it. A stronger steel has the same \(E\), so it stretches as much. It can carry more before it yields.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · on the elastic line</span>
-<p>A mild-steel model uses \(E = 200\) GPa. At a strain of 0.0005 the stress is</p>
+<p>Mild steel has \(E = 200\) GPa. At a strain of 0.0005 the stress is</p>
 \[
 \sigma = (200\times 10^{9})(0.0005) = 100\ \mathrm{MPa}
 \]
-<p>The point is still under the 250 MPa yield of that model, so unloading would walk back down the same line.</p>
+<p>It yields at 250 MPa, so this bar springs all the way back.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the brace at 8 kip</span>
-<p>An A36 brace is 3/4 in in diameter and 10 ft long. The AISC specification takes \(E = 29{,}000\) ksi for structural steel. ASTM A36 requires a minimum yield of 36 ksi. The diameter and the length are assumed. The area is</p>
+<p>A steel frame is held square by a brace rod, 3/4 in across and 10 ft long. The AISC specification takes \(E = 29{,}000\) ksi for structural steel. ASTM A36 asks for a yield of at least 36 ksi. The size of the rod is assumed. Its area is</p>
 \[
 A = \pi(0.75)^{2}/4 = 0.442\ \mathrm{in}^{2}
 \]
-<p>At 8 kip the stress is \(8/0.442 = 18.1\) ksi, under 36 ksi, so the elastic formula applies. The length in inches is 120.</p>
+<p>At 8 kip the stress is \(8/0.442 = 18.1\) ksi. That is half of yield, so \(PL/AE\) holds. The length is 120 in:</p>
 \[
 \delta = \frac{(8)(120)}{(0.442)(29000)} = 0.0749\ \mathrm{in}
 \]
-<p>The Brace rod lab draws this elongation against the load. The gold line on that chart is the yield load.</p>
+<p>It would yield at \(36\times 0.442 = 15.9\) kip.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · strong enough and stiff enough</span>
+<p>A steel hanger 2 m long carries 30 kN. Its stress must stay under 150 MPa and it must not stretch more than 1 mm. Each limit asks for an area:</p>
+\[
+\begin{aligned}
+A_{\text{stress}} &= \frac{P}{\sigma} = \frac{30000}{150}\\[2pt]
+&= 200\ \mathrm{mm^2}\\[6pt]
+A_{\text{stretch}} &= \frac{PL}{E\delta} = \frac{(30000)(2000)}{(200000)(1)}\\[2pt]
+&= 300\ \mathrm{mm^2}
+\end{aligned}
+\]
+<p>The larger area meets both. The stretch decides, and \(d = \sqrt{4(300)/\pi} = 19.5\) mm. A stronger steel would not help here.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Feet and inches do not mix inside \(PL/AE\). If \(E\) is in ksi and \(A\) is in square inches, \(L\) has to be in inches and \(P\) in kip. Leaving a 10 ft length as 10 makes the elongation twelve times too small.</p>
+<p>Feet and inches do not mix inside \(PL/AE\). With \(E\) in ksi and \(A\) in square inches, \(P\) is in kip and \(L\) in inches. Leave 10 ft as 10 and the stretch comes out twelve times too small.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Hooke's law here is one-dimensional and linear. It stops being the right description once the stress passes yield, and it says nothing about temperature, rate or a stress in a second direction. Poisson's ratio, in the next section, is the first of those extra directions.</p>
+<p>This is one stress, along one direction, below yield. Stress in a second direction changes the strain in the first. That is <span data-unit="u4">Unit 7</span>.</p>
 </div>
 <p class="view">Another view: <a href="https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/resources/lec8/">2.001 lecture 8</a> treats uniaxial loading and the measured shape of a tension curve.</p>
 </section>
 </div>
 
 <div class="part">
-<h3>Part 2 · Sideways strain and the curve <span class="sub">| Poisson | yield | unloading | Reference</span></h3>
+<h3>Part 2 · The other directions <span class="sub">| Poisson | volume | shear | Reference</span></h3>
 
 <section class="topic" id="s3">
 <h2><span class="n">03</span>Poisson's ratio</h2>
-<p>A bar pulled along its axis gets thinner. Poisson's ratio \(\nu\) is the size of that sideways strain compared with the axial strain:</p>
+<p>Pull a block and it gets longer. It also gets thinner, on both of its other sides. Poisson's ratio \(\nu\) says how much of the strain along the pull shows up across it:</p>
 \[
-\varepsilon_{\mathrm{lat}} = -\nu\,\varepsilon
+\varepsilon_{\text{side}} = -\nu\,\varepsilon
 \]
-<p>The minus sign is the contraction. For most metals \(\nu\) is near 0.3. Roylance §2.2 meets the same ratio in the wall of a pressure vessel.</p>
-<div class="box why"><span class="tag">The volume change</span>
-<p>The three edge strains are \(\varepsilon\), \(-\nu\varepsilon\) and \(-\nu\varepsilon\). Add them. That sum is the linear volume strain:</p>
+<p>The minus sign is the drawing in. Press the block and both signs flip: it gets shorter and wider. For most metals \(\nu\) is near 0.3. Rubber is close to 0.5. Cork is close to 0.</p>
+<div class="box why"><span class="tag">What happens to the volume</span>
+<p>One side grows by \(\varepsilon\). Two sides change by \(-\nu\varepsilon\). For small strains the volume strain is the three added up:</p>
 \[
-\frac{\Delta V}{V} \approx \varepsilon(1 - 2\nu)
+\frac{\Delta V}{V} \approx \textcolor{#fc6255}{\varepsilon} \textcolor{#58c4dd}{{}-\nu\varepsilon-\nu\varepsilon} = \varepsilon(1-2\nu)
 \]
-<p>At \(\nu = 1/2\) the factor is zero. The shape changes and, in this small-strain count, the volume does not. Rubber is close to that. Steel is not: with \(\nu = 0.3\) a tensile strain increases the volume.</p>
-<p>The exact volume change keeps the products of the stretches, \((1+\varepsilon_x)(1+\varepsilon_y)(1+\varepsilon_z) - 1\). The linear formula drops the terms in \(\varepsilon^{2}\) and \(\varepsilon^{3}\). They are small while the strain is small. The Poisson lab plots both.</p>
+<p>The lab lays these three strains end to end. Steel keeps 0.4 of the pull as extra volume. At \(\nu = 1/2\) the two sides take back all of it, and the block changes shape but not volume.</p>
+<p>Multiplied out in full, the change is \((1+\varepsilon)(1-\nu\varepsilon)^2 - 1\). The sum drops the terms in \(\varepsilon^2\). At 1 millistrain they are a millionth, and the lab prints both numbers so you can see that they agree.</p>
 </div>
-<p>The same two constants fix the shear modulus. An isotropic linear material cannot have an independent \(G\):</p>
-\[
-G = \frac{E}{2(1+\nu)}
-\]
 <div class="box ex"><span class="tag">Worked example · steel at one millistrain</span>
-<p>Axial strain 0.001, \(\nu = 0.30\).</p>
+<p>The strain along the pull is 0.001 and \(\nu = 0.30\):</p>
 \[
-\varepsilon_{\mathrm{lat}} = -0.30\times 0.001 = -0.000300
+\begin{aligned}
+\varepsilon_{\text{side}} &= -0.30\times 0.001 = -0.000300\\[2pt]
+\frac{\Delta V}{V} &\approx 0.001(1 - 0.60) = 0.000400
+\end{aligned}
 \]
+</div>
+<div class="box ex"><span class="tag">Worked example · a cork</span>
+<p>Press a cork along its length to a strain of −0.001. Its \(\nu\) is taken as 0, so the sides change by</p>
 \[
-\frac{\Delta V}{V} \approx 0.001(1 - 0.60) = 0.000400
+\varepsilon_{\text{side}} = -(0)(-0.001) = 0
 \]
-<p>For \(E = 200\) GPa the shear modulus is</p>
-\[
-G = \frac{200}{2(1.30)} = 76.9\ \mathrm{GPa}
-\]
+<p>It does not swell against the neck of the bottle. A rubber stopper with \(\nu = 0.49\) would swell by 0.00049 and jam harder the harder you push.</p>
+<p>All of the shortening is lost volume: \(-0.001(1 - 0) = -0.001\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Two slips are common. Dropping the minus sign makes a stretched bar thicker. Writing \(\varepsilon(1-\nu)\) instead of \(\varepsilon(1-2\nu)\) counts only one sideways strain. There are two lateral directions.</p>
+<p>There are two sides, not one. \(\varepsilon(1-\nu)\) counts only one of them. Look at the block from its end: both the height and the depth draw in.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Poisson's ratio here is a constant. In a plastic metal it moves toward 1/2, because plastic flow changes shape much more than volume. The linear formula is also a small-strain formula. The lab's exact curve peels away once the strain is no longer small.</p>
+<p>\(\nu\) is a constant only below yield. When a metal yields it flows at nearly constant volume, so its ratio moves toward 1/2. The model also takes the block to be the same in all directions. Wood and cork are not.</p>
 </div>
+<p class="view">Another view: <a href="https://en.wikipedia.org/wiki/Poisson%27s_ratio">Poisson's ratio on Wikipedia</a> has a table of values for many materials, and the story of the cork.</p>
 </section>
 
 <section class="topic" id="s4">
-<h2><span class="n">04</span>The tension curve</h2>
-<p>A tension test pulls a coupon and records stress against strain. The first slope is \(E\). The stress at which a permanent strain remains is the yield strength. A mild steel shows a sharp corner. An aluminium alloy does not, so yield is defined by a line.</p>
-<div class="box why"><span class="tag">The 0.2% offset</span>
-<p>Draw a line of slope \(E\) that crosses the strain axis at 0.002 instead of at the origin:</p>
+<h2><span class="n">04</span>Shear and G</h2>
+<p>Shear stress and shear strain have a straight line of their own. Its slope is the shear modulus \(G\):</p>
 \[
-\sigma = E(\varepsilon - 0.002)
+\textcolor{#83c167}{\tau} = G\gamma
 \]
-<p>The stress where that line meets the measured curve is the 0.2% offset yield. A Ramberg–Osgood fit is built so the meeting happens at a chosen stress \(\sigma_Y\):</p>
+<p>\(G\) is not a new fact about the material. If it is the same in all directions, \(E\) and \(\nu\) already fix it.</p>
+<div class="box why"><span class="tag">A shear is a pull and a push</span>
+<p>Take a square with shear stress \(\tau\) on its four edges. Cut it along a diagonal and keep one half. Each of its two edges, of length \(a\), carries a force \(\tau a\) for each unit of thickness. Together they pull straight across the cut with \(\sqrt2\,\tau a\). The cut is \(\sqrt2\,a\) long, so the stress on it is</p>
 \[
-\varepsilon = \frac{\sigma}{E} + 0.002\left(\frac{\sigma}{\sigma_Y}\right)^{n}
+\sigma = \frac{\sqrt2\,\tau a}{\sqrt2\,a} = \tau
 \]
-<p>At \(\sigma = \sigma_Y\) the second term is exactly 0.002. The offset line and the curve meet there by construction. The exponent \(n\) is a fit, not a specification.</p>
+<p>On one diagonal that is a pull. On the other it is a push. The lab shows the same square turned by 45°, with a pull \(\tau\) on two faces and a push \(\tau\) on the other two.</p>
+<p>So the long diagonal is stretched twice over. The pull along it gives \(\tau/E\). The push across it lengthens it by another \(\nu\tau/E\):</p>
+\[
+\varepsilon_{\text{diagonal}} = \textcolor{#fc6255}{\frac{\tau}{E} + \nu\frac{\tau}{E}} = \frac{(1+\nu)\tau}{E}
+\]
 </div>
-<div class="box why"><span class="tag">Energy and the permanent set</span>
-<p>Up to a sharp yield the area under the curve is a triangle. That energy per volume is the modulus of resilience:</p>
+<div class="box why"><span class="tag">From the diagonal to G</span>
+<p>Now look at the shape. A unit square sheared by \(\gamma\) has a long diagonal of \(\sqrt{(1+\gamma)^2 + 1}\). For a small \(\gamma\) that is \(\sqrt2\,(1 + \gamma/2)\). So the strain along the diagonal is \(\gamma/2\). Set the two equal:</p>
 \[
-U_r = \frac{\sigma_Y^{2}}{2E}
+\frac{\gamma}{2} = \frac{(1+\nu)\tau}{E}
+\quad\Rightarrow\quad
+G = \frac{\tau}{\gamma} = \frac{E}{2(1+\nu)}
 \]
-<p>Past yield, unload along a line of slope \(E\), not along the new shallow slope. The line hits zero stress at a strain above zero. That leftover strain is the permanent set:</p>
-\[
-\varepsilon_p = \varepsilon - \frac{\sigma}{E}
-\]
-<p>Below yield, \(\sigma = E\varepsilon\), so the set is zero.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · the offset yield</span>
-<p>Take a typical 6061-T6 card: \(E = 68.9\) GPa and an offset yield of 276 MPa. The exponent \(n = 10\) is assumed. The strain at that stress is</p>
+<div class="box ex"><span class="tag">Worked example · the shear modulus of steel</span>
+<p>Steel has \(E = 200\) GPa and \(\nu = 0.30\):</p>
 \[
-\varepsilon = \frac{276}{68900} + 0.002 = 0.00601
+G = \frac{200}{2(1.30)} = 76.9\ \mathrm{GPa}
 \]
-<p>The Tension test lab, on the aluminium scenario, sits on this point. The dashed line is the offset line.</p>
+<p>A shear stress of 100 MPa turns the corner by \(\gamma = 100/76900 = 0.0013\). The long diagonal grows by half of that, 0.00065.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · energy up to yield</span>
-<p>The mild-steel model yields at 250 MPa with \(E = 200\) GPa. The resilience is</p>
+<div class="box ex"><span class="tag">Worked example · a rubber pad</span>
+<p>A machine foot sits on a rubber pad, 100 mm by 50 mm and 20 mm thick, with \(G = 1\) MPa. The machine pushes sideways with 400 N. The push is spread over the glued face:</p>
 \[
-U_r = \frac{(250\times 10^{6})^{2}}{2\times 200\times 10^{9}} = 156.3\ \mathrm{kJ/m}^{3}
+\tau = \frac{400}{(0.100)(0.050)} = 80\ \mathrm{kPa}
 \]
-<p>The yield strain is \(250/200000 = 0.00125\), which is 1.25 millistrain. The lab's energy readout at that strain is this triangle.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · unloading from 10 millistrain</span>
-<p>The same steel is pulled to a strain of 0.010 and released. The stress on the bilinear curve, with a tangent modulus of 10 GPa, is</p>
-\[
-\sigma = 250 + 10(10 - 1.25) = 338\ \mathrm{MPa}
-\]
-<p>The recovered strain is \(338/200000 = 0.00169\). The permanent set is</p>
-\[
-\varepsilon_p = 0.010 - 0.00169 = 0.00831
-\]
-<p>That is 8310 µε. Release the load in the lab and the point slides down the gold line to this strain.</p>
+<p>The angle is \(\gamma = \tau/G = 0.080/1 = 0.08\). Over the 20 mm of thickness the foot slides \(0.08\times 20 = 1.6\) mm. That is why such pads are used: a steel pad of the same size would hardly move.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Unloading does not follow the shallow slope past yield. That slope is the tangent modulus while the load is still increasing. Take the load off and the slope returns to \(E\). Using the tangent modulus for the recovery leaves almost the whole strain behind.</p>
+<p>The strain along the diagonal is \(\gamma/2\), not \(\gamma\). And the 2 in \(2(1+\nu)\) comes from there. Leave it out and \(G\) comes out twice too large.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The steel curve here is two straight lines. A real mild steel has a yield plateau and then a rounded rise, and the yield stress depends on the rate and on the heat treatment. The aluminium curve is one Ramberg–Osgood fit with an assumed exponent. Neither curve knows about a neck, where the stress the engineer computes from the original area stops matching the stress in the material.</p>
+<p>The step works only for a material that is the same in all directions. Wood, composites and single crystals have a \(G\) that must be measured on its own.</p>
 </div>
 </section>
 </div>
 
 <div class="part">
-<h3>Part 3 · Time, cycles, and the sheet <span class="sub">| creep | fatigue | formulas | Reference</span></h3>
+<h3>Part 3 · Past the straight line <span class="sub">| yield | letting go | energy | Reference</span></h3>
 
 <section class="topic" id="s5">
-<h2><span class="n">05</span>Creep and fatigue</h2>
-<p>The tension curve is a short test at room temperature. Two other ways a metal fails sit outside that picture. Creep is strain that grows with time under a steady load, usually when the metal is hot. Fatigue is a crack that grows under a stress that keeps reversing, even when the peak is under yield.</p>
-<p>An S-N curve plots stress amplitude against the number of cycles to failure. Some steels show an endurance limit: a stress amplitude below which the stated curve does not predict a failure, however many cycles you add. Aluminium alloys generally do not. The curve in a problem is the one the problem states. There is no lab for it. The reading is the skill.</p>
-<div class="box ex"><span class="tag">Worked example · a stated endurance limit</span>
-<p>A problem states an endurance limit of 180 MPa for fully reversed bending. A part cycles at 120 MPa. 120 is under 180, so this S-N model predicts no fatigue failure. The same part at 220 MPa is over the limit, so the model assigns a finite life. The life itself comes from the curve the problem draws. The limit alone does not give the number of cycles.</p>
+<h2><span class="n">05</span>The tension curve</h2>
+<p>A tension test pulls a bar until it breaks and draws stress against strain. The curve starts as a straight line of slope \(E\). Then it bends over. Past that point the bar no longer springs all the way back.</p>
+<div class="box why"><span class="tag">Letting go</span>
+<p>Pull a bar past yield and take the load off. It does not go back along the curve. It comes down a new line, and that line has the first slope, \(E\). So the part that springs back is still \(\sigma/E\), and the rest stays:</p>
+\[
+\textcolor{#b58bc8}{\varepsilon_p} = \varepsilon - \textcolor{#5cd0b3}{\frac{\sigma}{E}}
+\]
+<p>The strain that stays is the permanent set. Below yield \(\sigma = E\varepsilon\), and nothing stays.</p>
+<p>Pull the bar again and it climbs the same line. It yields only when it gets back to where it left the curve. Stretching has raised its yield stress. That is strain hardening. Bent wire and rolled sheet are stronger for the same reason.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a bolt at room temperature</span>
-<p>A steel bolt at room temperature holds 60% of yield. In this course the strain is the elastic strain \(\sigma/E\), and it does not grow with time. Creep would be a second term that increases while the load sits there. That term is left out for room-temperature steel. Roylance §6.2 is the place to read what the term looks like when the metal is hot.</p>
+<div class="box why"><span class="tag">Yield without a corner</span>
+<p>Mild steel has a corner, so its yield stress is plain to see. Aluminium bends over slowly. For it, yield is a rule. Draw a line of slope \(E\) that starts at a strain of 0.002:</p>
+\[
+\sigma = E(\varepsilon - 0.002)
+\]
+<p>The stress where it meets the curve is the 0.2% offset yield. You have met this line already. It is the one the bar comes down when you let go. So the offset yield is the stress that leaves 0.2% behind.</p>
+<p>The lab draws aluminium with the Ramberg–Osgood formula, which puts 0.002 at \(\sigma_Y\) on purpose:</p>
+\[
+\varepsilon = \frac{\sigma}{E} + 0.002\left(\frac{\sigma}{\sigma_Y}\right)^{n}
+\]
+</div>
+<div class="box why"><span class="tag">Energy</span>
+<p>The area under the curve is the energy each cubic metre of metal takes in. Up to yield it is a triangle, and all of it comes back. That is the modulus of resilience:</p>
+\[
+U_r = \frac{\sigma_Y^{2}}{2E}
+\]
+<p>Past yield the bar gives back only the triangle under the line it comes down. The rest of the area has become heat and a changed metal. The whole area up to the break is the toughness.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · letting go at 10 millistrain</span>
+<p>Mild steel is pulled to a strain of 0.010. The model yields at 250 MPa and climbs at 10 GPa after that. Yield is at \(250/200 = 1.25\) millistrain. In millistrain and GPa the stress is</p>
+\[
+\sigma = 250 + 10(10 - 1.25) = 338\ \mathrm{MPa}
+\]
+<p>Let go, and \(338/200{,}000 = 0.00169\) springs back:</p>
+\[
+\varepsilon_p = 0.010 - 0.00169 = 0.00831
+\]
+<p>A bar 200 mm long stays 1.66 mm longer. Pulled again, it yields at 338 MPa.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · the offset yield</span>
+<p>A typical 6061-T6 aluminium has \(E = 68.9\) GPa and an offset yield of 276 MPa. The exponent \(n = 10\) is assumed. The strain there is</p>
+\[
+\varepsilon = \frac{276}{68900} + 0.002 = 0.00601
+\]
+<p>Let go at that point and 0.00401 springs back. What stays is 0.002, as the rule says.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · energy up to yield</span>
+<p>Mild steel yields at 250 MPa:</p>
+\[
+U_r = \frac{(250\times 10^{6})^{2}}{2\times 200\times 10^{9}} = 156.3\ \mathrm{kJ/m}^{3}
+\]
+<p>A spring steel that yields at 1000 MPa has the same \(E\). Its stress is four times larger, so it stores sixteen times as much, 2500 kJ/m³. That is why springs are made of it.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>An endurance limit is not a promise that the part lasts forever. It is a feature of the S-N model you were given, for that surface, that size and that fully reversed stress. A mean stress, a corrosive environment or a scratch moves the curve. Creep is the opposite confusion: it is not the cause of a room-temperature bolt loaded once.</p>
+<p>The way back has slope \(E\), not the shallow slope past yield. Use the shallow slope and nearly all of the strain seems to spring back. It does not. Of the 10 millistrain above, 1.69 did.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>No creep rate and no crack-growth law are computed in this unit. The problems only ask you to read a curve they state, and to remember which phenomenon belongs to time at temperature and which belongs to cycles. A design against either one needs the data for that alloy, not the room-temperature modulus.</p>
+<p>The steel here is two straight lines. Real mild steel runs flat for a while after yield and then climbs in a curve, and its yield stress depends on how fast you pull and how it was made. Near the end a bar thins at one place, a neck. From there the load divided by the first area is no longer the stress in the metal.</p>
 </div>
 </section>
 
 <section class="topic" id="s6">
-<h2><span class="n">06</span>Formula sheet</h2>
-<p>Engineering normal strain, and small shear strain:</p>
+<h2><span class="n">06</span>Creep and fatigue</h2>
+<p>The tension test is one slow pull at room temperature. Metal can also fail with time and with repetition. Creep is strain that keeps growing under a steady load, mostly in hot metal. Fatigue is a crack that grows a little with each cycle of a load, even when the peak is far below yield.</p>
+<p>An S–N curve gives the life. It plots the stress amplitude \(S\) against the number of cycles to failure \(N\), with both axes on log scales. Many steels have an endurance limit, an amplitude below which the curve is flat and gives no failure. Aluminium alloys mostly do not: their curve keeps falling. There is no lab for this. The skill is reading the curve.</p>
+<div class="box ex"><span class="tag">Worked example · reading a life</span>
+<p>A steel's S–N line passes through 400 MPa at \(10^3\) cycles and 200 MPa at \(10^6\), and is flat after that. A part cycles at 300 MPa. The line is straight in the logs, so find how far along it 300 is:</p>
+\[
+\frac{\log(400/300)}{\log(400/200)} = \frac{0.125}{0.301} = 0.415
+\]
+<p>\(\log N\) is the same fraction of the way from 3 to 6:</p>
+\[
+\begin{aligned}
+\log N &= 3 + 3(0.415) = 4.25\\
+N &= 10^{4.25} \approx 18{,}000\ \text{cycles}
+\end{aligned}
+\]
+<p>At 150 MPa the part is under the endurance limit, and the line gives no failure.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a bolt at room temperature</span>
+<p>A steel bolt holds a steady 60% of its 250 MPa yield, at room temperature. Its strain is \(\sigma/E = 150/200{,}000 = 0.00075\), today and next year. Creep in steel matters once it is hot, at roughly a third of its melting temperature on the absolute scale or more. The load does not cycle, so fatigue does not apply either.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>An endurance limit is not a promise. It belongs to one surface, one size and one kind of cycle. A scratch, a sharp corner or salt water lowers it, and some metals have none at all.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>No creep rate and no crack growth are worked out in this unit. Test bars also scatter: the same amplitude can give lives that differ many times over. A design needs data for its own alloy, and a margin. Roylance §6.2 covers creep and §6.5 covers fatigue.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">07</span>Formula sheet</h2>
+<p>Strain:</p>
 \[
 \varepsilon = \frac{\Delta L}{L_0}, \qquad \gamma \approx \frac{\delta}{h}
 \]
-<p>Hooke's law, elongation of a uniform bar, and the shear modulus:</p>
+<p>Below yield, and the stretch of a uniform bar:</p>
 \[
-\sigma = E\varepsilon, \qquad \delta = \frac{PL}{AE}, \qquad G = \frac{E}{2(1+\nu)}
+\sigma = E\varepsilon, \qquad \tau = G\gamma, \qquad \delta = \frac{PL}{AE}
 \]
-<p>Lateral strain and the linear volume change:</p>
+<p>The other directions:</p>
 \[
-\varepsilon_{\mathrm{lat}} = -\nu\varepsilon, \qquad \frac{\Delta V}{V} \approx \varepsilon(1-2\nu)
+\begin{aligned}
+\varepsilon_{\text{side}} &= -\nu\varepsilon\\[2pt]
+\frac{\Delta V}{V} &\approx \varepsilon(1-2\nu)\\[2pt]
+G &= \frac{E}{2(1+\nu)}
+\end{aligned}
 \]
-<p>Resilience, and the permanent set after unloading along \(E\):</p>
+<p>The strain that stays, and the energy up to yield:</p>
 \[
-U_r = \frac{\sigma_Y^{2}}{2E}, \qquad \varepsilon_p = \varepsilon - \frac{\sigma}{E}
+\varepsilon_p = \varepsilon - \frac{\sigma}{E}, \qquad U_r = \frac{\sigma_Y^{2}}{2E}
 \]
-<p>Citations: Roylance §1.1 (elastic response), §1.4 (the tension curve), §2.2 (Poisson's ratio), §3.1 (strain), §6.1 (yield), §6.2 (creep), §6.5 (fatigue). Buckling of a long brace is <span data-unit="u11">Unit 10</span>.</p>
+<p>Reading: Roylance §1.1 (elastic response), §1.4 (the tension curve), §2.2 (Poisson's ratio), §3.1 (strain), §6.1 (yield), §6.2 (creep), §6.5 (fatigue).</p>
 </section>
 </div>
 </main>

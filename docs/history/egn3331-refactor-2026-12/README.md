@@ -19,3 +19,13 @@ What each rebuilt part replaced. The design is
 | `unit-1/shackle.js` | The rated shackle as its own lab. It is now a case of Pins |
 | `unit-1/u1-stress.html`, `unit-1/u1-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-1/u1-predictions.js` | The predictions for the old labs |
+
+## Unit 2
+
+| File | What it was |
+|---|---|
+| `unit-2/tension-test.js` | The tension curve set with a slider and an on-off unload. Now you pull the bar and let go, and it remembers how far it was pulled |
+| `unit-2/poisson.js` | A stretched outline over a chart of volume strain against \(\nu\). Now three strains are laid end to end, and a sheared case shows where \(G\) comes from |
+| `unit-2/brace.js` | The brace rod as its own lab. It is now a case of Tension test |
+| `unit-2/u2-strain.html`, `unit-2/u2-setups.js` | The notes for the old labs, and their lab setups |
+| `unit-2/u2-predictions.js` | The predictions for the old labs |
