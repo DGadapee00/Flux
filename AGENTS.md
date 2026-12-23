@@ -76,7 +76,8 @@ are checked only one way is not done.
 
 Projects use the normal course structure: units, labs, notes and practice. The group opens with one
 page, `site/rocket/`, which follows one rocket part through ten steps, links to the labs of Design,
-Tank Dome and Satellite, and holds no practice of its own. Satellite and Tank Dome are served at
+Tank Dome and Satellite, and holds no practice of its own. Its 3D
+pictures are built from the part's numbers in `packages/subjects/src/design/flange.js`. Satellite and Tank Dome are served at
 `satellite/` and `dome/`. Do not reintroduce the
 standalone project shell, Claude brief controls, option-picking cards or foundations lists.
 The owner's course-layout decision supersedes the earlier standalone guide design.

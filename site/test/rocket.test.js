@@ -3,11 +3,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { applySetup, createLabRouter } from '@flux/core';
-import { flangeLabs, flangeNumbers } from '@flux/subjects/design/flange.js';
+import { FLANGE as F, flangeLabs, flangeNumbers } from '@flux/subjects/design/flange.js';
 import { HANDS, PARTS, nSquared, sentences } from '../src/rocket/grid.js';
 import { schematic } from '../src/rocket/drawings.js';
+import { RUN, testAt } from '../src/rocket/run.js';
 import { LABS, labHref } from '../src/rocket/labs.js';
-import { STEPS } from '../src/rocket/steps.js';
+import { OPS, PHASES, STEPS } from '../src/rocket/steps.js';
+import { flangeProfile } from '../src/rocket/stage/joint.js';
+import { FOUND, stock } from '../src/rocket/stage/lathe.js';
 
 /** The page that follows one flange: every link opens a real lab, at numbers that lab can show. */
 const n = flangeNumbers();
@@ -131,11 +134,46 @@ test('the N² grid has a square for every pair, and names only what the other sh
 
 test('the page keeps to the house rules: no em dash, no filler, no step without its document', () => {
   const dir = path.resolve(import.meta.dirname, '../src/rocket');
-  const words = fs.readdirSync(dir).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+  const words = fs.readdirSync(dir, { recursive: true }).filter((f) => /\.\w+$/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
   assert.equal(words.includes('—'), false);
   for (const s of STEPS) {
-    assert.ok(s.doc && s.skip && s.text, s.id);
-    assert.doesNotMatch(`${s.text} ${s.skip} ${s.labs.join(' ')}`, /\b(simply|just|very|basically)\b/i, s.id);
-    assert.doesNotMatch(s.doc + s.text, /NaN|undefined|Infinity/, s.id);
+    assert.ok(s.file.length === 2 && /class="sheet|data-scene|class="view/.test(s.figure + (s.doc ?? '')) && s.skip && s.text && s.state, s.id);
+    assert.doesNotMatch(`${s.text} ${s.skip} ${s.labs.join(' ')} ${OPS.map((o) => o[3]).join(' ')}`, /\b(simply|just|very|basically)\b/i, s.id);
+    assert.doesNotMatch((s.doc ?? '') + s.figure + s.text, /NaN|undefined|Infinity/, s.id);
   }
+});
+
+/** Volume of a solid turned from a closed section, by Pappus on each edge. */
+const turnedVolume = (pts) => Math.abs(pts.reduce((v, [r, y], i) => { const [q, z] = pts[(i + 1) % pts.length]; return v + ((r * z - q * y) * (r + q)); }, 0) * Math.PI / 3);
+
+test('the part drawn in 3D is the part on the drawing: its volume gives the mass the page prints', () => {
+  const holes = F.bolts * (Math.PI / 4) * F.hole ** 2 * F.thickness;
+  // The picture has its broken edges and a fillet at the hub, which the closed form leaves out.
+  near(turnedVolume(flangeProfile()) - holes, n.mass.volume, 0.012, 'volume, cubic inches');
+});
+
+test('the lathe only ever takes metal away, and leaves serial 007 as inspection found it', () => {
+  let last = turnedVolume(stock('bar').pts);
+  for (const op of ['hub', 'face']) for (let p = 0; p <= 1.0001; p += 0.02) {
+    const { pts } = stock(op, p);
+    const now = turnedVolume(pts);
+    assert.ok(now <= last * 1.0005, `${op} at ${p.toFixed(2)} adds metal: ${last} to ${now}`);
+    last = Math.min(last, now);
+  }
+  assert.equal(FOUND, F.found.groove);
+  assert.ok(stock('face', 1).pts.some(([, y]) => Math.abs(y - F.found.groove) < 1e-9), 'the groove is as deep as the report says');
+});
+
+test('the test runs as the page says: chilled first, up to proof, then down to the leak check', () => {
+  assert.equal(Math.max(...RUN.map(([, psi]) => psi)), n.proof.psi);
+  assert.equal(testAt(0.6).psi, n.proof.psi);
+  assert.equal(testAt(0.85).psi, F.maximum);
+  assert.ok(testAt(0.16).cold > 0.5 && testAt(0.16).psi === 0);
+  for (let t = 0; t <= 1; t += 0.01) assert.ok(Number.isFinite(testAt(t).psi) && testAt(t).name, `at ${t}`);
+});
+
+test('every step is in one part of the work, and the part ends accepted', () => {
+  assert.equal(PHASES.reduce((sum, p) => sum + p.steps, 0), STEPS.length);
+  assert.equal(new Set(STEPS.map((s) => s.file[0])).size, STEPS.length, 'one document for each step');
+  assert.match(STEPS.at(-1).state, /accepted/);
 });

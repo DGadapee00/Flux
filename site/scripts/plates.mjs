@@ -75,7 +75,7 @@ await Promise.all(Object.entries(PLATES).filter(([id]) => !only.length || only.i
   await page.waitForTimeout(1500);
   if (!stats) await page.addStyleTag({ content: '.hud, .hud *, #notes-grip { visibility: hidden !important; } .label-layer, .label-layer * { visibility: visible !important; }' });
   if (joint) {
-    await page.addStyleTag({ content: '.joint canvas { position: fixed; z-index: 9; inset: 0; width: 667px; height: 667px; background: #0b0c0e; } .tags { display: none; }' });
+    await page.addStyleTag({ content: '.hero canvas { position: fixed; z-index: 9; inset: 0; width: 667px !important; height: 667px !important; background: #0b0c0e; } .tags { display: none; }' });
     await page.locator('#apart').fill('0.55');
     await page.waitForTimeout(1500);
   }

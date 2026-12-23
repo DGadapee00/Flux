@@ -200,3 +200,31 @@ export function flangeLabs(f = FLANGE, n = flangeNumbers(f)) {
     sampling: { f: f.sensor.fn, fs: f.sensor.sample },
   };
 }
+
+const STEEL = 29e6; // psi, modulus of the bolts
+
+/** The joint at any pressure, with its bolts at their loosest: pull on each bolt, clamp left on the plates, and any gap. */
+export function jointAt(psi, f = FLANGE, n = flangeNumbers(f)) {
+  const each = (psi * n.bolt.area) / f.bolts;
+  const { Fb, Fm, separated } = boltedJoint({ Fi: n.joint.low, P: each, ratio: n.joint.ratio });
+  const stiff = (n.bolt.at * STEEL) / (f.thickness + f.matePlate); // lbf/in, one bolt
+  return { each, bolt: Fb, clamp: Fm, open: separated, gap: separated ? (each - n.joint.partsAt) / stiff : 0 };
+}
+
+/** The pressure at which the plates let go. */
+export const partingPsi = (f = FLANGE, n = flangeNumbers(f)) => (n.joint.partsAt * f.bolts) / n.bolt.area;
+
+/** The joint of serial 007 after `skim` is taken off its sealing face: groove, seal squeeze, thickness and length. */
+export function skimmed(skim, f = FLANGE) {
+  const groove = f.found.groove - skim;
+  return { groove, squeeze: f.seal.height - groove, thickness: f.found.thickness - skim, length: f.found.length - skim };
+}
+
+/**
+ * What the lathe leaves. A round-nosed tool of radius `nose` that moves `feed` a turn cuts a row of shallow cups. Each is
+ * close to a parabola of height feed²/(8 nose), and its average roughness Ra is 4/(9√3) of that. All in inches.
+ */
+export function turnedFinish(ra, nose = 1 / 32) {
+  const height = (ra * 9 * Math.sqrt(3)) / 4;
+  return { height, feed: Math.sqrt(8 * nose * height), nose };
+}
