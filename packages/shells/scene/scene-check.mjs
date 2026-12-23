@@ -4,6 +4,7 @@
  *   1. it moves when it opens, and stops when the device asks for reduced motion
  *   2. after a second and at rest, no two labels touch, from any of its views
  *   3. pause stops it, and the page never scrolls sideways
+ *   4. when a run ends by itself, the panel shows the values it ended on
  * And once per width: a problem with a lab shows nothing on the answer layer, and a flat lab after a
  * scene lab has its own camera back. Returns `{ labs, seen, fails }`.
  * `SCENES=phase,manometer` checks those labs alone, so a long run can be split.
@@ -28,6 +29,27 @@ export async function checkScenes({ browser, base, course, exams, loadLab, probl
   };
   /** What moves by itself: the time, a load growing to its full size, or a wheel rolling along. */
   const time = (page) => page.evaluate(() => { const { t, grown, a } = window.__flux.state; return [t, grown, a].join(); });
+  /** Runs the lab to its end ten times as fast, then draws the panel afresh. The two must read the same. */
+  const lastPanel = (page) => page.evaluate(async () => {
+    const { state: { run }, app } = window.__flux;
+    if (!run?.playing) return null;
+    const sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
+    const panel = () => [
+      ...[...document.querySelectorAll('#lab-controls input[type="range"]')].filter((e) => e.getClientRects().length).map((e) => `${e.id} ${e.value}`),
+      ...[...document.querySelectorAll('#eq-live .row')].map((e) => e.textContent),
+      document.getElementById('insight-body').textContent,
+    ];
+    run.rate = 10;
+    for (let i = 0; i < 30 && run.playing; i++) await sleep(50);
+    if (run.playing) return null;
+    await sleep(200);
+    const left = panel();
+    app.dirty = true;
+    await sleep(200);
+    const now = panel();
+    const at = now.findIndex((x, i) => x !== left[i]);
+    return at < 0 ? null : `ends on ${now[at]} and the panel stays at ${left[at]}`;
+  });
   const wide = (page) => page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1);
 
   async function open(page, hash, id) {
@@ -72,6 +94,11 @@ export async function checkScenes({ browser, base, course, exams, loadLab, probl
         }
         if ((await views.count()) > 1) await views.nth(0).click();
         seen++;
+        if (width > 500 && moves) {
+          await page.click(`#scene-chips [data-scenario="${scenario}"]`);
+          const late = await lastPanel(page);
+          if (late) say(`${scenario} ${late}`);
+        }
       }
       // Without this the blind check below could pass by finding nothing to look at.
       // Some readings come and go: a shock pushes only while the wheel climbs. Watch a run from the start.
