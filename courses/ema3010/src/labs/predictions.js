@@ -84,6 +84,19 @@ export const PREDICTIONS = {
       expect: { apf: 'same', rho: 'smaller' },
       why: 'The packing fraction depends only on the structure: 0.74 for any FCC metal. Aluminum’s atoms are bigger and much lighter, so it is a third as dense.',
     },
+    {
+      id: 'cr-plane',
+      scenario: 'p111',
+      ask: 'Swap the (1 1 1) plane of copper for (2 1 0), which cuts the first axis half way. What happens to the spacing of the layers, and to the atoms on each square nanometre?',
+      apply(s) { Object.assign(s, { h: 2, k: 1, l: 0 }); },
+      watch: [
+        { id: 'd', label: 'the spacing', get: (c) => c.plane.d },
+        { id: 'n', label: 'the atoms per nm²', get: (c) => c.plane.perArea },
+      ],
+      mode: 'dir',
+      expect: { d: 'smaller', n: 'smaller' },
+      why: 'Every cubic nanometre holds the same number of atoms. Split it into more layers and each layer must hold fewer.',
+    },
   ],
   vacancy: [
     {
@@ -275,6 +288,19 @@ export const PREDICTIONS = {
       mode: 'bool',
       expect: { p: false },
       why: 'The centre atom sits on a plane halfway between the (100) planes and scatters half a wavelength out of step: the two cancel exactly.',
+    },
+    {
+      id: 'xr-angle',
+      scenario: 'copper',
+      ask: 'The beam stands on copper’s (1 1 1) peak. Turn it to a larger angle. What happens to the extra path of the next layer’s wave, and to what is recorded?',
+      apply(s) { s.tt = 47; },
+      watch: [
+        { id: 'p', label: 'the extra path', get: (c) => c.extra },
+        { id: 'h', label: 'the recorded beam', get: (c) => c.height },
+      ],
+      mode: 'dir',
+      expect: { p: 'bigger', h: 'smaller' },
+      why: 'The extra path is 2d sin θ, so it grows with the angle. It is no longer one whole wavelength, and the layers cancel.',
     },
   ],
   grain: [

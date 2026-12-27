@@ -80,3 +80,71 @@ export function packingByGrid(structure, R, grow = 1, n = 90) {
   }
   return inside / n ** 3;
 }
+
+/**
+ * Planes in a cubic cell. A plane with Miller indices (hkl) meets the three cell edges at a/h, a/k and a/l, so
+ * hx + ky + lz = 1 in units of the edge. An index of 0 means it never meets that edge.
+ */
+export const CENTRES = { sc: [[0, 0, 0]], bcc: [[0, 0, 0], [0.5, 0.5, 0.5]], fcc: [[0, 0, 0], [0.5, 0.5, 0], [0.5, 0, 0.5], [0, 0.5, 0.5]] };
+const gcd = (p, q) => (q ? gcd(q, p % q) : Math.abs(p));
+
+/**
+ * The spacing d = a/√(h² + k² + l²), and how many atoms lie on each nm² of the plane: the atoms in each nm³ times
+ * the distance between layers of atoms. Layers are d apart, or half that where the cell's other atoms fall half way.
+ */
+export function plane({ structure, a, h, k, l }) {
+  const N = h * h + k * k + l * l;
+  const g = gcd(gcd(h, k), l);
+  const [p, q, r] = [h / g, k / g, l / g];
+  const half = structure === 'bcc' ? (p + q + r) % 2 !== 0 : structure === 'fcc' ? !(p % 2 && q % 2 && r % 2) : false;
+  const layer = a / Math.sqrt(p * p + q * q + r * r) / (half ? 2 : 1);
+  return { N, d: a / Math.sqrt(N), layer, perArea: (STRUCTURES[structure].N / a ** 3) * layer };
+}
+
+const cross = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+const size = (v) => Math.hypot(...v);
+/**
+ * The same two numbers with vectors. The spacing is the distance from the origin to a plane through three of its
+ * points. The atoms: list those on the plane, take the two shortest independent steps, and divide one by their area.
+ */
+export function planeByVectors({ structure, a, h, k, l }) {
+  const n = [h, k, l];
+  const i = n.findIndex((v) => v);
+  const at = [0, 0, 0];
+  at[i] = a / n[i];
+  // Two directions that stay in the plane.
+  const inside = [[k, -h, 0], [l, 0, -h], [0, l, -k]].filter((w) => size(w) > 0);
+  const c = cross(inside[0], inside.find((w) => size(cross(inside[0], w)) > 0));
+  const d = Math.abs(at[0] * c[0] + at[1] * c[1] + at[2] * c[2]) / size(c);
+  const steps = [];
+  for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) for (let z = -4; z <= 4; z++) for (const b of CENTRES[structure]) {
+    const w = [x + b[0], y + b[1], z + b[2]];
+    if (size(w) > 0 && Math.abs(w[0] * h + w[1] * k + w[2] * l) < 1e-9) steps.push(w);
+  }
+  steps.sort((p, q) => size(p) - size(q));
+  const second = steps.find((w) => size(cross(steps[0], w)) > 1e-9);
+  return { d, perArea: 1 / (size(cross(steps[0], second)) * a * a) };
+}
+
+/** The corners of the piece of the plane hx + ky + lz = t that lies inside the unit cell, in order round it. */
+export function cutCell(h, k, l, t) {
+  const n = [h, k, l];
+  const out = [];
+  for (let i = 0; i < 3; i++) for (const p of [0, 1]) for (const q of [0, 1]) {
+    if (!n[i]) continue;
+    const [j, m] = [(i + 1) % 3, (i + 2) % 3];
+    const s = (t - n[j] * p - n[m] * q) / n[i];
+    if (s < -1e-9 || s > 1 + 1e-9) continue;
+    const w = [0, 0, 0];
+    w[i] = s;
+    w[j] = p;
+    w[m] = q;
+    if (!out.some((o) => size(o.map((v, e) => v - w[e])) < 1e-6)) out.push(w);
+  }
+  if (out.length < 3) return [];
+  const mid = [0, 1, 2].map((e) => out.reduce((s, o) => s + o[e], 0) / out.length);
+  const u = out[0].map((v, e) => v - mid[e]);
+  const v = cross(n, u);
+  const angle = (o) => { const w = o.map((x, e) => x - mid[e]); return Math.atan2((w[0] * v[0] + w[1] * v[1] + w[2] * v[2]) / size(v), (w[0] * u[0] + w[1] * u[1] + w[2] * u[2]) / size(u)); };
+  return out.sort((p, q) => angle(p) - angle(q));
+}

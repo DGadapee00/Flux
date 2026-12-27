@@ -1,11 +1,13 @@
 /**
- * Unit 1 bank: bonding. Original problems, written for the Bond lab, with staged hints and named
- * traps (../coaching/u1.js), each checked against the lab (`sim`).
+ * Unit 1 bank: the first ten problems, with staged hints and named traps (../coaching/u1.js). The rest are in
+ * u1-bond.js and u1-structure.js.
  */
 import { KE2, bond, mie } from '@flux/subjects/matsci/bonding.js';
 import { STRUCTURES, crystal } from '@flux/subjects/matsci/crystal.js';
 import { choice, kase, num, problem, range } from '../kit.js';
 import { LAMBDA, allowed } from '@flux/subjects/matsci/xrd.js';
+import bonds from './u1-bond.js';
+import structures from './u1-structure.js';
 
 const pick = (id, label, options, correct) => ({ id, kind: 'choice', label, options: options.map(([value, text, why]) => ({ value, label: text, why })), correct, multi: false });
 /** The two well shapes the problems use, by the lab's names. */
@@ -32,7 +34,7 @@ export default [
     id: 'u1.1.stiffness',
     title: 'How stiff is the bond?',
     exam: 'u1',
-    ch: '1',
+    ch: '1.2',
     lab: 'bond',
     src: 'Flux, written for the Bond lab',
     topics: ['bond-stiffness'],
@@ -57,9 +59,8 @@ export default [
     id: 'u1.2.ion-pair',
     title: 'The energy of an ion pair',
     exam: 'u1',
-    ch: '1',
-    lab: 'bond',
-    src: 'Flux, written for the Bond lab',
+    ch: '1.1',
+    src: 'Flux',
     topics: ['bond-energy'],
     principles: ['coulomb-pair'],
     vars: { pair: choice(['nacl', 'Na⁺ and Cl⁻, 2.36 Å apart'], ['kcl', 'K⁺ and Cl⁻, 2.67 Å apart'], ['lif', 'Li⁺ and F⁻, 1.56 Å apart']) },
@@ -68,13 +69,8 @@ export default [
     level: 2,
     hints: ['At r₀ the force is zero. That fixes B in terms of ke² and r₀.', 'Put B back into U(r₀): the repulsion takes back one ninth of the Coulomb energy, so E₀ = (ke²/r₀)(1 − 1/9).'],
     steps: ($) => [String.raw`$\dfrac{ke^2}{r_0} = \dfrac{14.40}{${PAIR[$.pair]}} = ${Number((KE2 / PAIR[$.pair]).toPrecision(3))}$ eV, so $E_0 = ${Number((KE2 / PAIR[$.pair]).toPrecision(3))}\left(1 - \tfrac19\right) = ${Number(((KE2 / PAIR[$.pair]) * (8 / 9)).toPrecision(3))}$ eV`],
-    sim: {
-      scenario: 'nacl',
-      setup(s, $) {
-        Object.assign(s, { shape: 'ionic', r0: PAIR[$.pair], E0: (KE2 / PAIR[$.pair]) * (1 - 1 / 9), x: 1 });
-      },
-      read: (c) => ({ E0: c.numeric.depth }),
-    },
+    // No lab: its slider would show the depth.
+    second: ($) => ({ E0: bond({ E0: (KE2 / PAIR[$.pair]) * (8 / 9), r0: PAIR[$.pair], n: 1, m: 9, r: 2 }).numeric.depth }),
     cases: [kase('Na⁺Cl⁻', { pair: 'nacl' }, { E0: 5.424 })],
   }),
 
@@ -82,7 +78,7 @@ export default [
     id: 'u1.3.force',
     title: 'The force at a stretch',
     exam: 'u1',
-    ch: '1',
+    ch: '1.2',
     lab: 'bond',
     src: 'Flux, written for the Bond lab',
     topics: ['bond-force'],
@@ -115,7 +111,7 @@ export default [
     id: 'u1.4.depth-or-curvature',
     title: 'Deep or stiff?',
     exam: 'u1',
-    ch: '1',
+    ch: '1.2',
     kind: 'conceptual',
     lab: 'bond',
     src: 'Flux, written for the Bond lab',
@@ -143,7 +139,7 @@ export default [
     id: 'u1.5.lattice',
     title: 'The cell from the atom',
     exam: 'u1',
-    ch: '1',
+    ch: '1.3',
     lab: 'crystal',
     src: 'Flux, written for the Crystal lab',
     topics: ['crystal'],
@@ -168,7 +164,7 @@ export default [
     id: 'u1.6.density',
     title: 'Density from the cell',
     exam: 'u1',
-    ch: '1',
+    ch: '1.3',
     lab: 'crystal',
     src: 'Flux, written for the Crystal lab',
     topics: ['crystal'],
@@ -197,7 +193,7 @@ export default [
     id: 'u1.7.packing-fraction',
     title: 'How full is the cell?',
     exam: 'u1',
-    ch: '1',
+    ch: '1.3',
     lab: 'crystal',
     src: 'Flux, written for the Crystal lab',
     topics: ['crystal'],
@@ -222,7 +218,7 @@ export default [
     id: 'u1.8.tightest',
     title: 'As tight as it can?',
     exam: 'u1',
-    ch: '1',
+    ch: '1.3',
     kind: 'conceptual',
     lab: 'crystal',
     src: 'Flux, written for the Crystal lab',
@@ -250,18 +246,18 @@ export default [
     id: 'u1.9.bragg',
     title: 'Where the peak falls',
     exam: 'u1',
-    ch: '1',
+    ch: '1.5',
     lab: 'xrd',
     src: 'Flux, written for the X-ray lab',
     topics: ['diffraction'],
     principles: ['diffraction'],
-    vars: { metal: choice(['cu', 'copper (FCC, a = 0.3615 nm)'], ['al', 'aluminium (FCC, a = 0.4049 nm)'], ['fe', 'iron (BCC, a = 0.2866 nm)'], ['w', 'tungsten (BCC, a = 0.3165 nm)']), k: choice(['0', 'first'], ['1', 'second']) },
+    vars: { metal: choice(['cu', 'copper (FCC, a = 0.3615 nm)'], ['al', 'aluminum (FCC, a = 0.4049 nm)'], ['fe', 'iron (BCC, a = 0.2866 nm)'], ['w', 'tungsten (BCC, a = 0.3165 nm)']), k: choice(['0', 'first'], ['1', 'second']) },
     text: (T) => `Copper Kα X-rays (λ = 0.15406 nm) fall on powdered ${T.metal}. At what angle 2θ, in degrees, is its ${T.k} diffraction peak?`,
     parts: [num('tt', ($) => twoTheta($), '°', { label: '2θ' })],
     level: 2,
     hints: ['List the planes the structure allows, in order of h² + k² + l².', 'sin θ = λ√(h² + k² + l²)/2a, and the angle measured is 2θ.'],
     steps: ($) => [`Allowed planes: N = ${PEAK_N[XMETAL[$.metal].st].join(', ')}, …`, String.raw`$2\theta = ${Number(twoTheta($).toPrecision(4))}^\circ$`],
-    sim: { scenario: 'copper', setup(s, $) { Object.assign(s, { struct: XMETAL[$.metal].st, a: XMETAL[$.metal].a }); }, read: (c, s, $) => ({ tt: c.peaks[Number($.k)].tt }) },
+    sim: { scenario: 'copper', setup(s, $) { Object.assign(s, { struct: XMETAL[$.metal].st, a: XMETAL[$.metal].a, N: 1, tt: 30 }); }, read: (c, s, $) => ({ tt: c.peaks[Number($.k)].tt }) },
     cases: [kase('copper, first', { metal: 'cu', k: '0' }, { tt: 43.32 })],
   }),
 
@@ -269,7 +265,7 @@ export default [
     id: 'u1.10.absent',
     title: 'A missing peak',
     exam: 'u1',
-    ch: '1',
+    ch: '1.5',
     kind: 'conceptual',
     lab: 'xrd',
     src: 'Flux, written for the X-ray lab',
@@ -286,9 +282,11 @@ export default [
     level: 1,
     hints: ['BCC: h + k + l must be even.', 'FCC: h, k and l all odd or all even.'],
     steps: ($) => [allowed($.st, ...$.hkl.split('').map(Number)) ? 'The selection rule allows it.' : 'The selection rule forbids it: F = 0.'],
-    sim: { scenario: 'copper', setup(s, $) { s.struct = $.st; }, read: (c, s, $) => ({ a: c.present(...$.hkl.split('').map(Number)) ? 'yes' : 'no' }) },
+    sim: { scenario: 'copper', setup(s, $) { Object.assign(s, { struct: $.st, a: $.st === 'bcc' ? 0.2866 : 0.3615, N: Number($.hkl[0]) + Number($.hkl[1]) + Number($.hkl[2]), tt: 30 }); }, read: (c, s, $) => ({ a: c.present(...$.hkl.split('').map(Number)) ? 'yes' : 'no' }) },
     cases: [kase('BCC (110)', { st: 'bcc', hkl: '110' }, { a: 'yes' })],
   }),
+  ...bonds,
+  ...structures,
 ];
 
 function R($) {

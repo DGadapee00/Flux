@@ -9,7 +9,7 @@ export const EXAMS = [
     id: 'u1',
     n: 1,
     title: 'Bonding and structure',
-    chapters: '1',
+    chapters: '1.1–1.5',
     date: 'Unit 1',
     labs: ['bond', 'crystal', 'xrd'],
     coming: [],

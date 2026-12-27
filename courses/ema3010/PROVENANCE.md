@@ -14,7 +14,9 @@ from it or from MIT 3.091: no prose, figures, examples or exercises.
 Unit 1: the bond-energy curve as a Mie potential set by its depth and bond length, the force as its
 slope and the stiffness as its curvature (closed forms checked by bisection, integration and a
 finite difference). The ion-pair bond lengths are the standard gas-phase values for NaCl, KCl and
-LiF; argon's well uses the standard Lennard-Jones parameters. No UNF syllabus or course pack was
+LiF; argon's well uses the standard Lennard-Jones parameters. Atomic radii, cell edges, densities, moduli and melting
+points are rounded textbook constants. The rules for planes, packing and missing peaks were read against Wikipedia (Miller
+index, Atomic packing factor, Bragg's law, Structure factor, Lennard-Jones potential). The figures are drawn by our own code. No UNF syllabus or course pack was
 used.
 
 Phases and heat treatment (`u3`): copper and nickel as ideal solutions. Lead–tin points from Wikipedia (Lead, Tin,

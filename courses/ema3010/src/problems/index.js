@@ -20,10 +20,14 @@ export const problemById = (id) => byIdMap.get(id) || null;
 export const problemsForExam = (examId) => PROBLEMS.filter((p) => p.exam === examId);
 export const problemsForLab = (labId) => PROBLEMS.filter((p) => p.lab === labId);
 
-export const CHAPTER_ORDER = ['1', '2', '3.1', '3.2', '3.3', '3.4', '3.5', '4', '5'];
+export const CHAPTER_ORDER = ['1.1', '1.2', '1.3', '1.4', '1.5', '2', '3.1', '3.2', '3.3', '3.4', '3.5', '4', '5'];
 
 export const CHAPTER_TITLES = {
-  1: 'Bonding and structure',
+  '1.1': 'Bond energy',
+  '1.2': 'Force and stiffness',
+  '1.3': 'Packing atoms',
+  '1.4': 'Planes and directions',
+  '1.5': 'X-ray diffraction',
   2: 'Defects',
   '3.1': 'Two phases and the lever rule',
   '3.2': 'Eutectics',

@@ -131,3 +131,30 @@ export function xrdChecked(state) {
   const present = (h, k, l) => structureFactor(state.struct, h, k, l) > 1e-9;
   return { peaks, gap, present, first: peaks[0] };
 }
+
+/** One plane of each family, with its indices from large to small. No three squares add to 7. */
+export const FAMILY = { 1: [1, 0, 0], 2: [1, 1, 0], 3: [1, 1, 1], 4: [2, 0, 0], 5: [2, 1, 0], 6: [2, 1, 1], 8: [2, 2, 0] };
+
+/** The peaks with their heights as shares of the tallest, from the closed forms alone. */
+export function heights({ struct, a }) {
+  const peaks = peaksClosed({ struct, a });
+  // Where the rule allows a plane, every atom of the cell scatters in step, so all families share one |F|².
+  const most = Math.max(...peaks.map((p) => p.mult));
+  for (const p of peaks) p.rel = p.mult / most;
+  return peaks;
+}
+/** The recorded pattern: each peak given a small width in 2θ, in degrees. */
+export const pattern = (peaks, tt, width = 0.5) => peaks.reduce((s, p) => s + p.rel * Math.exp(-(((tt - p.tt) / width) ** 2)), 0);
+
+/** How far apart the layers of the other atoms fall, as a share of d: 0 when every atom of the cell is on the planes. */
+export const between = (struct, [h, k, l]) => Math.max(...BASIS[struct].map(([x, y, z]) => { const f = (h * x + k * y + l * z) % 1; return Math.min(f, 1 - f); }));
+
+/** The extra path of the wave from the next plane down. */
+export const extraPath = (d, theta) => 2 * d * Math.sin(theta);
+/** The same with no trigonometry of the crystal: from a far source to an atom to a far detector, by way of each plane. */
+export function extraPathByRays(d, theta) {
+  const R = 1e5 * d;
+  const [x, y] = [R * Math.cos(theta), R * Math.sin(theta)];
+  const by = (depth) => 2 * Math.hypot(x, y + depth);
+  return by(d) - by(0);
+}
