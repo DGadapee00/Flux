@@ -29,8 +29,8 @@ export const EXAMS = [
     title: 'Phase diagrams',
     chapters: '3',
     date: 'Unit 3',
-    labs: ['lever', 'jominy'],
-    coming: ['Eutectics'],
+    labs: ['lever', 'eutectic', 'jominy'],
+    coming: [],
   },
   {
     id: 'u4',
@@ -59,6 +59,7 @@ export const LAB_META = {
   diffusion: { id: 'diffusion', exam: 'u2', title: 'Diffusion' },
   slip: { id: 'slip', exam: 'u2', title: 'Slip' },
   lever: { id: 'lever', exam: 'u3', title: 'Lever' },
+  eutectic: { id: 'eutectic', exam: 'u3', title: 'Eutectic' },
   xrd: { id: 'xrd', exam: 'u1', title: 'X-ray' },
   grain: { id: 'grain', exam: 'u2', title: 'Grain size' },
   jominy: { id: 'jominy', exam: 'u3', title: 'End quench' },
