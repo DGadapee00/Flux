@@ -44,3 +44,43 @@ export function schmid({ phi, psi, sigma, tauC }) {
   const sigmaY = m > 1e-12 ? tauC / m : null;
   return { m, cosPhi, cosLam, lambda: Math.acos(cosLam) / deg, tau, tauTensor, sigmaN, slips, sigmaY, n, d, gap: Math.abs(tauTensor - tau) / Math.max(Math.abs(sigma) * 0.5, 1e-12) };
 }
+
+const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+const unit = (v) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+
+/** The twelve ways an FCC crystal can slip: four {1 1 1} planes, each with the three ⟨1 1 0⟩ directions that lie in it. */
+export const FCC_SYSTEMS = [[1, 1, 1], [-1, 1, 1], [1, -1, 1], [1, 1, -1]].flatMap((plane, p) =>
+  [[0, 1, -1], [1, 0, -1], [1, -1, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]].filter((d) => dot(d, plane) === 0).map((dir) => ({ p, plane, dir, n: unit(plane), d: unit(dir) })));
+
+/** A pull seen from the crystal: `tilt` degrees away from [0 0 1], and `turn` degrees round it from [1 0 0]. */
+export const pullIn = (tilt, turn) => [Math.sin(tilt * deg) * Math.cos(turn * deg), Math.sin(tilt * deg) * Math.sin(turn * deg), Math.cos(tilt * deg)];
+
+/** Every system's Schmid factor for a pull along `a`, largest first, and how many share the largest. */
+export function schmidAll(a) {
+  const p = unit(a);
+  const list = FCC_SYSTEMS.map((s) => ({ ...s, m: Math.abs(dot(p, s.n) * dot(p, s.d)) })).sort((u, v) => v.m - u.m);
+  return { list, best: list[0], shared: list.filter((s) => s.m > list[0].m - 1e-9).length };
+}
+
+/** The second route: the largest shear any FCC system carries, from the stress tensor a⊗a turned into each one's frame. */
+export function schmidAllByTensor(a) {
+  const p = unit(a);
+  const S = p.map((x) => p.map((y) => x * y));
+  let most = 0;
+  for (const { n, d } of FCC_SYSTEMS) {
+    const t = [n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0]];
+    const Q = [d, t, n];
+    const turned = Q.map((row) => Q.map((q) => row.reduce((s, r, i) => s + r * dot(S[i], q), 0)));
+    most = Math.max(most, Math.abs(turned[0][2]));
+  }
+  return most;
+}
+
+/** The shear it would take to slide a whole plane at once, G/2π, for a sine-shaped push back from the next plane. */
+export const idealShear = (G) => G / (2 * Math.PI);
+/** The same by searching the sine for its steepest start: τ = τ_max sin(2πx/b) must begin as G x/a, here with a = b. */
+export function idealShearNumeric(G) {
+  let [lo, hi] = [0, G];
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if ((m * Math.sin(2 * Math.PI * 1e-6)) / 1e-6 < G) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}

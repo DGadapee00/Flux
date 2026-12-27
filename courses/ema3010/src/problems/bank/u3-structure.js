@@ -1,5 +1,5 @@
 /**
- * Unit 3 bank, chapters 3.2 (eutectics), 3.3 (iron and carbon) and 3.4 (time and temperature). See u3.js.
+ * Unit 4 bank, chapters 4.2 (eutectics), 4.3 (iron and carbon) and 4.4 (time and temperature). See u3.js.
  */
 import { LINES, along, cooledTo } from '@flux/subjects/matsci/eutectic.js';
 import { A1, COLD, changed, endOf, sheared, timeTo, firstTime } from '@flux/subjects/matsci/steel.js';
@@ -7,9 +7,9 @@ import { choice, kase, num, problem, range, sym } from '../kit.js';
 
 const pick = (id, label, options, correct) => ({ id, kind: 'choice', label, options: options.map(([value, text, why]) => ({ value, label: text, why })), correct, multi: false });
 const base = (ch, topics, principles, lab) => ({ exam: 'u3', ch, topics, principles, ...(lab ? { lab, src: 'Flux, written for its lab' } : { src: 'Flux' }) });
-const EUT = ['3.2', ['eutectic'], ['eutectic']];
-const IRON = ['3.3', ['iron-carbon'], ['lever']];
-const TTT = ['3.4', ['time-temperature'], ['nose']];
+const EUT = ['4.2', ['eutectic'], ['eutectic']];
+const IRON = ['4.3', ['iron-carbon'], ['lever']];
+const TTT = ['4.4', ['time-temperature'], ['nose']];
 const BETA = -Math.log(0.99);
 
 /** Steel lab: a steady quench at 400 K/s, stopped at T. */

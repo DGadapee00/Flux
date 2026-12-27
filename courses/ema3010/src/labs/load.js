@@ -8,6 +8,7 @@ const loaders = {
   vacancy: () => import('./vacancy.js'),
   diffusion: () => import('./diffusion.js'),
   slip: () => import('./slip.js'),
+  coldwork: () => import('./coldwork.js'),
   lever: () => import('./lever.js'),
   eutectic: () => import('./eutectic.js'),
   steel: () => import('./steel.js'),

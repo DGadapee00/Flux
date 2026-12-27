@@ -1,5 +1,5 @@
 /**
- * Unit 4 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
+ * Unit 5 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
  * Folded into the bank by src/problems/index.js.
  */
 import { ALLOYS } from '@flux/subjects/matsci/fracture.js';

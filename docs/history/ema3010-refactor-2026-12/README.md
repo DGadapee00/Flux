@@ -21,3 +21,17 @@ What each rebuilt part replaced. The design is
 | `unit-1/xrd.js` | Two graphs. Now a beam turns on a stack of atom layers, and the pattern is traced above it |
 | `unit-1/u1-bonding.html`, `unit-1/u1-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-1/u1-problems.js`, `unit-1/u1-coaching.js` | The ten problems and their named mistakes. All ten are still in the course, with the same ids |
+
+## Defects and strength (`u2`)
+
+The old unit 2 is now two: unit 2, defects and diffusion (`u2`), and unit 3, strength (`u6`).
+The units after them moved up by one in the list and kept their ids.
+
+| File | What it was |
+|---|---|
+| `unit-2/vacancy.js` | One curve of empty sites against temperature. Now a crystal shows its empty sites, under the cost and the gain that set how many there are |
+| `unit-2/diffusion.js` | One carbon profile with sliders. Now depth, time and carbon are one surface, and you drag the time or the case along it |
+| `unit-2/slip.js` | A flat bar with one plane. Now the crystal is solid and its slabs slide, and a copper crystal finds its own system out of twelve |
+| `unit-2/grain.js` | The strength line for one metal, with sliders. Now you drag a grain, and the point moves on its metal's line |
+| `unit-2/u2-defects.html`, `unit-2/u2-setups.js` | The notes for the old labs, and their lab setups |
+| `unit-2/u2-problems.js`, `unit-2/u2-coaching.js` | The eight problems and their named mistakes. All eight are still in the course, with the same ids. Four moved to unit 3 |

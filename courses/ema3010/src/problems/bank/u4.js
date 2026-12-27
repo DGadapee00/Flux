@@ -1,5 +1,5 @@
 /**
- * Unit 4 bank: failure. Original problems, each written for its lab, with staged hints and
+ * Unit 5 bank: failure. Original problems, each written for its lab, with staged hints and
  * named traps (../coaching/u4.js), each checked against the lab (`sim`) or a second route.
  */
 import { choice, kase, num, problem, range } from '../kit.js';
@@ -29,7 +29,7 @@ export default [
     id: 'u4.1.critical',
     title: 'How long a crack it takes',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     lab: 'griffith',
     src: 'Flux, written for the Crack lab',
     topics: ['toughness'],
@@ -48,7 +48,7 @@ export default [
     id: 'u4.2.safety',
     title: 'Half of yield',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     kind: 'conceptual',
     lab: 'griffith',
     src: 'Flux, written for the Crack lab',
@@ -72,7 +72,7 @@ export default [
     id: 'u4.3.paris',
     title: 'Cycles to failure',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     lab: 'paris',
     src: 'Flux, written for the Fatigue lab',
     topics: ['fatigue'],
@@ -91,7 +91,7 @@ export default [
     id: 'u4.4.half',
     title: 'Half the stress',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     kind: 'conceptual',
     lab: 'paris',
     src: 'Flux, written for the Fatigue lab',
@@ -116,7 +116,7 @@ export default [
     id: 'u4.5.creep',
     title: 'A steady creep rate',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     lab: 'creep',
     src: 'Flux, written for the Creep lab',
     topics: ['creep'],
@@ -135,7 +135,7 @@ export default [
     id: 'u4.6.hotter',
     title: 'A hundred kelvin',
     exam: 'u4',
-    ch: '4',
+    ch: '5',
     kind: 'conceptual',
     lab: 'creep',
     src: 'Flux, written for the Creep lab',

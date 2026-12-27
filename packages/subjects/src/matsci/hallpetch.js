@@ -11,7 +11,7 @@
  * The second method integrates d^{−1/2} over the log-normal distribution by Simpson's rule.
  */
 
-/** Typical values: friction stress σ₀ (MPa) and k_y (MPa·m^½). */
+/** Friction stress σ₀ (MPa) and k_y (MPa·m^½). Steel and titanium are from Wikipedia's Grain boundary strengthening. Copper's are typical round values. */
 export const METALS = {
   steel: { name: 'Mild steel', s0: 70, ky: 0.74 },
   titanium: { name: 'Titanium', s0: 80, ky: 0.4 },
@@ -48,4 +48,41 @@ export function hpChecked(state) {
   const num = hpNumeric(state);
   const syNum = METALS[state.metal].s0 + METALS[state.metal].ky * num;
   return { ...cf, syNum, gap: Math.abs(syNum - cf.sy) / cf.sy };
+}
+
+/** Yield strength (MPa) for grains `dum` micrometres across, and the grain size for a wanted yield. */
+export const yieldAt = ({ metal, dum }) => METALS[metal].s0 + METALS[metal].ky / Math.sqrt(dum * 1e-6);
+export const grainFor = ({ metal, sy }) => (METALS[metal].ky / (sy - METALS[metal].s0)) ** 2 * 1e6;
+
+/**
+ * The pile-up itself: n dislocations pushed by a shear stress against one that cannot move. Distances are in units of
+ * A/τ, A = Gb/2π(1 − ν). Newton's method finds where each one rests. Returns the places and the push on the locked
+ * one, in units of τ.
+ */
+export function pileup(n) {
+  let x = Array.from({ length: n }, (_, i) => (2 * n * (i + 1) ** 2) / (n + 1) ** 2 + 0.1);
+  for (let it = 0; it < 400; it++) {
+    const f = x.map((xi, i) => 1 / xi + x.reduce((s, xj, j) => (j === i ? s : s + 1 / (xi - xj)), 0) - 1);
+    const J = x.map((xi, i) => x.map((xj, j) => (i === j ? -1 / xi ** 2 - x.reduce((s, xk, k) => (k === i ? s : s + 1 / (xi - xk) ** 2), 0) : 1 / (xi - xj) ** 2)));
+    // Gaussian elimination.
+    const M = J.map((r, i) => [...r, -f[i]]);
+    for (let c = 0; c < n; c++) for (let r = c + 1; r < n; r++) { const q = M[r][c] / M[c][c]; for (let k = c; k <= n; k++) M[r][k] -= q * M[c][k]; }
+    const dx = new Array(n).fill(0);
+    for (let r = n - 1; r >= 0; r--) dx[r] = (M[r][n] - dx.reduce((s, v, k) => (k > r ? s + M[r][k] * v : s), 0)) / M[r][r];
+    // Never let two pass each other.
+    let step = 1;
+    const ok = (g) => x.every((v, i) => v + g * dx[i] > (i ? x[i - 1] + g * dx[i - 1] : 0));
+    while (!ok(step)) step /= 2;
+    x = x.map((v, i) => v + step * dx[i]);
+    if (Math.max(...dx.map(Math.abs)) < 1e-12) break;
+  }
+  return { x, length: x[n - 1], push: 1 + x.reduce((s, v) => s + 1 / v, 0) };
+}
+
+/** Second method for the lab: raise the stress until (σ − σ₀)²d reaches the value k_y² at which slip passes on. */
+export function yieldBySearch({ metal, dum }) {
+  const { s0, ky } = METALS[metal];
+  let [lo, hi] = [s0, s0 + 5000];
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if ((m - s0) ** 2 * dum * 1e-6 < ky * ky) lo = m; else hi = m; }
+  return (lo + hi) / 2;
 }

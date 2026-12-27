@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Strength</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EMA 3010 · Materials Science · Unit 3</div>
+  <h1>Strength</h1>
+  <p class="lede">A copper wire fresh from the die is six times as strong as the soft rod it came from. An hour in a warm furnace takes all of that away. Nothing was added and nothing was taken out. This unit shows what changed: how freely lines of atoms can slip, and what stands in their way.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · How a crystal gives way</h3>
+    <a href="#s1"><span>1</span>Slip</a>
+    <a href="#s2"><span>2</span>Dislocations</a>
+    <h3>Part II · How to stop it</h3>
+    <a href="#s3"><span>3</span>Cold work</a>
+    <a href="#s4"><span>4</span>Annealing</a>
+    <a href="#s5"><span>5</span>Grain size</a>
+    <h3>Reference</h3>
+    <a href="#s6"><span>6</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>How a crystal gives way</h2>
+  <p>The tension test itself, with its stress and its strain, belongs to <a href="../egn3331/">EGN 3331</a>. There, yield is a number read off a curve. Here we ask what happens inside the metal at that point.</p>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Slip</h2>
+<p class="lead-in">Pull on a crystal, and it gives way by shear. Where does the shear come from?</p>
+<p>A crystal does not stretch like rubber. Slabs of it slide over each other, like cards in a deck, and the crystal gets longer as they do. The sliding happens on the most crowded planes, because those are furthest apart. It goes along the most crowded direction in the plane, because there one step is shortest. A plane with such a direction is a slip system.</p>
+<p>A pull is shared out over the slanted plane. Part of it presses the slabs apart, and part of it drags them along. Only the part along the slip direction moves them. When it reaches a critical value, the crystal slips.</p>
+<div class="box why"><span class="tag">Derivation · The shear on a slip system</span>
+<p>A bar has cross-section \(A\) and carries a force \(F\), so \(\sigma = F/A\). A plane whose normal is at \(\phi\) to the pull cuts the bar on a larger area, \(A/\cos\phi\). The slip direction is at \(\lambda\) to the pull, so the force along it is \(F\cos\lambda\). Divide one by the other:</p>
+\[
+\tau = \frac{F\cos\lambda}{A/\cos\phi} = \sigma\cos\phi\cos\lambda.
+\]
+<p>This is Schmid's law. The normal and the direction are square to each other, so \(\phi+\lambda\) is at least 90°. The product is then at most \(\cos45^\circ\cos45^\circ = \tfrac12\). No crystal yields below twice its critical shear.</p>
+</div>
+<figure class="fig"><!-- fig:schmid --><svg viewBox="0 0 360 250" role="img" aria-label="The pull that starts slip against the tilt of the slip plane. It is least, 2 MPa, at 45 degrees and grows without limit toward 0 and 90"><polyline points="65.3,26.7 66.1,33.5 67,39.8 67.8,45.6 68.7,51 69.5,56.1 70.4,60.8 71.2,65.2 72.1,69.4 72.9,73.3 73.8,77 74.6,80.4 75.5,83.7 76.3,86.8 77.2,89.8 78,92.6 78.9,95.2 79.7,97.7 80.6,100.1 81.4,102.4 82.3,104.6 83.1,106.7 84,108.7 84.8,110.6 85.7,112.4 86.5,114.2 87.4,115.9 88.2,117.5 89.1,119 89.9,120.5 90.8,122 91.6,123.4 92.4,124.7 93.3,126 94.2,127.2 95,128.4 95.9,129.6 96.7,130.7 97.6,131.7 98.4,132.8 99.3,133.8 100.1,134.8 101,135.7 101.8,136.6 102.7,137.5 103.5,138.4 104.4,139.2 105.2,140 106.1,140.8 106.9,141.5 107.8,142.3 108.6,143 109.5,143.7 110.3,144.3 111.2,145 112,145.6 112.9,146.3 113.7,146.9 114.6,147.4 115.4,148 116.3,148.6 117.1,149.1 118,149.6 118.8,150.1 119.7,150.6 120.5,151.1 121.4,151.6 122.2,152.1 123.1,152.5 123.9,152.9 124.8,153.4 125.6,153.8 126.5,154.2 127.3,154.6 128.2,155 129,155.4 129.9,155.7 130.7,156.1 131.6,156.4 132.4,156.8 133.3,157.1 134.1,157.4 135,157.7 135.8,158 136.6,158.3 137.5,158.6 138.4,158.9 139.2,159.2 140.1,159.5 140.9,159.7 141.8,160 142.6,160.2 143.5,160.5 144.3,160.7 145.1,161 146,161.2 146.9,161.4 147.7,161.6 148.6,161.8 149.4,162.1 150.3,162.3 151.1,162.5 152,162.6 152.8,162.8 153.7,163 154.5,163.2 155.4,163.4 156.2,163.5 157.1,163.7 157.9,163.8 158.8,164 159.6,164.2 160.5,164.3 161.3,164.4 162.2,164.6 163,164.7 163.9,164.8 164.7,165 165.6,165.1 166.4,165.2 167.3,165.3 168.1,165.4 169,165.5 169.8,165.6 170.6,165.7 171.5,165.8 172.4,165.9 173.2,166 174,166.1 174.9,166.2 175.8,166.3 176.6,166.3 177.5,166.4 178.3,166.5 179.2,166.5 180,166.6 180.9,166.7 181.7,166.7 182.6,166.8 183.4,166.8 184.3,166.9 185.1,166.9 186,166.9 186.8,167 187.7,167 188.5,167.1 189.4,167.1 190.2,167.1 191.1,167.1 191.9,167.1 192.8,167.2 193.6,167.2 194.5,167.2 195.3,167.2 196.2,167.2 197,167.2 197.9,167.2 198.7,167.2 199.5,167.2 200.4,167.2 201.2,167.2 202.1,167.1 203,167.1 203.8,167.1 204.7,167.1 205.5,167.1 206.4,167 207.2,167 208.1,166.9 208.9,166.9 209.8,166.9 210.6,166.8 211.5,166.8 212.3,166.7 213.2,166.7 214,166.6 214.9,166.5 215.7,166.5 216.6,166.4 217.4,166.3 218.3,166.3 219.1,166.2 220,166.1 220.8,166 221.7,165.9 222.5,165.8 223.4,165.7 224.2,165.6 225.1,165.5 225.9,165.4 226.8,165.3 227.6,165.2 228.5,165.1 229.3,165 230.2,164.8 231,164.7 231.9,164.6 232.7,164.4 233.6,164.3 234.4,164.2 235.3,164 236.1,163.8 237,163.7 237.8,163.5 238.7,163.4 239.5,163.2 240.4,163 241.2,162.8 242.1,162.6 242.9,162.5 243.8,162.3 244.6,162.1 245.5,161.8 246.3,161.6 247.2,161.4 248,161.2 248.9,161 249.7,160.7 250.6,160.5 251.4,160.2 252.3,160 253.1,159.7 254,159.5 254.8,159.2 255.7,158.9 256.5,158.6 257.4,158.3 258.2,158 259,157.7 259.9,157.4 260.8,157.1 261.6,156.8 262.5,156.4 263.3,156.1 264.2,155.7 265,155.4 265.9,155 266.7,154.6 267.5,154.2 268.4,153.8 269.3,153.4 270.1,152.9 271,152.5 271.8,152.1 272.7,151.6 273.5,151.1 274.4,150.6 275.2,150.1 276,149.6 276.9,149.1 277.8,148.6 278.6,148 279.5,147.4 280.3,146.9 281.2,146.3 282,145.6 282.9,145 283.7,144.3 284.5,143.7 285.4,143 286.3,142.3 287.1,141.5 288,140.8 288.8,140 289.7,139.2 290.5,138.4 291.4,137.5 292.2,136.6 293.1,135.7 293.9,134.8 294.8,133.8 295.6,132.8 296.5,131.7 297.3,130.7 298.2,129.6 299,128.4 299.9,127.2 300.7,126 301.6,124.7 302.4,123.4 303.3,122 304.1,120.5 305,119 305.8,117.5 306.7,115.9 307.5,114.2 308.4,112.4 309.2,110.6 310.1,108.7 310.9,106.7 311.8,104.6 312.6,102.4 313.5,100.1 314.3,97.7 315.2,95.2 316,92.6 316.9,89.8 317.7,86.8 318.6,83.7 319.4,80.4 320.3,77 321.1,73.3 322,69.4 322.8,65.2 323.7,60.8 324.5,56.1 325.3,51 326.2,45.6 327.1,39.8 327.9,33.5 328.8,26.7" fill="none" stroke="var(--text)" stroke-width="2.6"/><circle cx="197" cy="167.2" r="4" fill="var(--yellow)"/><text x="203.8" y="186.7" fill="var(--yellow)" text-anchor="middle">least at 45°: twice the critical shear</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="146" y="222" fill="var(--text-muted)" text-anchor="middle">30</text><text x="197" y="222" fill="var(--text-muted)" text-anchor="middle">45</text><text x="248" y="222" fill="var(--text-muted)" text-anchor="middle">60</text><text x="350" y="222" fill="var(--text-muted)" text-anchor="middle">90</text><text x="39" y="171.2" fill="var(--text-muted)" text-anchor="end">2</text><text x="39" y="132.4" fill="var(--text-muted)" text-anchor="end">4</text><text x="39" y="93.6" fill="var(--text-muted)" text-anchor="end">6</text><text x="39" y="54.8" fill="var(--text-muted)" text-anchor="end">8</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">φ, from the pull to the plane’s normal (°)</text><text x="50" y="18" fill="var(--text-muted)">pull that starts slip (MPa)</text></svg><!-- /fig --><figcaption>The pull it takes to make a crystal slip, against the tilt of its slip plane, when the critical shear is 1 MPa and the slip direction points straight down the slope. It is least at 45°.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Method · A crystal at 40°</span>
+<p>A crystal slips when the shear along its slip direction reaches 1 MPa. Its plane’s normal is at 40° to the pull and the slip direction at 50°. A pull of 2.2 MPa is put on. Does it slip? What pull starts it?</p>
+<ol>
+<li><b>Multiply the cosines.</b> \(\cos40^\circ\cos50^\circ = 0.766\times0.643 = 0.492\).</li>
+<li><b>Find the shear.</b> \(2.2\times0.492 = 1.08\) MPa. That is above 1 MPa, so it slips.</li>
+<li><b>Find the least pull.</b> \(1/0.492 = 2.03\) MPa.</li>
+</ol>
+<p>Check against the limit: 2.03 is a little above 2, the least any plane can give. A plane 5° away from the best costs almost nothing.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Two crystals from one bar of copper</span>
+<p>Two crystals are cut from the same copper. One is pulled along \([1\,2\,3]\) and the other along \([1\,1\,1]\). Copper slips on its four \(\{1\,1\,1\}\) planes, each with three \(\langle1\,1\,0\rangle\) directions. Its critical shear here is 1 MPa. Which crystal yields first?</p>
+<ol>
+<li><b>Find the best system for \([1\,2\,3]\).</b> On the plane \((\bar1\,1\,1)\) along \([1\,0\,1]\): \(\cos\phi = 4/\sqrt{14\cdot3} = 0.617\) and \(\cos\lambda = 4/\sqrt{14\cdot2} = 0.756\). The product is 0.467.</li>
+<li><b>Find it for \([1\,1\,1]\).</b> One plane is square to the pull and carries nothing. The other three have \(\cos\phi = 1/3\) and \(\cos\lambda = 2/\sqrt6 = 0.816\). The product is 0.272.</li>
+<li><b>Divide.</b> \(1/0.467 = 2.14\) MPa and \(1/0.272 = 3.67\) MPa. The first crystal yields first.</li>
+</ol>
+<p>Check with the count: along \([1\,2\,3]\) one system leads the other eleven. Along \([1\,1\,1]\) six systems share the shear, and they get in each other’s way at once. A bar of many grains needs all its grains to fit together, and on average that takes 3.06 times the critical shear.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Shear makes a crystal slip. The pull it takes is the critical shear over \(\cos\phi\cos\lambda\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Adding \(\phi\) and \(\lambda\) to 90° every time. That holds only when the slip direction points straight down the slope. Turn it within the plane and \(\lambda\) is larger.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Critical_resolved_shear_stress">Critical resolved shear stress</a> on Wikipedia, which works through the same law for an FCC crystal.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Dislocations</h2>
+<p class="lead-in">A perfect crystal should be thousands of times stronger than a real one. What is a real one missing?</p>
+<p>It is not missing anything. It has something extra. To slide a whole plane at once, every bond across it must stretch together. That takes thousands of MPa. Real copper slips at less than one.</p>
+<p>Think of moving a heavy rug. Pull on its edge and nothing happens. Push a ruck into it and walk the ruck across, and the rug moves by the width of the ruck. At each moment only one line of it slides. A crystal does the same. The ruck is a dislocation: the edge of an extra half plane of atoms. When it has crossed, the top has moved over by one atom. That step is the Burgers vector \(b\).</p>
+<figure class="fig"><!-- fig:edge --><svg viewBox="0 0 360 224" role="img" aria-label="Rows of atoms with one extra half plane above, which ends in the middle of the crystal, on the slip plane"><polyline points="41.4,97.1 40.4,73 39.5,48.8 38.7,24.6" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="65.3,96.9 64.1,72.8 63.1,48.5 62.3,24.2" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="89.2,96.7 87.7,72.5 86.6,48.1 85.8,23.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="112.9,96.4 111.1,72 109.9,47.6 109.3,23.2" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="136.4,96 134.2,71.3 133.2,46.8 132.7,22.6" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="159.1,95 156.9,70 156.5,45.9 156.3,22" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="180,91.9 180,69 180,45.4 180,21.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="200.9,95 203.1,70 203.5,45.9 203.7,22" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="223.6,96 225.8,71.3 226.8,46.8 227.3,22.6" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="247.1,96.4 248.9,72 250.1,47.6 250.7,23.2" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="270.8,96.7 272.3,72.5 273.4,48.1 274.2,23.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="294.7,96.9 295.9,72.8 296.9,48.5 297.7,24.2" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="318.6,97.1 319.6,73 320.5,48.8 321.3,24.6" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="41.4,97.1 65.3,96.9 89.2,96.7 112.9,96.4 136.4,96 159.1,95 180,91.9 200.9,95 223.6,96 247.1,96.4 270.8,96.7 294.7,96.9 318.6,97.1" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="40.4,73 64.1,72.8 87.7,72.5 111.1,72 134.2,71.3 156.9,70 180,69 203.1,70 225.8,71.3 248.9,72 272.3,72.5 295.9,72.8 319.6,73" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="39.5,48.8 63.1,48.5 86.6,48.1 109.9,47.6 133.2,46.8 156.5,45.9 180,45.4 203.5,45.9 226.8,46.8 250.1,47.6 273.4,48.1 296.9,48.5 320.5,48.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="38.7,24.6 62.3,24.2 85.8,23.8 109.3,23.2 132.7,22.6 156.3,22 180,21.8 203.7,22 227.3,22.6 250.7,23.2 274.2,23.8 297.7,24.2 321.3,24.6" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="42.6,121 43.7,144.9 44.7,168.7 45.5,192.4" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="66.7,120.8 68.1,144.6 69.2,168.3 69.9,192" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="90.9,120.6 92.6,144.3 93.7,167.9 94.4,191.5" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="115.3,120.2 117.3,143.7 118.4,167.2 119,190.9" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="140.1,119.6 142.4,142.7 143.2,166.3 143.5,190.3" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="166.4,117.7 167.6,141.3 167.8,165.6 167.9,189.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="193.6,117.7 192.4,141.3 192.2,165.6 192.1,189.8" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="219.9,119.6 217.6,142.7 216.8,166.3 216.5,190.3" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="244.7,120.2 242.7,143.7 241.6,167.2 241,190.9" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="269.1,120.6 267.4,144.3 266.3,167.9 265.6,191.5" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="293.3,120.8 291.9,144.6 290.8,168.3 290.1,192" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="317.4,121 316.3,144.9 315.3,168.7 314.5,192.4" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="42.6,121 66.7,120.8 90.9,120.6 115.3,120.2 140.1,119.6 166.4,117.7 193.6,117.7 219.9,119.6 244.7,120.2 269.1,120.6 293.3,120.8 317.4,121" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="43.7,144.9 68.1,144.6 92.6,144.3 117.3,143.7 142.4,142.7 167.6,141.3 192.4,141.3 217.6,142.7 242.7,143.7 267.4,144.3 291.9,144.6 316.3,144.9" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="44.7,168.7 69.2,168.3 93.7,167.9 118.4,167.2 143.2,166.3 167.8,165.6 192.2,165.6 216.8,166.3 241.6,167.2 266.3,167.9 290.8,168.3 315.3,168.7" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="45.5,192.4 69.9,192 94.4,191.5 119,190.9 143.5,190.3 167.9,189.8 192.1,189.8 216.5,190.3 241,190.9 265.6,191.5 290.1,192 314.5,192.4" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="180,91.9 180,69 180,45.4 180,21.8" fill="none" stroke="var(--yellow)" stroke-width="3"/><polyline points="22,106 338,106" fill="none" stroke="var(--green)" stroke-width="1.6" stroke-dasharray="6 4"/><circle cx="41.4" cy="97.1" r="5.2" fill="var(--blue)"/><circle cx="40.4" cy="73" r="5.2" fill="var(--blue)"/><circle cx="39.5" cy="48.8" r="5.2" fill="var(--blue)"/><circle cx="38.7" cy="24.6" r="5.2" fill="var(--blue)"/><circle cx="65.3" cy="96.9" r="5.2" fill="var(--blue)"/><circle cx="64.1" cy="72.8" r="5.2" fill="var(--blue)"/><circle cx="63.1" cy="48.5" r="5.2" fill="var(--blue)"/><circle cx="62.3" cy="24.2" r="5.2" fill="var(--blue)"/><circle cx="89.2" cy="96.7" r="5.2" fill="var(--blue)"/><circle cx="87.7" cy="72.5" r="5.2" fill="var(--blue)"/><circle cx="86.6" cy="48.1" r="5.2" fill="var(--blue)"/><circle cx="85.8" cy="23.8" r="5.2" fill="var(--blue)"/><circle cx="112.9" cy="96.4" r="5.2" fill="var(--blue)"/><circle cx="111.1" cy="72" r="5.2" fill="var(--blue)"/><circle cx="109.9" cy="47.6" r="5.2" fill="var(--blue)"/><circle cx="109.3" cy="23.2" r="5.2" fill="var(--blue)"/><circle cx="136.4" cy="96" r="5.2" fill="var(--blue)"/><circle cx="134.2" cy="71.3" r="5.2" fill="var(--blue)"/><circle cx="133.2" cy="46.8" r="5.2" fill="var(--blue)"/><circle cx="132.7" cy="22.6" r="5.2" fill="var(--blue)"/><circle cx="159.1" cy="95" r="5.2" fill="var(--blue)"/><circle cx="156.9" cy="70" r="5.2" fill="var(--blue)"/><circle cx="156.5" cy="45.9" r="5.2" fill="var(--blue)"/><circle cx="156.3" cy="22" r="5.2" fill="var(--blue)"/><circle cx="180" cy="91.9" r="5.2" fill="var(--yellow)"/><circle cx="180" cy="69" r="5.2" fill="var(--yellow)"/><circle cx="180" cy="45.4" r="5.2" fill="var(--yellow)"/><circle cx="180" cy="21.8" r="5.2" fill="var(--yellow)"/><circle cx="200.9" cy="95" r="5.2" fill="var(--blue)"/><circle cx="203.1" cy="70" r="5.2" fill="var(--blue)"/><circle cx="203.5" cy="45.9" r="5.2" fill="var(--blue)"/><circle cx="203.7" cy="22" r="5.2" fill="var(--blue)"/><circle cx="223.6" cy="96" r="5.2" fill="var(--blue)"/><circle cx="225.8" cy="71.3" r="5.2" fill="var(--blue)"/><circle cx="226.8" cy="46.8" r="5.2" fill="var(--blue)"/><circle cx="227.3" cy="22.6" r="5.2" fill="var(--blue)"/><circle cx="247.1" cy="96.4" r="5.2" fill="var(--blue)"/><circle cx="248.9" cy="72" r="5.2" fill="var(--blue)"/><circle cx="250.1" cy="47.6" r="5.2" fill="var(--blue)"/><circle cx="250.7" cy="23.2" r="5.2" fill="var(--blue)"/><circle cx="270.8" cy="96.7" r="5.2" fill="var(--blue)"/><circle cx="272.3" cy="72.5" r="5.2" fill="var(--blue)"/><circle cx="273.4" cy="48.1" r="5.2" fill="var(--blue)"/><circle cx="274.2" cy="23.8" r="5.2" fill="var(--blue)"/><circle cx="294.7" cy="96.9" r="5.2" fill="var(--blue)"/><circle cx="295.9" cy="72.8" r="5.2" fill="var(--blue)"/><circle cx="296.9" cy="48.5" r="5.2" fill="var(--blue)"/><circle cx="297.7" cy="24.2" r="5.2" fill="var(--blue)"/><circle cx="318.6" cy="97.1" r="5.2" fill="var(--blue)"/><circle cx="319.6" cy="73" r="5.2" fill="var(--blue)"/><circle cx="320.5" cy="48.8" r="5.2" fill="var(--blue)"/><circle cx="321.3" cy="24.6" r="5.2" fill="var(--blue)"/><circle cx="42.6" cy="121" r="5.2" fill="var(--blue)"/><circle cx="43.7" cy="144.9" r="5.2" fill="var(--blue)"/><circle cx="44.7" cy="168.7" r="5.2" fill="var(--blue)"/><circle cx="45.5" cy="192.4" r="5.2" fill="var(--blue)"/><circle cx="66.7" cy="120.8" r="5.2" fill="var(--blue)"/><circle cx="68.1" cy="144.6" r="5.2" fill="var(--blue)"/><circle cx="69.2" cy="168.3" r="5.2" fill="var(--blue)"/><circle cx="69.9" cy="192" r="5.2" fill="var(--blue)"/><circle cx="90.9" cy="120.6" r="5.2" fill="var(--blue)"/><circle cx="92.6" cy="144.3" r="5.2" fill="var(--blue)"/><circle cx="93.7" cy="167.9" r="5.2" fill="var(--blue)"/><circle cx="94.4" cy="191.5" r="5.2" fill="var(--blue)"/><circle cx="115.3" cy="120.2" r="5.2" fill="var(--blue)"/><circle cx="117.3" cy="143.7" r="5.2" fill="var(--blue)"/><circle cx="118.4" cy="167.2" r="5.2" fill="var(--blue)"/><circle cx="119" cy="190.9" r="5.2" fill="var(--blue)"/><circle cx="140.1" cy="119.6" r="5.2" fill="var(--blue)"/><circle cx="142.4" cy="142.7" r="5.2" fill="var(--blue)"/><circle cx="143.2" cy="166.3" r="5.2" fill="var(--blue)"/><circle cx="143.5" cy="190.3" r="5.2" fill="var(--blue)"/><circle cx="166.4" cy="117.7" r="5.2" fill="var(--blue)"/><circle cx="167.6" cy="141.3" r="5.2" fill="var(--blue)"/><circle cx="167.8" cy="165.6" r="5.2" fill="var(--blue)"/><circle cx="167.9" cy="189.8" r="5.2" fill="var(--blue)"/><circle cx="193.6" cy="117.7" r="5.2" fill="var(--blue)"/><circle cx="192.4" cy="141.3" r="5.2" fill="var(--blue)"/><circle cx="192.2" cy="165.6" r="5.2" fill="var(--blue)"/><circle cx="192.1" cy="189.8" r="5.2" fill="var(--blue)"/><circle cx="219.9" cy="119.6" r="5.2" fill="var(--blue)"/><circle cx="217.6" cy="142.7" r="5.2" fill="var(--blue)"/><circle cx="216.8" cy="166.3" r="5.2" fill="var(--blue)"/><circle cx="216.5" cy="190.3" r="5.2" fill="var(--blue)"/><circle cx="244.7" cy="120.2" r="5.2" fill="var(--blue)"/><circle cx="242.7" cy="143.7" r="5.2" fill="var(--blue)"/><circle cx="241.6" cy="167.2" r="5.2" fill="var(--blue)"/><circle cx="241" cy="190.9" r="5.2" fill="var(--blue)"/><circle cx="269.1" cy="120.6" r="5.2" fill="var(--blue)"/><circle cx="267.4" cy="144.3" r="5.2" fill="var(--blue)"/><circle cx="266.3" cy="167.9" r="5.2" fill="var(--blue)"/><circle cx="265.6" cy="191.5" r="5.2" fill="var(--blue)"/><circle cx="293.3" cy="120.8" r="5.2" fill="var(--blue)"/><circle cx="291.9" cy="144.6" r="5.2" fill="var(--blue)"/><circle cx="290.8" cy="168.3" r="5.2" fill="var(--blue)"/><circle cx="290.1" cy="192" r="5.2" fill="var(--blue)"/><circle cx="317.4" cy="121" r="5.2" fill="var(--blue)"/><circle cx="316.3" cy="144.9" r="5.2" fill="var(--blue)"/><circle cx="315.3" cy="168.7" r="5.2" fill="var(--blue)"/><circle cx="314.5" cy="192.4" r="5.2" fill="var(--blue)"/><text x="180" y="218" fill="var(--green)" text-anchor="middle">dashed: the slip plane</text></svg><!-- /fig --><figcaption>An edge dislocation, from the elastic solution for a block of atoms. The yellow half plane ends inside the crystal. Under a shear that end moves one row at a time along the dashed line.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · How strong a perfect crystal would be</span>
+<p>Slide one plane over the next by \(x\). After a step \(b\) the atoms fit again, so the stress must repeat. Take the simplest wave:</p>
+\[
+\tau = \tau_m\sin\frac{2\pi x}{b}.
+\]
+<p>For a small slide the crystal is elastic. The planes are \(h\) apart, so the strain is \(x/h\) and the stress is \(Gx/h\). For small \(x\) the wave is \(\tau_m\,2\pi x/b\). Set them equal:</p>
+\[
+\tau_m = \frac{Gb}{2\pi h}.
+\]
+<p>With \(b\) and \(h\) about the same this is near \(G/6\). Better models of the wave give about \(G/30\). That is still more than a thousand times the strength of a soft crystal.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Copper with no dislocations</span>
+<p>Copper has \(G = 48\) GPa and a cell edge of 0.3615 nm. How large is one step of slip? At what shear would a perfect crystal of it slip? A soft one slips at about 0.5 MPa.</p>
+<ol>
+<li><b>Find the step.</b> Atoms touch along half a face diagonal: \(b = a/\sqrt2 = 0.2556\) nm.</li>
+<li><b>Find the spacing.</b> The \((1\,1\,1)\) planes are \(h = a/\sqrt3 = 0.2087\) nm apart.</li>
+<li><b>Put them in.</b> \(\tau_m = 48\times0.2556/(2\pi\times0.2087) = 9.36\) GPa.</li>
+<li><b>Compare.</b> 9360 MPa over 0.5 MPa is about 19,000 times.</li>
+</ol>
+<p>Check the choice of planes: a small \(b\) and a large \(h\) make slip easy. The crowded planes have both. That is why unit 1 cared which planes are the most crowded.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · How many lines for one percent?</span>
+<p>A copper crystal 10 mm long is stretched by 1%. Suppose all of it slipped on one plane at 45°. How many dislocations crossed that plane?</p>
+<ol>
+<li><b>Find how far the halves slid.</b> The bar got 0.1 mm longer. The slide is along 45°, so it is \(0.1/\cos45^\circ = 0.141\) mm.</li>
+<li><b>Divide by one step.</b> \(1.41\times10^{-4}/2.56\times10^{-10} = 5.5\times10^{5}\).</li>
+<li><b>Ask where they came from.</b> A soft crystal does not have half a million lines on one plane. So the crystal must make new ones as it slips.</li>
+</ol>
+<p>Check with a microscope: slip shows on a polished surface as many fine steps, not one large one. Each step is some hundreds of atoms high. Slip spreads over many planes, and each of them makes dislocations. They do not vanish when the load comes off. The next section shows what they do.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Dislocations make a metal weak enough to shape. Stop them, and it is strong again.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Thinking that every defect weakens a metal by the same reasoning. The first few dislocations make it thousands of times weaker. Many of them block each other and make it stronger.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Dislocation">Dislocation</a> on Wikipedia, which has electron microscope pictures of the lines.</p>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>How to stop it</h2>
+  <p>A metal yields when its dislocations move. So every way to make it stronger puts something in their path. Other dislocations do it. So do grain boundaries. In steel, the stripes of unit 4 do it too.</p>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Cold work</h2>
+<p class="lead-in">Bend a paper clip, then bend it back. Why does it want to bend somewhere else?</p>
+<p>The first bend made new dislocations there. They lie on different planes, cross each other and get caught. The next line that tries to pass must squeeze through the tangle. So the metal at the bend is now harder than the metal beside it, and the clip bends beside it.</p>
+<p>Pull a soft bar and you see the same. Past yield, the stress keeps climbing as the bar stretches. Let go, and it springs back along a steep line, less than a thousandth. The stretch stays. Pull again and it goes up the same line, and yields where it left off. The metal remembers the highest stress it has carried.</p>
+<p>Stretch in this section is true strain, \(\varepsilon = \ln(L/L_0)\). A metal keeps its volume as it slips, so \(\varepsilon = \ln(A_0/A)\) as well. True strains add. Percentages of area do not.</p>
+<figure class="fig"><!-- fig:work --><svg viewBox="0 0 360 250" role="img" aria-label="Stress against strain for copper pulled to 0.2, let go and pulled again. It yields the second time at 144 MPa"><polyline points="120.5,121.4 122.8,120.2 125.1,119 127.4,117.8 129.7,116.6 132,115.4 134.3,114.2 136.6,113.1 138.9,111.9 141.2,110.8 143.5,109.7 145.7,108.6 148,107.5 150.3,106.4 152.6,105.3 154.9,104.3 157.2,103.2 159.5,102.2 161.8,101.1 164.1,100.1 166.4,99.1 168.7,98.1 171,97.1 173.3,96.1 175.6,95.1 177.9,94.1 180.2,93.1 182.5,92.2 184.8,91.2 187.1,90.3 189.4,89.3 191.6,88.4 193.9,87.5 196.2,86.5 198.5,85.6 200.8,84.7 203.1,83.8 205.4,82.9 207.7,82 210,81.1 212.3,80.2 214.6,79.3 216.9,78.4 219.2,77.6 221.5,76.7 223.8,75.8 226.1,75 228.4,74.1 230.7,73.3 233,72.5 235.3,71.6 237.5,70.8 239.8,70 242.1,69.1 244.4,68.3 246.7,67.5 249,66.7 251.3,65.9 253.6,65.1 255.9,64.3 258.2,63.5 260.5,62.7 262.8,61.9 265.1,61.1 267.4,60.3 269.7,59.5 272,58.8 274.3,58 276.6,57.2 278.9,56.5 281.2,55.7 283.4,54.9 285.7,54.2 288,53.4 290.3,52.7 292.6,51.9 294.9,51.2 297.2,50.5 299.5,49.7 301.8,49 304.1,48.3 306.4,47.5 308.7,46.8 311,46.1 313.3,45.4 315.6,44.7 317.9,43.9 320.2,43.2 322.5,42.5 324.8,41.8 327,41.1 329.3,40.4 331.6,39.7 333.9,39 336.2,38.3 338.5,37.6 340.8,36.9 343.1,36.3 345.4,35.6 347.7,34.9 350,34.2" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-dasharray="5 4"/><polyline points="44,206 44,182.2 44,182.2 44.8,181 45.5,179.8 46.3,178.7 47.1,177.7 47.8,176.6 48.6,175.6 49.4,174.6 50.1,173.7 50.9,172.8 51.7,171.9 52.4,171 53.2,170.1 53.9,169.3 54.7,168.4 55.5,167.6 56.2,166.8 57,166 57.8,165.2 58.5,164.5 59.3,163.7 60.1,163 60.8,162.3 61.6,161.5 62.4,160.8 63.1,160.1 63.9,159.4 64.7,158.8 65.4,158.1 66.2,157.4 67,156.8 67.7,156.1 68.5,155.5 69.2,154.8 70,154.2 70.8,153.6 71.5,153 72.3,152.3 73.1,151.7 73.8,151.1 74.6,150.5 75.4,150 76.1,149.4 76.9,148.8 77.7,148.2 78.4,147.6 79.2,147.1 80,146.5 80.7,146 81.5,145.4 82.3,144.9 83,144.3 83.8,143.8 84.5,143.3 85.3,142.7 86.1,142.2 86.8,141.7 87.6,141.2 88.4,140.6 89.1,140.1 89.9,139.6 90.7,139.1 91.4,138.6 92.2,138.1 93,137.6 93.7,137.1 94.5,136.6 95.3,136.1 96,135.7 96.8,135.2 97.6,134.7 98.3,134.2 99.1,133.7 99.8,133.3 100.6,132.8 101.4,132.3 102.1,131.9 102.9,131.4 103.7,131 104.4,130.5 105.2,130 106,129.6 106.7,129.1 107.5,128.7 108.3,128.2 109,127.8 109.8,127.4 110.6,126.9 111.3,126.5 112.1,126.1 112.9,125.6 113.6,125.2 114.4,124.8 115.1,124.3 115.9,123.9 116.7,123.5 117.4,123.1 118.2,122.7 119,122.2 119.7,121.8 120.5,121.4" fill="none" stroke="var(--gold)" stroke-width="2.8"/><polyline points="120.5,121.4 120.5,206" fill="none" stroke="var(--blue)" stroke-width="2.6"/><polyline points="242.4,206 242.4,29.6" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 4"/><circle cx="44" cy="182.2" r="4" fill="var(--gold)"/><circle cx="120.5" cy="121.4" r="4" fill="var(--yellow)"/><text x="82.3" y="113.1" fill="var(--gold)" text-anchor="middle">first pull</text><text x="126.2" y="170.7" fill="var(--blue)" text-anchor="start">let go,</text><text x="126.2" y="184.7" fill="var(--blue)" text-anchor="start">pull again</text><text x="128.1" y="132.5" fill="var(--yellow)" text-anchor="start">yields again</text><text x="242.4" y="24.5" fill="var(--red)" text-anchor="middle">necks</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="120.5" y="222" fill="var(--text-muted)" text-anchor="middle">0.2</text><text x="197" y="222" fill="var(--text-muted)" text-anchor="middle">0.4</text><text x="273.5" y="222" fill="var(--text-muted)" text-anchor="middle">0.6</text><text x="350" y="222" fill="var(--text-muted)" text-anchor="middle">0.8</text><text x="39" y="151.2" fill="var(--text-muted)" text-anchor="end">100</text><text x="39" y="92.4" fill="var(--text-muted)" text-anchor="end">200</text><text x="39" y="33.6" fill="var(--text-muted)" text-anchor="end">300</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">true strain</text><text x="50" y="18" fill="var(--text-muted)">true stress (MPa)</text></svg><!-- /fig --><figcaption>Soft copper pulled to a true strain of 0.2, let go, and pulled again. It yields the second time at 144 MPa, not at 41. A bar pulled freely necks at 0.52. The steep lines are drawn upright.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The tangle and the neck</span>
+<p>Let \(\rho\) be the metres of dislocation line in each cubic metre. The lines are then about \(1/\sqrt\rho\) apart. A line held at points a distance \(\ell\) apart must bow out to get through, and that takes a shear of about \(Gb/\ell\). In a bar of many grains, multiply by 3.06:</p>
+\[
+\sigma = \sigma_\text{soft} + M\alpha Gb\sqrt\rho, \qquad M = 3.06,\ \ \alpha\approx0.3.
+\]
+<p>The curve itself is measured. For annealed copper it is close to \(\sigma = 325(0.021+\varepsilon)^{0.54}\) MPa. The 0.021 gives soft copper its own yield strength.</p>
+<p>The force on the bar is \(\sigma A\), and \(A = A_0e^{-\varepsilon}\). It is largest where hardening no longer makes up for thinning:</p>
+\[
+\frac{d\sigma}{d\varepsilon} = \sigma \quad\Rightarrow\quad \varepsilon_0+\varepsilon = n.
+\]
+<p>Beyond that the thinnest spot carries the most stress and hardens too little. It thins faster than the rest, and the bar necks. For soft copper that is at \(0.54-0.021 = 0.52\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A wire drawn to half its area</span>
+<p>Soft copper wire is drawn until its area is half what it was. What does it yield at? How dense is the tangle?</p>
+<ol>
+<li><b>Find the strain.</b> \(\varepsilon = \ln2 = 0.693\).</li>
+<li><b>Read the curve.</b> \(\sigma = 325(0.714)^{0.54} = 271\) MPa. Soft copper of this grain size yields at 40.6 MPa.</li>
+<li><b>Turn the gain into line.</b> \(M\alpha Gb = 3.06(0.3)(48\,000)(2.556\times10^{-10}) = 1.126\times10^{-5}\) MPa·m. So \(\sqrt\rho = 230.4/1.126\times10^{-5} = 2.05\times10^{7}\) per metre.</li>
+<li><b>Square it.</b> \(\rho = 4.2\times10^{14}\) metres of line in each cubic metre.</li>
+</ol>
+<p>Check the size: a cubic millimetre holds 420 km of line, and neighbours are 49 nm apart, about 190 atoms. The strain is past 0.52, so a free pull could not have done it. The die squeezes the wire from the sides as it pulls.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The bent wire</span>
+<p>A soft copper wire 1 mm thick is bent round a rod of 3 mm radius. How strong is the outside of the bend now? Where will the wire bend next?</p>
+<ol>
+<li><b>Find the stretch.</b> The middle of the wire lies at 3.5 mm and its outside at 4 mm. So the outside is \(4/3.5 = 1.143\) times as long.</li>
+<li><b>Take the logarithm.</b> \(\varepsilon = \ln1.143 = 0.134\).</li>
+<li><b>Read the curve.</b> \(325(0.155)^{0.54} = 119\) MPa, about three times the 41 MPa of soft wire.</li>
+<li><b>Decide.</b> To open the bend you must yield metal at 119 MPa. Next to it is metal that yields at 41. The straight part gives way first.</li>
+</ol>
+<p>Check by hand: open a bent copper wire, and it takes a kink on each side of the old bend. The bend itself stays.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Cold work adds dislocations. The metal gains strength and loses the stretch it had left.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Adding reductions. Two passes of 20% take off 36% of the area, not 40%. Their true strains do add: \(0.223+0.223 = 0.446\).</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Work_hardening">Work hardening</a> on Wikipedia, which describes the tangle and lists ways to work metals cold. The copper constants are from <a href="https://en.wikipedia.org/wiki/Strain_hardening_exponent">Strain hardening exponent</a>, which lists K and n for other metals.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Annealing</h2>
+<p class="lead-in">How do you draw a wire far thinner than one die, or ten, would allow?</p>
+<p>Warm it between passes. A worked metal holds energy in its tangle. Given enough heat for atoms to move, it lets that energy go. Three things happen, one after another as the furnace gets hotter.</p>
+<p><b>Recovery.</b> Dislocations shift, and some meet and cancel. The metal conducts better and loses its inner strains. The old grains are still there, and so is most of the strength.</p>
+<p><b>Recrystallization.</b> New grains start where the tangle is worst. They are free of it, and they grow into the old metal until none is left. The strength goes, and the stretch comes back.</p>
+<p><b>Grain growth.</b> Boundaries cost energy too. Left hot, large grains eat small ones, and the metal gets slowly weaker.</p>
+<p>More cold work brings the new grains sooner and makes them smaller, because there is more to gain and they start in more places.</p>
+<figure class="fig"><!-- fig:anneal --><svg viewBox="0 0 360 250" role="img" aria-label="Yield strength of drawn copper after an hour at each temperature: flat to about 210 °C, then a steep fall to 60 MPa by 280 °C, then a slow decline"><polygon points="126.9,206 156.6,206 156.6,29.6 126.9,29.6" fill="var(--blue)" fill-opacity="0.16"/><polyline points="44,46.7 45.3,46.7 46.6,46.7 47.8,46.7 49.1,46.7 50.4,46.7 51.7,46.7 52.9,46.7 54.2,46.7 55.5,46.7 56.8,46.7 58,46.7 59.3,46.7 60.6,46.7 61.9,46.7 63.1,46.7 64.4,46.7 65.7,46.7 67,46.7 68.2,46.7 69.5,46.7 70.8,46.7 72.1,46.7 73.3,46.7 74.6,46.7 75.9,46.7 77.2,46.7 78.4,46.7 79.7,46.7 81,46.7 82.3,46.7 83.5,46.7 84.8,46.7 86.1,46.7 87.4,46.7 88.6,46.7 89.9,46.7 91.2,46.7 92.4,46.7 93.7,46.7 95,46.7 96.3,46.7 97.6,46.7 98.8,46.7 100.1,46.7 101.4,46.7 102.7,46.7 103.9,46.7 105.2,46.7 106.5,46.7 107.8,46.7 109,46.7 110.3,46.7 111.6,46.7 112.9,46.7 114.1,46.7 115.4,46.7 116.7,46.8 118,46.8 119.2,46.8 120.5,46.9 121.8,47 123.1,47.2 124.3,47.4 125.6,47.8 126.9,48.3 128.2,48.9 129.4,49.9 130.7,51.2 132,53.1 133.3,55.6 134.5,59 135.8,63.6 137.1,69.6 138.4,77.3 139.6,86.9 140.9,98.5 142.2,111.7 143.5,125.8 144.7,139.7 146,151.9 147.3,161.1 148.6,166.9 149.8,169.7 151.1,170.7 152.4,170.9 153.7,170.9 154.9,170.9 156.2,170.9 157.5,170.9 158.8,170.9 160,171 161.3,171 162.6,171 163.9,171 165.1,171 166.4,171 167.7,171 169,171 170.2,171 171.5,171 172.8,171.1 174,171.1 175.3,171.1 176.6,171.1 177.9,171.1 179.2,171.2 180.4,171.2 181.7,171.2 183,171.3 184.3,171.3 185.5,171.3 186.8,171.4 188.1,171.4 189.4,171.5 190.6,171.5 191.9,171.6 193.2,171.7 194.5,171.7 195.7,171.8 197,171.9 198.3,172 199.5,172 200.8,172.1 202.1,172.2 203.4,172.3 204.7,172.5 205.9,172.6 207.2,172.7 208.5,172.8 209.8,172.9 211,173.1 212.3,173.2 213.6,173.4 214.9,173.5 216.1,173.7 217.4,173.8 218.7,174 220,174.2 221.2,174.4 222.5,174.5 223.8,174.7 225.1,174.9 226.3,175.1 227.6,175.3 228.9,175.4 230.2,175.6 231.4,175.8 232.7,176 234,176.2 235.3,176.4 236.5,176.6 237.8,176.8 239.1,177 240.4,177.2 241.6,177.4 242.9,177.5 244.2,177.7 245.5,177.9 246.7,178.1 248,178.3 249.3,178.5 250.6,178.6 251.8,178.8 253.1,179 254.4,179.2 255.7,179.3 256.9,179.5 258.2,179.6 259.5,179.8 260.8,180 262,180.1 263.3,180.3 264.6,180.4 265.9,180.6 267.1,180.7 268.4,180.9 269.7,181 271,181.2 272.2,181.3 273.5,181.4 274.8,181.6 276,181.7 277.3,181.8 278.6,181.9 279.9,182.1 281.2,182.2 282.4,182.3 283.7,182.4 285,182.5 286.3,182.6 287.5,182.8 288.8,182.9 290.1,183 291.4,183.1 292.6,183.2 293.9,183.3 295.2,183.4 296.5,183.5 297.7,183.6 299,183.7 300.3,183.8 301.6,183.9 302.8,183.9 304.1,184 305.4,184.1 306.7,184.2 307.9,184.3 309.2,184.4 310.5,184.4 311.8,184.5 313,184.6 314.3,184.7 315.6,184.7 316.9,184.8 318.1,184.9 319.4,185 320.7,185 322,185.1 323.2,185.2 324.5,185.2 325.8,185.3 327.1,185.4 328.3,185.4 329.6,185.5 330.9,185.6 332.2,185.6 333.4,185.7 334.7,185.7 336,185.8 337.3,185.8 338.5,185.9 339.8,186 341.1,186 342.3,186.1 343.6,186.1 344.9,186.2 346.2,186.2 347.5,186.3 348.7,186.3 350,186.4" fill="none" stroke="var(--text)" stroke-width="2.8"/><text x="86.5" y="68.9" fill="var(--gold)" text-anchor="middle">recovery</text><text x="161.3" y="100.2" fill="var(--blue)" text-anchor="start">new grains</text><text x="273.5" y="161.3" fill="var(--green)" text-anchor="middle">grain growth</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="78" y="222" fill="var(--text-muted)" text-anchor="middle">100</text><text x="141.8" y="222" fill="var(--text-muted)" text-anchor="middle">250</text><text x="205.5" y="222" fill="var(--text-muted)" text-anchor="middle">400</text><text x="269.3" y="222" fill="var(--text-muted)" text-anchor="middle">550</text><text x="333" y="222" fill="var(--text-muted)" text-anchor="middle">700</text><text x="39" y="151.2" fill="var(--text-muted)" text-anchor="end">100</text><text x="39" y="92.4" fill="var(--text-muted)" text-anchor="end">200</text><text x="39" y="33.6" fill="var(--text-muted)" text-anchor="end">300</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">an hour in the furnace at (°C)</text><text x="50" y="18" fill="var(--text-muted)">yield strength (MPa)</text></svg><!-- /fig --><figcaption>Yield strength of drawn copper wire after an hour in the furnace, against its temperature. The model behind it leaves recovery out. Its constants are chosen, of the size seen in pure copper.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The share of new grains</span>
+<p>Let the new grains start and grow as if they could pass through each other. Call the volume they would then fill, over the whole volume, \(X_e\). It climbs faster than time, because each grain keeps growing. Say it goes as \(t^2\).</p>
+<p>In truth a grain can grow only into metal that is still old, which is a share \(1-X\). So</p>
+\[
+dX = (1-X)\,dX_e \quad\Rightarrow\quad X = 1-e^{-X_e}.
+\]
+<p>Set the constant so that half is new at \(t_{1/2}\):</p>
+\[
+X = 1-\exp\!\left[-\ln2\,(t/t_{1/2})^2\right].
+\]
+<p>This is an Avrami law. Real powers lie between 1 and 4. Growth needs atoms to jump, so the half-time follows the heat law of unit 2: \(t_{1/2}\propto e^{Q/RT}\).</p>
+<p>While both kinds of metal are there, they share the load by volume: \(\sigma_y = X\sigma_\text{new}+(1-X)\sigma_\text{old}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · An hour at 250 °C</span>
+<p>The wire from the last section yields at 271 MPa. At 250 °C half of it is new after 1.02 hours. It gets one hour. New grains are 10 µm across and yield at 59.7 MPa. What does the wire yield at?</p>
+<ol>
+<li><b>Find the share.</b> \(t/t_{1/2} = 0.980\), so \(X = 1-e^{-0.693\times0.961} = 0.486\).</li>
+<li><b>Share the load.</b> \(0.486(59.7)+0.514(271) = 168\) MPa.</li>
+</ol>
+<p>Check the ends: at 200 °C the half-time is 19 hours, so an hour does almost nothing. At 300 °C it is five and a half minutes, so an hour does it all. The whole change happens inside about 50 °C. A furnace that wanders by 20 °C cannot be trusted to stop half way.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · From 2 mm to half a millimetre</span>
+<p>A shop has soft copper wire 2.0 mm thick. It needs wire 0.50 mm thick that yields at 250 MPa or more. Its dies can take off about half the area before the wire starts to break. Plan the job.</p>
+<ol>
+<li><b>Find the whole strain.</b> The area goes down 16 times. \(\varepsilon = \ln16 = 2.77\).</li>
+<li><b>Split it.</b> One run to half the area is 0.693. So it takes four runs: 2.0 to 1.41 to 1.0 to 0.71 to 0.50 mm.</li>
+<li><b>Put heat between.</b> After each of the first three runs, an hour at 300 °C turns the wire into new 10 µm grains that yield at about 60 MPa.</li>
+<li><b>Leave the last run cold.</b> After the fourth run it yields near 271 MPa, which passes. Heat it again and you would lose that.</li>
+</ol>
+<p>Check the other order: anneal last, and the wire is soft at 60 MPa. The same dies and the same furnace make either wire. What it is at the end depends on which came last. Wire for a house is sold soft so that it bends. Wire for a spring contact is sold hard.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Cold work stores energy in the tangle. Heat spends it on new, soft grains. The last step decides the strength.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Taking the melting point as the limit for heat. Copper melts at 1085 °C, but drawn copper loses its strength near 250 °C. A solder joint can soften the wire next to it.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Recrystallization_(metallurgy)">Recrystallization</a> on Wikipedia, which gives the rules for when new grains start.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Grain size</h2>
+<p class="lead-in">Can a metal be made stronger without using up its stretch?</p>
+<p>Yes, by making its grains smaller. A metal is a crowd of small crystals, each turned its own way. A slip plane in one does not line up with any in the next. So a dislocation that reaches the boundary stops, and the ones behind it queue up.</p>
+<p>The queue pushes. The longer it is, the harder it presses on the boundary, until slip starts in the next grain. A large grain has room for a long queue, so it passes slip on at a low stress. A small grain has room for a short one. You must pull harder.</p>
+<div class="box why"><span class="tag">Derivation · One over the root</span>
+<p>A queue of \(N\) dislocations in a grain of size \(d\) presses on the boundary with \(N\) times the shear \(\tau\) that drives it. The number that fits goes up with both: \(N\propto\tau d/(Gb)\). So the push on the boundary goes as</p>
+\[
+N\tau \propto \frac{\tau^2d}{Gb}.
+\]
+<p>Slip crosses when this reaches a set value. Then \(\tau\propto1/\sqrt d\). Add the stress \(\sigma_0\) that it takes to move a dislocation inside the grain:</p>
+\[
+\sigma_y = \sigma_0+\frac{k}{\sqrt d}.
+\]
+<p>This is the Hall–Petch law. Both constants are measured, one pair for each metal.</p>
+</div>
+<figure class="fig"><!-- fig:petch --><svg viewBox="0 0 360 250" role="img" aria-label="Yield strength against one over the root of the grain size for steel, titanium and copper: three straight lines"><polyline points="44,174.4 346.7,22.5" fill="none" stroke="var(--text)" stroke-width="2.4"/><text x="203.7" y="82.3" fill="var(--text)" text-anchor="end">mild steel</text><polyline points="44,169.9 346.7,87.8" fill="none" stroke="var(--gold)" stroke-width="2.4"/><text x="336.7" y="112.5" fill="var(--gold)" text-anchor="end">titanium</text><polyline points="44,194.7 346.7,172.1" fill="none" stroke="var(--red)" stroke-width="2.4"/><text x="283.5" y="164.9" fill="var(--red)" text-anchor="end">copper</text><circle cx="254.4" cy="68.8" r="4" fill="var(--yellow)"/><text x="242.4" y="58.8" fill="var(--yellow)" text-anchor="middle">304</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="86.1" y="222" fill="var(--text-muted)" text-anchor="middle">250</text><text x="138.1" y="222" fill="var(--text-muted)" text-anchor="middle">50</text><text x="192.7" y="222" fill="var(--text-muted)" text-anchor="middle">20</text><text x="254.4" y="222" fill="var(--text-muted)" text-anchor="middle">10</text><text x="341.5" y="222" fill="var(--text-muted)" text-anchor="middle">5</text><text x="39" y="164.9" fill="var(--text-muted)" text-anchor="end">100</text><text x="39" y="119.8" fill="var(--text-muted)" text-anchor="end">200</text><text x="39" y="74.7" fill="var(--text-muted)" text-anchor="end">300</text><text x="39" y="29.5" fill="var(--text-muted)" text-anchor="end">400</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">grain size (µm), spaced as 1/√d</text><text x="50" y="18" fill="var(--text-muted)">yield strength (MPa)</text></svg><!-- /fig --><figcaption>Yield strength against one over the root of the grain size. Each metal has its own straight line. The slope is k and the left end is σ₀.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Method · Mild steel with fine grains</span>
+<p>Mild steel has \(\sigma_0 = 70\) MPa and \(k = 0.74\) MPa√m. What does it yield at with 10 µm grains?</p>
+<ol>
+<li><b>Put \(d\) in metres.</b> \(10\,\mu\text{m} = 10^{-5}\) m, and its root is \(3.16\times10^{-3}\).</li>
+<li><b>Divide.</b> \(0.74/3.16\times10^{-3} = 234\) MPa.</li>
+<li><b>Add.</b> \(\sigma_y = 70+234 = 304\) MPa.</li>
+</ol>
+<p>Check by scaling: at 40 µm the boundaries add half of that, 117 MPa, and the steel yields at 187 MPa. Four times the size halves what the boundaries add. It does not halve the strength.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Beside the weld</span>
+<p>A steel bracket with 20 µm grains is welded. Next to the weld the steel got so hot that its grains grew to 120 µm. The bracket carries 170 MPa. Is it still safe there?</p>
+<ol>
+<li><b>Find it before.</b> \(70+0.74/\sqrt{20\times10^{-6}} = 235\) MPa.</li>
+<li><b>Find it after.</b> \(70+0.74/\sqrt{120\times10^{-6}} = 138\) MPa.</li>
+<li><b>Decide.</b> 138 is below 170. The steel yields beside the weld, even though the weld itself is sound.</li>
+</ol>
+<p>Check what it takes to mend it: 170 MPa needs \(\sqrt d = 0.74/100\), so grains no larger than 55 µm. Steel can be given fine grains again by heating it into austenite and letting it cool in air, which unit 4 explains. Copper cannot. It must be worked and annealed.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Boundaries stop slip. Finer grains add strength as \(1/\sqrt d\), and take little of the stretch.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Following the line for ever. At 10 nm it would give this steel 7470 MPa. Below roughly that size a grain has no room for a queue, the grains slide past each other, and the metal gets softer again.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Grain_boundary_strengthening">Grain boundary strengthening</a> on Wikipedia, which has the table of constants for steel and titanium used here, and shows where the law stops.</p>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>Formula sheet</h2>
+<p>Slip on one system, with the product of cosines at most ½:</p>
+\[ \tau = \sigma\cos\phi\cos\lambda, \qquad \cos\angle(\mathbf u,\mathbf v) = \frac{\mathbf u\cdot\mathbf v}{|\mathbf u||\mathbf v|}. \]
+<p>Dislocations:</p>
+\[ b_\text{FCC} = \frac{a}{\sqrt2}, \qquad b_\text{BCC} = \frac{\sqrt3\,a}{2}, \qquad \tau_m = \frac{Gb}{2\pi h}. \]
+<p>Cold work, with 325 MPa, 0.021 and 0.54 for soft copper:</p>
+\[ \varepsilon = \ln\frac{L}{L_0} = \ln\frac{A_0}{A}, \quad \sigma = K(\varepsilon_0+\varepsilon)^n, \quad \varepsilon_\text{neck} = n-\varepsilon_0, \quad \Delta\sigma = M\alpha Gb\sqrt\rho. \]
+<p>Annealing:</p>
+\[ X = 1-\exp\!\left[-\ln2\left(\frac{t}{t_{1/2}}\right)^2\right], \qquad t_{1/2}\propto e^{Q/RT}, \qquad d^2 = d_0^2+k_gt. \]
+<p>Grain size, with \(d\) in metres:</p>
+\[ \sigma_y = \sigma_0+\frac{k}{\sqrt d}. \]
+</section>
+
+</main>
+<footer>Our own notes, written for Flux. The copper curve and the grain-size constants are measured values, rounded. Copper’s own grain-size constants are typical round values. The annealing constants are chosen, of the size seen in pure copper. The yield strength of two mixed metals is taken by volume, which is a rough rule.</footer>
+</body>
+</html>

@@ -1,5 +1,5 @@
 /**
- * Unit 3 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
+ * Unit 4 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
  * Folded into the bank by src/problems/index.js.
  */
 import { phaseState } from '@flux/subjects/matsci/phasediagram.js';

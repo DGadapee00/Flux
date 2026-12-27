@@ -95,3 +95,41 @@ function step(u, r, th, a, b) {
   for (let i = n - 1; i >= 0; i--) out[i] = (rhs[i] - upper[i] * out[i + 1]) / diag[i];
   return out;
 }
+
+/** Fick's first law across a sheet that has settled: what passes each m² each second. `drop` is in kg/m³ or atoms/m³. */
+export const steadyFlux = (D, drop, thickness) => (D * drop) / thickness;
+
+/** Carbon crossing the held surface at time t, and all that has gone in, for ΔC in any unit per m³. */
+export const surfaceFlux = (D, t, dC) => dC * Math.sqrt(D / (Math.PI * t));
+export const uptake = (D, t, dC) => 2 * dC * Math.sqrt((D * t) / Math.PI);
+
+/** The furnace temperature (°C) that puts Cx at `depth` metres after `hours`. */
+export function temperatureFor({ depth, hours, C0 = 0.2, Cs = 1.0, Cx = 0.6 }, { D0, Qd } = CARBON_IN_GAMMA) {
+  const { z } = carburize({ TC: 900, hours, C0, Cs, Cx });
+  const D = (depth / (2 * z)) ** 2 / (hours * 3600);
+  return Qd / (R_GAS * Math.log(D0 / D)) - 273.15;
+}
+
+/** What has gone in, by adding up the grid solution's profile. Mass per area over ΔC, so a length in m. */
+export function uptakeNumeric(state) {
+  const n = carburizeNumeric(state);
+  const { C0 = 0.2, Cs = 1.0 } = state;
+  const cells = Math.round(n.Lx / n.dx);
+  let sum = 0;
+  for (let i = 0; i < cells; i++) sum += (n.prof((i + 0.5) * n.dx) - C0) * n.dx;
+  return sum / (Cs - C0);
+}
+
+/**
+ * Where a crowd of hopping atoms ends up: the root-mean-square distance after n hops of length a along a line, from
+ * the exact spread of the walk (Pascal's triangle), with no formula for it assumed. It comes out as a√n.
+ */
+export function walkSpread(n, a = 1) {
+  let p = [1];
+  for (let k = 0; k < n; k++) {
+    const next = new Array(p.length + 1).fill(0);
+    p.forEach((v, i) => { next[i] += v / 2; next[i + 1] += v / 2; });
+    p = next;
+  }
+  return a * Math.sqrt(p.reduce((s, v, i) => s + v * (2 * i - n) ** 2, 0));
+}
