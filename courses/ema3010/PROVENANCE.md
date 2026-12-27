@@ -26,6 +26,12 @@ strengthening, Copper). Copper's K and n and the grain-size constants of steel a
 D₀ and Q, and iron's own, are common textbook pairs. The annealing constants are chosen here, and the lab says so. The
 edge dislocation is drawn from the elastic solution. No diagram was copied.
 
+Failure (`u4`): written here and read against Wikipedia (Fracture toughness, Fracture mechanics, Stress concentration,
+Charpy impact test, SS Schenectady, Fatigue, Fatigue limit, Goodman relation, Paris' law, Striation, De Havilland Comet,
+Creep, Larson–Miller relation, Turbine blade). Toughness and yield values are typical ones. The surface energies, the
+fatigue lines of the smooth bars, the growth constants and the creep constants are round model values, and the labs say
+so for theirs. The stress round a crack is drawn from the elastic solution. No diagram was copied.
+
 Phases and heat treatment (`u3`): copper and nickel as ideal solutions. Lead–tin points from Wikipedia (Lead, Tin,
 Solder) and NIST's calculated diagram, read to about 1%. Iron–carbon points from Wikipedia (Martensite, Cementite,
 Allotropes of iron, Steel). The time–temperature curves have the shape Wikipedia's Isothermal transformation diagram

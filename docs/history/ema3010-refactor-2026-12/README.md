@@ -35,3 +35,15 @@ The units after them moved up by one in the list and kept their ids.
 | `unit-2/grain.js` | The strength line for one metal, with sliders. Now you drag a grain, and the point moves on its metal's line |
 | `unit-2/u2-defects.html`, `unit-2/u2-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-2/u2-problems.js`, `unit-2/u2-coaching.js` | The eight problems and their named mistakes. All eight are still in the course, with the same ids. Four moved to unit 3 |
+
+## Failure (`u4`)
+
+Unit 5 now. Its id did not change.
+
+| File | What it was |
+|---|---|
+| `unit-5/griffith.js` | A graph of breaking stress against crack length. Now you drag the tip of a crack in a plate, and see the pull crowd round it |
+| `unit-5/paris.js` | One curve of crack depth. Now the crack opens and shuts in the part, its broken face fills with marks, and a green stretch shows the time to find it |
+| `unit-5/creep.js` | One curve of strain. Now a hot blade stretches towards its casing under the curve |
+| `unit-5/u4-failure.html`, `unit-5/u4-setups.js` | The notes for the old labs, and their lab setups |
+| `unit-5/u4-problems.js`, `unit-5/u4-coaching.js` | The six problems and their named mistakes. All six are still in the course, with the same ids |

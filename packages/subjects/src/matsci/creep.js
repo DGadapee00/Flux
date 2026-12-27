@@ -74,3 +74,24 @@ export function creepChecked(state) {
   const lifeNum = creepNumeric(state);
   return { ...cf, lifeNum, gap: Math.abs(lifeNum - cf.life) / cf.life };
 }
+
+/** Larson and Miller: with one constant, a hot short test and a cooler long one give the same T(20 + log₁₀ t). T in kelvin, t in hours. */
+export const LM = 20;
+export const larsonMiller = (T, hours) => T * (LM + Math.log10(hours));
+export const hoursAt = (P, T) => 10 ** (P / T - LM);
+
+/** The strain after `hours`, by adding up its rate. The early part is taken in the logarithm of time. */
+export function strainBySteps({ TC, sigma }, hours, n = 4000) {
+  const { ep, tau, E } = ALLOY;
+  const { rate } = creepClosed({ TC, sigma });
+  const end = hours * 3600;
+  if (end <= 0) return sigma / E;
+  // t = end·v³, so short times are finely cut.
+  let sum = 0;
+  for (let i = 0; i < n; i++) {
+    const v = (i + 0.5) / n;
+    const t = end * v ** 3;
+    sum += (rate + (ep / tau) * Math.exp(-t / tau)) * 3 * end * v * v * (1 / n);
+  }
+  return sigma / E + sum;
+}
