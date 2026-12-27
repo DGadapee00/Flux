@@ -16,3 +16,8 @@ slope and the stiffness as its curvature (closed forms checked by bisection, int
 finite difference). The ion-pair bond lengths are the standard gas-phase values for NaCl, KCl and
 LiF; argon's well uses the standard Lennard-Jones parameters. No UNF syllabus or course pack was
 used.
+
+Phases and heat treatment (`u3`): copper and nickel as ideal solutions. Lead–tin points from Wikipedia (Lead, Tin,
+Solder) and NIST's calculated diagram, read to about 1%. Iron–carbon points from Wikipedia (Martensite, Cementite,
+Allotropes of iron, Steel). The time–temperature curves have the shape Wikipedia's Isothermal transformation diagram
+explains, with constants chosen here. Hardness values and critical rates are model values. No diagram was copied.

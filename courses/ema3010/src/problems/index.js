@@ -20,12 +20,16 @@ export const problemById = (id) => byIdMap.get(id) || null;
 export const problemsForExam = (examId) => PROBLEMS.filter((p) => p.exam === examId);
 export const problemsForLab = (labId) => PROBLEMS.filter((p) => p.lab === labId);
 
-export const CHAPTER_ORDER = ['1', '2', '3', '4', '5'];
+export const CHAPTER_ORDER = ['1', '2', '3.1', '3.2', '3.3', '3.4', '3.5', '4', '5'];
 
 export const CHAPTER_TITLES = {
   1: 'Bonding and structure',
   2: 'Defects',
-  3: 'Phase diagrams',
+  '3.1': 'Two phases and the lever rule',
+  '3.2': 'Eutectics',
+  '3.3': 'Iron and carbon',
+  '3.4': 'Time and temperature',
+  '3.5': 'Quenching a part',
   4: 'Failure',
   5: 'Polymers, glasses and corrosion',
 };

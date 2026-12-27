@@ -5,9 +5,10 @@
  */
 import { ALPHA, BETA, EUTECTIC, FLOOR, LINES, LIQUID, MELTS, TOP, cooledTo, createSection, eutecticState, hasEutectic, marchedLiquid, startOfFreezing, temperatureAt } from '@flux/subjects/matsci/eutectic.js';
 import { createLines } from '@flux/shells/scene/bodies.js';
-import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, mover, term, total } from '../scene/lab.js';
+import { createFace, ink, patch } from '../scene/section.js';
 import { fig } from '../ui/format.js';
 
 const { abs, max, min, round } = Math;
@@ -28,11 +29,6 @@ const NAME = ['liquid', 'α', 'β'];
 const START = 14; // degrees of plain liquid before the first grain
 const CUT = { x: [-2.95, 3.2], y: [-3.35, -1.08], nx: 360, ny: 133 };
 
-/** A flat patch of the diagram, through points given as [% tin, °C]. */
-function patch(stage, map, points, color, opacity) {
-  const shape = new THREE.Shape(points.map(([w, T]) => new THREE.Vector2(map.X(w), map.Y(T))));
-  return stage.add(new THREE.Mesh(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false })));
-}
 const flip = (line) => line.map(([T, w]) => [w, T]);
 
 function build(ctx) {
@@ -46,16 +42,7 @@ function build(ctx) {
   const lines = createLines(stage, { width: 2, opacity: 0.8 });
   lines.draw(...[...Object.values(L), [[EUTECTIC.alpha, EUTECTIC.T], [EUTECTIC.beta, EUTECTIC.T]]].map((l) => l.map(([w, T]) => [map.X(w), map.Y(T), 0.02])));
 
-  // The section: one texture, painted again when the shares change.
-  const pixels = new Uint8Array(CUT.nx * CUT.ny * 4).fill(255);
-  const picture = new THREE.DataTexture(pixels, CUT.nx, CUT.ny);
-  picture.magFilter = picture.minFilter = THREE.LinearFilter;
-  picture.colorSpace = THREE.SRGBColorSpace;
-  const [wide, tall] = [CUT.x[1] - CUT.x[0], CUT.y[1] - CUT.y[0]];
-  const face = stage.add(new THREE.Mesh(new THREE.PlaneGeometry(wide, tall), new THREE.MeshBasicMaterial({ map: picture })), true);
-  face.position.set((CUT.x[0] + CUT.x[1]) / 2, (CUT.y[0] + CUT.y[1]) / 2, 0);
-  const rim = createLines(stage, { width: 1.8, opacity: 0.6 });
-  rim.draw([[CUT.x[0], CUT.y[0], 0.05], [CUT.x[1], CUT.y[0], 0.05], [CUT.x[1], CUT.y[1], 0.05], [CUT.x[0], CUT.y[1], 0.05], [CUT.x[0], CUT.y[0], 0.05]]);
+  const metal = createFace(stage, CUT);
 
   const arm = () => createLines(stage, { width: 7, opacity: 1, answer: true, most: 4 });
   const point = stage.bead(0.12, M.yellow, false);
@@ -66,7 +53,7 @@ function build(ctx) {
   region('α + β', 50, 165);
   region('β', 103, 195, CSS.green);
   return {
-    stage, map, point, hold: grip(point, 0.5), section: createSection(CUT.nx, CUT.ny), pixels, picture,
+    stage, map, point, hold: grip(point, 0.5), section: createSection(CUT.nx, CUT.ny), metal,
     path: createLines(stage, { color: M.yellow, width: 1.6, opacity: 0.45, most: 40 }),
     arms: [arm(), arm()], ends: [0, 1].map(() => stage.bead(0.075, M.white)),
     tags: {
@@ -78,19 +65,10 @@ function build(ctx) {
 }
 
 /** The same three colours in the metal, set apart in brightness so that thin stripes still read: α dark, β light. */
-const RGB = [[M.red, 0x000000, 0.3], [M.blue, 0x0b1a24, 0.62], [M.green, 0xffffff, 0.5]].map(([c, to, f]) => [16, 8, 0].map((k) => Math.round(((c >> k) & 255) * (1 - f) + ((to >> k) & 255) * f)));
+const RGB = [ink(M.red, 0x000000, 0.3), ink(M.blue, 0x0b1a24, 0.62), ink(M.green, 0xffffff, 0.5)];
 function paint(h, c) {
-  const key = [c.w0, c.first, c.done, c.stripes, c.firstPhase].join();
-  if (key === h.painted) return;
-  h.painted = key;
   const phase = h.section.draw(c);
-  for (let k = 0; k < phase.length; k++) {
-    const [r, g, b] = RGB[phase[k]];
-    h.pixels[4 * k] = r;
-    h.pixels[4 * k + 1] = g;
-    h.pixels[4 * k + 2] = b;
-  }
-  h.picture.needsUpdate = true;
+  h.metal.paint([c.w0, c.first, c.done, c.stripes, c.firstPhase].join(), (k) => RGB[phase[k]]);
 }
 
 const small = createSection(120, 44);
