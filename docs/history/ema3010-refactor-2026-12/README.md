@@ -47,3 +47,15 @@ Unit 5 now. Its id did not change.
 | `unit-5/creep.js` | One curve of strain. Now a hot blade stretches towards its casing under the curve |
 | `unit-5/u4-failure.html`, `unit-5/u4-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-5/u4-problems.js`, `unit-5/u4-coaching.js` | The six problems and their named mistakes. All six are still in the course, with the same ids |
+
+## Polymers, glasses and corrosion (`u5`)
+
+Unit 6 now: polymers, composites and corrosion. Its id did not change.
+
+| File | What it was |
+|---|---|
+| `unit-6/chains.js` | One curve of stiffness against temperature. Now the chains move in a box and a strip of the plastic sags under a weight |
+| `unit-6/pane.js` | One curve of the time a window takes to sink. The lab is retired. Its window is in `chains`, and a link to `pane` opens that lab |
+| `unit-6/couple.js` | Two current lines that cross. Now steel is eaten away beside copper, and you drag the joint. The crossing lines are a figure in the notes |
+| `unit-6/u5-polymers-glasses-corrosion.html`, `unit-6/u5-setups.js` | The notes for the old labs, and their lab setups |
+| `unit-6/u5-problems.js`, `unit-6/u5-coaching.js` | The six problems and their named mistakes. All six are still in the course, with the same ids |

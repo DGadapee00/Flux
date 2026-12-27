@@ -45,3 +45,8 @@ export function galvanicChecked(state) {
   const one = galvanicClosed({ lr: 0 });
   return { ...cf, Enum: nu.E, iaNum: nu.ia, gap: Math.abs(nu.ia - cf.ia) / cf.ia, rateEqual: one.rate };
 }
+
+/** Faraday's law as a depth: 1 A/m² eats this many mm of the metal each year. M in g/mol, density in g/cm³. */
+export const METAL = { iron: { M: 55.85, n: 2, rho: 7.87 }, zinc: { M: 65.38, n: 2, rho: 7.14 }, aluminium: { M: 26.98, n: 3, rho: 2.7 } };
+export const F = 96485;
+export const mmPerYear = (metal, i = 1) => { const { M, n, rho } = METAL[metal]; return ((i * M) / (n * F * rho * 1e6)) * 3.156e7 * 1000; };

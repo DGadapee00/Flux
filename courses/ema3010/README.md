@@ -19,8 +19,11 @@ cooling path (`steel`) and the end-quenched bar (`jominy`). Its id is `u3`.
 Unit 5 is failure: a crack in a plate and the pull that makes it run (`griffith`), a crack that grows with every load
 and the time there is to find it (`paris`), and a hot blade that creeps towards its casing (`creep`). Its id is `u4`.
 
-These five units are rebuilt to the design in `docs/superpowers/specs/2026-12-27-ema3010-refactor-design.md`. Polymers
-and corrosion (`u5`) follow.
+Unit 6 is polymers, composites and corrosion: chains that slide when warm, and a window that does not (`chains`), a block
+of fibres you can turn (`composite`), and steel joined to copper under water (`couple`). It ends with choosing a material,
+which has no lab. The old window lab, `pane`, is part of `chains`, and a link to it opens that lab.
+
+All six units are rebuilt to the design in `docs/superpowers/specs/2026-12-27-ema3010-refactor-design.md`.
 
 The math is in `packages/subjects/src/matsci/`. Each lab checks its closed form against a
 second method on every scenario and slider stop (`npm test -w @flux/ema3010`).

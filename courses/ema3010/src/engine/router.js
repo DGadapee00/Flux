@@ -10,9 +10,12 @@ const router = createLabRouter({
 });
 
 export const COURSE = router.courseId;
-export const parseRoute = router.parseRoute;
+/** Labs that joined another one. An old link opens the lab that took them in. */
+const RETIRED = { pane: 'chains' };
+const renamed = (hash) => String(hash ?? '').replace(/^(#?\/(?:[^?]*\/)?)([\w-]+)(?=\?|$)/, (all, path, lab) => (Object.hasOwn(RETIRED, lab) ? path + RETIRED[lab] : all));
+export const parseRoute = (hash) => router.parseRoute(renamed(hash));
 export const courseHash = router.courseHash;
-export const parseHash = router.parseHash;
+export const parseHash = () => parseRoute(location.hash);
 export const problemQuery = router.problemQuery;
 export const writeHash = router.writeHash;
 export const neighborExam = router.neighborExam;

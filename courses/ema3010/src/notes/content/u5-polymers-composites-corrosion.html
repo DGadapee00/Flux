@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polymers, composites and corrosion</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EMA 3010 · Materials Science · Unit 6</div>
+  <h1>Polymers, composites and corrosion</h1>
+  <p class="lede">So far every part was one metal in dry air. This unit leaves that world. A plastic cup is a tangle of chains. A window is a liquid that has stopped. A bicycle frame is thread in glue. And two metals that touch in the rain make a battery that eats one of them. It ends with the question behind the whole course: which material do you choose?</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Solids without a crystal</h3>
+    <a href="#s2"><span>1</span>Chains and their lengths</a>
+    <a href="#s5"><span>2</span>Softening</a>
+    <a href="#s3"><span>3</span>Glass</a>
+    <h3>Part II · Two materials at once</h3>
+    <a href="#s6"><span>4</span>Composites</a>
+    <a href="#s4"><span>5</span>Corrosion</a>
+    <h3>Part III · The choice</h3>
+    <a href="#s7"><span>6</span>Choosing a material</a>
+    <h3>Reference</h3>
+    <a href="#s1"><span>7</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Solids without a crystal</h2>
+  <p>In a plastic or a glass the atoms are as disordered as in a liquid. So neither one melts. Each grows soft.</p>
+</div>
+
+<section class="topic" id="s2">
+<h2><span class="n">1</span>Chains and their lengths</h2>
+<p class="lead-in">Candle wax and a milk jug are made of the same thing: long chains of carbon with hydrogen on them. Why is one of them brittle and the other tough?</p>
+<p>A polymer is a long molecule made of one small piece, over and over. In polyethylene each piece has two carbon atoms, a mass of 28 g/mol, and adds 0.25 nm to the chain. In wax a chain has some 15 of them. In a milk jug it has thousands.</p>
+<p>Take a chain of 10,000 units. Pulled straight it is 2.5 µm long. Left alone it does not stay straight. Its bonds turn, and it wanders like a walk of random steps, each about 1.4 nm. A walk of \(n\) steps of length \(b\) ends about \(b\sqrt n\) from its start, so this one ends 59 nm away. The ball it makes is mostly empty, and other chains fill it. That is why long chains are tangled, and why short ones, like wax, slide apart.</p>
+<h3>Two averages</h3>
+<p>The chains of one batch are not equally long. So a batch has an average, and there are two ways to take it. Pick a <b>chain</b> at random, and you get the number average. Pick a <b>gram</b> at random and ask which chain it sits in, and you get the weight average. Long chains hold more grams, so the second is larger.</p>
+\[
+\bar M_n = \frac{\sum n_iM_i}{\sum n_i}, \qquad \bar M_w = \frac{\sum n_iM_i^2}{\sum n_iM_i}.
+\]
+<p>The number average goes with things that count ends. The weight average goes with things that count tangles, such as how thick the melt is.</p>
+<figure class="fig"><!-- fig:lengths --><svg viewBox="0 0 360 250" role="img" aria-label="Two curves against chain length. The share of chains falls from the start. The share of mass rises to a top at 100 units and falls slowly. Their averages are at 100 and 199 units"><polygon points="44,206 44.6,204.3 47.7,196.4 50.7,189.2 53.8,182.8 56.8,177.1 59.9,171.9 62.9,167.4 66,163.3 69,159.8 72.1,156.7 75.2,154 78.2,151.7 81.3,149.7 84.3,148.1 87.4,146.8 90.4,145.7 93.5,144.9 96.5,144.3 99.6,143.9 102.6,143.7 105.7,143.6 108.7,143.7 111.8,144 114.9,144.4 117.9,144.9 121,145.5 124,146.1 127.1,146.9 130.1,147.7 133.2,148.6 136.2,149.5 139.3,150.5 142.3,151.5 145.4,152.6 148.4,153.7 151.5,154.8 154.6,155.9 157.6,157 160.7,158.2 163.7,159.3 166.8,160.5 169.8,161.6 172.9,162.8 175.9,163.9 179,165 182,166.2 185.1,167.3 188.1,168.4 191.2,169.5 194.3,170.5 197.3,171.6 200.4,172.6 203.4,173.6 206.5,174.6 209.5,175.6 212.6,176.5 215.6,177.5 218.7,178.4 221.7,179.3 224.8,180.1 227.8,181 230.9,181.8 234,182.6 237,183.4 240.1,184.2 243.1,184.9 246.2,185.7 249.2,186.4 252.3,187 255.3,187.7 258.4,188.3 261.4,189 264.5,189.6 267.5,190.2 270.6,190.7 273.7,191.3 276.7,191.8 279.8,192.3 282.8,192.8 285.9,193.3 288.9,193.8 292,194.2 295,194.7 298.1,195.1 301.1,195.5 304.2,195.9 307.2,196.3 310.3,196.6 313.4,197 316.4,197.3 319.5,197.7 322.5,198 325.6,198.3 328.6,198.6 331.7,198.9 334.7,199.2 337.8,199.4 340.8,199.7 343.9,199.9 346.9,200.2 350,200.4 350,206" fill="var(--blue)" fill-opacity="0.15"/><polyline points="44.6,37.3 47.7,45.6 50.7,53.4 53.8,60.9 56.8,68 59.9,74.7 62.9,81.1 66,87.2 69,93.1 72.1,98.6 75.2,103.8 78.2,108.8 81.3,113.6 84.3,118.1 87.4,122.4 90.4,126.5 93.5,130.4 96.5,134.1 99.6,137.6 102.6,140.9 105.7,144.1 108.7,147.2 111.8,150 114.9,152.8 117.9,155.4 121,157.9 124,160.2 127.1,162.4 130.1,164.6 133.2,166.6 136.2,168.5 139.3,170.4 142.3,172.1 145.4,173.8 148.4,175.3 151.5,176.8 154.6,178.3 157.6,179.6 160.7,180.9 163.7,182.1 166.8,183.3 169.8,184.4 172.9,185.5 175.9,186.5 179,187.4 182,188.3 185.1,189.2 188.1,190 191.2,190.8 194.3,191.6 197.3,192.3 200.4,192.9 203.4,193.6 206.5,194.2 209.5,194.8 212.6,195.3 215.6,195.8 218.7,196.3 221.7,196.8 224.8,197.2 227.8,197.7 230.9,198.1 234,198.5 237,198.8 240.1,199.2 243.1,199.5 246.2,199.8 249.2,200.1 252.3,200.4 255.3,200.7 258.4,201 261.4,201.2 264.5,201.4 267.5,201.7 270.6,201.9 273.7,202.1 276.7,202.3 279.8,202.5 282.8,202.6 285.9,202.8 288.9,202.9 292,203.1 295,203.2 298.1,203.4 301.1,203.5 304.2,203.6 307.2,203.7 310.3,203.9 313.4,204 316.4,204.1 319.5,204.2 322.5,204.2 325.6,204.3 328.6,204.4 331.7,204.5 334.7,204.6 337.8,204.6 340.8,204.7 343.9,204.8 346.9,204.8 350,204.9" fill="none" stroke="var(--red)" stroke-width="2.6"/><polyline points="44.6,204.3 47.7,196.4 50.7,189.2 53.8,182.8 56.8,177.1 59.9,171.9 62.9,167.4 66,163.3 69,159.8 72.1,156.7 75.2,154 78.2,151.7 81.3,149.7 84.3,148.1 87.4,146.8 90.4,145.7 93.5,144.9 96.5,144.3 99.6,143.9 102.6,143.7 105.7,143.6 108.7,143.7 111.8,144 114.9,144.4 117.9,144.9 121,145.5 124,146.1 127.1,146.9 130.1,147.7 133.2,148.6 136.2,149.5 139.3,150.5 142.3,151.5 145.4,152.6 148.4,153.7 151.5,154.8 154.6,155.9 157.6,157 160.7,158.2 163.7,159.3 166.8,160.5 169.8,161.6 172.9,162.8 175.9,163.9 179,165 182,166.2 185.1,167.3 188.1,168.4 191.2,169.5 194.3,170.5 197.3,171.6 200.4,172.6 203.4,173.6 206.5,174.6 209.5,175.6 212.6,176.5 215.6,177.5 218.7,178.4 221.7,179.3 224.8,180.1 227.8,181 230.9,181.8 234,182.6 237,183.4 240.1,184.2 243.1,184.9 246.2,185.7 249.2,186.4 252.3,187 255.3,187.7 258.4,188.3 261.4,189 264.5,189.6 267.5,190.2 270.6,190.7 273.7,191.3 276.7,191.8 279.8,192.3 282.8,192.8 285.9,193.3 288.9,193.8 292,194.2 295,194.7 298.1,195.1 301.1,195.5 304.2,195.9 307.2,196.3 310.3,196.6 313.4,197 316.4,197.3 319.5,197.7 322.5,198 325.6,198.3 328.6,198.6 331.7,198.9 334.7,199.2 337.8,199.4 340.8,199.7 343.9,199.9 346.9,200.2 350,200.4" fill="none" stroke="var(--blue)" stroke-width="2.6"/><polyline points="105.2,206 105.2,143.6" fill="none" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="105.2" cy="143.6" r="4" fill="var(--red)"/><polyline points="165.8,206 165.8,160.1" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="4 3"/><circle cx="165.8" cy="160.1" r="4" fill="var(--blue)"/><text x="71.6" y="80.5" fill="var(--red)" text-anchor="start">share of the chains (%)</text><text x="181.6" y="155.8" fill="var(--blue)" text-anchor="start">share of the mass (%)</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="105.2" y="222" fill="var(--text-muted)" text-anchor="middle">100</text><text x="166.4" y="222" fill="var(--text-muted)" text-anchor="middle">200</text><text x="227.6" y="222" fill="var(--text-muted)" text-anchor="middle">300</text><text x="288.8" y="222" fill="var(--text-muted)" text-anchor="middle">400</text><text x="39" y="125.7" fill="var(--text-muted)" text-anchor="end">0.5</text><text x="39" y="41.3" fill="var(--text-muted)" text-anchor="end">1</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">units in the chain</text></svg><!-- /fig --><figcaption>Chains that each go on with probability 0.99, so that the average chain has 100 units. By count, the shortest chains are the most common. By mass, most of the plastic is in chains of 50 to 300 units.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The averages from one probability</span>
+<p>Let each unit be followed by another with probability \(p\). A chain of \(i\) units needs \(i-1\) of those and one stop, so its share is \(x_i = (1-p)p^{i-1}\). The mean length is</p>
+\[
+\sum i\,x_i = \frac{1}{1-p}, \qquad \bar M_n = \frac{m_0}{1-p}.
+\]
+<p>For the weight average use \(\sum i^2p^{i-1} = (1+p)/(1-p)^3\):</p>
+\[
+\bar M_w = m_0\,\frac{1+p}{1-p}.
+\]
+<p>Their ratio is \(1+p\), close to 2. Now look at what this asks of a chemist. In a reaction that joins ends, \(p\) is the share of ends that have joined. At 98% done, the chains have only 50 units.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Polystyrene at p = 0.99</span>
+<p>A unit of polystyrene has a mass of 104 g/mol. Each is followed by another with probability 0.99. Find both averages.</p>
+<ol>
+<li><b>Count the units.</b> \(1/(1-0.99) = 100\).</li>
+<li><b>Take the number average.</b> \(104\times100 = 10{,}400\) g/mol.</li>
+<li><b>Take the weight average.</b> \(104\times1.99/0.01 = 20{,}700\) g/mol.</li>
+</ol>
+<p>Check the ratio: \(20{,}700/10{,}400 = 1.99\), which is \(1+p\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The brittle bottles</span>
+<p>A supplier’s bottles have begun to crack. The certificate still says a weight average of 99 kg/mol, close to the usual 100. The lab finds that 1% of the mass is short chains of 1 kg/mol. The rest is chains of 100. Has the plastic changed?</p>
+<ol>
+<li><b>Take the weight average.</b> \(0.99\times100+0.01\times1 = 99.0\) kg/mol. By mass, almost nothing happened.</li>
+<li><b>Count the chains in 100 g.</b> \(99/100 = 0.99\) mmol of long ones and \(1/1 = 1\) mmol of short ones. Half of all chains are short.</li>
+<li><b>Take the number average.</b> 100 g over 1.99 mmol is 50.3 kg/mol. It has halved.</li>
+</ol>
+<p>So yes. The number of chain ends has doubled, and a certificate with one average hid it. Ask for both. Something is cutting chains, or the maker left out the last wash.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>A batch of polymer has two averages. One counts chains and one counts grams. Report both, or say which.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Averaging the masses on the list without counting how many chains have each. Three chains of 10 and one of 90 average 30, not 50.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Molar_mass_distribution">Molar mass distribution</a> on Wikipedia, which says how each average is measured.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Polymer">Polymer</a> on Wikipedia, a wide survey, with the names of the common chains.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">2</span>Softening</h2>
+<p class="lead-in">Ice melts at 0 °C, all at once. At what temperature does a plastic cup melt?</p>
+<p>It does not. To melt is to lose the order of a crystal. The chains of a clear plastic cup are in no order, so there is none to lose. What changes is whether they can <b>move</b>.</p>
+<p>When it is cold, each piece of chain is wedged between its neighbours. It trembles and stays put, and the cup is a hard glass of about 3 GPa. Warm it, and there comes a range of a few tens of degrees in which pieces start to swing past each other. The stiffness falls about a thousandfold. The middle of that range is the glass transition, \(T_g\). For polystyrene it is near 100 °C.</p>
+<figure class="fig"><!-- fig:modulus --><svg viewBox="0 0 360 250" role="img" aria-label="Stiffness on a log axis against temperature for three chain lengths. Each drops about a thousandfold or more. The shortest chains soften near 4 °C, the middle ones near 90 and the long ones near 99, where they stop at a rubber"><text x="40" y="199.5" fill="var(--text-muted)" text-anchor="end">1 kPa</text><text x="40" y="120.9" fill="var(--text-muted)" text-anchor="end">1 MPa</text><text x="40" y="42.2" fill="var(--text-muted)" text-anchor="end">1 GPa</text><polyline points="44,25.7 47.1,25.7 50.1,25.7 53.2,25.7 56.2,25.7 59.3,25.7 62.4,25.7 65.4,25.7 68.5,25.7 71.5,25.7 74.6,25.7 77.7,25.7 80.7,25.7 83.8,25.7 86.8,25.7 89.9,25.7 93,25.7 96,25.7 99.1,25.7 102.1,25.7 105.2,25.7 108.3,25.7 111.3,25.7 114.4,25.7 117.4,25.7 120.5,25.7 123.6,25.7 126.6,25.7 129.7,25.7 132.7,25.7 135.8,25.7 138.9,25.7 141.9,25.7 145,25.7 148,25.7 151.1,25.7 154.2,25.7 157.2,25.7 160.3,25.8 163.3,25.8 166.4,25.8 169.5,25.8 172.5,25.9 175.6,25.9 178.6,26 181.7,26.1 184.8,26.3 187.8,26.5 190.9,26.8 193.9,27.2 197,27.7 200.1,28.4 203.1,29.4 206.2,30.7 209.2,32.4 212.3,34.7 215.4,37.7 218.4,41.4 221.5,46 224.5,51.5 227.6,57.8 230.7,64.8 233.7,72 236.8,79.2 239.8,86.1 242.9,92.2 246,97.5 249,102 252.1,105.5 255.1,108.3 258.2,110.5 261.3,112.2 264.3,113.4 267.4,114.3 270.4,115 273.5,115.5 276.6,115.9 279.6,116.1 282.7,116.3 285.7,116.5 288.8,116.6 291.9,116.7 294.9,116.7 298,116.8 301,116.8 304.1,116.8 307.2,116.8 310.2,116.8 313.3,116.8 316.3,116.8 319.4,116.9 322.5,116.9 325.5,116.9 328.6,116.9 331.6,116.9 334.7,116.9 337.8,116.9 340.8,116.9 343.9,116.9 346.9,116.9 350,116.9" fill="none" stroke="var(--yellow)" stroke-width="2.6"/><polyline points="44,25.7 47.1,25.7 50.1,25.7 53.2,25.7 56.2,25.7 59.3,25.7 62.4,25.7 65.4,25.7 68.5,25.7 71.5,25.7 74.6,25.7 77.7,25.7 80.7,25.7 83.8,25.7 86.8,25.7 89.9,25.7 93,25.7 96,25.7 99.1,25.7 102.1,25.7 105.2,25.7 108.3,25.7 111.3,25.7 114.4,25.7 117.4,25.7 120.5,25.7 123.6,25.7 126.6,25.7 129.7,25.7 132.7,25.7 135.8,25.7 138.9,25.8 141.9,25.8 145,25.8 148,25.8 151.1,25.9 154.2,25.9 157.2,26 160.3,26.2 163.3,26.3 166.4,26.6 169.5,26.9 172.5,27.3 175.6,27.9 178.6,28.8 181.7,29.9 184.8,31.4 187.8,33.5 190.9,36.2 193.9,39.9 197,44.6 200.1,50.7 203.1,58.3 206.2,67.6 209.2,78.5 212.3,90.7 215.4,104 218.4,117.5 221.5,130.7 224.5,143 227.6,153.8 230.7,163.1 233.7,170.7 236.8,176.7 239.8,181.4 242.9,185 246,187.8 249,189.8 252.1,191.3 255.1,192.5 258.2,193.3 261.3,193.9 264.3,194.3 267.4,194.7 270.4,194.9 273.5,195.1 276.6,195.2 279.6,195.3 282.7,195.3 285.7,195.4 288.8,195.4 291.9,195.4 294.9,195.5 298,195.5 301,195.5 304.1,195.5 307.2,195.5 310.2,195.5 313.3,195.5 316.3,195.5 319.4,195.5 322.5,195.5 325.5,195.5 328.6,195.5 331.6,195.5 334.7,195.5 337.8,195.5 340.8,195.5 343.9,195.5 346.9,195.5 350,195.5" fill="none" stroke="var(--blue)" stroke-width="2.6"/><polyline points="44,79.5 47.1,91.9 50.1,105.1 53.2,118.7 56.2,131.8 59.3,144 62.4,154.7 65.4,163.8 68.5,171.2 71.5,177.2 74.6,181.8 77.7,185.3 80.7,188 83.8,190 86.8,191.5 89.9,192.6 93,193.4 96,193.9 99.1,194.4 102.1,194.7 105.2,194.9 108.3,195.1 111.3,195.2 114.4,195.3 117.4,195.3 120.5,195.4 123.6,195.4 126.6,195.4 129.7,195.5 132.7,195.5 135.8,195.5 138.9,195.5 141.9,195.5 145,195.5 148,195.5 151.1,195.5 154.2,195.5 157.2,195.5 160.3,195.5 163.3,195.5 166.4,195.5 169.5,195.5 172.5,195.5 175.6,195.5 178.6,195.5 181.7,195.5 184.8,195.5 187.8,195.5 190.9,195.5 193.9,195.5 197,195.5 200.1,195.5 203.1,195.5 206.2,195.5 209.2,195.5 212.3,195.5 215.4,195.5 218.4,195.5 221.5,195.5 224.5,195.5 227.6,195.5 230.7,195.5 233.7,195.5 236.8,195.5 239.8,195.5 242.9,195.5 246,195.5 249,195.5 252.1,195.5 255.1,195.5 258.2,195.5 261.3,195.5 264.3,195.5 267.4,195.5 270.4,195.5 273.5,195.5 276.6,195.5 279.6,195.5 282.7,195.5 285.7,195.5 288.8,195.5 291.9,195.5 294.9,195.5 298,195.5 301,195.5 304.1,195.5 307.2,195.5 310.2,195.5 313.3,195.5 316.3,195.5 319.4,195.5 322.5,195.5 325.5,195.5 328.6,195.5 331.6,195.5 334.7,195.5 337.8,195.5 340.8,195.5 343.9,195.5 346.9,195.5 350,195.5" fill="none" stroke="var(--red)" stroke-width="2.6"/><text x="288.8" y="101" fill="var(--yellow)" text-anchor="middle">1000 units</text><text x="288.8" y="131" fill="var(--yellow)" text-anchor="middle">a rubber</text><text x="200.7" y="127.4" fill="var(--blue)" text-anchor="end">100 units</text><text x="89.9" y="182.4" fill="var(--red)" text-anchor="start">10 units</text><text x="130.1" y="18.6" fill="var(--text)" text-anchor="middle">a hard glass</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="139.6" y="222" fill="var(--text-muted)" text-anchor="middle">50</text><text x="235.3" y="222" fill="var(--text-muted)" text-anchor="middle">100</text><text x="330.9" y="222" fill="var(--text-muted)" text-anchor="middle">150</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">temperature (°C)</text></svg><!-- /fig --><figcaption>A model polystyrene with chains of 1000, 100 and 10 units. All three are the same hard glass when cold. Shorter chains soften sooner. Only the long ones stop on the way, as a rubber.</figcaption></figure>
+<h3>Past the transition</h3>
+<p>What comes next depends on what holds the chains together.</p>
+<ul>
+<li><b>Nothing.</b> Short chains slide apart, and the plastic flows.</li>
+<li><b>Tangles.</b> Long chains are knotted round each other. The plastic is a rubber until the knots work loose, and then it flows. Such plastics can be shaped again and again.</li>
+<li><b>Links.</b> Sulfur ties the chains of a tire into one net. It is past its transition on any warm day, and it springs back because no chain can leave. Epoxy glue is a much tighter net. It softens a little and keeps its shape until it chars.</li>
+</ul>
+<div class="box why"><span class="tag">Derivation · Why short chains soften sooner</span>
+<p>A unit in the middle of a chain has a neighbour tied to it on both sides. A unit at an end has one, so it rattles round in more room. That loose room is what lets things move. Call the extra room for each end \(v\).</p>
+<p>A mole of chains has two moles of ends and a mass \(\bar M_n\). So each gram has extra room in proportion to \(2v/\bar M_n\). The plastic must be cooled a little further to squeeze that room out, by an amount in step with it:</p>
+\[
+T_g = T_{g,\infty}-\frac{K}{\bar M_n}.
+\]
+<p>This is the rule of Flory and Fox. Notice which average it uses: the one that counts ends.</p>
+</div>
+<p>Small molecules between the chains make room too. PVC with a third of an oily liquid in it goes from a drain pipe to a garden hose. When the liquid leaves over the years, the hose goes stiff and cracks. For a mixture a common rule averages the reciprocals, in kelvin: \(1/T_g = w_1/T_{g1}+w_2/T_{g2}\).</p>
+<div class="box ex"><span class="tag">Worked example · Method · A hundred units</span>
+<p>Polystyrene has \(T_{g,\infty} = 100\) °C and \(K = 1.0\times10^5\) °C·g/mol. Where does it soften with 100 units a chain, on average?</p>
+<ol>
+<li><b>Find the mass.</b> \(\bar M_n = 104\times100 = 10{,}400\) g/mol.</li>
+<li><b>Take the drop.</b> \(10^5/10{,}400 = 9.6\) °C, so \(T_g = 90.4\) °C.</li>
+</ol>
+<p>Check by scaling: with ten times the length the drop is a tenth, about 1 °C. That is why makers stop caring once chains are long enough.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A cup for the dishwasher</span>
+<p>A dishwasher reaches 75 °C. A maker wants a polystyrene cup that keeps its shape, with 20 °C to spare. A cheap batch has 30 units a chain. Will it do? What is the shortest chain that will?</p>
+<ol>
+<li><b>Test the cheap batch.</b> \(\bar M_n = 3120\) g/mol, so \(T_g = 100-32 = 68\) °C. It goes soft in the first wash.</li>
+<li><b>Set the target.</b> \(T_g\) must reach 95 °C, so \(K/\bar M_n\) may be 5 °C at most.</li>
+<li><b>Solve.</b> \(\bar M_n = 10^5/5 = 20{,}000\) g/mol, or 192 units.</li>
+</ol>
+<p>Check what no chain length can do: even endless chains soften at 100 °C. For boiling water, choose another plastic. Polypropylene is part crystal, and its crystals hold to about 160 °C.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>A plastic’s transition is where its chains begin to move. Tangles or links decide whether it then flows, stretches or stays put.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Saying that a rubber band is soft because it is weak at every temperature. In liquid nitrogen it shatters like glass. Its transition is below the room’s temperature, that is all.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Glass_transition">Glass transition</a> on Wikipedia, which also covers glass made of sand, and lists values for common plastics.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Flory%E2%80%93Fox_equation">Flory–Fox equation</a> on Wikipedia, with the argument about room at the chain ends.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Vulcanization">Vulcanization</a> on Wikipedia, which tells how sulfur links the chains of rubber.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Glass</h2>
+<p class="lead-in">People say that old church windows are thick at the bottom because glass is a slow liquid. Is that so?</p>
+<p>Melt sand with soda and lime, and cool it. The atoms want to form a crystal, but the melt gets thick so fast that they never find their places. What sets is a solid with the disorder of a liquid. No line is crossed on the way. The glass grows thicker and thicker until nothing moves.</p>
+<p>How thick is measured by the viscosity \(\eta\). Atoms must push past each other to flow, so heat enters as it did for diffusion and creep:</p>
+\[
+\eta = \eta_0\,e^{Q/RT}.
+\]
+<figure class="fig"><!-- fig:viscosity --><svg viewBox="0 0 360 250" role="img" aria-label="Viscosity of window glass on a log axis against temperature. It climbs without a break as the glass cools, through ten to the 6.6 at 726 °C and ten to the 12 at 546 °C"><text x="40" y="169.6" fill="var(--text-muted)" text-anchor="end">10⁵</text><text x="40" y="129.2" fill="var(--text-muted)" text-anchor="end">10¹⁰</text><text x="40" y="88.8" fill="var(--text-muted)" text-anchor="end">10¹⁵</text><text x="40" y="48.3" fill="var(--text-muted)" text-anchor="end">10²⁰</text><polygon points="44,181.8 350,181.8 350,149.4 44,149.4" fill="var(--gold)" fill-opacity="0.18"/><polyline points="128.2,101.1 130.2,102.7 132.2,104.4 134.2,106 136.3,107.6 138.3,109.1 140.3,110.7 142.3,112.2 144.4,113.8 146.4,115.3 148.4,116.7 150.4,118.2 152.5,119.6 154.5,121.1 156.5,122.5 158.6,123.9 160.6,125.2 162.6,126.6 164.6,127.9 166.7,129.2 168.7,130.6 170.7,131.9 172.7,133.1 174.8,134.4 176.8,135.6 178.8,136.9 180.9,138.1 182.9,139.3 184.9,140.5 186.9,141.7 189,142.8 191,144 193,145.1 195,146.3 197.1,147.4 199.1,148.5 201.1,149.6 203.2,150.7 205.2,151.7 207.2,152.8 209.2,153.8 211.3,154.9 213.3,155.9 215.3,156.9 217.3,157.9 219.4,158.9 221.4,159.9 223.4,160.9 225.5,161.8 227.5,162.8 229.5,163.7 231.5,164.7 233.6,165.6 235.6,166.5 237.6,167.4 239.6,168.3 241.7,169.2 243.7,170.1 245.7,171 247.8,171.8 249.8,172.7 251.8,173.5 253.8,174.4 255.9,175.2 257.9,176 259.9,176.8 261.9,177.6 264,178.4 266,179.2 268,180 270.1,180.8 272.1,181.6 274.1,182.3 276.1,183.1 278.2,183.9 280.2,184.6 282.2,185.3 284.2,186.1 286.3,186.8 288.3,187.5 290.3,188.2 292.4,188.9 294.4,189.6 296.4,190.3 298.4,191 300.5,191.7 302.5,192.4 304.5,193.1 306.5,193.7 308.6,194.4 310.6,195 312.6,195.7 314.7,196.3 316.7,197 318.7,197.6 320.7,198.2 322.8,198.8 324.8,199.5 326.8,200.1 328.8,200.7 330.9,201.3" fill="none" stroke="var(--yellow)" stroke-width="2.8"/><polyline points="61.2,30.2 61.9,31.1 62.6,32 63.2,32.9 63.9,33.8 64.6,34.7 65.2,35.6 65.9,36.5 66.6,37.3 67.2,38.2 67.9,39.1 68.6,39.9 69.2,40.8 69.9,41.6 70.6,42.5 71.3,43.3 71.9,44.1 72.6,45 73.3,45.8 73.9,46.6 74.6,47.4 75.3,48.2 75.9,49 76.6,49.8 77.3,50.6 77.9,51.4 78.6,52.2 79.3,53 80,53.8 80.6,54.6 81.3,55.3 82,56.1 82.6,56.9 83.3,57.6 84,58.4 84.6,59.2 85.3,59.9 86,60.7 86.6,61.4 87.3,62.1 88,62.9 88.7,63.6 89.3,64.3 90,65.1 90.7,65.8 91.3,66.5 92,67.2 92.7,67.9 93.3,68.6 94,69.3 94.7,70 95.4,70.7 96,71.4 96.7,72.1 97.4,72.8 98,73.5 98.7,74.2 99.4,74.8 100,75.5 100.7,76.2 101.4,76.8 102,77.5 102.7,78.2 103.4,78.8 104.1,79.5 104.7,80.1 105.4,80.8 106.1,81.4 106.7,82 107.4,82.7 108.1,83.3 108.7,84 109.4,84.6 110.1,85.2 110.7,85.8 111.4,86.4 112.1,87.1 112.8,87.7 113.4,88.3 114.1,88.9 114.8,89.5 115.4,90.1 116.1,90.7 116.8,91.3 117.4,91.9 118.1,92.5 118.8,93.1 119.4,93.7 120.1,94.3 120.8,94.8 121.5,95.4 122.1,96 122.8,96.6 123.5,97.1 124.1,97.7 124.8,98.3 125.5,98.8 126.1,99.4 126.8,99.9 127.5,100.5 128.2,101.1" fill="none" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="5 4"/><circle cx="138.1" cy="109" r="4" fill="var(--yellow)"/><circle cx="206.9" cy="152.7" r="4" fill="var(--yellow)"/><text x="148.1" y="105" fill="var(--yellow)" text-anchor="start">a solid, for people</text><text x="216.9" y="142.7" fill="var(--yellow)" text-anchor="start">a thread sags</text><text x="120.5" y="168.8" fill="var(--gold)" text-anchor="middle">blown and pressed</text><text x="350" y="24.1" fill="var(--text-muted)" text-anchor="end">viscosity (Pa·s)</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="82.3" y="222" fill="var(--text-muted)" text-anchor="middle">400</text><text x="158.8" y="222" fill="var(--text-muted)" text-anchor="middle">600</text><text x="235.3" y="222" fill="var(--text-muted)" text-anchor="middle">800</text><text x="311.8" y="222" fill="var(--text-muted)" text-anchor="middle">1000</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">temperature (°C)</text></svg><!-- /fig --><figcaption>The viscosity of window glass on a log axis. A blower works between 10³ and 10⁷ Pa·s. At 10¹² Pa·s the glass flows so slowly that it is called solid. The dashed part goes on along the same line, below any heat where flow can be measured.</figcaption></figure>
+<p>For window glass \(Q\) is about 470 kJ/mol. It is \(10^{6.6}\) Pa·s at 726 °C, where a thread of it sags under its own weight. It is \(10^{12}\) at 546 °C, where stresses fade in minutes and the shape stays. Makers hold new glass near that heat to let its stresses go.</p>
+<div class="box why"><span class="tag">Derivation · How fast a pane sinks</span>
+<p>A pane of height \(H\) stands on its edge. A slice at a depth \(z\) carries the glass above it, a stress \(\rho gz\). A thick liquid that is squeezed one way shortens at the rate \(\sigma/3\eta\). Add up the slices:</p>
+\[
+v = \int_0^H\frac{\rho gz}{3\eta}\,dz = \frac{\rho gH^2}{6\eta}.
+\]
+<p>So the top sinks by a small \(\Delta\) in</p>
+\[
+t = \frac{6\eta\Delta}{\rho gH^2}.
+\]
+<p>The foot carries the most, so it shortens the most and spreads the most.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A pane at 500 °C</span>
+<p>At 500 °C window glass has \(\eta = 10^{13.78}\) Pa·s. How long does a pane one metre tall take to sink by 0.1 mm? Its density is 2500 kg/m³.</p>
+<ol>
+<li><b>Take the top line.</b> \(6\times6.05\times10^{13}\times10^{-4} = 3.63\times10^{10}\).</li>
+<li><b>Divide.</b> \(2500\times9.81\times1^2 = 2.45\times10^4\), so \(t = 1.48\times10^6\) s, or 17 days.</li>
+</ol>
+<p>Check with heat: at 570 °C the same pane takes 57 minutes. Seventy degrees make it over 400 times faster, as an exponent should.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The church window</span>
+<p>A pane that is 800 years old is 1 mm thicker at its foot. A guide says that it flowed. The line for the viscosity gives about \(10^{51}\) years to sink by 0.1 mm at 20 °C. Is the guide right?</p>
+<ol>
+<li><b>Compare the times.</b> \(800/10^{51}\) is \(8\times10^{-49}\). The pane has sunk by that share of 0.1 mm. An atom is \(10^{-10}\) m, and this is \(10^{-52}\) m.</li>
+<li><b>Doubt the line.</b> It was measured above 540 °C, and cold glass follows a gentler one. Suppose the time is wrong by a factor of \(10^{30}\). It is still \(10^{21}\) years, and the universe is \(1.4\times10^{10}\) years old.</li>
+<li><b>Find another cause.</b> Old ways of making sheets left them uneven. The pane was thick at one side on the day it was made, and a glazier puts the heavy edge down.</li>
+</ol>
+<p>Check by asking what flow would do: every pane in the wall would be thick at the foot, and by the same amount for its height. A wall of panes with different wedges was made by hands, not by time.</p>
+</div>
+<h3>Glass under stress</h3>
+<p>Glass cannot slip, so it breaks from its longest scratch, as unit 5 showed. There are two ways to help it.</p>
+<p><b>Squeeze its skin.</b> Blow cold air on a hot pane. The skin sets first. The middle sets later, shrinks, and pulls the skin tight. Now a scratch is held shut until the load has undone the squeeze. Such glass is about four times as strong. The middle pays with a steady pull, so a crack that gets that deep runs everywhere, and the pane falls into crumbs. It must be cut to size before it is treated.</p>
+<p><b>Make it shrink less.</b> A skin that is suddenly cooled by \(\Delta T\), and held by the hot glass under it, is pulled with</p>
+\[
+\sigma = \frac{E\alpha\,\Delta T}{1-\nu}.
+\]
+<div class="box ex"><span class="tag">Worked example · Situation · A hot dish in cold water</span>
+<p>A dish comes out of the oven, and cold water cools its skin by 80 °C. Glass like this cracks at about 50 MPa. Compare window glass (\(E = 70\) GPa, \(\alpha = 9.0\times10^{-6}\) per °C, \(\nu = 0.22\)) with borosilicate glass (63 GPa, \(3.3\times10^{-6}\), 0.20).</p>
+<ol>
+<li><b>Take window glass.</b> \(70{,}000\times9.0\times10^{-6}/0.78 = 0.81\) MPa for each degree. For 80 °C, 65 MPa. It cracks.</li>
+<li><b>Take borosilicate.</b> \(63{,}000\times3.3\times10^{-6}/0.80 = 0.26\) MPa for each degree, so 21 MPa. It holds.</li>
+</ol>
+<p>Check the largest drops: 62 °C for one and 192 °C for the other. The gain comes almost all from how little it shrinks.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Glass is a solid with no crystal. It has no melting point, only a viscosity that goes up without a break as it cools.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Putting degrees Celsius into \(e^{Q/RT}\). It takes kelvin.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Glass">Glass</a> on Wikipedia, which also takes on the story of the old windows.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Tempered_glass">Tempered glass</a> on Wikipedia, on how the skin is squeezed and why the pane must be cut first.</p>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Two materials at once</h2>
+  <p>Put two materials together and you can get the best of both, or the worst. It depends on which way you pull, and on whether they get wet.</p>
+</div>
+
+<section class="topic" id="s6">
+<h2><span class="n">4</span>Composites</h2>
+<p class="lead-in">A glass fibre is strong and has nothing to hold on to. Epoxy holds on and is weak. What do you get when you put them together?</p>
+<p>People have done this for a long time. Mud with straw in it dries without falling apart. Wood is stiff fibres in a soft glue, and plywood crosses its layers so that no direction is left weak. Today the fibres are glass or carbon and the glue is epoxy.</p>
+<p>How stiff is the block? It depends on how the two parts share the load. There are two simple cases.</p>
+<div class="box why"><span class="tag">Derivation · Side by side, or one after another</span>
+<p><b>Pull along the fibres.</b> Fibre and matrix are side by side and must stretch by the same \(\varepsilon\). Each carries its own stress, \(E_f\varepsilon\) and \(E_m\varepsilon\), over its own share of the area, \(f\) and \(1-f\). Add the loads and divide by \(\varepsilon\):</p>
+\[
+E_1 = fE_f+(1-f)E_m.
+\]
+<p><b>Pull across them.</b> Now they sit one after another, and each carries the whole stress \(\sigma\). Their stretches add:</p>
+\[
+\frac{1}{E_2} = \frac{f}{E_f}+\frac{1-f}{E_m}.
+\]
+<p>These are the rules of springs, beside each other and end to end. A block with its grains mixed in any even way lies between the two.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Half glass, half epoxy</span>
+<p>Glass fibres (72 GPa) fill half of a block of epoxy (3.5 GPa). Find its stiffness along and across the fibres. What part of the load do the fibres carry when it is pulled along them?</p>
+<ol>
+<li><b>Along.</b> \(0.5\times72+0.5\times3.5 = 37.8\) GPa.</li>
+<li><b>Across.</b> \(1/(0.5/72+0.5/3.5) = 6.68\) GPa.</li>
+<li><b>Share the load.</b> \(0.5\times72/37.75 = 0.954\). Half of the block carries 95% of the pull.</li>
+</ol>
+<p>Check the second number: if the glass did not stretch at all, the epoxy half would give 7.0 GPa. So 6.68 is almost all epoxy. A stiffer fibre would hardly help.</p>
+</div>
+<h3>At an angle</h3>
+<p>Turn the fibres by \(\theta\) from the pull. The pull now also slides the fibres past each other, and the epoxy between them shears easily. With \(c = \cos\theta\) and \(s = \sin\theta\),</p>
+\[
+\frac1E = \frac{c^4}{E_1}+\frac{s^4}{E_2}+\left(\frac1G-\frac{2\nu}{E_1}\right)c^2s^2.
+\]
+<figure class="fig"><!-- fig:angle --><svg viewBox="0 0 360 250" role="img" aria-label="Stiffness against the angle of the fibres. Carbon falls from 139 GPa at 0° to 63 at 10° and 14 at 30°. Glass falls from 45. Both end near 8 GPa"><polyline points="44,25.7 47.1,27.5 50.1,32.8 53.2,40.8 56.2,50.9 59.3,62.2 62.4,73.9 65.4,85.4 68.5,96.3 71.5,106.4 74.6,115.7 77.7,124.1 80.7,131.5 83.8,138.1 86.8,144 89.9,149.3 93,153.9 96,158 99.1,161.6 102.1,164.9 105.2,167.7 108.3,170.3 111.3,172.6 114.4,174.7 117.4,176.6 120.5,178.3 123.6,179.8 126.6,181.2 129.7,182.4 132.7,183.5 135.8,184.6 138.9,185.5 141.9,186.4 145,187.2 148,187.9 151.1,188.6 154.2,189.2 157.2,189.8 160.3,190.3 163.3,190.8 166.4,191.2 169.5,191.6 172.5,192 175.6,192.3 178.6,192.6 181.7,192.9 184.8,193.2 187.8,193.5 190.9,193.7 193.9,193.9 197,194.1 200.1,194.3 203.1,194.5 206.2,194.6 209.2,194.7 212.3,194.9 215.4,195 218.4,195.1 221.5,195.2 224.5,195.3 227.6,195.3 230.7,195.4 233.7,195.5 236.8,195.5 239.8,195.5 242.9,195.6 246,195.6 249,195.6 252.1,195.6 255.1,195.6 258.2,195.6 261.3,195.6 264.3,195.6 267.4,195.6 270.4,195.6 273.5,195.6 276.6,195.6 279.6,195.5 282.7,195.5 285.7,195.5 288.8,195.4 291.9,195.4 294.9,195.4 298,195.3 301,195.3 304.1,195.3 307.2,195.2 310.2,195.2 313.3,195.2 316.3,195.1 319.4,195.1 322.5,195.1 325.5,195 328.6,195 331.6,195 334.7,195 337.8,195 340.8,195 343.9,194.9 346.9,194.9 350,194.9" fill="none" stroke="var(--text)" stroke-width="2.8"/><polyline points="44,148.3 47.1,148.5 50.1,149 53.2,149.8 56.2,150.9 59.3,152.3 62.4,153.9 65.4,155.6 68.5,157.5 71.5,159.4 74.6,161.4 77.7,163.3 80.7,165.3 83.8,167.2 86.8,169 89.9,170.8 93,172.5 96,174.1 99.1,175.6 102.1,177 105.2,178.4 108.3,179.6 111.3,180.8 114.4,181.9 117.4,183 120.5,183.9 123.6,184.8 126.6,185.6 129.7,186.4 132.7,187.1 135.8,187.8 138.9,188.5 141.9,189 145,189.6 148,190.1 151.1,190.6 154.2,191 157.2,191.4 160.3,191.8 163.3,192.2 166.4,192.5 169.5,192.8 172.5,193.1 175.6,193.4 178.6,193.6 181.7,193.9 184.8,194.1 187.8,194.3 190.9,194.5 193.9,194.6 197,194.8 200.1,194.9 203.1,195.1 206.2,195.2 209.2,195.3 212.3,195.4 215.4,195.5 218.4,195.6 221.5,195.7 224.5,195.7 227.6,195.8 230.7,195.9 233.7,195.9 236.8,195.9 239.8,196 242.9,196 246,196 249,196 252.1,196 255.1,196.1 258.2,196.1 261.3,196.1 264.3,196 267.4,196 270.4,196 273.5,196 276.6,196 279.6,196 282.7,195.9 285.7,195.9 288.8,195.9 291.9,195.9 294.9,195.8 298,195.8 301,195.8 304.1,195.7 307.2,195.7 310.2,195.7 313.3,195.6 316.3,195.6 319.4,195.6 322.5,195.6 325.5,195.5 328.6,195.5 331.6,195.5 334.7,195.5 337.8,195.5 340.8,195.5 343.9,195.5 346.9,195.5 350,195.5" fill="none" stroke="var(--blue)" stroke-width="2.8"/><circle cx="78" cy="124.9" r="4" fill="var(--yellow)"/><text x="70.4" y="83.1" fill="var(--text)" text-anchor="start">carbon in epoxy</text><text x="54.2" y="196.5" fill="var(--blue)" text-anchor="start">glass</text><text x="88" y="126.5" fill="var(--yellow)" text-anchor="start">10° off: 63 GPa</text><text x="350" y="22.3" fill="var(--text-muted)" text-anchor="end">stiffness (GPa)</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="146" y="222" fill="var(--text-muted)" text-anchor="middle">30</text><text x="248" y="222" fill="var(--text-muted)" text-anchor="middle">60</text><text x="350" y="222" fill="var(--text-muted)" text-anchor="middle">90</text><text x="39" y="145.3" fill="var(--text-muted)" text-anchor="end">50</text><text x="39" y="80.7" fill="var(--text-muted)" text-anchor="end">100</text><text x="39" y="16" fill="var(--text-muted)" text-anchor="end">150</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">angle between fibres and pull (°)</text></svg><!-- /fig --><figcaption>Stiffness against the angle between fibres and pull, with 60% fibre. Carbon starts far higher than glass. By 30° both have lost most of it, and past 45° there is little to choose between them.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Situation · Ten degrees off</span>
+<p>A bicycle maker lays carbon fibre (60%, in epoxy) along a tube by hand. Along the fibres it has 139 GPa. One batch is laid 10° off, and the tubes feel soft. How much stiffness is lost? How would you lay the fibres if you could not trust the hand, or the load?</p>
+<ol>
+<li><b>Put in the angle.</b> \(c^4/E_1 = 0.941/139.4 = 0.00675\). The shear term gives 0.0091 and the last term almost nothing. So \(1/E = 0.0160\) and \(E = 62.7\) GPa.</li>
+<li><b>Compare.</b> \(62.7/139.4 = 0.45\). Ten degrees cost more than half.</li>
+<li><b>Lay it another way.</b> Put half of the layers at 0° and half at 90°. Pulled either way, the block has about the mean of 139 and 8.6: 74 GPa. Add layers at 45° each way, and it also resists a twist.</li>
+</ol>
+<p>Check the price: crossed layers have about half of the best stiffness and nearly nine times the worst. Plywood makes the same trade. It costs stiffness, and it removes the bad direction.</p>
+</div>
+<h3>Short fibres</h3>
+<p>Moulded parts hold short fibres. A fibre gets its load through its sides, from a grip of up to \(\tau\). In the middle the pull on the section \(\pi d^2/4\) is what one half of the side gripped. To reach the strength \(\sigma_f\) it needs a length of at least</p>
+\[
+l_c = \frac{\sigma_fd}{2\tau}.
+\]
+<p>For glass of 3 GPa and 10 µm, with a grip of 30 MPa, that is half a millimetre. A shorter fibre pulls out before it breaks. That is not all bad: dragging fibres out takes work, and it is a large part of what makes a composite tough.</p>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Fibres stiffen a block along their length and hardly at all across it. Lay them where the pull is.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using the straight average for a pull across the fibres. For half glass in epoxy it says 38 GPa. The block has 6.7.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Composite_material">Composite material</a> on Wikipedia, a survey that starts with mud and straw.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Rule_of_mixtures">Rule of mixtures</a> on Wikipedia, which builds the two bounds.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Plywood">Plywood</a> on Wikipedia, on why its layers are crossed.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">5</span>Corrosion</h2>
+<p class="lead-in">The Statue of Liberty is a copper skin on an iron frame. A century after it was built, much of the frame had rusted away. The copper was fine. Why did only the iron go?</p>
+<p>Iron in a wet place gives up electrons and goes into the water as ions:</p>
+\[
+\text{Fe}\to\text{Fe}^{2+}+2e^-.
+\]
+<p>The electrons cannot go into the water. Something at the metal’s surface must take them, and in air and water that is oxygen:</p>
+\[
+\text{O}_2+2\text{H}_2\text{O}+4e^-\to4\text{OH}^-.
+\]
+<p>The place where metal dissolves is the anode. The place where oxygen takes electrons is the cathode. They need not be the same place, or even the same metal. Join iron to copper, and oxygen can work all over the copper too. Every electron it takes comes from the iron.</p>
+<h3>Which metal goes?</h3>
+<p>The one that gives up electrons more easily. In order, from eager to unwilling, common metals go magnesium, zinc, aluminum, iron, tin, copper, gold. The further apart two metals are, the harder the pair drives. What you need is all three: two metals, a path for electrons between them, and water that touches both. Take away one and it stops.</p>
+<figure class="fig"><!-- fig:evans --><svg viewBox="0 0 360 250" role="img" aria-label="Voltage against current on a log axis. The steel’s line rises and the line for oxygen on copper falls. They cross at minus 0.335 V and 0.057 A for each square metre"><polyline points="44,182.7 47.1,181.5 50.1,180.3 53.2,179.1 56.2,177.8 59.3,176.6 62.4,175.4 65.4,174.2 68.5,172.9 71.5,171.7 74.6,170.5 77.7,169.3 80.7,168.1 83.8,166.8 86.8,165.6 89.9,164.4 93,163.2 96,161.9 99.1,160.7 102.1,159.5 105.2,158.3 108.3,157.1 111.3,155.8 114.4,154.6 117.4,153.4 120.5,152.2 123.6,150.9 126.6,149.7 129.7,148.5 132.7,147.3 135.8,146.1 138.9,144.8 141.9,143.6 145,142.4 148,141.2 151.1,139.9 154.2,138.7 157.2,137.5 160.3,136.3 163.3,135.1 166.4,133.8 169.5,132.6 172.5,131.4 175.6,130.2 178.6,128.9 181.7,127.7 184.8,126.5 187.8,125.3 190.9,124.1 193.9,122.8 197,121.6 200.1,120.4 203.1,119.2 206.2,117.9 209.2,116.7 212.3,115.5 215.4,114.3 218.4,113.1 221.5,111.8 224.5,110.6 227.6,109.4 230.7,108.2 233.7,106.9 236.8,105.7 239.8,104.5 242.9,103.3 246,102.1 249,100.8 252.1,99.6 255.1,98.4 258.2,97.2 261.3,95.9 264.3,94.7 267.4,93.5 270.4,92.3 273.5,91.1 276.6,89.8 279.6,88.6 282.7,87.4 285.7,86.2 288.8,84.9 291.9,83.7 294.9,82.5 298,81.3 301,80.1 304.1,78.8 307.2,77.6 310.2,76.4 313.3,75.2 316.3,73.9 319.4,72.7 322.5,71.5 325.5,70.3 328.6,69.1 331.6,67.8 334.7,66.6 337.8,65.4 340.8,64.2 343.9,62.9 346.9,61.7 350,60.5" fill="none" stroke="var(--red)" stroke-width="2.8"/><polyline points="44.8,12.6 45.5,13.2 46.3,13.8 47.1,14.4 47.8,15 48.6,15.6 49.4,16.2 50.1,16.8 50.9,17.4 51.7,18.1 52.4,18.7 53.2,19.3 53.9,19.9 54.7,20.5 55.5,21.1 56.2,21.7 57,22.3 57.8,22.9 58.5,23.6 59.3,24.2 60.1,24.8 60.8,25.4 61.6,26 62.4,26.6 63.1,27.2 63.9,27.8 64.7,28.4 65.4,29.1 66.2,29.7 66.9,30.3 67.7,30.9 68.5,31.5 69.2,32.1 70,32.7 70.8,33.3 71.5,33.9 72.3,34.6 73.1,35.2 73.8,35.8 74.6,36.4 75.4,37 76.1,37.6 76.9,38.2 77.7,38.8 78.4,39.4 79.2,40.1 80,40.7 80.7,41.3 81.5,41.9 82.3,42.5 83,43.1 83.8,43.7 84.5,44.3 85.3,44.9 86.1,45.6 86.8,46.2 87.6,46.8 88.4,47.4 89.1,48 89.9,48.6 90.7,49.2 91.4,49.8 92.2,50.4 93,51.1 93.7,51.7 94.5,52.3 95.3,52.9 96,53.5 96.8,54.1 97.5,54.7 98.3,55.3 99.1,55.9 99.8,56.6 100.6,57.2 101.4,57.8 102.1,58.4 102.9,59 103.7,59.6 104.4,60.2 105.2,60.8 106,61.4 106.7,62.1 107.5,62.7 108.3,63.3 109,63.9 109.8,64.5 110.6,65.1 111.3,65.7 112.1,66.3 112.8,66.9 113.6,67.6 114.4,68.2 115.1,68.8 115.9,69.4 116.7,70 117.4,70.6 118.2,71.2 119,71.8 119.7,72.4 120.5,73.1 121.3,73.7 122,74.3 122.8,74.9 123.6,75.5 124.3,76.1 125.1,76.7 125.9,77.3 126.6,77.9 127.4,78.5 128.2,79.2 128.9,79.8 129.7,80.4 130.4,81 131.2,81.6 132,82.2 132.7,82.8 133.5,83.4 134.3,84 135,84.7 135.8,85.3 136.6,85.9 137.3,86.5 138.1,87.1 138.9,87.7 139.6,88.3 140.4,88.9 141.2,89.5 141.9,90.2 142.7,90.8 143.5,91.4 144.2,92 145,92.6 145.7,93.2 146.5,93.8 147.3,94.4 148,95 148.8,95.7 149.6,96.3 150.3,96.9 151.1,97.5 151.9,98.1 152.6,98.7 153.4,99.3 154.2,99.9 154.9,100.5 155.7,101.2 156.5,101.8 157.2,102.4 158,103 158.8,103.6 159.5,104.2 160.3,104.8 161,105.4 161.8,106 162.6,106.7 163.3,107.3 164.1,107.9 164.9,108.5 165.6,109.1 166.4,109.7 167.2,110.3 167.9,110.9 168.7,111.5 169.5,112.2 170.2,112.8 171,113.4 171.8,114 172.5,114.6 173.3,115.2 174,115.8 174.8,116.4 175.6,117 176.3,117.7 177.1,118.3 177.9,118.9 178.6,119.5 179.4,120.1 180.2,120.7 180.9,121.3 181.7,121.9 182.5,122.5 183.2,123.2 184,123.8 184.8,124.4 185.5,125 186.3,125.6 187.1,126.2 187.8,126.8 188.6,127.4 189.4,128 190.1,128.7 190.9,129.3 191.6,129.9 192.4,130.5 193.2,131.1 193.9,131.7 194.7,132.3 195.5,132.9 196.2,133.5 197,134.2 197.8,134.8 198.5,135.4 199.3,136 200.1,136.6 200.8,137.2 201.6,137.8 202.4,138.4 203.1,139 203.9,139.7 204.7,140.3 205.4,140.9 206.2,141.5 206.9,142.1 207.7,142.7 208.5,143.3 209.2,143.9 210,144.5 210.8,145.2 211.5,145.8 212.3,146.4 213.1,147 213.8,147.6 214.6,148.2 215.4,148.8 216.1,149.4 216.9,150 217.7,150.7 218.4,151.3 219.2,151.9 220,152.5 220.7,153.1 221.5,153.7 222.2,154.3 223,154.9 223.8,155.5 224.5,156.2 225.3,156.8 226.1,157.4 226.8,158 227.6,158.6 228.4,159.2 229.1,159.8 229.9,160.4 230.7,161 231.4,161.7 232.2,162.3 233,162.9 233.7,163.5 234.5,164.1 235.3,164.7 236,165.3 236.8,165.9 237.5,166.5 238.3,167.2 239.1,167.8 239.8,168.4 240.6,169 241.4,169.6 242.1,170.2 242.9,170.8 243.7,171.4 244.4,172 245.2,172.7 246,173.3 246.7,173.9 247.5,174.5 248.3,175.1 249,175.7 249.8,176.3 250.6,176.9 251.3,177.5 252.1,178.2 252.8,178.8 253.6,179.4 254.4,180 255.1,180.6 255.9,181.2 256.7,181.8 257.4,182.4 258.2,183 259,183.7 259.7,184.3 260.5,184.9 261.3,185.5 262,186.1 262.8,186.7 263.6,187.3 264.3,187.9 265.1,188.5 265.9,189.2 266.6,189.8 267.4,190.4 268.1,191 268.9,191.6 269.7,192.2 270.4,192.8 271.2,193.4 272,194 272.7,194.7 273.5,195.3 274.3,195.9 275,196.5 275.8,197.1 276.6,197.7 277.3,198.3 278.1,198.9 278.9,199.5 279.6,200.2 280.4,200.8 281.2,201.4 281.9,202 282.7,202.6 283.4,203.2 284.2,203.8 285,204.4 285.7,205 286.5,205.7" fill="none" stroke="var(--blue)" stroke-width="2.8"/><polyline points="186.5,206 186.5,125.8 44,125.8" fill="none" stroke="var(--yellow)" stroke-width="1.3" stroke-dasharray="4 3"/><circle cx="186.5" cy="125.8" r="4" fill="var(--yellow)"/><text x="350" y="104.5" fill="var(--red)" text-anchor="end">steel dissolves</text><text x="116.9" y="56.5" fill="var(--blue)" text-anchor="start">oxygen on copper</text><text x="180.5" y="191.5" fill="var(--yellow)" text-anchor="end">0.057 A/m²</text><text x="350" y="19.3" fill="var(--text-muted)" text-anchor="end">voltage (V)</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="58.6" y="222" fill="var(--text-muted)" text-anchor="middle">0.001</text><text x="131.4" y="222" fill="var(--text-muted)" text-anchor="middle">0.01</text><text x="204.3" y="222" fill="var(--text-muted)" text-anchor="middle">0.1</text><text x="277.1" y="222" fill="var(--text-muted)" text-anchor="middle">1</text><text x="350" y="222" fill="var(--text-muted)" text-anchor="middle">10</text><text x="39" y="161.5" fill="var(--text-muted)" text-anchor="end">-0.4</text><text x="39" y="113" fill="var(--text-muted)" text-anchor="end">-0.3</text><text x="39" y="64.5" fill="var(--text-muted)" text-anchor="end">-0.2</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">current from each square metre (A)</text></svg><!-- /fig --><figcaption>Steel and copper with equal areas, in the model water. Each line is one reaction. The more current the steel gives, the higher its voltage. The more the copper’s surface takes, the lower. The joined pair settles where the two currents are equal.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · Why areas matter</span>
+<p>For each of these reactions the current grows tenfold for a fixed step in voltage, \(b\). The step is 0.06 V for the steel and 0.12 V for oxygen on the copper. Let the copper have \(r\) times the area of the steel. The currents must balance:</p>
+\[
+i_\text{Fe} = r\,i_\text{Cu}.
+\]
+<p>Let \(r\) go up tenfold. If the voltage stayed, \(i_\text{Fe}\) would have to go up tenfold. But to give more, the steel’s voltage goes up, by \(0.06x\) for \(x\) powers of ten. That holds the copper back by \(0.06x/0.12\) powers of ten. So \(x = 1-x/2\), and</p>
+\[
+x = \frac23, \qquad i_\text{Fe}\propto r^{2/3}.
+\]
+<p>In still water oxygen arrives slowly, whatever the voltage. Then nothing holds the copper back, and the rate goes in full step with \(r\).</p>
+</div>
+<h3>From current to depth</h3>
+<p>Each atom of iron takes two electrons’ charge with it, so a current counts atoms. A current \(i\) for a time \(t\) removes a depth</p>
+\[
+\frac{iMt}{nF\rho}, \qquad F = 96{,}485\ \text{C/mol}.
+\]
+<p>For steel, 1 A/m² is 1.16 mm a year. That is Faraday’s law, and it is exact.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Equal areas</span>
+<p>Steel and copper of equal area are joined in the model water, and 0.057 A/m² leaves the steel. How deep does it go each year? How long does a wall of 6 mm last?</p>
+<ol>
+<li><b>Count the charge.</b> \(0.057\times3.156\times10^7 = 1.80\times10^6\) C from each square metre.</li>
+<li><b>Turn it into iron.</b> \(1.80\times10^6\times55.85/(2\times96{,}485) = 521\) g.</li>
+<li><b>Turn that into depth.</b> \(521/7.87 = 66\) cm³ on a square metre, which is 0.066 mm. Six millimetres last 91 years.</li>
+</ol>
+<p>Check with the rule: \(0.057\times1.16 = 0.066\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Rivets in a roof</span>
+<p>A copper roof is to be fixed with steel rivets, because they are cheap. The copper has 100 times the area of the rivet heads. A head is 3 mm thick. How long will the roof stay on? What if copper rivets hold a steel roof?</p>
+<ol>
+<li><b>Scale the rate.</b> \(100^{2/3} = 21.5\), so \(0.066\times21.5 = 1.43\) mm a year in the model water.</li>
+<li><b>Find the life.</b> \(3/1.43 = 2.1\) years of being wet.</li>
+<li><b>Swap the metals.</b> Now the copper is small: \(0.01^{2/3} = 0.046\), and the steel loses 0.003 mm a year. The rivets last, and so does the roof.</li>
+</ol>
+<p>Check the direction: the small part must be the one that does not dissolve. In a real roof it is wet for part of the time, and the loss crowds round the joint. So take the times as a comparison.</p>
+</div>
+<h3>Four ways to stop it</h3>
+<ul>
+<li><b>Break the path.</b> A plastic washer between two metals stops the electrons. The statue’s builders put a layer of shellac between copper and iron. In time it failed, and the frame began to rust.</li>
+<li><b>Paint the right one.</b> Paint on the cathode leaves oxygen nowhere to work. Paint on the anode alone is a trap: each scratch is a tiny anode beside a whole cathode.</li>
+<li><b>Give it something better to eat.</b> Join the steel to zinc and the zinc goes first. That is a galvanized bucket, and it works even where the coat is scratched. A tin can is the reverse: the tin keeps water out, but a scratch through it eats the steel.</li>
+<li><b>Grow a skin.</b> Aluminum is far more active than iron, but its oxide is thin, tight and heals in moments. Chromium does the same for stainless steel. Rust flakes, and lets the water back in. Salt is the enemy of such skins: chloride breaks them in spots, and each spot is a small anode in a great cathode.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · Situation · Zinc for a hull</span>
+<p>A steel hull takes 2.0 A to protect. The owner hauls the boat out once a year. How much zinc must be bolted on, if the blocks are changed when 80% is gone?</p>
+<ol>
+<li><b>Count the charge.</b> \(2.0\times3.156\times10^7 = 6.31\times10^7\) C in a year.</li>
+<li><b>Turn it into zinc.</b> \(6.31\times10^7\times65.38/(2\times96{,}485) = 21.4\) kg.</li>
+<li><b>Allow for the change.</b> \(21.4/0.80 = 27\) kg.</li>
+</ol>
+<p>Check the other choice: aluminum gives three electrons from a lighter atom, so 5.9 kg does the same work. That is why large ships often use it. It needs a little of another metal mixed in, or its skin stops it.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>The more active metal dissolves, and feeds the other with electrons. The worst case is a small anode beside a large cathode.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Painting only the steel in a joint of steel and copper. Paint the copper, or both.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Galvanic_corrosion">Galvanic corrosion</a> on Wikipedia, which tells the story of the statue.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Faraday%27s_laws_of_electrolysis">Faraday’s laws of electrolysis</a> on Wikipedia, which counts atoms by their charge.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Galvanic_anode">Galvanic anode</a> on Wikipedia, on zinc, aluminum and magnesium blocks and where each is used.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Passivation_(chemistry)">Passivation</a> on Wikipedia, on the skins of aluminum and stainless steel.</p>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>The choice</h2>
+  <p>Every unit gave you a property. Someone now hands you a part to make, and a hundred thousand materials to make it from.</p>
+</div>
+
+<section class="topic" id="s7">
+<h2><span class="n">6</span>Choosing a material</h2>
+<p class="lead-in">Steel is three times as stiff as aluminum and three times as heavy. So why are airplanes not made of steel?</p>
+<p>Because nobody asks for a cubic centimetre. They ask for a part that does a job, and the size of the part is yours to choose. A weaker material may make a thicker part that is still lighter. Four questions sort it out.</p>
+<ol>
+<li><b>What does the part do?</b> It is pulled, it bends, it spreads heat.</li>
+<li><b>What must it not do?</b> Melt, rust, conduct, poison, cost too much. Each of these is a limit. It strikes materials out.</li>
+<li><b>What do you want least of?</b> Mass, price, heat lost.</li>
+<li><b>What may you change?</b> The thickness, most often.</li>
+</ol>
+<div class="box why"><span class="tag">Derivation · What makes a light stiff panel</span>
+<p>A shelf has a set length \(L\) and width \(w\), and must have a set stiffness \(S\) when it bends. Its thickness \(t\) is free. In bending, stiffness goes as the cube of the thickness:</p>
+\[
+S = C\,\frac{Ewt^3}{L^3}.
+\]
+<p>Here \(C\) depends on how the shelf is held. Solve for \(t\) and put it in the mass:</p>
+\[
+m = \rho wLt = \rho wL\left(\frac{SL^3}{CwE}\right)^{1/3}.
+\]
+<p>The material enters only as \(\rho/E^{1/3}\). So the lightest shelf has the largest \(E^{1/3}/\rho\), whatever its size and load. For a rod that is pulled, the area is free and the same steps give \(E/\rho\). For a square bar that bends they give \(E^{1/2}/\rho\).</p>
+</div>
+<figure class="fig"><!-- fig:ashby --><svg viewBox="0 0 360 250" role="img" aria-label="Stiffness against density on log axes for eight materials, with two lines through aluminum. Steel is on the shallow line. Spruce and carbon in epoxy lie well above the steep one"><text x="39" y="210" fill="var(--text-muted)" text-anchor="end">1</text><text x="39" y="140.7" fill="var(--text-muted)" text-anchor="end">10</text><text x="39" y="71.4" fill="var(--text-muted)" text-anchor="end">100</text><polyline points="44,144.3 47.1,143.2 50.1,142.1 53.2,140.9 56.2,139.8 59.3,138.7 62.4,137.6 65.4,136.5 68.5,135.4 71.5,134.3 74.6,133.2 77.7,132.1 80.7,131 83.8,129.8 86.8,128.7 89.9,127.6 93,126.5 96,125.4 99.1,124.3 102.1,123.2 105.2,122.1 108.3,121 111.3,119.9 114.4,118.7 117.4,117.6 120.5,116.5 123.6,115.4 126.6,114.3 129.7,113.2 132.7,112.1 135.8,111 138.9,109.9 141.9,108.8 145,107.6 148,106.5 151.1,105.4 154.2,104.3 157.2,103.2 160.3,102.1 163.3,101 166.4,99.9 169.5,98.8 172.5,97.7 175.6,96.5 178.6,95.4 181.7,94.3 184.8,93.2 187.8,92.1 190.9,91 193.9,89.9 197,88.8 200.1,87.7 203.1,86.6 206.2,85.4 209.2,84.3 212.3,83.2 215.4,82.1 218.4,81 221.5,79.9 224.5,78.8 227.6,77.7 230.7,76.6 233.7,75.5 236.8,74.3 239.8,73.2 242.9,72.1 246,71 249,69.9 252.1,68.8 255.1,67.7 258.2,66.6 261.3,65.5 264.3,64.4 267.4,63.2 270.4,62.1 273.5,61 276.6,59.9 279.6,58.8 282.7,57.7 285.7,56.6 288.8,55.5 291.9,54.4 294.9,53.3 298,52.1 301,51 304.1,49.9 307.2,48.8 310.2,47.7 313.3,46.6 316.3,45.5 319.4,44.4 322.5,43.3 325.5,42.2 328.6,41 331.6,39.9 334.7,38.8 337.8,37.7 340.8,36.6 343.9,35.5 346.9,34.4 350,33.3" fill="none" stroke="var(--yellow)" stroke-width="1.6"/><polyline points="109,205.7 109.8,204.9 110.6,204.1 111.3,203.2 112.1,202.4 112.9,201.6 113.6,200.7 114.4,199.9 115.1,199.1 115.9,198.3 116.7,197.4 117.4,196.6 118.2,195.8 119,194.9 119.7,194.1 120.5,193.3 121.3,192.4 122,191.6 122.8,190.8 123.6,189.9 124.3,189.1 125.1,188.3 125.9,187.4 126.6,186.6 127.4,185.8 128.1,184.9 128.9,184.1 129.7,183.3 130.4,182.4 131.2,181.6 132,180.8 132.7,179.9 133.5,179.1 134.3,178.3 135,177.4 135.8,176.6 136.6,175.8 137.3,174.9 138.1,174.1 138.9,173.3 139.6,172.4 140.4,171.6 141.2,170.8 141.9,169.9 142.7,169.1 143.5,168.3 144.2,167.4 145,166.6 145.7,165.8 146.5,165 147.3,164.1 148,163.3 148.8,162.5 149.6,161.6 150.3,160.8 151.1,160 151.9,159.1 152.6,158.3 153.4,157.5 154.2,156.6 154.9,155.8 155.7,155 156.5,154.1 157.2,153.3 158,152.5 158.8,151.6 159.5,150.8 160.3,150 161,149.1 161.8,148.3 162.6,147.5 163.3,146.6 164.1,145.8 164.9,145 165.6,144.1 166.4,143.3 167.2,142.5 167.9,141.6 168.7,140.8 169.5,140 170.2,139.1 171,138.3 171.8,137.5 172.5,136.6 173.3,135.8 174,135 174.8,134.1 175.6,133.3 176.3,132.5 177.1,131.7 177.9,130.8 178.6,130 179.4,129.2 180.2,128.3 180.9,127.5 181.7,126.7 182.5,125.8 183.2,125 184,124.2 184.8,123.3 185.5,122.5 186.3,121.7 187.1,120.8 187.8,120 188.6,119.2 189.4,118.3 190.1,117.5 190.9,116.7 191.6,115.8 192.4,115 193.2,114.2 193.9,113.3 194.7,112.5 195.5,111.7 196.2,110.8 197,110 197.8,109.2 198.5,108.3 199.3,107.5 200.1,106.7 200.8,105.8 201.6,105 202.4,104.2 203.1,103.3 203.9,102.5 204.7,101.7 205.4,100.8 206.2,100 206.9,99.2 207.7,98.4 208.5,97.5 209.2,96.7 210,95.9 210.8,95 211.5,94.2 212.3,93.4 213.1,92.5 213.8,91.7 214.6,90.9 215.4,90 216.1,89.2 216.9,88.4 217.7,87.5 218.4,86.7 219.2,85.9 220,85 220.7,84.2 221.5,83.4 222.2,82.5 223,81.7 223.8,80.9 224.5,80 225.3,79.2 226.1,78.4 226.8,77.5 227.6,76.7 228.4,75.9 229.1,75 229.9,74.2 230.7,73.4 231.4,72.5 232.2,71.7 233,70.9 233.7,70 234.5,69.2 235.3,68.4 236,67.5 236.8,66.7 237.5,65.9 238.3,65.1 239.1,64.2 239.8,63.4 240.6,62.6 241.4,61.7 242.1,60.9 242.9,60.1 243.7,59.2 244.4,58.4 245.2,57.6 246,56.7 246.7,55.9 247.5,55.1 248.3,54.2 249,53.4 249.8,52.6 250.6,51.7 251.3,50.9 252.1,50.1 252.8,49.2 253.6,48.4 254.4,47.6 255.1,46.7 255.9,45.9 256.7,45.1 257.4,44.2 258.2,43.4 259,42.6 259.7,41.7 260.5,40.9 261.3,40.1 262,39.2 262.8,38.4 263.6,37.6 264.3,36.7 265.1,35.9 265.9,35.1 266.6,34.2 267.4,33.4 268.1,32.6 268.9,31.8 269.7,30.9 270.4,30.1 271.2,29.3 272,28.4 272.7,27.6 273.5,26.8 274.3,25.9 275,25.1 275.8,24.3 276.6,23.4 277.3,22.6 278.1,21.8 278.9,20.9 279.6,20.1 280.4,19.3 281.2,18.4 281.9,17.6 282.7,16.8 283.4,15.9 284.2,15.1 285,14.3 285.7,13.4 286.5,12.6" fill="none" stroke="var(--yellow)" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="314.8" cy="45.8" r="4" fill="var(--text)"/><text x="306.8" y="45.8" fill="var(--text)" text-anchor="end">steel</text><circle cx="226.3" cy="78.2" r="4" fill="var(--yellow)"/><text x="234.3" y="90.2" fill="var(--yellow)" text-anchor="start">aluminum</text><circle cx="180.8" cy="57.5" r="4" fill="var(--green)"/><text x="180.8" y="47.5" fill="var(--green)" text-anchor="middle">carbon in epoxy</text><circle cx="77.6" cy="133.8" r="4" fill="var(--green)"/><text x="83.6" y="147.8" fill="var(--green)" text-anchor="start">spruce</text><circle cx="201.8" cy="91.7" r="4" fill="var(--blue)"/><text x="215.8" y="108.7" fill="var(--blue)" text-anchor="start">glass in epoxy</text><circle cx="219.9" cy="78.2" r="4" fill="var(--blue)"/><text x="211.9" y="76.2" fill="var(--blue)" text-anchor="end">window glass</text><circle cx="147.9" cy="172.9" r="4" fill="var(--text)"/><text x="155.9" y="176.9" fill="var(--text)" text-anchor="start">polystyrene</text><circle cx="325.8" cy="61.9" r="4" fill="var(--text)"/><text x="325.8" y="79.9" fill="var(--text)" text-anchor="middle">copper</text><text x="49.4" y="20.3" fill="var(--text-muted)" text-anchor="start">stiffness (GPa)</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="86.4" y="222" fill="var(--text-muted)" text-anchor="middle">0.5</text><text x="143.9" y="222" fill="var(--text-muted)" text-anchor="middle">1</text><text x="201.4" y="222" fill="var(--text-muted)" text-anchor="middle">2</text><text x="277.4" y="222" fill="var(--text-muted)" text-anchor="middle">5</text><text x="334.9" y="222" fill="var(--text-muted)" text-anchor="middle">10</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">density (g/cm³)</text></svg><!-- /fig --><figcaption>Stiffness against density, both on log axes. Along the solid line a pulled rod has the same mass as an aluminum one. Along the dashed line a bent panel does. A material above a line makes a lighter part. Steel lies on the first line and far below the second.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Method · A shelf of steel or aluminum</span>
+<p>Steel has 205 GPa and 7.85 g/cm³. Aluminum has 70 GPa and 2.70 g/cm³. For the same stiffness, how much thicker is an aluminum shelf, and how much lighter?</p>
+<ol>
+<li><b>Match the stiffness.</b> \(Et^3\) must be equal, so the thickness goes up by \((205/70)^{1/3} = 1.43\).</li>
+<li><b>Weigh it.</b> \(1.43\times2.70/7.85 = 0.49\). It has half the mass.</li>
+</ol>
+<p>Check against a rod: there the area goes up \(205/70 = 2.93\) times, and \(2.93\times2.70/7.85 = 1.01\). No gain at all. Aluminum wins only where something bends, and in an airplane nearly everything does.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A frying pan</span>
+<p>Choose the material for the base of a pan, 26 cm across. A gas ring heats a small spot, and the heat must reach 120 mm to the rim. Heat gets about \(\sqrt{kt/h}\) sideways, with \(h = 50\) W/m²·K lost to the food. Copper conducts 400 W/m·K, aluminum 240, cast iron 50 and stainless steel 15. Their densities are 8.96, 2.70, 7.20 and 7.90 g/cm³.</p>
+<ol>
+<li><b>Say what it must do.</b> Spread heat to the rim, be light enough to lift, hold in acid food at 250 °C, and not scratch.</li>
+<li><b>Find the thickness.</b> \(kt = 50\times0.120^2 = 0.72\) W/K. That is 1.8 mm of copper, 3.0 mm of aluminum, 14.4 mm of iron or 48 mm of stainless steel.</li>
+<li><b>Weigh them.</b> The base has 0.053 m². Copper: 0.86 kg. Aluminum: 0.43 kg. Iron: 5.5 kg. Stainless steel: 20 kg.</li>
+<li><b>Apply the limits.</b> Aluminum wins on mass, but acid eats at it and a spoon scratches it. So give it a face of stainless steel, 0.5 mm thick.</li>
+<li><b>Choose the grip.</b> It must not carry heat to the hand, or go soft. That asks for a plastic with its chains linked into a net.</li>
+</ol>
+<p>Check that the face does no harm: it slows the heat by \(t/k = 0.0005/15 = 3.3\times10^{-5}\), and the step into the food is \(1/50 = 0.02\), six hundred times more. Then ask who is cooking. Cast iron heats unevenly, but it holds so much heat that a cold steak hardly cools it. For another job the ranking changes, and so does the answer.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>A material is not good or bad. It is good for a job. Turn the job into limits and one number to rank by.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Comparing stiffness over density for a part that bends. That number says steel, aluminum and spruce are all alike. For a panel spruce is over six times better than steel.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Material_selection">Material selection</a> on Wikipedia, which shows charts of this kind.</p>
+<p>More: <a href="https://en.wikipedia.org/wiki/Cookware_and_bakeware">Cookware and bakeware</a> on Wikipedia, which goes through the metals of pans one by one.</p>
+</section>
+
+<section class="topic" id="s1">
+<h2><span class="n">7</span>Formula sheet</h2>
+<p class="lead-in">Use this after you can say where each line comes from.</p>
+<h3>Chains and glass</h3>
+\[ \bar M_n = \frac{\sum n_iM_i}{\sum n_i} = \frac{m_0}{1-p}, \qquad \bar M_w = \frac{\sum n_iM_i^2}{\sum n_iM_i} = m_0\frac{1+p}{1-p}. \]
+\[ T_g = T_{g,\infty}-\frac{K}{\bar M_n}, \qquad \frac{1}{T_g} = \frac{w_1}{T_{g1}}+\frac{w_2}{T_{g2}}. \]
+\[ \eta = \eta_0e^{Q/RT}, \qquad t = \frac{6\eta\Delta}{\rho gH^2}, \qquad \sigma = \frac{E\alpha\,\Delta T}{1-\nu}. \]
+<h3>Composites</h3>
+\[ E_1 = fE_f+(1-f)E_m, \qquad \frac{1}{E_2} = \frac{f}{E_f}+\frac{1-f}{E_m}, \qquad l_c = \frac{\sigma_fd}{2\tau}. \]
+<h3>Corrosion</h3>
+\[ A_ai_a = A_ci_c, \qquad i_a\propto\left(\frac{A_c}{A_a}\right)^{b_c/(b_a+b_c)}, \qquad \text{depth} = \frac{iMt}{nF\rho}. \]
+<h3>Choice, for a set stiffness and the least mass</h3>
+\[ \text{rod: }\frac{E}{\rho}, \qquad \text{bar that bends: }\frac{E^{1/2}}{\rho}, \qquad \text{panel that bends: }\frac{E^{1/3}}{\rho}. \]
+<p>Kelvin in every exponent and in the rule for mixtures. The \(n\) in Faraday’s law is the number of electrons an atom gives up.</p>
+</section>
+
+</main>
+<footer>Our own notes, written for Flux. The plastic, the glass, the water and the metals’ numbers are round model values.</footer>
+</body>
+</html>

@@ -30,3 +30,12 @@ test('an empty hash is not legacy and opens Unit 1 on its first lab', () => {
   assert.equal(route.examId, 'u1');
   assert.equal(route.labId, 'bond');
 });
+
+test('a link to a retired lab opens the lab that took it in', () => {
+  for (const hash of [`#/${COURSE}/u5/pane`, `#/${COURSE}/pane`, '#/u5/pane?p=u5.4.window&s=0']) {
+    const route = parseRoute(hash);
+    assert.equal(route.examId, 'u5');
+    assert.equal(route.labId, 'chains');
+  }
+  assert.equal(parseRoute('#/u5/pane?p=u5.4.window&s=0').problemId, 'u5.4.window');
+});

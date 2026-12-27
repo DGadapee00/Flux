@@ -36,3 +36,10 @@ Phases and heat treatment (`u3`): copper and nickel as ideal solutions. Lead–t
 Solder) and NIST's calculated diagram, read to about 1%. Iron–carbon points from Wikipedia (Martensite, Cementite,
 Allotropes of iron, Steel). The time–temperature curves have the shape Wikipedia's Isothermal transformation diagram
 explains, with constants chosen here. Hardness values and critical rates are model values. No diagram was copied.
+
+Polymers, composites and corrosion (`u5`): written here and read against Wikipedia (Polymer, Molar mass distribution,
+Glass transition, Flory–Fox equation, Vulcanization, Glass, Tempered glass, Composite material, Rule of mixtures,
+Fiberglass, Plywood, Galvanic corrosion, Corrosion, Tafel equation, Faraday's laws of electrolysis, Galvanic anode,
+Passivation, Galvanization, Material selection, Cookware and bakeware). The stiffness of the rubber and the melt, the
+Tafel constants and the fibre and epoxy values are round model values, and the labs say so for theirs. The glass follows
+one line through its annealing and softening points. No diagram was copied.

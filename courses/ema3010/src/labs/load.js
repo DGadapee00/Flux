@@ -19,7 +19,7 @@ const loaders = {
   paris: () => import('./paris.js'),
   creep: () => import('./creep.js'),
   chains: () => import('./chains.js'),
-  pane: () => import('./pane.js'),
+  composite: () => import('./composite.js'),
   couple: () => import('./couple.js'),
 };
 

@@ -6,6 +6,10 @@
 import fs from 'node:fs';
 import { EUTECTIC, LINES } from '@flux/subjects/matsci/eutectic.js';
 import { mie } from '@flux/subjects/matsci/bonding.js';
+import { chainsClosed, modulus as stiffness } from '@flux/subjects/matsci/polymer.js';
+import { SODA, log10eta } from '@flux/subjects/matsci/glass.js';
+import { compositeClosed } from '@flux/subjects/matsci/composite.js';
+import { COUPLE, galvanicClosed } from '@flux/subjects/matsci/galvanic.js';
 import { ALLOYS } from '@flux/subjects/matsci/fracture.js';
 import { SMOOTH, cyclesTo, parisClosed } from '@flux/subjects/matsci/fatigue.js';
 import { hoursAt, larsonMiller } from '@flux/subjects/matsci/creep.js';
@@ -354,7 +358,61 @@ function trade() {
   return C.done('Temperature against life at one stress. The test point is 120 hours at 950 °C, and the same curve gives about 11 thousand hours at 850 °C');
 }
 
-const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u2-defects.html': { gibbs, wall, soak, arrh }, 'u6-strength.html': { schmid, edge, work, anneal, petch }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt }, 'u4-failure.html': { griffith, toughness, sn, growth, stages, trade } };
+function lengths() {
+  const p = 0.99;
+  const [count, mass] = [(i) => 100 * (1 - p) * p ** (i - 1), (i) => 100 * i * (1 - p) ** 2 * p ** (i - 1)];
+  const C = chart([0, 500], [0, 1.15], { x: 'units in the chain', y: '', xt: [[0], [100], [200], [300], [400]], yt: [0.5, 1] });
+  C.area([[0, 0], ...trace(mass, 1, 500), [500, 0]], 'blue', 0.15);
+  C.line(trace(count, 1, 500), 'red', 2.6); C.line(trace(mass, 1, 500), 'blue', 2.6);
+  for (const [x, f, c] of [[100, count, 'red'], [199, mass, 'blue']]) { C.line([[x, 0], [x, f(x)]], c, 1.4, '4 3'); C.dot(x, f(x), c); }
+  C.text('share of the chains (%)', 32, count(32), 'red', { dx: 8, dy: -2, at: 'start' }); C.text('share of the mass (%)', 215, mass(215), 'blue', { dx: 6, dy: -8, at: 'start' });
+  return C.done('Two curves against chain length. The share of chains falls from the start. The share of mass rises to a top at 100 units and falls slowly. Their averages are at 100 and 199 units');
+}
+function modulus() {
+  const C = chart([0, 160], [2.6, 10], { x: 'temperature (°C)', y: '', xt: [[0], [50], [100], [150]], yt: [] });
+  for (const [v, s] of [[3, '1 kPa'], [6, '1 MPa'], [9, '1 GPa']]) C.text(s, 0, v, 'muted', { dx: -4, dy: 4, at: 'end' });
+  for (const [lx, c] of [[3, 'yellow'], [2, 'blue'], [1, 'red']]) C.line(trace((T) => Math.log10(stiffness(T, chainsClosed({ lx }))), 0, 160), c, 2.6);
+  C.text('1000 units', 128, 6.3, 'yellow', { dy: -8 }); C.text('a rubber', 128, 6.3, 'yellow', { dy: 22 }); C.text('100 units', 84, 5.6, 'blue', { dx: -4, at: 'end' }); C.text('10 units', 24, 3.5, 'red', { at: 'start' }); C.text('a hard glass', 45, 9.75);
+  return C.done('Stiffness on a log axis against temperature for three chain lengths. Each drops about a thousandfold or more. The shortest chains soften near 4 °C, the middle ones near 90 and the long ones near 99, where they stop at a rubber');
+}
+function viscosity() {
+  const C = chart([300, 1100], [0, 24], { x: 'temperature (°C)', y: '', xt: [[400], [600], [800], [1000]], yt: [] });
+  for (const [v, s] of [[5, '10⁵'], [10, '10¹⁰'], [15, '10¹⁵'], [20, '10²⁰']]) C.text(s, 300, v, 'muted', { dx: -4, dy: 4, at: 'end' });
+  C.area([[300, 3], [1100, 3], [1100, 7], [300, 7]], 'gold', 0.18);
+  C.line(trace(log10eta, 520, 1050), 'yellow', 2.8); C.line(trace(log10eta, 345, 520), 'yellow', 2, '5 4');
+  C.dot(SODA.Ta, 12); C.dot(726, 6.6);
+  C.text('a solid, for people', SODA.Ta, 12, 'yellow', { dx: 10, dy: -4, at: 'start' }); C.text('a thread sags', 726, 6.6, 'yellow', { dx: 10, dy: -10, at: 'start' }); C.text('blown and pressed', 500, 4.6, 'gold'); C.text('viscosity (Pa·s)', 1100, 22.5, 'muted', { at: 'end' });
+  return C.done('Viscosity of window glass on a log axis against temperature. It climbs without a break as the glass cools, through ten to the 6.6 at 726 °C and ten to the 12 at 546 °C');
+}
+function angle() {
+  const C = chart([0, 90], [0, 150], { x: 'angle between fibres and pull (°)', y: '', xt: [[0], [30], [60], [90]], yt: [50, 100, 150] });
+  const E = (kind) => (deg) => compositeClosed({ kind, f: 0.6, deg }).E;
+  C.line(trace(E('carbon'), 0, 90), 'text', 2.8); C.line(trace(E('glass'), 0, 90), 'blue', 2.8); C.dot(10, E('carbon')(10));
+  C.text('carbon in epoxy', 6, 95, 'text', { dx: 6, at: 'start' }); C.text('glass', 3, 12, 'blue', { dy: 6, at: 'start' }); C.text('10° off: 63 GPa', 10, 63, 'yellow', { dx: 10, dy: 2, at: 'start' }); C.text('stiffness (GPa)', 90, 142, 'muted', { at: 'end' });
+  return C.done('Stiffness against the angle of the fibres. Carbon falls from 139 GPa at 0° to 63 at 10° and 14 at 30°. Glass falls from 45. Both end near 8 GPa');
+}
+function evans() {
+  const { Ea, ba, i0a, Ec, bc, i0c } = COUPLE; const at = galvanicClosed({ lr: 0 });
+  const C = chart([-3.2, 1], [-0.5, -0.1], { x: 'current from each square metre (A)', y: '', xt: [[-3, '0.001'], [-2, '0.01'], [-1, '0.1'], [0, '1'], [1, '10']], yt: [-0.4, -0.3, -0.2] });
+  const inside = (l) => l.filter(([, v]) => v > -0.5 && v < -0.1);
+  C.line(inside(trace((x) => Ea + ba * (x - Math.log10(i0a)), -3.2, 1)), 'red', 2.8); C.line(inside(trace((x) => Ec - bc * (x - Math.log10(i0c)), -3.2, 1, 400)), 'blue', 2.8);
+  const x = Math.log10(at.ia); C.line([[x, -0.5], [x, at.E], [-3.2, at.E]], 'yellow', 1.3, '4 3'); C.dot(x, at.E);
+  C.text('steel dissolves', 1, -0.27, 'red', { dy: 10, at: 'end' }); C.text('oxygen on copper', -2.2, -0.2, 'blue', { dy: -4, at: 'start' }); C.text('0.057 A/m²', x, -0.47, 'yellow', { dx: -6, at: 'end' }); C.text('voltage (V)', 1, -0.115, 'muted', { at: 'end' });
+  return C.done('Voltage against current on a log axis. The steel’s line rises and the line for oxygen on copper falls. They cross at minus 0.335 V and 0.057 A for each square metre');
+}
+function ashby() {
+  const lg = Math.log10;
+  const M = [['steel', 7.85, 205, 'text', 'end', -8, 0], ['aluminum', 2.7, 70, 'yellow', 'start', 8, 12], ['carbon in epoxy', 1.56, 139, 'green', 'middle', 0, -10], ['spruce', 0.45, 11, 'green', 'start', 6, 14], ['glass in epoxy', 2.01, 44.6, 'blue', 'start', 14, 17], ['window glass', 2.5, 70, 'blue', 'end', -8, -2], ['polystyrene', 1.05, 3, 'text', 'start', 8, 4], ['copper', 8.96, 120, 'text', 'middle', 0, 18]];
+  const C = chart([lg(0.3), lg(12)], [0, 2.8], { x: 'density (g/cm³)', y: '', xt: [[lg(0.5), 0.5], [0, 1], [lg(2), 2], [lg(5), 5], [1, 10]], yt: [] });
+  for (const v of [1, 10, 100]) C.text(v, lg(0.3), lg(v), 'muted', { dx: -5, dy: 4, at: 'end' });
+  const through = (n) => (x) => lg(70) + n * (x - lg(2.7)); const clip = (l) => l.filter(([, v]) => v >= 0 && v <= 2.8);
+  C.line(clip(trace(through(1), lg(0.3), lg(12))), 'yellow', 1.6); C.line(clip(trace(through(3), lg(0.3), lg(12), 400)), 'yellow', 1.6, '5 4');
+  for (const [s, r, E, c, a, dx, dy] of M) { C.dot(lg(r), lg(E), c); C.text(s, lg(r), lg(E), c, { at: a, dx, dy }); }
+  C.text('stiffness (GPa)', lg(0.32), 2.68, 'muted', { at: 'start' });
+  return C.done('Stiffness against density on log axes for eight materials, with two lines through aluminum. Steel is on the shallow line. Spruce and carbon in epoxy lie well above the steep one');
+}
+
+const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u2-defects.html': { gibbs, wall, soak, arrh }, 'u6-strength.html': { schmid, edge, work, anneal, petch }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt }, 'u4-failure.html': { griffith, toughness, sn, growth, stages, trade }, 'u5-polymers-composites-corrosion.html': { lengths, modulus, viscosity, angle, evans, ashby } };
 const check = process.argv.includes('--check');
 let total = 0;
 for (const [name, FIG] of Object.entries(FILES)) {
