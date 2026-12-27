@@ -6,9 +6,9 @@
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">EMA 3010 · Materials Science · Unit 1 · OpenStax Chemistry 2e, and MIT 3.091's recitations</div>
+  <div class="eyebrow">EMA 3010 · Materials Science · Unit 1</div>
   <h1>Bonding and structure</h1>
-  <p class="lede">Why two atoms sit a fixed distance apart, what it costs to pull them apart, and why a solid's stiffness depends on the shape of that energy curve, not only its depth.</p>
+  <p class="lede">A tungsten wire stretches about a sixth as much as an aluminum one under the same load, and melts almost 2800 °C later. Both facts come from how two neighbouring atoms hold each other. Part I follows one bond: its energy, its force and its stiffness. Part II stacks the atoms into a crystal, names its planes, and shows how X-rays measure it.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,149 +16,329 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · The bond</h3>
+    <h3>Part I · One bond</h3>
     <a href="#s1"><span>1</span>The bond-energy curve</a>
     <a href="#s2"><span>2</span>Force is the slope</a>
     <a href="#s3"><span>3</span>Stiffness is the curvature</a>
-    <h3>Part II · Structure</h3>
+    <h3>Part II · Many atoms</h3>
     <a href="#s4"><span>4</span>Packing atoms into a cell</a>
-    <a href="#s6"><span>5</span>X-ray diffraction</a>
+    <a href="#s7"><span>5</span>Planes and directions</a>
+    <a href="#s6"><span>6</span>X-ray diffraction</a>
     <h3>Reference</h3>
-    <a href="#s5"><span>6</span>Formula sheet</a>
+    <a href="#s5"><span>7</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
   <div class="eyebrow">Part I</div>
-  <h2>The bond</h2>
+  <h2>One bond</h2>
+  <p>Everything in this Part is read off one curve: the energy of two atoms against the distance between them. Its depth, its slope and its bend each answer a different question. Energies are in electronvolts and distances in ångströms, because then the numbers are near 1. An ångström is 0.1 nm.</p>
 </div>
 
 <section class="topic" id="s1">
 <h2><span class="n">1</span>The bond-energy curve</h2>
-<p>Two atoms far apart do not interact. Brought closer, they attract. Brought too close, their electron clouds overlap and they repel. Add the two and the energy has a well. The atoms settle at its bottom.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Model the attraction and the repulsion as two powers of the separation \(r\), the repulsion steeper:</p>
+<p class="lead-in">Atoms attract, yet they do not fall into each other. What stops them, and how much does it cost to part them again?</p>
+<p>Take two atoms far apart and call their energy zero. Bring them closer. They attract, so the energy goes down. Bring them closer still, and their electron clouds overlap. That costs energy, and it soon costs more than the attraction gives. So the curve dips and then climbs steeply. The atoms settle at the lowest point.</p>
+<p>Two numbers describe that point. The bond length \(r_0\) is how far along it is. The bond energy \(E_0\) is how far below zero it is. To part the atoms you must put \(E_0\) back in.</p>
+<figure class="fig"><!-- fig:well --><svg viewBox="0 0 360 250" role="img" aria-label="Energy of a sodium and a chloride ion against distance, with its depth, a tangent whose slope is the force, and a parabola that fits the bottom"><polyline points="44,63.7 350,63.7" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="44,93.6 45.3,97 46.6,100.4 47.8,103.7 49.1,106.9 50.4,110.1 51.7,113.2 52.9,116.2 54.2,119.2 55.5,122.1 56.8,124.9 58,127.6 59.3,130.3 60.6,132.9 61.9,135.5 63.1,137.9 64.4,140.3 65.7,142.7 67,144.9 68.2,147.1 69.5,149.2 70.8,151.3 72.1,153.3 73.3,155.2 74.6,157 75.9,158.8 77.2,160.5 78.4,162.2 79.7,163.7 81,165.2 82.3,166.6 83.5,168 84.8,169.3 86.1,170.5 87.4,171.7 88.6,172.8 89.9,173.8 91.2,174.7 92.5,175.6 93.7,176.4 95,177.1 96.3,177.8 97.6,178.4 98.8,178.9 100.1,179.4 101.4,179.8 102.7,180.1 103.9,180.3 105.2,180.5 106.5,180.6 107.8,180.7 109,180.6 110.3,180.5 111.6,180.4 112.9,180.1 114.1,179.8 115.4,179.4 116.7,179 118,178.5 119.2,177.9 120.5,177.2 121.8,176.5 123.1,175.7 124.3,174.9 125.6,173.9 126.9,172.9 128.2,171.9 129.4,170.7 130.7,169.5 132,168.2 133.3,166.9 134.5,165.5 135.8,164 137.1,162.4 138.4,160.8 139.6,159.1 140.9,157.3 142.2,155.5 143.5,153.6 144.7,151.6 146,149.6 147.3,147.5 148.6,145.3 149.8,143.1 151.1,140.7 152.4,138.4 153.7,135.9 154.9,133.4 156.2,130.8 157.5,128.1 158.8,125.4 160,122.6 161.3,119.7 162.6,116.7 163.9,113.7 165.1,110.6 166.4,107.5 167.7,104.3 169,101 170.2,97.6 171.5,94.2 172.8,90.7 174.1,87.1 175.3,83.5 176.6,79.8 177.9,76 179.2,72.2 180.4,68.2 181.7,64.3 183,60.2 184.3,56.1 185.5,51.9 186.8,47.6 188.1,43.3 189.4,38.9 190.6,34.4 191.9,29.9 193.2,25.3 194.5,20.6 195.7,15.8" fill="none" stroke="var(--green)" stroke-width="1.8" stroke-dasharray="5 4"/><polyline points="67,20.4 69.5,55.9 72.1,83.9 74.6,106.1 77.2,123.6 79.7,137.4 82.3,148.3 84.8,156.9 87.4,163.5 89.9,168.6 92.4,172.5 95,175.5 97.6,177.6 100.1,179 102.6,180 105.2,180.5 107.8,180.7 110.3,180.5 112.8,180.2 115.4,179.7 118,179 120.5,178.2 123.1,177.3 125.6,176.3 128.2,175.3 130.7,174.3 133.3,173.2 135.8,172 138.4,170.9 140.9,169.8 143.5,168.6 146,167.5 148.6,166.4 151.1,165.2 153.6,164.1 156.2,163 158.8,161.9 161.3,160.8 163.8,159.7 166.4,158.7 169,157.7 171.5,156.6 174,155.6 176.6,154.7 179.2,153.7 181.7,152.7 184.2,151.8 186.8,150.9 189.4,150 191.9,149.1 194.5,148.2 197,147.4 199.5,146.5 202.1,145.7 204.6,144.9 207.2,144.1 209.8,143.3 212.3,142.6 214.9,141.8 217.4,141.1 220,140.4 222.5,139.6 225,138.9 227.6,138.3 230.1,137.6 232.7,136.9 235.3,136.3 237.8,135.6 240.4,135 242.9,134.4 245.5,133.8 248,133.2 250.5,132.6 253.1,132 255.7,131.4 258.2,130.9 260.8,130.3 263.3,129.8 265.9,129.3 268.4,128.7 271,128.2 273.5,127.7 276,127.2 278.6,126.7 281.2,126.2 283.7,125.8 286.3,125.3 288.8,124.8 291.4,124.4 293.9,123.9 296.5,123.5 299,123 301.6,122.6 304.1,122.2 306.7,121.8 309.2,121.4 311.7,120.9 314.3,120.5 316.9,120.1 319.4,119.8 322,119.4 324.5,119 327,118.6 329.6,118.3 332.1,117.9 334.7,117.5 337.3,117.2 339.8,116.8 342.3,116.5 344.9,116.1 347.4,115.8 350,115.5" fill="none" stroke="var(--text)" stroke-width="2.6"/><polyline points="107.9,63.7 107.9,180.7" fill="none" stroke="var(--blue)" stroke-width="2.4"/><polyline points="133.8,171.7 213.6,139.8" fill="none" stroke="var(--red)" stroke-width="2.6"/><circle cx="170.4" cy="157.1" r="4" fill="var(--yellow)"/><text x="113.9" y="98.2" fill="var(--blue)" text-anchor="start">depth</text><text x="197.7" y="31.4" fill="var(--green)" text-anchor="start">spring</text><text x="204.3" y="158.6" fill="var(--red)" text-anchor="start">slope: the force</text><text x="107.9" y="197.4" fill="var(--blue)" text-anchor="middle">2.36</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="83.9" y="222" fill="var(--text-muted)" text-anchor="middle">2</text><text x="150.4" y="222" fill="var(--text-muted)" text-anchor="middle">3</text><text x="217" y="222" fill="var(--text-muted)" text-anchor="middle">4</text><text x="283.5" y="222" fill="var(--text-muted)" text-anchor="middle">5</text><text x="39" y="197.1" fill="var(--text-muted)" text-anchor="end">-6</text><text x="39" y="154" fill="var(--text-muted)" text-anchor="end">-4</text><text x="39" y="110.8" fill="var(--text-muted)" text-anchor="end">-2</text><text x="39" y="67.7" fill="var(--text-muted)" text-anchor="end">0</text><text x="39" y="24.6" fill="var(--text-muted)" text-anchor="end">2</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">distance between the ions (Å)</text><text x="50" y="18" fill="var(--text-muted)">energy (eV)</text></svg><!-- /fig --><figcaption>An Na⁺Cl⁻ pair. The depth is the energy to part the ions. The slope at any point is the force there. A parabola fits the bottom, so for small stretches the bond is a spring.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The constants from the well</span>
+<p>Model the attraction and the repulsion as two powers of the distance, with the repulsion steeper:</p>
 \[
 U(r) = -\frac{A}{r^n} + \frac{B}{r^m}, \qquad m > n.
 \]
-<p>The bottom of the well is where \(dU/dr = 0\). Call it the bond length \(r_0\), and call the depth there \(E_0\). Those two conditions fix \(A\) and \(B\):</p>
+<p>At the bottom the curve is level, so \(dU/dr=0\) at \(r_0\). That gives \(nA/r_0^{n}=mB/r_0^{m}\). The depth there is \(E_0\), so \(A/r_0^n-B/r_0^m=E_0\). Solve the two for \(A\) and \(B\):</p>
 \[
 A = \frac{m}{m-n}\,E_0 r_0^{\,n}, \qquad B = \frac{n}{m-n}\,E_0 r_0^{\,m}.
 \]
-<p>For an ion pair the attraction is Coulomb's law between charges \(+e\) and \(-e\): \(n = 1\) and \(A = ke^2 = 14.40\) eV·Å. Then the depth follows from \(r_0\) and \(m\) alone, \(E_0 = (ke^2/r_0)(1 - 1/m)\).</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · an Na⁺Cl⁻ ion pair</span>
-<p>A sodium ion and a chloride ion sit \(r_0 = 2.36\) Å apart. Take \(m = 9\) for the repulsion. The Coulomb energy at that distance is \(14.40/2.36 = 6.10\) eV, and the repulsion takes back a ninth of it:</p>
+<p>For a pair of ions with charges \(+e\) and \(-e\), the attraction is Coulomb's law. So \(n = 1\) and \(A = ke^2 = 14.40\) eV·Å. Put that into the first result, and the depth follows from the length and \(m\):</p>
 \[
-E_0 = 6.10\left(1 - \tfrac19\right) = 5.42\ \text{eV}.
+E_0 = \frac{ke^2}{r_0}\left(1-\frac1m\right).
 \]
-<p>So it takes 5.42 eV to pull the pair apart into separate ions.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · An Na⁺Cl⁻ ion pair</span>
+<p>A sodium ion and a chloride ion sit 2.36 Å apart. Take \(m = 9\) for the repulsion. How much energy parts them into ions?</p>
+<ol>
+<li><b>Find the attraction.</b> \(ke^2/r_0 = 14.40/2.36 = 6.10\) eV.</li>
+<li><b>Take back the repulsion.</b> It is a ninth of that, 0.68 eV.</li>
+<li><b>Subtract.</b> \(E_0 = 6.10-0.68 = 5.42\) eV.</li>
+</ol>
+<p>Check with the curve itself: \(B = \tfrac18(5.42)(2.36)^9 = 1540\) eV·Å⁹, and \(1540/2.36^9 = 0.68\) eV. The repulsion at rest is a ninth of the attraction, as used in step 2.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Which salt holds harder?</span>
+<p>Lithium fluoride pairs sit 1.56 Å apart. Potassium chloride pairs sit 2.67 Å apart. The charges are the same. Which crystal would you expect to melt at the higher temperature?</p>
+<ol>
+<li><b>See what differs.</b> Only \(r_0\), so \(E_0\) goes as \(1/r_0\).</li>
+<li><b>Find both.</b> LiF: \(\frac{14.40}{1.56}\cdot\frac89 = 8.20\) eV. KCl: \(\frac{14.40}{2.67}\cdot\frac89 = 4.79\) eV.</li>
+<li><b>Decide.</b> The small ions hold harder, so LiF should melt later.</li>
+</ol>
+<p>Check with measurement: LiF melts at about 845 °C and KCl at about 770 °C. The order is right. The ratio is not 1.7, because melting loosens the bonds and does not part the atoms. A bond energy ranks melting points. It does not give them.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking the Coulomb energy \(ke^2/r_0\) as the bond energy. At \(r_0\) the clouds already repel, and that repulsion takes back \(1/m\) of it.</p>
+<p>Taking the Coulomb energy \(ke^2/r_0\) as the bond energy. At \(r_0\) the clouds already repel, and that takes back \(1/m\) of it.</p>
 </div>
+<p>Another common pair of powers is 6 and 12, for atoms with no charge, such as argon: <a href="https://en.wikipedia.org/wiki/Lennard-Jones_potential">Lennard-Jones potential</a> on Wikipedia, which writes the same well with its depth and one length.</p>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">2</span>Force is the slope</h2>
-<p>The force each atom feels is minus the slope of the curve, \(F = -dU/dr\). Outside \(r_0\) the curve rises toward zero, so the force pulls the atoms together. Inside \(r_0\) it rises steeply, so the force pushes them apart.</p>
-<div class="box why"><span class="tag">Derivation</span>
+<p class="lead-in">The curve gives energy. A load is a force. How do you read one from the other?</p>
+<p>Think of a ball on the curve. It rolls downhill, and harder where the hill is steep. The force on the atoms is the same thing: minus the slope, \(F=-dU/dr\). At the bottom the curve is level and there is no force. Outside, it climbs as the atoms part, so they are pulled together. Inside, it climbs as they close, so they are pushed apart.</p>
+<p>The two sides are not alike. The inside wall keeps getting steeper. The outside gets steeper for a while, then levels off toward zero. So there is a largest pull. Load the bond beyond it and it breaks.</p>
+<div class="box why"><span class="tag">Derivation · The force, and the largest pull</span>
+<p>Differentiate the energy. Positive means apart.</p>
 \[
-F(r) = -\frac{dU}{dr} = -\frac{nA}{r^{n+1}} + \frac{mB}{r^{m+1}}.
+F(r) = -\frac{nA}{r^{n+1}} + \frac{mB}{r^{m+1}}.
 \]
-<p>Positive means apart. The repulsive term grows faster as \(r\) shrinks, which is why solids barely compress.</p>
+<p>The pull is largest where \(dF/dr=0\):</p>
+\[
+\frac{n(n+1)A}{r^{n+2}} = \frac{m(m+1)B}{r^{m+2}}.
+\]
+<p>At the bottom of the well \(nA/r_0^{n}=mB/r_0^{m}\). Divide one by the other, and \(A\) and \(B\) go:</p>
+\[
+r_\text{max} = r_0\left(\frac{m+1}{n+1}\right)^{1/(m-n)}.
+\]
 </div>
-<div class="box ex"><span class="tag">Worked example · squeezing the ion pair</span>
-<p>Squeeze the Na⁺Cl⁻ pair to \(0.85\,r_0 = 2.006\) Å. With \(A = 14.40\) eV·Å and \(B = \tfrac18(5.42)(2.36)^9 = 1540\) eV·Å⁹,</p>
-\[
-F = -\frac{14.40}{2.006^2} + \frac{9(1540)}{2.006^{10}} = -3.58 + 13.13 = 9.55\ \text{eV/Å},
-\]
-<p>apart. That is about 15 nN on each ion.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Squeezing the ion pair</span>
+<p>Squeeze the Na⁺Cl⁻ pair to \(0.85\,r_0\). What force does each ion feel?</p>
+<ol>
+<li><b>Find the distance.</b> \(r = 0.85\times2.36 = 2.006\) Å.</li>
+<li><b>Collect the constants.</b> \(A = 14.40\) eV·Å and \(B = 1540\) eV·Å⁹.</li>
+<li><b>Work out both terms.</b> \(-14.40/2.006^2 = -3.58\) and \(9(1540)/2.006^{10} = 13.13\), in eV/Å.</li>
+<li><b>Add.</b> \(F = 9.55\) eV/Å, and positive, so apart.</li>
+</ol>
+<p>Check the sign with the picture: the atoms are inside the bottom, where the curve climbs as they close. In newtons, 1 eV/Å is 1.602 nN, so this is 15.3 nN.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Pulling the pair apart</span>
+<p>The same pair is pulled slowly. How far does it stretch before it gives way, and what force does that take?</p>
+<ol>
+<li><b>Find where the pull peaks.</b> \(r_\text{max} = 2.36\,(10/2)^{1/8} = 2.36\times1.223 = 2.89\) Å.</li>
+<li><b>Put it in the force.</b> \(-14.40/2.886^2 + 9(1540)/2.886^{10} = -1.73 + 0.35 = -1.38\) eV/Å.</li>
+<li><b>Convert.</b> \(1.38\times1.602 = 2.2\) nN.</li>
+</ol>
+<p>Check against the squeeze: a 15% squeeze needed 9.55 eV/Å, seven times the most this bond can pull. That is why a solid is hard to crush and easier to part. A real bar breaks long before every bond reaches this force. Units 2 and 4 say why.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Dividing the energy by the distance to get a force. Force is the slope of the curve, not its height over its length. At the bottom of the well the energy is at its largest depth and the force is zero.</p>
 </div>
 </section>
 
 <section class="topic" id="s3">
 <h2><span class="n">3</span>Stiffness is the curvature</h2>
-<p>Near the bottom any smooth well looks like a parabola. So a bond stretched a little acts as a spring, and its spring constant is the curvature at the bottom.</p>
-<div class="box why"><span class="tag">Derivation</span>
+<p class="lead-in">Is a strong bond always a stiff one?</p>
+<p>No. Strength of hold is the depth of the well. Stiffness is how sharply the well bends at the bottom. Zoom in on the bottom of any smooth well and it looks like a parabola, which is the energy of a spring. So a small stretch \(x\) meets a force \(kx\), and \(k\) is the curvature there.</p>
+<div class="box why"><span class="tag">Derivation · The spring in the well</span>
+<p>Differentiate twice, and put in \(A\) and \(B\) from section 1:</p>
 \[
-k = U''(r_0) = -\frac{n(n+1)A}{r_0^{n+2}} + \frac{m(m+1)B}{r_0^{m+2}} = \frac{n\,m\,E_0}{r_0^{2}}.
+k = U''(r_0) = -\frac{n(n+1)A}{r_0^{n+2}} + \frac{m(m+1)B}{r_0^{m+2}}
+= \frac{nmE_0}{(m-n)r_0^2}\bigl[-(n+1)+(m+1)\bigr] = \frac{n\,m\,E_0}{r_0^{2}}.
 \]
-<p>The depth \(E_0\) is in it, but so is the shape, \(nm\). A solid's Young's modulus follows \(k\), scaled by how many bonds cross a unit area.</p>
+<p>The depth is in it, but so are the length and the shape, \(nm\).</p>
+<p>Now build a bar. Put atoms on a square grid \(r_0\) apart, so each bond holds a square of area \(r_0^2\). Stress is \(kx/r_0^2\) and strain is \(x/r_0\). Young's modulus is one over the other:</p>
+\[
+E \approx \frac{k}{r_0}.
+\]
+<p>A real crystal has bonds at several angles, so this gives the size of \(E\) and not its exact value.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a deep well and a shallow one</span>
-<p>Two model bonds both sit at \(r_0 = 2.5\) Å. One is 4 eV deep with \(n = 1, m = 3\). The other is 2 eV deep with \(n = 2, m = 6\).</p>
-\[
-k_\text{deep} = \frac{1\cdot3\cdot4}{2.5^2} = 1.92\ \text{eV/Å}^2, \qquad k_\text{shallow} = \frac{2\cdot6\cdot2}{2.5^2} = 3.84\ \text{eV/Å}^2.
-\]
-<p>The shallow bond is twice as stiff: 61.5 N/m against 30.8 N/m.</p>
+<div class="box ex"><span class="tag">Worked example · Method · A deep well and a shallow one</span>
+<p>Two model bonds are 2.5 Å long. One is 4 eV deep with \(n = 1\), \(m = 3\). The other is 2 eV deep with \(n = 2\), \(m = 6\). Which is stiffer?</p>
+<ol>
+<li><b>Deep well.</b> \(k = 1\cdot3\cdot4/2.5^2 = 1.92\) eV/Å².</li>
+<li><b>Shallow well.</b> \(k = 2\cdot6\cdot2/2.5^2 = 3.84\) eV/Å².</li>
+<li><b>Convert.</b> 1 eV/Å² is 16.02 N/m, so 30.8 N/m and 61.5 N/m.</li>
+</ol>
+<p>Check by the parts: the depth halves and \(nm\) goes from 3 to 12, so \(k\) changes by \(\tfrac12\times4=2\). The bond that is easier to break is twice as stiff.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A wire that must not stretch</span>
+<p>A 1 m wire carries 100 MPa. Tungsten has \(E = 400\) GPa and atoms 0.274 nm apart. Aluminum has \(E = 70\) GPa and atoms 0.286 nm apart. How much does each stretch, and how stiff are their bonds?</p>
+<ol>
+<li><b>Stretch.</b> \(\varepsilon=\sigma/E\). Tungsten: \(100/400\,000 = 0.00025\), or 0.25 mm. Aluminum: \(100/70\,000 = 0.00143\), or 1.43 mm.</li>
+<li><b>Bond stiffness.</b> \(k\approx Er_0\). Tungsten: \(400\times0.274 = 110\) N/m. Aluminum: \(70\times0.286 = 20\) N/m.</li>
+<li><b>Compare.</b> The atoms are almost the same distance apart. The bonds differ by more than five times.</li>
+</ol>
+<p>Check the units: GPa × nm is \(10^9\times10^{-9}\) N/m, so the product is in N/m. Heat treatment and alloying hardly change \(E\), because they hardly change the bonds. To get a stiffer wire you need another metal or a thicker one.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Why solids grow when heated</span>
+<p>Heat makes the atoms swing. An atom with energy above the bottom swings between the two places where a level line at that energy meets the curve. The inside wall is steep and the outside is gentle, so the outer end moves further as the energy grows.</p>
+<p>For the Na⁺Cl⁻ pair, 0.5 eV above the bottom, the ends are at 2.10 and 2.85 Å. The middle is 2.48 Å. At 1.5 eV they are at 1.98 and 3.66 Å, with the middle at 2.82 Å. At rest it was 2.36 Å. The middle moves out as the swing grows. In a perfect parabola it would stay, and solids would not expand.</p>
 </div>
 <div class="box key"><span class="tag">Key idea</span>
-<p>Depth sets how much energy breaks the bond, and so how hot the solid melts. Curvature sets how far it stretches under load. They go together often, but not always.</p>
+<p>Depth: the energy to part the atoms. Slope: the force. Bend at the bottom: the stiffness. Lopsidedness: the expansion with heat. One curve, four readings.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Ranking stiffness by bond energy. They often go together, because both are large for short bonds. But \(k\) also has \(nm\) and \(r_0^2\) in it, so a shallower well can be the stiffer one.</p>
 </div>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part II</div>
-  <h2>Structure</h2>
+  <h2>Many atoms</h2>
+  <p>In a metal every atom pulls on all its neighbours, so they settle close together in a repeating pattern. The smallest block that repeats is the cell. This Part finds how full the cell is, how to name the planes in it, and how to measure it with X-rays.</p>
 </div>
 
 <section class="topic" id="s4">
 <h2><span class="n">4</span>Packing atoms into a cell</h2>
-<p>In a metal the bonds pull every atom toward its neighbours, and the atoms settle into a repeating pattern. Model them as hard spheres of radius \(R\). The cell is as small as it can be when the spheres touch.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Where the atoms touch fixes the cell edge \(a\). In simple cubic they touch along an edge, \(a = 2R\). In body-centred cubic they touch along the body diagonal, \(\sqrt3\,a = 4R\). In face-centred cubic they touch along a face diagonal, \(\sqrt2\,a = 4R\). Counting shares of atoms (a corner is shared by 8 cells, a face by 2) gives 1, 2 and 4 atoms per cell. Then</p>
+<p class="lead-in">Copper is 14% denser than iron. Its atoms are 14% heavier, but they are also 9% larger. What makes up the difference?</p>
+<p>Treat the atoms as hard balls of radius \(R\) that touch. Three cubic patterns matter. Simple cubic has an atom at each corner. Body-centred cubic, BCC, adds one in the middle. Face-centred cubic, FCC, adds one on each face. In every one, atoms touch along one line, and that line fixes the edge of the cell, \(a\).</p>
+<figure class="fig"><!-- fig:touch --><svg viewBox="0 0 360 160" role="img" aria-label="Cuts through a simple cubic, a body-centred and a face-centred cell, each with the line along which atoms touch"><clipPath id="cut-sc"><rect x="30" y="50" width="78" height="78"/></clipPath><g clip-path="url(#cut-sc)"><circle cx="30" cy="128" r="39" fill="var(--blue)" fill-opacity=".45"/><circle cx="108" cy="128" r="39" fill="var(--blue)" fill-opacity=".45"/><circle cx="30" cy="50" r="39" fill="var(--blue)" fill-opacity=".45"/><circle cx="108" cy="50" r="39" fill="var(--blue)" fill-opacity=".45"/></g><rect x="30" y="50" width="78" height="78" fill="none" stroke="var(--text)" stroke-width="1.4"/><polyline points="30,128 108,128" fill="none" stroke="var(--yellow)" stroke-width="3"/><text x="69" y="24" fill="var(--text)" text-anchor="middle">Simple cubic</text><text x="69" y="40" fill="var(--text-muted)" text-anchor="middle">a face</text><text x="69" y="150" fill="var(--yellow)" text-anchor="middle">a = 2R</text><clipPath id="cut-bcc"><rect x="126" y="50" width="110.3" height="78"/></clipPath><g clip-path="url(#cut-bcc)"><circle cx="126" cy="128" r="33.8" fill="var(--blue)" fill-opacity=".45"/><circle cx="236.3" cy="128" r="33.8" fill="var(--blue)" fill-opacity=".45"/><circle cx="126" cy="50" r="33.8" fill="var(--blue)" fill-opacity=".45"/><circle cx="236.3" cy="50" r="33.8" fill="var(--blue)" fill-opacity=".45"/><circle cx="181.2" cy="89" r="33.8" fill="var(--gold)" fill-opacity=".55"/></g><rect x="126" y="50" width="110.3" height="78" fill="none" stroke="var(--text)" stroke-width="1.4"/><polyline points="126,128 236.3,50" fill="none" stroke="var(--yellow)" stroke-width="3"/><text x="181.2" y="24" fill="var(--text)" text-anchor="middle">Body-centred</text><text x="181.2" y="40" fill="var(--text-muted)" text-anchor="middle">corner to corner</text><text x="181.2" y="150" fill="var(--yellow)" text-anchor="middle">√3 a = 4R</text><clipPath id="cut-fcc"><rect x="256" y="50" width="78" height="78"/></clipPath><g clip-path="url(#cut-fcc)"><circle cx="256" cy="128" r="27.6" fill="var(--blue)" fill-opacity=".45"/><circle cx="334" cy="128" r="27.6" fill="var(--blue)" fill-opacity=".45"/><circle cx="256" cy="50" r="27.6" fill="var(--blue)" fill-opacity=".45"/><circle cx="334" cy="50" r="27.6" fill="var(--blue)" fill-opacity=".45"/><circle cx="295" cy="89" r="27.6" fill="var(--gold)" fill-opacity=".55"/></g><rect x="256" y="50" width="78" height="78" fill="none" stroke="var(--text)" stroke-width="1.4"/><polyline points="256,128 334,50" fill="none" stroke="var(--yellow)" stroke-width="3"/><text x="295" y="24" fill="var(--text)" text-anchor="middle">Face-centred</text><text x="295" y="40" fill="var(--text-muted)" text-anchor="middle">a face</text><text x="295" y="150" fill="var(--yellow)" text-anchor="middle">√2 a = 4R</text></svg><!-- /fig --><figcaption>A flat cut through each cell that holds the line of touching atoms, all with the same edge. The body-centred cut runs from one edge of the cell to the opposite one. Blue atoms sit at corners. Gold ones sit between. They are the same element.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · How full is the cell?</span>
+<p>Count the atoms inside one cell. A corner atom is shared by eight cells, so an eighth of it is inside. A face atom is shared by two. So simple cubic holds \(8\times\frac18=1\), BCC holds \(1+1=2\), and FCC holds \(1+6\times\frac12=4\).</p>
+<p>The packing factor is the atoms' volume over the cell's. For FCC, \(a=2\sqrt2R\):</p>
 \[
-\text{APF} = \frac{N\,\tfrac43\pi R^3}{a^3}, \qquad \rho = \frac{N A}{a^3 N_A}.
+\text{APF}=\frac{N\,\tfrac43\pi R^3}{a^3}=\frac{4\cdot\tfrac43\pi R^3}{16\sqrt2R^3}=\frac{\pi}{3\sqrt2}=0.740.
 \]
-<p>Simple cubic fills 52% of space, BCC 68%, FCC 74%. Hexagonal close-packed stacks the same close-packed layers as FCC in a different order, and also fills 74%.</p>
+<p>The same steps give 0.680 for BCC and 0.524 for simple cubic. Density is mass over volume, with \(M\) for the molar mass and \(N_A = 6.022\times10^{23}\) per mole:</p>
+\[
+\rho=\frac{N M}{a^3N_A}.
+\]
 </div>
-<div class="box ex"><span class="tag">Worked example · copper from its atoms</span>
-<p>Copper is face-centred cubic with \(R = 0.1278\) nm and \(A = 63.55\) g/mol. The cell edge is \(a = 2\sqrt2(0.1278) = 0.3615\) nm, so \(a^3 = 4.724\times10^{-23}\) cm³. With 4 atoms per cell,</p>
-\[
-\rho = \frac{4(63.55)}{(4.724\times10^{-23})(6.022\times10^{23})} = 8.94\ \text{g/cm}^3,
-\]
-<p>within 0.3% of the measured 8.96 g/cm³.</p>
+<p>74% is the most that equal balls can fill. Hexagonal close-packed metals such as magnesium reach it too. They stack the same tight layers as FCC in a different order. Each atom has 12 neighbours in both, 8 in BCC and 6 in simple cubic.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Copper from its atoms</span>
+<p>Copper is FCC with \(R = 0.1278\) nm and \(M = 63.55\) g/mol. Find its density.</p>
+<ol>
+<li><b>Find the edge.</b> \(a = 2\sqrt2(0.1278) = 0.3615\) nm.</li>
+<li><b>Find the cell's volume in cm³.</b> 1 nm is \(10^{-7}\) cm, so \(a^3 = (3.615\times10^{-8})^3 = 4.724\times10^{-23}\) cm³.</li>
+<li><b>Divide.</b> \(\rho = \dfrac{4(63.55)}{(4.724\times10^{-23})(6.022\times10^{23})} = 8.94\) g/cm³.</li>
+</ol>
+<p>Check: the measured value is 8.96 g/cm³. Two small numbers and a count of four gave the density of a bar.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Which cell has silver?</span>
+<p>Silver atoms have \(R = 0.1445\) nm and \(M = 107.87\) g/mol. A ring of it weighs 10.49 g for each cm³. Is it BCC or FCC?</p>
+<ol>
+<li><b>Try BCC.</b> \(a = 4(0.1445)/\sqrt3 = 0.3337\) nm, so \(\rho = \dfrac{2(107.87)}{(3.716\times10^{-23})(6.022\times10^{23})} = 9.64\) g/cm³.</li>
+<li><b>Try FCC.</b> \(a = 2\sqrt2(0.1445) = 0.4087\) nm, so \(\rho = \dfrac{4(107.87)}{(6.827\times10^{-23})(6.022\times10^{23})} = 10.49\) g/cm³.</li>
+<li><b>Compare.</b> FCC fits.</li>
+</ol>
+<p>Check by the ratio: \(10.49/9.64 = 1.09\), and \(0.740/0.680 = 1.09\). With the same atoms, density goes as the share of space filled.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Find the line along which atoms touch. It fixes the cell. The rest is counting.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Assuming every metal packs as tightly as it can. Iron, chromium and tungsten are body-centred at room temperature and leave 32% of space empty.</p>
+<p>Assuming that every metal packs as tightly as it can. Iron, chromium and tungsten are BCC at room temperature and leave 32% of space empty. The bonding decides, and not packing alone. Iron heated past 912 °C does change to FCC, and shrinks as it does.</p>
 </div>
+<p>More on the count for each cell: <a href="https://en.wikipedia.org/wiki/Atomic_packing_factor">Atomic packing factor</a> on Wikipedia, which works through the hexagonal cell too.</p>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">5</span>Planes and directions</h2>
+<p class="lead-in">Metals bend by sliding along flat layers of atoms, and X-rays reflect off such layers. A crystal has endless sets of them. How do you say which one you mean?</p>
+<p>Put the corner of a cell at the origin, with its three edges as axes \(a_1\), \(a_2\) and \(a_3\). Measure in cell edges.</p>
+<p>A direction is the step you take: \([1\,1\,0]\) goes one edge along \(a_1\) and one along \(a_2\), so it runs along a face diagonal. Square brackets mean a direction.</p>
+<p>A plane is named by where it cuts the axes. Take one over each distance. The three results are its Miller indices, in round brackets. A plane that cuts the axes at 1, 1 and 1 is \((1\,1\,1)\). One that cuts \(a_1\) at 1 and never meets the others is \((1\,0\,0)\), because one over “never” is 0.</p>
+<figure class="fig"><!-- fig:planes --><svg viewBox="0 0 360 172" role="img" aria-label="The planes (1 0 0), (1 1 0) and (1 1 1) in a cube"><polyline points="46,104 18.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="46,104 112,104" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="46,104 46,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="46,38 18.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="46,38 112,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="112,104 112,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="112,104 84.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="18.3,127.8 84.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="18.3,127.8 18.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="112,38 84.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="18.3,61.8 84.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="84.3,127.8 84.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polygon points="18.3,61.8 18.3,127.8 84.3,127.8 84.3,61.8" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="2"/><text x="65.8" y="160" fill="var(--green)" text-anchor="middle">(1 0 0)</text><text x="14.3" y="140.8" fill="var(--text-muted)" text-anchor="middle">a₁</text><text x="123" y="109" fill="var(--text-muted)" text-anchor="middle">a₂</text><text x="36" y="35" fill="var(--text-muted)" text-anchor="middle">a₃</text><polyline points="162,104 134.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="162,104 228,104" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="162,104 162,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="162,38 134.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="162,38 228,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="228,104 228,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="228,104 200.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="134.3,127.8 200.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="134.3,127.8 134.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="228,38 200.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="134.3,61.8 200.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="200.3,127.8 200.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polygon points="134.3,61.8 134.3,127.8 228,104 228,38" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="2"/><text x="181.8" y="160" fill="var(--green)" text-anchor="middle">(1 1 0)</text><polyline points="278,104 250.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="278,104 344,104" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="278,104 278,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/><polyline points="278,38 250.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="278,38 344,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="344,104 344,38" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="344,104 316.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="250.3,127.8 316.3,127.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="250.3,127.8 250.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="344,38 316.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="250.3,61.8 316.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polyline points="316.3,127.8 316.3,61.8" fill="none" stroke="var(--text-muted)" stroke-width="1.2"/><polygon points="278,38 250.3,127.8 344,104" fill="var(--green)" fill-opacity=".35" stroke="var(--green)" stroke-width="2"/><text x="297.8" y="160" fill="var(--green)" text-anchor="middle">(1 1 1)</text></svg><!-- /fig --><figcaption>Three planes in a cube. (1 0 0) meets one axis, (1 1 0) meets two and (1 1 1) meets all three. The hidden corner is the origin.</figcaption></figure>
+<p>Why one over the distance? Because the same indices then name a whole stack of parallel planes, evenly spaced, that passes through every atom of the kind at the corners. The plane you drew is the first one after the origin. The indices count how many of the stack cross each edge of the cell.</p>
+<div class="box why"><span class="tag">Derivation · How far apart the planes are</span>
+<p>The plane that cuts at \(a/h\), \(a/k\) and \(a/l\) has the equation \(hx+ky+lz=a\). The next one in the stack, through the origin, has 0 on the right. The spacing is the distance from the origin to the first plane. For a plane \(hx+ky+lz=a\) that distance is \(a\) over the length of \((h,k,l)\):</p>
+\[
+d=\frac{a}{\sqrt{h^2+k^2+l^2}}.
+\]
+<p>Large indices mean planes close together. The formula is for cubic cells only. In a cube, the direction \([h\,k\,l]\) is also at right angles to the plane \((h\,k\,l)\). The angle between two directions comes from the dot product of their steps.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Name a plane and find its spacing</span>
+<p>A plane in copper cuts \(a_1\) at half an edge and \(a_2\) at one edge. It runs along \(a_3\). Copper has \(a = 0.3615\) nm.</p>
+<ol>
+<li><b>Write the distances.</b> \(\tfrac12,\ 1,\) never.</li>
+<li><b>Take one over each.</b> 2, 1, 0. The plane is \((2\,1\,0)\).</li>
+<li><b>Find the spacing.</b> \(d = 0.3615/\sqrt{4+1+0} = 0.1617\) nm.</li>
+</ol>
+<p>Check in the flat triangle the plane makes with \(a_1\) and \(a_2\). Its short sides are 0.1808 and 0.3615 nm and its long side is 0.4042 nm. The height from the origin is \(0.1808\times0.3615/0.4042 = 0.1617\) nm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Where will a copper crystal slip?</span>
+<p>Layers slide most easily where atoms sit close together in the layer and the layers are far apart. Compare \((1\,1\,1)\) and \((1\,0\,0)\) in copper.</p>
+<ol>
+<li><b>Count atoms on (1 1 1).</b> The triangle in the cell has sides \(\sqrt2a\) and area \(\frac{\sqrt3}{2}a^2 = 0.1132\) nm². It holds \(3\times\frac16+3\times\frac12=2\) atoms, so 17.7 per nm².</li>
+<li><b>Count atoms on (1 0 0).</b> The square has area \(a^2 = 0.1307\) nm² and holds \(4\times\frac14+1=2\) atoms, so 15.3 per nm².</li>
+<li><b>Compare the layers.</b> \((1\,1\,1)\) layers are \(0.3615/\sqrt3 = 0.2087\) nm apart. For \((1\,0\,0)\) the face atoms make a layer half way, so layers of atoms are 0.1808 nm apart.</li>
+<li><b>Decide.</b> \((1\,1\,1)\) wins on both. Copper slips there.</li>
+</ol>
+<p>Check: the two facts must go together. Every nm³ of copper holds 84.7 atoms, and that is atoms per nm² divided by the layer spacing. \(17.7/0.2087 = 84.8\) and \(15.3/0.1808 = 84.6\). Fewer layers must be fuller ones. In BCC iron the fullest plane is \((1\,1\,0)\). Unit 2 uses both.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Indices are one over the cuts. Small indices mean planes far apart and full of atoms.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Reading the indices as the distances. \((2\,0\,0)\) does not cut the axis at 2. It cuts at ½, half way to \((1\,0\,0)\).</p>
+</div>
+<p>More on the notation, with negative indices and the brackets for whole families: <a href="https://en.wikipedia.org/wiki/Miller_index">Miller index</a> on Wikipedia.</p>
 </section>
 
 <section class="topic" id="s6">
-<h2><span class="n">5</span>X-ray diffraction</h2>
-<p>X-rays have wavelengths near the spacing of atoms, so a crystal's planes act as a grating. Waves from successive planes add only at certain angles.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Two planes \(d\) apart, with a beam meeting them at angle \(\theta\): the wave from the lower plane travels \(2d\sin\theta\) further. They add in phase when</p>
+<h2><span class="n">6</span>X-ray diffraction</h2>
+<p class="lead-in">A cell is a few tenths of a nanometre wide. No light microscope can see it. How is \(a\) known to four figures?</p>
+<p>X-rays have wavelengths near the spacing of atoms. Send a beam at a crystal. Each layer of atoms scatters a little of it. The wave from a lower layer has gone further, so it comes out behind. If it is behind by a whole number of wavelengths, all the layers add. If not, thousands of layers cover every phase and cancel. So the crystal reflects only at certain angles.</p>
+<figure class="fig"><!-- fig:bragg --><svg viewBox="0 0 360 186" role="img" aria-label="Two layers of atoms a distance d apart. The ray from the lower layer travels d sin θ further on the way in and again on the way out"><polyline points="16,92 344,92" fill="none" stroke="var(--text-muted)" stroke-width="1"/><circle cx="36" cy="92" r="4.5" fill="var(--blue)"/><circle cx="84" cy="92" r="4.5" fill="var(--blue)"/><circle cx="132" cy="92" r="4.5" fill="var(--blue)"/><circle cx="180" cy="92" r="4.5" fill="var(--blue)"/><circle cx="228" cy="92" r="4.5" fill="var(--blue)"/><circle cx="276" cy="92" r="4.5" fill="var(--blue)"/><circle cx="324" cy="92" r="4.5" fill="var(--blue)"/><polyline points="16,154 344,154" fill="none" stroke="var(--text-muted)" stroke-width="1"/><circle cx="36" cy="154" r="4.5" fill="var(--blue)"/><circle cx="84" cy="154" r="4.5" fill="var(--blue)"/><circle cx="132" cy="154" r="4.5" fill="var(--blue)"/><circle cx="180" cy="154" r="4.5" fill="var(--blue)"/><circle cx="228" cy="154" r="4.5" fill="var(--blue)"/><circle cx="276" cy="154" r="4.5" fill="var(--blue)"/><circle cx="324" cy="154" r="4.5" fill="var(--blue)"/><polyline points="47.6,21.6 180,92 312.4,21.6" fill="none" stroke="var(--text)" stroke-width="1.8"/><polyline points="22.8,70.4 180,154 337.2,70.4" fill="none" stroke="var(--text)" stroke-width="1.8"/><polyline points="154.3,140.3 180,154 205.7,140.3" fill="none" stroke="var(--red)" stroke-width="4"/><polyline points="180,92 154.3,140.3" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 3"/><polyline points="180,92 205.7,140.3" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 3"/><polyline points="180,92 180,154" fill="none" stroke="var(--yellow)" stroke-width="1.6"/><text x="185" y="112" fill="var(--yellow)" text-anchor="start">d</text><text x="146" y="173" fill="var(--red)" text-anchor="end">d sin θ</text><text x="214" y="173" fill="var(--red)" text-anchor="start">d sin θ</text><text x="118" y="83" fill="var(--text)" text-anchor="middle">θ</text><text x="34" y="26" fill="var(--text-muted)" text-anchor="middle">in</text><text x="326" y="26" fill="var(--text-muted)" text-anchor="middle">out</text></svg><!-- /fig --><figcaption>Two layers a distance d apart. The lower wave goes d sin θ further on the way in, and again on the way out.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · Bragg's law</span>
+<p>Drop lines from the top atom square to the two lower rays. Each cuts off a right triangle with long side \(d\) and an angle \(\theta\) at the top atom. So the extra path is \(d\sin\theta\) twice, and the layers add when</p>
 \[
-n\lambda = 2d\sin\theta, \qquad d_{hkl} = \frac{a}{\sqrt{h^2 + k^2 + l^2}}\ \text{(cubic)}.
+n\lambda = 2d\sin\theta.
 \]
-<p>The atoms of the cell also scatter, with phases \(2\pi(hx + ky + lz)\). Their sum, the structure factor, is zero for \(h + k + l\) odd in BCC and for mixed odd and even \(h, k, l\) in FCC.</p>
+<p>Being two wavelengths behind for planes \(d\) apart is the same as one behind for planes \(d/2\) apart. So take \(n=1\) and let \((2\,0\,0)\) stand for the second order of \((1\,0\,0)\). With \(d\) from section 5,</p>
+\[
+\sin^2\theta=\frac{\lambda^2}{4a^2}\,(h^2+k^2+l^2).
+\]
 </div>
-<div class="box ex"><span class="tag">Worked example · copper’s first peak</span>
-<p>Copper is FCC with \(a = 0.3615\) nm. (100) and (110) are mixed, so absent; the first peak is (111), with \(d = 0.3615/\sqrt3 = 0.2087\) nm. With \(\lambda = 0.15406\) nm, \(\sin\theta = 0.369\), so \(2\theta = 43.3^\circ\). Next comes (200) at \(50.4^\circ\).</p>
+<div class="box why"><span class="tag">Derivation · Why some peaks are missing</span>
+<p>Take BCC and its \((1\,0\,0)\) planes. The corner atoms lie on them. The atom in the middle lies half way between. When the planes are one wavelength behind each other, the middle atoms are half a wavelength behind. There are as many of them as corner atoms, so the two sets cancel. No peak.</p>
+<p>In general an atom at \((x,y,z)\) in the cell is behind by \(hx+ky+lz\) wavelengths. For the middle atom that is \((h+k+l)/2\). It is a whole number only when \(h+k+l\) is even. The same count for the face atoms of FCC needs \(h\), \(k\) and \(l\) to be all odd or all even.</p>
+</div>
+<p>So each structure has its own first peaks. The values of \(h^2+k^2+l^2\) are:</p>
+<ul>
+<li>simple cubic: 1, 2, 3, 4, 5, 6, 8, … from (1 0 0), (1 1 0), (1 1 1), …</li>
+<li>BCC: 2, 4, 6, 8, … from (1 1 0), (2 0 0), (2 1 1), …</li>
+<li>FCC: 3, 4, 8, 11, … from (1 1 1), (2 0 0), (2 2 0), …</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · Method · Copper’s first peak</span>
+<p>Copper is FCC with \(a = 0.3615\) nm. The X-rays have \(\lambda = 0.15406\) nm. Where is the first peak?</p>
+<ol>
+<li><b>Pick the planes.</b> (1 0 0) and (1 1 0) mix odd and even. The first allowed set is (1 1 1).</li>
+<li><b>Find the spacing.</b> \(d = 0.3615/\sqrt3 = 0.2087\) nm.</li>
+<li><b>Use Bragg's law.</b> \(\sin\theta = 0.15406/(2\times0.2087) = 0.369\), so \(\theta = 21.7^\circ\).</li>
+<li><b>Double it.</b> The detector turns through \(2\theta = 43.3^\circ\).</li>
+</ol>
+<p>Check the next one: (2 0 0) has \(d = 0.1808\) nm and falls at 50.4°. Closer planes give a larger angle, as they should.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Two grey powders</span>
+<p>Two jars have lost their labels. One holds iron, which is BCC. The other holds aluminum, which is FCC. The first jar's powder gives peaks at \(2\theta = 44.7^\circ\) and \(65.0^\circ\), with \(\lambda = 0.15406\) nm. Which is it?</p>
+<ol>
+<li><b>Halve the angles.</b> 22.35° and 32.5°.</li>
+<li><b>Take the ratio of \(\sin^2\theta\).</b> \(0.2887/0.1446 = 2.00\).</li>
+<li><b>Match it.</b> BCC gives \(4/2 = 2\). FCC gives \(4/3 = 1.33\). So it is BCC: the iron.</li>
+<li><b>Find the cell.</b> The first peak is (1 1 0), so \(a = \sqrt2\times0.15406/(2\sin22.35^\circ) = 0.2865\) nm.</li>
+</ol>
+<p>Check: iron's cell edge is 0.2866 nm. The ratio needed neither \(\lambda\) nor \(a\), so it names the structure first. One peak alone would not do. Aluminum has a peak at 44.7° too: its second.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Where the peaks are tells the spacing. Which peaks are missing tells the structure.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Treating a crystal as a mirror that reflects at every angle, or expecting a peak from every set of planes. In BCC iron there is no (100) peak: the atom at the cell's centre sits on a plane halfway between, and scatters exactly out of step.</p>
+<p>Putting \(2\theta\) into Bragg's law. The detector's angle is measured from the straight-through beam, so it is twice the angle at the planes. Another slip is to take the first peak as (1 0 0). In BCC and FCC there is none.</p>
 </div>
+<p>The same law from another drawing: <a href="https://en.wikipedia.org/wiki/Bragg%27s_law">Bragg's law</a> on Wikipedia.</p>
 </section>
 
 <section class="topic" id="s5">
-<h2><span class="n">6</span>Formula sheet</h2>
+<h2><span class="n">7</span>Formula sheet</h2>
+<p>One bond, with \(ke^2 = 14.40\) eV·Å, 1 eV/Å = 1.602 nN and 1 eV/Å² = 16.02 N/m:</p>
 \[
 U(r) = -\frac{A}{r^n} + \frac{B}{r^m}, \qquad A = \frac{m}{m-n}E_0r_0^{\,n}, \qquad B = \frac{n}{m-n}E_0r_0^{\,m},
 \]
 \[
-F = -\frac{dU}{dr}, \qquad k = \frac{n\,m\,E_0}{r_0^2}, \qquad E_0^\text{ion pair} = \frac{ke^2}{r_0}\left(1 - \frac1m\right), \qquad ke^2 = 14.40\ \text{eV·Å}.
+F = -\frac{dU}{dr}, \qquad r_\text{max}=r_0\left(\frac{m+1}{n+1}\right)^{1/(m-n)}, \qquad k = \frac{n\,m\,E_0}{r_0^2}, \qquad E\approx\frac{k}{r_0},
 \]
 \[
-a_\text{SC} = 2R, \quad a_\text{BCC} = \frac{4R}{\sqrt3}, \quad a_\text{FCC} = 2\sqrt2\,R, \qquad \text{APF} = \frac{N\tfrac43\pi R^3}{a^3}, \qquad \rho = \frac{NA}{a^3N_A}.
+E_0^\text{ion pair} = \frac{ke^2}{r_0}\left(1 - \frac1m\right).
 \]
-\[ n\lambda = 2d\sin\theta, \qquad d_{hkl} = \frac{a}{\sqrt{h^2+k^2+l^2}}, \qquad \text{BCC: } h+k+l \text{ even}, \quad \text{FCC: } h,k,l \text{ unmixed}. \]
+<p>One cell, with 1, 2 and 4 atoms in SC, BCC and FCC, filled 52%, 68% and 74%:</p>
+\[
+a_\text{SC} = 2R, \quad a_\text{BCC} = \frac{4R}{\sqrt3}, \quad a_\text{FCC} = 2\sqrt2\,R, \qquad \text{APF} = \frac{N\tfrac43\pi R^3}{a^3}, \qquad \rho = \frac{NM}{a^3N_A}.
+\]
+<p>Planes and X-rays in a cube:</p>
+\[ (h\,k\,l)=\left(\tfrac1x\,\tfrac1y\,\tfrac1z\right), \qquad d = \frac{a}{\sqrt{h^2+k^2+l^2}}, \qquad n\lambda = 2d\sin\theta. \]
+<p>A peak needs \(h+k+l\) even in BCC, and \(h, k, l\) all odd or all even in FCC.</p>
 </section>
 
 </main>
-<footer>Our own notes, written for Flux. Read alongside OpenStax Chemistry 2e, §7.5, and MIT 3.091's recitations on bonding. 1 eV/Å² = 16.02 N/m; 1 eV/Å = 1.602 nN.</footer>
+<footer>Our own notes, written for Flux. Read alongside OpenStax Chemistry 2e, §7.5, and MIT 3.091's recitations on bonding. Bond curves are models with two powers of the distance. Atoms are treated as hard balls. Moduli and melting points are rounded.</footer>
 </body>
 </html>

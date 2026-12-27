@@ -93,3 +93,22 @@ export function bond({ E0, r0, n, m, r }) {
     gap,
   };
 }
+
+/**
+ * Where the pull is largest, and how large. dF/dr = 0 gives r/r₀ = ((m + 1)/(n + 1))^(1/(m − n)).
+ * Past it the force fades as the atoms part, so a load above F there breaks the bond.
+ */
+export function strongest(well) {
+  const { r0, n, m, F } = well;
+  const r = r0 * ((m + 1) / (n + 1)) ** (1 / (m - n));
+  return { r, F: -F(r) };
+}
+/** The same by walking out from the bottom in ever smaller steps, with no formula. */
+export function strongestNumeric({ F, r0 }) {
+  let r = r0;
+  for (let h = 0.1 * r0; h > 1e-10 * r0; h /= 10) {
+    while (-F(r + h) > -F(r)) r += h;
+    r = Math.max(r0, r - h);
+  }
+  return { r, F: -F(r) };
+}

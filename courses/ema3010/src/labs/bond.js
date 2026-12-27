@@ -1,174 +1,203 @@
-import { fig, sci } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, arrow, axes, begin, dot, label, line, plotIn, sceneIn, seg, split } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
-import { bond, ionicDepth } from '@flux/subjects/matsci/bonding.js';
-
 /**
- * Bond: two atoms on their energy curve. The well's depth E₀ is the energy to pull them apart; its
- * curvature at the bottom is the bond's spring constant. Drag the atoms apart or together and read
- * the force, the slope of the curve.
+ * Bond: two atoms under their own energy curve. The left atom sits at zero on the curve's axis, so the atom the
+ * learner drags is always right below its point on the curve.
  *
- * Shows that stiffness follows curvature, not depth: k = nmE₀/r₀², so the shape of the well (n, m)
- * matters as much as its depth. Two model wells with the same bond length make the point: the
- * shallower one is twice as stiff. The closed forms are checked by a second route with none of
- * them in it (packages/subjects/src/matsci/bonding.js): bisection on the force for r₀, the force
- * integrated out to infinity for E₀, and a central difference of the force for k.
+ * Shows three things in one curve: its depth is the energy to part the atoms, its slope is the force on them, and
+ * its curvature at the bottom is the stiffness, k = nmE₀/r₀². Two model wells of the same bond length make the
+ * last point: the shallow one is twice as stiff. The closed forms are checked with none of them: bisection on the
+ * force for r₀, the force integrated out to infinity for E₀, a central difference for k, and a walk along the
+ * curve for the largest pull (packages/subjects/src/matsci/bonding.js).
  */
-const SHAPES = {
-  ionic: { n: 1, m: 9, name: 'n = 1, m = 9: an ion pair' },
-  lj: { n: 6, m: 12, name: 'n = 6, m = 12: van der Waals' },
-  wide: { n: 1, m: 3, name: 'n = 1, m = 3: a wide model well' },
-  narrow: { n: 2, m: 6, name: 'n = 2, m = 6: a narrow model well' },
-};
+import { bond, ionicDepth, mie, strongest, strongestNumeric } from '@flux/subjects/matsci/bonding.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, mover, term, total } from '../scene/lab.js';
+import { fig } from '../ui/format.js';
 
-/** The Na⁺Cl⁻ depth from Coulomb's law, (ke²/r₀)(1 − 1/9), to the slider's 0.001 eV. */
+const { abs, max, min, round, sign, sqrt } = Math;
+/** The wells, by the exponents of their attraction and repulsion. */
+export const SHAPES = { ionic: { n: 1, m: 9 }, lj: { n: 6, m: 12 }, wide: { n: 1, m: 3 }, narrow: { n: 2, m: 6 } };
+/** The Na⁺Cl⁻ depth from Coulomb's law, (ke²/r₀)(1 − 1/9), to 0.001 eV. */
 const NACL = Number(ionicDepth(2.36, 9).toFixed(3));
+const LO = 0.82;
+const HI = 2.95;
 
-const SCENARIOS = [
-  { id: 'nacl', name: 'An Na⁺Cl⁻ ion pair', shape: 'ionic', r0: 2.36, E0: NACL, x: 1.4 },
-  { id: 'argon', name: 'Two argon atoms', shape: 'lj', r0: 3.82, E0: 0.0104, x: 1.15 },
-  { id: 'deep', name: 'A deep, wide well', shape: 'wide', r0: 2.5, E0: 4, x: 1 },
-  { id: 'shallow', name: 'A shallow, narrow well: stiffer', shape: 'narrow', r0: 2.5, E0: 2, x: 1 },
-  { id: 'squeeze', name: 'Squeezed: the atoms push apart', shape: 'ionic', r0: 2.36, E0: NACL, x: 0.85 },
+const scenarios = [
+  { id: 'nacl', short: 'Ion pair', name: 'An Na⁺Cl⁻ ion pair', shape: 'ionic', r0: 2.36, E0: NACL, x: 1.4, end: 2.3, read: false, given: '' },
+  { id: 'squeeze', short: 'Squeezed', name: 'The ion pair, squeezed', shape: 'ionic', r0: 2.36, E0: NACL, x: 0.85, end: 1, read: false, given: '' },
+  { id: 'deep', short: 'Deep and wide', name: 'A deep, wide well', shape: 'wide', r0: 2.5, E0: 4, x: 1.2, end: 2.3, read: false, given: '' },
+  { id: 'shallow', short: 'Shallow, narrow', name: 'A shallow, narrow well', shape: 'narrow', r0: 2.5, E0: 2, x: 1.2, end: 2.3, read: false, given: '' },
+  { id: 'argon', short: 'Argon', name: 'Two argon atoms', shape: 'lj', r0: 3.82, E0: 0.0104, x: 1.15, end: 2.3, read: false, given: '' },
 ];
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, shape: sc.shape, r0: sc.r0, E0: sc.E0, x: sc.x });
+const Y = -1.62; // the atoms' height in the picture
+const model = (s) => s.shape === 'wide' || s.shape === 'narrow';
+/** The deepest well the picture must hold. The two model wells share one scale, so they can be compared. */
+const deepest = (s) => (model(s) ? max(4, s.E0) : s.E0);
+
+function atom(stage, color) {
+  const o = stage.add(new THREE.Group());
+  const core = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), new THREE.MeshStandardMaterial({ color, roughness: 0.55 }));
+  const cloud = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.2, depthWrite: false }));
+  core.scale.setScalar(0.42);
+  cloud.position.z = -0.6;
+  o.add(core, cloud);
+  return o;
 }
 
-const X_LO = 0.8;
-const X_HI = 3;
+function build(ctx) {
+  const stage = createStage(ctx);
+  const map = createWindow(stage, { x: { name: 'distance between the atoms', unit: 'Å', at: [-2.6, 3.15], n: 6 }, y: { name: 'energy', unit: 'eV', at: [0.42, 3.12], n: 6 } });
+  const line = (o) => createLines(stage, { most: 420, ...o });
+  const tag = (text, more) => stage.tag(text, { cls: 'part', ...more });
+  const right = atom(stage, M.yellow);
+  const dot = stage.bead(0.13, M.yellow);
+  return {
+    stage, map, right, dot, left: atom(stage, M.blue), hold: grip(right, 1), pick: grip(dot, 0.4),
+    zero: line({ color: M.white, width: 1.2, opacity: 0.35 }),
+    curve: line({ color: M.white, width: 4, opacity: 1, answer: true }), given: line({ color: M.white, width: 4, opacity: 1 }),
+    other: line({ color: M.grey, width: 2, opacity: 0.8, answer: true }), spring: line({ color: M.green, width: 2, opacity: 0.9, answer: true }),
+    slope: line({ color: M.red, width: 3.4, opacity: 1, answer: true }), depth: line({ color: M.blue, width: 2.6, opacity: 1, answer: true }),
+    drop: line({ color: M.yellow, width: 1.4, opacity: 0.5 }),
+    push: [stage.force(M.red, CSS.red, 9), stage.force(M.red, CSS.red, 2)],
+    tags: {
+      r: tag('', { cls: 'part live', rank: 9, given: true, color: CSS.yellow }), E0: tag('', { rank: 8, answer: true, color: CSS.blue }),
+      k: tag('', { rank: 5, answer: true, color: CSS.green }), other: tag('', { rank: 4, answer: true }), hint: stage.tag('', { cls: 'hint', rank: 3 }),
+    },
+    offered: true,
+  };
+}
 
-const eV = (v) => `${fig(v)} eV`;
+/** A list of points on a curve, kept inside the window. */
+function trace(map, f, top, n = 200, lo = LO - 0.12, hi = 3) {
+  const [a, b] = map.goal.x;
+  const r0 = b / 3;
+  const out = [];
+  for (let i = 0; i <= n; i++) {
+    const r = r0 * (lo + ((hi - lo) * i) / n);
+    const U = f(r);
+    if (r >= a && U <= top) out.push([map.X(r), map.Y(U), 0.08]);
+  }
+  return out;
+}
 
-export default defineLab({
-  id: 'bond',
-  exam: 'u1',
-  title: 'Bond',
-  hint: 'Pull the atoms apart, then push them past the bottom of the well. Then change the shape of the well at one bond length.',
-  gapLimit: 1e-5,
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('nacl', s);
-    return s;
+export default defineScene({
+  id: 'bond', exam: 'u1', title: 'Bond', hint: 'Drag the yellow atom away, then push it in. Watch the slope of the curve and the arrow on the atom together.', gapLimit: 1e-4, scenarios,
+  scene: {
+    views: { bond: { label: 'Bond', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 3.62, h: 3.72 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'x' }, { grip: h.pick, axis: 'x' }],
+      down(s, h) {
+        h.offered = false;
+        Object.assign(s.run, { playing: false, stopAt: null, touched: true });
+      },
+      move(s, h, at) {
+        const x = h.map.inv('x', at) / s.r0;
+        // The atom settles at the bottom when it is let go near it.
+        s.x = abs(x - 1) < 0.012 ? 1 : round(100 * min(HI, max(LO, x))) / 100;
+      },
+    },
   },
-  applyScenario: apply,
-  sweep: () => ({ key: 'x', lo: X_LO, hi: X_HI }),
-  controls() {
-    return `
-      <label class="field"><span>Shape of the well</span><select id="bd-shape">${Object.entries(SHAPES)
-        .map(([id, s]) => `<option value="${id}">${s.name}</option>`)
-        .join('')}</select></label>
-      ${slider('bd-E0', 'Well depth E₀ (eV)', 4, 0.01, 10, 0.001)}
-      ${slider('bd-r0', 'Bond length r₀ (Å)', 2.5, 1, 5, 0.01)}
-      ${slider('bd-x', 'Separation r, as a multiple of r₀', 1, X_LO, X_HI, 0.01)}
-      <p class="tiny">U(r) = −A/rⁿ + B/rᵐ, with A and B set so the well bottoms out at r₀ with depth E₀. 1 eV/Å² is 16.0 N/m.</p>`;
+  sliders: [
+    ['r', 'Distance between the atoms (Å)', (s) => [round(100 * LO * s.r0) / 100, round(100 * HI * s.r0) / 100, 0.01], CSS.yellow],
+    ['E0', 'Depth of the well (eV)', [0.01, 10, 0.001], CSS.blue],
+    ['r0', 'Bond length (Å)', [1, 5, 0.01]],
+  ],
+  // Reading the curve is the problem, so the lab does not print what it shows.
+  hidden: (s, key) => s.read && key !== 'r',
+  get: (s, key) => (key === 'r' ? Number((s.x * s.r0).toPrecision(4)) : s[key]),
+  set(s, key, v) {
+    if (key === 'r') s.x = v / s.r0;
+    else s[key] = v;
+    if (key === 'r') s.run.playing = false;
   },
-  bind(api) {
-    document.getElementById('bd-shape')?.addEventListener('change', (e) => {
-      api.slice().shape = e.target.value;
-      api.bump();
+  note: 'The energy is −A/rⁿ + B/rᵐ, a model with two powers of the distance. The atoms are drawings: their clouds touch at the bond length.',
+  // Play carries the atom outward, over the bottom of the well and up the far side. A squeezed pair is pushed out to rest.
+  ...mover('x', { from: LO, to: (s) => s.end, watch: 9 }),
+  sweep: () => ({ key: 'x', lo: LO, hi: HI }),
+  compute(s) {
+    const { n, m } = SHAPES[s.shape];
+    const b = bond({ E0: s.E0, r0: s.r0, n, m, r: s.x * s.r0 });
+    const top = strongest(b);
+    return { n, m, A: b.A, B: b.B, r: b.r, Ur: b.Ur, Fr: b.Fr, k: b.k, kN: b.kN, E0: b.E0, r0: b.r0, numeric: b.numeric, gap: b.gap, U: b.U, F: b.F, most: top.F, rMost: top.r, zone: abs(s.x - 1) < 0.004 ? 'rest' : s.x < 1 ? 'push' : 'pull' };
+  },
+  verify(s, c) {
+    const two = strongestNumeric(c);
+    return max(c.gap, abs(two.F - c.most) / c.most, abs(two.r - c.rMost) / c.rMost);
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, map, tags } = h;
+    const D = deepest(s);
+    const top = 0.75 * D;
+    // A jump to a well of another size is taken at once. Small changes glide.
+    const jump = !h.D || max(D / h.D, h.D / D) > 3;
+    h.D = D;
+    map.fit({ x: [0, 3 * s.r0], y: [-1.45 * D, top] }, jump);
+    const small = D < 0.1;
+    if (h.small !== small) { h.small = small; map.label({ y: { unit: small ? 'meV' : 'eV', times: small ? 1000 : 1 } }); }
+    map.face(ctx);
+    const X = map.X(c.r);
+    const size = 0.5 * (map.X(s.r0) - map.X(0));
+    h.left.position.set(map.X(0), Y, 0);
+    h.right.position.set(X, Y, 0);
+    h.left.scale.setScalar(size);
+    h.right.scale.setScalar(size);
+    h.hold.visible = h.pick.visible = !ctx.blind;
+    h.zero.draw([[map.X(0), map.Y(0), 0.03], [map.X(3 * s.r0), map.Y(0), 0.03]]);
+    const path = trace(map, c.U, top);
+    h.curve.draw(path);
+    h.given.draw(...(s.read && ctx.blind ? [path] : []));
+    // The other model well, for comparison at the same scale.
+    const pair = model(s) && s.r0 === 2.5;
+    const o = pair && (s.shape === 'wide' ? mie({ E0: 2, r0: 2.5, ...SHAPES.narrow }) : mie({ E0: 4, r0: 2.5, ...SHAPES.wide }));
+    h.other.draw(...(pair ? [trace(map, o.U, top)] : []));
+    // The matching spring: a parabola with the curvature of the well's bottom, broken into dashes.
+    const wide = min(0.6, sqrt((2.7 * c.E0) / c.k) / s.r0);
+    const u = (i) => { const r = s.r0 * (1 - wide + (2 * wide * i) / 48); return [map.X(r), map.Y(-c.E0 + 0.5 * c.k * (r - s.r0) ** 2), 0.05]; };
+    h.spring.draw(...Array.from({ length: 24 }, (_, i) => [u(2 * i), u(2 * i + 1)]));
+    h.depth.draw([[map.X(s.r0), map.Y(0), 0.1], [map.X(s.r0), map.Y(-c.E0), 0.1]]);
+    // The force is minus this line's slope.
+    const at = min(map.Y(c.Ur), map.at.y[1]);
+    h.dot.position.set(X, at, 0.3);
+    const rise = (-c.Fr * (map.Y(1) - map.Y(0))) / (map.X(1) - map.X(0));
+    const run = 0.75 / Math.hypot(1, rise);
+    h.slope.draw([[X - run, at - run * rise, 0.2], [X + run, at + run * rise, 0.2]]);
+    h.drop.draw([[X, map.at.y[0], 0.02], [X, Y + size, 0.02]]);
+
+    const len = abs(c.Fr) < 1e-3 * c.most ? 0 : min(1.25, 0.3 + 0.75 * sqrt(abs(c.Fr) / c.most));
+    const low = Y - size - 0.28;
+    const text = `${fig(abs(c.Fr))} eV/Å`;
+    const way = sign(c.Fr);
+    // Both arrows are the same length: each atom feels the same force, the opposite way.
+    [[h.push[0], X, way], [h.push[1], map.X(0), -way]].forEach(([a, x, d], i) => {
+      a.set(new THREE.Vector3(d < 0 ? x : x, low, 0.3), new THREE.Vector3(d || 1, 0, 0), len, i ? '' : text);
+      if (!i) a.label.position.set(min(2.5, X + (len * d) / 2), low - 0.3, 0.3);
     });
-    bindSlider('bd-E0', (s, v) => { s.E0 = v; }, api);
-    bindSlider('bd-r0', (s, v) => { s.r0 = v; }, api);
-    bindSlider('bd-x', (s, v) => { s.x = v; }, api);
-  },
-  syncControls(state) {
-    const sel = document.getElementById('bd-shape');
-    if (sel) sel.value = state.shape;
-    for (const [id, v] of [['bd-E0', state.E0], ['bd-r0', state.r0], ['bd-x', state.x]]) {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(v);
-    }
-  },
-  compute(state) {
-    const { n, m } = SHAPES[state.shape] || SHAPES.ionic;
-    const b = bond({ E0: state.E0, r0: state.r0, n, m, r: state.x * state.r0 });
-    const zone = Math.abs(state.x - 1) < 0.005 ? 'rest' : state.x < 1 ? 'push' : 'pull';
-    return { n, m, A: b.A, B: b.B, r: b.r, Ur: b.Ur, Fr: b.Fr, k: b.k, kN: b.kN, E0: b.E0, r0: b.r0, numeric: b.numeric, gap: b.gap, zone, curve: b.U };
-  },
-  draw(canvas, state, c, view) {
-    const B = begin(canvas, view);
-    const [top, bottom] = split(B.free, 0.68);
-    const yHi = 1.1 * c.E0;
-    const P = plotIn(B, top, { lo: X_LO * c.r0, hi: X_HI * c.r0 }, { lo: -1.25 * c.E0, hi: yHi });
-    axes(P, { xLabel: 'r (Å)', yLabel: 'U (eV)' });
-    seg(P, [X_LO * c.r0, 0], [X_HI * c.r0, 0], { color: alpha(C.text, 0.35), width: 1, dash: [4, 4] });
-    // The curve, from where it comes down into the plot.
-    const pts = [];
-    const para = [];
-    for (let i = 0; i <= 400; i++) {
-      const r = c.r0 * (X_LO + ((X_HI - X_LO) * i) / 400);
-      const U = c.curve(r);
-      if (U <= yHi) pts.push([r, U]);
-      const Up = -c.E0 + 0.5 * c.k * (r - c.r0) ** 2;
-      if (Up <= 0.6 * c.E0) para.push([r, Up]);
-    }
-    line(P, para, { color: alpha(C.gold, 0.85), width: 1.5, dash: [5, 4] });
-    line(P, pts, { color: C.teal, width: 2.5 });
-    // The depth, marked at the bottom of the well.
-    seg(P, [c.r0, 0], [c.r0, -c.E0], { color: C.yellow, width: 1.5, dash: [3, 3] });
-    label(P, `E₀ = ${eV(c.E0)}`, [c.r0, -c.E0 / 2], { color: C.yellow, dx: 8, align: 'left' });
-    label(P, 'dashed: a matching spring', [c.r0 * 1.62, 0.55 * c.E0], { color: C.gold, align: 'left' });
-    dot(P, c.r, Math.min(c.Ur, yHi), { color: C.yellow, r: 6 });
+    h.push[0].label.element.className = 'tag part live';
+    stage.show(h.push[1].label, false);
 
-    // The two atoms, to scale with the bond length, and the force on each.
-    const S = sceneIn(B, bottom, { x0: -0.2 * c.r0, x1: (X_HI + 0.2) * c.r0, y0: -0.5 * c.r0, y1: 0.5 * c.r0 }, 14);
-    const rad = Math.max(6, Math.min(26, 0.3 * c.r0 * S.k));
-    dot(S, 0, 0, { color: C.blue, r: rad });
-    dot(S, c.r, 0, { color: C.red, r: rad });
-    seg(S, [0, 0], [c.r, 0], { color: alpha(C.text, 0.3), width: 1, dash: [3, 3] });
-    const Fmax = Math.max(1e-12, Math.abs(c.curve(c.r0 * 0.9) - c.curve(c.r0 * 0.88)) / (0.02 * c.r0));
-    let len = Math.abs(c.Fr) < 1e-9 * Fmax ? 0 : 14 + 46 * Math.min(1, Math.sqrt(Math.abs(c.Fr) / Fmax));
-    // Pulled together, each arrow points at the other atom: keep the two from crossing.
-    if (c.Fr < 0) len = Math.min(len, Math.max(0, 0.45 * c.r * S.k - 2));
-    if (len > 0) {
-      const apart = c.Fr > 0;
-      arrow(S, [c.r, 0], apart ? 0 : Math.PI, len, { color: C.pink, tail: false, answer: true });
-      arrow(S, [0, 0], apart ? Math.PI : 0, len, { color: C.pink, tail: false, answer: true });
-    }
-    const motion = { rest: 'at rest: no force', push: 'pushed apart', pull: 'pulled together' }[c.zone];
-    label(S, B.blind ? `r = ${fig(c.r)} Å` : `r = ${fig(c.r)} Å · ${motion}`, [c.r / 2, 0.42 * c.r0], { color: C.muted });
+    const put = (t, words, x, y, on = true) => { stage.say(t, words); t.position.set(x, y, 0.4); stage.show(t, on); };
+    put(tags.r, `${fig(c.r)} Å`, (map.X(0) + X) / 2, Y - 0.68 * size);
+    put(tags.E0, small ? `${fig(1000 * c.E0)} meV deep` : `${fig(c.E0)} eV deep`, map.X(s.r0) + 0.1, map.Y(-c.E0) - 0.24);
+    put(tags.k, 'a spring', map.X(s.r0 * (1 + wide)) + 0.6, map.Y(-c.E0 + 0.5 * c.k * (wide * s.r0) ** 2), !pair);
+    put(tags.other, s.shape === 'wide' ? 'the shallow, narrow well' : 'the deep, wide well', 1.75, s.shape === 'wide' ? map.Y(0) + 0.24 : map.Y(-3.3), !!pair && s.E0 !== o.E0);
+    put(tags.hint, 'Drag the yellow atom', min(1.6, X + 0.2), low - 0.3, h.offered && !ctx.blind);
+    return [];
   },
-  law: () => [String.raw`U(r) = -\frac{A}{r^n} + \frac{B}{r^m},\qquad F = -\frac{dU}{dr}`, String.raw`k = U''(r_0) = \frac{n\,m\,E_0}{r_0^2}`],
-  liveRows(state, c) {
-    return [
-      kv('U at r', eV(c.Ur)),
-      kv('Force on each atom', `${fig(Math.abs(c.Fr))} eV/Å, ${c.zone === 'rest' ? 'none' : c.zone === 'push' ? 'apart' : 'together'}`),
-      kv('Stiffness k = nmE₀/r₀²', `${fig(c.k)} eV/Å² = ${fig(c.kN)} N/m`),
-      kv('Second route: r₀ by bisection', `${fig(c.numeric.r0)} Å`),
-      kv('Second route: E₀ = ∫ F dr out to ∞', eV(c.numeric.depth)),
-      kv('Second route: k by finite difference', `${fig(c.numeric.k)} eV/Å²`),
-      kv('Largest difference', sci(c.gap, 1)),
-    ].join('');
+  law: () => [String.raw`U=-\frac{A}{r^n}+\frac{B}{r^m},\quad \textcolor{#fc6255}{F}=-\frac{dU}{dr}`, String.raw`\textcolor{#83c167}{k}=U''(r_0)=\frac{n\,m\,\textcolor{#58c4dd}{E_0}}{r_0^2}`],
+  liveRows(s, c) {
+    return total('energy here', `${fig(c.Ur)} eV`)
+      + term('force on each atom', c.zone === 'rest' ? 'none' : `${fig(abs(c.Fr))} eV/Å ${c.Fr > 0 ? 'apart' : 'together'}`, CSS.red)
+      + term('largest pull', `${fig(c.most)} eV/Å at ${fig(c.rMost)} Å`)
+      + term('depth', `${fig(c.E0)} eV`, CSS.blue) + term(`stiffness, n = ${c.n}, m = ${c.m}`, `${fig(c.k)} eV/Å², ${fig(c.kN)} N/m`, CSS.green);
   },
-  readout(state, c) {
-    return cells([
-      ['depth E₀', eV(c.E0)],
-      ['bond length', `${fig(c.r0)} Å`],
-      ['stiffness k', `${fig(c.kN)} N/m`],
-      ['force at r', `${fig(Math.abs(c.Fr))} eV/Å`],
-    ]);
+  coach(s, c) {
+    if (c.zone === 'rest') return { title: 'At the bottom, no force', body: `The curve is level here, so the pull and the push balance. Parting the atoms from here costs ${fig(c.E0)} eV. For a small stretch the bond acts as a spring of ${fig(c.kN)} N/m.` };
+    if (c.zone === 'push') return { title: 'Too close: they push apart', body: `The clouds overlap and the curve is steep, so a small squeeze takes a large force: ${fig(abs(c.Fr))} eV/Å here. That is why solids barely compress.` };
+    if (c.r < c.rMost) return { title: 'Stretched: they pull back', body: `The curve climbs, so the force points inward. It still grows with distance, up to ${fig(c.most)} eV/Å at ${fig(c.rMost)} Å.` };
+    return { title: 'Past the largest pull', body: `The curve is getting flatter, so the pull fades as the atoms part. A steady load of more than ${fig(c.most)} eV/Å would have torn them apart. In a crystal each atom has many neighbours, so its numbers come from a sum over all of them.` };
   },
-  coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> One pair of atoms. In a crystal each atom has many neighbours, and an ion feels every other ion's charge, so the lattice energy and the solid's stiffness come from a sum over all of them. The power-law repulsion is a fit, not a law.`;
-    let title = 'The bottom of the well is the bond';
-    let body = `At r₀ the attraction and the repulsion balance, so the force is zero and the atoms rest there. Pulling them apart costs E₀ = ${eV(c.E0)}. Near the bottom the curve is a parabola: the bond is a spring with k = ${fig(c.kN)} N/m.`;
-    if (state.scenarioId === 'shallow' || state.scenarioId === 'deep') {
-      title = 'Stiffness follows the curvature, not the depth';
-      body = `Both wells bottom out at 2.5 Å. The deep one is 4 eV but wide, n = 1 and m = 3, so k = 1·3·4/2.5² = 1.92 eV/Å². The shallow one is 2 eV but narrow, n = 2 and m = 6, so k = 2·6·2/2.5² = 3.84 eV/Å². Half the depth, twice the stiffness. Depth sets how hot the solid melts; curvature sets how much it stretches.`;
-    } else if (c.zone === 'push') {
-      title = 'Squeezed together, the atoms push apart';
-      body = `Inside r₀ the repulsion, which grows as 1/rᵐ, wins. The curve climbs steeply, so a small squeeze takes a large force: ${fig(Math.abs(c.Fr))} eV/Å here. That steep wall is why solids barely compress.`;
-    } else if (c.zone === 'pull') {
-      title = 'Pulled apart, the atoms pull back';
-      body = `Outside r₀ the curve slopes up toward zero, so the force is attractive: ${fig(Math.abs(c.Fr))} eV/Å here. Keep pulling and the force peaks, then fades: past the steepest point of the curve the bond lets go. ${state.shape === 'lj' ? 'The argon well is about 0.01 eV deep, below the thermal energy at room temperature, which is why argon is a gas.' : ''}`;
-    }
-    return { title, body: `${body} ${leavesOut}` };
-  },
-  app: false,
 });
