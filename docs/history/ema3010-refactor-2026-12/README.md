@@ -59,3 +59,13 @@ Unit 6 now: polymers, composites and corrosion. Its id did not change.
 | `unit-6/couple.js` | Two current lines that cross. Now steel is eaten away beside copper, and you drag the joint. The crossing lines are a figure in the notes |
 | `unit-6/u5-polymers-glasses-corrosion.html`, `unit-6/u5-setups.js` | The notes for the old labs, and their lab setups |
 | `unit-6/u5-problems.js`, `unit-6/u5-coaching.js` | The six problems and their named mistakes. All six are still in the course, with the same ids |
+
+## Shared parts
+
+Nothing in the course used these once every lab was a scene.
+
+| File | What it was |
+|---|---|
+| `shared/views.js`, `shared/pointer.js` | Empty stand-ins for charge views and dragging, copied from the physics shell |
+| `shared/draw.js` | Line and arrow helpers for three.js. The labs draw with `packages/shells/scene/` |
+| `shared/textbook.js` | The one textbook citation. No page imported it. The notes for unit 1 name the section themselves |

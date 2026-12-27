@@ -14,3 +14,8 @@
 - Problem text carries the unit of each number it prints. `problems-check` looks for it.
 - The notes' figures come from `npm run figures`, which draws them from the models. Do not edit the SVG by hand.
 - ke² = 14.40 eV·Å.
+- A displayed equation fits a phone 390 px wide. Break a longer one with `gathered` or `aligned`. `layout` checks it.
+- With a problem open or "Work it first" on, a lab hides its answers. Mark what the student is told with `given: true`.
+- A problem that works backwards opens no lab.
+- Unit ids do not follow the order: strength is `u6` and shown as Unit 3. Text uses the number shown.
+- An old lab's link opens the lab that took it in: `RETIRED` in `src/engine/router.js`.

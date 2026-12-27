@@ -1,8 +1,7 @@
 # EMA 3010 Materials Science
 
-The materials course's app, on the engineering shell. It was copied from EGN 3203's wiring to give
-the map's materials science lane its labs. It is built into the site and listed under Mechanics in
-the hub, before Mechanics of Materials.
+The materials course's app, on the engineering shell. The hub lists it under Mechanics, before
+Mechanics of Materials. It has six units, 18 labs, notes with worked examples, and 178 problems.
 
 Unit 1 is bonding and structure: two atoms under their own energy curve (`bond`), a solid cell you can turn and cut
 with planes (`crystal`), and a beam turning on layers of atoms (`xrd`).
@@ -23,9 +22,32 @@ Unit 6 is polymers, composites and corrosion: chains that slide when warm, and a
 of fibres you can turn (`composite`), and steel joined to copper under water (`couple`). It ends with choosing a material,
 which has no lab. The old window lab, `pane`, is part of `chains`, and a link to it opens that lab.
 
-All six units are rebuilt to the design in `docs/superpowers/specs/2026-12-27-ema3010-refactor-design.md`.
+All six units were rebuilt in December 2026 to the design in
+`docs/superpowers/specs/2026-12-27-ema3010-refactor-design.md`. What they replaced is in
+`docs/history/ema3010-refactor-2026-12/`.
 
-The math is in `packages/subjects/src/matsci/`. Each lab checks its closed form against a
-second method on every scenario and slider stop (`npm test -w @flux/ema3010`).
+## Where things are
 
-Run the dev server with `npm run dev -w @flux/ema3010` (port 5188).
+| Path | What it holds |
+|---|---|
+| `packages/subjects/src/matsci/` | The formulas, each with its second method |
+| `src/labs/` | One file for each lab. `predictions.js` holds the questions asked before a lab |
+| `src/scene/` | What the scene labs share: the lab contract, the crystal cell and the drawn section |
+| `src/notes/content/` | The notes, one page for each unit. `setups/` holds the lab setups they link to |
+| `src/problems/bank/`, `src/problems/coaching/` | The problems and their named mistakes |
+| `src/data/catalog.js` | The units, their order and their labs |
+
+`define.js`, `define2d.js`, `diagram.js` and `widgets.js` in `src/labs/` are what `npm run new-lab` builds on.
+No lab uses them now.
+
+## Checks
+
+| Command | What it does |
+|---|---|
+| `npm test -w @flux/ema3010` | Checks each lab against a second method on every scenario and slider stop, then the problems, notes, figures, links and hidden answers |
+| `npm run scenes -w @flux/ema3010` | Opens the labs in a browser, and looks for answers shown too early and labels that overlap |
+| `npm run layout -w @flux/ema3010` | Looks at every lab and scenario at two sizes, and for formulas in the notes wider than a phone |
+| `npm run figures -w @flux/ema3010` | Draws the notes' figures from the models |
+
+The two browser checks need the dev server: `npm run dev -w @flux/ema3010` (port 5188). Set `LAYOUT_URL` to its
+address for `layout`.
