@@ -113,7 +113,7 @@ export default defineLab({
     // The depth, marked at the bottom of the well.
     seg(P, [c.r0, 0], [c.r0, -c.E0], { color: C.yellow, width: 1.5, dash: [3, 3] });
     label(P, `E₀ = ${eV(c.E0)}`, [c.r0, -c.E0 / 2], { color: C.yellow, dx: 8, align: 'left' });
-    label(P, 'dashed: a spring with the same curvature', [c.r0 * 1.62, 0.55 * c.E0], { color: C.gold, align: 'left' });
+    label(P, 'dashed: a matching spring', [c.r0 * 1.62, 0.55 * c.E0], { color: C.gold, align: 'left' });
     dot(P, c.r, Math.min(c.Ur, yHi), { color: C.yellow, r: 6 });
 
     // The two atoms, to scale with the bond length, and the force on each.

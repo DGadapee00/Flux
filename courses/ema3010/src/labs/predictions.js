@@ -3,6 +3,8 @@
  * `apply`, and labs-check confirms it. A prediction nobody would get wrong teaches nothing.
  */
 
+import { cooledTo, eutecticState } from '@flux/subjects/matsci/eutectic.js';
+
 export const PREDICTIONS = {
   bond: [
     {
@@ -180,6 +182,41 @@ export const PREDICTIONS = {
       factors: [0.5, 0.866, 1],
       expect: { tau: 0.5 },
       why: 'cos λ = sin φ cos ψ, and cos 60° = ½. The shear on the plane is the same, but only half of it points along the slip direction.',
+    },
+  ],
+  eutectic: [
+    {
+      id: 'eu-liquid',
+      scenario: 'lead',
+      ask: 'The 40% tin alloy is part frozen at 200 °C. Cool it to 190 °C. What happens to the tin content of the liquid that is left?',
+      apply(s) { s.cool = cooledTo(s.w0, 190); },
+      watch: [{ id: 'w', label: 'tin in the liquid', get: (c) => c.wLiquid }],
+      mode: 'dir',
+      expect: { w: 'bigger' },
+      why: 'The grains take mostly lead out of the liquid, so the liquid left is richer in tin: 59.4%, up from 55.8%.',
+    },
+    {
+      id: 'eu-alloy',
+      scenario: 'lead',
+      ask: 'Cool two alloys to 175 °C: this one, 40% tin, and then one with 55% tin. How do the share of stripes and the share of early grains compare in the second?',
+      apply(s) { s.w0 = 55; s.cool = cooledTo(55, 175); },
+      watch: [
+        { id: 'st', label: 'stripes', get: (c, st) => eutecticState({ w0: st.w0, T: 175, done: 1 }).stripes },
+        { id: 'gr', label: 'early grains', get: (c, st) => eutecticState({ w0: st.w0, T: 175, done: 1 }).first },
+      ],
+      mode: 'dir',
+      expect: { st: 'bigger', gr: 'smaller' },
+      why: 'The stripes are whatever was liquid at 183 °C. At 55% tin the alloy is closer to 61.9%, so 84% of it is still liquid there. At 40% tin only 49% is.',
+    },
+    {
+      id: 'eu-none',
+      scenario: 'little',
+      ask: 'Cool the 10% tin alloy from 280 °C to 175 °C. Does it end with any stripes?',
+      apply(s) { s.cool = cooledTo(s.w0, 175); },
+      watch: [{ id: 'any', label: 'Any stripes?', get: (c) => c.stripes > 0 }],
+      mode: 'bool',
+      expect: { any: false },
+      why: 'Solid lead can hold up to 19% tin at 183 °C. This alloy has 10%, so its last liquid froze well above 183 °C and nothing was left to make stripes.',
     },
   ],
   lever: [

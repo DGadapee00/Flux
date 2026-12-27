@@ -9,6 +9,7 @@ const loaders = {
   diffusion: () => import('./diffusion.js'),
   slip: () => import('./slip.js'),
   lever: () => import('./lever.js'),
+  eutectic: () => import('./eutectic.js'),
   xrd: () => import('./xrd.js'),
   grain: () => import('./grain.js'),
   jominy: () => import('./jominy.js'),

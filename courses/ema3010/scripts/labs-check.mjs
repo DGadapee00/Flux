@@ -13,6 +13,8 @@ import { mathProse } from '../src/ui/shared.js';
 
 const LIMIT = {
 };
+/** A scene lab keeps its second method in verify, off the page. The flat labs return theirs as `gap`. */
+const gapOf = (lab, s, c) => (lab.verify ? lab.verify(s, c) : c.gap);
 
 const onlyAt = process.argv.indexOf('--only');
 const ONLY = onlyAt >= 0 ? process.argv[onlyAt + 1] : '';
@@ -55,7 +57,7 @@ for (const id of Object.keys(LAB_META)) {
       const plain = String(text).replace(/<[^>]*>/g, ' ');
       if (RAW.test(plain)) fails.push(`${id}/${sc.id}: raw exponent in "${plain.slice(Math.max(0, plain.search(RAW) - 30), plain.search(RAW) + 20)}"`);
     }
-    if (!(computed.gap < limit)) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${limit}`);
+    if (!(gapOf(lab, state, computed) < limit)) fails.push(`${id}/${sc.id}: gap ${gapOf(lab, state, computed)} exceeds ${limit}`);
     for (const [key, value] of Object.entries(computed)) {
       if (typeof value === 'number' && !Number.isFinite(value)) fails.push(`${id}/${sc.id}: ${key} is ${value}`);
     }
@@ -74,7 +76,7 @@ for (const id of Object.keys(LAB_META)) {
           break;
         }
         sweeps++;
-        if (!(c.gap < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${c.gap}`);
+        if (!(gapOf(lab, st, c) < limit)) fails.push(`${id}/${sc.id}: ${key} = ${st[key]} gives gap ${gapOf(lab, st, c)}`);
         for (const [k, v] of Object.entries(c)) if (typeof v === 'number' && !Number.isFinite(v)) fails.push(`${id}/${sc.id} at ${key} = ${st[key]}: ${k} is ${v}`);
       }
     }
@@ -112,7 +114,7 @@ for (const id of Object.keys(LAB_META)) {
       }
       const computed = {};
       lab.recompute(next, computed, headlessCtx());
-      if (!(computed.gap < limit)) fails.push(`${prompt.id}: after the change, gap ${computed.gap} exceeds ${limit}`);
+      if (!(gapOf(lab, next, computed) < limit)) fails.push(`${prompt.id}: after the change, gap ${gapOf(lab, next, computed)} exceeds ${limit}`);
     } catch (err) {
       fails.push(`${prompt.id}: ${err.message}`);
     }
