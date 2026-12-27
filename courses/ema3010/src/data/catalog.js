@@ -45,7 +45,7 @@ export const EXAMS = [
     id: 'u4',
     n: 5,
     title: 'Failure',
-    chapters: '5',
+    chapters: '5.1–5.6',
     date: 'Unit 5',
     labs: ['griffith', 'paris', 'creep'],
     coming: [],

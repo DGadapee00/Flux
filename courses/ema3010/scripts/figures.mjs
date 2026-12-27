@@ -6,6 +6,9 @@
 import fs from 'node:fs';
 import { EUTECTIC, LINES } from '@flux/subjects/matsci/eutectic.js';
 import { mie } from '@flux/subjects/matsci/bonding.js';
+import { ALLOYS } from '@flux/subjects/matsci/fracture.js';
+import { SMOOTH, cyclesTo, parisClosed } from '@flux/subjects/matsci/fatigue.js';
+import { hoursAt, larsonMiller } from '@flux/subjects/matsci/creep.js';
 import { COPPER, flow, headStart, softYield, worked } from '@flux/subjects/matsci/coldwork.js';
 import { diffusivity, erf } from '@flux/subjects/matsci/diffusion.js';
 import { METALS } from '@flux/subjects/matsci/hallpetch.js';
@@ -295,7 +298,63 @@ function petch() {
   return C.done('Yield strength against one over the root of the grain size for steel, titanium and copper: three straight lines');
 }
 
-const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u2-defects.html': { gibbs, wall, soak, arrh }, 'u6-strength.html': { schmid, edge, work, anneal, petch }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt } };
+function griffith() {
+  const [E, g, s] = [70e9, 4, 59.7e6];
+  const cost = (a) => 4 * a * 1e-6 * g * 1e3; const freed = (a) => (1e3 * Math.PI * s * s * (a * 1e-6) ** 2) / E;
+  const C = chart([0, 130], [-2.2, 2.4], { x: 'half the crack’s length a (µm)', y: 'energy (mJ per metre)', xt: [[0], [50], [100]], yt: [-2, -1, 0, 1, 2] });
+  C.line([[0, 0], [130, 0]], 'muted', 1);
+  C.line(trace(cost, 0, 130), 'blue', 2.4); C.line(trace((a) => -freed(a), 0, 117), 'red', 2.4); C.line(trace((a) => cost(a) - freed(a), 0, 130), 'yellow', 2.8);
+  C.line([[50, 0], [50, cost(50) - freed(50)]], 'yellow', 1.4, '4 3'); C.dot(50, cost(50) - freed(50));
+  C.text('new faces cost', 92, cost(92), 'blue', { dy: -10, at: 'end' }); C.text('stretch lets go', 72, -freed(72), 'red', { dx: -8, dy: 8, at: 'end' }); C.text('sum', 122, cost(122) - freed(122), 'yellow', { dy: -10 });
+  C.text('it runs past here', 54, 0, 'yellow', { dy: 16, at: 'start' });
+  return C.done('The cost of a crack’s faces goes up in a straight line and the energy let go falls as a parabola. Their sum has its top at 50 µm');
+}
+function toughness() {
+  const C = chart([0, 20], [0, 1600], { x: 'half the crack’s length a (mm)', y: '', xt: [[0], [5], [10], [15], [20]], yt: [500, 1000, 1500] });
+  for (const [id, c, x, dy] of [['steel', 'text', 1.8, -4], ['titanium', 'gold', 12, -10], ['aluminium', 'blue', 0.6, 0]]) {
+    const { KIc, sy } = ALLOYS[id]; const f = (a) => Math.min(sy, KIc / Math.sqrt((Math.PI * Math.max(a, 1e-6)) / 1000));
+    C.line(trace(f, 0, 20, 400), c, 2.4); C.text({ steel: '4340 steel', titanium: 'titanium alloy', aluminium: '7075 aluminum' }[id], x, id === 'aluminium' ? 40 : f(x), c, { dy, dx: id === 'steel' ? 8 : 0, at: 'start' });
+  }
+  C.text('pull that breaks it (MPa)', 20, 1500, 'muted', { at: 'end' });
+  return C.done('The breaking pull against crack length for steel, titanium and aluminum. Each is flat at its yield strength for the shortest cracks and then falls as one over the root of the length');
+}
+function sn() {
+  const C = chart([3, 9], [0, 750], { x: 'cycles to break', y: '', xt: [[3, '10³'], [4, '10⁴'], [5, '10⁵'], [6, '10⁶'], [7, '10⁷'], [8, '10⁸'], [9, '10⁹']], yt: [200, 400, 600] });
+  const S = (id) => (x) => Math.max(SMOOTH[id].limit, SMOOTH[id].A * 10 ** (-SMOOTH[id].b * x));
+  C.line(trace(S('steel'), 3, 9), 'text', 2.6); C.line(trace(S('aluminium'), 3, 9), 'blue', 2.6);
+  C.text('steel', 4.3, S('steel')(4.3), 'text', { dx: 8, dy: -8, at: 'start' }); C.text('level at 350 MPa', 7.5, 350, 'text', { dy: -10 }); C.text('aluminum', 5, S('aluminium')(5), 'blue', { dy: 22 });
+  C.text('amplitude (MPa)', 9, 700, 'muted', { at: 'end' });
+  return C.done('Stress amplitude against cycles to break. The steel’s line falls and then goes level at 350 MPa. The aluminum’s keeps falling');
+}
+function growth() {
+  const start = { ds: 100, a0mm: 1 }; const { N, ac } = parisClosed(start); const end = ac * 1000;
+  const pts = Array.from({ length: 201 }, (_, i) => { const a = end ** (i / 200); return [cyclesTo(start, a) / 1000, a]; });
+  const see = cyclesTo(start, 5) / 1000;
+  const C = chart([0, 800], [0, 100], { x: 'thousand cycles', y: 'crack depth (mm)', xt: [[0], [200], [400], [600]], yt: [25, 50, 75] });
+  C.area([[see, 0], [N / 1000, 0], [N / 1000, 100], [see, 100]], 'green', 0.15);
+  C.line(pts, 'yellow', 2.8); C.line([[0, end], [800, end]], 'red', 1.6, '5 4'); C.dot(see, 5, 'green'); C.dot(N / 1000, end, 'red');
+  C.text('it runs at 91 mm', 220, end, 'red', { dy: 16, at: 'start' }); C.text('time to find it', (see + N / 1000) / 2, 58, 'green', { dx: -8 }); C.text('277,000 cycles', (see + N / 1000) / 2, 48, 'green', { dx: -8 }); C.text('5 mm', see, 5, 'green', { dx: -8, dy: -8, at: 'end' });
+  return C.done('Crack depth against cycles: almost flat for 400 thousand cycles, 5 mm at 447 thousand, then a steep climb to 91 mm at 724 thousand');
+}
+function stages() {
+  const e = (t) => 0.5 + 0.9 * (1 - Math.exp(-t / 0.7)) + 0.28 * t + 0.0009 * Math.exp((t - 1) * 1.02);
+  const C = chart([0, 9], [0, 7.4], { x: 'time', y: 'strain', xt: [], yt: [] });
+  for (const x of [2, 6.4]) C.line([[x, 0], [x, 6.4]], 'muted', 1, '4 4');
+  C.line([[0, 1.4], [9, 1.4 + 0.28 * 9]], 'blue', 1.4, '5 4'); C.line([[0, 0], [0, e(0)], ...trace(e, 0, 8.9)], 'yellow', 2.8); C.dot(8.9, e(8.9), 'red');
+  for (const [s, x] of [['first', 1], ['steady', 4.2], ['last', 7.6]]) C.text(s, x, 5.6);
+  C.text('breaks', 8.9, e(8.9), 'red', { dx: -10, dy: 2, at: 'end' }); C.text('steady rate', 4.2, 1.4 + 0.28 * 4.2, 'blue', { dy: 20 });
+  return C.done('Strain against time under a steady pull: fast and slowing at first, then a straight line, then faster and faster until it breaks');
+}
+function trade() {
+  const P = larsonMiller(1223.15, 120); const T = (x) => P / (20 + x) - 273.15;
+  const C = chart([1, 5.5], [750, 1050], { x: 'life (hours)', y: '', xt: [[1, 10], [2, 100], [3, '1,000'], [4, '10,000'], [5, '100,000']], yt: [800, 900, 1000] });
+  C.line(trace(T, 1, 5.5), 'red', 2.8);
+  for (const [t, s] of [[950, 'the test: 120 hours at 950 °C'], [850, `${Math.round(hoursAt(P, 1123.15) / 100) / 10} thousand hours`]]) { const x = Math.log10(hoursAt(P, t + 273.15)); C.line([[1, t], [x, t], [x, 750]], 'yellow', 1.2, '4 3'); C.dot(x, t); C.text(s, x, t, 'yellow', t > 900 ? { dx: 10, dy: -8, at: 'start' } : { dx: -10, dy: 18, at: 'end' }); }
+  C.text('temperature (°C)', 5.5, 1035, 'muted', { at: 'end' });
+  return C.done('Temperature against life at one stress. The test point is 120 hours at 950 °C, and the same curve gives about 11 thousand hours at 850 °C');
+}
+
+const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u2-defects.html': { gibbs, wall, soak, arrh }, 'u6-strength.html': { schmid, edge, work, anneal, petch }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt }, 'u4-failure.html': { griffith, toughness, sn, growth, stages, trade } };
 const check = process.argv.includes('--check');
 let total = 0;
 for (const [name, FIG] of Object.entries(FILES)) {

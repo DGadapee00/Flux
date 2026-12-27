@@ -45,3 +45,42 @@ export function parisChecked(state) {
   const Nn = parisNumeric(state);
   return { ...cf, Nnum: Nn, gap: cf.N > 0 ? Math.abs(Nn - cf.N) / cf.N : 0 };
 }
+
+/** Cycles from the start until the crack is `amm` deep, no less than none and no more than the whole life. */
+export function cyclesTo({ ds, a0mm }, amm) {
+  const { C, m, Y } = PART;
+  const { a0, ac, N } = parisClosed({ ds, a0mm });
+  const a = Math.min(amm / 1000, ac);
+  if (N === 0 || a <= a0) return 0;
+  const e = 1 - m / 2;
+  return (a ** e - a0 ** e) / (C * (Y * ds * Math.sqrt(Math.PI)) ** m * e);
+}
+
+/** The depth after n cycles, by taking the growth law in many short steps (midpoint rule, with steps that shrink as the crack speeds up). */
+export function depthBySteps({ ds, a0mm }, n, steps = 4000) {
+  const { C, m, Y } = PART;
+  const rate = (a) => C * (Y * ds * Math.sqrt(Math.PI * a)) ** m;
+  const { N } = parisClosed({ ds, a0mm });
+  let a = a0mm / 1000;
+  let at = 0;
+  const end = n / N;
+  for (let i = 1; i <= steps; i++) {
+    const next = 1 - (1 - end) ** (i / steps) || (end * i) / steps;
+    const h = (next - at) * N;
+    a += h * rate(a + (h / 2) * rate(a));
+    at = next;
+  }
+  return a;
+}
+
+/**
+ * Fatigue life of a smooth part, from start to break: S = A·N^(−b), with S the stress amplitude in MPa.
+ * The numbers are round ones of the size seen in tests. The steel line stops at its fatigue limit. Aluminum has none.
+ */
+export const SMOOTH = {
+  steel: { name: 'Tempered steel', A: 1400, b: 0.1, limit: 350, Su: 800 },
+  aluminium: { name: 'Aluminum alloy', A: 800, b: 0.12, limit: 0, Su: 480 },
+};
+export const lifeAt = (metal, S) => { const m = SMOOTH[metal]; return S < m.limit ? Infinity : (S / m.A) ** (-1 / m.b); };
+/** Goodman: the amplitude about zero that does the same harm as amplitude `amp` about the mean `mean`. */
+export const aboutZero = (amp, mean, Su) => amp / (1 - mean / Su);
