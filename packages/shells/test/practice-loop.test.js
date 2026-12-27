@@ -47,6 +47,17 @@ test('fading: an example first, then fewer worked steps, then none', () => {
   assert.equal(fading.guidanceFor(byId('f.1.which'), makeProgress(), { templates: PROBLEMS, seed: 5, steps: 2 }), null, 'never for a choice problem');
 });
 
+test('fading: the example never asks another question about the same numbers', () => {
+  const pair = { id: 'pair', ch: 'x', kind: 'numeric' };
+  const draw = (tpl, seed) => ({ tpl, seed, $: { ask: seed % 2 ? 'solid' : 'liquid', x: tpl.fixed ? 5 : Math.floor(seed / 2) % 3 } });
+  const fading = createFading({ instance: draw, render: (i) => ({ text: `The alloy holds ${i.$.x} parts. How much is ${i.$.ask}?`, steps: ['a'] }) });
+  for (let seed = 0; seed < 60; seed++) {
+    const ex = fading.exampleSeed(pair, seed);
+    assert.notEqual(draw(pair, ex).$.x, draw(pair, seed).$.x, `seed ${seed}`);
+  }
+  assert.notEqual(fading.exampleSeed({ ...pair, fixed: true }, 4), null, 'numbers that never change still leave an example');
+});
+
 test('fading: a template with guided: false gets no example, and solving it still counts', () => {
   const fading = createFading(engine);
   const cold = { ...byId('f.1.formula'), guided: false };

@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -31,7 +31,7 @@ const KEYS = [['ch-p', 'lx']];
 const gmol = (m) => `${fig(m)} g/mol`;
 
 function lengths(B, rect, state, c) {
-  const P = plotIn(B, rect, { lo: 1, hi: 1e6, log: true }, { lo: 0, hi: 0.42 });
+  const P = plotIn(B, rect, { lo: 1, hi: 1e6, log: true }, { lo: 0, hi: 0.62 });
   axes(P, { xLabel: 'chain length (repeat units)', yLabel: 'share of the mass, per e-fold of length', yFmt: (v) => fig(v) });
   const q = 1 - c.p;
   const pts = Array.from({ length: 241 }, (_, k) => {
@@ -41,8 +41,8 @@ function lengths(B, rect, state, c) {
   });
   poly(P, [[1, 0], ...pts, [1e6, 0]], { fill: alpha(C.gold, 0.25), stroke: null });
   line(P, pts, { color: C.gold, width: 2 });
-  seg(P, [c.DP, 0], [c.DP, 0.4], { color: alpha(C.blue, 0.8), width: 1.5, dash: [4, 4] });
-  label(P, `number average ${fig(c.DP)} units`, [c.DP, 0.4], { color: C.blue, align: c.DP > 3e4 ? 'right' : 'left', dx: c.DP > 3e4 ? -6 : 6 });
+  seg(P, [c.DP, 0], [c.DP, 0.58], { color: alpha(C.blue, 0.8), width: 1.5, dash: [4, 4] });
+  label(P, `number average ${fig(c.DP)} units`, [c.DP, 0.58], { color: C.blue, align: c.DP > 3e4 ? 'right' : 'left', dx: c.DP > 3e4 ? -6 : 6 });
 }
 
 function stiffness(B, rect, state, c) {
@@ -51,7 +51,7 @@ function stiffness(B, rect, state, c) {
   const pts = Array.from({ length: 181 }, (_, T) => [T, modulus(T, c)]);
   line(P, pts, { color: C.gold, width: 2.5 });
   seg(P, [c.Tg, 1e2], [c.Tg, 1e10], { color: alpha(C.red, 0.7), width: 1.5, dash: [4, 4] });
-  label(P, `T_g = ${fig(c.Tg)} °C`, [c.Tg, 3e9], { color: C.red, align: c.Tg > 120 ? 'right' : 'left', dx: c.Tg > 120 ? -6 : 6, dy: 14 });
+  label(P, `Tg = ${fig(c.Tg)} °C`, [c.Tg, 3e9], { color: C.red, align: c.Tg > 120 ? 'right' : 'left', dx: c.Tg > 120 ? -6 : 6, dy: 14 });
   label(P, c.entangled ? 'rubbery: chains tangled' : 'flows: too short to tangle', [178, c.entangled ? PS.Er : PS.Eflow], { color: C.muted, align: 'right', dy: -16 });
 }
 
@@ -59,7 +59,7 @@ export default defineLab({
   id: 'chains',
   exam: 'u5',
   title: 'Chains',
-  hint: 'Heat the long-chain polymer through 100 °C and watch the stiffness drop a thousandfold. Then shorten the chains and watch the transition move down.',
+  hint: 'Read the glass transition of the long chains. Then change how long the chains are.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
   defaultState() {
@@ -72,7 +72,7 @@ export default defineLab({
   controls() {
     return `
       ${slider('ch-p', "Chance a chain grows on, as −log₁₀(1 − p)", 3, 1, 4, 0.01)}
-      <p class="tiny">Polystyrene’s constants: repeat unit 104 g/mol, T_g,∞ = 100 °C, K = 1.0 × 10⁵ K·g/mol; chains entangle above about 35 000 g/mol. Left: the share of the mass in chains of each length. Right: Young’s modulus against temperature.</p>`;
+      <p class="tiny">Polystyrene’s constants: repeat unit 104 g/mol, T_g,∞ = 100 °C, K = 1.0 × 10⁵ K·g/mol; chains entangle above about 35 000 g/mol. First graph: the share of the mass in chains of each length. Second graph: Young’s modulus against temperature.</p>`;
   },
   bind(api) {
 
@@ -88,8 +88,8 @@ export default defineLab({
   compute(state) {
     return chainsChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -111,7 +111,7 @@ export default defineLab({
       kv('Dispersity M̄_w/M̄_n', fig(c.PDI)),
       kv('Degree of polymerisation', fig(c.DP)),
       kv('Glass transition', `${fig(c.Tg)} °C`),
-      kv('Closed form against the term-by-term sum', c.gap.toExponential(0)),
+      kv('Closed form against the term-by-term sum', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {

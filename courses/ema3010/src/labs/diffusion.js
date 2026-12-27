@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -29,7 +29,7 @@ export default defineLab({
   id: 'diffusion',
   exam: 'u2',
   title: 'Diffusion',
-  hint: 'Double the time and read the case depth: it grows by √2, not 2. Then raise the furnace 100 °C at the same time.',
+  hint: 'Change the time and read the case depth. Then put the time back and change the temperature instead.',
   gapLimit: 1e-4,
   scenarios: SCENARIOS,
   defaultState() {
@@ -43,7 +43,7 @@ export default defineLab({
     return `
       ${slider('df-T', 'Furnace temperature (°C)', 900, 850, 1100, 5)}
       ${slider('df-t', 'Time in the furnace (h)', 4, 0.5, 24, 0.5)}
-      <p class="tiny">Steel at 0.2 wt% carbon, its surface held at 1.0 wt%. Case depth: where the carbon falls to 0.6 wt%. Carbon in austenite: D₀ = ${CARBON_IN_GAMMA.D0.toExponential(1)} m²/s, Q = ${CARBON_IN_GAMMA.Qd / 1000} kJ/mol. Faint curves: a quarter of the time and four times it. Dots: the grid solution.</p>`;
+      <p class="tiny">Steel at 0.2 wt% carbon, its surface held at 1.0 wt%. Case depth: where the carbon falls to 0.6 wt%. Carbon in austenite: D₀ = ${sci(CARBON_IN_GAMMA.D0, 1)} m²/s, Q = ${CARBON_IN_GAMMA.Qd / 1000} kJ/mol. Faint curves: a quarter of the time and four times it. Dots: the grid solution.</p>`;
   },
   bind(api) {
     bindSlider('df-T', (s, v) => { s.TC = v; }, api);
@@ -63,8 +63,8 @@ export default defineLab({
     const gap = Math.abs(n.depth - a.depth) / a.depth;
     return { ...a, depthMM: a.depth * 1e3, depthNum: n.depth * 1e3, prof: n.prof, quarter, four, gap };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const xMax = Math.max(2.2 * c.four.depth, 0.05e-3) * 1e3; // mm
     const P = plotIn(B, B.free, { lo: 0, hi: xMax }, { lo: 0, hi: 1.1 });
     axes(P, { xLabel: 'depth below the surface (mm)', yLabel: 'carbon (wt%)' });
@@ -90,20 +90,20 @@ export default defineLab({
   law: () => [String.raw`J = -D\,\frac{\partial C}{\partial x}, \qquad \frac{\partial C}{\partial t} = D\,\frac{\partial^2 C}{\partial x^2}`, String.raw`\frac{C - C_0}{C_s - C_0} = 1 - \operatorname{erf}\frac{x}{2\sqrt{Dt}}, \qquad D = D_0\,e^{-Q_d/RT}`],
   liveRows(state, c) {
     return [
-      kv('D at this temperature', `${c.D.toExponential(2)} m²/s`),
+      kv('D at this temperature', `${sci(c.D, 2)} m²/s`),
       kv('√(Dt)', `${fig(c.ell * 1e3)} mm`),
       kv('Case depth, error function', `${fig(c.depthMM)} mm`),
       kv('Case depth, Crank–Nicolson', `${fig(c.depthNum)} mm`),
       kv('At a quarter of the time', `${fig(c.quarter.depth * 1e3)} mm`),
       kv('At four times the time', `${fig(c.four.depth * 1e3)} mm`),
-      kv('Two methods differ by', c.gap.toExponential(1)),
+      kv('Two methods differ by', sci(c.gap, 1)),
     ].join('');
   },
   readout(state, c) {
     return cells([
       ['case depth', `${fig(c.depthMM)} mm`],
       ['√(Dt)', `${fig(c.ell * 1e3)} mm`],
-      ['D', `${c.D.toExponential(1)} m²/s`],
+      ['D', `${sci(c.D, 1)} m²/s`],
       ['time', `${fig(state.hours)} h`],
     ]);
   },
@@ -111,7 +111,7 @@ export default defineLab({
     const leavesOut = String.raw`<b>What the course model leaves out.</b> A deep part with a flat surface, a surface held at a fixed carbon content, and one D that does not change with carbon content. Real furnaces control the surface carbon through the gas, and D in steel rises somewhat with carbon.`;
     return {
       title: 'Depth grows as √t',
-      body: `Every carbon level moves in as √(Dt), here ${fig(c.ell * 1e3)} mm, so the case is ${fig(c.depthMM)} mm after ${fig(state.hours)} h. A quarter of the time gives ${fig(c.quarter.depth * 1e3)} mm and four times the time ${fig(c.four.depth * 1e3)} mm: half and double, not a quarter and four times. D at ${fig(state.TC)} °C is ${c.D.toExponential(1)} m²/s, and each 100 °C roughly triples it. ${leavesOut}`,
+      body: `Every carbon level moves in as √(Dt), here ${fig(c.ell * 1e3)} mm, so the case is ${fig(c.depthMM)} mm after ${fig(state.hours)} h. A quarter of the time gives ${fig(c.quarter.depth * 1e3)} mm and four times the time ${fig(c.four.depth * 1e3)} mm: half and double, not a quarter and four times. D at ${fig(state.TC)} °C is ${sci(c.D, 1)} m²/s, and each 100 °C roughly triples it. ${leavesOut}`,
     };
   },
   app: false,

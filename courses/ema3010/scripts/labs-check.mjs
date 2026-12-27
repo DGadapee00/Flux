@@ -22,6 +22,11 @@ let checks = 0;
 let sweeps = 0;
 let promptsChecked = 0;
 
+/** A hint says what to try. These say what will happen, which is what "Predict first" asks. */
+const TELLS = /[√×]|\d%|\b(fold|factor|stiffer|softer|harder|deeper|weaker|stronger|absent|missing|climbs?|drops?|falls?|rises?|grows? by|does not|is not|not near)\b/i;
+/** Learner text sets its powers. A raw exponent is a slip. */
+const RAW = /\^[{(½\d−-]|\de[+-]\d/;
+
 function typeset(id, text) {
   if (mathProse(String(text ?? '')).includes('katex-error')) fails.push(`${id}: KaTeX cannot parse: ${text}`);
 }
@@ -31,6 +36,7 @@ for (const id of Object.keys(LAB_META)) {
   const lab = await loadLab(id);
   // An application lab states its own limit; the older labs keep theirs in LIMIT.
   const limit = lab.gapLimit ?? LIMIT[id];
+  if (TELLS.test(lab.hint)) fails.push(`${id}: the hint gives a result away: ${lab.hint}`);
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   if (!list.length) fails.push(`${id}: no scenarios`);
   for (const sc of list) {
@@ -44,6 +50,11 @@ for (const id of Object.keys(LAB_META)) {
       continue;
     }
     checks++;
+    const coach = lab.coach(state, computed);
+    for (const text of [lab.controls(state), lab.liveRows(state, computed), lab.readout(state, computed), coach.title, coach.body]) {
+      const plain = String(text).replace(/<[^>]*>/g, ' ');
+      if (RAW.test(plain)) fails.push(`${id}/${sc.id}: raw exponent in "${plain.slice(Math.max(0, plain.search(RAW) - 30), plain.search(RAW) + 20)}"`);
+    }
     if (!(computed.gap < limit)) fails.push(`${id}/${sc.id}: gap ${computed.gap} exceeds ${limit}`);
     for (const [key, value] of Object.entries(computed)) {
       if (typeof value === 'number' && !Number.isFinite(value)) fails.push(`${id}/${sc.id}: ${key} is ${value}`);

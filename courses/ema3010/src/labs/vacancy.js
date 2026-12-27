@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, seg, split } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -26,13 +26,13 @@ function apply(id, state) {
   Object.assign(state, { scenarioId: sc.id, Q: sc.Q, T: sc.T });
 }
 
-const e = (v) => v.toExponential(2);
+const e = (v) => sci(v, 2);
 
 export default defineLab({
   id: 'vacancy',
   exam: 'u2',
   title: 'Vacancy',
-  hint: 'Find the bottom of the free-energy curve: it is not at zero vacancies. Then cool the crystal and watch the fraction fall along a straight Arrhenius line.',
+  hint: 'Find the bottom of the free-energy curve. Then change the temperature and follow the point on the Arrhenius line.',
   gapLimit: 1e-6,
   scenarios: SCENARIOS,
   defaultState() {
@@ -61,8 +61,8 @@ export default defineLab({
   compute(state) {
     return vacancies({ Q: state.Q, T: state.T });
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const [left, right] = split(B.free, 0.5);
     // Free energy per site, in units of kT·c*, against c/c*: the same curve at every Q and T.
     const P = plotIn(B, left, { lo: -2, hi: 2 }, { lo: -1.2, hi: 2 });
@@ -96,11 +96,11 @@ export default defineLab({
   liveRows(state, c) {
     return [
       kv('Equilibrium fraction c*', e(c.c)),
-      kv('Approximation e^(−Q/kT)', e(c.approx)),
+      kv('Approximation exp(−Q/kT)', e(c.approx)),
       kv('Second route: minimum of g', e(c.cMin)),
       kv('Vacancies per cm³ (copper’s sites)', e(c.perCm3)),
       kv('Q from the Arrhenius line', `${fig(c.Qfit)} eV`),
-      kv('Largest difference', c.gap.toExponential(1)),
+      kv('Largest difference', sci(c.gap, 1)),
     ].join('');
   },
   readout(state, c) {

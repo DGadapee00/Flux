@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -32,7 +32,7 @@ const mpa = (x) => `${fig(x)} MPa`;
 
 function hp(B, rect, state, c) {
   const P = plotIn(B, rect, { lo: 0, hi: 1050 }, { lo: 0, hi: 900 });
-  axes(P, { xLabel: 'd^{−1/2} (m^{−1/2})', yLabel: 'yield strength (MPa)' });
+  axes(P, { xLabel: '1/√d (d in m)', yLabel: 'yield strength (MPa)' });
   for (const [id, m] of Object.entries(METALS)) {
     const mine = id === state.metal;
     line(P, [[0, m.s0], [1050, m.s0 + m.ky * 1050]], { color: mine ? C.gold : alpha(C.muted, 0.7), width: mine ? 2.5 : 1.5, dash: mine ? null : [5, 4] });
@@ -62,7 +62,7 @@ export default defineLab({
   id: 'grain',
   exam: 'u2',
   title: 'Grain size',
-  hint: 'Shrink the grains from 100 µm to 10 µm and read the yield strength. Then widen the spread at the same median.',
+  hint: 'Change the median grain size and read the yield strength. Then widen the spread at the same median.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
   defaultState() {
@@ -74,10 +74,10 @@ export default defineLab({
   sweep: () => ({ key: 'ld', lo: 0, hi: 2.5 }),
   controls() {
     return `
-      <label class="field"><span>Metal</span><select id="gs-m">${Object.entries(METALS).map(([id, m]) => [id, `${m.name}: σ₀ = ${m.s0} MPa, k_y = ${m.ky} MPa·m^½`]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+      <label class="field"><span>Metal</span><select id="gs-m">${Object.entries(METALS).map(([id, m]) => [id, `${m.name}: σ₀ = ${m.s0} MPa, k_y = ${m.ky} MPa√m`]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
       ${slider('gs-d', "Median grain size, log₁₀(d / 1 µm)", 1, 0, 2.5, 0.01)}
       ${slider('gs-s', "Spread of sizes, s in ln d", 0, 0, 0.8, 0.01)}
-      <p class="tiny">Typical σ₀ and k_y for each metal. Grain sizes follow a log-normal spread about the median. Left: yield strength against d^{−1/2}, the Hall–Petch plot, for all three metals. Right: the spread of grain sizes.</p>`;
+      <p class="tiny">Typical σ₀ and k_y for each metal. Grain sizes follow a log-normal spread about the median. First graph: yield strength against 1/√d, the Hall–Petch plot, for all three metals. Second graph: the spread of grain sizes.</p>`;
   },
   bind(api) {
     document.getElementById('gs-m')?.addEventListener('change', (e) => {
@@ -99,8 +99,8 @@ export default defineLab({
   compute(state) {
     return hpChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -121,7 +121,7 @@ export default defineLab({
       kv('Yield strength', mpa(c.sy)),
       kv('All grains at the median', mpa(c.single)),
       kv('Boundaries add', mpa(c.sy - c.s0)),
-      kv('Closed form against the integral', c.gap.toExponential(0)),
+      kv('Closed form against the integral', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {
@@ -129,7 +129,7 @@ export default defineLab({
   },
   coach(state, c) {
     const leavesOut = String.raw`<b>What the course model leaves out.</b> Below about 20 nm the relation fails: grains too small to hold a pile-up slide at their boundaries instead, and the metal can soften. Heat also grows grains, so fine-grained parts must avoid long hot service.`;
-    if (state.s > 0.2) return { title: 'A spread of sizes', body: `With the same ${fig(c.dum)} µm median, a spread s = ${fig(state.s)} gives ${mpa(c.sy)}, against ${mpa(c.single)} for uniform grains. The small grains raise the average of d^{−1/2} more than the large ones lower it. ${leavesOut}` };
+    if (state.s > 0.2) return { title: 'A spread of sizes', body: `With the same ${fig(c.dum)} µm median, a spread s = ${fig(state.s)} gives ${mpa(c.sy)}, against ${mpa(c.single)} for uniform grains. The small grains raise the average of 1/√d more than the large ones lower it. ${leavesOut}` };
     return { title: 'Boundaries stop slip', body: `Slip in one grain piles dislocations against the boundary before it can start the next grain. At ${fig(c.dum)} µm the boundaries add ${mpa(c.sy - c.s0)} to the ${mpa(c.s0)} the lattice gives: yield at ${mpa(c.sy)}. Smaller grains, shorter pile-ups, more stress needed. ${leavesOut}` };
   },
   app: false,

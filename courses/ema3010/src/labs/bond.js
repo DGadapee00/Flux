@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, arrow, axes, begin, dot, label, line, plotIn, sceneIn, seg, split } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -48,7 +48,7 @@ export default defineLab({
   id: 'bond',
   exam: 'u1',
   title: 'Bond',
-  hint: 'Slide the atoms along their energy curve. Then compare the deep well with the shallow one: the shallow one is stiffer.',
+  hint: 'Pull the atoms apart, then push them past the bottom of the well. Then change the shape of the well at one bond length.',
   gapLimit: 1e-5,
   scenarios: SCENARIOS,
   defaultState() {
@@ -91,8 +91,8 @@ export default defineLab({
     const zone = Math.abs(state.x - 1) < 0.005 ? 'rest' : state.x < 1 ? 'push' : 'pull';
     return { n, m, A: b.A, B: b.B, r: b.r, Ur: b.Ur, Fr: b.Fr, k: b.k, kN: b.kN, E0: b.E0, r0: b.r0, numeric: b.numeric, gap: b.gap, zone, curve: b.U };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const [top, bottom] = split(B.free, 0.68);
     const yHi = 1.1 * c.E0;
     const P = plotIn(B, top, { lo: X_LO * c.r0, hi: X_HI * c.r0 }, { lo: -1.25 * c.E0, hi: yHi });
@@ -113,7 +113,7 @@ export default defineLab({
     // The depth, marked at the bottom of the well.
     seg(P, [c.r0, 0], [c.r0, -c.E0], { color: C.yellow, width: 1.5, dash: [3, 3] });
     label(P, `E₀ = ${eV(c.E0)}`, [c.r0, -c.E0 / 2], { color: C.yellow, dx: 8, align: 'left' });
-    label(P, 'dashed: a spring with the same curvature', [c.r0 * 1.5, 0.55 * c.E0], { color: C.gold, align: 'left' });
+    label(P, 'dashed: a spring with the same curvature', [c.r0 * 1.62, 0.55 * c.E0], { color: C.gold, align: 'left' });
     dot(P, c.r, Math.min(c.Ur, yHi), { color: C.yellow, r: 6 });
 
     // The two atoms, to scale with the bond length, and the force on each.
@@ -128,10 +128,11 @@ export default defineLab({
     if (c.Fr < 0) len = Math.min(len, Math.max(0, 0.45 * c.r * S.k - 2));
     if (len > 0) {
       const apart = c.Fr > 0;
-      arrow(S, [c.r, 0], apart ? 0 : Math.PI, len, { color: C.pink, tail: false });
-      arrow(S, [0, 0], apart ? Math.PI : 0, len, { color: C.pink, tail: false });
+      arrow(S, [c.r, 0], apart ? 0 : Math.PI, len, { color: C.pink, tail: false, answer: true });
+      arrow(S, [0, 0], apart ? Math.PI : 0, len, { color: C.pink, tail: false, answer: true });
     }
-    label(S, `r = ${fig(c.r)} Å · ${c.zone === 'rest' ? 'at rest: no force' : c.zone === 'push' ? 'pushed apart' : 'pulled together'}`, [c.r / 2, 0.42 * c.r0], { color: C.muted });
+    const motion = { rest: 'at rest: no force', push: 'pushed apart', pull: 'pulled together' }[c.zone];
+    label(S, B.blind ? `r = ${fig(c.r)} Å` : `r = ${fig(c.r)} Å · ${motion}`, [c.r / 2, 0.42 * c.r0], { color: C.muted });
   },
   law: () => [String.raw`U(r) = -\frac{A}{r^n} + \frac{B}{r^m},\qquad F = -\frac{dU}{dr}`, String.raw`k = U''(r_0) = \frac{n\,m\,E_0}{r_0^2}`],
   liveRows(state, c) {
@@ -142,7 +143,7 @@ export default defineLab({
       kv('Second route: r₀ by bisection', `${fig(c.numeric.r0)} Å`),
       kv('Second route: E₀ = ∫ F dr out to ∞', eV(c.numeric.depth)),
       kv('Second route: k by finite difference', `${fig(c.numeric.k)} eV/Å²`),
-      kv('Largest difference', c.gap.toExponential(1)),
+      kv('Largest difference', sci(c.gap, 1)),
     ].join('');
   },
   readout(state, c) {

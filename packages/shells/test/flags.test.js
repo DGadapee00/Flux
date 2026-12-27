@@ -309,7 +309,8 @@ test('a plot2d lab takes the three.js canvas down and draws on the plot canvas',
     compute(state, rng) {
       return { y: state.x + rng() };
     },
-    draw(canvas, _state, result) {
+    draw(canvas, _state, result, { blind }) {
+      canvas.blind = blind;
       const { ctx, w } = setup(canvas);
       ctx.fillRect(0, 0, w, result.y);
       canvas.drew = result.y;
@@ -318,6 +319,9 @@ test('a plot2d lab takes the three.js canvas down and draws on the plot canvas',
   const shown = stage.show(diagram, { x: 2 }, () => 0.25);
   assert.equal(shown.kind, 'plot2d');
   assert.equal(shown.result.y, 2.25);
+  assert.equal(stage.plot.blind, false, 'a lab shows its results unless told not to');
+  stage.show(diagram, { x: 2 }, () => 0.25, { blind: true });
+  assert.equal(stage.plot.blind, true, 'the lab is told when a problem hides them');
   assert.equal(canvas3d.hidden, true);
   assert.equal(stage.plot.hidden, false);
   assert.equal(stage.plot.drew, 2.25);

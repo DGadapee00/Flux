@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci, ten } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -28,7 +28,7 @@ function apply(id, state) {
 
 const KEYS = [['pn-t', 'TC']];
 
-const yrs = (ly) => (ly > 4 ? `10^${fig(ly)} years` : ly > 0 ? `${fig(10 ** ly)} years` : ly > -2.6 ? `${fig(365.25 * 10 ** ly)} days` : `${fig(525960 * 10 ** ly)} minutes`);
+const yrs = (ly) => (ly > 4 ? `${ten(ly)} years` : ly > 0 ? `${fig(10 ** ly)} years` : ly > -2.6 ? `${fig(365.25 * 10 ** ly)} days` : `${fig(525960 * 10 ** ly)} minutes`);
 
 function visc(B, rect, state, c) {
   const P = plotIn(B, rect, { lo: 0, hi: 1000 }, { lo: 0, hi: 70 });
@@ -58,7 +58,7 @@ export default defineLab({
   id: 'pane',
   exam: 'u5',
   title: 'Glass',
-  hint: 'Read the time at room temperature, then warm the pane to 500 °C and 600 °C.',
+  hint: 'Read the time at room temperature. Then warm the pane in steps.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
   defaultState() {
@@ -71,7 +71,7 @@ export default defineLab({
   controls() {
     return `
       ${slider('pn-t', "Temperature (°C)", 20, 20, 1000, 1)}
-      <p class="tiny">Viscosity from an Arrhenius line through soda-lime glass’s annealing point (10¹² Pa·s at 546 °C) and softening point (10^6.6 Pa·s at 726 °C). Below about 550 °C it is an extrapolation. The pane is 1 m tall, ρ = 2500 kg/m³. Left: viscosity. Right: years for the pane to sink 0.1 mm.</p>`;
+      <p class="tiny">Viscosity from an Arrhenius line through soda-lime glass’s annealing point (10¹² Pa·s at 546 °C) and softening point (4 × 10⁶ Pa·s at 726 °C). Below about 550 °C it is an extrapolation. The pane is 1 m tall, ρ = 2500 kg/m³. First graph: viscosity. Second graph: years for the pane to sink 0.1 mm.</p>`;
   },
   bind(api) {
 
@@ -87,8 +87,8 @@ export default defineLab({
   compute(state) {
     return paneChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -105,19 +105,19 @@ export default defineLab({
   law: () => [String.raw`\eta = \eta_0\exp\!\left(\frac{Q}{RT}\right), \qquad Q \approx 470\ \text{kJ/mol}`, String.raw`t = \frac{6\eta\,\Delta}{\rho g H^2}`],
   liveRows(state, c) {
     return [
-      kv('Viscosity', `10^${fig(c.le)} Pa·s`),
+      kv('Viscosity', `${ten(c.le)} Pa·s`),
       kv('Time to sink 0.1 mm', yrs(c.ly)),
       kv('Fitted Q', `${fig(c.Q / 1000)} kJ/mol`),
-      kv('Closed form against the slices', c.gap.toExponential(0)),
+      kv('Closed form against the slices', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {
-    return cells([['viscosity', `10^${fig(c.le)} Pa·s`], ['to sink 0.1 mm', yrs(c.ly)], ['at', `${fig(state.TC)} °C`], ['state', c.le > 12 ? 'glass' : 'flowing']]);
+    return cells([['viscosity', `${ten(c.le)} Pa·s`], ['to sink 0.1 mm', yrs(c.ly)], ['at', `${fig(state.TC)} °C`], ['state', c.le > 12 ? 'glass' : 'flowing']]);
   },
   coach(state, c) {
     const leavesOut = String.raw`<b>What the course model leaves out.</b> Below the glass transition the viscosity does not follow one Arrhenius line, and published estimates for room temperature differ by many orders of magnitude; every one of them gives no visible flow in the age of the universe.`;
-    if (c.le > 12) return { title: 'A solid on any human timescale', body: `At ${fig(state.TC)} °C the viscosity is about 10^${fig(c.le)} Pa·s, and the pane would take ${yrs(c.ly)} to sink 0.1 mm. Old panes are thicker at the bottom because crown glass came out uneven and glaziers set the thick edge down. ${leavesOut}` };
-    return { title: 'Above the glass transition: it flows', body: `At ${fig(state.TC)} °C the viscosity is 10^${fig(c.le)} Pa·s, below the 10¹² that marks the glass transition, and the pane sinks 0.1 mm in ${yrs(c.ly)}. This is the range where glass is annealed, bent and blown. ${leavesOut}` };
+    if (c.le > 12) return { title: 'A solid on any human timescale', body: `At ${fig(state.TC)} °C the viscosity is about ${ten(c.le)} Pa·s, and the pane would take ${yrs(c.ly)} to sink 0.1 mm. Old panes are thicker at the bottom because crown glass came out uneven and glaziers set the thick edge down. ${leavesOut}` };
+    return { title: 'Above the glass transition: it flows', body: `At ${fig(state.TC)} °C the viscosity is ${ten(c.le)} Pa·s, below the 10¹² that marks the glass transition, and the pane sinks 0.1 mm in ${yrs(c.ly)}. This is the range where glass is annealed, bent and blown. ${leavesOut}` };
   },
   app: false,
 });

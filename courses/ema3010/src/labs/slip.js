@@ -33,7 +33,7 @@ export default defineLab({
   id: 'slip',
   exam: 'u2',
   title: 'Slip',
-  hint: 'Hold the pull and turn the slip plane: the crystal slips near 45° and not near 10° or 80°. The tensile stress alone does not decide yield.',
+  hint: 'Hold the pull steady and turn the slip plane. Then turn the slip direction within the plane.',
   gapLimit: 1e-12,
   scenarios: SCENARIOS,
   defaultState() {
@@ -69,8 +69,8 @@ export default defineLab({
     for (let i = 0; i <= 90; i++) curve.push([i, Math.cos((i * Math.PI) / 180) * Math.sin((i * Math.PI) / 180) * Math.cos((state.psi * Math.PI) / 180)]);
     return { ...r, curve, mNeeded: state.tauC / state.sigma };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, show) {
+    const B = begin(canvas, show);
     const W = B.free.x1 - B.free.x0;
     const xm = B.free.x0 + W * 0.4;
     const left = { ...B.free, x1: xm };
@@ -91,7 +91,8 @@ export default defineLab({
       const t = (i / 48) * 2 * Math.PI;
       return view(steep.map((v, k) => 0.5 * (Math.cos(t) * v + Math.sin(t) * across[k])));
     });
-    poly(S, disc, { fill: alpha(c.slips ? C.red : C.gold, 0.35), stroke: c.slips ? C.red : C.gold, width: 1.5 });
+    const hot = c.slips && !B.blind ? C.red : C.gold;
+    poly(S, disc, { fill: alpha(hot, 0.35), stroke: hot, width: 1.5 });
     // Slip direction and plane normal.
     seg(S, [0, 0], view(c.d.map((v) => 0.48 * v)), { color: C.pink, width: 3 });
     dot(S, ...view(c.d.map((v) => 0.48 * v)), { color: C.pink, r: 4 });
@@ -102,7 +103,7 @@ export default defineLab({
     arrow(S, [0, 1.32], Math.PI / 2, 18, { color: C.text });
     arrow(S, [0, -1.32], -Math.PI / 2, 18, { color: C.text });
     label(S, `σ = ${fig(state.sigma)} MPa`, [0, 2.05], { color: C.text, base: 'top' });
-    label(S, c.slips ? 'slips' : 'holds', [0, -2.05], { color: c.slips ? C.red : C.green, base: 'bottom', bold: true });
+    label(S, c.slips ? 'slips' : 'holds', [0, -2.05], { color: c.slips ? C.red : C.green, base: 'bottom', bold: true, answer: true });
 
     // The Schmid factor against φ, and the factor this pull needs.
     const P = plotIn(B, right, { lo: 0, hi: 90 }, { lo: 0, hi: 0.6 }, { left: 44, right: 12, top: 26, bottom: 40 });
@@ -114,7 +115,7 @@ export default defineLab({
     }
     line(P, c.curve, { color: C.gold, width: 2.5 });
     dot(P, state.phi, c.m, { color: C.yellow, r: 6, ring: C.text });
-    label(P, `m = ${fig(c.m)}`, [state.phi, c.m], { color: C.yellow, align: state.phi > 60 ? 'right' : 'left', dx: state.phi > 60 ? -10 : 10, dy: 12 });
+    label(P, `m = ${fig(c.m)}`, [state.phi, c.m], { color: C.yellow, align: state.phi > 60 ? 'right' : 'left', dx: state.phi > 60 ? -14 : 14, dy: -12 });
   },
   law: () => [String.raw`\tau_R = \sigma\cos\phi\cos\lambda, \qquad \cos\lambda = \sin\phi\cos\psi`, String.raw`\text{slip when } \tau_R \ge \tau_\text{crss}, \qquad \sigma_y = \frac{\tau_\text{crss}}{\cos\phi\cos\lambda}`],
   liveRows(state, c) {

@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -62,7 +62,7 @@ export default defineLab({
   id: 'couple',
   exam: 'u5',
   title: 'Galvanic',
-  hint: 'Start at equal areas, then shrink the steel: a rivet, then a scratch in paint. Watch the corrosion rate climb.',
+  hint: 'Start at equal areas. Then change the area ratio both ways and read the corrosion rate.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
   defaultState() {
@@ -75,7 +75,7 @@ export default defineLab({
   controls() {
     return `
       ${slider('cp-r', "Copper area over steel area, log₁₀", 0, -2, 3, 0.01)}
-      <p class="tiny">Model Tafel lines: iron dissolving (E = −0.44 V, 60 mV per decade) and oxygen reduced on copper (E = +0.80 V, 120 mV per decade), per square metre of steel. Left: the Evans diagram, potential against log current. Right: the steel’s corrosion rate against the area ratio.</p>`;
+      <p class="tiny">Model Tafel lines: iron dissolving (E = −0.44 V, 60 mV per decade) and oxygen reduced on copper (E = +0.80 V, 120 mV per decade), per square metre of steel. First graph: the Evans diagram, potential against log current. Second graph: the steel’s corrosion rate against the area ratio.</p>`;
   },
   bind(api) {
 
@@ -91,8 +91,8 @@ export default defineLab({
   compute(state) {
     return galvanicChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -114,7 +114,7 @@ export default defineLab({
       kv('Steel’s current density', `${fig(c.ia)} A/m²`),
       kv('Corrosion rate', mmyr(c.rate)),
       kv('Against equal areas', `×${fig(c.rate / c.rateEqual)}`),
-      kv('Closed form against bisection', c.gap.toExponential(0)),
+      kv('Closed form against bisection', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {

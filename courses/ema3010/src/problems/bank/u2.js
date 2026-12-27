@@ -4,6 +4,7 @@
  */
 import { KB } from '@flux/subjects/matsci/vacancies.js';
 import { carburize } from '@flux/subjects/matsci/diffusion.js';
+import { sci } from '../../ui/format.js';
 import { choice, kase, num, problem, range } from '../kit.js';
 import { METALS } from '@flux/subjects/matsci/hallpetch.js';
 
@@ -39,7 +40,7 @@ export default [
     parts: [num('c', ($) => frac($.Q, CELSIUS[$.temp] + 273), '', { label: 'c*', abs: 0, tol: 0.02 })],
     level: 1,
     hints: ['Convert the temperature to kelvin first.', 'c* ≈ exp(−Q_v/kT).'],
-    steps: ($) => [String.raw`$T = ${CELSIUS[$.temp] + 273}$ K, $Q_v/kT = ${Number(($.Q / (KB * (CELSIUS[$.temp] + 273))).toPrecision(3))}$, so $c^* = ${frac($.Q, CELSIUS[$.temp] + 273).toExponential(2)}$`],
+    steps: ($) => [String.raw`$T = ${CELSIUS[$.temp] + 273}$ K, $Q_v/kT = ${Number(($.Q / (KB * (CELSIUS[$.temp] + 273))).toPrecision(3))}$, so $c^* =$ ${sci(frac($.Q, CELSIUS[$.temp] + 273))}`],
     sim: {
       scenario: 'hot',
       setup(s, $) {
@@ -65,7 +66,7 @@ export default [
     parts: [
       pick('zero', 'its vacancy fraction', [
         ['yes', 'yes: given time, the defects anneal out', 'Annealing removes the excess vacancies a quench leaves, down to the equilibrium fraction, not below it.'],
-        ['no', 'no: it settles at c* = e^(−Q/kT), not zero', 'The free energy is lowest with some vacancies present, at any temperature above absolute zero.'],
+        ['no', 'no: it settles at c* = exp(−Q/kT), not zero', 'The free energy is lowest with some vacancies present, at any temperature above absolute zero.'],
       ], () => 'no'),
     ],
     level: 1,
@@ -101,7 +102,7 @@ export default [
     steps: ($) => {
       const D = DIFF($);
       return [
-        String.raw`$D = 2.3\times10^{-5}\exp\!\left(-\dfrac{148000}{8.314(${FURNACE[$.temp] + 273})}\right) = ${D.toExponential(3)}$ m²/s`,
+        String.raw`$D = 2.3\times10^{-5}\exp\!\left(-\dfrac{148000}{8.314(${FURNACE[$.temp] + 273})}\right) = ${(D * 1e12).toPrecision(4)}\times10^{-12}$ m²/s`,
         String.raw`$t = \dfrac{x^2}{4(0.4769)^2 D} = ${Number(caseHours($).toPrecision(3))}$ h`,
       ];
     },
@@ -224,11 +225,11 @@ export default [
     src: 'Flux, written for the Grain size lab',
     topics: ['hall-petch'],
     principles: ['hall-petch'],
-    vars: { metal: choice(['steel', 'mild steel (σ₀ = 70 MPa, k_y = 0.74 MPa·m^½)'], ['titanium', 'titanium (σ₀ = 80 MPa, k_y = 0.40 MPa·m^½)']), d: choice(['5', '5 µm'], ['20', '20 µm'], ['50', '50 µm']) },
+    vars: { metal: choice(['steel', 'mild steel (σ₀ = 70 MPa, k_y = 0.74 MPa√m)'], ['titanium', 'titanium (σ₀ = 80 MPa, k_y = 0.40 MPa√m)']), d: choice(['5', '5 µm'], ['20', '20 µm'], ['50', '50 µm']) },
     text: (T) => `A sample of ${T.metal} has grains ${T.d} across. What is its yield strength, in MPa?`,
     parts: [num('sy', ($) => hallPetch($), 'MPa', { label: 'σ_y' })],
     level: 1,
-    hints: ['σ_y = σ₀ + k_y d^{−1/2}.', 'Put d in metres.'],
+    hints: ['σ_y = σ₀ + k_y 1/√d.', 'Put d in metres.'],
     steps: ($) => [String.raw`$\sigma_y = ${METALS[$.metal].s0} + ${METALS[$.metal].ky}/\sqrt{${$.d} \times 10^{-6}} = ${Number(hallPetch($).toPrecision(3))}$ MPa`],
     sim: { scenario: 'fine', setup(s, $) { Object.assign(s, { metal: $.metal, ld: Math.log10(Number($.d)), s: 0 }); }, read: (c) => ({ sy: c.sy }) },
     cases: [kase('steel, 20 µm', { metal: 'steel', d: '20' }, { sy: 235.5 })],
@@ -250,12 +251,12 @@ export default [
       pick('a', 'the yield strength', [
         ['up', 'it rises', 'More boundary per volume blocks slip more often.'],
         ['down', 'it falls', 'Fewer boundaries, longer pile-ups, less stress needed to pass slip on.'],
-        ['same', 'no change', 'Grain size enters σ_y through k_y d^{−1/2}.'],
+        ['same', 'no change', 'Grain size enters σ_y through k_y 1/√d.'],
       ], ($) => ($.change === 'finer' ? 'up' : 'down')),
     ],
     level: 1,
-    hints: ['Boundaries block slip.', 'σ_y = σ₀ + k_y d^{−1/2}.'],
-    steps: ($) => [$.change === 'finer' ? 'Smaller d, larger d^{−1/2}: stronger.' : 'Larger d, smaller d^{−1/2}: weaker.'],
+    hints: ['Boundaries block slip.', 'σ_y = σ₀ + k_y 1/√d.'],
+    steps: ($) => [$.change === 'finer' ? 'Smaller d, larger 1/√d: stronger.' : 'Larger d, smaller 1/√d: weaker.'],
     sim: { scenario: 'fine', setup(s, $) { s.ld = $.change === 'finer' ? Math.log10(5) : Math.log10(20); }, read: (c) => ({ a: c.sy > 305 ? 'up' : c.sy < 303 ? 'down' : 'same' }) },
     cases: [kase('coarser', { change: 'coarser' }, { a: 'down' })],
   }),

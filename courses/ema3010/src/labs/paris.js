@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -11,7 +11,7 @@ import { PART, parisChecked, parisClosed } from '@flux/subjects/matsci/fatigue.j
  *
  * Shows that a load below yield is not safe forever: at a fifth of yield, a 1 mm crack grows every
  * cycle and breaks the part after 724 000 cycles. Halving the stress multiplies the life by 8.5. The
- * Paris-law life is checked by integrating dN = da/C(ΔK)^m numerically
+ * Paris-law life is checked by integrating dN = da/C(ΔK)ᵐ numerically
  * (packages/subjects/src/matsci/fatigue.js).
  */
 const SCENARIOS = [
@@ -58,7 +58,7 @@ export default defineLab({
   id: 'paris',
   exam: 'u4',
   title: 'Fatigue',
-  hint: 'Read the life at 100 MPa, a fifth of yield. Then double the stress range and see the life fall almost ninefold.',
+  hint: 'Read the life at 100 MPa. Then change the stress range, and then the starting crack.',
   gapLimit: 1e-8,
   scenarios: SCENARIOS,
   defaultState() {
@@ -72,7 +72,7 @@ export default defineLab({
     return `
       ${slider('pa-s', "Stress range Δσ (MPa), from zero", 100, 50, 300, 5)}
       ${slider('pa-a', "Starting crack depth (mm)", 1, 0.5, 5, 0.1)}
-      <p class="tiny">A steel part with an edge crack, Y = 1.12, C = 10⁻¹¹ m/cycle and m = 3 (ΔK in MPa·m^½), K_Ic = 60 MPa·m^½, yield 500 MPa. Left: crack depth against cycles, up to the depth where it runs. Right: the life against the stress range.</p>`;
+      <p class="tiny">A steel part with an edge crack, Y = 1.12, C = 10⁻¹¹ m/cycle and m = 3 (ΔK in MPa√m), K_Ic = 60 MPa√m, yield 500 MPa. First graph: crack depth against cycles, up to the depth where it runs. Second graph: the life against the stress range.</p>`;
   },
   bind(api) {
 
@@ -88,8 +88,8 @@ export default defineLab({
   compute(state) {
     return parisChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -106,20 +106,20 @@ export default defineLab({
   law: () => [String.raw`\frac{da}{dN} = C(\Delta K)^m, \qquad \Delta K = Y\Delta\sigma\sqrt{\pi a}`, String.raw`N_f = \frac{a_c^{1 - m/2} - a_0^{1 - m/2}}{C\,(Y\Delta\sigma\sqrt\pi)^m\,(1 - m/2)}`],
   liveRows(state, c) {
     return [
-      kv('ΔK at the start', `${fig(c.dK0)} MPa·m^½`),
+      kv('ΔK at the start', `${fig(c.dK0)} MPa√m`),
       kv('Growth per cycle at the start', `${fig(c.rate0 * 1e9)} nm`),
       kv('Depth where it runs', `${fig(c.ac * 1000)} mm`),
       kv('Life', `${cyc(c.N)} cycles`),
       kv('Stress range against yield', `${fig((100 * state.ds) / PART.sy)}%`),
-      kv('Closed form against the integral', c.gap.toExponential(0)),
+      kv('Closed form against the integral', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {
-    return cells([['life', `${cyc(c.N)}`], ['runs at', `${fig(c.ac * 1000)} mm`], ['ΔK start', `${fig(c.dK0)} MPa·m^½`], ['of yield', `${fig((100 * state.ds) / PART.sy)}%`]]);
+    return cells([['life', `${cyc(c.N)}`], ['runs at', `${fig(c.ac * 1000)} mm`], ['ΔK start', `${fig(c.dK0)} MPa√m`], ['of yield', `${fig((100 * state.ds) / PART.sy)}%`]]);
   },
   coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> Below a threshold ΔK, a few MPa·m^½ in steel, a crack does not grow at all; a mean stress, overloads and the environment all change the rate; and finding a crack in time is what inspection intervals are for.`;
-    return { title: 'Below yield, and still failing', body: `Each cycle the crack grows by C(ΔK)^m: ${fig(c.rate0 * 1e9)} nm at first, faster as it deepens. At ${fig((100 * state.ds) / PART.sy)}% of yield it reaches ${fig(c.ac * 1000)} mm, where K_max = K_Ic, after ${cyc(c.N)} cycles. Life goes roughly as Δσ^{−3}: halve the stress and it lasts about eight times longer, not forever. ${leavesOut}` };
+    const leavesOut = String.raw`<b>What the course model leaves out.</b> Below a threshold ΔK, a few MPa√m in steel, a crack does not grow at all; a mean stress, overloads and the environment all change the rate; and finding a crack in time is what inspection intervals are for.`;
+    return { title: 'Below yield, and still failing', body: `Each cycle the crack grows by C(ΔK)ᵐ: ${fig(c.rate0 * 1e9)} nm at first, faster as it deepens. At ${fig((100 * state.ds) / PART.sy)}% of yield it reaches ${fig(c.ac * 1000)} mm, where K_max = K_Ic, after ${cyc(c.N)} cycles. Life goes roughly as 1/Δσ³: halve the stress and it lasts about eight times longer, not forever. ${leavesOut}` };
   },
   app: false,
 });

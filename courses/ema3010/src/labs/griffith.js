@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -29,7 +29,7 @@ function apply(id, state) {
 const KEYS = [['gf-a', 'amm'], ['gf-s', 'sigma']];
 
 const mpa = (x) => `${fig(x)} MPa`;
-const kk = (x) => `${fig(x)} MPa·m^½`;
+const kk = (x) => `${fig(x)} MPa√m`;
 
 function tip(B, rect, state, c) {
   const rmax = Math.max(1, 3 * c.rp * 1000);
@@ -56,7 +56,7 @@ function map(B, rect, state, c) {
     return [a, c.KIc / Math.sqrt(Math.PI * a / 1000)];
   });
   line(P, pts, { color: C.red, width: 2.5 });
-  label(P, 'fracture: K = K_Ic', [50, c.KIc / Math.sqrt(Math.PI * 0.05)], { color: C.red, align: 'right', dy: 14 });
+  label(P, 'fracture: K = KIc', [50, c.KIc / Math.sqrt(Math.PI * 0.05)], { color: C.red, align: 'right', dy: 14 });
   seg(P, [0.3, c.sy], [50, c.sy], { color: alpha(C.muted, 0.8), width: 1.5, dash: [5, 4] });
   label(P, 'yields above this', [0.35, c.sy], { color: C.muted, align: 'left', dy: -10 });
   dot(P, state.amm, state.sigma, { color: c.breaks ? C.red : C.pink, r: 6, ring: C.text });
@@ -66,7 +66,7 @@ export default defineLab({
   id: 'griffith',
   exam: 'u4',
   title: 'Crack',
-  hint: 'Set 4340 steel at half its yield strength and grow the crack. Watch where the dot crosses the fracture curve while the stress stays far below yield.',
+  hint: 'Set 4340 steel at half its yield strength and change the crack length. Watch the point against the fracture curve.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
   defaultState() {
@@ -78,10 +78,10 @@ export default defineLab({
   sweep: () => ({ key: 'amm', lo: 0.5, hi: 30 }),
   controls() {
     return `
-      <label class="field"><span>Alloy</span><select id="gf-al">${Object.entries(ALLOYS).map(([id, m]) => [id, `${m.name}: K_Ic = ${m.KIc} MPa·m^½, σ_y = ${m.sy} MPa`]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
+      <label class="field"><span>Alloy</span><select id="gf-al">${Object.entries(ALLOYS).map(([id, m]) => [id, `${m.name}: K_Ic = ${m.KIc} MPa√m, σ_y = ${m.sy} MPa`]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
       ${slider('gf-a', "Crack half-length a (mm)", 5, 0.5, 30, 0.1)}
       ${slider('gf-s', "Stress σ (MPa)", 300, 50, 1500, 10)}
-      <p class="tiny">A through crack of length 2a in a plate much wider than the crack, loaded across the crack. Typical toughness and yield values. Left: the opening stress ahead of a tip, with the yield stress and Irwin’s plastic zone. Right: stress against crack length; above the curve the plate breaks, above the dashed line it yields.</p>`;
+      <p class="tiny">A through crack of length 2a in a plate much wider than the crack, loaded across the crack. Typical toughness and yield values. First graph: the opening stress ahead of a tip, with the yield stress and Irwin’s plastic zone. Second graph: stress against crack length; above the curve the plate breaks, above the dashed line it yields.</p>`;
   },
   bind(api) {
     document.getElementById('gf-al')?.addEventListener('change', (e) => {
@@ -103,8 +103,8 @@ export default defineLab({
   compute(state) {
     return crackChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -126,7 +126,7 @@ export default defineLab({
       kv('Breaking stress at this crack', mpa(c.sc)),
       kv('Safety factor on yield', fig(c.safety)),
       kv('Plastic zone', `${fig(c.rp * 1000)} mm`),
-      kv('σ√(πa) against the tip field', c.gap.toExponential(0)),
+      kv('σ√(πa) against the tip field', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {

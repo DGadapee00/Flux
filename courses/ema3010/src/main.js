@@ -137,6 +137,8 @@ function applyBlind() {
   if (practiceBlind || workFirst) camera.layers.disable(ANSWER_LAYER);
   else camera.layers.enable(ANSWER_LAYER);
   document.body.classList.toggle('work-first', workFirst);
+  // A flat lab hides its results when it is drawn, so draw it again.
+  app.dirty = true;
   const b = document.getElementById('btn-work-first');
   if (b) {
     b.setAttribute('aria-pressed', String(workFirst));
@@ -447,7 +449,7 @@ function drawStage(changed) {
   }
   const relayout = layoutChanged(performance.now());
   if (changed || relayout || stageKind !== lab.id) {
-    stage.show(lab, slice());
+    stage.show(lab, slice(), undefined, { blind: practiceBlind || workFirst });
     stageKind = lab.id;
   }
 }

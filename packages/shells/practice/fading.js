@@ -25,6 +25,9 @@ const GUIDED_KINDS = new Set(['numeric', 'derivation']);
 
 export const guidedKind = (t) => GUIDED_KINDS.has(t.kind) || (!t.kind && (t.parts || []).some((p) => p.kind === 'numeric' || p.kind === 'symbolic'));
 
+/** The numbers a statement gives, in order. */
+const givenNumbers = (text) => (String(text).match(/\d+(?:\.\d+)?/g) || []).join(' ');
+
 const solvedRight = (it) => !!it && ((it.clean || 0) > 0 || (it.gOk || 0) > 0);
 
 export function createFading({ instance, render }) {
@@ -33,18 +36,28 @@ export function createFading({ instance, render }) {
     return templates.filter((t) => t.ch === ch && guidedKind(t) && solvedRight(progress.get(t.id))).length;
   }
 
-  /** A different seed for the worked example, one whose numbers are not the student's. */
+  /**
+   * A different seed for the worked example, one whose given numbers are not the student's. The same
+   * numbers with another question can give the answer away: the solid's share is one minus the liquid's.
+   * A template whose numbers never change still gets an example, with something else different.
+   */
   function exampleSeed(tpl, seed) {
-    const mine = JSON.stringify(instance(tpl, seed).$);
-    for (let k = 1; k <= 12; k++) {
+    const mine = instance(tpl, seed);
+    const values = JSON.stringify(mine.$);
+    const numbers = givenNumbers(render(mine).text);
+    let spare = null;
+    for (let k = 1; k <= 40; k++) {
       const s = ((seed + 7919 * k) % 99991) + 1;
       try {
-        if (JSON.stringify(instance(tpl, s).$) !== mine) return s;
+        const other = instance(tpl, s);
+        if (JSON.stringify(other.$) === values) continue;
+        if (givenNumbers(render(other).text) !== numbers) return s;
+        spare ??= s;
       } catch {
         /* an invalid draw: try the next */
       }
     }
-    return null;
+    return spare;
   }
 
   /** What help this attempt gets. `again` marks "same problem, new numbers" right after its solution. */

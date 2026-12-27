@@ -33,7 +33,7 @@ export default {
   'u2.7.hall-petch': {
     traps: {
       sy: [
-        [($) => hallPetch($, 1), 'Put d in metres: k_y is in MPa·m^½, so 20 µm is 2 × 10⁻⁵ m.'],
+        [($) => hallPetch($, 1), 'Put d in metres: k_y is in MPa√m, so 20 µm is 2 × 10⁻⁵ m.'],
         [($) => hallPetch($, 1e-6, 1), 'The power is −1/2, not −1: σ_y = σ₀ + k_y/√d.'],
       ],
     },
