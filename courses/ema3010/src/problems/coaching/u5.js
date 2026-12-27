@@ -12,7 +12,7 @@ export default {
     traps: {
       Mn: [
         [($) => numberAvg($, true), 'That is the weight average, M̄_w = m₀(1 + p)/(1 − p). The number average counts every chain once.'],
-        [($) => numberAvg($, false, 1), 'That is the degree of polymerisation. Multiply by 104 g/mol.'],
+        [($) => numberAvg($, false, 1), 'That is the degree of polymerization. Multiply by 104 g/mol.'],
       ],
     },
   },

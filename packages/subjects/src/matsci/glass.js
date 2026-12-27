@@ -50,3 +50,9 @@ export function paneChecked(state) {
   const ltNum = paneNumeric(state);
   return { ...cf, ltNum, gap: Math.abs(ltNum - cf.lt) / Math.max(1, Math.abs(cf.lt)) };
 }
+
+export const YEAR = 3.156e7;
+/** How far the pane's top has sunk after `years`, in metres, while it is still small. */
+export const sunkAfter = (TC, years = 1) => SODA.drop * 10 ** (Math.log10(years) - paneClosed({ TC }).ly);
+/** How much thicker the glass has grown at a share `z` of the way down, as a strain. Glass keeps its volume. */
+export const thicker = (TC, z, years = 1) => (2 * sunkAfter(TC, years) * z) / SODA.H;

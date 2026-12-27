@@ -1,126 +1,219 @@
-import { fig, sci } from '../ui/format.js';
-import { cells, kv } from '../ui/shared.js';
-import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
-import { PS, chainsChecked, modulus } from '@flux/subjects/matsci/polymer.js';
-
 /**
-* Chains: a polymer's chain lengths, set by how likely each chain is to add one more unit, and what
- * they do to its glass transition, the stiffness drawn against temperature.
+ * Chains: a box of tangled polymer chains and a plastic strip with a weight on it, under the plastic's stiffness against
+ * temperature. Then a window, and how far its glass sinks in a year.
  *
- * Shows that a plastic does not melt at one sharp temperature like a metal: through its glass
- * transition its stiffness falls about a thousandfold over a few tens of degrees. Short chains lower
- * the transition: polystyrene with M̄_n = 10 400 g/mol softens at 90 °C, not 100. The Flory averages
- * are checked by summing the distribution term by term (packages/subjects/src/matsci/polymer.js).
+ * Shows that a plastic has no sharp melting point: it goes soft over a few tens of degrees, sooner when its chains are
+ * short. Glass does the same, hundreds of degrees higher, so a window at room temperature does not flow. The averages
+ * are checked by summing the chain lengths, the strip by its energy, and the pane by adding up slices
+ * (packages/subjects/src/matsci/polymer.js and glass.js).
  */
-const SCENARIOS = [
-  { id: 'long', name: 'Long chains, p = 0.999', lx: 3 },
-  { id: 'mid', name: 'Medium chains, p = 0.99', lx: 2 },
-  { id: 'short', name: 'Short chains, p = 0.9', lx: 1 },
-  { id: 'vlong', name: 'Very long chains, p = 0.9999', lx: 4 },
+import { SODA, paneClosed, paneNumeric, sunkAfter, thicker } from '@flux/subjects/matsci/glass.js';
+import { PS, chainsClosed, chainsNumeric, droop, loadOf, modulus } from '@flux/subjects/matsci/polymer.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { defineScene, mover, term, total } from '../scene/lab.js';
+import { fig, ten } from '../ui/format.js';
+
+const { PI, abs, cos, exp, log10, max, min, round, sin } = Math;
+/** `T` is where the lab rests when nothing moves, and `goal` is where Play stops. */
+const scenarios = [
+  { id: 'long', short: 'Long chains', name: 'Polystyrene, 1000 units a chain', mat: 'ps', lx: 3, T: 110, goal: 125 },
+  { id: 'mid', short: 'Medium', name: 'Polystyrene, 100 units a chain', mat: 'ps', lx: 2, T: 95, goal: 125 },
+  { id: 'short', short: 'Short chains', name: 'Polystyrene, 10 units a chain', mat: 'ps', lx: 1, T: 20, goal: 60 },
+  { id: 'room', short: 'Window, 20 °C', name: 'A window at room temperature', mat: 'glass', lx: 3, T: 20, goal: 20 },
+  { id: 'anneal', short: '500 °C', name: 'A window near its transition', mat: 'glass', lx: 3, T: 500, goal: 500 },
+  { id: 'soft', short: '570 °C', name: 'A window just above it', mat: 'glass', lx: 3, T: 570, goal: 570 },
 ];
+const X = [-2.55, 3.15];
+const BOX = { x: [-2.95, 0.35], y: [-3.28, -0.82] };
+const ARM = { x: 0.98, y: -1.05, L: 2.05 };
+const PANE = { x: [-2.35, -0.25], y: [-3.15, -0.9] };
+const SIDE = 1.9;
+const top = (s) => (s.mat === 'ps' ? 160 : 700);
+const least = (s) => (s.mat === 'ps' ? 0 : 20);
+const AGE = log10(1.38e10);
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, lx: sc.lx });
-}
-
-const KEYS = [['ch-p', 'lx']];
-
-const gmol = (m) => `${fig(m)} g/mol`;
-
-function lengths(B, rect, state, c) {
-  const P = plotIn(B, rect, { lo: 1, hi: 1e6, log: true }, { lo: 0, hi: 0.62 });
-  axes(P, { xLabel: 'chain length (repeat units)', yLabel: 'share of the mass, per e-fold of length', yFmt: (v) => fig(v) });
-  const q = 1 - c.p;
-  const pts = Array.from({ length: 241 }, (_, k) => {
-    const i = 10 ** (k / 40);
-    // Mass share per ln i: i × (i (1 − p)² p^{i − 1}).
-    return [i, i * i * q * q * Math.exp((i - 1) * Math.log(c.p))];
+/** One long path that wanders round the box. Cutting it makes the chains, so shorter chains are the same picture with more cuts. */
+const STEPS = 900;
+const PER = 4; // repeat units in each drawn step
+const PATH = (() => {
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const [w, h] = [BOX.x[1] - BOX.x[0] - 0.24, BOX.y[1] - BOX.y[0] - 0.24];
+  let [x, y, a] = [w / 2, h / 2, 0.4];
+  return Array.from({ length: STEPS + 1 }, () => {
+    a += 1.5 * (rnd() - 0.5);
+    let [u, v] = [x + 0.085 * cos(a), y + 0.085 * sin(a)];
+    if (u < 0 || u > w) { a = PI - a; u = min(w, max(0, u)); }
+    if (v < 0 || v > h) { a = -a; v = min(h, max(0, v)); }
+    [x, y] = [u, v];
+    return { x: BOX.x[0] + 0.12 + x, y: BOX.y[0] + 0.12 + y, cut: rnd(), p: 2 * PI * rnd(), w: 0.35 + 0.5 * rnd() };
   });
-  poly(P, [[1, 0], ...pts, [1e6, 0]], { fill: alpha(C.gold, 0.25), stroke: null });
-  line(P, pts, { color: C.gold, width: 2 });
-  seg(P, [c.DP, 0], [c.DP, 0.58], { color: alpha(C.blue, 0.8), width: 1.5, dash: [4, 4] });
-  label(P, `number average ${fig(c.DP)} units`, [c.DP, 0.58], { color: C.blue, align: c.DP > 3e4 ? 'right' : 'left', dx: c.DP > 3e4 ? -6 : 6 });
+})();
+
+const span = (ly) => (ly > 4 ? `${ten(ly)} years` : ly > 0 ? `${fig(10 ** ly)} years` : ly > -2.6 ? `${fig(365.25 * 10 ** ly)} days` : ly > -3.95 ? `${fig(8766 * 10 ** ly)} hours` : `${fig(525960 * 10 ** ly)} minutes`);
+const stiff = (E) => (E >= 1e9 ? `${fig(E / 1e9)} GPa` : E >= 1e6 ? `${fig(E / 1e6)} MPa` : `${fig(E / 1e3)} kPa`);
+const length = (m) => (m >= 0.01 ? `${fig(100 * m)} cm` : m >= 1e-4 ? `${fig(1000 * m)} mm` : m >= 1e-9 ? `${fig(1e6 * m)} µm` : 'less than an atom');
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const map = createWindow(stage, { x: { name: 'temperature', unit: '°C', at: X }, y: { name: 'stiffness', unit: '', at: [0.72, 3.1], bare: true } });
+  const line = (o) => createLines(stage, { most: 260, ...o });
+  const tag = (text, more) => stage.tag(text, { cls: 'part', ...more });
+  const dot = stage.bead(0.13, M.yellow);
+  const plate = (color, answer = true) => stage.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color, transparent: true })), answer);
+  const wedge = stage.add(new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(18), 3)), new THREE.MeshBasicMaterial({ color: M.blue, side: THREE.DoubleSide })), true);
+  wedge.frustumCulled = false;
+  const weight = stage.add(new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26), new THREE.MeshBasicMaterial({ color: 0xc9c3bd })), true);
+  return {
+    stage, map, dot, pick: grip(dot, 0.42), glass: plate(M.blue), wedge, weight,
+    curve: line({ color: M.gold, width: 3.2, opacity: 1, answer: true }), turn: line({ color: M.red, width: 1.6, opacity: 0.75, answer: true }), age: line({ color: M.white, width: 1.5, opacity: 0.6, answer: true }),
+    rim: line({ color: M.white, width: 1.8, opacity: 0.55 }), chains: line({ color: M.blue, width: 1.9, opacity: 0.62, most: STEPS + 10, answer: true }), one: line({ color: M.yellow, width: 3, opacity: 1, most: STEPS + 10, answer: true }),
+    ends: line({ color: M.red, width: 4, opacity: 1, most: 2 * STEPS, answer: true }), strip: line({ color: M.gold, width: 7, opacity: 1, answer: true }), clamp: line({ color: M.white, width: 6, opacity: 0.7 }), level: line({ color: M.white, width: 1.3, opacity: 0.35 }),
+    marks: Array.from({ length: 4 }, () => stage.tag('', { cls: 'tick', rank: 3 })),
+    tags: {
+      now: tag('', { cls: 'part live', rank: 9, answer: true, color: CSS.yellow }), Tg: tag('', { rank: 7, answer: true, color: CSS.red }), age: tag('age of the universe', { rank: 6, answer: true }),
+      left: tag('', { rank: 6, given: true }), right: tag('', { rank: 7, answer: true }), low: tag('', { rank: 5, answer: true }), hint: stage.tag('', { cls: 'hint', rank: 4 }),
+    },
+    offered: true,
+  };
 }
 
-function stiffness(B, rect, state, c) {
-  const P = plotIn(B, rect, { lo: 0, hi: 180 }, { lo: 1e2, hi: 1e10, log: true });
-  axes(P, { xLabel: 'temperature (°C)', yLabel: 'Young’s modulus (Pa)' });
-  const pts = Array.from({ length: 181 }, (_, T) => [T, modulus(T, c)]);
-  line(P, pts, { color: C.gold, width: 2.5 });
-  seg(P, [c.Tg, 1e2], [c.Tg, 1e10], { color: alpha(C.red, 0.7), width: 1.5, dash: [4, 4] });
-  label(P, `Tg = ${fig(c.Tg)} °C`, [c.Tg, 3e9], { color: C.red, align: c.Tg > 120 ? 'right' : 'left', dx: c.Tg > 120 ? -6 : 6, dy: 14 });
-  label(P, c.entangled ? 'rubbery: chains tangled' : 'flows: too short to tangle', [178, c.entangled ? PS.Er : PS.Eflow], { color: C.muted, align: 'right', dy: -16 });
-}
-
-export default defineLab({
-  id: 'chains',
-  exam: 'u5',
-  title: 'Chains',
-  hint: 'Read the glass transition of the long chains. Then change how long the chains are.',
-  gapLimit: 1e-9,
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('long', s);
-    return s;
+export default defineScene({
+  id: 'chains', exam: 'u5', title: 'Chains', hint: 'Drag the yellow bead to warm the plastic and watch the strip. Then change how long the chains are.', gapLimit: 1e-2, scenarios,
+  scene: {
+    views: { box: { label: 'Box', flat: true, dir: [0, 0, 1], at: [0, -0.08, 0], w: 3.62, h: 3.72 } },
+    hand: {
+      parts: (h) => [{ grip: h.pick, axis: 'x' }],
+      down(s, h) {
+        h.offered = false;
+        Object.assign(s.run, { playing: false, stopAt: null, touched: true });
+      },
+      move(s, h, at) { s.T = round(min(top(s), max(least(s), h.map.inv('x', at)))); },
+    },
   },
-  applyScenario: apply,
-  sweep: () => ({ key: 'lx', lo: 1, hi: 4 }),
-  controls() {
-    return `
-      ${slider('ch-p', "Chance a chain grows on, as −log₁₀(1 − p)", 3, 1, 4, 0.01)}
-      <p class="tiny">Polystyrene’s constants: repeat unit 104 g/mol, T_g,∞ = 100 °C, K = 1.0 × 10⁵ K·g/mol; chains entangle above about 35 000 g/mol. First graph: the share of the mass in chains of each length. Second graph: Young’s modulus against temperature.</p>`;
+  sliders: [
+    ['T', 'Temperature (°C)', (s) => [least(s), top(s), 1], CSS.yellow],
+    ['lx', 'Units in a chain, on average', [1, 4, 0.01], CSS.red, 1],
+  ],
+  hidden: (s, key) => key === 'lx' && s.mat !== 'ps',
+  set(s, key, v) {
+    s[key] = v;
+    s.run.playing = false;
   },
-  bind(api) {
-
-    for (const [id, key] of KEYS) bindSlider(id, (s, v) => { s[key] = v; }, api);
+  note: 'Each drawn step of a chain stands for 4 units, and red marks a chain’s end. The strip is 100 mm long and 3 mm thick, with 10 g on its tip. The stiffness of the rubber and of the melt are model values. Glass far below 550 °C is taken from the line measured above it, so its times are only sizes.',
+  ...mover('T', { from: least, to: (s) => s.goal, watch: 9 }),
+  sweep: (s) => ({ key: 'T', lo: least(s), hi: top(s) }),
+  compute(s) {
+    const chain = chainsClosed(s);
+    const E = modulus(s.T, chain);
+    const bent = droop(loadOf(E));
+    return { ...chain, E, sag: 1000 * 0.1 * bent.sag, bent, ...paneClosed({ TC: s.T }), sunk: sunkAfter(s.T), soft: s.mat === 'ps' ? s.T > chain.Tg : s.T > SODA.Ta };
   },
-  syncControls(state) {
-
-    for (const [id, key] of KEYS) {
-      const e = document.getElementById(id);
-      if (e && document.activeElement !== e) e.value = String(state[key]);
+  verify(s, c) {
+    if (s.mat === 'glass') return abs(paneNumeric({ TC: s.T }) - c.lt) / max(1, abs(c.lt));
+    const sums = chainsNumeric(s);
+    const k = loadOf(c.E);
+    return max(abs(sums.Mn - c.Mn) / c.Mn, abs(sums.Mw - c.Mw) / c.Mw, abs(c.bent.m0 ** 2 / (2 * k * sin(c.bent.tip)) - 1));
+  },
+  init: build,
+  syncViews(s, c, ctx) {
+    const h = ctx.handle;
+    const { stage, map, tags } = h;
+    const ps = s.mat === 'ps';
+    if (h.mat !== s.mat) {
+      map.label({ y: ps ? { name: 'stiffness' } : { name: 'years to sink 0.1 mm' } });
+      map.fit({ x: [0, top(s)], y: ps ? [2.4, 10.4] : [-8, 54] }, true);
+      h.mat = s.mat;
     }
-  },
-  compute(state) {
-    return chainsChecked(state);
-  },
-  draw(canvas, state, c, view) {
-    const B = begin(canvas, view);
-    const W = B.free.x1 - B.free.x0;
-    const H = B.free.y1 - B.free.y0;
-    const wide = W > 1.5 * H && W > 560;
-    const both = wide || H > 420;
-    if (!both) {
-      stiffness(B, B.free, state, c);
-      return;
+    map.face(ctx);
+    const P = (T, v, z = 0.08) => [map.X(T), map.Y(v), z];
+    const put = (t, words, x, y, on = true) => { stage.say(t, words); t.position.set(x, y, 0.4); stage.show(t, on); };
+    const marks = ps ? [[3, '1 kPa'], [6, '1 MPa'], [9, '1 GPa']] : [[0, '1'], [20, '10²⁰'], [40, '10⁴⁰']];
+    h.marks.forEach((t, i) => put(t, marks[i]?.[1] ?? '', X[0] - 0.36, marks[i] ? map.Y(marks[i][0]) : 0, !!marks[i]));
+
+    const at = ps ? (T) => log10(modulus(T, c)) : (T) => paneClosed({ TC: T }).ly;
+    h.curve.draw(Array.from({ length: 141 }, (_, i) => { const T = least(s) + ((top(s) - least(s)) * i) / 140; return P(T, at(T)); }));
+    const Tg = ps ? c.Tg : SODA.Ta;
+    const dash = (a, b) => Array.from({ length: 22 }, (_, i) => [0, 0.55].map((d) => a.map((v, k) => v + ((b[k] - v) * (i + d)) / 22)));
+    h.turn.draw(...dash([map.X(Tg), map.at.y[0], 0.05], [map.X(Tg), map.at.y[1], 0.05]));
+    h.age.draw(...(ps ? [] : dash([X[0], map.Y(AGE), 0.05], [X[1], map.Y(AGE), 0.05])));
+    h.dot.position.set(...P(s.T, at(s.T), 0.3));
+    h.pick.visible = !ctx.blind;
+
+    const [, Yd] = h.dot.position.toArray();
+    const Xd = map.X(s.T);
+    const heat = 1 / (1 + exp(-(s.T - Tg) / (ps ? 6 : 14)));
+    h.strip.o.visible = h.weight.visible = h.chains.o.visible = h.one.o.visible = h.ends.o.visible = ps && !ctx.blind;
+    h.clamp.o.visible = h.level.o.visible = ps;
+    h.glass.visible = h.wedge.visible = !ps && !ctx.blind;
+    if (ps) {
+      h.rim.draw([[BOX.x[0], BOX.y[0]], [BOX.x[1], BOX.y[0]], [BOX.x[1], BOX.y[1]], [BOX.x[0], BOX.y[1]], [BOX.x[0], BOX.y[0]]]);
+      // Frozen chains only tremble. Once they are free each part swings widely.
+      const far = 0.012 + 0.012 * (s.T / 100) + 0.07 * heat;
+      const Q = PATH.map((q, i) => [q.x + far * sin(q.p + q.w * s.T), q.y + far * sin(1.7 * q.p + 0.8 * q.w * s.T), 0.05 + (i % 3) * 0.01]);
+      const gone = 1 - c.p ** PER;
+      const chains = [[Q[0]]];
+      for (let i = 1; i <= STEPS; i++) {
+        const [a, b] = [Q[i - 1], Q[i]];
+        if (PATH[i].cut < gone) { const cut = (f) => a.map((v, k) => v + (b[k] - v) * f); chains.at(-1).push(cut(0.28)); chains.push([cut(0.72)]); }
+        chains.at(-1).push(b);
+      }
+      // The chain through the middle of the path is picked out.
+      let n = 0;
+      const pick = chains.findIndex((l) => (n += l.length) > STEPS / 2);
+      h.chains.draw(...chains.filter((_, i) => i !== pick));
+      h.one.draw(chains[pick].map(([x, y]) => [x, y, 0.15]));
+      h.ends.draw(...chains.flatMap((l) => [l[0], l.at(-1)].map(([x, y]) => [[x - 0.014, y, 0.18], [x + 0.014, y, 0.18]])));
+      h.clamp.draw([[ARM.x, ARM.y - 0.2, 0.1], [ARM.x, ARM.y + 0.2, 0.1]]);
+      h.level.draw(...dash([ARM.x, ARM.y, 0.02], [ARM.x + ARM.L, ARM.y, 0.02]));
+      const bent = c.bent.pts.filter((_, i) => i % 5 === 0).map(([x, y]) => [ARM.x + ARM.L * x, ARM.y - ARM.L * y, 0.12]);
+      h.strip.draw(bent);
+      h.weight.position.set(bent.at(-1)[0], bent.at(-1)[1] - 0.17, 0.2);
+    } else {
+      const [x0, x1, y0, y1] = [...PANE.x, ...PANE.y];
+      h.rim.draw([[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]], [[SIDE - 0.75, y0], [SIDE + 0.75, y0]]);
+      const drop = min(0.8, c.sunk);
+      const tall = (y1 - y0) * (1 - drop);
+      const color = new THREE.Color(M.blue).multiplyScalar(0.55).lerp(new THREE.Color(0xff9a4a), min(1, max(0, (s.T - 420) / 260)));
+      h.glass.position.set((x0 + x1) / 2, y0 + tall / 2, 0.02);
+      h.glass.scale.set(x1 - x0 - 0.05, tall, 1);
+      h.glass.material.color.copy(color);
+      h.glass.material.opacity = 0.6;
+      const w = (z) => 0.09 * (1 + min(5, thicker(s.T, z)));
+      const [a, b] = [w(0), w(1)];
+      const q = h.wedge.geometry.attributes.position;
+      q.array.set([SIDE - a, y0 + tall, 0.1, SIDE + a, y0 + tall, 0.1, SIDE + b, y0, 0.1, SIDE - a, y0 + tall, 0.1, SIDE + b, y0, 0.1, SIDE - b, y0, 0.1]);
+      q.needsUpdate = true;
+      h.wedge.material.color.copy(color);
     }
-    const a = wide ? { ...B.free, x1: B.free.x0 + 0.55 * W } : { ...B.free, y1: B.free.y0 + 0.55 * H };
-    const b = wide ? { ...B.free, x0: a.x1 } : { ...B.free, y0: a.y1 };
-    lengths(B, a, state, c);
-    stiffness(B, b, state, c);
+    const flip = Xd > 1.2;
+    put(tags.now, ps ? stiff(c.E) : span(c.ly), flip ? Xd - 0.78 : Xd + 0.8, min(2.85, Yd + 0.26));
+    put(tags.Tg, ps ? `Tg = ${fig(c.Tg)} °C` : 'glass transition', map.X(Tg) + (map.X(Tg) > 1.6 ? -0.85 : 0.75), ps ? 2.9 : 2.35);
+    put(tags.age, 'age of the universe', -1.35, map.Y(AGE) + 0.17, !ps);
+    put(tags.left, ps ? 'chains, closer up' : 'the window', ps ? -1.3 : -1.3, ps ? BOX.y[1] + 0.2 : PANE.y[1] + 0.2);
+    put(tags.right, ps ? `tip drops ${fig(c.sag)} mm` : 'from the side', ps ? 2.1 : SIDE, ps ? ARM.y + 0.4 : PANE.y[1] + 0.2);
+    put(tags.low, ps ? (c.soft ? (c.entangled ? 'a rubber' : 'it runs') : 'a hard glass') : 'after a year', ps ? 2.45 : 0.75, ps ? -3.2 : -2);
+    put(tags.hint, 'Drag the yellow bead', min(1.9, max(-1.4, Xd)), Yd > 1.7 ? Yd - 0.55 : Yd + 0.75, h.offered && !ctx.blind);
+    return [];
   },
-  law: () => [String.raw`\bar M_n = \sum x_i M_i = \frac{m_0}{1 - p}, \qquad \bar M_w = \frac{m_0(1 + p)}{1 - p}`, String.raw`\text{DP} = \frac{\bar M_n}{m_0}, \qquad T_g = T_{g,\infty} - \frac{K}{\bar M_n}`],
-  liveRows(state, c) {
-    return [
-      kv('p', fig(c.p)),
-      kv('M̄_n and M̄_w', `${gmol(c.Mn)}, ${gmol(c.Mw)}`),
-      kv('Dispersity M̄_w/M̄_n', fig(c.PDI)),
-      kv('Degree of polymerisation', fig(c.DP)),
-      kv('Glass transition', `${fig(c.Tg)} °C`),
-      kv('Closed form against the term-by-term sum', sci(c.gap, 0)),
-    ].join('');
+  law: (s) => (s.mat === 'glass'
+    ? [String.raw`\eta=\eta_0\,e^{Q/R\textcolor{#f4d345}{T}}`, String.raw`t=\frac{6\eta\,\Delta}{\rho gH^2}`]
+    : [String.raw`\bar M_n=\frac{m_0}{1-p}`, String.raw`\textcolor{#fc6255}{T_g}=T_{g,\infty}-\frac{K}{\bar M_n}`]),
+  liveRows(s, c) {
+    if (s.mat === 'glass') return total('time to sink 0.1 mm', span(c.ly)) + term('temperature', `${fig(s.T)} °C`, CSS.yellow) + term('viscosity', `${ten(c.le)} Pa·s`) + term('sinks in a year', c.sunk > 0.5 ? 'all the way' : length(c.sunk));
+    return total('stiffness now', stiff(c.E)) + term('temperature', `${fig(s.T)} °C`, CSS.yellow) + term('softens near', `${fig(c.Tg)} °C`, CSS.red) + term('units in a chain', fig(c.DP)) + term('average mass, by count', `${fig(c.Mn / 1000)} kg/mol`)
+      + term('average mass, by weight', `${fig(c.Mw / 1000)} kg/mol`) + term('strip’s tip drops', `${fig(c.sag)} mm`);
   },
-  readout(state, c) {
-    return cells([['M̄_n', gmol(c.Mn)], ['T_g', `${fig(c.Tg)} °C`], ['dispersity', fig(c.PDI)], ['DP', fig(c.DP)]]);
+  coach(s, c) {
+    if (s.mat === 'glass') {
+      if (c.ly > 4) return { title: 'It does not flow', body: `The pane needs about ${ten(c.ly)} years to sink by 0.1 mm. Old panes are thick at one edge because they were made that way, and someone set the thick edge down.` };
+      if (s.T < SODA.Ta) return { title: 'Slow, but it moves', body: `In ${span(c.ly)} the pane sinks by the thickness of a hair. Makers hold glass near this heat so that its inner stresses fade while it keeps its shape.` };
+      return { title: 'It slumps', body: `0.1 mm takes ${span(c.ly)}. The bottom carries the most weight, so it spreads the most. Nothing melted. The same glass grew runnier.` };
+    }
+    if (!c.soft) return { title: 'Frozen in place', body: `The chains tremble but cannot pass each other. The strip is stiff at ${stiff(c.E)}. ${c.DP < 300 ? 'Chain ends leave loose room around them, and there are many here, so it will soften early.' : 'Its atoms are as disordered as a liquid’s, so there is nothing to melt.'}` };
+    if (c.entangled) return { title: 'A rubber', body: `Parts of each chain swing freely now, but the chains are knotted round each other. The tangles hold the strip together at ${stiff(c.E)}.` };
+    return { title: 'It runs', body: 'The chains are too short to tangle. Once they can slide, nothing holds them, and the plastic flows like syrup.' };
   },
-  coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> The transition’s width and the rubbery plateau depend on how fast you measure; crystalline polymers also have a melting point above T_g; and plasticisers lower T_g as short chains do.`;
-    if (!c.entangled) return { title: 'Short chains: brittle, then runny', body: `At M̄_n = ${gmol(c.Mn)} the chains are too short to tangle, so above T_g = ${fig(c.Tg)} °C there is no rubbery plateau: the polymer flows. Their many ends also lower T_g below polystyrene’s 100 °C. ${leavesOut}` };
-    return { title: 'A transition, not a melting point', body: `Below ${fig(c.Tg)} °C the chains are frozen and the modulus is about 3 GPa. Through T_g they start to slide past each other and it falls a thousandfold to a rubbery plateau, where the tangles hold it together. There is no sharp melting point. ${leavesOut}` };
-  },
-  app: false,
 });

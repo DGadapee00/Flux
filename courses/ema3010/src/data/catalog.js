@@ -53,10 +53,10 @@ export const EXAMS = [
   {
     id: 'u5',
     n: 6,
-    title: 'Polymers, glasses and corrosion',
-    chapters: '6',
+    title: 'Polymers, composites and corrosion',
+    chapters: '6.1–6.6',
     date: 'Unit 6',
-    labs: ['chains', 'pane', 'couple'],
+    labs: ['chains', 'composite', 'couple'],
     coming: [],
   },
 ];
@@ -78,7 +78,7 @@ export const LAB_META = {
   paris: { id: 'paris', exam: 'u4', title: 'Fatigue' },
   creep: { id: 'creep', exam: 'u4', title: 'Creep' },
   chains: { id: 'chains', exam: 'u5', title: 'Chains' },
-  pane: { id: 'pane', exam: 'u5', title: 'Glass' },
+  composite: { id: 'composite', exam: 'u5', title: 'Composite' },
   couple: { id: 'couple', exam: 'u5', title: 'Galvanic' },
 };
 
@@ -88,7 +88,7 @@ export const CHAPTER_TITLES = {
   3: 'Strength',
   4: 'Phases and heat treatment',
   5: 'Failure',
-  6: 'Polymers, glasses and corrosion',
+  6: 'Polymers, composites and corrosion',
 };
 
 export function examById(id) {
