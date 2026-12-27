@@ -130,8 +130,11 @@ r_\text{max} = r_0\left(\frac{m+1}{n+1}\right)^{1/(m-n)}.
 <div class="box why"><span class="tag">Derivation · The spring in the well</span>
 <p>Differentiate twice, and put in \(A\) and \(B\) from section 1:</p>
 \[
-k = U''(r_0) = -\frac{n(n+1)A}{r_0^{n+2}} + \frac{m(m+1)B}{r_0^{m+2}}
-= \frac{nmE_0}{(m-n)r_0^2}\bigl[-(n+1)+(m+1)\bigr] = \frac{n\,m\,E_0}{r_0^{2}}.
+\begin{aligned}
+k = U''(r_0) &= -\frac{n(n+1)A}{r_0^{n+2}} + \frac{m(m+1)B}{r_0^{m+2}} \\[8pt]
+&= \frac{nmE_0}{(m-n)r_0^2}\bigl[-(n+1)+(m+1)\bigr] \\[8pt]
+&= \frac{n\,m\,E_0}{r_0^{2}}.
+\end{aligned}
 \]
 <p>The depth is in it, but so are the length and the shape, \(nm\).</p>
 <p>Now build a bar. Put atoms on a square grid \(r_0\) apart, so each bond holds a square of area \(r_0^2\). Stress is \(kx/r_0^2\) and strain is \(x/r_0\). Young's modulus is one over the other:</p>
@@ -321,20 +324,37 @@ n\lambda = 2d\sin\theta.
 <h2><span class="n">7</span>Formula sheet</h2>
 <p>One bond, with \(ke^2 = 14.40\) eV·Å, 1 eV/Å = 1.602 nN and 1 eV/Å² = 16.02 N/m:</p>
 \[
-U(r) = -\frac{A}{r^n} + \frac{B}{r^m}, \qquad A = \frac{m}{m-n}E_0r_0^{\,n}, \qquad B = \frac{n}{m-n}E_0r_0^{\,m},
+\begin{gathered}
+U(r) = -\frac{A}{r^n} + \frac{B}{r^m}, \\[10pt]
+A = \frac{m}{m-n}E_0r_0^{\,n}, \\[10pt]
+B = \frac{n}{m-n}E_0r_0^{\,m},
+\end{gathered}
 \]
 \[
-F = -\frac{dU}{dr}, \qquad r_\text{max}=r_0\left(\frac{m+1}{n+1}\right)^{1/(m-n)}, \qquad k = \frac{n\,m\,E_0}{r_0^2}, \qquad E\approx\frac{k}{r_0},
+\begin{gathered}
+F = -\frac{dU}{dr}, \\[10pt]
+r_\text{max}=r_0\left(\frac{m+1}{n+1}\right)^{1/(m-n)}, \\[10pt]
+k = \frac{n\,m\,E_0}{r_0^2}, \\[10pt]
+E\approx\frac{k}{r_0},
+\end{gathered}
 \]
 \[
 E_0^\text{ion pair} = \frac{ke^2}{r_0}\left(1 - \frac1m\right).
 \]
 <p>One cell, with 1, 2 and 4 atoms in SC, BCC and FCC, filled 52%, 68% and 74%:</p>
 \[
-a_\text{SC} = 2R, \quad a_\text{BCC} = \frac{4R}{\sqrt3}, \quad a_\text{FCC} = 2\sqrt2\,R, \qquad \text{APF} = \frac{N\tfrac43\pi R^3}{a^3}, \qquad \rho = \frac{NM}{a^3N_A}.
+\begin{gathered}
+a_\text{SC} = 2R, \quad a_\text{BCC} = \frac{4R}{\sqrt3}, \quad a_\text{FCC} = 2\sqrt2\,R, \\[10pt]
+\text{APF} = \frac{N\tfrac43\pi R^3}{a^3}, \\[10pt]
+\rho = \frac{NM}{a^3N_A}.
+\end{gathered}
 \]
 <p>Planes and X-rays in a cube:</p>
-\[ (h\,k\,l)=\left(\tfrac1x\,\tfrac1y\,\tfrac1z\right), \qquad d = \frac{a}{\sqrt{h^2+k^2+l^2}}, \qquad n\lambda = 2d\sin\theta. \]
+\[ \begin{gathered}
+(h\,k\,l)=\left(\tfrac1x\,\tfrac1y\,\tfrac1z\right), \\[10pt]
+d = \frac{a}{\sqrt{h^2+k^2+l^2}}, \\[10pt]
+n\lambda = 2d\sin\theta.
+\end{gathered} \]
 <p>A peak needs \(h+k+l\) even in BCC, and \(h, k, l\) all odd or all even in FCC.</p>
 </section>
 

@@ -9,7 +9,7 @@ export const course = defineCourse({
   track: 'mechanics',
   order: 3,
   term: '',
-  text: 'OpenStax Chemistry 2e, cited by topic, beside MIT 3.091’s recitations',
+  text: 'OpenStax Chemistry 2e, cited in unit 1, beside MIT 3.091’s recitations',
   units: EXAMS.map((exam) => ({
     id: exam.id,
     title: exam.title,

@@ -1,6 +1,6 @@
 # EMA 3010 refactor: see the material, not only its graph
 
-Status: approved by the owner on 27 Dec 2026. Stages 1 to 3 and units 1 to 6 are built. Unit 6 waits for the owner's review. The clean-up follows.
+Status: approved by the owner on 27 Dec 2026. All five stages are built, the clean-up included.
 
 ## Why
 

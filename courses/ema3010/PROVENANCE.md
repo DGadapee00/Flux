@@ -1,12 +1,12 @@
 # Provenance
 
 EMA 3010 Materials Science lives in this folder. There is no earlier repo to snapshot. The course is
-written here, unit by unit, in the order of the map's EMA 3010 path, which follows MIT 3.091's
-recitations for bonding, structure, defects and diffusion (docs/ocw/). Unit 1 is in.
+written here, unit by unit. The topics are those of a usual first course. MIT 3.091's recitations
+(docs/ocw/) were a guide for the order of bonding, structure, defects and diffusion. All six units are in.
 
 ## Textbooks
 
-OpenStax Chemistry 2e (CC BY 4.0), cited by topic through `src/data/textbook.js`. Nothing is copied
+OpenStax Chemistry 2e (CC BY 4.0), cited in the notes for unit 1. Nothing is copied
 from it or from MIT 3.091: no prose, figures, examples or exercises.
 
 ## What course material is here
