@@ -1,7 +1,7 @@
 /**
  * Course map for EMA 3010 Materials Science, one entry per unit. `labs` are built; `coming` is the
- * rest of that unit, still to be written. Units follow the map's EMA 3010 path (map/paths/ema3010.js),
- * which follows MIT 3.091's recitations for the first half.
+ * rest of that unit, still to be written. `id` never changes, because saved progress and links use it. `n` is the
+ * number shown. Strength came third in the order after the others had their ids, so it is `u6`.
  */
 
 export const EXAMS = [
@@ -17,36 +17,45 @@ export const EXAMS = [
   {
     id: 'u2',
     n: 2,
-    title: 'Defects',
-    chapters: '2',
+    title: 'Defects and diffusion',
+    chapters: '2.1–2.4',
     date: 'Unit 2',
-    labs: ['vacancy', 'diffusion', 'slip', 'grain'],
+    labs: ['vacancy', 'diffusion'],
+    coming: [],
+  },
+  {
+    id: 'u6',
+    n: 3,
+    title: 'Strength',
+    chapters: '3.1–3.5',
+    date: 'Unit 3',
+    labs: ['slip', 'coldwork', 'grain'],
     coming: [],
   },
   {
     id: 'u3',
-    n: 3,
+    n: 4,
     title: 'Phases and heat treatment',
-    chapters: '3.1–3.5',
-    date: 'Unit 3',
+    chapters: '4.1–4.5',
+    date: 'Unit 4',
     labs: ['lever', 'eutectic', 'steel', 'jominy'],
     coming: [],
   },
   {
     id: 'u4',
-    n: 4,
+    n: 5,
     title: 'Failure',
-    chapters: '4',
-    date: 'Unit 4',
+    chapters: '5',
+    date: 'Unit 5',
     labs: ['griffith', 'paris', 'creep'],
     coming: [],
   },
   {
     id: 'u5',
-    n: 5,
+    n: 6,
     title: 'Polymers, glasses and corrosion',
-    chapters: '5',
-    date: 'Unit 5',
+    chapters: '6',
+    date: 'Unit 6',
     labs: ['chains', 'pane', 'couple'],
     coming: [],
   },
@@ -57,12 +66,13 @@ export const LAB_META = {
   crystal: { id: 'crystal', exam: 'u1', title: 'Crystal' },
   vacancy: { id: 'vacancy', exam: 'u2', title: 'Vacancy' },
   diffusion: { id: 'diffusion', exam: 'u2', title: 'Diffusion' },
-  slip: { id: 'slip', exam: 'u2', title: 'Slip' },
+  slip: { id: 'slip', exam: 'u6', title: 'Slip' },
+  coldwork: { id: 'coldwork', exam: 'u6', title: 'Cold work' },
   lever: { id: 'lever', exam: 'u3', title: 'Lever' },
   eutectic: { id: 'eutectic', exam: 'u3', title: 'Eutectic' },
   steel: { id: 'steel', exam: 'u3', title: 'Steel' },
   xrd: { id: 'xrd', exam: 'u1', title: 'X-ray' },
-  grain: { id: 'grain', exam: 'u2', title: 'Grain size' },
+  grain: { id: 'grain', exam: 'u6', title: 'Grain size' },
   jominy: { id: 'jominy', exam: 'u3', title: 'End quench' },
   griffith: { id: 'griffith', exam: 'u4', title: 'Crack' },
   paris: { id: 'paris', exam: 'u4', title: 'Fatigue' },
@@ -74,10 +84,11 @@ export const LAB_META = {
 
 export const CHAPTER_TITLES = {
   1: 'Bonding and structure',
-  2: 'Defects',
-  3: 'Phases and heat treatment',
-  4: 'Failure',
-  5: 'Polymers, glasses and corrosion',
+  2: 'Defects and diffusion',
+  3: 'Strength',
+  4: 'Phases and heat treatment',
+  5: 'Failure',
+  6: 'Polymers, glasses and corrosion',
 };
 
 export function examById(id) {

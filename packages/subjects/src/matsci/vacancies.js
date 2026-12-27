@@ -63,3 +63,16 @@ export function vacancies({ Q, T, sites = 8.49e22 }) {
   const gap = Math.max(Math.abs(cMin - c) / c, Math.abs(Qfit - Q) / Q);
   return { Q, T, c, approx: fractionApprox(Q, T), perCm3: c * sites, cMin, Qfit, gMin: freeEnergy(c, Q, T), gap };
 }
+
+/** The two sides of the bargain, per site in eV: what the empty sites cost, and what their disorder gives back. */
+export const costAndGain = (c, Q, T) => ({ cost: c * Q, gain: c > 0 && c < 1 ? KB * T * (c * Math.log(c) + (1 - c) * Math.log1p(-c)) : 0 });
+
+/**
+ * The number of empty sites on a sheet of N that has the lowest free energy, by counting. The ways to choose n sites
+ * out of N are N!/(n!(N − n)!), so one more empty site costs Q and gains kT ln((N − n)/(n + 1)).
+ */
+export function lowestCount(N, Q, T) {
+  let n = 0;
+  while (n < N && Q - KB * T * Math.log((N - n) / (n + 1)) < 0) n++;
+  return n;
+}

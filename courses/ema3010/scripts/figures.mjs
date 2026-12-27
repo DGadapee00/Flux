@@ -6,6 +6,10 @@
 import fs from 'node:fs';
 import { EUTECTIC, LINES } from '@flux/subjects/matsci/eutectic.js';
 import { mie } from '@flux/subjects/matsci/bonding.js';
+import { COPPER, flow, headStart, softYield, worked } from '@flux/subjects/matsci/coldwork.js';
+import { diffusivity, erf } from '@flux/subjects/matsci/diffusion.js';
+import { METALS } from '@flux/subjects/matsci/hallpetch.js';
+import { costAndGain, fraction, freeEnergy } from '@flux/subjects/matsci/vacancies.js';
 import { STRUCTURES, cutCell } from '@flux/subjects/matsci/crystal.js';
 import { boundaries, gLiquid, gSolid, phaseState } from '@flux/subjects/matsci/phasediagram.js';
 import { A1, CARBON, COLD, MS, endOf, temperatureOn, timeTo } from '@flux/subjects/matsci/steel.js';
@@ -181,7 +185,117 @@ function bragg() {
   return svg(186, 'Two layers of atoms a distance d apart. The ray from the lower layer travels d sin θ further on the way in and again on the way out', out);
 }
 
-const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt } };
+/** Evenly spaced points on a curve. */
+const trace = (f, a, b, n = 100) => Array.from({ length: n + 1 }, (_, i) => { const x = a + ((b - a) * i) / n; return [x, f(x)]; });
+
+function gibbs() {
+  const [Q, T] = [0.25, 1000];
+  const C = chart([0, 16], [-22, 22], { x: 'sites empty (%)', y: 'energy for each site (meV)', xt: [[0], [5], [10], [15]], yt: [-20, -10, 0, 10, 20] });
+  const inside = (l) => l.filter(([, v]) => Math.abs(v) <= 21);
+  const at = (f) => inside(trace((x) => 1000 * f(Math.max(x, 1e-6) / 100), 0, 16, 240));
+  C.line([[0, 0], [16, 0]], 'muted', 1);
+  C.line(at((c) => costAndGain(c, Q, T).cost).filter(([, v]) => v < 16), 'red', 2);
+  C.line(at((c) => costAndGain(c, Q, T).gain), 'blue', 2);
+  C.line(at((c) => freeEnergy(c, Q, T)), 'text', 2.8);
+  const c = fraction(Q, T);
+  C.dot(100 * c, 1000 * freeEnergy(c, Q, T));
+  C.text('cost', 4.4, 13, 'red', { at: 'end' }); C.text('gain from disorder', 6.6, -17, 'blue', { at: 'start' }); C.text('sum', 14, -2.6); C.text('5.2%', 100 * c, -8.4, 'yellow');
+  return C.done('Energy of a model crystal against its share of empty sites. The sum of the cost and the gain is lowest at 5.2 percent');
+}
+
+function wall() {
+  // The series solution for a wall held at 1 and 0 that starts empty; s is Dt/L².
+  const at = (x, s) => { let v = 1 - x; for (let n = 1; n < 90; n++) v -= (2 / (n * Math.PI)) * Math.sin(n * Math.PI * x) * Math.exp(-((n * Math.PI) ** 2) * s); return v; };
+  const C = chart([0, 1], [0, 1.08], { x: 'depth, as a share of the wall', y: 'carbon', xt: [[0], [0.5], [1]], yt: [0, 0.5, 1] });
+  C.line(trace((x) => at(x, 0.005), 0, 1), 'red', 2.2); C.line(trace((x) => at(x, 0.05), 0, 1), 'gold', 2.2); C.line([[0, 1], [1, 0]], 'yellow', 2.8);
+  C.text('soon', 0.18, 0.12, 'red', { at: 'start' }); C.text('later', 0.4, 0.29, 'gold', { at: 'start' }); C.text('in the end', 0.53, 0.53, 'yellow', { at: 'start' });
+  return C.done('Carbon across a wall at three times. The last is a straight line from 1 to 0');
+}
+
+function soak() {
+  const D = diffusivity(900);
+  const at = (x, h) => 1 - 0.8 * erf((x * 1e-3) / (2 * Math.sqrt(D * h * 3600)));
+  const C = chart([0, 1.6], [0, 1.1], { x: 'depth (mm)', y: 'carbon (%)', xt: [[0], [0.5], [1], [1.5]], yt: [0.2, 0.6, 1] });
+  C.line([[0, 0.6], [1.6, 0.6]], 'muted', 1, '4 4');
+  for (const [h, c, x] of [[1, 'red', 0.139], [4, 'gold', 0.278], [16, 'yellow', 0.557]]) { C.line(trace((v) => at(v, h), 0, 1.6), c, 2.4); C.dot(x, 0.6, c); }
+  C.text('1 h', 0.24, 0.3, 'red', { at: 'end', dy: 2 }); C.text('4 h', 0.45, 0.46, 'gold', { at: 'start' }); C.text('16 h', 0.8, 0.5, 'yellow', { at: 'start' });
+  return C.done('Carbon against depth after 1, 4 and 16 hours at 900 °C. The 0.6 percent level is at 0.139, 0.278 and 0.557 mm');
+}
+
+function arrh() {
+  // Iron's own atoms in austenite: D₀ = 5.0 × 10⁻⁵ m²/s and Q = 284 kJ/mol, a common textbook pair.
+  const own = (k) => Math.log10(5e-5) - (284e3 / 8.314 / Math.LN10) * (k / 1000);
+  const C = chart([0.7, 0.86], [-19, -9], { x: '1000 ÷ T (1/K), hotter to the left', y: 'D (m²/s)', xt: [[0.7], [0.75], [0.8], [0.85]], yt: [] });
+  const c = (k) => Math.log10(diffusivity(1000 / k - 273.15));
+  C.line(trace(c, 0.7, 0.86), 'gold', 2.6); C.line(trace(own, 0.7, 0.86), 'blue', 2.6);
+  for (const e of [-18, -15, -12]) C.text(`10${String(-e).split('').reduce((s, d) => s + '⁰¹²³⁴⁵⁶⁷⁸⁹'[d], '⁻')}`, 0.7, e, 'muted', { at: 'end', dx: -5, dy: 4 });
+  C.dot(1000 / 1173.15, c(1000 / 1173.15), 'gold'); C.text('900 °C', 1000 / 1173.15, c(1000 / 1173.15), 'gold', { dy: -10, at: 'end' });
+  C.text('carbon', 0.76, c(0.76), 'gold', { dy: -10 }); C.text('iron’s own atoms', 0.765, own(0.765), 'blue', { dy: -12, at: 'start' });
+  return C.done('The logarithm of the diffusivity against one over temperature is a straight line, for carbon in hot iron and for the iron atoms themselves, which lie far lower');
+}
+
+function schmid() {
+  const pull = (f) => 1 / (Math.cos((f * Math.PI) / 180) * Math.sin((f * Math.PI) / 180));
+  const C = chart([0, 90], [0, 10], { x: 'φ, from the pull to the plane’s normal (°)', y: 'pull that starts slip (MPa)', xt: [[0], [30], [45], [60], [90]], yt: [2, 4, 6, 8] });
+  C.line(trace(pull, 0, 90, 360).filter(([, v]) => v < 9.6), 'text', 2.6);
+  C.dot(45, 2); C.text('least at 45°: twice the critical shear', 47, 1.1, 'yellow', { dy: 2 });
+  return C.done('The pull that starts slip against the tilt of the slip plane. It is least, 2 MPa, at 45 degrees and grows without limit toward 0 and 90');
+}
+
+/** An edge dislocation: the elastic solution, with ν = 1/3. Above, a row of atoms stands over the core. Below, the core lies between two. */
+function edge() {
+  const [a, cx, cy, nu] = [24, 180, 106, 1 / 3];
+  const at = (x, y) => {
+    const r2 = x * x + y * y;
+    const u = (Math.atan2(y, x) + (x * y) / (2 * (1 - nu) * r2)) / (2 * Math.PI);
+    const v = -(((1 - 2 * nu) / (4 * (1 - nu))) * Math.log(r2) + (x * x - y * y) / (4 * (1 - nu) * r2)) / (2 * Math.PI);
+    return [cx + a * (x + u + (y > 0 ? -0.25 : 0.25)), cy - a * (y + v)];
+  };
+  const inside = ([x]) => x > 28 && x < 332;
+  const rows = [0.5, 1.5, 2.5, 3.5];
+  const steps = Array.from({ length: 15 }, (_, i) => i - 7);
+  const above = steps.map((i) => rows.map((y) => at(i, y)));
+  const below = steps.map((i) => rows.map((y) => at(i + 0.5, -y)));
+  const out = [];
+  for (const cols of [above, below]) {
+    for (const c of cols) if (c.every(inside)) out.push(path(c, 'muted', 1));
+    rows.forEach((_, k) => out.push(path(cols.map((c) => c[k]).filter(inside), 'muted', 1)));
+  }
+  out.push(path(above[7], 'yellow', 3), path([[22, cy], [338, cy]], 'green', 1.6, ' stroke-dasharray="6 4"'));
+  for (const cols of [above, below]) cols.forEach((c, i) => c.filter(inside).forEach((p) => out.push(`<circle cx="${n1(p[0])}" cy="${n1(p[1])}" r="5.2" fill="${cols === above && i === 7 ? HUE.yellow : HUE.blue}"/>`)));
+  out.push(label('dashed: the slip plane', 180, 218, 'green'));
+  return svg(224, 'Rows of atoms with one extra half plane above, which ends in the middle of the crystal, on the slip plane', out);
+}
+
+function work() {
+  const C = chart([0, 0.8], [0, 330], { x: 'true strain', y: 'true stress (MPa)', xt: [[0], [0.2], [0.4], [0.6], [0.8]], yt: [100, 200, 300] });
+  C.line(trace((e) => flow(e), 0.2, 0.8), 'text', 1.6, '5 4');
+  C.line([[0, 0], [0, softYield()], ...trace((e) => flow(e), 0, 0.2)], 'gold', 2.8);
+  C.line([[0.2, flow(0.2)], [0.2, 0]], 'blue', 2.6);
+  const neck = COPPER.n - headStart();
+  C.line([[neck, 0], [neck, 300]], 'red', 1.4, '4 4');
+  C.dot(0, softYield(), 'gold'); C.dot(0.2, flow(0.2));
+  C.text('first pull', 0.1, 158, 'gold'); C.text('let go,', 0.215, 60, 'blue', { at: 'start' }); C.text('pull again', 0.215, 60, 'blue', { at: 'start', dy: 14 }); C.text('yields again', 0.22, 125, 'yellow', { at: 'start' }); C.text('necks', neck, 302, 'red', { dy: -4 });
+  return C.done('Stress against strain for copper pulled to 0.2, let go and pulled again. It yields the second time at 144 MPa');
+}
+
+function anneal() {
+  const f = (T) => worked({ e: Math.LN2, TC: T, t: 3600 }).sy;
+  const C = chart([20, 740], [0, 330], { x: 'an hour in the furnace at (°C)', y: 'yield strength (MPa)', xt: [[100], [250], [400], [550], [700]], yt: [100, 200, 300] });
+  C.area([[215, 0], [285, 0], [285, 300], [215, 300]], 'blue', 0.16);
+  C.line(trace(f, 20, 740, 240), 'text', 2.8);
+  C.text('recovery', 120, 240, 'gold', { dy: 4 }); C.text('new grains', 296, 180, 'blue', { at: 'start' }); C.text('grain growth', 560, 76, 'green');
+  return C.done('Yield strength of drawn copper after an hour at each temperature: flat to about 210 °C, then a steep fall to 60 MPa by 280 °C, then a slow decline');
+}
+
+function petch() {
+  const C = chart([0, 0.46], [0, 430], { x: 'grain size (µm), spaced as 1/√d', y: 'yield strength (MPa)', xt: [250, 50, 20, 10, 5].map((d) => [1 / Math.sqrt(d), d]), yt: [100, 200, 300, 400] });
+  for (const [id, c, x] of [['steel', 'text', 0.24], ['titanium', 'gold', 0.44], ['copper', 'red', 0.36]]) { const m = METALS[id]; const y = (v) => m.s0 + m.ky * 1e3 * v; C.line([[0, y(0)], [0.455, y(0.455)]], c, 2.4); C.text(m.name.toLowerCase(), x, y(x), c, { dy: id === 'titanium' ? 22 : -12, at: 'end' }); }
+  C.dot(1 / Math.sqrt(10), METALS.steel.s0 + METALS.steel.ky * 1e3 / Math.sqrt(10)); C.text('304', 1 / Math.sqrt(10), 304, 'yellow', { dy: -10, dx: -12 });
+  return C.done('Yield strength against one over the root of the grain size for steel, titanium and copper: three straight lines');
+}
+
+const FILES = { 'u1-bonding.html': { well, touch, planes, bragg }, 'u2-defects.html': { gibbs, wall, soak, arrh }, 'u6-strength.html': { schmid, edge, work, anneal, petch }, 'u3-phase-diagrams.html': { tangent, eutectic, iron, ttt } };
 const check = process.argv.includes('--check');
 let total = 0;
 for (const [name, FIG] of Object.entries(FILES)) {

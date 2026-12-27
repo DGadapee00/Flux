@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Defects</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EMA 3010 · Materials Science · Unit 2 · after MIT 3.091's recitation on point defects</div>
+  <h1>Defects</h1>
+  <p class="lede">Why every real crystal has empty sites, how many, and how steeply that number climbs with temperature.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Point defects</h3>
+    <a href="#s1"><span>1</span>Vacancies in equilibrium</a>
+    <a href="#s2"><span>2</span>Diffusion</a>
+    <h3>Part II · Dislocations and strength</h3>
+    <a href="#s3"><span>3</span>Slip and Schmid’s law</a>
+    <a href="#s5"><span>4</span>Strengthening by grain size</a>
+    <h3>Reference</h3>
+    <a href="#s4"><span>5</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Point defects</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Vacancies in equilibrium</h2>
+<p>Pulling an atom out of its site costs bonds: an energy \(Q_v\), typically 0.5 to 2 eV in a metal. A perfect crystal would avoid that cost. But a crystal with a few empty sites can arrange them in a vast number of ways, and that disorder lowers the free energy.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>With a fraction \(c\) of sites empty, the free energy per site is the energy cost minus temperature times the entropy of mixing:</p>
+\[
+g(c) = cQ_v + kT\,[c\ln c + (1 - c)\ln(1 - c)].
+\]
+<p>Near \(c = 0\) the entropy term falls faster than the energy term rises, so \(g\) dips below zero before climbing. Setting \(dg/dc = 0\):</p>
+\[
+\frac{c^*}{1 - c^*} = e^{-Q_v/kT} \quad\Longrightarrow\quad c^* \approx e^{-Q_v/kT}.
+\]
+<p>On a plot of \(\ln c^*\) against \(1/T\) this is a straight line of slope \(-Q_v/k\): an Arrhenius plot.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · one electronvolt, hot and cold</span>
+<p>Take \(Q_v = 1.0\) eV and \(k = 8.617\times10^{-5}\) eV/K. At 1000 K, \(Q_v/kT = 11.6\), so \(c^* = e^{-11.6} = 9.12\times10^{-6}\). In a metal with copper's \(8.49\times10^{22}\) sites per cm³ that is \(7.74\times10^{17}\) vacancies per cm³. At 300 K, \(Q_v/kT = 38.7\) and \(c^* = 1.6\times10^{-17}\): about a million per cm³, still not zero.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using the temperature in degrees Celsius. The Boltzmann factor needs kelvin: at 727 °C, \(T = 1000\) K.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Vacancies are part of equilibrium, not leftovers of a poor process. They are also what lets atoms move through a crystal, so diffusion speeds up with temperature in the same Arrhenius way.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Diffusion</h2>
+<p>Atoms in a hot solid hop from site to site. Carbon in iron hops between the gaps among the iron atoms; a metal atom hops into a neighbouring vacancy. Each hop is random, but where there are more atoms on one side, more hop away from it.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>The net flux runs down the gradient, Fick's first law, the same form as Fourier's law for heat:</p>
+\[
+J = -D\,\frac{\partial C}{\partial x}.
+\]
+<p>Atoms are conserved, so what flows into a thin slice builds up there: \(\partial C/\partial t = -\partial J/\partial x\). That gives Fick's second law, the heat equation with \(D\) in place of \(\alpha\). For a deep part at \(C_0\) whose surface is held at \(C_s\),</p>
+\[
+\frac{C_s - C(x,t)}{C_s - C_0} = \operatorname{erf}\frac{x}{2\sqrt{Dt}}.
+\]
+<p>Any chosen concentration sits at a fixed \(x/\sqrt{Dt}\), so it moves in as \(\sqrt t\). Each hop needs energy \(Q_d\), so \(D = D_0\,e^{-Q_d/RT}\) rises steeply with temperature.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · carburizing at 900 °C</span>
+<p>Carbon in austenite has \(D_0 = 2.3\times10^{-5}\) m²/s and \(Q_d = 148\) kJ/mol, a common textbook pair. At 900 °C, 1173 K,</p>
+\[
+D = 2.3\times10^{-5}\exp\!\left(-\frac{148000}{8.314(1173)}\right) = 5.91\times10^{-12}\ \text{m}^2/\text{s}.
+\]
+<p>After 4 hours \(\sqrt{Dt} = 0.292\) mm. A 0.2 wt% steel with its surface at 1.0 wt% reaches 0.6 wt% where \(\operatorname{erf} z = 0.5\), \(z = 0.4769\): \(x = 2(0.4769)(0.292) = 0.278\) mm.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Scaling the depth with time. Twice as long gives √2 the depth; twice the depth takes four times as long. Raising the temperature does far more.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Dislocations and strength</h2>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Slip and Schmid’s law</h2>
+<p>Sliding one whole plane of atoms over the next at once would take a shear stress near a tenth of the shear modulus, far more than metals yield at. They yield sooner because a dislocation, the edge of an extra half-plane, moves through the crystal one row of bonds at a time.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Dislocations glide on close-packed planes, along close-packed directions: in FCC metals the four {111} planes, each with three ⟨110⟩ directions. A pull \(\sigma\) along an axis at \(\phi\) to a plane's normal spreads over an area larger by \(1/\cos\phi\), and only \(\cos\lambda\) of the force lies along a slip direction at \(\lambda\) to the axis:</p>
+\[
+\tau_R = \sigma\cos\phi\cos\lambda.
+\]
+<p>Slip starts when \(\tau_R\) reaches the critical resolved shear stress \(\tau_\text{crss}\), a property of the crystal. The Schmid factor \(\cos\phi\cos\lambda\) is at most ½, at \(\phi = \lambda = 45^\circ\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · a crystal at 40°</span>
+<p>A crystal with \(\tau_\text{crss} = 1\) MPa is pulled at 2.2 MPa. Its slip plane's normal is at \(\phi = 40^\circ\) to the axis, with the slip direction at \(\lambda = 50^\circ\). Then \(m = \cos 40^\circ\cos 50^\circ = 0.492\) and \(\tau_R = 2.2(0.492) = 1.08\) MPa, enough to slip. It began to slip at \(\sigma_y = 1/0.492 = 2.03\) MPa.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Treating yield as a tensile limit. The same pull slips a crystal at 45° and leaves one at 10° or 80° whole. Yield is a shear event, which is why the yield criteria for parts judge shear.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">4</span>Strengthening by grain size</h2>
+<p>A metal yields when dislocations move. Anything that blocks them makes it stronger: solutes, precipitates, other dislocations, and grain boundaries.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Slip cannot cross a grain boundary directly, because the planes do not line up. Dislocations pile up against it, and a pile-up of length \(d\) concentrates the stress on the boundary by about \(\sqrt{d}\). Slip passes to the next grain once that reaches a fixed value, so</p>
+\[
+\sigma_y = \sigma_0 + k_y\,d^{-1/2}.
+\]
+<p>For a log-normal spread of sizes with median \(d_{50}\) and spread \(s\) in \(\ln d\), the average of \(d^{-1/2}\) is \(d_{50}^{-1/2}e^{s^2/8}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · mild steel</span>
+<p>Mild steel with \(\sigma_0 = 70\) MPa and \(k_y = 0.74\) MPa·m\(^{1/2}\): with 100 µm grains, \(\sigma_y = 70 + 0.74/\sqrt{10^{-4}} = 144\) MPa. With 10 µm grains, \(70 + 234 = 304\) MPa.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Thinking that grain boundaries, being defects, make a metal weaker. At room temperature they are obstacles to slip, so more boundary means a stronger metal. Use \(d\) in metres in \(d^{-1/2}\), with \(k_y\) in MPa·m\(^{1/2}\).</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">5</span>Formula sheet</h2>
+\[
+g(c) = cQ_v + kT[c\ln c + (1 - c)\ln(1 - c)], \qquad c^* \approx e^{-Q_v/kT}, \qquad k = 8.617\times10^{-5}\ \text{eV/K}.
+\]
+\[
+J = -D\frac{\partial C}{\partial x}, \qquad \frac{\partial C}{\partial t} = D\frac{\partial^2 C}{\partial x^2}, \qquad \frac{C_s - C}{C_s - C_0} = \operatorname{erf}\frac{x}{2\sqrt{Dt}}, \qquad D = D_0e^{-Q_d/RT}.
+\]
+\[
+\tau_R = \sigma\cos\phi\cos\lambda, \qquad \text{slip when } \tau_R \ge \tau_\text{crss}, \qquad \sigma_y = \frac{\tau_\text{crss}}{\cos\phi\cos\lambda} \ge 2\tau_\text{crss}.
+\]
+\[ \sigma_y = \sigma_0 + k_y\,d^{-1/2}, \qquad \mathrm{E}[d^{-1/2}] = d_{50}^{-1/2}e^{s^2/8}\ \text{(log-normal)}. \]
+</section>
+
+</main>
+<footer>Our own notes, written for Flux. Read alongside MIT 3.091's recitations on point defects, Arrhenius activation and diffusion, and the DoITPoMS packages on diffusion and dislocations.</footer>
+</body>
+</html>

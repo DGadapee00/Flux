@@ -1,4 +1,4 @@
-/** Unit 3 worked examples the labs can show. `tag` matches the text after "Worked example · ". */
+/** Unit 4 worked examples the labs can show. `tag` matches the text after "Worked example · ". */
 import { cooledTo } from '@flux/subjects/matsci/eutectic.js';
 import { endOf } from '@flux/subjects/matsci/steel.js';
 import { TOP } from '@flux/subjects/matsci/phasediagram.js';

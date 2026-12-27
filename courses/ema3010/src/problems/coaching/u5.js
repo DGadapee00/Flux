@@ -1,5 +1,5 @@
 /**
- * Unit 5 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
+ * Unit 6 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
  * Folded into the bank by src/problems/index.js.
  */
 import { numberAvg } from '../bank/u5.js';

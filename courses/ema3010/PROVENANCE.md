@@ -19,6 +19,13 @@ points are rounded textbook constants. The rules for planes, packing and missing
 index, Atomic packing factor, Bragg's law, Structure factor, Lennard-Jones potential). The figures are drawn by our own code. No UNF syllabus or course pack was
 used.
 
+Defects and diffusion (`u2`) and strength (`u6`): written here and read against Wikipedia (Vacancy defect, Fick's laws,
+Mass diffusivity, Self-diffusion, Carburizing, Slip, Critical resolved shear stress, Dislocation, Burgers vector, Work
+hardening, Strain hardening exponent, Necking, Wire drawing, Recrystallization, Annealing, Avrami equation, Grain boundary
+strengthening, Copper). Copper's K and n and the grain-size constants of steel and titanium are from those pages. Carbon's
+D₀ and Q, and iron's own, are common textbook pairs. The annealing constants are chosen here, and the lab says so. The
+edge dislocation is drawn from the elastic solution. No diagram was copied.
+
 Phases and heat treatment (`u3`): copper and nickel as ideal solutions. Lead–tin points from Wikipedia (Lead, Tin,
 Solder) and NIST's calculated diagram, read to about 1%. Iron–carbon points from Wikipedia (Martensite, Cementite,
 Allotropes of iron, Steel). The time–temperature curves have the shape Wikipedia's Isothermal transformation diagram

@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Defects</title>
+<title>Defects and diffusion</title>
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">EMA 3010 · Materials Science · Unit 2 · after MIT 3.091's recitation on point defects</div>
-  <h1>Defects</h1>
-  <p class="lede">Why every real crystal has empty sites, how many, and how steeply that number climbs with temperature.</p>
+  <div class="eyebrow">EMA 3010 · Materials Science · Unit 2</div>
+  <h1>Defects and diffusion</h1>
+  <p class="lede">A gear needs a hard skin and a tough middle, so it is baked for hours in a gas full of carbon. Carbon creeps in, atom by atom, through solid steel. This unit shows how atoms can move through a solid at all, how fast, and how to choose the furnace. It starts with the smallest gap a crystal can have: one empty site.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,12 +16,12 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · Point defects</h3>
-    <a href="#s1"><span>1</span>Vacancies in equilibrium</a>
-    <a href="#s2"><span>2</span>Diffusion</a>
-    <h3>Part II · Dislocations and strength</h3>
-    <a href="#s3"><span>3</span>Slip and Schmid’s law</a>
-    <a href="#s5"><span>4</span>Strengthening by grain size</a>
+    <h3>Part I · Gaps</h3>
+    <a href="#s1"><span>1</span>Empty sites</a>
+    <h3>Part II · Atoms on the move</h3>
+    <a href="#s6"><span>2</span>Flux: atoms flow down the slope</a>
+    <a href="#s2"><span>3</span>Soaking in</a>
+    <a href="#s7"><span>4</span>Time and temperature</a>
     <h3>Reference</h3>
     <a href="#s4"><span>5</span>Formula sheet</a>
   </nav>
@@ -30,116 +30,216 @@
 
 <div class="part">
   <div class="eyebrow">Part I</div>
-  <h2>Point defects</h2>
+  <h2>Gaps</h2>
+  <p>Unit 1 stacked atoms into perfect cells. No real crystal is perfect, and at rest it does not want to be.</p>
 </div>
 
 <section class="topic" id="s1">
-<h2><span class="n">1</span>Vacancies in equilibrium</h2>
-<p>Pulling an atom out of its site costs bonds: an energy \(Q_v\), typically 0.5 to 2 eV in a metal. A perfect crystal would avoid that cost. But a crystal with a few empty sites can arrange them in a vast number of ways, and that disorder lowers the free energy.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>With a fraction \(c\) of sites empty, the free energy per site is the energy cost minus temperature times the entropy of mixing:</p>
+<h2><span class="n">1</span>Empty sites</h2>
+<p class="lead-in">Making a hole in a crystal costs energy. So why does every crystal have holes?</p>
+<p>Take an atom from inside the crystal and put it on the surface. The site it leaves is empty: a vacancy. Bonds were broken, so this costs an energy \(Q\), about 1 eV in many metals.</p>
+<p>But one empty site can be in any of a huge number of places. That is disorder, and at a temperature above absolute zero disorder is worth something. The first empty site adds a great deal of it. The thousandth adds less. So the crystal gains by emptying sites until one more costs as much as it brings.</p>
+<figure class="fig"><!-- fig:gibbs --><svg viewBox="0 0 360 250" role="img" aria-label="Energy of a model crystal against its share of empty sites. The sum of the cost and the gain is lowest at 5.2 percent"><polyline points="44,109 350,109" fill="none" stroke="var(--text-muted)" stroke-width="1"/><polyline points="44,109 45.3,108.3 46.6,107.5 47.8,106.8 49.1,106.1 50.4,105.3 51.7,104.6 52.9,103.9 54.2,103.1 55.5,102.4 56.8,101.7 58,100.9 59.3,100.2 60.6,99.4 61.9,98.7 63.1,98 64.4,97.2 65.7,96.5 67,95.8 68.2,95 69.5,94.3 70.8,93.6 72.1,92.8 73.3,92.1 74.6,91.4 75.9,90.6 77.2,89.9 78.4,89.2 79.7,88.4 81,87.7 82.3,87 83.5,86.2 84.8,85.5 86.1,84.8 87.4,84 88.6,83.3 89.9,82.5 91.2,81.8 92.4,81.1 93.7,80.3 95,79.6 96.3,78.9 97.6,78.1 98.8,77.4 100.1,76.7 101.4,75.9 102.7,75.2 103.9,74.5 105.2,73.7 106.5,73 107.8,72.3 109,71.5 110.3,70.8 111.6,70.1 112.9,69.3 114.1,68.6 115.4,67.8 116.7,67.1 118,66.4 119.2,65.6 120.5,64.9 121.8,64.2 123.1,63.4 124.3,62.7 125.6,62 126.9,61.2 128.2,60.5 129.4,59.8 130.7,59 132,58.3 133.3,57.6 134.5,56.8 135.8,56.1 137.1,55.4 138.4,54.6 139.6,53.9 140.9,53.2 142.2,52.4 143.5,51.7 144.7,50.9 146,50.2 147.3,49.5 148.6,48.7 149.8,48 151.1,47.3 152.4,46.5 153.7,45.8 154.9,45.1 156.2,44.3 157.5,43.6 158.8,42.9 160,42.1 161.3,41.4 162.6,40.7 163.9,39.9 165.1,39.2" fill="none" stroke="var(--red)" stroke-width="2"/><polyline points="44,109 45.3,111.1 46.6,112.9 47.8,114.5 49.1,116 50.4,117.5 51.7,118.9 52.9,120.3 54.2,121.6 55.5,122.9 56.8,124.2 58,125.5 59.3,126.7 60.6,127.9 61.9,129.1 63.1,130.3 64.4,131.4 65.7,132.6 67,133.7 68.2,134.8 69.5,135.9 70.8,137 72.1,138.1 73.3,139.1 74.6,140.2 75.9,141.2 77.2,142.2 78.4,143.3 79.7,144.3 81,145.3 82.3,146.2 83.5,147.2 84.8,148.2 86.1,149.2 87.4,150.1 88.6,151.1 89.9,152 91.2,153 92.4,153.9 93.7,154.8 95,155.7 96.3,156.6 97.6,157.5 98.8,158.4 100.1,159.3 101.4,160.2 102.7,161.1 103.9,161.9 105.2,162.8 106.5,163.7 107.8,164.5 109,165.4 110.3,166.2 111.6,167.1 112.9,167.9 114.1,168.7 115.4,169.6 116.7,170.4 118,171.2 119.2,172 120.5,172.8 121.8,173.6 123.1,174.4 124.3,175.2 125.6,176 126.9,176.8 128.2,177.6 129.4,178.3 130.7,179.1 132,179.9 133.3,180.6 134.5,181.4 135.8,182.2 137.1,182.9 138.4,183.7 139.6,184.4 140.9,185.2 142.2,185.9 143.5,186.6 144.7,187.4 146,188.1 147.3,188.8 148.6,189.6 149.8,190.3 151.1,191 152.4,191.7 153.7,192.4 154.9,193.1 156.2,193.8 157.5,194.5 158.8,195.2 160,195.9 161.3,196.6 162.6,197.3 163.9,198 165.1,198.7 166.4,199.4 167.7,200 169,200.7 170.2,201.4" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="44,109 45.3,110.4 46.6,111.4 47.8,112.3 49.1,113.1 50.4,113.8 51.7,114.5 52.9,115.1 54.2,115.7 55.5,116.3 56.8,116.9 58,117.4 59.3,117.9 60.6,118.4 61.9,118.8 63.1,119.3 64.4,119.7 65.7,120.1 67,120.5 68.2,120.8 69.5,121.2 70.8,121.6 72.1,121.9 73.3,122.2 74.6,122.5 75.9,122.8 77.2,123.1 78.4,123.4 79.7,123.7 81,123.9 82.3,124.2 83.5,124.4 84.8,124.7 86.1,124.9 87.4,125.1 88.6,125.4 89.9,125.6 91.2,125.8 92.4,126 93.7,126.1 95,126.3 96.3,126.5 97.6,126.7 98.8,126.8 100.1,127 101.4,127.1 102.7,127.3 103.9,127.4 105.2,127.5 106.5,127.7 107.8,127.8 109,127.9 110.3,128 111.6,128.1 112.9,128.2 114.1,128.3 115.4,128.4 116.7,128.5 118,128.6 119.2,128.6 120.5,128.7 121.8,128.8 123.1,128.8 124.3,128.9 125.6,129 126.9,129 128.2,129.1 129.4,129.1 130.7,129.1 132,129.2 133.3,129.2 134.5,129.2 135.8,129.3 137.1,129.3 138.4,129.3 139.6,129.3 140.9,129.3 142.2,129.3 143.5,129.3 144.7,129.3 146,129.3 147.3,129.3 148.6,129.3 149.8,129.3 151.1,129.3 152.4,129.2 153.7,129.2 154.9,129.2 156.2,129.2 157.5,129.1 158.8,129.1 160,129.1 161.3,129 162.6,129 163.9,128.9 165.1,128.9 166.4,128.8 167.7,128.8 169,128.7 170.2,128.6 171.5,128.6 172.8,128.5 174,128.4 175.3,128.4 176.6,128.3 177.9,128.2 179.2,128.1 180.4,128 181.7,128 183,127.9 184.3,127.8 185.5,127.7 186.8,127.6 188.1,127.5 189.4,127.4 190.6,127.3 191.9,127.2 193.2,127.1 194.5,127 195.7,126.8 197,126.7 198.3,126.6 199.5,126.5 200.8,126.4 202.1,126.2 203.4,126.1 204.7,126 205.9,125.9 207.2,125.7 208.5,125.6 209.8,125.5 211,125.3 212.3,125.2 213.6,125 214.9,124.9 216.1,124.7 217.4,124.6 218.7,124.4 220,124.3 221.2,124.1 222.5,124 223.8,123.8 225.1,123.6 226.3,123.5 227.6,123.3 228.9,123.1 230.2,123 231.4,122.8 232.7,122.6 234,122.5 235.3,122.3 236.5,122.1 237.8,121.9 239.1,121.7 240.4,121.6 241.6,121.4 242.9,121.2 244.2,121 245.5,120.8 246.7,120.6 248,120.4 249.3,120.2 250.6,120 251.8,119.8 253.1,119.6 254.4,119.4 255.7,119.2 256.9,119 258.2,118.8 259.5,118.6 260.8,118.4 262,118.1 263.3,117.9 264.6,117.7 265.9,117.5 267.1,117.3 268.4,117 269.7,116.8 271,116.6 272.2,116.4 273.5,116.1 274.8,115.9 276,115.7 277.3,115.4 278.6,115.2 279.9,115 281.2,114.7 282.4,114.5 283.7,114.2 285,114 286.3,113.8 287.5,113.5 288.8,113.3 290.1,113 291.4,112.8 292.6,112.5 293.9,112.3 295.2,112 296.5,111.7 297.7,111.5 299,111.2 300.3,111 301.6,110.7 302.8,110.4 304.1,110.2 305.4,109.9 306.7,109.6 307.9,109.4 309.2,109.1 310.5,108.8 311.8,108.5 313,108.3 314.3,108 315.6,107.7 316.9,107.4 318.1,107.1 319.4,106.9 320.7,106.6 322,106.3 323.2,106 324.5,105.7 325.8,105.4 327.1,105.1 328.3,104.8 329.6,104.6 330.9,104.3 332.2,104 333.4,103.7 334.7,103.4 336,103.1 337.3,102.8 338.5,102.5 339.8,102.2 341.1,101.9 342.3,101.5 343.6,101.2 344.9,100.9 346.2,100.6 347.5,100.3 348.7,100 350,99.7" fill="none" stroke="var(--text)" stroke-width="2.8"/><circle cx="143.6" cy="129.3" r="4" fill="var(--yellow)"/><text x="128.2" y="51.7" fill="var(--red)" text-anchor="end">cost</text><text x="170.2" y="184" fill="var(--blue)" text-anchor="start">gain from disorder</text><text x="311.8" y="120.5" fill="var(--text)" text-anchor="middle">sum</text><text x="143.6" y="146" fill="var(--yellow)" text-anchor="middle">5.2%</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="139.6" y="222" fill="var(--text-muted)" text-anchor="middle">5</text><text x="235.3" y="222" fill="var(--text-muted)" text-anchor="middle">10</text><text x="330.9" y="222" fill="var(--text-muted)" text-anchor="middle">15</text><text x="39" y="201.2" fill="var(--text-muted)" text-anchor="end">-20</text><text x="39" y="157.1" fill="var(--text-muted)" text-anchor="end">-10</text><text x="39" y="113" fill="var(--text-muted)" text-anchor="end">0</text><text x="39" y="68.9" fill="var(--text-muted)" text-anchor="end">10</text><text x="39" y="24.8" fill="var(--text-muted)" text-anchor="end">20</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">sites empty (%)</text><text x="50" y="18" fill="var(--text-muted)">energy for each site (meV)</text></svg><!-- /fig --><figcaption>A model crystal with a cheap vacancy, 0.25 eV, at 1000 K. The cost goes up in step with the empty sites. The gain from disorder falls away steeply at first. Their sum is lowest with 5% of the sites empty. In a metal the same curve has its lowest point near one site in 100,000.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · How many sites are empty</span>
+<p>Let a share \(c\) of the sites be empty. For each site, the cost is \(cQ\). The disorder of a mixture of full and empty sites takes away \(kT\) times its entropy:</p>
 \[
-g(c) = cQ_v + kT\,[c\ln c + (1 - c)\ln(1 - c)].
+g = cQ + kT\,[\,c\ln c + (1-c)\ln(1-c)\,].
 \]
-<p>Near \(c = 0\) the entropy term falls faster than the energy term rises, so \(g\) dips below zero before climbing. Setting \(dg/dc = 0\):</p>
+<p>At the lowest point the slope is zero. The slope of \(c\ln c\) is \(\ln c+1\), and the other term gives \(-\ln(1-c)-1\):</p>
 \[
-\frac{c^*}{1 - c^*} = e^{-Q_v/kT} \quad\Longrightarrow\quad c^* \approx e^{-Q_v/kT}.
+Q + kT\ln\frac{c}{1-c} = 0.
 \]
-<p>On a plot of \(\ln c^*\) against \(1/T\) this is a straight line of slope \(-Q_v/k\): an Arrhenius plot.</p>
+<p>When few sites are empty, \(1-c\) is close to 1, so</p>
+\[
+c^* = e^{-Q/kT}, \qquad k = 8.617\times10^{-5}\ \text{eV/K}.
+\]
+<p>This leaves out how the atoms round an empty site shake more loosely. That raises the number a few times, and does not change how it goes with temperature.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · one electronvolt, hot and cold</span>
-<p>Take \(Q_v = 1.0\) eV and \(k = 8.617\times10^{-5}\) eV/K. At 1000 K, \(Q_v/kT = 11.6\), so \(c^* = e^{-11.6} = 9.12\times10^{-6}\). In a metal with copper's \(8.49\times10^{22}\) sites per cm³ that is \(7.74\times10^{17}\) vacancies per cm³. At 300 K, \(Q_v/kT = 38.7\) and \(c^* = 1.6\times10^{-17}\): about a million per cm³, still not zero.</p>
+<div class="box ex"><span class="tag">Worked example · Method · One electronvolt, hot and cold</span>
+<p>An empty site in copper costs about 1 eV. How many sites are empty at 1000 K? How many at 300 K? Copper has \(8.49\times10^{22}\) sites in each cm³.</p>
+<ol>
+<li><b>Find \(Q/kT\).</b> At 1000 K it is \(1/0.08617 = 11.6\). At 300 K it is 38.7.</li>
+<li><b>Raise e to it.</b> \(e^{-11.6} = 9.1\times10^{-6}\), one site in 110,000. \(e^{-38.7} = 1.6\times10^{-17}\).</li>
+<li><b>Count them.</b> \(7.7\times10^{17}\) in each cm³ at 1000 K, and 1.3 million at 300 K.</li>
+</ol>
+<p>Check the ratio on its own: \(e^{38.7-11.6} = 5.7\times10^{11}\), and \(7.7\times10^{17}/1.35\times10^{6}\) is the same. A million looks like a lot. It is one site in \(6\times10^{16}\).</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the temperature in degrees Celsius. The Boltzmann factor needs kelvin: at 727 °C, \(T = 1000\) K.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Out of the furnace and into the water</span>
+<p>A copper part at 1300 K is dropped into cold water and is cold in a second. How many of its sites are empty now, and does it matter?</p>
+<ol>
+<li><b>Count what it had.</b> \(e^{-1/(8.617\times10^{-5}\times1300)} = 1.33\times10^{-4}\), one site in 7,500.</li>
+<li><b>Ask if they had time to leave.</b> An empty site goes away only at a surface or another defect. To get there it must hop many thousands of times. In a second or two of cooling, most do not make it.</li>
+<li><b>Compare with rest.</b> At 300 K the metal should have one in \(6\times10^{16}\). It has about ten trillion times too many.</li>
+</ol>
+<p>Check how close they are: one in 7,500 means about 20 atoms from one empty site to the next, since \(20^3 = 8000\). So nearly every atom has one nearby. In some aluminum alloys that lets atoms move for hours at room temperature, and the metal hardens on the shelf.</p>
 </div>
 <div class="box key"><span class="tag">Key idea</span>
-<p>Vacancies are part of equilibrium, not leftovers of a poor process. They are also what lets atoms move through a crystal, so diffusion speeds up with temperature in the same Arrhenius way.</p>
-</div>
-</section>
-
-<section class="topic" id="s2">
-<h2><span class="n">2</span>Diffusion</h2>
-<p>Atoms in a hot solid hop from site to site. Carbon in iron hops between the gaps among the iron atoms; a metal atom hops into a neighbouring vacancy. Each hop is random, but where there are more atoms on one side, more hop away from it.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>The net flux runs down the gradient, Fick's first law, the same form as Fourier's law for heat:</p>
-\[
-J = -D\,\frac{\partial C}{\partial x}.
-\]
-<p>Atoms are conserved, so what flows into a thin slice builds up there: \(\partial C/\partial t = -\partial J/\partial x\). That gives Fick's second law, the heat equation with \(D\) in place of \(\alpha\). For a deep part at \(C_0\) whose surface is held at \(C_s\),</p>
-\[
-\frac{C_s - C(x,t)}{C_s - C_0} = \operatorname{erf}\frac{x}{2\sqrt{Dt}}.
-\]
-<p>Any chosen concentration sits at a fixed \(x/\sqrt{Dt}\), so it moves in as \(\sqrt t\). Each hop needs energy \(Q_d\), so \(D = D_0\,e^{-Q_d/RT}\) rises steeply with temperature.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · carburizing at 900 °C</span>
-<p>Carbon in austenite has \(D_0 = 2.3\times10^{-5}\) m²/s and \(Q_d = 148\) kJ/mol, a common textbook pair. At 900 °C, 1173 K,</p>
-\[
-D = 2.3\times10^{-5}\exp\!\left(-\frac{148000}{8.314(1173)}\right) = 5.91\times10^{-12}\ \text{m}^2/\text{s}.
-\]
-<p>After 4 hours \(\sqrt{Dt} = 0.292\) mm. A 0.2 wt% steel with its surface at 1.0 wt% reaches 0.6 wt% where \(\operatorname{erf} z = 0.5\), \(z = 0.4769\): \(x = 2(0.4769)(0.292) = 0.278\) mm.</p>
+<p>A crystal at rest has empty sites. Their share is \(e^{-Q/kT}\): tiny when cold, and hundreds of billions of times larger when hot.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Scaling the depth with time. Twice as long gives √2 the depth; twice the depth takes four times as long. Raising the temperature does far more.</p>
+<p>Putting the temperature in °C. \(Q/kT\) needs kelvin. For 700 °C use 973 K, or the count comes out about 100 times too small at 1 eV.</p>
 </div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Vacancy_defect">Vacancy defect</a> on Wikipedia, which has pictures of vacancies seen one by one in a sheet one atom thick.</p>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part II</div>
-  <h2>Dislocations and strength</h2>
+  <h2>Atoms on the move</h2>
+  <p>Atoms in a solid are never still. Now and then one gathers enough energy to jump. An atom of the metal itself needs an empty site to jump into. A small atom such as carbon sits in the gaps between iron atoms and jumps from gap to gap. Each jump is blind. Yet many blind jumps add up to a flow with a direction.</p>
 </div>
 
-<section class="topic" id="s3">
-<h2><span class="n">3</span>Slip and Schmid’s law</h2>
-<p>Sliding one whole plane of atoms over the next at once would take a shear stress near a tenth of the shear modulus, far more than metals yield at. They yield sooner because a dislocation, the edge of an extra half-plane, moves through the crystal one row of bonds at a time.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Dislocations glide on close-packed planes, along close-packed directions: in FCC metals the four {111} planes, each with three ⟨110⟩ directions. A pull \(\sigma\) along an axis at \(\phi\) to a plane's normal spreads over an area larger by \(1/\cos\phi\), and only \(\cos\lambda\) of the force lies along a slip direction at \(\lambda\) to the axis:</p>
+<section class="topic" id="s6">
+<h2><span class="n">2</span>Flux: atoms flow down the slope</h2>
+<p class="lead-in">No atom knows where the carbon is scarce. Why does carbon still flow there?</p>
+<p>Think of two neighbouring layers of a crystal. Say the left one holds 100 carbon atoms and the right one 80. In some short time a tenth of them jump, half to the left and half to the right. Five cross from left to right. Four cross back. One more has gone right than left, and nothing pushed it.</p>
+<p>So the flow follows the difference between neighbours, which is the slope of the concentration. Flux \(J\) is what crosses one square metre in one second. The diffusivity \(D\) says how lively the jumping is.</p>
+<div class="box why"><span class="tag">Derivation · From blind jumps to a law</span>
+<p>Layers are \(a\) apart. An atom jumps \(\Gamma\) times a second, and one jump in six is to the right in a cubic crystal. A layer with concentration \(C\) holds \(aC\) atoms for each square metre. The flow to the right, less the flow to the left, is</p>
 \[
-\tau_R = \sigma\cos\phi\cos\lambda.
+J = \tfrac16\Gamma a\,C(x) - \tfrac16\Gamma a\,C(x+a) = -\tfrac16\Gamma a^2\,\frac{dC}{dx}.
 \]
-<p>Slip starts when \(\tau_R\) reaches the critical resolved shear stress \(\tau_\text{crss}\), a property of the crystal. The Schmid factor \(\cos\phi\cos\lambda\) is at most ½, at \(\phi = \lambda = 45^\circ\).</p>
+<p>Call \(\tfrac16\Gamma a^2\) the diffusivity:</p>
+\[
+J = -D\,\frac{dC}{dx}.
+\]
+<p>This is Fick's first law. The minus sign says that atoms flow downhill.</p>
+<p>If nothing changes with time, no carbon piles up anywhere, so the same \(J\) crosses every layer. With one \(D\), the slope is then the same everywhere, and the profile is a straight line: \(J = D\,\Delta C/L\).</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a crystal at 40°</span>
-<p>A crystal with \(\tau_\text{crss} = 1\) MPa is pulled at 2.2 MPa. Its slip plane's normal is at \(\phi = 40^\circ\) to the axis, with the slip direction at \(\lambda = 50^\circ\). Then \(m = \cos 40^\circ\cos 50^\circ = 0.492\) and \(\tau_R = 2.2(0.492) = 1.08\) MPa, enough to slip. It began to slip at \(\sigma_y = 1/0.492 = 2.03\) MPa.</p>
+<figure class="fig"><!-- fig:wall --><svg viewBox="0 0 360 250" role="img" aria-label="Carbon across a wall at three times. The last is a straight line from 1 to 0"><polyline points="44,26.4 47.1,40.7 50.1,54.8 53.2,68.7 56.2,82.2 59.3,95.2 62.4,107.5 65.4,119.1 68.5,129.9 71.5,139.9 74.6,149 77.7,157.3 80.7,164.7 83.8,171.2 86.8,177 89.9,182 93,186.3 96,190 99.1,193.1 102.1,195.7 105.2,197.8 108.3,199.6 111.3,201 114.4,202.1 117.4,203.1 120.5,203.8 123.6,204.3 126.6,204.8 129.7,205.1 132.7,205.3 135.8,205.5 138.9,205.7 141.9,205.8 145,205.8 148,205.9 151.1,205.9 154.2,205.9 157.2,206 160.3,206 163.3,206 166.4,206 169.5,206 172.5,206 175.6,206 178.6,206 181.7,206 184.8,206 187.8,206 190.9,206 193.9,206 197,206 200.1,206 203.1,206 206.2,206 209.2,206 212.3,206 215.4,206 218.4,206 221.5,206 224.5,206 227.6,206 230.7,206 233.7,206 236.8,206 239.8,206 242.9,206 246,206 249,206 252.1,206 255.1,206 258.2,206 261.3,206 264.3,206 267.4,206 270.4,206 273.5,206 276.6,206 279.6,206 282.7,206 285.7,206 288.8,206 291.9,206 294.9,206 298,206 301,206 304.1,206 307.2,206 310.2,206 313.3,206 316.3,206 319.4,206 322.5,206 325.5,206 328.6,206 331.6,206 334.7,206 337.8,206 340.8,206 343.9,206 346.9,206 350,206" fill="none" stroke="var(--red)" stroke-width="2.2"/><polyline points="44,26.4 47.1,30.9 50.1,35.4 53.2,39.9 56.2,44.5 59.3,48.9 62.4,53.4 65.4,57.8 68.5,62.2 71.5,66.6 74.6,70.9 77.7,75.2 80.7,79.5 83.8,83.7 86.8,87.8 89.9,91.9 93,95.9 96,99.9 99.1,103.8 102.1,107.6 105.2,111.3 108.3,115 111.3,118.6 114.4,122.1 117.4,125.5 120.5,128.9 123.6,132.2 126.6,135.4 129.7,138.5 132.7,141.5 135.8,144.4 138.9,147.3 141.9,150 145,152.7 148,155.3 151.1,157.8 154.2,160.2 157.2,162.5 160.3,164.8 163.3,166.9 166.4,169 169.5,171 172.5,172.9 175.6,174.8 178.6,176.5 181.7,178.2 184.8,179.8 187.8,181.4 190.9,182.8 193.9,184.2 197,185.6 200.1,186.8 203.1,188 206.2,189.2 209.2,190.2 212.3,191.3 215.4,192.2 218.4,193.2 221.5,194 224.5,194.9 227.6,195.6 230.7,196.4 233.7,197 236.8,197.7 239.8,198.3 242.9,198.8 246,199.4 249,199.9 252.1,200.3 255.1,200.8 258.2,201.2 261.3,201.6 264.3,201.9 267.4,202.2 270.4,202.5 273.5,202.8 276.6,203.1 279.6,203.3 282.7,203.6 285.7,203.8 288.8,204 291.9,204.2 294.9,204.3 298,204.5 301,204.6 304.1,204.8 307.2,204.9 310.2,205 313.3,205.1 316.3,205.2 319.4,205.3 322.5,205.4 325.5,205.5 328.6,205.5 331.6,205.6 334.7,205.7 337.8,205.7 340.8,205.8 343.9,205.9 346.9,205.9 350,206" fill="none" stroke="var(--gold)" stroke-width="2.2"/><polyline points="44,26.4 350,206" fill="none" stroke="var(--yellow)" stroke-width="2.8"/><text x="99.1" y="184.4" fill="var(--red)" text-anchor="start">soon</text><text x="166.4" y="153.9" fill="var(--gold)" text-anchor="start">later</text><text x="206.2" y="110.8" fill="var(--yellow)" text-anchor="start">in the end</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="197" y="222" fill="var(--text-muted)" text-anchor="middle">0.5</text><text x="350" y="222" fill="var(--text-muted)" text-anchor="middle">1</text><text x="39" y="210" fill="var(--text-muted)" text-anchor="end">0</text><text x="39" y="120.2" fill="var(--text-muted)" text-anchor="end">0.5</text><text x="39" y="30.4" fill="var(--text-muted)" text-anchor="end">1</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">depth, as a share of the wall</text><text x="50" y="18" fill="var(--text-muted)">carbon</text></svg><!-- /fig --><figcaption>Carbon in a wall held at 1 on the left face and 0 on the right. Soon after the start it has only entered the skin. In the end the profile is a straight line, and as much leaves on the right as enters on the left.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Method · Carbon through an iron wall</span>
+<p>An iron wall is 3 mm thick. The carbon is held at 1.0 kg/m³ at one face and 0.1 kg/m³ at the other. At this temperature \(D = 2.4\times10^{-11}\) m²/s. How much crosses each square metre in a day?</p>
+<ol>
+<li><b>Find the slope.</b> \(\Delta C/L = 0.9/0.003 = 300\) kg/m⁴.</li>
+<li><b>Multiply by \(D\).</b> \(J = 7.2\times10^{-9}\) kg for each m² and second.</li>
+<li><b>Multiply by a day.</b> \(7.2\times10^{-9}\times86\,400 = 6.2\times10^{-4}\) kg, or 0.62 g.</li>
+</ol>
+<p>Check the units: m²/s times kg/m⁴ is kg/(m² s). And check the size: the wall itself holds about \(0.55\times0.003 = 1.65\) g of carbon for each square metre, so it takes nearly three days for that much to pass.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A thin coat against a leak</span>
+<p>Hydrogen leaks through 2 mm of steel, with \(D = 2\times10^{-8}\) m²/s and 0.002 kg/m³ at the inner face. Someone offers a coating 0.02 mm thick with \(D = 1\times10^{-11}\) m²/s. Is something a hundred times thinner than the wall worth having?</p>
+<ol>
+<li><b>Find the bare leak.</b> \(J = (2\times10^{-8})(0.002)/0.002 = 2.0\times10^{-8}\) kg/(m² s).</li>
+<li><b>See what two layers share.</b> The same \(J\) crosses both, so each takes a drop \(JL/D\). The drops add up to the whole difference.</li>
+<li><b>Add the two \(L/D\).</b> Steel: \(1.0\times10^{5}\) s/m. Coat: \(2.0\times10^{6}\) s/m. Together \(2.1\times10^{6}\).</li>
+<li><b>Divide.</b> \(J = 0.002/2.1\times10^{6} = 9.5\times10^{-10}\), a twentieth of the bare leak.</li>
+</ol>
+<p>Check by the drops: the coat takes 95% of the difference and the steel 5%. So the steel hardly matters any more. This takes hydrogen to dissolve equally well in both, which is rarely true, but the size of the effect is right.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Treating yield as a tensile limit. The same pull slips a crystal at 45° and leaves one at 10° or 80° whole. Yield is a shear event, which is why the yield criteria for parts judge shear.</p>
+<p>Thinking that atoms are pushed toward the empty side. Each one jumps either way with equal chance. More leave the crowded side because more are there.</p>
 </div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Fick%27s_laws_of_diffusion">Fick’s laws of diffusion</a> on Wikipedia, which also gives the law in three dimensions.</p>
 </section>
 
-<section class="topic" id="s5">
-<h2><span class="n">4</span>Strengthening by grain size</h2>
-<p>A metal yields when dislocations move. Anything that blocks them makes it stronger: solutes, precipitates, other dislocations, and grain boundaries.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Slip cannot cross a grain boundary directly, because the planes do not line up. Dislocations pile up against it, and a pile-up of length \(d\) concentrates the stress on the boundary by about \(\sqrt{d}\). Slip passes to the next grain once that reaches a fixed value, so</p>
+<section class="topic" id="s2">
+<h2><span class="n">3</span>Soaking in</h2>
+<p class="lead-in">Leave the part in twice as long. Does the carbon go twice as deep?</p>
+<p>No: about 1.4 times. A furnace gas holds the surface at a high carbon content. At first the drop from surface to inside is squeezed into a thin skin, so the slope is steep and carbon pours in. As the skin thickens the slope eases, and the flow slows. The deeper it has gone, the longer each further step takes.</p>
+<p>Every level of carbon moves in the same way. Its depth goes as \(\sqrt{Dt}\). That one length tells you how far diffusion reaches.</p>
+<figure class="fig"><!-- fig:soak --><svg viewBox="0 0 360 250" role="img" aria-label="Carbon against depth after 1, 4 and 16 hours at 900 °C. The 0.6 percent level is at 0.139, 0.278 and 0.557 mm"><polyline points="44,100.2 350,100.2" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 4"/><polyline points="44,29.6 47.1,38.4 50.1,47 53.2,55.6 56.2,64 59.3,72.2 62.4,80.2 65.4,87.9 68.5,95.2 71.5,102.3 74.6,108.9 77.7,115.2 80.7,121.1 83.8,126.5 86.8,131.6 89.9,136.2 93,140.4 96,144.3 99.1,147.8 102.1,150.9 105.2,153.7 108.3,156.1 111.3,158.3 114.4,160.2 117.4,161.9 120.5,163.3 123.6,164.6 126.6,165.6 129.7,166.5 132.7,167.3 135.8,167.9 138.9,168.4 141.9,168.9 145,169.2 148,169.5 151.1,169.8 154.2,170 157.2,170.1 160.3,170.3 163.3,170.4 166.4,170.5 169.5,170.5 172.5,170.6 175.6,170.6 178.6,170.6 181.7,170.7 184.8,170.7 187.8,170.7 190.9,170.7 193.9,170.7 197,170.7 200.1,170.7 203.1,170.7 206.2,170.7 209.2,170.7 212.3,170.7 215.4,170.7 218.4,170.7 221.5,170.7 224.5,170.7 227.6,170.7 230.7,170.7 233.7,170.7 236.8,170.7 239.8,170.7 242.9,170.7 246,170.7 249,170.7 252.1,170.7 255.1,170.7 258.2,170.7 261.3,170.7 264.3,170.7 267.4,170.7 270.4,170.7 273.5,170.7 276.6,170.7 279.6,170.7 282.7,170.7 285.7,170.7 288.8,170.7 291.9,170.7 294.9,170.7 298,170.7 301,170.7 304.1,170.7 307.2,170.7 310.2,170.7 313.3,170.7 316.3,170.7 319.4,170.7 322.5,170.7 325.5,170.7 328.6,170.7 331.6,170.7 334.7,170.7 337.8,170.7 340.8,170.7 343.9,170.7 346.9,170.7 350,170.7" fill="none" stroke="var(--red)" stroke-width="2.4"/><circle cx="70.6" cy="100.2" r="4" fill="var(--red)"/><polyline points="44,29.6 47.1,34 50.1,38.4 53.2,42.7 56.2,47 59.3,51.3 62.4,55.6 65.4,59.8 68.5,64 71.5,68.1 74.6,72.2 77.7,76.2 80.7,80.2 83.8,84.1 86.8,87.9 89.9,91.6 93,95.2 96,98.8 99.1,102.3 102.1,105.6 105.2,108.9 108.3,112.1 111.3,115.2 114.4,118.2 117.4,121.1 120.5,123.8 123.6,126.5 126.6,129.1 129.7,131.6 132.7,133.9 135.8,136.2 138.9,138.4 141.9,140.4 145,142.4 148,144.3 151.1,146.1 154.2,147.8 157.2,149.4 160.3,150.9 163.3,152.3 166.4,153.7 169.5,154.9 172.5,156.1 175.6,157.3 178.6,158.3 181.7,159.3 184.8,160.2 187.8,161.1 190.9,161.9 193.9,162.6 197,163.3 200.1,164 203.1,164.6 206.2,165.1 209.2,165.6 212.3,166.1 215.4,166.5 218.4,166.9 221.5,167.3 224.5,167.6 227.6,167.9 230.7,168.2 233.7,168.4 236.8,168.7 239.8,168.9 242.9,169.1 246,169.2 249,169.4 252.1,169.5 255.1,169.7 258.2,169.8 261.3,169.9 264.3,170 267.4,170.1 270.4,170.1 273.5,170.2 276.6,170.3 279.6,170.3 282.7,170.4 285.7,170.4 288.8,170.5 291.9,170.5 294.9,170.5 298,170.5 301,170.6 304.1,170.6 307.2,170.6 310.2,170.6 313.3,170.6 316.3,170.6 319.4,170.7 322.5,170.7 325.5,170.7 328.6,170.7 331.6,170.7 334.7,170.7 337.8,170.7 340.8,170.7 343.9,170.7 346.9,170.7 350,170.7" fill="none" stroke="var(--gold)" stroke-width="2.4"/><circle cx="97.2" cy="100.2" r="4" fill="var(--gold)"/><polyline points="44,29.6 47.1,31.8 50.1,34 53.2,36.2 56.2,38.4 59.3,40.5 62.4,42.7 65.4,44.9 68.5,47 71.5,49.2 74.6,51.3 77.7,53.5 80.7,55.6 83.8,57.7 86.8,59.8 89.9,61.9 93,64 96,66.1 99.1,68.1 102.1,70.2 105.2,72.2 108.3,74.2 111.3,76.2 114.4,78.2 117.4,80.2 120.5,82.1 123.6,84.1 126.6,86 129.7,87.9 132.7,89.7 135.8,91.6 138.9,93.4 141.9,95.2 145,97 148,98.8 151.1,100.5 154.2,102.3 157.2,104 160.3,105.6 163.3,107.3 166.4,108.9 169.5,110.5 172.5,112.1 175.6,113.7 178.6,115.2 181.7,116.7 184.8,118.2 187.8,119.6 190.9,121.1 193.9,122.5 197,123.8 200.1,125.2 203.1,126.5 206.2,127.8 209.2,129.1 212.3,130.3 215.4,131.6 218.4,132.8 221.5,133.9 224.5,135.1 227.6,136.2 230.7,137.3 233.7,138.4 236.8,139.4 239.8,140.4 242.9,141.4 246,142.4 249,143.4 252.1,144.3 255.1,145.2 258.2,146.1 261.3,146.9 264.3,147.8 267.4,148.6 270.4,149.4 273.5,150.1 276.6,150.9 279.6,151.6 282.7,152.3 285.7,153 288.8,153.7 291.9,154.3 294.9,154.9 298,155.5 301,156.1 304.1,156.7 307.2,157.3 310.2,157.8 313.3,158.3 316.3,158.8 319.4,159.3 322.5,159.8 325.5,160.2 328.6,160.7 331.6,161.1 334.7,161.5 337.8,161.9 340.8,162.3 343.9,162.6 346.9,163 350,163.3" fill="none" stroke="var(--yellow)" stroke-width="2.4"/><circle cx="150.5" cy="100.2" r="4" fill="var(--yellow)"/><text x="89.9" y="155.1" fill="var(--red)" text-anchor="end">1 h</text><text x="130.1" y="124.9" fill="var(--gold)" text-anchor="start">4 h</text><text x="197" y="117.8" fill="var(--yellow)" text-anchor="start">16 h</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0</text><text x="139.6" y="222" fill="var(--text-muted)" text-anchor="middle">0.5</text><text x="235.3" y="222" fill="var(--text-muted)" text-anchor="middle">1</text><text x="330.9" y="222" fill="var(--text-muted)" text-anchor="middle">1.5</text><text x="39" y="174.7" fill="var(--text-muted)" text-anchor="end">0.2</text><text x="39" y="104.2" fill="var(--text-muted)" text-anchor="end">0.6</text><text x="39" y="33.6" fill="var(--text-muted)" text-anchor="end">1</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">depth (mm)</text><text x="50" y="18" fill="var(--text-muted)">carbon (%)</text></svg><!-- /fig --><figcaption>Carbon in a part at 900 °C after 1, 4 and 16 hours. Each profile is the last one stretched to twice the depth. The dots mark 0.6% carbon, at 0.14, 0.28 and 0.56 mm.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The shape of the profile</span>
+<p>What a thin slice gains is what flows in less what flows out. With Fick's first law that gives his second:</p>
 \[
-\sigma_y = \sigma_0 + k_y\,d^{-1/2}.
+\frac{\partial C}{\partial t} = D\,\frac{\partial^2 C}{\partial x^2}.
 \]
-<p>For a log-normal spread of sizes with median \(d_{50}\) and spread \(s\) in \(\ln d\), the average of \(d^{-1/2}\) is \(d_{50}^{-1/2}e^{s^2/8}\).</p>
+<p>Guess that \(C\) depends on depth and time only through \(y = x/2\sqrt{Dt}\), and write \(C=f(y)\). Then \(\partial C/\partial t = -\dfrac{y}{2t}f'\) and \(\partial^2C/\partial x^2 = \dfrac{1}{4Dt}f''\). Put both in, and \(D\) and \(t\) go:</p>
+\[
+f'' = -2y\,f' \quad\Rightarrow\quad f' = A\,e^{-y^2}.
+\]
+<p>The area under \(e^{-y^2}\) is the error function, erf, scaled to run from 0 to 1. Fit it to \(C_s\) at the surface and \(C_0\) deep inside:</p>
+\[
+\frac{C_s - C}{C_s - C_0} = \operatorname{erf}\!\left(\frac{x}{2\sqrt{Dt}}\right).
+\]
+<p>A level is one value of \(y\). Call it \(z\). It sits at \(x = 2z\sqrt{Dt}\), so its depth goes as \(\sqrt t\).</p>
+<p>Values to use: erf 0.2 = 0.223, erf 0.4 = 0.428, erf 0.4769 = 0.500, erf 0.6 = 0.604, erf 0.8 = 0.742, erf 1.0 = 0.843.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · mild steel</span>
-<p>Mild steel with \(\sigma_0 = 70\) MPa and \(k_y = 0.74\) MPa·m\(^{1/2}\): with 100 µm grains, \(\sigma_y = 70 + 0.74/\sqrt{10^{-4}} = 144\) MPa. With 10 µm grains, \(70 + 234 = 304\) MPa.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Four hours at 900 °C</span>
+<p>Steel with 0.2% carbon sits at 900 °C for 4 hours with its surface held at 1.0%. There \(D = 5.91\times10^{-12}\) m²/s. How much carbon is 0.3 mm down? How deep is the 0.6% level?</p>
+<ol>
+<li><b>Find the reach.</b> \(\sqrt{Dt} = \sqrt{5.91\times10^{-12}\times14\,400} = 0.292\) mm.</li>
+<li><b>Find \(y\) at 0.3 mm.</b> \(0.3/(2\times0.292) = 0.514\), and erf 0.514 is 0.533.</li>
+<li><b>Turn it into carbon.</b> \(C = 1.0-0.8\times0.533 = 0.574\%\).</li>
+<li><b>Find the 0.6% level.</b> \((1.0-0.6)/0.8 = 0.5\), so \(y = 0.4769\) and \(x = 2(0.4769)(0.292) = 0.278\) mm.</li>
+</ol>
+<p>Check that they fit: 0.3 mm is a little deeper than 0.278 mm, and 0.574% is a little below 0.6%.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The grinder takes a little off</span>
+<p>After those 4 hours the part has swelled a little, so 0.1 mm is ground off its surface. How much carbon is at the new surface? The drawing asks for at least 0.8%.</p>
+<ol>
+<li><b>Find \(y\) at 0.1 mm.</b> \(0.1/0.584 = 0.171\), and erf 0.171 is 0.191.</li>
+<li><b>Turn it into carbon.</b> \(C = 1.0 - 0.8\times0.191 = 0.847\%\).</li>
+<li><b>Decide.</b> It passes, but only just.</li>
+</ol>
+<p>Check how much could be ground: 0.8% needs erf \(y = 0.25\), so \(y = 0.225\) and \(x = 0.13\) mm. A cut of 0.15 mm would have spoiled the part. The case that is left is \(0.278-0.1 = 0.18\) mm deep, so the shop should carburize deeper than the drawing asks.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>Depth goes as \(\sqrt{Dt}\). Twice the depth takes four times as long.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Thinking that grain boundaries, being defects, make a metal weaker. At room temperature they are obstacles to slip, so more boundary means a stronger metal. Use \(d\) in metres in \(d^{-1/2}\), with \(k_y\) in MPa·m\(^{1/2}\).</p>
+<p>Using depth in step with time. If 4 hours gives 0.28 mm, 8 hours gives 0.39 mm, not 0.56 mm.</p>
 </div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Carburizing">Carburizing</a> on Wikipedia, which describes how shops do it with gas, liquid and solid carbon.</p>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">4</span>Time and temperature</h2>
+<p class="lead-in">A hotter furnace works faster. How much faster, and why not use the hottest one?</p>
+<p>To jump, an atom must squeeze between its neighbours. That takes an energy \(Q\), far more than the average atom has. Now and then one has it by chance. The share that do is \(e^{-Q/RT}\), and a small rise in temperature raises it a lot. So \(D\) climbs steeply.</p>
+<p>For carbon in hot iron, 100 °C more makes \(D\) about three times larger. Time only enters as itself. So temperature is the strong knob, and it has a price: hot steel grows large grains, and large grains make it weaker, as unit 3 shows.</p>
+<figure class="fig"><!-- fig:arrh --><svg viewBox="0 0 360 250" role="img" aria-label="The logarithm of the diffusivity against one over temperature is a straight line, for carbon in hot iron and for the iron atoms themselves, which lie far lower"><polyline points="44,32.4 47.1,32.6 50.1,32.8 53.2,33.1 56.2,33.3 59.3,33.6 62.4,33.8 65.4,34 68.5,34.3 71.5,34.5 74.6,34.8 77.7,35 80.7,35.2 83.8,35.5 86.8,35.7 89.9,36 93,36.2 96,36.4 99.1,36.7 102.1,36.9 105.2,37.2 108.3,37.4 111.3,37.6 114.4,37.9 117.4,38.1 120.5,38.4 123.6,38.6 126.6,38.8 129.7,39.1 132.7,39.3 135.8,39.6 138.9,39.8 141.9,40 145,40.3 148,40.5 151.1,40.8 154.2,41 157.2,41.2 160.3,41.5 163.3,41.7 166.4,42 169.5,42.2 172.5,42.4 175.6,42.7 178.6,42.9 181.7,43.2 184.8,43.4 187.8,43.6 190.9,43.9 193.9,44.1 197,44.4 200.1,44.6 203.1,44.8 206.2,45.1 209.2,45.3 212.3,45.6 215.4,45.8 218.4,46 221.5,46.3 224.5,46.5 227.6,46.8 230.7,47 233.7,47.2 236.8,47.5 239.8,47.7 242.9,48 246,48.2 249,48.4 252.1,48.7 255.1,48.9 258.2,49.2 261.3,49.4 264.3,49.6 267.4,49.9 270.4,50.1 273.5,50.4 276.6,50.6 279.6,50.8 282.7,51.1 285.7,51.3 288.8,51.6 291.9,51.8 294.9,52 298,52.3 301,52.5 304.1,52.8 307.2,53 310.2,53.2 313.3,53.5 316.3,53.7 319.4,54 322.5,54.2 325.5,54.4 328.6,54.7 331.6,54.9 334.7,55.2 337.8,55.4 340.8,55.6 343.9,55.9 346.9,56.1 350,56.4" fill="none" stroke="var(--gold)" stroke-width="2.6"/><polyline points="44,122.3 47.1,122.8 50.1,123.2 53.2,123.7 56.2,124.1 59.3,124.6 62.4,125.1 65.4,125.5 68.5,126 71.5,126.4 74.6,126.9 77.7,127.4 80.7,127.8 83.8,128.3 86.8,128.7 89.9,129.2 93,129.7 96,130.1 99.1,130.6 102.1,131.1 105.2,131.5 108.3,132 111.3,132.4 114.4,132.9 117.4,133.4 120.5,133.8 123.6,134.3 126.6,134.7 129.7,135.2 132.7,135.7 135.8,136.1 138.9,136.6 141.9,137 145,137.5 148,138 151.1,138.4 154.2,138.9 157.2,139.3 160.3,139.8 163.3,140.3 166.4,140.7 169.5,141.2 172.5,141.6 175.6,142.1 178.6,142.6 181.7,143 184.8,143.5 187.8,143.9 190.9,144.4 193.9,144.9 197,145.3 200.1,145.8 203.1,146.2 206.2,146.7 209.2,147.2 212.3,147.6 215.4,148.1 218.4,148.5 221.5,149 224.5,149.5 227.6,149.9 230.7,150.4 233.7,150.9 236.8,151.3 239.8,151.8 242.9,152.2 246,152.7 249,153.2 252.1,153.6 255.1,154.1 258.2,154.5 261.3,155 264.3,155.5 267.4,155.9 270.4,156.4 273.5,156.8 276.6,157.3 279.6,157.8 282.7,158.2 285.7,158.7 288.8,159.1 291.9,159.6 294.9,160.1 298,160.5 301,161 304.1,161.4 307.2,161.9 310.2,162.4 313.3,162.8 316.3,163.3 319.4,163.7 322.5,164.2 325.5,164.7 328.6,165.1 331.6,165.6 334.7,166 337.8,166.5 340.8,167 343.9,167.4 346.9,167.9 350,168.4" fill="none" stroke="var(--blue)" stroke-width="2.6"/><text x="39" y="190.6" fill="var(--text-muted)" text-anchor="end">10⁻¹⁸</text><text x="39" y="132.4" fill="var(--text-muted)" text-anchor="end">10⁻¹⁵</text><text x="39" y="74.2" fill="var(--text-muted)" text-anchor="end">10⁻¹²</text><circle cx="335.5" cy="55.2" r="4" fill="var(--gold)"/><text x="335.5" y="45.2" fill="var(--gold)" text-anchor="end">900 °C</text><text x="158.8" y="31.4" fill="var(--gold)" text-anchor="middle">carbon</text><text x="168.3" y="129" fill="var(--blue)" text-anchor="start">iron’s own atoms</text><path d="M44 12V206H350" fill="none" stroke="var(--text-muted)"/><text x="44" y="222" fill="var(--text-muted)" text-anchor="middle">0.7</text><text x="139.6" y="222" fill="var(--text-muted)" text-anchor="middle">0.75</text><text x="235.3" y="222" fill="var(--text-muted)" text-anchor="middle">0.8</text><text x="330.9" y="222" fill="var(--text-muted)" text-anchor="middle">0.85</text><text x="197" y="242" fill="var(--text-muted)" text-anchor="middle">1000 ÷ T (1/K), hotter to the left</text><text x="50" y="18" fill="var(--text-muted)">D (m²/s)</text></svg><!-- /fig --><figcaption>The logarithm of D against 1/T, for carbon and for iron’s own atoms in hot iron. Both are straight lines. Iron atoms must wait for an empty site, so theirs lies far lower and falls more steeply.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · Why a straight line</span>
+<p>The diffusivity is \(\tfrac16\Gamma a^2\), and the number of jumps a second is a rate of tries times the chance that a try succeeds. So</p>
+\[
+D = D_0\,e^{-Q/RT}, \qquad R = 8.314\ \text{J/(mol K)}.
+\]
+<p>Take the logarithm: \(\ln D = \ln D_0 - \dfrac{Q}{R}\cdot\dfrac1T\). Against \(1/T\) that is a straight line of slope \(-Q/R\). Two measurements give the slope:</p>
+\[
+Q = \frac{R\,\ln(D_2/D_1)}{1/T_1-1/T_2}.
+\]
+<p>A metal's own atom needs two things at once: an empty site beside it, and the energy to jump into it. The two chances multiply, so the two energies add: \(Q = Q_\text{empty}+Q_\text{jump}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Fifty degrees more</span>
+<p>For carbon in hot iron \(D_0 = 2.3\times10^{-5}\) m²/s and \(Q = 148\) kJ/mol. Four hours at 900 °C gave a case of 0.278 mm. What do four hours at 950 °C give?</p>
+<ol>
+<li><b>Go to kelvin.</b> 900 °C is 1173 K and 950 °C is 1223 K.</li>
+<li><b>Find both \(D\).</b> \(Q/RT\) is 15.17 and 14.55. So \(D\) is \(5.91\times10^{-12}\) and \(1.10\times10^{-11}\) m²/s.</li>
+<li><b>Take the root of the ratio.</b> \(\sqrt{1.10/0.591} = 1.36\).</li>
+<li><b>Scale the depth.</b> \(0.278\times1.36 = 0.380\) mm.</li>
+</ol>
+<p>Check against time: to get 0.380 mm at 900 °C takes \(4\times1.86 = 7.4\) hours. Fifty degrees saved more than three hours.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A gear for a truck</span>
+<p>A truck gear needs 0.6% carbon 0.8 mm deep. The steel has 0.2% and the gas holds the surface at 1.0%. The planner wants it done in 12 hours. What furnace does that take, and would you do it?</p>
+<ol>
+<li><b>Find the \(D\) it takes.</b> \(x = 2(0.4769)\sqrt{Dt}\), so \(D = \dfrac{(8\times10^{-4})^2}{4(0.4769)^2(43\,200)} = 1.63\times10^{-11}\) m²/s.</li>
+<li><b>Find the temperature.</b> \(T = \dfrac{148\,000}{8.314\,\ln(2.3\times10^{-5}/1.63\times10^{-11})} = 1257\) K, or 984 °C.</li>
+<li><b>Ask what else that does.</b> Shops keep to about 900 to 950 °C, because above that the steel’s grains grow large.</li>
+<li><b>Offer the other way.</b> At 950 °C, \(t = x^2/(4z^2D) = 6.4\times10^{-7}/(1.0\times10^{-11}) = 64\,000\) s, or 17.8 hours.</li>
+</ol>
+<p>Check by \(Dt\): \(1.63\times12 = 19.6\) and \(1.10\times17.8 = 19.6\). The two runs do the same work. I would run it overnight at 950 °C and keep the grains fine.</p>
+</div>
+<div class="box key"><span class="tag">Key idea</span>
+<p>\(D = D_0e^{-Q/RT}\). Two runs with the same \(Dt\) give the same case.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Reading “100 °C hotter” as a small change because it is 8% more kelvin. The exponent is large, so an 8% change in \(T\) makes \(D\) three times larger.</p>
+</div>
+<p>More: <a href="https://en.wikipedia.org/wiki/Mass_diffusivity">Mass diffusivity</a> on Wikipedia, which lists measured diffusivities in solids, liquids and gases.</p>
 </section>
 
 <section class="topic" id="s4">
 <h2><span class="n">5</span>Formula sheet</h2>
-\[
-g(c) = cQ_v + kT[c\ln c + (1 - c)\ln(1 - c)], \qquad c^* \approx e^{-Q_v/kT}, \qquad k = 8.617\times10^{-5}\ \text{eV/K}.
-\]
-\[
-J = -D\frac{\partial C}{\partial x}, \qquad \frac{\partial C}{\partial t} = D\frac{\partial^2 C}{\partial x^2}, \qquad \frac{C_s - C}{C_s - C_0} = \operatorname{erf}\frac{x}{2\sqrt{Dt}}, \qquad D = D_0e^{-Q_d/RT}.
-\]
-\[
-\tau_R = \sigma\cos\phi\cos\lambda, \qquad \text{slip when } \tau_R \ge \tau_\text{crss}, \qquad \sigma_y = \frac{\tau_\text{crss}}{\cos\phi\cos\lambda} \ge 2\tau_\text{crss}.
-\]
-\[ \sigma_y = \sigma_0 + k_y\,d^{-1/2}, \qquad \mathrm{E}[d^{-1/2}] = d_{50}^{-1/2}e^{s^2/8}\ \text{(log-normal)}. \]
+<p>Empty sites, with \(k = 8.617\times10^{-5}\) eV/K:</p>
+\[ g = cQ + kT\,[\,c\ln c+(1-c)\ln(1-c)\,], \qquad c^* \approx e^{-Q/kT}, \qquad N = \frac{\rho N_A}{M}. \]
+<p>Flow through a wall when nothing changes, and through two layers:</p>
+\[ J = -D\frac{dC}{dx} = D\,\frac{\Delta C}{L}, \qquad J = \frac{\Delta C}{L_1/D_1+L_2/D_2}. \]
+<p>Soaking into a deep part from a held surface:</p>
+\[ \frac{C_s-C}{C_s-C_0} = \operatorname{erf}\frac{x}{2\sqrt{Dt}}, \qquad x_\text{level} = 2z\sqrt{Dt}, \qquad \text{erf}(0.4769) = 0.5. \]
+<p>Temperature, with \(R = 8.314\) J/(mol K):</p>
+\[ D = D_0e^{-Q/RT}, \qquad Q = \frac{R\ln(D_2/D_1)}{1/T_1-1/T_2}. \]
 </section>
 
 </main>
-<footer>Our own notes, written for Flux. Read alongside MIT 3.091's recitations on point defects, Arrhenius activation and diffusion, and the DoITPoMS packages on diffusion and dislocations.</footer>
+<footer>Our own notes, written for Flux. The carbon constants are a common textbook pair for austenite. The model takes one diffusivity for every carbon content, a deep part and a surface that is held at once. The hydrogen and coating numbers are round ones, chosen for the size of the effect.</footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 /**
- * Unit 5 bank: polymers, glasses and corrosion. Original problems, each written for its lab, with staged hints and
+ * Unit 6 bank: polymers, glasses and corrosion. Original problems, each written for its lab, with staged hints and
  * named traps (../coaching/u5.js), each checked against the lab (`sim`) or a second route.
  */
 import { choice, kase, num, problem, range } from '../kit.js';
@@ -24,7 +24,7 @@ export default [
     id: 'u5.1.mn',
     title: 'The number average',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     lab: 'chains',
     src: 'Flux, written for the Chains lab',
     topics: ['polymers'],
@@ -43,7 +43,7 @@ export default [
     id: 'u5.2.melt',
     title: 'Does it melt?',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     kind: 'conceptual',
     lab: 'chains',
     src: 'Flux, written for the Chains lab',
@@ -68,7 +68,7 @@ export default [
     id: 'u5.3.viscosity',
     title: 'Viscosity below the softening point',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     lab: 'pane',
     src: 'Flux, written for the Glass lab',
     topics: ['glass'],
@@ -87,7 +87,7 @@ export default [
     id: 'u5.4.window',
     title: 'Thick at the bottom',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     kind: 'conceptual',
     lab: 'pane',
     src: 'Flux, written for the Glass lab',
@@ -112,7 +112,7 @@ export default [
     id: 'u5.5.ratio',
     title: 'A small anode',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     lab: 'couple',
     src: 'Flux, written for the Galvanic lab',
     topics: ['corrosion'],
@@ -131,7 +131,7 @@ export default [
     id: 'u5.6.paint',
     title: 'Which to paint',
     exam: 'u5',
-    ch: '5',
+    ch: '6',
     kind: 'conceptual',
     lab: 'couple',
     src: 'Flux, written for the Galvanic lab',

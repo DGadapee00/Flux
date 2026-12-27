@@ -1,4 +1,4 @@
-/** Unit 4 worked examples the labs can show. `tag` matches the text after "Worked example · ". */
+/** Unit 5 worked examples the labs can show. `tag` matches the text after "Worked example · ". */
 export default {
   s2: [
     { tag: 'an aluminium plate', lab: 'griffith', scenario: 'alu', read: (c) => ({ 'σ_c (MPa)': [c.sc, 135] }) },
