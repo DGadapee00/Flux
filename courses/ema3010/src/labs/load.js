@@ -10,6 +10,7 @@ const loaders = {
   slip: () => import('./slip.js'),
   lever: () => import('./lever.js'),
   eutectic: () => import('./eutectic.js'),
+  steel: () => import('./steel.js'),
   xrd: () => import('./xrd.js'),
   grain: () => import('./grain.js'),
   jominy: () => import('./jominy.js'),

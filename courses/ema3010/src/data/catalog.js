@@ -26,10 +26,10 @@ export const EXAMS = [
   {
     id: 'u3',
     n: 3,
-    title: 'Phase diagrams',
-    chapters: '3',
+    title: 'Phases and heat treatment',
+    chapters: '3.1–3.5',
     date: 'Unit 3',
-    labs: ['lever', 'eutectic', 'jominy'],
+    labs: ['lever', 'eutectic', 'steel', 'jominy'],
     coming: [],
   },
   {
@@ -60,6 +60,7 @@ export const LAB_META = {
   slip: { id: 'slip', exam: 'u2', title: 'Slip' },
   lever: { id: 'lever', exam: 'u3', title: 'Lever' },
   eutectic: { id: 'eutectic', exam: 'u3', title: 'Eutectic' },
+  steel: { id: 'steel', exam: 'u3', title: 'Steel' },
   xrd: { id: 'xrd', exam: 'u1', title: 'X-ray' },
   grain: { id: 'grain', exam: 'u2', title: 'Grain size' },
   jominy: { id: 'jominy', exam: 'u3', title: 'End quench' },
@@ -74,7 +75,7 @@ export const LAB_META = {
 export const CHAPTER_TITLES = {
   1: 'Bonding and structure',
   2: 'Defects',
-  3: 'Phase diagrams',
+  3: 'Phases and heat treatment',
   4: 'Failure',
   5: 'Polymers, glasses and corrosion',
 };

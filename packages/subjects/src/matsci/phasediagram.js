@@ -33,6 +33,9 @@ export function tieLine(T) {
   return { xL, xS: kNi * xL };
 }
 
+/** The hottest temperature the lever lab shows, K. Its clock counts kelvins cooled from here. */
+export const TOP = 1780;
+
 /** Liquidus and solidus as (x, T) lists, from Cu's melting point to Ni's. */
 export function boundaries(n = 120) {
   const liq = [[0, CU.Tm]];

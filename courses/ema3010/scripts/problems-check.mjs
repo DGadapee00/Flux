@@ -63,6 +63,12 @@ function checkRender(tpl, inst) {
   ];
   const blob = strings.join('\n');
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
+  // The engine prints a number without its unit, so the text must carry it.
+  for (const [k, v] of Object.entries(tpl.vars || {})) {
+    if (v?.type !== 'range' || !v.unit) continue;
+    const body = String(tpl.text);
+    for (const m of body.matchAll(new RegExp(`\\$\\{T\\.${k}\\}\\$?(.{0,12})`, 'g'))) if (!m[1].replace(/^[ \\,]+/, '').startsWith(v.unit)) err(tpl.id, `"${k}" prints without its unit, ${v.unit}`);
+  }
   if (/\de[+-]\d/.test(blob)) err(tpl.id, `a power of ten prints raw: ${blob.match(/.{0,20}\de[+-]\d+/)[0]}`);
   for (const s of strings) {
     if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);

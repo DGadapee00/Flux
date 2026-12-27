@@ -58,6 +58,14 @@ test('fading: the example never asks another question about the same numbers', (
   assert.notEqual(fading.exampleSeed({ ...pair, fixed: true }, 4), null, 'numbers that never change still leave an example');
 });
 
+test('fading: the example shares no answer with the problem when it can', () => {
+  // The reading depends on T alone, so another alloy at the same T would give it away.
+  const read = { id: 'read', ch: 'x', kind: 'numeric', parts: [{ id: 'l', kind: 'numeric', get: ($) => 10 * $.T }] };
+  const draw = (tpl, seed) => ({ tpl, seed, $: { T: 1 + (seed % 3), w: Math.floor(seed / 3) % 5 } });
+  const fading = createFading({ instance: draw, render: (i) => ({ text: `An alloy with ${i.$.w} tin at ${i.$.T}`, steps: ['a'] }) });
+  for (let seed = 0; seed < 60; seed++) assert.notEqual(draw(read, fading.exampleSeed(read, seed)).$.T, draw(read, seed).$.T, `seed ${seed}`);
+});
+
 test('fading: a template with guided: false gets no example, and solving it still counts', () => {
   const fading = createFading(engine);
   const cold = { ...byId('f.1.formula'), guided: false };

@@ -39,25 +39,32 @@ export function createFading({ instance, render }) {
   /**
    * A different seed for the worked example, one whose given numbers are not the student's. The same
    * numbers with another question can give the answer away: the solid's share is one minus the liquid's.
+   * Nor does it share an answer: the same temperature gives the same reading for any alloy.
    * A template whose numbers never change still gets an example, with something else different.
    */
   function exampleSeed(tpl, seed) {
     const mine = instance(tpl, seed);
     const values = JSON.stringify(mine.$);
     const numbers = givenNumbers(render(mine).text);
+    const near = (a, b) => Math.abs(a - b) <= 0.02 * Math.abs(a);
+    const answers = ({ tpl: t, $ }) => (t?.parts || []).map((p) => (p.kind === 'numeric' && p.get ? p.get($) : NaN));
+    const want = answers(mine);
     let spare = null;
+    let better = null;
     for (let k = 1; k <= 40; k++) {
       const s = ((seed + 7919 * k) % 99991) + 1;
       try {
         const other = instance(tpl, s);
         if (JSON.stringify(other.$) === values) continue;
-        if (givenNumbers(render(other).text) !== numbers) return s;
         spare ??= s;
+        if (givenNumbers(render(other).text) === numbers) continue;
+        if (!answers(other).some((v, i) => near(want[i], v))) return s;
+        better ??= s;
       } catch {
         /* an invalid draw: try the next */
       }
     }
-    return spare;
+    return better ?? spare;
   }
 
   /** What help this attempt gets. `again` marks "same problem, new numbers" right after its solution. */

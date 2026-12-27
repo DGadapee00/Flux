@@ -116,7 +116,7 @@ export function marchedLiquid(w0, T, n = 4000) {
 }
 
 /** Repeatable random numbers, so that the section looks the same each time. */
-function dice(seed) {
+export function dice(seed) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;

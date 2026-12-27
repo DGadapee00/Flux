@@ -4,6 +4,7 @@
  */
 
 import { cooledTo, eutecticState } from '@flux/subjects/matsci/eutectic.js';
+import { TOP as LENS_TOP } from '@flux/subjects/matsci/phasediagram.js';
 
 export const PREDICTIONS = {
   bond: [
@@ -224,7 +225,7 @@ export const PREDICTIONS = {
       id: 'lv-cool',
       scenario: 'mid',
       ask: 'Cool the 50% nickel alloy from 1550 K to 1540 K. Does the share of solid rise or fall?',
-      apply(s) { s.T = 1540; },
+      apply(s) { s.cool = LENS_TOP - 1540; },
       watch: [{ id: 'ws', label: 'solid α', get: (c) => c.WS }],
       mode: 'dir',
       expect: { ws: 'bigger' },
@@ -297,6 +298,38 @@ export const PREDICTIONS = {
       factors: [2, 4, 1.41],
       expect: { gb: 2 },
       why: 'It goes as 1/√d: a quarter of the size doubles it, from 234 MPa to 468 MPa.',
+    },
+  ],
+  steel: [
+    {
+      id: 'st-warmer',
+      scenario: 'bainite',
+      ask: 'This steel was held at 320 °C. Hold it at 550 °C instead, for the same time. Does it end harder or softer?',
+      apply(s) { Object.assign(s, { hold: 550, cool: (727 - 550) / 400 }); },
+      watch: [{ id: 'H', label: 'hardness', get: (c) => c.hardness }],
+      mode: 'dir',
+      expect: { H: 'smaller' },
+      why: 'At 550 °C carbon can travel further, so it forms layers: pearlite, about 42 HRC. At 320 °C it settles in fine specks: bainite, about 54 HRC.',
+    },
+    {
+      id: 'st-quicker',
+      scenario: 'pearlite',
+      ask: 'At 650 °C the steel needs about 20 s to finish changing. Hold it colder, at 600 °C, for only 10 s. Does it finish?',
+      apply(s) { Object.assign(s, { hold: 600, cool: (727 - 600) / 400, wait: 10 }); },
+      watch: [{ id: 'done', label: 'Over 98% pearlite?', get: (c) => c.pearlite > 0.98 }],
+      mode: 'bool',
+      expect: { done: true },
+      why: 'Colder, there is more to gain by changing, and at 600 °C carbon still moves quickly enough. The change finishes in about 9 s, less than half the time.',
+    },
+    {
+      id: 'st-early',
+      scenario: 'pearlite',
+      ask: 'This steel was held at 650 °C for 40 s, then quenched. Quench it after 5 s instead. How much martensite does it end with?',
+      apply(s) { s.wait = 5; },
+      watch: [{ id: 'm', label: 'martensite', get: (c) => c.martensite }],
+      mode: 'dir',
+      expect: { m: 'bigger' },
+      why: 'After 5 s only a little pearlite has formed. The rest is still austenite, and the quench turns that into martensite. After 40 s none was left to turn.',
     },
   ],
   jominy: [
