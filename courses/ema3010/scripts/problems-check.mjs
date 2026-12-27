@@ -63,6 +63,7 @@ function checkRender(tpl, inst) {
   ];
   const blob = strings.join('\n');
   if (/undefined|NaN|\[object/.test(blob)) err(tpl.id, `rendered text contains undefined/NaN:\n${blob.slice(0, 300)}`);
+  if (/\de[+-]\d/.test(blob)) err(tpl.id, `a power of ten prints raw: ${blob.match(/.{0,20}\de[+-]\d+/)[0]}`);
   for (const s of strings) {
     if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
   }

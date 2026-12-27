@@ -1,6 +1,6 @@
 # EMA 3010 refactor: see the material, not only its graph
 
-Status: draft, 27 Dec 2026. Waiting for the owner's yes. Nothing here is built.
+Status: approved by the owner on 27 Dec 2026. Stage 1 and the trial lab are being built.
 
 ## Why
 

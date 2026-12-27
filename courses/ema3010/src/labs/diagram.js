@@ -77,8 +77,11 @@ function axisMap(lo, hi, p0, p1, log) {
   return map;
 }
 
-/** Size and clear the canvas, shade the free rectangle, and return it. */
-export function begin(canvas) {
+/**
+ * Size and clear the canvas, shade the free rectangle, and return it. `blind` is true while a problem
+ * is open or the student chose to work first: the picture then shows the setup and no result.
+ */
+export function begin(canvas, { blind = false } = {}) {
   const { ctx, w, h } = setup(canvas);
   const free = freeRect(w, h);
   ctx.save();
@@ -87,7 +90,7 @@ export function begin(canvas) {
   ctx.restore();
   // Recorded for the smoke test, which checks that no panel covers the drawing.
   if (canvas.dataset) canvas.dataset.box = [free.x0, free.y0, free.x1, free.y1].map(Math.round).join(',');
-  return { canvas, ctx, w, h, free };
+  return { canvas, ctx, w, h, free, blind };
 }
 
 /**
@@ -105,12 +108,16 @@ export function split(free, share = 0.5) {
   return [{ ...free, y1: ym }, { ...free, y0: ym }];
 }
 
-/** A chart inside `rect`. `x` and `y` are { lo, hi, log }. */
-export function plotIn(B, rect, x, y, pad = { left: 52, right: 14, top: 26, bottom: 40 }) {
+/**
+ * A chart inside `rect`. `x` and `y` are { lo, hi, log }. A chart is a result, so a blind one draws only
+ * its frame. `given` marks a chart the student reads the answer from, such as a phase diagram: it stays,
+ * and its marks with `answer: true` go.
+ */
+export function plotIn(B, rect, x, y, pad = { left: 52, right: 14, top: 26, bottom: 40 }, { given = false } = {}) {
   const box = { x0: rect.x0 + pad.left, x1: rect.x1 - pad.right, y0: rect.y0 + pad.top, y1: rect.y1 - pad.bottom };
   const X = axisMap(x.lo, x.hi, box.x0, box.x1, !!x.log);
   const Y = axisMap(y.lo, y.hi, box.y1, box.y0, !!y.log);
-  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y };
+  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, blind: B.blind, hide: B.blind && !given };
 }
 
 /**
@@ -126,8 +133,11 @@ export function sceneIn(B, rect, bounds, pad = 18) {
   const my = (bounds.y0 + bounds.y1) / 2;
   const X = (v) => cx + (v - mx) * k;
   const Y = (v) => cy - (v - my) * k;
-  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, k };
+  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, k, blind: B.blind };
 }
+
+/** True when a mark must not be drawn: the whole chart is hidden, or this mark is the answer. */
+const off = (P, answer) => P.hide || (P.blind && answer);
 
 /** Size the canvas and lay out one chart in the whole free rectangle. */
 export function layout(canvas, x, y, pad) {
@@ -136,7 +146,8 @@ export function layout(canvas, x, y, pad) {
 }
 
 /** A filled and stroked polygon through model points. */
-export function poly(P, pts, { fill = null, stroke = C.text, width = 1.5, dash = null } = {}) {
+export function poly(P, pts, { fill = null, stroke = C.text, width = 1.5, dash = null, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, X, Y } = P;
   ctx.save();
   ctx.beginPath();
@@ -156,7 +167,8 @@ export function poly(P, pts, { fill = null, stroke = C.text, width = 1.5, dash =
 }
 
 /** A straight segment between two model points, in pixels' width. */
-export function seg(P, a, b, { color = C.text, width = 2, dash = null } = {}) {
+export function seg(P, a, b, { color = C.text, width = 2, dash = null, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, X, Y } = P;
   ctx.save();
   ctx.strokeStyle = color;
@@ -170,7 +182,8 @@ export function seg(P, a, b, { color = C.text, width = 2, dash = null } = {}) {
 }
 
 /** An arrow of `len` pixels from a model point, along the angle `ang` (radians, y up). */
-export function arrow(P, at, ang, len, { color = C.pink, width = 2.5, head = 9, tail = false } = {}) {
+export function arrow(P, at, ang, len, { color = C.pink, width = 2.5, head = 9, tail = false, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, X, Y } = P;
   const x0 = X(at[0]);
   const y0 = Y(at[1]);
@@ -199,13 +212,19 @@ export function arrow(P, at, ang, len, { color = C.pink, width = 2.5, head = 9, 
 }
 
 /** Text at a model point, offset in pixels. */
-export function label(P, text, at, { color = C.muted, dx = 0, dy = 0, align = 'center', base = 'middle', bold = false } = {}) {
+export function label(P, text, at, { color = C.muted, dx = 0, dy = 0, align = 'center', base = 'middle', bold = false, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, X, Y } = P;
   ctx.save();
   ctx.font = bold ? FONT.replace('11px', '600 12px') : FONT;
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.textBaseline = base;
+  // A halo in the background colour keeps the words readable where a curve runs under them.
+  ctx.lineWidth = 4;
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = C.bg;
+  ctx.strokeText(text, X(at[0]) + dx, Y(at[1]) + dy);
   ctx.fillText(text, X(at[0]) + dx, Y(at[1]) + dy);
   ctx.restore();
 }
@@ -249,7 +268,13 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
   const { ctx, box, X, Y } = P;
   ctx.font = FONT;
   ctx.lineWidth = 1;
-  for (const v of tickValues(Y, 5)) {
+  if (P.hide) {
+    ctx.fillStyle = C.dim;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Hidden while you work', (box.x0 + box.x1) / 2, (box.y0 + box.y1) / 2);
+  }
+  for (const v of P.hide ? [] : tickValues(Y, 5)) {
     const py = Y(v);
     ctx.strokeStyle = C.grid;
     ctx.beginPath();
@@ -261,7 +286,7 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
     ctx.textBaseline = 'middle';
     ctx.fillText(yFmt(v), box.x0 - 5, py);
   }
-  const xt = tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
+  const xt = P.hide ? [] : tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
   for (const v of xt) {
     const px = X(v);
     ctx.strokeStyle = C.grid;
@@ -291,7 +316,8 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
 }
 
 /** A polyline through [x, y] points; null breaks it. Points outside the box are clipped. */
-export function line(P, pts, { color = C.teal, width = 2, dash = null } = {}) {
+export function line(P, pts, { color = C.teal, width = 2, dash = null, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, box, X, Y } = P;
   ctx.save();
   ctx.beginPath();
@@ -319,6 +345,7 @@ export function line(P, pts, { color = C.teal, width = 2, dash = null } = {}) {
 
 /** Fill between a polyline and the x axis (y = Y.lo). */
 export function fillUnder(P, pts, fill) {
+  if (off(P, false)) return;
   const { ctx, box, X, Y } = P;
   const good = pts.filter((p) => p && Number.isFinite(p[0]) && Number.isFinite(p[1]));
   if (good.length < 2) return;
@@ -336,7 +363,8 @@ export function fillUnder(P, pts, fill) {
   ctx.restore();
 }
 
-export function dot(P, x, y, { color = C.yellow, r = 5, ring = null } = {}) {
+export function dot(P, x, y, { color = C.yellow, r = 5, ring = null, answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, X, Y } = P;
   if (!Number.isFinite(x) || !Number.isFinite(y)) return;
   ctx.fillStyle = color;
@@ -353,7 +381,8 @@ export function dot(P, x, y, { color = C.yellow, r = 5, ring = null } = {}) {
 }
 
 /** Text at a data point, nudged by (dx, dy) pixels and kept inside the box. */
-export function note(P, text, x, y, { color = C.muted, dx = 6, dy = -6, align = 'left' } = {}) {
+export function note(P, text, x, y, { color = C.muted, dx = 6, dy = -6, align = 'left', answer = false } = {}) {
+  if (off(P, answer)) return;
   const { ctx, box, X, Y } = P;
   ctx.font = FONT;
   ctx.fillStyle = color;

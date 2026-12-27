@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, begin, dot, label, line, poly, sceneIn } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -54,7 +54,7 @@ export default defineLab({
   id: 'crystal',
   exam: 'u1',
   title: 'Crystal',
-  hint: 'Grow the atoms until they touch, then read the packing fraction. Iron is body-centred and leaves 32% of space empty; copper is face-centred and leaves 26%.',
+  hint: 'Grow the atoms until they touch and read the packing fraction. Then change the structure and compare.',
   gapLimit: 1e-2,
   scenarios: SCENARIOS,
   defaultState() {
@@ -108,8 +108,8 @@ export default defineLab({
       densityError: own ? (c.density - m.rho) / m.rho : null,
     };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const sec = section(state.structure, c.a);
     const pad = 0.6;
     const x0 = sec.hex ? -1 - pad : -pad;
@@ -132,9 +132,9 @@ export default defineLab({
       poly(P, circle, { fill: alpha(C.gold, 0.35), stroke: C.gold, width: 1.5 });
       dot(P, x, y, { color: C.gold, r: 2 });
     }
-    line(P, sec.touch, { color: alpha(C.teal, 0.9), width: 2, dash: [5, 4] });
+    line(P, sec.touch, { color: alpha(C.teal, 0.9), width: 2, dash: [5, 4], answer: true });
     const top = sec.hex ? sec.h / 2 + pad : sec.h + pad;
-    label(P, `${c.name}: a = ${fig(c.a)} nm, touching ${c.touch}`, [(x0 + x1) / 2, top + 0.1], { color: C.muted });
+    label(P, B.blind ? c.name : `${c.name}: a = ${fig(c.a)} nm, touching ${c.touch}`, [(x0 + x1) / 2, top + 0.1], { color: C.muted });
   },
   law: () => [String.raw`\text{APF} = \frac{N\,\tfrac43\pi R^3}{V_\text{cell}}, \qquad \rho = \frac{N A}{V_\text{cell} N_A}`, String.raw`a_\text{SC} = 2R, \quad a_\text{BCC} = \frac{4R}{\sqrt3}, \quad a_\text{FCC} = 2\sqrt2\,R`],
   liveRows(state, c) {
@@ -145,7 +145,7 @@ export default defineLab({
       kv('Second route: grid points inside an atom', fig(c.grid)),
       kv('Density from the cell', `${fig(c.density)} g/cm³`),
       kv('Measured density', c.own ? `${fig(c.measured)} g/cm³ (${fig(100 * c.densityError)}%)` : 'not this element’s structure'),
-      kv('Grid against closed form', c.gap.toExponential(1)),
+      kv('Grid against closed form', sci(c.gap, 1)),
     ].join('');
   },
   readout(state, c) {

@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -60,7 +60,7 @@ export default defineLab({
   id: 'creep',
   exam: 'u4',
   title: 'Creep',
-  hint: 'Read the life at 850 °C. Then add 100 K, and then double the stress instead.',
+  hint: 'Read the life at 850 °C. Then change the temperature, put it back, and change the stress.',
   gapLimit: 1e-8,
   scenarios: SCENARIOS,
   defaultState() {
@@ -74,7 +74,7 @@ export default defineLab({
     return `
       ${slider('cr-t', "Temperature (°C)", 850, 700, 1000, 5)}
       ${slider('cr-s', "Stress (MPa)", 200, 100, 400, 5)}
-      <p class="tiny">Model values for a nickel superalloy: ε̇_s = Aσ⁵exp(−300 kJ/mol / RT), a primary strain of 0.2% that fades over 20 hours, E = 150 GPa, yield near 900 MPa. The part is retired at 2% strain. Left: strain against time. Right: life against temperature at this stress.</p>`;
+      <p class="tiny">Model values for a nickel superalloy: ε̇_s = Aσ⁵exp(−300 kJ/mol / RT), a primary strain of 0.2% that fades over 20 hours, E = 150 GPa, yield near 900 MPa. The part is retired at 2% strain. First graph: strain against time. Second graph: life against temperature at this stress.</p>`;
   },
   bind(api) {
 
@@ -90,8 +90,8 @@ export default defineLab({
   compute(state) {
     return creepChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -112,11 +112,11 @@ export default defineLab({
       kv('Life to 2%', hours(c.lifeH)),
       kv('Stress against yield', `${fig((100 * state.sigma) / ALLOY.sy)}%`),
       kv('Elastic strain', `${fig(100 * c.elastic)}%`),
-      kv('Newton against the Runge–Kutta march', c.gap.toExponential(0)),
+      kv('Newton against the Runge–Kutta march', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {
-    return cells([['life', hours(c.lifeH)], ['rate', `${fig(c.rate * 3600 * 1e6)}e-6/h`], ['of yield', `${fig((100 * state.sigma) / ALLOY.sy)}%`], ['at', `${fig(state.TC)} °C`]]);
+    return cells([['life', hours(c.lifeH)], ['rate', `${fig(c.rate * 3600 * 1e6)} × 10⁻⁶/h`], ['of yield', `${fig((100 * state.sigma) / ALLOY.sy)}%`], ['at', `${fig(state.TC)} °C`]]);
   },
   coach(state, c) {
     const leavesOut = String.raw`<b>What the course model leaves out.</b> A third, tertiary stage, where voids and necking speed the strain up before rupture; and the change of mechanism with stress, so n is not one number across the whole range.`;

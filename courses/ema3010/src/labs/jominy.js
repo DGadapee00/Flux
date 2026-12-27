@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -63,7 +63,7 @@ export default defineLab({
   id: 'jominy',
   exam: 'u3',
   title: 'End quench',
-  hint: 'Walk along the 1045 bar and watch the hardness fall off within 10 mm. Then switch to 4340.',
+  hint: 'Walk along the 1045 bar and read the hardness. Then switch the steel and walk it again.',
   gapLimit: 2e-3,
   scenarios: SCENARIOS,
   defaultState() {
@@ -77,7 +77,7 @@ export default defineLab({
     return `
       <label class="field"><span>Steel</span><select id="jm-s">${Object.entries(STEELS).map(([id, s]) => [id, s.name]).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
       ${slider('jm-x', "Distance from the quenched end (mm)", 3, 1.5, 50, 0.5)}
-      <p class="tiny">The bar starts as austenite at 850 °C; its end is held at 20 °C; α = 6 × 10⁻⁶ m²/s. Martensite forms where the bar passes 700 °C faster than the steel’s critical rate (model values). Left: hardness along the bar for each steel. Right: the temperature at this point against time.</p>`;
+      <p class="tiny">The bar starts as austenite at 850 °C; its end is held at 20 °C; α = 6 × 10⁻⁶ m²/s. Martensite forms where the bar passes 700 °C faster than the steel’s critical rate (model values). First graph: hardness along the bar for each steel. Second graph: the temperature at this point against time.</p>`;
   },
   bind(api) {
     document.getElementById('jm-s')?.addEventListener('change', (e) => {
@@ -99,8 +99,8 @@ export default defineLab({
   compute(state) {
     return jominyChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -121,7 +121,7 @@ export default defineLab({
       kv('Cooling rate there', `${fig(c.rate)} K/s`),
       kv('Steel’s critical rate', `${STEELS[state.steel].rc} K/s`),
       kv('Martensite, hardness', `${fig(100 * c.f)}%, ${fig(c.H)} HRC`),
-      kv('erf solution against Crank–Nicolson', c.gap.toExponential(0)),
+      kv('erf solution against Crank–Nicolson', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {

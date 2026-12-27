@@ -181,7 +181,7 @@ export default [
     steps: ($) => {
       const m = METAL[$.metal];
       const c = crystal({ structure: m.st, R: m.R, A: m.A });
-      return [`a = ${Number(c.a.toPrecision(4))} nm, so a³ = ${Number((c.V * 1e-21).toPrecision(4))} cm³.`, `ρ = ${c.N}(${m.A})/(a³ N_A) = ${Number(c.density.toPrecision(3))} g/cm³.`];
+      return [`a = ${Number(c.a.toPrecision(4))} nm, so a³ = ${Number((c.V * 100).toPrecision(4))} × 10⁻²³ cm³.`, `ρ = ${c.N}(${m.A})/(a³ N_A) = ${Number(c.density.toPrecision(3))} g/cm³.`];
     },
     sim: {
       scenario: 'cu',

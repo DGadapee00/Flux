@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -35,7 +35,7 @@ const REGION = { liquid: 'all liquid', solid: 'all solid α', two: 'liquid + sol
 
 /** The diagram: liquidus, solidus, the alloy's point, and in the two-phase band the tie line and lever. */
 function diagram(B, rect, state, c) {
-  const P = plotIn(B, rect, { lo: 0, hi: 1 }, { lo: 1300, hi: 1780 });
+  const P = plotIn(B, rect, { lo: 0, hi: 1 }, { lo: 1300, hi: 1780 }, undefined, { given: true });
   axes(P, { xLabel: 'atom fraction nickel', yLabel: 'temperature (K)' });
   // The two-phase lens, shaded.
   poly(P, [...BOUND.liq, ...BOUND.sol.slice().reverse()], { fill: alpha(C.gold, 0.12), stroke: null });
@@ -48,7 +48,7 @@ function diagram(B, rect, state, c) {
   label(P, `${CU.name} melts at ${CU.Tm} K`, [0, CU.Tm], { color: C.muted, align: 'left', dx: 6, dy: 12 });
   label(P, `${NI.name}, ${NI.Tm} K`, [1, NI.Tm], { color: C.muted, align: 'right', dx: -6, dy: -10 });
   seg(P, [0, state.T], [1, state.T], { color: alpha(C.text, 0.35), width: 1, dash: [4, 4] });
-  if (c.region === 'two') {
+  if (c.region === 'two' && !B.blind) {
     // Lever arms: the liquid's share is the arm on the solid's side.
     seg(P, [c.xL, state.T], [state.x0, state.T], { color: C.blue, width: 4 });
     seg(P, [state.x0, state.T], [c.xS, state.T], { color: C.red, width: 4 });
@@ -103,7 +103,7 @@ export default defineLab({
   id: 'lever',
   exam: 'u3',
   title: 'Lever',
-  hint: 'Put the alloy inside the lens and read two different things: where the tie line ends (each phase’s nickel content) and how long each arm is (how much of each phase). Then cool it.',
+  hint: 'Put the alloy inside the lens. Read two things: where the tie line ends, and how long each arm is. Then change the temperature.',
   gapLimit: 1e-4,
   scenarios: SCENARIOS,
   defaultState() {
@@ -117,7 +117,7 @@ export default defineLab({
     return `
       ${slider('lv-x', 'Alloy composition, atom fraction Ni', 0.5, 0.01, 0.99, 0.005)}
       ${slider('lv-t', 'Temperature (K)', 1550, 1300, 1780, 1)}
-      <p class="tiny">Copper and nickel as ideal solutions, solid and liquid. Red: liquidus, and the liquid. Blue: solidus, and solid α. Gold dot: the alloy. In the lens the tie line runs to each phase’s composition; the thick arm on each side measures the amount of the phase on the other side. Right: Gibbs energy of each phase, and the tangent that touches both.</p>`;
+      <p class="tiny">Copper and nickel as ideal solutions, solid and liquid. Red: liquidus, and the liquid. Blue: solidus, and solid α. Gold dot: the alloy. In the lens the tie line runs to each phase’s composition; the thick arm on each side measures the amount of the phase on the other side. Second graph: Gibbs energy of each phase, and the tangent that touches both.</p>`;
   },
   bind(api) {
     for (const [id, key] of KEYS) bindSlider(id, (s, v) => { s[key] = v; }, api);
@@ -131,8 +131,8 @@ export default defineLab({
   compute(state) {
     return phaseState(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -153,7 +153,7 @@ export default defineLab({
       kv('Tie line at this T: liquid, solid', c.xL == null ? 'none: outside the lens’s temperatures' : `${pct(c.xL)}, ${pct(c.xS)} Ni`),
       kv('Amounts: liquid, solid', `${pct(c.WL)}, ${pct(c.WS)}`),
       kv('Alloy', `${pct(state.x0)} Ni at ${fig(state.T)} K`),
-      kv('Common tangent, largest mismatch', c.gap.toExponential(0)),
+      kv('Common tangent, largest mismatch', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {

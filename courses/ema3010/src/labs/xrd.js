@@ -1,4 +1,4 @@
-import { fig } from '../ui/format.js';
+import { fig, sci } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
 import { defineLab } from './define2d.js';
@@ -61,7 +61,7 @@ export default defineLab({
   id: 'xrd',
   exam: 'u1',
   title: 'X-ray',
-  hint: 'Look for (100) in copper’s pattern: it is not there. Then switch to simple cubic at the same a and watch the missing peaks appear.',
+  hint: 'Find the first peak and read its planes. Then change the structure at the same cell size and see which peaks come and go.',
   gapLimit: 1e-6,
   scenarios: SCENARIOS,
   defaultState() {
@@ -75,7 +75,7 @@ export default defineLab({
     return `
       <label class="field"><span>Structure</span><select id="xr-st">${Object.entries(NAMES).map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select></label>
       ${slider('xr-a', "Lattice parameter a (nm)", 0.3615, 0.25, 0.45, 0.0005)}
-      <p class="tiny">Copper Kα X-rays, λ = 0.15406 nm, on a powder of one cubic metal. Peak heights count only the structure factor and how many planes share a spacing. Top: the pattern, 2θ across. Bottom: the intensity scattered by 40 planes of the first peak’s set, at every angle.</p>`;
+      <p class="tiny">Copper Kα X-rays, λ = 0.15406 nm, on a powder of one cubic metal. Peak heights count only the structure factor and how many planes share a spacing. First graph: the pattern, 2θ across. Second graph: the intensity scattered by 40 planes of the first peak’s set, at every angle.</p>`;
   },
   bind(api) {
     document.getElementById('xr-st')?.addEventListener('change', (e) => {
@@ -97,8 +97,8 @@ export default defineLab({
   compute(state) {
     return xrdChecked(state);
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(canvas, state, c, view) {
+    const B = begin(canvas, view);
     const W = B.free.x1 - B.free.x0;
     const H = B.free.y1 - B.free.y0;
     const wide = W > 1.5 * H && W > 560;
@@ -119,7 +119,7 @@ export default defineLab({
       kv('Its spacing d', `${fig(c.first.d)} nm`),
       kv('Peaks below 140°', String(c.peaks.filter((p) => p.tt < 140).length)),
       kv('A (100) peak?', c.present(1, 0, 0) ? 'yes' : 'no'),
-      kv('Bragg against the plane stack', c.gap.toExponential(0)),
+      kv('Bragg against the plane stack', sci(c.gap, 0)),
     ].join('');
   },
   readout(state, c) {
