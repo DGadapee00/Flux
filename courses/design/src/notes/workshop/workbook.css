@@ -1,0 +1,44 @@
+#workbook {
+  --paper:#faf9f4; --text:#18323c; --rule:#c7d3d1; --teal:#006960; --wash:#e9efec;
+  background:var(--paper); color:var(--text); width:min(1040px,96vw); max-width:none; height:94dvh; max-height:none;
+  padding:0; border:1px solid var(--rule); border-radius:14px; font:15px/1.55 Inter, sans-serif;
+  overflow:auto; overscroll-behavior:contain; user-select:text; margin:auto; text-align:left;
+}
+#workbook::backdrop { background:#071a23b8 }
+@media(prefers-color-scheme:dark){
+  #workbook {--paper:#14232d;--text:#e8edea;--rule:#425564;--teal:#83ded1;--wash:#203541;color-scheme:dark}
+}
+#workbook * {box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#workbook header,#workbook nav {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:16px 4%;border-bottom:1px solid var(--rule)}
+#workbook nav {justify-content:start;padding-block:6px;position:sticky;top:0;background:var(--paper);z-index:1}
+#workbook .wb-layout {display:grid;grid-template-columns:30% 70%}
+#workbook aside,#workbook article {padding:clamp(16px,3vw,38px)}
+#workbook aside {background:var(--wash);font-size:14px}
+#workbook h2,#workbook h3 {font:normal 32px/1.15 Georgia,serif;margin:6px 0}
+#workbook h3 {font-size:23px;margin-top:22px}
+#workbook small {display:block;font:12px/1.5 monospace;color:var(--teal)}
+#workbook label {display:block;font-size:14px;font-weight:600;margin:12px 0}
+#workbook :is(button,input,select,textarea) {background:var(--paper);color:var(--text);font:inherit;padding:9px;border:1px solid var(--rule);border-radius:6px}
+#workbook :is(input,select,textarea,progress) {width:100%;font-weight:400;margin-top:5px;accent-color:var(--teal)}
+#workbook textarea {resize:vertical;display:block}
+#workbook button {cursor:pointer;font-size:14px;margin:3px}
+#workbook button:is([aria-pressed=true],:hover,[data-action=reviewed],[data-action=capture]) {background:var(--teal);color:var(--paper)}
+#workbook button:disabled {opacity:.45;cursor:default}
+#workbook a,#workbook summary,#workbook #feedback {color:var(--teal);cursor:pointer}
+#workbook a {display:inline-block;margin:7px 10px 7px 0}
+#workbook details {padding:10px 0;border-bottom:1px solid var(--rule)}
+#workbook pre {white-space:pre-wrap;font:14px/1.6 monospace}
+#workbook .wb-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+#workbook #output {padding:14px;background:var(--wash)}
+#workbook svg {display:block;width:100%;height:auto;max-height:300px}
+#workbook :focus-visible {outline:2px solid var(--teal);outline-offset:1px}
+@media(max-width:700px){
+  #workbook .wb-layout {display:block}
+  #workbook header {padding-block:8px}
+  #workbook h2 {font-size:25px}
+  #workbook nav {padding:4px;justify-content:space-around}
+  #workbook nav button {font-size:13px;padding:7px 4px;margin:1px}
+  #workbook aside label {margin:5px 0}
+  #workbook aside p {margin:6px 0}
+}
+#workbook #assembly canvas {display:block; position:static; width:100%; max-height:380px; aspect-ratio:7/5; object-fit:contain; cursor:grab; background:#152735}

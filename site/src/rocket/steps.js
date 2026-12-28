@@ -131,7 +131,7 @@ export const STEPS = [
   {
     id: 'draw', name: 'Draw', title: 'Say how wrong each size may be', state: 'Rev B, in work',
     text: `<p>No part is made to an exact size. The drawing says how far off each one may be. A tight limit costs money, so only what matters gets one.</p>
-      <ol class="notes"><li>Each hole’s centre lies in a circle of ${inch(F.position)}, measured from A and B. The worst hole still clears its bolt by ${inch(n.hole.gapWorst)}.</li>
+      <ol class="notes"><li>At the smallest permitted hole size, each hole axis must stay in a cylindrical zone of ${inch(F.position)}, measured from face A and bore axis B. The circled M allows extra position tolerance equal to the increase in hole diameter. The worst hole still clears its bolt by ${inch(n.hole.gapWorst)}.</li>
       <li>A loose limit. Nothing touches the outside edge.</li>
       <li>The tightest limit. The seal needs a squeeze of ${inch(n.squeeze.min)} to ${inch(n.squeeze.max)}, and the groove depth sets it.</li>
       <li>Datum A, the sealing face. Everything else is measured from it.</li></ol>`,

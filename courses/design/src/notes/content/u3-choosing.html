@@ -93,6 +93,19 @@ x_1 + x_2 = W, \qquad x_2 - x_1 = S \quad\Longrightarrow\quad x_{1,2} = \frac{W 
 <div class="box key"><span class="tag">Key idea</span>
 <p>Before drawing, decide what each feature is for and what it is located from. Dimension from the features that matter to the function, such as a datum face or the centre line, not from wherever the sketch happened to start.</p>
 </div>
+<h3>Workshop · take the plate to the bench</h3>
+<p>Close Notes and choose Workbook. Read the customer brief. The inbox carries one project through eight reviews. The last three assignments ask you to repeat the process on an unfamiliar design. Start in Learn for a precedent. In Practice try the task before opening the example. Use Engineer for an independent submission.</p>
+<p>Choose Bench, then Plate model. In this project the holes fit paper pins on the base. The sensor occupies the middle of the plate. Change the hole pitch alone. Inspect the gold pins. Change the base pitch to match. A mating part cannot change in the shop without its owner's approval.</p>
+<ol>
+<li>Download the OpenSCAD file. Open it in OpenSCAD and preview. Set <code>assembly=true</code> to show the pins. Return to <code>false</code> before rendering the part alone. Change one parameter and check the regenerated solid. Save a separate revision.</li>
+<li>For a sketch-based workflow, start a new part in FreeCAD. Make a centred rectangle on the XY plane. Constrain width and height. Pad to stock thickness. On the top face draw equal circles with centres on the horizontal axis. Constrain their midpoint to the origin and set the spacing. Pocket through all. Check that the solver reports no free motion.</li>
+<li>Export STEP for solid exchange. Reopen it in a fresh document. Import the workbook DXF separately in millimetres and compare the four edges and two centres. DXF carries this profile only. Keep the native model for edits.</li>
+<li>Create a TechDraw page. Add front, side and section views, hole quantity, stock, tolerances, datums and revision. Export PDF. Ask a checker to locate both holes from the print without opening the model.</li>
+<li>Print the SVG at actual size. Measure the scale line before using the paper. Mark the print with numbered inspection balloons. Record the model revision, actual dimensions, instrument and units. Attach the Bench result to the assignment. Keep the original files beside the exported portfolio.</li>
+</ol>
+<div class="box fix"><span class="tag">A plate that appears to fit</span>
+<p>With a 6 mm hole around a 5 mm pin, the radial gap is 0.5 mm. A 1 mm pitch mismatch consumes that entire gap when shared equally by the two holes. Zero nominal clearance leaves no room for manufacturing variation. Check the extreme sizes and position error before committing to the design.</p>
+</div>
 </section>
 
 <section class="topic" id="s4">
@@ -114,6 +127,11 @@ x_1 + x_2 = W, \qquad x_2 - x_1 = S \quad\Longrightarrow\quad x_{1,2} = \frac{W 
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>A static load at the tip. Real brackets vibrate, so fatigue and the stress concentration at the root corner and bolt holes often govern. Design from the minimum yield, 241 MPa for 6061-T6, not the typical 270 MPa.</p>
 </div>
+<h3>Workshop · what the measurement proves</h3>
+<p>On the inspection bench, use a 6.00 mm nominal hole with an upper limit of 6.20 mm. A 6.10 mm result adds 0.10 mm to the 0.20 mm position zone at maximum material condition. A centre offset of 0.12 mm in one direction and 0.09 mm in the other gives a radial distance of 0.15 mm. The diametrical error is 0.30 mm.</p>
+<p>The nominal result lies on the boundary. With a bound of 0.02 mm on both measured quantities, the worst case gives 0.32 mm error against a 0.28 mm zone. The best case gives 0.28 mm against 0.32 mm. Record an inconclusive result. Identify a better measurement before releasing the part. This simplified decision rule assumes a perpendicular, straight bore.</p>
+<p>In Experiment log, attach your prediction with a blank readings field before the first trial. Then enter the readings. Sample spread describes scatter. The uncertainty field needs your own estimate for the mean, including calibration effects. Averaging does not remove a zero error. If a requirement applies to every swap, inspect every time individually. A passing average cannot verify it.</p>
+<p>Freeze a revision before a change. The snapshot preserves the written record and plate parameters. A logged review records your declaration. Have a second person independently challenge the work. Use the shift log to track unresolved actions, dates and owners.</p>
 </section>
 
 <section class="topic" id="s5">

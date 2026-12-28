@@ -88,6 +88,7 @@ export function sectionView() {
     path(`M${X(F.length) + 6} ${cy - yb}H224M${X(F.length) + 6} ${cy + yb}H224M218 ${cy - yb}V${cy + yb}`, 'thin'), text(230, cy + 5, `Ø${F.bore.toFixed(3)} ±${inch(F.boreTol)}`),
     path(`M${X(0)} 330V350M${X(F.thickness)} 330V350M${X(0)} 344H${X(F.thickness)}`, 'thin'), text(X(F.thickness) + 8, 349, `${inch(F.thickness)} ±${inch(F.thicknessTol)}`),
     path(`M${X(0)} ${cy + 100}H92M70 ${cy + 90}h22v20H70z`, 'ink'), text(81, cy + 105, 'A', { at: 'middle' }), text(12, cy + 130, `flat to .002`),
+    path(`M218 ${cy-yb}l-5 -8h10zM218 ${cy-yb-8}V65h20m0 -10h22v20h-22z`, 'ink'), text(249, 70, 'B', { at: 'middle' }),
     badge(3, 22, cy - 136), badge(4, 52, cy + 100), text(X(0.5), 18, 'Section A–A', { at: 'middle' }),
   ].join(''));
 }

@@ -25,15 +25,16 @@ $('#page').innerHTML = `
     <div class="open"><h1>How a rocket part gets built</h1>
       <p>This joint carries liquid oxygen into a small rocket’s engine. The flange on top is ours. It is four inches across.</p>
       <p>Follow it from a sentence on a page to a tested part. Every step leaves something in its file, and the next step needs it.</p>
+      <p><a href="../design/?workbook=1#/design/u3/intent">Open the engineering workbook →</a><br><span class="fine">Design, inspect and test a desktop sensor mount.</span></p>
       <p class="fine">The rocket, the part and its numbers are invented for teaching. Do not build from this page.</p></div>
   </section>
   ${phases.map((p) => `${p.list.map((s, k) => step(s, p.from + k)).join('')}<aside class="gate"><b>${p.gate[0]}</b><span>${p.gate[1]}</span></aside>`).join('')}
   <section class="file" id="file"><h2>The file it leaves behind</h2><p>The flange weighs a pound and a half. This is the rest of the work. Years later, someone can start from the serial number and find every answer.</p>
     <ol>${STEPS.map((s) => `<li><a href="#${s.id}"><b>${s.file[1]}</b><span>${s.file[0]}</span></a></li>`).join('')}</ol></section>
-  <section class="step plainly" id="student"><div class="words"><div class="lead"><h2>At student scale</h2><p>A small team needs the habits and not the departments. This is the lightest version that still works.</p><p><b>Safety does not scale down.</b> Oxygen cleaning, relief valves, distance and remote control stay full size. Have someone experienced review the plan before any test under pressure.</p></div></div>
+  <section class="step plainly" id="student"><div class="words"><div class="lead"><h2>At student scale</h2><p><a href="../design/?workbook=1#/design/u3/intent">Start the sensor mount project →</a></p><p>A small team needs the habits and not the departments. This is the lightest version that still works.</p><p><b>Safety does not scale down.</b> Oxygen cleaning, relief valves, distance and remote control stay full size. Have someone experienced review the plan before any test under pressure.</p></div></div>
     <dl class="rows">${STUDENT.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
   <footer class="end"><p>The labs belong to three courses, each with notes and practice: <a href="../design/">Design practice</a>, <a href="../dome/">Tank dome</a> and <a href="../satellite/">Build a satellite</a>.</p>
-    <details><summary>Sources</summary><ul>${SOURCES.map(([name, url, why]) => `<li><a href="${url}">${name}</a>: ${why}.</li>`).join('')}</ul></details></footer>`;
+    <details id="sources"><summary>Sources</summary><ul>${SOURCES.map(([name, url, why]) => `<li><a href="${url}">${name}</a>: ${why}.</li>`).join('')}</ul></details></footer>`;
 
 for (const el of $$('[data-tex]')) katex.render(el.dataset.tex, el, { displayMode: true, throwOnError: false });
 mountGrid($('.n2'));

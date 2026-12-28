@@ -1,3 +1,4 @@
+import { mountWorkbook } from "./notes/workshop/workbook.js";
 import '@flux/shells/engineering/styles/main.css';
 import '@flux/shells/engineering/styles/practice.css';
 import '@flux/shells/engineering/styles/stage.css';
@@ -24,6 +25,7 @@ import { createPractice } from './ui/problems.js';
 
 const brand = document.getElementById('brand');
 mountTrackBar(brand);
+mountWorkbook();
 
 const canvas = document.getElementById('c');
 const { renderer, scene, camera, controls, labels, grid } = createScene(canvas);
