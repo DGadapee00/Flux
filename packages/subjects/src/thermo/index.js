@@ -36,6 +36,7 @@ export {
 } from './entropy.js';
 export {
   SAT_T_GRID, SAT_P_GRID, SUPERHEAT_P_GRID, SUPERHEAT_T_GRID, COMPRESSED_P_GRID, COMPRESSED_T_GRID,
+  SAT_F_GRID, SAT_PSIA_GRID, SUPERHEAT_PSIA_GRID, SUPERHEAT_F_GRID,
   satTableT, satTableP, superheatTable, compressedTable, bracket, lerp, tableInterp, tableInterp2, printed,
 } from './tables.js';
 export { FACTORS, SYSTEMS, toBase, fromBase, fromC, toC, fromF, toF, inUnits } from './units.js';

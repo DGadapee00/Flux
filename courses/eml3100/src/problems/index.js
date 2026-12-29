@@ -11,10 +11,14 @@ import ch6 from './bank/ch6.js';
 import u4situations from './bank/u4situations.js';
 import ch6entropy from './bank/ch6entropy.js';
 import u5situations from './bank/u5situations.js';
+import english from './bank/english.js';
 import instruments from './bank/instruments.js';
 
-export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...instruments].map(problem => {
-  const exam = LAB_META[problem.lab]?.exam ?? problem.exam;
+/** A problem belongs to its lab's unit. These two balance energy, on the Unit 3 lab's picture. */
+const OWN_UNIT = { 'u2.4.tank-heat': 'u2', 'u2.4.can-heat': 'u2' };
+
+export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments].map(problem => {
+  const exam = OWN_UNIT[problem.id] ?? LAB_META[problem.lab]?.exam ?? problem.exam;
   return { ...problem, exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
 });
 

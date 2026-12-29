@@ -13,6 +13,13 @@ What each rebuilt unit replaced. The design is
 | `u1-predictions.js` | The predictions for the three old labs |
 | `trial-water/` | The trial that the owner approved |
 
+## Drills
+
+| File | What it was |
+|---|---|
+| `drills/ui.js`, `drills/styles.css` | A second practice window, opened from its own button. Nothing done there was kept |
+| `drills/data.js`, `drills/drills.test.mjs` | Its eight exercises. They are now problems in the bank, most of them in `src/problems/bank/english.js` |
+
 ## Unit 2
 
 | File | What it was |

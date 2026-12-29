@@ -10,7 +10,8 @@
  * dome). tableInterp computes it, so a problem can pass it as `alt` and accept both answers.
  */
 import { ThermoRangeError } from './if97.js';
-import { fromC } from './units.js';
+import { PA_PER_PSI } from '../convert.js';
+import { fromC, fromF } from './units.js';
 import { satP, satT, waterTP } from './water.js';
 
 const range = (a, b, step) => Array.from({ length: Math.round((b - a) / step) + 1 }, (_, i) => a + i * step);
@@ -38,6 +39,22 @@ export const SUPERHEAT_T_GRID = Object.freeze(range(50, 800, 50).map(fromC));
 /** Compressed liquid: pressures in MPa, temperatures every 20 °C from 0 to 340 °C. */
 export const COMPRESSED_P_GRID = Object.freeze([5, 10, 15, 20, 30, 50].map((MPa) => MPa * 1e6));
 export const COMPRESSED_T_GRID = Object.freeze([0.01, ...range(20, 340, 20)].map(fromC));
+
+/**
+ * The English tables step in round °F and psia, held in K and Pa like the rest. The saturation grid
+ * by temperature stops at 660 °F, where IF97 region 1 ends.
+ */
+export const SAT_F_GRID = Object.freeze([32.018, ...range(40, 300, 10), ...range(320, 660, 20)].map(fromF));
+export const SAT_PSIA_GRID = Object.freeze(
+  [
+    1, 1.5, 2, 3, 4, 5, 6, 8, 10, 14.696, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 120, 140, 160, 180, 200, 225,
+    250, 275, 300, 350, 400, 450, 500, 600, 700, 800, 900, 1000, 1200, 1400, 1600, 1800, 2000,
+  ].map((psi) => psi * PA_PER_PSI),
+);
+export const SUPERHEAT_PSIA_GRID = Object.freeze(
+  [1, 5, 10, 14.696, 20, 40, 60, 80, 100, 120, 140, 160, 180, 200, 250, 300, 350, 400, 500, 600, 800, 1000, 1250, 1500, 2000].map((psi) => psi * PA_PER_PSI),
+);
+export const SUPERHEAT_F_GRID = Object.freeze([...range(200, 600, 50), ...range(700, 1400, 100)].map(fromF));
 
 /** The saturation table by temperature: one row per grid temperature. */
 export const satTableT = (grid = SAT_T_GRID) => grid.map((T) => satT(T));

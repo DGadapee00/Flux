@@ -1,4 +1,3 @@
-import { mountDrills } from './ui/drills.js';
 import '@flux/shells/engineering/styles/main.css';
 import '@flux/shells/engineering/styles/practice.css';
 import '@flux/shells/engineering/styles/stage.css';
@@ -431,4 +430,3 @@ setExam(boot.examId, boot.labId).then(() => {
   hud.update(publicState(), computed, app.lab);
   frame();
 });
-mountDrills(() => app.labId, setLab);
