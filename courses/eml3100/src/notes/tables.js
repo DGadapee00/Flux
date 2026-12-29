@@ -5,7 +5,10 @@
  * Water runs on the grids in `thermo/tables.js`, which the practice also interpolates on, with three
  * more rows up to the critical point. R-134a's enthalpy and entropy are zero for liquid at −40 °C.
  */
-import { SAT_P_GRID, SAT_T_GRID, compressedTable, superheatTable, toC } from '@flux/subjects/thermo';
+import { J_PER_BTU, KG_PER_LBM, K_PER_R, M_PER_FT, PA_PER_PSI } from '@flux/subjects/convert.js';
+import {
+  SAT_F_GRID, SAT_PSIA_GRID, SAT_P_GRID, SAT_T_GRID, SUPERHEAT_F_GRID, SUPERHEAT_PSIA_GRID, compressedTable, superheatTable, toC, toF,
+} from '@flux/subjects/thermo';
 import { R134A, WATER } from '@flux/subjects/thermo/fluids.js';
 import { AIR_ROWS } from '../data/air-table.js';
 
@@ -45,11 +48,30 @@ const rGas = (p) => {
   return { p, Tsat, sat: g, rows: steps(-30, 140, 10).map((t) => t + C0).filter((T) => T > Tsat + 1).map((T) => ({ ...R134A.tp(T, p, 'g'), T })) };
 };
 
+// The English tables: the same library values, turned into ft³/lbm, Btu/lbm and Btu/(lbm·R).
+const FT3_LBM = M_PER_FT ** 3 / KG_PER_LBM;
+const BTU_LBM = J_PER_BTU / KG_PER_LBM;
+const BTU_LBM_R = BTU_LBM / K_PER_R;
+const tidy = (n) => (x) => { const r = Math.round(x); return Math.abs(x - r) < 1e-6 ? String(r) : fix(n)(x); };
+const degF = (T) => tidy(3)(toF(T));
+const psia = (p) => String(Number((p / PA_PER_PSI).toPrecision(5)));
+const satCellsF = ({ f, g }) => [
+  sig(4)(f.v / FT3_LBM), sig(4)(g.v / FT3_LBM), ...[f.u, g.u, f.h, g.h - f.h, g.h].map((x) => fix(1)(x / BTU_LBM)), ...[f.s, g.s].map((x) => fix(4)(x / BTU_LBM_R)),
+];
+const oneF = (r) => [sig(4)(r.v / FT3_LBM), fix(1)(r.u / BTU_LBM), fix(1)(r.h / BTU_LBM), fix(4)(r.s / BTU_LBM_R)];
+const blockF = ({ p, Tsat, sat, rows }) => fold(
+  `${psia(p)} psia · boils at ${fix(1)(toF(Tsat))} °F`,
+  table(['T, °F', 'v', 'u', 'h', 's'], [[`${fix(1)(toF(Tsat))} sat.`, ...oneF(sat)], ...rows.filter((r) => !r.skip).map((r) => [degF(r.T), ...oneF(r)])]),
+);
+
 export const TABLES = {
   'water-sat-t': () => byT(WATER, [...SAT_T_GRID, 360 + C0, 370 + C0, 373 + C0]),
   'water-sat-p': () => byP(WATER, SAT_P_GRID),
   'water-vapour': () => superheatTable().filter((b) => b.p <= 3e7).map((b) => block(b)).join(''),
   'water-liquid': () => compressedTable().map((b) => block(b, true)).join(''),
+  'water-sat-f': () => table(['T, °F', 'P, psia', ...SAT], SAT_F_GRID.map((T) => [degF(T), sig(4)(WATER.psat(T) / PA_PER_PSI), ...satCellsF(WATER.sat(T))])),
+  'water-sat-psia': () => table(['P, psia', 'T, °F', ...SAT], SAT_PSIA_GRID.map((p) => { const T = WATER.tsat(p); return [psia(p), fix(1)(toF(T)), ...satCellsF(WATER.sat(T))]; })),
+  'water-vapour-psia': () => superheatTable(SUPERHEAT_PSIA_GRID, SUPERHEAT_F_GRID).map(blockF).join(''),
   'r134a-sat-t': () => byT(R134A, steps(-40, 100, 4).map((t) => t + C0)),
   'r134a-vapour': () => R_PRESSURES.map((p) => block(rGas(p))).join(''),
   'air': () => table(['T, K', 'T, °C', 'h, kJ/kg', 'p<sub>r</sub>'], AIR_ROWS.map(({ T, h, pr }) => [String(T), fix(1)(T - C0), fix(1)(h), sig(4)(pr)])),
