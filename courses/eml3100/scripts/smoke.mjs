@@ -161,4 +161,4 @@ if (fails.length) {
   console.error(`smoke: ${fails.length} problem(s)\n  ${fails.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`smoke: ${views} lab views at 1280×800 and 380×820 · layout ${layout.views} views · notes for ${Object.keys(NOTES).length} units at both sizes · practice opens a problem in its lab · no page errors`);
+console.log(`smoke: ${views ? `${views} flat lab views at 1280×800 and 380×820 · ` : ''}layout ${layout.views} views · notes for ${Object.keys(NOTES).length} units at both sizes · practice opens a problem in its lab · no page errors`);
