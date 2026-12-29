@@ -26,6 +26,7 @@ What each rebuilt unit replaced. The design is
 |---|---|
 | `notes/intro.html`, `notes/energy.html` | The first notes for Units 1 and 2, a page each. Their lessons and lab problems sat in Units 3 and 4 |
 | `notes/u1-properties.html`, `notes/u2-first-law.html` | Units 3 and 4 while they still taught pressure, manometers and the first look at the first law |
+| `labs/balance.js` | The hot-water tank as two graphs, with no tank |
 
 ## Unit 2
 

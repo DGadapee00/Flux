@@ -22,6 +22,7 @@ import { createWindow } from '@flux/shells/scene/window.js';
 import { advance, niceStep, rebase } from '@flux/shells/scene/run.js';
 import { defineScene, term, total } from '../scene/lab.js';
 import { createPipe } from '../scene/pipe.js';
+import { createPressureVessel } from '../scene/pressure-vessel.js';
 import { num, pressure } from '../scene/units.js';
 
 const { PI, abs, cos, max, min, sin } = Math;
@@ -84,7 +85,7 @@ function build(ctx) {
   const glass = () => new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.13, roughness: 0.15, side: THREE.DoubleSide, depthWrite: false });
   const wet = (color, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: metal ? 0.25 : 0.35, metalness: metal });
   const line = (color, width, answer = false) => stage.add(fatLine([0, 0, 0, 0, 0, 0], { color, width }), answer);
-  const tank = stage.add(new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 0.95, 12, 40).rotateZ(PI / 2), new THREE.MeshStandardMaterial({ color: 0x6d6a6b, roughness: 0.55, metalness: 0.35 })));
+  const vessel = createPressureVessel(stage);
   // A pleated filter across a duct, for the tilted tube.
   const pleats = new THREE.Shape([[-0.2, -0.42], ...Array.from({ length: 13 }, (_, i) => [i % 2 ? 0.2 : 0.02, -0.42 + i * 0.07]), ...Array.from({ length: 13 }, (_, i) => [(12 - i) % 2 ? 0.08 : -0.1, 0.42 - i * 0.07])].map((q) => new THREE.Vector2(...q)));
   const mat = stage.add(new THREE.Mesh(new THREE.ExtrudeGeometry(pleats, { depth: 0.1, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: 0xd8cdb4, roughness: 1, side: THREE.DoubleSide })));
@@ -94,7 +95,7 @@ function build(ctx) {
   const surface = stage.bead(0.11, M.yellow, true);
   const end = stage.bead(0.13, M.white, false);
   return {
-    stage, win, tank, duct, mat, flow, surface, end,
+    stage, win, vessel, duct, mat, flow, surface, end,
     glass: createPipe(stage, glass(), { n: 90, open: true }),
     gas: createPipe(stage, new THREE.MeshStandardMaterial({ color: GAS, transparent: true, opacity: 0.3, roughness: 0.7, depthWrite: false }), { n: 60 }),
     lower: createPipe(stage, wet(BLUE), { n: 90 }),
@@ -265,7 +266,7 @@ export default defineScene({
     const { k } = t;
     const tilt = K === 'tilt';
     const two = K === 'multi';
-    h.tank.visible = !tilt;
+    h.vessel.group.visible = !tilt;
     h.duct.visible = h.mat.visible = h.flow.visible = h.leads.visible = tilt;
     stage.show(tags.dirty, tilt);
     h.end.visible = tilt;
@@ -301,7 +302,8 @@ export default defineScene({
       const topL = -(t.top - 0.45 - Y(0));
       h.glass.draw((f) => { const a = topL; const b = t.right + (t.top - Y(0)); return t.at(a + f * (b - a)); }, r + 0.035);
       h.lower.draw((f) => t.at(u + f * (t.right + u - u)), r);
-      h.tank.position.set(t.xl - 0.25, t.top, 0);
+      h.vessel.group.position.set(t.xl - 0.25, t.top, 0);
+      h.vessel.read(ctx.blind ? 0 : c.gauge / reach[1]);
       const pipeTop = -(t.top - 0.5 - Y(0));
       if (two) h.upper.draw((f) => t.at(pipeTop + f * (u - pipeTop)), r);
       else h.gas.draw((f) => t.at(pipeTop + f * (u - pipeTop)), r);
@@ -327,7 +329,7 @@ export default defineScene({
     setFatSegments(h.size, [hx, low, 0.1, hx, surface[1], 0.1, ...(tilt ? [t.from[0] + 0.3, low, 0.1, hx + 0.12, low, 0.1, surface[0] + 0.15, surface[1], 0.1, hx + 0.12, surface[1], 0.1] : [t.xl + r + 0.08, low, 0.1, hx + 0.12, low, 0.1, hx - 0.12, surface[1], 0.1, t.xr - r - 0.08, surface[1], 0.1])]);
     const cm = drop * 100;
     stage.say(tags.h, two ? `${num(drop * 1000)} mm` : `${num(cm)} cm`);
-    tags.h.position.set(hx + 0.55, (low + surface[1]) / 2, 0.2);
+    tags.h.position.set(hx + 0.68, (low + surface[1]) / 2, 0.2);
     stage.say(tags.p, `${tilt ? '' : 'tank '}${pressure(c.gauge)}`);
     if (tilt) tags.p.position.set(DUCT.filter, DUCT.y + 0.75, 0.5);
     else tags.p.position.set(t.xl + 0.25, t.top + 0.86, 0.5);
