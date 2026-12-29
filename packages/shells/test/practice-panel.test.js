@@ -19,7 +19,7 @@ const LONG_AGO = Date.now() - 60 * 864e5;
 const u1 = PROBLEMS.filter((p) => p.exam === 'u1');
 
 /** The panel, open on unit 1, for a student whose every review would once have been due. */
-function open(create, { solved = [], missed = [], exam = 'u1', problems = PROBLEMS } = {}) {
+function open(create, { solved = [], missed = [], exam = 'u1', problems = PROBLEMS, blockExams } = {}) {
   installDOM();
   document.body.innerHTML = '<div id="app"></div>';
   renderChrome(document.getElementById('app'), { code: 'FIX 1000', setupHint: '', unitName: 'Unit' });
@@ -29,7 +29,7 @@ function open(create, { solved = [], missed = [], exam = 'u1', problems = PROBLE
   };
   const bank = {
     ...fullBank({ storage: memoryStorage() }), PRINCIPLES, primaryOf, ...engine,
-    PROBLEMS: problems,
+    PROBLEMS: problems, blockExams,
     problemById: (id) => problems.find((p) => p.id === id) || null,
     problemsForExam: (id) => problems.filter((p) => p.exam === id),
   };
@@ -96,6 +96,19 @@ test('engineering: grouping by principle never hides a problem, and is offered o
   const none = open(engineering, { problems: PROBLEMS.map(bare) }).panel;
   assert.equal(none.querySelector('[data-filter="group:principle"]'), null);
   assert.equal(none.querySelectorAll('[data-open]').length, u1.length);
+});
+
+test('engineering: an exam with its own questions asks only those, and no other exam does', () => {
+  const mine = new Set(PROBLEMS.slice(0, 3).map((p) => p.id));
+  const problems = PROBLEMS.map((p) => (mine.has(p.id) ? { ...p, set: 'quick' } : p));
+  const blockExams = [{ id: 'quick', title: 'Quick', units: [...new Set(PROBLEMS.map((p) => p.exam))], size: 3, minutes: 9, own: true }];
+  const start = (pick) => {
+    const { practice, panel } = open(engineering, { problems, blockExams });
+    panel.querySelector(pick).click();
+    return practice.progress.loadExam().items.map((x) => x.id);
+  };
+  assert.deepEqual(new Set(start('[data-block="quick"]')), mine);
+  assert.ok(start('[data-act="exam-start"]').every((id) => !mine.has(id)));
 });
 
 test('engineering: a problem beyond the syllabus stays in the list and out of every practice exam', () => {

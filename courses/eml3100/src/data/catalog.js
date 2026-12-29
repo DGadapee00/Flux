@@ -23,6 +23,8 @@ export const BLOCK_EXAMS = [
   { id: 'exam2', title: 'Exam II', units: upTo(4, 5), size: 8, minutes: 75 },
   { id: 'exam3', title: 'Exam III', units: upTo(6, 7), size: 8, minutes: 75 },
   { id: 'final', title: 'Final', units: upTo(1, 7), size: 14, minutes: 110 },
+  // Session 26 is FE practice. Its questions are short and have four choices, so they are a set of their own.
+  { id: 'fe', title: 'FE-style', units: upTo(1, 7), size: 10, minutes: 30, own: true },
 ];
 
 export const LAB_META = {

@@ -16,8 +16,8 @@ The syllabus does not say what each exam covers. The scopes below are read from 
 | 15–17 | 5 · Control volumes | Balance mass and energy through nozzles, turbines and exchangers. Then fill and empty a tank, where the flow is not steady. |
 | 18–19 | Review II and Exam II | Take **Practice → Exam II**, which draws from Units 4 and 5. |
 | 20–22 | 6 · Second law | State what the law forbids, test claims with efficiency and COP, and compare the Stirling engine with its limit. Section 9, the gas turbine, is beyond the syllabus. |
-| 23–25 | 7 · Entropy | Calculate generation, determine an ideal outlet and evaluate machine efficiency. |
-| 26–28 | FE practice, Review III and Exam III | Time yourself on the question in Unit 7, section 5. Then take **Practice → Exam III**, from Units 6 and 7. |
+| 23–25 | 7 · Entropy | Find entropy changes and an ideal outlet, judge a real machine by its efficiency, and balance entropy for a closed system and for a flow. Then say whether a claim can be true. |
+| 26–28 | FE practice, Review III and Exam III | Take **Practice → FE-style**: ten short questions with four choices, from all seven units, in 30 minutes. They are Flux's own and imitate only the form. Then take **Practice → Exam III**, from Units 6 and 7. |
 | 29–31 | Project presentations, final review and final | Use Unit 6, section 8, for the presentation. Then take **Practice → Final**, from all seven units. |
 
 ## Coverage of the four outcomes on page 2
@@ -25,7 +25,7 @@ The syllabus does not say what each exam covers. The scopes below are read from 
 1. **Properties in SI and English units.** Units 1 and 3 cover pressure, temperature, ideal and real gases, tables and charts. The Unit 3 notes print the water tables in both systems. Tables 1 to 6 are SI and Tables 7 to 9 are English.
 2. **Processes and diagrams.** Units 3 to 7 use phase, pressure-volume and temperature-entropy diagrams. Sketch each one by hand and mark the state points.
 3. **Conservation.** Units 2, 4 and 5 cover heat, work, storage and steady flow. Unit 5, section 8, covers unsteady flow: tanks that fill, top up, cool and empty.
-4. **Second law.** Units 6 and 7 cover limits, entropy changes, generation and isentropic efficiency. In the Possible or not lab, a claim can balance its energy and still be impossible.
+4. **Second law.** Units 6 and 7 cover limits, entropy changes, generation and isentropic efficiency. Unit 7, section 7, writes the entropy balance and uses it to say what is possible. In the Possible or not lab, a claim can balance its energy and still be impossible.
 
 ## Solve before revealing
 
