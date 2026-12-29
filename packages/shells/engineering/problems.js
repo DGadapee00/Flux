@@ -98,6 +98,8 @@ function veilNode(el) {
  * @param {object} api
  * @param {object} bank
  * @param {string} bank.homeId Unit selected in the list before one is open.
+ * @param {object[]} [bank.blockExams] Exams that cover several units: `{ id, title, units, size, minutes }`.
+ *   Each unit's list then offers the ones it belongs to, beside its own exam.
  */
 export function createPractice(api, bank) {
   const {
@@ -119,6 +121,7 @@ export function createPractice(api, bank) {
     examById,
     LAB_META,
     homeId,
+    blockExams = [],
   } = bank;
 
   /** What a numeric/choice value looks like to the student (display units, option labels). */
@@ -416,18 +419,22 @@ export function createPractice(api, bank) {
   }
 
   // ------------------------------------------------------------------ practice exam
-  function startExam() {
+  const examTitle = (ex) => blockExams.find((b) => b.id === ex.block)?.title || examById(ex.examId).title;
+
+  function startExam(blockId) {
+    const block = blockExams.find((b) => b.id === blockId);
     const examId = st.listExam;
-    const tpls = problemsForExam(examId);
+    const tpls = block ? block.units.flatMap((id) => problemsForExam(id)) : problemsForExam(examId);
     if (!tpls.length) return;
-    const set = pickSet(tpls, progress, { n: Math.min(EXAM_SIZE, tpls.length) });
+    const set = pickSet(tpls, progress, { n: Math.min(block?.size ?? EXAM_SIZE, tpls.length) });
     const now = Date.now();
     st.exam = {
       examId,
+      ...(block ? { block: block.id } : {}),
       items: set.map((t) => ({ id: t.id, seed: 1 + Math.floor(Math.random() * 99999), inputs: {} })),
       i: 0,
       startedAt: now,
-      endsAt: now + EXAM_MINUTES * 60e3,
+      endsAt: now + (block?.minutes ?? EXAM_MINUTES) * 60e3,
       done: false,
     };
     progress.saveExam(st.exam);
@@ -549,8 +556,11 @@ export function createPractice(api, bank) {
       examBtn = `<button type="button" class="btn accent" data-act="exam-resume">Resume practice exam · ${fmtClock(ex.endsAt - Date.now())} left</button>`;
     } else {
       examBtn = `<button type="button" class="linkish" data-act="exam-start">Practice exam · ${Math.min(EXAM_SIZE, all.length)} problems · ${EXAM_MINUTES} min</button>`;
+      for (const b of blockExams.filter((x) => x.units.includes(exam.id))) {
+        examBtn += `<button type="button" class="linkish" data-act="exam-start" data-block="${esc(b.id)}">${esc(b.title)} practice · ${b.size} problems · ${b.minutes} min</button>`;
+      }
     }
-    const lastResults = ex && ex.done && ex.examId === exam.id ? `<button type="button" class="linkish" data-act="exam-results">Last exam results</button>` : '';
+    const lastResults = ex && ex.done && (blockExams.find((b) => b.id === ex.block)?.units.includes(exam.id) ?? ex.examId === exam.id) ? `<button type="button" class="linkish" data-act="exam-results">Last exam results</button>` : '';
 
     const chip = (key, value, label) =>
       `<button type="button" class="pb-chip${st.filter[key] === value ? ' on' : ''}" data-filter="${key}:${value}">${label}</button>`;
@@ -801,7 +811,7 @@ export function createPractice(api, bank) {
         })
         .join('');
       head = `<div class="pb-head">
-          <div><div class="pb-kicker">Practice exam · ${esc(examById(ex.examId).title)}</div><div class="pb-timer" id="pb-timer">${fmtClock(ex.endsAt - Date.now())}</div></div>
+          <div><div class="pb-kicker">Practice exam · ${esc(examTitle(ex))}</div><div class="pb-timer" id="pb-timer">${fmtClock(ex.endsAt - Date.now())}</div></div>
           <button type="button" class="btn ghost" data-act="exam-submit">Submit exam</button>
         </div>
         <nav class="pb-examnav" aria-label="Exam problems">${nav}</nav>`;
@@ -880,7 +890,7 @@ export function createPractice(api, bank) {
       })
       .join('');
     return `<div class="pb-head">
-        <div><div class="pb-kicker">Practice exam · ${esc(examById(ex.examId).title)} · ${mins} min</div><h2 class="pb-h">Score ${pct}%</h2></div>
+        <div><div class="pb-kicker">Practice exam · ${esc(examTitle(ex))} · ${mins} min</div><h2 class="pb-h">Score ${pct}%</h2></div>
         <button type="button" class="pb-x" data-act="close" aria-label="Close practice">×</button>
       </div>
       <div class="pb-meter"><div class="pb-meter-bar"><i style="width:${pct}%"></i></div><div class="pb-meter-text"><span>${right} of ${scored} answer parts right</span><span>Sketch parts aren't scored</span></div></div>
@@ -888,7 +898,7 @@ export function createPractice(api, bank) {
       <h3 class="pb-sub">Problems — open one for the worked solution</h3>
       <div class="pb-list">${items}</div>
       <div class="pb-row">
-        <button type="button" class="btn accent" data-act="exam-start">New practice exam</button>
+        <button type="button" class="btn accent" data-act="exam-start"${ex.block ? ` data-block="${esc(ex.block)}"` : ''}>New practice exam</button>
         <button type="button" class="btn" data-act="list">All problems</button>
       </div>
       <p class="pb-foot">The problem list now shows each of these as solved or missed.</p>`;
@@ -1055,7 +1065,7 @@ export function createPractice(api, bank) {
       case 'exam-start':
         if (examActive() && !confirm('Abandon the practice exam in progress and start a new one?')) break;
         st.listExam = st.exam && st.view === 'results' ? st.exam.examId : st.listExam;
-        startExam();
+        startExam(t.dataset.block);
         break;
       case 'exam-resume':
         showExamItem(st.exam?.i || 0);

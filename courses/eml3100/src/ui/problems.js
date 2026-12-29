@@ -1,5 +1,5 @@
 import { createPractice as createEngineeringPractice } from '@flux/shells/engineering/problems.js';
-import { LAB_META, examById } from '../data/catalog.js';
+import { BLOCK_EXAMS, LAB_META, examById } from '../data/catalog.js';
 import { sectionForProblem } from '../notes/index.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemById, problemsForExam } from '../problems/index.js';
 import { GLYPH, checkUnits, choiceOptions, compile, expected, exprToTex, grade, instance, render, sig, withinTol } from '../problems/engine.js';
@@ -31,6 +31,7 @@ export function createPractice(api) {
     examById,
     LAB_META,
     homeId,
+    blockExams: BLOCK_EXAMS,
     practiceLabel: exam => `Unit ${exam.n}`,
     PRINCIPLES,
     fading: true,

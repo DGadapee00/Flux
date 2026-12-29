@@ -13,6 +13,18 @@ export const EXAMS = [
   date: `Sessions ${sessions}`, coming: [],
 }));
 
+/**
+ * The class's exams, with the units taught before each. The syllabus prints no exam scope: this is
+ * read from where each exam falls in its schedule. The sizes and times are Flux's.
+ */
+const upTo = (from, to) => EXAMS.slice(from - 1, to).map((unit) => unit.id);
+export const BLOCK_EXAMS = [
+  { id: 'exam1', title: 'Exam I', units: upTo(1, 3), size: 9, minutes: 75 },
+  { id: 'exam2', title: 'Exam II', units: upTo(4, 5), size: 8, minutes: 75 },
+  { id: 'exam3', title: 'Exam III', units: upTo(6, 7), size: 8, minutes: 75 },
+  { id: 'final', title: 'Final', units: upTo(1, 7), size: 14, minutes: 110 },
+];
+
 export const LAB_META = {
   stirling: { id: 'stirling', exam: 'u4', title: 'Stirling engine', app: true },
   phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
