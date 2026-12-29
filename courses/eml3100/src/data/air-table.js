@@ -1,5 +1,5 @@
 /**
- * Air as an ideal gas whose specific heat grows with temperature: the table in Unit 4's notes, and
+ * Air as an ideal gas whose specific heat grows with temperature: the table in Unit 6's notes, and
  * the readings a student takes from it. Every cell comes from the property library.
  *
  * h is zero at 0 °C. p_r is the relative pressure: between two states of equal entropy, p_r changes

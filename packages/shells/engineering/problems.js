@@ -586,7 +586,7 @@ export function createPractice(api, bank) {
 
     return `<div class="pb-head">
         <div>
-          <div class="pb-kicker">Practice · ${exam.id === 'wave' ? 'Final exam' : `Exam ${exam.n}`} · Ch ${esc(exam.chapters)}</div>
+          <div class="pb-kicker">Practice · ${esc(bank.practiceLabel?.(exam) || (exam.id === 'wave' ? 'Final exam' : `Exam ${exam.n}`))} · Ch ${esc(exam.chapters)}</div>
           <h2 class="pb-h">${esc(exam.title)}</h2>
         </div>
         <button type="button" class="pb-x" data-act="close" title="Back to the lab (P)" aria-label="Close practice">×</button>

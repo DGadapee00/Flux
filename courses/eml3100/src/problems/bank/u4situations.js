@@ -1,7 +1,7 @@
 /**
- * Unit 4 in use: name the energy that is paid for, find the limit, then compute.
+ * Unit 6 in use: name the energy that is paid for, find the limit, then compute.
  * Water is IAPWS-IF97 and air is the NASA polynomials. Where a table serves, `alt` accepts the value
- * read from Unit 1's steam rows or this unit's air rows. Powers, flows, prices, heating values and
+ * read from Unit 3's steam rows or this unit's air rows. Powers, flows, prices, heating values and
  * the shares of Carnot's limit are chosen for the practice.
  */
 import { J_PER_BTU } from '@flux/subjects/convert.js';

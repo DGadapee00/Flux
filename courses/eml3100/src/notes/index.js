@@ -5,17 +5,35 @@
 import { fillTables } from './tables.js';
 
 export const NOTES = {
+  intro: {
+    exam: 'intro', title: 'Introduction', chapters: '1',
+    file: 'intro.html',
+    load: () => import('./content/intro.html?raw').then((m) => m.default),
+    sections: [
+      { id: 's1', n: 1, title: 'Systems, states and units', lab: 'manometer', ch: ['1'], topics: ['properties'], home: true },
+      { id: 's2', n: 2, title: 'Pressure and temperature', lab: 'manometer', ch: ['1'], topics: ['english'] },
+    ],
+  },
+  energy: {
+    exam: 'energy', title: 'Energy', chapters: '2',
+    file: 'energy.html',
+    load: () => import('./content/energy.html?raw').then((m) => m.default),
+    sections: [
+      { id: 's1', n: 1, title: 'Stored energy and transfers', lab: 'balance', ch: ['2'], topics: ['first-law'], home: true },
+      { id: 's2', n: 2, title: 'Power and efficiency', lab: 'balance', ch: ['2'], topics: ['english'] },
+    ],
+  },
   u1: {
     exam: 'u1',
     title: 'Pure substances and ideal gases',
-    chapters: '2, 3',
+    chapters: '3',
     file: 'u1-properties.html',
     load: () => import('./content/u1-properties.html?raw').then((m) => fillTables(m.default)),
     sections: [
-      { id: 's0', n: 1, title: 'Pressure and manometers', lab: 'manometer', ch: ['2'], topics: ['properties'] },
-      { id: 's1', n: 2, title: 'Pure substances and phases', lab: 'phase', ch: ['2'], topics: ['phase'], home: true },
-      { id: 's2', n: 3, title: 'The saturation dome', lab: 'phase', ch: ['2'], topics: ['quality'] },
-      { id: 's3', n: 4, title: 'Reading property tables', lab: 'phase', ch: ['2'], topics: ['tables', 'interpolation', 'superheated'] },
+      { id: 's0', n: 1, title: 'Pressure and manometers', lab: null, ch: ['3'], topics: ['properties'] },
+      { id: 's1', n: 2, title: 'Pure substances and phases', lab: 'phase', ch: ['3'], topics: ['phase'], home: true },
+      { id: 's2', n: 3, title: 'The saturation dome', lab: 'phase', ch: ['3'], topics: ['quality'] },
+      { id: 's3', n: 4, title: 'Reading property tables', lab: 'phase', ch: ['3'], topics: ['tables', 'interpolation', 'superheated'] },
       { id: 's4', n: 5, title: 'The ideal-gas law', lab: null, ch: ['3'], topics: ['ideal-gas', 'english'] },
       { id: 's5', n: 6, title: 'When is a gas ideal?', lab: 'real-gas', ch: ['3'], topics: ['compressibility'] },
       { id: 's6', n: 7, title: 'Formula sheet', lab: null, ch: [] },
@@ -29,7 +47,7 @@ export const NOTES = {
     file: 'u2-first-law.html',
     load: () => import('./content/u2-first-law.html?raw').then((m) => m.default),
     sections: [
-      { id: 's1', n: 1, title: 'Energy, heat and work', lab: 'balance', ch: ['4'], topics: ['first-law'] },
+      { id: 's1', n: 1, title: 'Energy, heat and work', lab: null, ch: ['4'], topics: ['first-law'] },
       { id: 's2', n: 2, title: 'Boundary work', lab: 'piston', ch: ['4'], topics: ['boundary-work'], home: true },
       { id: 's3', n: 3, title: 'Polytropic processes', lab: 'piston', ch: ['4'], topics: ['polytropic'] },
       { id: 's4', n: 4, title: 'Internal energy and specific heats', lab: 'piston', ch: ['4'], topics: ['specific-heats'] },
@@ -75,18 +93,18 @@ export const NOTES = {
   u5: {
     exam: 'u5',
     title: 'Entropy',
-    chapters: '6',
+    chapters: '7',
     file: 'u5-entropy.html',
     load: () => import('./content/u5-entropy.html?raw').then((m) => m.default),
     sections: [
-      { id: 's1', n: 1, title: 'Why things come to rest', lab: 'equilibrium', ch: ['6'], topics: ['entropy-rest', 'entropy-liquid'], home: true },
-      { id: 's2', n: 2, title: 'Heat as an area', lab: 'ts', ch: ['6'], topics: ['entropy-steam'] },
-      { id: 's3', n: 3, title: 'Entropy of an ideal gas', lab: null, ch: ['6'], topics: ['entropy-gas'] },
-      { id: 's4', n: 4, title: 'The ideal machine', lab: null, ch: ['6'], topics: ['isentropic', 'pump'] },
-      { id: 's5', n: 5, title: 'Turbines', lab: 'efficiency', ch: ['6'], topics: ['turbine-efficiency'] },
-      { id: 's6', n: 6, title: 'Compressors and nozzles', lab: 'efficiency', ch: ['6'], topics: ['compressor-efficiency', 'nozzle-efficiency'] },
-      { id: 's7', n: 7, title: 'Valves, mixers and exchangers', lab: null, ch: ['6'], topics: ['entropy-flow'] },
-      { id: 's8', n: 8, title: 'Heat through a wall', lab: 'wall', ch: ['6'], topics: ['lost-work', 'english'] },
+      { id: 's1', n: 1, title: 'Why things come to rest', lab: 'equilibrium', ch: ['7'], topics: ['entropy-rest', 'entropy-liquid'], home: true },
+      { id: 's2', n: 2, title: 'Heat as an area', lab: 'ts', ch: ['7'], topics: ['entropy-steam'] },
+      { id: 's3', n: 3, title: 'Entropy of an ideal gas', lab: null, ch: ['7'], topics: ['entropy-gas'] },
+      { id: 's4', n: 4, title: 'The ideal machine', lab: null, ch: ['7'], topics: ['isentropic', 'pump'] },
+      { id: 's5', n: 5, title: 'Turbines', lab: 'efficiency', ch: ['7'], topics: ['turbine-efficiency'] },
+      { id: 's6', n: 6, title: 'Compressors and nozzles', lab: 'efficiency', ch: ['7'], topics: ['compressor-efficiency', 'nozzle-efficiency'] },
+      { id: 's7', n: 7, title: 'Valves, mixers and exchangers', lab: null, ch: ['7'], topics: ['entropy-flow'] },
+      { id: 's8', n: 8, title: 'Heat through a wall', lab: 'wall', ch: ['7'], topics: ['lost-work', 'english'] },
       { id: 's9', n: 9, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },

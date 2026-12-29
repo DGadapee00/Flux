@@ -1,7 +1,7 @@
 /**
- * Unit 2 in use: decide what the system is, what sets the pressure and what is stored, then compute.
+ * Unit 4 in use: decide what the system is, what sets the pressure and what is stored, then compute.
  * Water is IAPWS-IF97, R-134a is its published equation and air is the NASA polynomials. Where a table
- * serves, the rows are the ones in Unit 1's notes, and `alt` accepts the value read from them.
+ * serves, the rows are the ones in Unit 3's notes, and `alt` accepts the value read from them.
  * Metals' specific heats are OpenStax UP2 §1.4's. Sizes, powers and leaks are chosen for the practice.
  */
 import { G_STANDARD, PA_PER_PSI } from '@flux/subjects/convert.js';

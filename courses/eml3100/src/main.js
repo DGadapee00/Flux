@@ -35,8 +35,8 @@ const ctx = { scene, camera, controls, grid, renderer };
 const stage = createStage(canvas);
 
 const app = {
-  examId: 'u1',
-  labId: 'phase',
+  examId: 'intro',
+  labId: 'manometer',
   lab: null,
   handles: {},
   slices: {},
@@ -274,7 +274,7 @@ const hud = createHUD({
     return go.then(() => practice?.open());
   },
   setupExample(examId, ex) {
-    const go = examId && examId !== app.examId ? setExam(examId, ex.lab) : setLab(ex.lab);
+    const go = setLab(ex.lab);
     return go.then(() => {
       if (!app.lab || app.lab.id !== ex.lab) return;
       applyExample(app.lab, slice(), ex);

@@ -93,7 +93,7 @@ const MJ = (J) => (abs(J) < 1 ? '0 kJ' : abs(J) < 1e6 ? `${num(J / 1e3)} kJ` : `
 const clockTime = (s, t) => (s.kind === 'tank' ? `${floor(t / HOUR + 1e-9)} h ${String(floor((t % HOUR) / MIN + 1e-6)).padStart(2, '0')} min` : `${floor(t / MIN + 1e-9)} min ${String(floor((t % MIN) + 1e-6)).padStart(2, '0')} s`);
 
 export default defineScene({
-  id: 'balance', exam: 'u2', title: 'Hot-water tank', hint: 'Drag the yellow dot through the day.', gapLimit: 1e-6, scenarios,
+  id: 'balance', exam: 'energy', title: 'Hot-water tank', hint: 'Drag the yellow dot through the day.', gapLimit: 1e-6, scenarios,
   scene: {
     views: { graph: { label: 'Time graph', flat: true, dir: [0, 0, 1], at: [-0.1, 0, 0], w: 5.5, h: 4.35 } },
     hand: {

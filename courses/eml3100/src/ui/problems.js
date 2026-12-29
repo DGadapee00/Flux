@@ -7,7 +7,7 @@ import { PRINCIPLES } from '../problems/principles.js';
 import { INTERVAL_DAYS, MASTERED_BOX, createProgress, pickSet } from '../problems/progress.js';
 
 /** Unit the practice list opens on. The shell does not know it. */
-const homeId = 'u1';
+const homeId = 'intro';
 
 export function createPractice(api) {
   return createEngineeringPractice(api, {
@@ -31,6 +31,7 @@ export function createPractice(api) {
     examById,
     LAB_META,
     homeId,
+    practiceLabel: exam => `Unit ${exam.n}`,
     PRINCIPLES,
     fading: true,
     sectionForProblem,

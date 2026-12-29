@@ -3,7 +3,7 @@
  * their entropies for every amount that could have passed. The total is a hill. Its top is where the two
  * temperatures are equal, so the bodies climb to it from either side and stop.
  *
- * The bodies are the ones of Unit 2's quench. The metal's specific heat is OpenStax UP2 §1.4's, held
+ * The bodies are the ones of Unit 4's quench. The metal's specific heat is OpenStax UP2 §1.4's, held
  * constant. Water's is IAPWS-IF97 at one atmosphere. The contact G is chosen: it sets the time and not
  * the end. compute() uses C ln(T/T₀) for each body. verify() steps the heat by RK4 and adds up Q/T.
  */
@@ -20,7 +20,7 @@ import { num } from '../scene/units.js';
 const { abs, max, min } = Math;
 const ATM = 101325;
 const scenarios = [
-  { id: 'steel', short: 'Steel part', name: "Unit 2's hot steel part in water", a: 'steel', b: 'water', m1: 5, c1: 452, T1: fromC(450), m2: 4, c2: null, T2: fromC(20), G: 100, q0: 0 },
+  { id: 'steel', short: 'Steel part', name: "Unit 4's hot steel part in water", a: 'steel', b: 'water', m1: 5, c1: 452, T1: fromC(450), m2: 4, c2: null, T2: fromC(20), G: 100, q0: 0 },
   { id: 'blocks', short: 'Two copper blocks', name: 'Two equal blocks of copper', a: 'hot block', b: 'cold block', m1: 1, c1: 387, T1: fromC(200), m2: 1, c2: 387, T2: fromC(0), G: 20, q0: 0 },
   { id: 'mix', short: 'Hot and cold water', name: 'Hot water poured into cold', a: 'hot water', b: 'cold water', m1: 2, c1: 4190, T1: fromC(80), m2: 3, c2: 4190, T2: fromC(10), G: 900, q0: 0 },
 ];

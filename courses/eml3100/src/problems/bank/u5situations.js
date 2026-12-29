@@ -1,7 +1,7 @@
 /**
- * Unit 5 in use: add up the entropy of everything that takes part, find the ideal exit, then compare.
+ * Unit 7 in use: add up the entropy of everything that takes part, find the ideal exit, then compare.
  * Water is IAPWS-IF97 and air is the NASA polynomials, unless a problem gives a constant specific heat.
- * Where a table serves, `alt` accepts the value read from Unit 1's steam rows or Unit 4's air rows.
+ * Where a table serves, `alt` accepts the value read from Unit 3's steam rows or Unit 6's air rows.
  * Masses, flows, temperatures and efficiencies are chosen for the practice.
  */
 import { M3_PER_GAL_US, PA_PER_PSI, W_PER_HP } from '@flux/subjects/convert.js';
@@ -66,7 +66,7 @@ export default [
         [($) => $.cold - $.hot, 'The steel’s change is negative. Add the two changes with their signs.'],
       ] }),
     ],
-    hints: ['Find the final temperature first. The first law gives it, as in Unit 2.', String.raw`$T_f = (C_1T_1 + C_2T_2)/(C_1 + C_2)$ with $C = mc$. Then $\Delta S = C\ln(T_f/T_{start})$ for each body, in kelvin.`],
+    hints: ['Find the final temperature first. The first law gives it, as in Unit 4.', String.raw`$T_f = (C_1T_1 + C_2T_2)/(C_1 + C_2)$ with $C = mc$. Then $\Delta S = C\ln(T_f/T_{start})$ for each body, in kelvin.`],
     steps: ($, sig) => [
       String.raw`$T_f = (${sig($.C1)} \times ${sig($.T1)} + ${sig($.C2)} \times ${sig($.T2)})/${sig($.C1 + $.C2)} = ${sig($.Tf)}$ K.`,
       String.raw`Steel: $${sig($.C1)}\ln(${sig($.Tf)}/${sig($.T1)}) = ${sig($.hot)}$ J/K.`,
@@ -392,7 +392,7 @@ export default [
     level: 2,
     vars: { T1: range(270, 330, 5, 'K'), rp: range(3, 12, 0.5, '') },
     derive: ($) => { const T2 = isentropicT(AIR, $.T1, 1e5, $.rp * 1e5); return { T2, w: AIR.h(T2) - AIR.h($.T1) }; },
-    text: (T) => String.raw`An ideal compressor takes in air at ${T.T1} K and raises its pressure ${T.rp} times. Its specific heat grows as it gets hot, so use the air table at the end of Unit 4’s notes. Find the exit temperature and the work for each kilogram.`,
+    text: (T) => String.raw`An ideal compressor takes in air at ${T.T1} K and raises its pressure ${T.rp} times. Its specific heat grows as it gets hot, so use the air table at the end of Unit 6’s notes. Find the exit temperature and the work for each kilogram.`,
     parts: [
       num('T2', ($) => $.T2, 'K', { label: 'exit temperature', alt: ($) => readAir('pr', $.rp * readAir('T', $.T1, 'pr'), 'T'), traps: [
         [($) => $.T1 * $.rp, 'The temperature does not follow the pressure directly. The relative pressure does.'],
@@ -714,7 +714,7 @@ export default [
         [($) => $.ideal, 'That is the work of an ideal turbine. Its exit would be colder, and some of that difference is still in the steam here.'],
       ] }),
     ],
-    hints: ['Unit 3 found what stays the same in a valve. That and the exit pressure fix the exit.', String.raw`$h_2 = h_1$. Find $s_2$ in the table at $p_2$ and that enthalpy. Then $w_{lost} = T_0(s_2 - s_1)$.`],
+    hints: ['Unit 5 found what stays the same in a valve. That and the exit pressure fix the exit.', String.raw`$h_2 = h_1$. Find $s_2$ in the table at $p_2$ and that enthalpy. Then $w_{lost} = T_0(s_2 - s_1)$.`],
     steps: ($, sig) => [
       String.raw`Inlet: $h_1 = ${sig($.a.h / KJ)}$ kJ/kg and $s_1 = ${sig($.a.s / KJ)}$ kJ/(kg·K).`,
       String.raw`At the exit pressure this enthalpy is at ${sig(toC($.b.T))} °C, with $s_2 = ${sig($.b.s / KJ)}$.`,

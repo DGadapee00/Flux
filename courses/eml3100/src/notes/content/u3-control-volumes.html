@@ -6,9 +6,10 @@
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 3 · Yan Ch 5</p>
+  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 5 · Chapter 5 · Further reading · Yan Ch 5</p>
   <h1>Control volumes: mass and energy</h1>
   <p class="lede">Units 1 and 2 followed a fixed mass in a closed system. Most engines are open: fluid flows in, something happens, and it flows out. This unit fixes a region of space instead and balances what crosses it. Part I writes the mass balance and the steady-flow energy equation. Part II applies them to turbines, compressors, pumps, nozzles and diffusers. Part III applies them where no work is done: valves, mixing taps, radiators, condensers and a tankless water heater. The balance is the same each time. Only the terms that vanish change.</p>
+  <p><strong>Sessions 15–17</strong> · Control Volumes homework. For Review II (18), compare a sealed tank with a steady turbine. Label mass flows before crossing out energy terms. Check both SI and English units. Exam II (19) follows Units 4–5.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -40,7 +41,7 @@
 
 <section class="topic" id="s1">
 <h2><span class="n">01</span>Control volumes and the mass balance</h2>
-<p class="lead-in">Unit 2's balance let only heat and work cross the boundary. Most engines let fluid through as well. The first step is to account for the mass that comes and goes.</p>
+<p class="lead-in">Unit 4's balance let only heat and work cross the boundary. Most engines let fluid through as well. The first step is to account for the mass that comes and goes.</p>
 <p>A closed system follows a fixed mass. A pump, a turbine or a pipe lets fluid through, so it is easier to fix a region of space instead. That region is the control volume. Its boundary is the control surface. Fluid crosses the surface at the inlets and the outlets.</p>
 <p>Steady flow means nothing inside the volume changes with time. The mass inside stays the same, so the mass entering each second equals the mass leaving.</p>
 <div class="box why"><span class="tag">Why the mass flow is A V / v</span>
@@ -104,7 +105,7 @@ q - w &= (u_2 + P_2v_2) - (u_1 + P_1v_1)\\
 \]
 <p>where \(\Delta KE = \tfrac12(V_2^2 - V_1^2)\) and \(\Delta PE = g(z_2 - z_1)\) are per kilogram.</p>
 </div>
-<p>The sign convention is the one from Unit 2: heat added to the fluid is positive, and work done by the fluid is positive. The enthalpy is in J/kg inside the kinetic term. A drop of 5 kJ/kg in \(h\) gives \(V = \sqrt{2\times5000} = 100\) m/s. The factor of 1000 between kJ and J is where most slips happen.</p>
+<p>The sign convention is the one from Unit 4: heat added to the fluid is positive, and work done by the fluid is positive. The enthalpy is in J/kg inside the kinetic term. A drop of 5 kJ/kg in \(h\) gives \(V = \sqrt{2\times5000} = 100\) m/s. The factor of 1000 between kJ and J is where most slips happen.</p>
 <div class="box ex"><span class="tag">Worked example · Method · A steam turbine</span>
 <p>Steam at 3 MPa and 400 °C enters an adiabatic turbine at 2 kg/s. It leaves at 10 kPa with a quality of 0.90. Neglect kinetic and potential energy. Find the power and the exhaust temperature.</p>
 <ol>
@@ -131,7 +132,7 @@ q - w &= (u_2 + P_2v_2) - (u_1 + P_1v_1)\\
 <p>Dropping both is fair here. In a nozzle the speed is the whole point, so its term stays. In a pump that lifts water up a hill, the height stays. Compare the size of a term with the others before you drop it.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>A flowing fluid uses \(h\), not \(u\). The closed-system balance of Unit 2 has no flow work, so it uses \(u\). Here the \(Pv\) term is large: 298 kJ/kg of 3231 at the inlet. Yan Ch 5.</p>
+<p>A flowing fluid uses \(h\), not \(u\). The closed-system balance of Unit 4 has no flow work, so it uses \(u\). Here the \(Pv\) term is large: 298 kJ/kg of 3231 at the inlet. Yan Ch 5.</p>
 </div>
 <div class="box key"><span class="tag">Key</span>
 <p>Write the full balance first. Then cross out what the device does not have: no shaft means \(\dot W = 0\), an insulated body means \(\dot Q = 0\), a small height or speed change drops its term. What is left is the device's equation.</p>
@@ -199,14 +200,14 @@ w_{in} = \int_1^2 v\,dP \approx v\,(P_2 - P_1).
 <li><b>Cool.</b> From 300 °C to 40 °C the air gives up 265.6 kJ/kg, which is 26.6 kW.</li>
 <li><b>Compare.</b> 93% of the electricity leaves as warm air from the cooler.</li>
 </ol>
-<p>A workshop can heat itself with that. The tank holds air at high pressure, which is worth something, but \(h\) cannot see it. That takes entropy, in Unit 5.</p>
+<p>A workshop can heat itself with that. The tank holds air at high pressure, which is worth something, but \(h\) cannot see it. That takes entropy, in Unit 7.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>For air use \(c_p\), not \(c_v\). For the first compressor above, \(c_v \Delta T\) leaves out the flow work and gives 160 kJ/kg instead of 223.6. And a compressor does work on the air: with work out as positive, a compressor's \(\dot W\) is negative. Yan Ch 5.</p>
 </div>
 <p>In the Turbine, pump and valve lab, drag the exit of the turbine, then of the compressor. Then try the feed pump. It raises the pressure as far as the turbine lowers it, and its path is almost level.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>A real turbine or compressor is not reversible. Friction and turbulence make the exhaust enthalpy higher than an ideal machine's, and the work smaller. The efficiency that measures this comes with entropy, in Unit 5.</p>
+<p>A real turbine or compressor is not reversible. Friction and turbulence make the exhaust enthalpy higher than an ideal machine's, and the work smaller. The efficiency that measures this comes with entropy, in Unit 7.</p>
 </div>
 </section>
 
@@ -244,7 +245,7 @@ V_2^2 = V_1^2 + 2(h_1 - h_2).
 <li><b>Find the exit from \(s_2 = s_1\).</b> At 500 kPa that entropy lies between \(s_f = 1.8606\) and \(s_g = 6.8206\). So \(x_2 = 0.9895\) and \(h_2 = 2726.0\) kJ/kg.</li>
 <li><b>Find the speed.</b> \(V_2 = \sqrt{40^2 + 2\times298\,270} = 773.4\) m/s.</li>
 </ol>
-<p>The steam has started to condense. Entropy is Unit 5's subject. Here it does one job: it picks the exit state of a flow with no losses.</p>
+<p>The steam has started to condense. Entropy is Unit 7's subject. Here it does one job: it picks the exit state of a flow with no losses.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Situation · A shop air nozzle</span>
 <p>The line at 700 kPa and 20 °C feeds a nozzle at 20 m/s, through \(1\ \mathrm{cm^2}\). The room is at 100 kPa. A simple nozzle only narrows. How fast is the air at its tip, and what would a flared one do?</p>
@@ -401,7 +402,7 @@ h_2 = h_1.
 <li><b>Give it to the river.</b> \(107\,600/2500 = 43.1\) kJ/kg, a rise of 10.3 °C.</li>
 <li><b>Turn it round.</b> For 8 °C each kilogram takes 33.5 kJ, so the flow must be 3215 kg/s.</li>
 </ol>
-<p>The turbine made 52.7 MW from this steam, and twice that goes to the river. Unit 4 asks whether it has to.</p>
+<p>The turbine made 52.7 MW from this steam, and twice that goes to the river. Unit 6 asks whether it has to.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The temperature changes are equal only if the flow rates are equal. The enthalpy changes carry the mass flows: \(\dot m_h\Delta h_h = \dot m_c\Delta h_c\). And a cold stream can never leave hotter than the hot stream enters. Yan Ch 5.</p>
@@ -472,7 +473,7 @@ h_2 = h_1.
 <li>Mixer: \(\dot m_3 h_3 = \sum \dot m_i h_i\). Exchanger: \(\dot m_h\Delta h_h = \dot m_c\Delta h_c\).</li>
 <li>Heater: \(\dot Q = \dot m(h_{out} - h_{in})\), electric power \(= \dot Q/\eta\). One US gallon is 0.003785 m³.</li>
 </ul>
-<p>Unsteady flow, such as filling or emptying a tank, stays out of this unit. Entropy comes in Unit 5.</p>
+<p>Unsteady flow, such as filling or emptying a tank, stays out of this unit. Entropy comes in Unit 7.</p>
 </section>
 </main>
 <footer>Written for Flux from Yan, Introduction to Engineering Thermodynamics, Chapter 5, cited by chapter, with MIT OCW 16.050 as Another view. The heater's flow limits and setting come from US Department of Energy guidance; its other inputs are chosen.</footer>

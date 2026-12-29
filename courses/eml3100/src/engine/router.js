@@ -6,7 +6,7 @@ const router = createLabRouter({
   exams: EXAMS,
   labMeta: LAB_META,
   examById,
-  emptyRoute: () => ({ examId: 'u1', labId: 'phase' }),
+  emptyRoute: () => ({ examId: 'intro', labId: 'manometer' }),
 });
 
 export const COURSE = router.courseId;

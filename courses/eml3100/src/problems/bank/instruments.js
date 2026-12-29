@@ -3,7 +3,7 @@
  * Mercury is Cook's 13545.854 kg/m³ at 20 °C and 1 atm. Heights, heater inputs and the chain
  * power are the lab's choices. No OCW solution is posted, so each case is a Flux computation.
  */
-import { G_STANDARD } from '@flux/subjects/convert.js';
+import { G_STANDARD, J_PER_BTU, PA_PER_PSI } from '@flux/subjects/convert.js';
 import {
   closedEnergy, fromC, integratedBalance, manometerGauge, seriesEfficiency, waterTP,
 } from '@flux/subjects/thermo';
@@ -30,9 +30,43 @@ function columnHead(rho, drop) {
 
 const instruments = [
   problem({
+    id: 'intro.pressure', title: 'Pressure above local atmosphere',
+    exam: 'intro', ch: '1', lab: null, src: cite('properties'),
+    topics: ['properties', 'english'], variety: ['pressure'],
+    vars: { gauge: range(2, 90, 1, 'psig', PA_PER_PSI), atm: range(12, 15, 0.1, 'psia', PA_PER_PSI) },
+    text: T => `A tank gauge reads ${T.gauge} psig. Local atmospheric pressure is ${T.atm} psia. Find the absolute tank pressure.`,
+    parts: [num('p', s => s.gauge + s.atm, 'psia', {
+      scale: PA_PER_PSI, traps: [
+        [s => s.gauge, 'The gauge zero is local atmosphere.'],
+        [s => s.gauge - s.atm, 'A positive reading puts the tank above the surroundings.'],
+      ],
+    })],
+    hints: ['Mark vacuum and the local atmosphere on a pressure axis.', 'Measure the gauge reading from the local atmosphere.'],
+    steps: (s, sig) => [`Start at ${sig(s.atm / PA_PER_PSI)} psia and add ${sig(s.gauge / PA_PER_PSI)} psi.`, `The absolute pressure is ${sig((s.atm + s.gauge) / PA_PER_PSI)} psia.`],
+    second: s => ({ p: s.atm / PA_PER_PSI + s.gauge / PA_PER_PSI }),
+    cases: [kase(cite('properties'), { gauge: 25, atm: 14 }, { p: 39 })],
+  }),
+  problem({
+    id: 'energy.shaft', title: 'Shaft work and heat loss',
+    exam: 'energy', ch: '2', lab: null, src: cite('first-law'),
+    topics: ['first-law', 'english'], variety: ['work', 'loss'],
+    vars: { work: range(60, 180, 1, 'Btu', J_PER_BTU), loss: range(5, 45, 1, 'Btu', J_PER_BTU) },
+    text: T => `A shaft delivers ${T.work} Btu to a sealed rigid tank. The tank loses ${T.loss} Btu of heat. With no change in bulk motion or elevation, find the internal energy increase.`,
+    parts: [num('u', s => s.work - s.loss, 'Btu', {
+      scale: J_PER_BTU, traps: [
+        [s => s.work + s.loss, 'Heat leaves the tank.'],
+        [s => -s.loss, 'A fixed wall still admits shaft work.'],
+      ],
+    })],
+    hints: ['Draw arrows for both transfers.', 'Subtract energy leaving from energy entering.'],
+    steps: (s, sig) => [`Work brings in ${sig(s.work / J_PER_BTU)} Btu. Heat removes ${sig(s.loss / J_PER_BTU)} Btu.`, `The tank stores ${sig((s.work - s.loss) / J_PER_BTU)} Btu more.`],
+    second: s => ({ u: s.work / J_PER_BTU - s.loss / J_PER_BTU }),
+    cases: [kase(cite('first-law'), { work: 80, loss: 15 }, { u: 65 })],
+  }),
+  problem({
     id: 'u1.2.utube',
     title: 'Absolute pressure from a water U-tube',
-    exam: 'u1',
+    exam: 'intro',
     ch: '2',
     lab: 'manometer',
     src: cite('properties'),
@@ -79,7 +113,7 @@ const instruments = [
   problem({
     id: 'u1.2.multifluid',
     title: 'Absolute pressure with mercury and water',
-    exam: 'u1',
+    exam: 'intro',
     ch: '2',
     lab: 'manometer',
     src: cite('properties'),
@@ -139,7 +173,7 @@ const instruments = [
     id: 'u1.2.tube-width',
     title: 'What changes a manometer reading',
     kind: 'conceptual',
-    exam: 'u1',
+    exam: 'intro',
     ch: '2',
     lab: 'manometer',
     src: cite('properties'),
@@ -212,7 +246,7 @@ const instruments = [
     id: 'u1.2.leg-direction',
     title: 'Which leg raises the gauge pressure',
     kind: 'conceptual',
-    exam: 'u1',
+    exam: 'intro',
     ch: '2',
     lab: 'manometer',
     src: cite('properties'),
@@ -270,7 +304,7 @@ const instruments = [
   problem({
     id: 'u2.4.paddle-balance',
     title: 'Stored energy with a heater and a paddle',
-    exam: 'u2',
+    exam: 'energy',
     ch: '4',
     lab: 'balance',
     src: cite('first-law-closed'),
@@ -318,7 +352,7 @@ const instruments = [
   problem({
     id: 'u2.4.chain',
     title: 'Fluid power from a motor and a pump',
-    exam: 'u2',
+    exam: 'energy',
     ch: '4',
     lab: null,
     src: cite('first-law'),
@@ -359,7 +393,7 @@ const instruments = [
     id: 'u2.4.which-energy',
     title: 'How a crossing is counted',
     kind: 'conceptual',
-    exam: 'u2',
+    exam: 'energy',
     ch: '4',
     lab: 'balance',
     src: cite('first-law-closed'),
@@ -412,7 +446,7 @@ const instruments = [
     id: 'u2.4.series',
     title: 'Halving efficiencies in series',
     kind: 'conceptual',
-    exam: 'u2',
+    exam: 'energy',
     ch: '4',
     lab: null,
     src: cite('first-law'),

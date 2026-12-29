@@ -1,5 +1,5 @@
 /**
- * Unit 1 in use: something real is in front of you, and the first job is to see which property it asks for.
+ * Unit 3 in use: something real is in front of you, and the first job is to see which property it asks for.
  * Water is IAPWS-IF97, R-134a and air at high pressure are their published equations in fluids.js. R-134a
  * answers can be read from Table 5 or 6 in the notes, and `alt` accepts the interpolated value.
  * The sizes, settings and limits in these problems are chosen for the practice.

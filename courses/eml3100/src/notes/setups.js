@@ -14,6 +14,8 @@ const onIsobar = (p, tC) => (s) => {
 };
 
 export const SETUPS = {
+  intro: { get s2() { return SETUPS.u1.s0; } },
+  energy: { get s2() { return SETUPS.u2.s1; } },
   u1: {
     s0: [
       {

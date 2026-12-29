@@ -149,7 +149,7 @@ function shape(s, win, span) {
 }
 
 export default defineScene({
-  id: 'manometer', exam: 'u1', title: 'Manometer', hint: 'Drag the liquid surface, or the end of the tilted tube.', gapLimit: 1e-6, scenarios,
+  id: 'manometer', exam: 'intro', title: 'Manometer', hint: 'Drag the liquid surface, or the end of the tilted tube.', gapLimit: 1e-6, scenarios,
   scene: {
     views: { flat: { label: 'Tube', flat: true, dir: [0, 0, 1], at: [-0.28, -0.15, 0], w: 5.2, h: 3.75 } },
     hand: {

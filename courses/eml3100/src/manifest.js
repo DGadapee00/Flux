@@ -1,6 +1,5 @@
 import { defineCourse } from '@flux/core';
 import { EXAMS } from './data/catalog.js';
-import { BOOKS } from './data/textbook.js';
 
 export const course = defineCourse({
   id: 'eml3100',
@@ -9,8 +8,8 @@ export const course = defineCourse({
   subject: 'thermo',
   track: 'thermal',
   order: 1,
-  term: '',
-  text: `${BOOKS.yan.author}, ${BOOKS.yan.title}; ${BOOKS.up2.publisher} ${BOOKS.up2.title}`,
+  term: 'Spring 2027',
+  text: 'Çengel, Boles and Kanoğlu, Thermodynamics: An Engineering Approach, 10th ed.',
   units: EXAMS.map((exam) => ({
     id: exam.id,
     title: exam.title,

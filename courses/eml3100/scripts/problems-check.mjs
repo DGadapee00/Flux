@@ -164,7 +164,7 @@ function checkHints(tpl) {
 }
 
 /** Units reworked to the standard (docs/COURSE-STANDARD.md): coaching is checked here. */
-const COACHED = new Set(['u1', 'u2', 'u3', 'u4', 'u5']);
+const COACHED = new Set(EXAMS.map(unit => unit.id));
 
 /** Every option of every choice part carries a `why`. */
 function checkWhy(tpl, inst) {
@@ -294,13 +294,13 @@ for (const [s, v] of [['2754 kJ/kg', 2754], ['0.2736 m³/kg', 0.2736], ['−95.6
   const DAY = 864e5;
   const it = progress.record('u1.2.phase', { correct: true, clean: true, now: t0 });
   if (it.box !== 1 || it.due !== t0 + INTERVAL_DAYS[1] * DAY) err('progress', 'a clean solve should move to box 1');
-  const tpls = problemsForExam('u1');
+  const tpls = EXAMS.slice(0, 3).flatMap(unit => problemsForExam(unit.id));
   const n = Math.min(6, tpls.length);
   const a = pickSet(tpls, progress, { n, seed: 42 });
   const b = pickSet(tpls, progress, { n, seed: 42 });
   if (a.length !== n) err('pickSet', `picked ${a.length} of ${n}`);
   if (a.map((t) => t.id).join() !== b.map((t) => t.id).join()) err('pickSet', 'same seed gave different sets');
-  if (new Set(a.map((t) => t.ch)).size < 2) err('pickSet', 'Unit 1 set skipped a chapter');
+  if (new Set(a.map((t) => t.ch)).size < 3) err('pickSet', 'Exam I review skipped a chapter');
 }
 
 console.log(`${seen.size} templates · ${PROBLEMS.reduce((sum, p) => sum + p.cases.length, 0)} worked cases · ${secondChecks} second-method checks · ${simChecks} sim comparisons · ${altChecks} table-value checks`);

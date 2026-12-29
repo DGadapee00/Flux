@@ -1,7 +1,7 @@
 /**
- * Unit 3 in use: decide which terms stay and which table holds the state, then compute.
+ * Unit 5 in use: decide which terms stay and which table holds the state, then compute.
  * Water is IAPWS-IF97, R-134a is its published equation and air is the NASA polynomials. Where a table
- * serves, the rows are the ones in Unit 1's notes, and `alt` accepts the value read from them.
+ * serves, the rows are the ones in Unit 3's notes, and `alt` accepts the value read from them.
  * Sizes, flows, powers and prices are chosen for the practice.
  */
 import { G_STANDARD, M3_PER_GAL_US } from '@flux/subjects/convert.js';

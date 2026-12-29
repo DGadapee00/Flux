@@ -6,9 +6,10 @@
 </head>
 <body>
 <header class="top">
-  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 5 · Yan Ch 6</p>
+  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 7 · Chapter 7 · Further reading · Yan Ch 6</p>
   <h1>Entropy</h1>
-  <p class="lede">Unit 4 set a limit on engines. It did not say where a real machine loses the work. Entropy does. It is a property, like enthalpy, so a table can list it. Whenever heat falls through a difference in temperature, or friction acts, entropy is made. The amount measures the work that was lost. Part I computes entropy: for bodies that come to one temperature, for steam, and for air. Part II uses it to find the best that a turbine, a pump, a compressor or a nozzle could do, and compares real ones with that. Part III follows the entropy made in valves, mixers and walls.</p>
+  <p class="lede">Unit 6 set a limit on engines. It did not say where a real machine loses the work. Entropy does. It is a property, like enthalpy, so a table can list it. Whenever heat falls through a difference in temperature, or friction acts, entropy is made. The amount measures the work that was lost. Part I computes entropy: for bodies that come to one temperature, for steam, and for air. Part II uses it to find the best that a turbine, a pump, a compressor or a nozzle could do, and compares real ones with that. Part III follows the entropy made in valves, mixers and walls.</p>
+  <p><strong>Sessions 23–25</strong> · Entropy homework. FE practice (26) and Review III (27) precede Exam III (28). Try the timed drill below after Units 6–7.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -41,7 +42,7 @@
 
 <section class="topic" id="s1">
 <h2><span class="n">01</span>Why things come to rest</h2>
-<p class="lead-in">Unit 2 put a hot steel part in water and found where both stop. The first law gave the final temperature, but it took for granted that they stop there. This section explains why.</p>
+<p class="lead-in">Unit 4 put a hot steel part in water and found where both stop. The first law gave the final temperature, but it took for granted that they stop there. This section explains why.</p>
 <p>When a body takes in a little heat \(\delta Q\) at the absolute temperature \(T\), with no friction inside, its entropy rises by \(\delta Q/T\). When it gives heat away, its entropy falls in the same way. The unit is J/K.</p>
 <div class="box why"><span class="tag">Why the hot body loses less than the cold one gains</span>
 <p>Let a joule pass from a body at \(T_1\) to a body at \(T_2\). Together their entropy changes by</p>
@@ -65,7 +66,7 @@ dS = \frac{\delta Q}{T_2} - \frac{\delta Q}{T_1}.
 <p>The steam tables give 0.779. With Celsius the ratio would be 4 instead of 1.2, and the answer seven times too large.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Situation · The quenched part again</span>
-<p>Five kilograms of steel at 450 °C go into 4 kg of water at 20 °C, as in Unit 2. Both end at 71.2 °C, which is 344.4 K. How much entropy was made?</p>
+<p>Five kilograms of steel at 450 °C go into 4 kg of water at 20 °C, as in Unit 4. Both end at 71.2 °C, which is 344.4 K. How much entropy was made?</p>
 <ol>
 <li><b>The steel.</b> \(\Delta S = 5 \times 452\ln(344.4/723.2) = -1677\) J/K.</li>
 <li><b>The water.</b> \(\Delta S = 4 \times 4179\ln(344.4/293.2) = +2691\) J/K.</li>
@@ -99,12 +100,17 @@ dS = \frac{\delta Q}{T_2} - \frac{\delta Q}{T_1}.
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>The specific heats are constant. Steel’s really grows as it gets hot. Heat that leaks from the tank makes more entropy in the room. Entropy also has a meaning at the scale of molecules, which OpenStax UP2 §4.7 describes.</p>
 </div>
+<h3>Session 26 · FE practice</h3>
+<p>Give yourself three minutes. An insulated steady turbine passes 2 kg/s. Inlet, actual exit and isentropic exit enthalpies are 3200, 2800 and 2700 kJ/kg. Entropy rises by 0.15 kJ/(kg K). Ignore speed and height changes. Find power, isentropic efficiency and entropy generation rate.</p>
+<details><summary>Check your work</summary><p>Multiply flow by the actual drop of 400 kJ/kg to get 800 kW. Divide that drop by the ideal drop of 500 kJ/kg to get 80%. With no heat transfer, generation equals the net entropy outflow, 0.30 kW/K. Its positive sign is consistent with irreversible operation.</p></details>
+<h3>Sessions 29–31 · Presentation and final</h3>
+<p>For the Stirling presentation, rehearse explaining the loop, measured performance, uncertainty and the Carnot bound. Follow the assigned rubric. For final review, redo one problem per chapter without hints and explain each assumption before the final exam.</p>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">02</span>Heat as an area</h2>
 <p class="lead-in">Section 1 used one formula for solids and liquids. Water that boils needs tables. It also has a picture, and power stations are designed on it.</p>
-<p>The steam tables in Unit 1’s notes list \(s\) beside \(h\). Read it in the same way. Inside the dome, \(s = s_f + x(s_g - s_f)\). Draw temperature upward and entropy to the right, and every state of water has its place.</p>
+<p>The steam tables in Unit 3’s notes list \(s\) beside \(h\). Read it in the same way. Inside the dome, \(s = s_f + x(s_g - s_f)\). Draw temperature upward and entropy to the right, and every state of water has its place.</p>
 <div class="box why"><span class="tag">Why the area under a path is the heat</span>
 <p>For a reversible step, \(\delta q = T\,ds\). On the T–s diagram that is a strip of height \(T\) and width \(ds\). Add the strips:</p>
 \[
@@ -181,7 +187,7 @@ T\,ds = dh - v\,dp.
 <li><b>The pressure.</b> \(0.287\ln 4 = 0.398\) kJ/(kg·K).</li>
 <li><b>Subtract.</b> \(\Delta s = 0.513 - 0.398 = 0.116\) kJ/(kg·K).</li>
 </ol>
-<p>The specific heat of air grows a little between these temperatures. Counting that gives 0.120. Unit 4’s air table holds it too: the first term is \(R\ln(p_{r2}/p_{r1})\).</p>
+<p>The specific heat of air grows a little between these temperatures. Counting that gives 0.120. Unit 6’s air table holds it too: the first term is \(R\ln(p_{r2}/p_{r1})\).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Situation · Compressed air cools in its tank</span>
 <p>Air leaves a compressor at 800 kPa and 250 °C. In the tank it cools to 20 °C, the temperature of the shop, and its pressure stays the same. Is the second law safe?</p>
@@ -233,7 +239,7 @@ w_s = \int_1^2 v\,dp.
 \[
 \frac{T_{2s}}{T_1} = \left(\frac{p_2}{p_1}\right)^{(k-1)/k} = \left(\frac{v_1}{v_2}\right)^{k-1}.
 \]
-<p>For air \(k = 1.4\). OpenStax UP2 §3.6 has the same relation, and Unit 4 used it for the gas turbine.</p>
+<p>For air \(k = 1.4\). OpenStax UP2 §3.6 has the same relation, and Unit 6 used it for the gas turbine.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Method · An ideal exit in the dome</span>
 <p>Steam at 3 MPa and 400 °C expands to 10 kPa in an ideal turbine. Find the exit and the work.</p>
@@ -268,7 +274,7 @@ w_s = \int_1^2 v\,dp.
 <p>The exponents are not the same. Pressures go with \((k-1)/k = 0.286\), and volumes with \(k - 1 = 0.4\). And \(v(p_2 - p_1)\) is for liquids only. A gas shrinks on the way.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Constant \(k\) makes hot air a little too hot. At 947 K the error is about 50 degrees. Unit 4’s air table does better: multiply \(p_r\) by the ratio of the pressures and read the new temperature.</p>
+<p>Constant \(k\) makes hot air a little too hot. At 947 K the error is about 50 degrees. Unit 6’s air table does better: multiply \(p_r\) by the ratio of the pressures and read the new temperature.</p>
 </div>
 </section>
 
@@ -349,7 +355,7 @@ s_{\text{gen}} = s_2 - s_1.
 <div class="box ex"><span class="tag">Worked example · Situation · A compressor in a workshop</span>
 <p>A workshop compressor takes air at 20 °C from 100 to 800 kPa. Its efficiency is 0.70, a chosen value. Find the work, and how hot the air gets.</p>
 <ol>
-<li><b>Find the ideal exit.</b> In Unit 4’s air table \(p_{r1} = 1.286\). Times 8 that is 10.29, which stands at 528 K. The enthalpy rises by \(259 - 20 = 239\) kJ/kg.</li>
+<li><b>Find the ideal exit.</b> In Unit 6’s air table \(p_{r1} = 1.286\). Times 8 that is 10.29, which stands at 528 K. The enthalpy rises by \(259 - 20 = 239\) kJ/kg.</li>
 <li><b>Divide.</b> \(w = 239/0.70 = 341\) kJ/kg.</li>
 <li><b>Find the exit.</b> \(h_2 = 20 + 341 = 361\) kJ/kg, which the table puts at 626 K, or 352 °C.</li>
 </ol>
@@ -422,7 +428,7 @@ s_{\text{gen}} = s_2 - s_1.
 <li><b>The room.</b> \(4180/293.15 = +14.3\) W/K.</li>
 <li><b>Add.</b> \(\dot S_{\text{gen}} = 2.4\) W/K.</li>
 </ol>
-<p>A cooler and larger radiator gives the same heat and makes less. That is the warm floor from Unit 4 again, where the heat pump needed less work.</p>
+<p>A cooler and larger radiator gives the same heat and makes less. That is the warm floor from Unit 6 again, where the heat pump needed less work.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Draw the boundary first. For the radiator alone the water’s entropy falls, and the balance needs the heat that leaves, at the temperature of the wall. Put the boundary out in the room, and that heat leaves at 293 K. The two boundaries hold different amounts of new entropy.</p>
@@ -499,7 +505,7 @@ s_{\text{gen}} = s_2 - s_1.
 <li>Lost work: \(\dot W_{\text{lost}} = T_0\dot S_{\text{gen}}\), with \(T_0\) the surroundings.</li>
 <li>Wall: \(\dot Q = A(T_H - T_L)/R\) and \(\dot S_{\text{gen}} = \dot Q(1/T_L - 1/T_H)\).</li>
 </ul>
-<p>The steam tables are at the end of Unit 1’s notes, and the air table at the end of Unit 4’s. Thermodynamics II puts these machines together into whole power cycles.</p>
+<p>The steam tables are at the end of Unit 3’s notes, and the air table at the end of Unit 6’s. Thermodynamics II puts these machines together into whole power cycles.</p>
 </section>
 </main>
 <footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 6, and OpenStax UP2 §3.5, OpenStax UP2 §3.6, OpenStax UP2 §4.6 and OpenStax UP2 §4.7. Water’s properties are IAPWS-IF97, and air’s come from NASA’s polynomials. The R-values are the US Department of Energy’s summary of the 2021 IECC. Diesel fuel’s autoignition temperature, the compression ratios of diesel engines, the range of turbine efficiencies and Europe’s use of compressed air are as Wikipedia listed them in December 2026, on the pages linked above. Other sizes, flows, temperatures and efficiencies are chosen for the examples.</footer>

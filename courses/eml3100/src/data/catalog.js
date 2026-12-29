@@ -1,63 +1,24 @@
-/**
- * Course map. `labs` are built. `coming` is the rest of that unit, still to be written.
- * Chapter numbers are Yan's (src/data/textbook.js), so "Ch 2" in the practice list is the chapter
- * a student reads. The course pack sets which topics are covered and in what order (DECISIONS.md, D11).
- */
-
+// Spring 2027 syllabus, pp. 2–4. Keep existing route IDs and practice keys.
+// The dated schedule is from fall 2026, so follow its session numbers only.
 export const EXAMS = [
-  {
-    id: 'u1',
-    n: 1,
-    title: 'Pure substances and ideal gases',
-    chapters: '2, 3',
-    date: 'Yan Ch 2–3',
-    labs: ['phase', 'manometer', 'real-gas'],
-    coming: [],
-  },
-  {
-    id: 'u2',
-    n: 2,
-    title: 'First law for closed systems',
-    chapters: '4',
-    date: 'Yan Ch 4',
-    labs: ['piston', 'balance', 'quench'],
-    coming: [],
-  },
-  {
-    id: 'u3',
-    n: 3,
-    title: 'Control volumes: mass and energy',
-    chapters: '5',
-    date: 'Yan Ch 5',
-    labs: ['nozzle', 'devices', 'heater'],
-    coming: [],
-  },
-  {
-    id: 'u4',
-    n: 4,
-    title: 'Cycles and the second law',
-    chapters: '6',
-    date: 'Yan Ch 6',
-    labs: ['carnot', 'claims', 'ac', 'brayton'],
-    coming: [],
-  },
-  {
-    id: 'u5',
-    n: 5,
-    title: 'Entropy',
-    chapters: '6',
-    date: 'Yan Ch 6',
-    labs: ['equilibrium', 'ts', 'efficiency', 'wall'],
-    coming: [],
-  },
-];
+  ['intro', 'Introduction', '1–2', ['manometer']],
+  ['energy', 'Energy', '3–5', ['balance']],
+  ['u1', 'Pure substances and ideal gases', '6–8', ['phase', 'real-gas']],
+  ['u2', 'First law for closed systems', '12–14', ['piston', 'quench']],
+  ['u3', 'Control volumes: mass and energy', '15–17', ['nozzle', 'devices', 'heater']],
+  ['u4', 'Cycles and the second law', '20–22', ['carnot', 'claims', 'ac', 'brayton']],
+  ['u5', 'Entropy', '23–25', ['equilibrium', 'ts', 'efficiency', 'wall']],
+].map(([id, title, sessions, labs], i) => ({
+  id, title, labs, n: i + 1, chapters: String(i + 1),
+  date: `Sessions ${sessions}`, coming: [],
+}));
 
 export const LAB_META = {
   phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
-  manometer: { id: 'manometer', exam: 'u1', title: 'Manometer' },
+  manometer: { id: 'manometer', exam: 'intro', title: 'Manometer' },
   'real-gas': { id: 'real-gas', exam: 'u1', title: 'How ideal is it?' },
   piston: { id: 'piston', exam: 'u2', title: 'Piston' },
-  balance: { id: 'balance', exam: 'u2', title: 'Hot-water tank' },
+  balance: { id: 'balance', exam: 'energy', title: 'Hot-water tank' },
   quench: { id: 'quench', exam: 'u2', title: 'Quench' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
   devices: { id: 'devices', exam: 'u3', title: 'Turbine, pump and valve' },
@@ -75,13 +36,7 @@ export const LAB_META = {
 /** Labs that were folded into another. A saved link opens the lab that took over. */
 export const RETIRED = { canner: 'phase', kettle: 'balance' };
 
-export const CHAPTER_TITLES = {
-  2: 'Properties of a pure substance',
-  3: 'Ideal and real gases',
-  4: 'The first law for closed systems',
-  5: 'Control volumes: mass and energy',
-  6: 'Entropy and the second law',
-};
+export const CHAPTER_TITLES = Object.fromEntries(EXAMS.map(e => [e.chapters, e.title]));
 
 export function examById(id) {
   return EXAMS.find((e) => e.id === id) || EXAMS[0];

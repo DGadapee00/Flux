@@ -1,3 +1,4 @@
+import { EXAMS, LAB_META } from '../data/catalog.js';
 import ch2 from './bank/ch2.js';
 import ch3 from './bank/ch3.js';
 import u1concepts from './bank/u1concepts.js';
@@ -12,7 +13,10 @@ import ch6entropy from './bank/ch6entropy.js';
 import u5situations from './bank/u5situations.js';
 import instruments from './bank/instruments.js';
 
-export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...instruments];
+export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...instruments].map(problem => {
+  const exam = LAB_META[problem.lab]?.exam ?? problem.exam;
+  return { ...problem, exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
+});
 
 const byIdMap = new Map(PROBLEMS.map((p) => [p.id, p]));
 
@@ -20,6 +24,6 @@ export const problemById = (id) => byIdMap.get(id) || null;
 export const problemsForExam = (examId) => PROBLEMS.filter((p) => p.exam === examId);
 export const problemsForLab = (labId) => PROBLEMS.filter((p) => p.lab === labId);
 
-export const CHAPTER_ORDER = ['2', '3', '4', '5', '6'];
+export const CHAPTER_ORDER = EXAMS.map(unit => unit.chapters);
 
 export { CHAPTER_TITLES } from '../data/catalog.js';

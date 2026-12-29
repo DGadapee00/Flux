@@ -114,7 +114,7 @@ export const SECTIONS = Object.freeze({
   'entropy-change': { book: 'up2', section: '4.6', title: 'Entropy' },
   'entropy-microscopic': { book: 'up2', section: '4.7', title: 'Entropy on a Microscopic Scale' },
 
-  // OpenStax, for Unit 1's situations
+  // OpenStax, for Unit 3's situations
   'gauges': { book: 'up1', section: '14.2', title: 'Measuring Pressure' },
   'supercritical': { book: 'chem', section: '10.4', title: 'Phase Diagrams' },
   'non-ideal': { book: 'chem', section: '9.6', title: 'Non-Ideal Gas Behavior' },
