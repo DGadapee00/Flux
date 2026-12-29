@@ -39,10 +39,14 @@ to its sessions. Units 3 to 7 keep the older route ids `u1` to `u5`, so saved li
 | 3 Properties | `u1` | Yan Ch 2 and 3 | `phase`, `real-gas` |
 | 4 Closed systems | `u2` | Yan Ch 4 | `piston`, `quench` |
 | 5 Control volumes | `u3` | Yan Ch 5 | `nozzle`, `devices`, `heater` |
-| 6 Second law | `u4` | Yan Ch 6 | `carnot`, `claims`, `ac`, `brayton`, `stirling` |
+| 6 Second law | `u4` | Yan Ch 6 | `carnot`, `claims`, `ac`, `stirling`, `brayton` |
 | 7 Entropy | `u5` | Yan Ch 6 | `equilibrium`, `ts`, `efficiency`, `wall` |
 
-The gas turbine, `brayton`, goes beyond the syllabus. Its chapter belongs to Thermodynamics II.
+The gas turbine, `brayton`, goes beyond the syllabus. Its chapter belongs to Thermodynamics II. Its
+problems stay in the Unit 6 list, and no practice exam draws them.
+
+The Stirling model is our own, in `src/data/stirling.js`: an ideal cycle, and the same air with two
+pistons a quarter turn apart on one crank. Each is worked out twice. No outside engine is copied.
 
 All numbers in the problems are generated. Worked cases use numbers computed for this bank and
 cite the section their method comes from. No textbook example or problem number is copied or

@@ -2,7 +2,8 @@
  * Shows what the second law allows. The graph is the efficiency, or the COP, against the temperature
  * of the hot side. The curve is Carnot's limit for the cold side now set. A claim is a dot that can be
  * dragged anywhere: under the curve it can be built, on it nothing is wasted, and over it nobody can.
- * Beside the graph two columns check the first law, energy in against energy out.
+ * Beside the graph is the machine between its two sides. Its streams of heat and work are as wide as
+ * their energy, so a claim that breaks the first law has streams that do not meet.
  *
  * The verdict comes twice, from the Clausius sum and from the efficiency. The stations' measured
  * efficiencies are in Wikipedia's "Endoreversible thermodynamics", read 22 December 2026. The
@@ -45,19 +46,58 @@ function claim(s, e) {
 }
 const balance = (s) => { if (s.tied) { if (s.kind === 'refrigerator') s.QH = s.QL + s.W; else s.QL = max(0.001 * s.QH, s.QH - s.W); } };
 
-const COL = { x: [2.65, 3.75], w: 0.96, y: -2.4, tall: 4.6 };
 const N = 140;
+/** Where the machine stands, how wide all of its energy is drawn, and the two sides it works between. */
+const MACHINE = { x: 2.15, wide: 1.25, hot: 2.0, cold: -2.35, body: 0.24, bend: 0.22, end: 4.75 };
+
+/** The machine with its streams. The work leaves at the right for an engine, and comes in there for the others. */
+function createMachine(stage) {
+  const { x, wide, hot, cold, body, bend, end } = MACHINE;
+  const flat = (color, opacity, answer = false, z = 0) => {
+    const o = stage.add(new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })), answer);
+    o.position.z = z;
+    return o;
+  };
+  const shape = (o, pts) => { o.geometry.dispose(); o.geometry = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b))), 24); };
+  const box = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+  for (const [y, color] of [[hot, M.red], [cold - 0.42, M.blue]]) shape(flat(color, 0.55), box(x - 0.25, x + wide + 0.25, y, y + 0.42));
+  const [QH, QL, W] = [M.red, M.blue, M.teal].map((color) => flat(color, 0.6, true));
+  const marks = [0, 1, 2].map(() => flat(0x0b0c0f, 0.55, true, 0.02));
+  const frame = flat(0x4b4a4c, 1, false, 0.03);
+  shape(frame, box(x - 0.18, x + wide + 0.18, -body, body));
+  /** An arrowhead inside a stream, `w` wide, pointing along (dx, dy). */
+  const head = (o, at, w, [dx, dy]) => {
+    const a = 0.3 * w;
+    const d = min(0.24, 0.6 * w);
+    const put = (along, across) => [at[0] + along * dx - across * dy, at[1] + along * dy + across * dx];
+    shape(o, [put(d / 2, 0), put(-d / 2, a), put(-d / 4, 0), put(-d / 2, -a)]);
+  };
+  return {
+    draw({ hot: wH, cold: wC, work: wW, out }) {
+      shape(QH, box(x, x + max(wH, 0.01), body, hot));
+      shape(QL, box(x, x + max(wC, 0.01), cold, -body));
+      // Work goes round a quarter turn, from the right part of the machine to the side.
+      const [inner, outer] = [bend, bend + max(wW, 0.01)];
+      const cx = x + wC + wW + bend;
+      const arc = (r, back) => Array.from({ length: 25 }, (_, i) => { const a = Math.PI * (1 + (back ? 24 - i : i) / 48); return [cx + r * Math.cos(a), -body + r * Math.sin(a)]; });
+      shape(W, [...arc(outer), [end, -body - outer], [end, -body - inner], ...arc(inner, true)]);
+      const down = out ? -1 : 1;
+      head(marks[0], [x + wH / 2, 1.1], wH, [0, down]);
+      head(marks[1], [x + wC / 2, -1.75], wC, [0, down]);
+      head(marks[2], [end - 0.35, -body - bend - wW / 2], wW, [out ? 1 : -1, 0]);
+    },
+  };
+}
 
 function build(ctx) {
   const stage = createStage(ctx);
-  const win = createWindow(stage, { x: { name: 'hot side', unit: '°C', n: 4, at: [-3.9, 1.7] }, y: { name: 'efficiency', unit: '%', times: 100, n: 5, at: [-2.4, 2.5] } });
+  const win = createWindow(stage, { x: { name: 'hot side', unit: '°C', n: 4, at: [-4.25, 1.05] }, y: { name: 'efficiency', unit: '%', times: 100, n: 5, at: [-2.4, 2.5] } });
   const line = (n, color, width, answer) => stage.add(fatLine(new Array(n * 3).fill(0), { color, width }), answer);
   const zone = new THREE.BufferGeometry();
   zone.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3));
   zone.setIndex(Array.from({ length: N - 1 }, (_, i) => [2 * i, 2 * i + 1, 2 * i + 2, 2 * i + 1, 2 * i + 3, 2 * i + 2]).flat());
   const over = stage.add(new THREE.Mesh(zone, new THREE.MeshBasicMaterial({ color: M.red, transparent: true, opacity: 0.13, side: THREE.DoubleSide, depthWrite: false })), true);
   over.frustumCulled = false;
-  const block = (color) => stage.add(new THREE.Mesh(new THREE.PlaneGeometry(COL.w, 1).translate(0, 0.5, 0), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.5 })), true);
   const dot = stage.bead(0.13);
   Object.assign(dot.material, { depthTest: false, transparent: true });
   dot.renderOrder = 7;
@@ -67,19 +107,19 @@ function build(ctx) {
     drop: line(2, M.yellow, 1.8, true),
     mark: line(2, M.red, 1.8, false),
     grip: grip(dot, 0.55),
-    bars: { in1: block(M.red), in2: block(M.teal), out1: block(M.teal), out2: block(M.blue) },
+    machine: createMachine(stage),
     tags: {
       verdict: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
       limit: stage.tag('', { cls: 'part', color: CSS.teal, rank: 6, answer: true }),
       never: stage.tag('cannot exist', { cls: 'part', color: CSS.red, rank: 3, answer: true }),
       can: stage.tag('can be built', { cls: 'part', rank: 3, answer: true }),
-      in: stage.tag('in', { cls: 'tick', rank: 4 }),
-      out: stage.tag('out', { cls: 'tick', rank: 4 }),
-      in1: stage.tag('', { cls: 'part', rank: 5, answer: true }),
-      in2: stage.tag('', { cls: 'part', rank: 5, answer: true }),
-      out1: stage.tag('', { cls: 'part', rank: 5, answer: true }),
-      out2: stage.tag('', { cls: 'part', rank: 5, answer: true }),
-      setup: stage.tag('', { cls: 'part', color: CSS.red, rank: 9, given: true }),
+      hot: stage.tag('', { cls: 'part', rank: 9, given: true }),
+      cold: stage.tag('', { cls: 'part', rank: 9, given: true }),
+      machine: stage.tag('', { cls: 'part', rank: 8, given: true }),
+      QH: stage.tag('', { cls: 'part', color: CSS.red, rank: 5, answer: true }),
+      W: stage.tag('', { cls: 'part', color: CSS.teal, rank: 5, answer: true }),
+      QL: stage.tag('', { cls: 'part', color: CSS.blue, rank: 5, answer: true }),
+      gap: stage.tag('', { cls: 'part', color: CSS.red, rank: 7, answer: true }),
       hint: stage.tag('Drag the claim', { cls: 'hint', rank: 8 }),
     },
     offered: true,
@@ -98,7 +138,7 @@ const percent = (s, v) => (engine(s) ? `${num(100 * v)}%` : num(v));
 export default defineScene({
   id: 'claims', exam: 'u4', title: 'Possible or not', hint: 'Drag the claim across the line.', gapLimit: 1e-9, scenarios,
   scene: {
-    views: { graph: { label: 'Claim and limit', flat: true, dir: [0, 0, 1], at: [0, -0.1, 0], w: 5.8, h: 4.05 } },
+    views: { graph: { label: 'Claim and machine', flat: true, dir: [0, 0, 1], at: [0.05, -0.1, 0], w: 5.6, h: 4.05 } },
     hand: {
       parts: (h) => [{ grip: h.grip, axis: 'xy' }],
       down(s, h) { h.offered = false; s.run.touched = true; },
@@ -146,7 +186,7 @@ export default defineScene({
   init: build,
   syncViews(s, c, ctx) {
     const h = ctx.handle;
-    const { stage, win, tags, bars } = h;
+    const { stage, win, tags } = h;
     if (h.kind !== s.kind) {
       const now = h.kind === '';
       h.kind = s.kind;
@@ -179,41 +219,41 @@ export default defineScene({
     const inside = (x, w) => min(win.at.x[1] - w * 0.3, max(win.at.x[0] + w * 0.62, x));
     tags.verdict.position.set(inside(D[0], wide), D[1] + (up ? 0.4 : -0.4), 0);
     stage.say(tags.limit, `limit ${percent(s, c.limit)}`);
-    tags.limit.position.set(inside(D[0], 0.9), L + (up ? -0.32 : 0.32), 0);
+    // The limit's name goes to the side where the curve turns away from it.
+    tags.limit.position.set(inside(D[0] + (up === engine(s) ? 0.8 : -0.8), 1.2), L + (up ? -0.32 : 0.32), 0);
     stage.show(tags.limit, c.verdict !== 'reversible');
-    tags.never.position.set(...(engine(s) ? [-2.2, win.at.y[1] - 0.35, 0] : [0.7, win.at.y[1] - 0.6, 0]));
-    tags.can.position.set(...(engine(s) ? [0.9, win.at.y[0] + 0.35, 0] : [-2.9, win.at.y[0] + 0.35, 0]));
+    tags.never.position.set(...(engine(s) ? [-2.9, win.at.y[1] - 0.35, 0] : [-0.1, win.at.y[1] - 0.4, 0]));
+    tags.can.position.set(...(engine(s) ? [0.05, win.at.y[0] + 0.35, 0] : [-3.05, win.at.y[0] + 0.35, 0]));
 
     // In practice the claim is hidden, and the two temperatures the problem gives stay.
     h.mark.visible = !!ctx.blind;
     updateFatLine(h.mark, [D[0], win.at.y[0], 0, D[0], win.at.y[1], 0]);
-    stage.say(tags.setup, `hot ${deg(c.TH)}, cold ${deg(c.TL)}`);
-    tags.setup.position.set(inside(D[0] < 0 ? D[0] + 1.25 : D[0] - 1.25, 1.9), win.at.y[1] - 0.4, 0);
-    stage.show(tags.setup, !!ctx.blind);
 
-    // The two columns, to one scale. They have to come out the same height.
-    const sides = engine(s) ? [[['in1', c.QH, 'heat', M.red]], [['out1', c.W, 'work', M.teal], ['out2', c.QL, 'heat', M.blue]]]
-      : [[['in2', c.W, 'work', M.teal], ['in1', c.QL, 'heat', M.blue]], [['out1', c.QH, 'heat', M.red]]];
-    const roomy = ctx.free.right - ctx.free.left > 500;
-    const full = max(...sides.map((side) => side.reduce((a, [, J]) => a + J, 0)));
-    for (const o of [...Object.values(bars), tags.in1, tags.in2, tags.out1, tags.out2]) if (o.isMesh) o.visible = false; else stage.show(o, false);
-    sides.forEach((side, i) => {
-      let y = COL.y;
-      for (const [key, J, word, color] of side) {
-        const tall = (COL.tall * J) / full;
-        const o = bars[key];
-        o.visible = true;
-        o.material.color.set(color);
-        o.position.set(COL.x[i], y, 0);
-        o.scale.y = max(1e-3, tall);
-        stage.say(tags[key], roomy ? `${word} ${num(J / KJ)}` : num(J / KJ));
-        tags[key].position.set(COL.x[i], y + max(0.17, tall / 2), 0);
-        stage.show(tags[key], true);
-        y += tall;
-      }
-    });
-    tags.in.position.set(COL.x[0], COL.y - 0.28, 0);
-    tags.out.position.set(COL.x[1], COL.y - 0.28, 0);
+    // The machine. Each stream is as wide as its energy. Out of step, the streams do not meet.
+    const heatIn = engine(s) ? c.QH : c.W + c.QL;
+    const heatOut = engine(s) ? c.W + c.QL : c.QH;
+    const per = MACHINE.wide / max(heatIn, heatOut);
+    h.machine.draw({ hot: c.QH * per, cold: c.QL * per, work: c.W * per, out: engine(s) });
+    const small = ctx.free.right - ctx.free.left < 500;
+    const kJ = (word, J) => `${small ? '' : `${word} `}${num(J / KJ)}${small ? '' : ' kJ'}`;
+    const side = MACHINE.x + MACHINE.wide + (small ? 0.95 : 0.98);
+    stage.say(tags.hot, deg(c.TH));
+    stage.say(tags.cold, deg(c.TL));
+    tags.hot.position.set(MACHINE.x + MACHINE.wide / 2, MACHINE.hot + 0.21, 0);
+    tags.cold.position.set(MACHINE.x + MACHINE.wide / 2, MACHINE.cold - 0.21, 0);
+    tags.machine.position.set(MACHINE.x + MACHINE.wide / 2, 0, 0);
+    stage.say(tags.machine, { engine: 'engine', refrigerator: 'fridge', heatpump: 'heat pump' }[s.kind]);
+    stage.say(tags.QH, kJ('heat', c.QH));
+    stage.say(tags.W, kJ('work', c.W));
+    stage.say(tags.QL, kJ('heat', c.QL));
+    tags.QH.position.set(side, 1.25, 0);
+    tags.W.position.set(side + 0.25, 0.12, 0);
+    tags.QL.position.set(side, -1.85, 0);
+    const off = c.balance / KJ;
+    stage.show(tags.gap, abs(c.balance) > 1e-6 * c.QH);
+    const lost = (off > 0) === engine(s);
+    stage.say(tags.gap, small ? `${lost ? '−' : '+'}${num(abs(off))}` : `${num(abs(off))} kJ ${lost ? 'lost' : 'extra'}`);
+    tags.gap.position.set(side + 0.1, 0.66, 0);
     tags.hint.position.set(inside(D[0], 1.4), D[1] + (up ? 0.95 : -0.95), 0);
     stage.show(tags.hint, h.offered && !ctx.blind);
     return [];

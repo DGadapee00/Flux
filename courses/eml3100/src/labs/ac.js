@@ -183,21 +183,25 @@ export default defineScene({
     updateFatLine(h.post, [...D, ...T]);
     updateFatLine(h.foot, [D[0], AT.y[0], D[2], ...D]);
     for (const o of [h.real.heat, h.real.cool, ...h.tests]) o.visible = !s.free;
-    stage.say(tags.best, `${s.free ? 'best possible COP' : 'limit'} ${num(c.copK)}`);
+    stage.say(tags.best, `limit ${num(c.copK)}`);
     const left = D[0] > 1.5 ? -1 : 1;
-    tags.best.position.set(T[0] + (s.free ? 0 : 0.9 * left), T[1] + (s.free ? 0.45 : view.front ? 0.32 : 0.3), T[2]);
+    // The limit climbs towards the ridge, so its name goes to the other side.
+    const small = ctx.free.right - ctx.free.left < 500;
+    const down = (s.mode === 'heat' ? -1 : 1) * (small ? 1.35 : 1);
+    tags.best.position.set(T[0] + (view.front ? 0.95 : 0.75) * down, T[1] + (view.front ? 0.4 : 0.55) * (small ? 1.35 : 1), T[2]);
     stage.show(tags.real, !s.free);
     if (!s.free) stage.say(tags.real, `COP ${num(c.copE)}`);
     tags.real.position.set(D[0] + 0.85 * left, D[1] - 0.36, D[2]);
     tags.heat.position.set(X(-20), Y(17), Z(view.front ? 21 : 45));
-    tags.cool.position.set(X(41), view.front ? Y(60) : Y(26), Z(18));
+    tags.cool.position.set(X(view.front ? 41 : 44), view.front ? Y(60) : Y(75), Z(view.front ? 18 : 30));
     // In practice the limit is hidden, and the two temperatures the problem gives stay on the floor.
     h.mark.visible = !!ctx.blind;
     h.mark.position.set(D[0], AT.y[0], D[2]);
     stage.say(tags.setup, `${deg(s.Tout)} out, ${deg(s.Tin)} in`);
     tags.setup.position.set(D[0], AT.y[0] + 0.4, D[2]);
     stage.show(tags.setup, !!ctx.blind);
-    tags.floor.position.set(X(view.front ? 18 : -14), AT.y[0] + 0.2, AT.z[0]);
+    stage.say(tags.floor, small ? 'heater: COP 1' : 'electric heater: COP 1');
+    tags.floor.position.set(X(18), AT.y[0] + (view.front ? 0.2 : 0), view.front ? AT.z[0] : Z(25));
     tags.hint.position.set(D[0], D[1] - (s.free ? 0.6 : 0.85), D[2]);
     stage.show(tags.hint, h.offered && !ctx.blind);
     return [];
