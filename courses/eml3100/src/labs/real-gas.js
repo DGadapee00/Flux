@@ -119,8 +119,8 @@ function build(ctx) {
     stage, box, sheet, isoLines, isoTags, mapLines, mapTags, level, trace,
     grip: grip(trace.dot, 0.55),
     drop: stage.add(fatLine([0, 0, 0, 0, 0, 0], { color: M.yellow, width: 2, opacity: 0.8 }), true),
-    ideal: stage.tag('ideal gas, Z = 1', { cls: 'part', color: CSS.gold, rank: 5, x: X(0.0025), y: Y(1) + 0.22, z: Z(0.8) }),
-    cliff: stage.tag('it condenses here', { cls: 'part', color: CSS.blue, rank: 3, x: X(0.62), y: Y(0.35), z: Z(0.88) }),
+    ideal: stage.tag('ideal gas, Z = 1', { cls: 'part', color: CSS.gold, rank: 5, x: X(0.0025), y: Y(1) + 0.45, z: Z(TR[1]) }),
+    cliff: stage.tag('it condenses here', { cls: 'part', color: CSS.blue, rank: 3, x: X(1.6), y: Y(0.3), z: Z(0.88) }),
     live: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
     points: [], u: 0,
   };
@@ -131,7 +131,7 @@ export default defineScene({
   id: 'real-gas', exam: 'u1', title: 'How ideal is it?', hint: 'Drag the yellow dot along its path.', scenarios, gapLimit: 1e-4,
   scene: {
     views: {
-      space: { label: '3D', dir: [0.5, 0.42, 0.85], at: [0, -0.3, 0], w: 6, h: 5.7 },
+      space: { label: '3D', dir: [0.5, 0.42, 0.85], at: [-0.35, -0.3, 0], w: 6.9, h: 5.7 },
       chart: { label: 'Z chart', flat: true, dir: [0, 0, 1], at: [-0.3, -0.15, 0], w: 5.6, h: 3.7 },
       map: { label: 'Error map', flat: true, dir: [0, 1, 0.001], at: [-0.35, 0, 0.3], w: 5.7, h: 4.1 },
     },
@@ -204,6 +204,7 @@ export default defineScene({
     const h = ctx.handle;
     const { stage } = h;
     const f = h.box.face(ctx);
+    if (!f.flat) h.box.names.z.position.addScaledVector(f.right, 0.95); // clear of its own axis
     const fl = GAS[s.gas];
     const list = pathOf(s);
     if (h.key !== kept.key) {

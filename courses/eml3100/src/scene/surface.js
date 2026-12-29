@@ -88,6 +88,8 @@ export function createSurface(stage, fl) {
   stage.bead(0.085, M.white, false).position.set(...summit);
   const crit = stage.tag('critical point', { cls: 'part', rank: 5 });
   crit.position.set(summit[0], summit[1] + 0.38, summit[2]);
+  // In the round view the surface rises behind the summit, so the name stands above its top edge.
+  const clear = 1.05;
   const areas = [['liquid', CSS.blue], ['liquid + vapour', 'var(--text)'], ['vapour', CSS.gold]].map(([text, color], i) => {
     const [c, w, side] = D.areas[i];
     const q = at(side ? fl.tp(C0 + c, w, side) : { T: C0 + c, p: fl.psat(C0 + c), v: w });
@@ -112,6 +114,7 @@ export function createSurface(stage, fl) {
       const f = box.face(ctx);
       for (const [o, base] of lines) o.material.opacity = base * (f.flat ? 1.5 : 1);
       for (const o of sheets) o.material.opacity = f.flat ? 0.2 : 0.42;
+      crit.position.y = summit[1] + (f.flat ? 0.38 : clear);
       stage.show(areas[0], !f.front && !f.above);
       stage.show(areas[1], !f.end);
       return f;
