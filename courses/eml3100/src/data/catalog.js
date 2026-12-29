@@ -5,7 +5,7 @@ export const EXAMS = [
   ['energy', 'Energy', '3–5', ['balance']],
   ['u1', 'Properties', '6–8', ['phase', 'real-gas']],
   ['u2', 'Closed systems', '12–14', ['piston', 'quench']],
-  ['u3', 'Control volumes', '15–17', ['nozzle', 'devices', 'heater']],
+  ['u3', 'Control volumes', '15–17', ['nozzle', 'devices', 'heater', 'fill']],
   ['u4', 'Second law', '20–22', ['carnot', 'claims', 'ac', 'stirling', 'brayton']],
   ['u5', 'Entropy', '23–25', ['equilibrium', 'ts', 'efficiency', 'wall']],
 ].map(([id, title, sessions, labs], i) => ({
@@ -36,6 +36,7 @@ export const LAB_META = {
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
   devices: { id: 'devices', exam: 'u3', title: 'Turbine, pump and valve' },
   heater: { id: 'heater', exam: 'u3', title: 'Heat exchanger' },
+  fill: { id: 'fill', exam: 'u3', title: 'Filling a tank' },
   carnot: { id: 'carnot', exam: 'u4', title: 'Carnot engine' },
   claims: { id: 'claims', exam: 'u4', title: 'Possible or not' },
   ac: { id: 'ac', exam: 'u4', title: 'Heat pump' },

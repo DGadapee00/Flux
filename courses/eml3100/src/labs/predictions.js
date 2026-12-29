@@ -333,6 +333,47 @@ export const PREDICTIONS = {
       why: 'After the valve the refrigerant is boiling, so its pressure sets its temperature: −20 °C falls to −30 °C. Reaching a colder state on the same $h$ takes more boiling, and the share rises from 35% to 40%. Less liquid is left to do the cooling.',
     },
   ],
+  fill: [
+    {
+      id: 'fl-line',
+      scenario: 'empty',
+      ask: 'Raise the pressure in the line from 500 kPa to 1000 kPa. The tank still starts empty.',
+      apply(s) { s.pl = 1000; },
+      watch: [
+        watch('Tshut', 'the temperature when the valve shuts', (c) => c.Tshut),
+        watch('mend', 'the mass of air in the tank', (c) => c.mend),
+      ],
+      mode: 'factor',
+      expect: { Tshut: 1, mend: 2 },
+      why: 'Each kilogram arrives with $h$ and keeps it as $u$, so the tank ends at 136.6 °C for any pressure. At one temperature, twice the pressure is twice the mass: 1.70 kg instead of 0.850 kg.',
+    },
+    {
+      id: 'fl-jacket',
+      scenario: 'cools',
+      ask: 'Wrap the small tank so that no heat gets out: 0 W/K instead of 2 W/K. Then wait.',
+      apply(s) { s.UA = 0; },
+      watch: [
+        watch('mend', 'the mass in the full tank', (c) => c.mend),
+        watch('pend', 'the pressure at the end', (c) => c.pend),
+      ],
+      mode: 'dir',
+      expect: { mend: 'smaller', pend: 'bigger' },
+      why: 'The air stays hotter, so it takes up more room and the valve shuts sooner: it holds 442 g instead of 452 g. But nothing cools afterwards, so the gauge stays at 1000 kPa. In the bare tank it falls to 767 kPa.',
+    },
+    {
+      id: 'fl-vent',
+      scenario: 'vent',
+      ask: 'Let the air down only to 300 kPa instead of 150 kPa before you shut the valve.',
+      apply(s) { s.to = 300; },
+      watch: [
+        watch('Tshut', 'the temperature when the valve shuts', (c) => c.Tshut),
+        watch('mend', 'the mass that stays', (c) => c.mend),
+      ],
+      mode: 'dir',
+      expect: { Tshut: 'bigger', mend: 'bigger' },
+      why: 'What stays has expanded less, so it has done less work on the air it pushed out. It cools to −32.7 °C instead of −76.0 °C, and 869 g stays instead of 530 g.',
+    },
+  ],
   heater: [
     {
       id: 'hw-flow',

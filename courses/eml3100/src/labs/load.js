@@ -12,6 +12,7 @@ const loaders = {
   nozzle: () => import('./nozzle.js'),
   devices: () => import('./devices.js'),
   heater: () => import('./heater.js'),
+  fill: () => import('./fill.js'),
   carnot: () => import('./carnot.js'),
   claims: () => import('./claims.js'),
   ac: () => import('./ac.js'),
