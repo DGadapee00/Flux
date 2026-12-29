@@ -26,7 +26,7 @@ export const BLOCK_EXAMS = [
 ];
 
 export const LAB_META = {
-  stirling: { id: 'stirling', exam: 'u4', title: 'Stirling engine', app: true },
+  stirling: { id: 'stirling', exam: 'u4', title: 'Stirling engine' },
   phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
   manometer: { id: 'manometer', exam: 'intro', title: 'Manometer' },
   'real-gas': { id: 'real-gas', exam: 'u1', title: 'How ideal is it?' },
