@@ -8,8 +8,8 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 7 · Chapter 7 · Further reading · Yan Ch 6</p>
   <h1>Entropy</h1>
-  <p class="lede">Unit 6 set a limit on engines. It did not say where a real machine loses the work. Entropy does. It is a property, like enthalpy, so a table can list it. Whenever heat falls through a difference in temperature, or friction acts, entropy is made. The amount measures the work that was lost. Part I computes entropy: for bodies that come to one temperature, for steam, and for air. Part II uses it to find the best that a turbine, a pump, a compressor or a nozzle could do, and compares real ones with that. Part III follows the entropy made in valves, mixers and walls.</p>
-  <p><strong>Sessions 23–25</strong> · Entropy homework. FE practice is session 26, Review III is 27, and Exam III is 28. Section 5 ends with a question to time yourself on.</p>
+  <p class="lede">Unit 6 set a limit on engines. It did not say where a real machine loses the work. Entropy does. It is a property, like enthalpy, so a table can list it. Whenever heat falls through a difference in temperature, or friction acts, entropy is made. The amount measures the work that was lost. Part I computes entropy: for bodies that come to one temperature, for steam, and for air. Part II uses it to find the best that a turbine, a pump, a compressor or a nozzle could do, and compares real ones with that. Part III writes the balance that covers every case, and follows the entropy made in valves, mixers and walls.</p>
+  <p><strong>Sessions 23–25</strong> · Entropy homework. FE practice is session 26, Review III is 27, and Exam III is 28. <b>Practice → FE-style</b> draws ten timed questions from all seven units.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -27,10 +27,11 @@
     <a href="#s5"><span>05</span>Turbines</a>
     <a href="#s6"><span>06</span>Compressors and nozzles</a>
     <h3>Part III · Where entropy is made</h3>
-    <a href="#s7"><span>07</span>Valves, mixers and exchangers</a>
-    <a href="#s8"><span>08</span>Heat through a wall</a>
+    <a href="#s10"><span>07</span>The entropy balance</a>
+    <a href="#s7"><span>08</span>Valves, mixers and exchangers</a>
+    <a href="#s8"><span>09</span>Heat through a wall</a>
     <h3>Reference</h3>
-    <a href="#s9"><span>09</span>Formula sheet</a>
+    <a href="#s9"><span>10</span>Formula sheet</a>
   </nav>
 </header>
 <main>
@@ -55,6 +56,13 @@ dS = \frac{\delta Q}{T_2} - \frac{\delta Q}{T_1}.
 \Delta S = mc\int_{T_1}^{T_2}\frac{dT}{T} = mc\ln\frac{T_2}{T_1}.
 \]
 <p>This holds for any solid or liquid. Pressure does not appear, because the volume hardly changes. The temperatures are absolute. OpenStax UP2 §4.6 defines the change for a reversible path, and the formula follows from it.</p>
+</div>
+<div class="box key"><span class="tag">Key · The increase of entropy</span>
+<p>Draw one boundary around everything that takes part, so that no heat crosses it. Add up all the changes inside:</p>
+\[
+S_{\text{gen}} = \sum\Delta S \ge 0.
+\]
+<p>Above zero, the change can happen and cannot be undone. At zero it is reversible, which is a limit that nothing real reaches. Below zero it cannot happen. This is the second law again, in a form that works for any change. OpenStax UP2 §4.6 says the same: the entropy of everything together never decreases.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · Method · Water warmed for a tank</span>
 <p>One kilogram of water at 100 kPa is warmed from 20 °C to 80 °C. Take \(c = 4.18\) kJ/(kg·K). Find the heat and the entropy change.</p>
@@ -382,13 +390,84 @@ s_{\text{gen}} = s_2 - s_1.
 <div class="part">
   <div class="eyebrow">Part III</div>
   <h2>Where entropy is made</h2>
-  <p>Turbines and compressors have an efficiency. A valve, a mixing tap or a wall has none, and it can waste more than they do. Part III counts the entropy that such things make, and turns it into lost work.</p>
+  <p>Turbines and compressors have an efficiency. A valve, a mixing tap or a wall has none, and it can waste more than they do. Part III starts with one balance that covers them all. Then it counts the entropy that such things make, and turns it into lost work.</p>
 </div>
 
+<section class="topic" id="s10">
+<h2><span class="n">07</span>The entropy balance</h2>
+<p class="lead-in">Units 2 and 5 wrote balances for energy and mass. Entropy has one too, with a term that they lack: some of it is made on the way.</p>
+<p>Take any system. Its entropy can change because entropy came in, because entropy went out, or because some was made inside:</p>
+\[
+\Delta S = S_{\text{in}} - S_{\text{out}} + S_{\text{gen}}, \qquad S_{\text{gen}} \ge 0.
+\]
+<p>Entropy crosses a boundary in two ways. Heat \(Q\) carries \(Q/T_b\), where \(T_b\) is the temperature at the place it crosses. Mass carries its own, \(ms\). Work carries none. So a <b>closed system</b> has</p>
+\[
+S_2 - S_1 = \sum\frac{Q}{T_b} + S_{\text{gen}},
+\]
+<p>and a <b>control volume</b> has</p>
+\[
+\frac{dS}{dt} = \sum\frac{\dot Q}{T_b} + \sum_{\text{in}}\dot m s - \sum_{\text{out}}\dot m s + \dot S_{\text{gen}}.
+\]
+<p>\(Q\) counts as positive when it goes in. In steady flow the left side is zero.</p>
+<div class="box why"><span class="tag">Why Unit 6’s limits are inside it</span>
+<p>An engine that has finished a cycle is back where it began, so \(\Delta S = 0\). It took in \(Q_H\) at \(T_H\) and gave out \(Q_L\) at \(T_L\). The balance leaves</p>
+\[
+\frac{Q_H}{T_H} - \frac{Q_L}{T_L} = -S_{\text{gen}} \le 0.
+\]
+<p>That is the Clausius sum of Unit 6. With \(S_{\text{gen}} = 0\) it gives \(Q_L/Q_H = T_L/T_H\), which is Carnot’s efficiency. A sum below zero is entropy that the engine made.</p>
+<p>Work is missing from the balance for a reason. Section 4’s ideal compressor takes in work and no heat, and its entropy does not change. Work can raise entropy only by being wasted, in friction or stirring, and then it shows in \(S_{\text{gen}}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A stirred tank that loses heat</span>
+<p>A closed, rigid tank holds 5 kg of water at 25 °C. A stirrer puts in 500 kJ of work. Meanwhile 100 kJ of heat leaves for the room, which is at 25 °C. The numbers are chosen. How much entropy is made?</p>
+<ol>
+<li><b>Balance the energy.</b> \(5 \times 4.18 \times \Delta T = 500 - 100\), so \(\Delta T = 19.1\) K and the water ends at 44.1 °C.</li>
+<li><b>Find the change inside.</b> \(\Delta S = 20.9\ln(317.29/298.15) = 1.300\) kJ/K.</li>
+<li><b>Count what crossed.</b> Put the boundary where the air is at 25 °C. The heat leaves there: \(Q/T_b = -100/298.15 = -0.335\) kJ/K.</li>
+<li><b>Solve the balance.</b> \(S_{\text{gen}} = 1.300 + 0.335 = 1.636\) kJ/K.</li>
+</ol>
+<p>The heat that left took entropy with it, so more was made than the water shows. The 500 kJ of work is not in the entropy balance at all.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A turbine that loses heat</span>
+<p>Steam enters a turbine at 3 MPa and 400 °C, at 10 kg/s, and leaves at 0.5 MPa and 200 °C. The casing is poorly insulated: 300 kW escapes from its surface, which is at 120 °C. Find the power and the entropy made.</p>
+<ol>
+<li><b>Balance the energy.</b> \(\dot W = 10 \times (3231.6 - 2855.9) - 300 = 3457\) kW.</li>
+<li><b>Follow the steam.</b> \(10 \times (7.0611 - 6.9233) = 1.378\) kW/K more goes out than came in.</li>
+<li><b>Follow the heat.</b> \(300/393.15 = 0.763\) kW/K goes out through the casing.</li>
+<li><b>Add.</b> \(\dot S_{\text{gen}} = 1.378 + 0.763 = 2.141\) kW/K.</li>
+</ol>
+<p>The steam alone would suggest 1.378. Without heat, what leaves with the steam is all that was made. Here a third of it left by another way.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Hot and cold air from one tube</span>
+<p>A maker sells a tube with no moving parts. Air goes in at 20 °C and 300 kPa. Half comes out at 60 °C and half at −20 °C, both at 100 kPa. No heat or work crosses the wall. Is that possible?</p>
+<ol>
+<li><b>Check the energy.</b> One half gains 40 degrees and the other loses 40. The first law is content.</li>
+<li><b>The hot half.</b> \(0.5 \times [1.005\ln(333.15/293.15) + 0.287\ln 3]\) = \(0.222\) kJ/K for each kilogram that enters.</li>
+<li><b>The cold half.</b> \(0.5 \times [1.005\ln(253.15/293.15) + 0.287\ln 3] = 0.084\) kJ/K.</li>
+<li><b>Add.</b> \(s_{\text{gen}} = 0.306\) kJ/(kg·K). It is above zero, so the law allows it.</li>
+</ol>
+<p>It exists, and is called a <a href="https://en.wikipedia.org/wiki/Vortex_tube" target="_blank" rel="noopener">vortex tube</a>. The pressure pays for it. If the air came out at the pressure it went in with, the sum would be \(-0.009\), and no maker could build it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The tank that filled itself</span>
+<p>Unit 5 let air at 500 kPa and 20 °C into an insulated, empty tank of 200 L. It ended with 0.850 kg at 409.8 K. No heat crossed, and there was no friction in the sum. Was any entropy made?</p>
+<ol>
+<li><b>Choose the balance.</b> The flow is not steady. Nothing was inside at the start, so \(m s_2 = m s_{\text{line}} + S_{\text{gen}}\).</li>
+<li><b>Compare the states.</b> The pressure in the tank ends equal to the line’s, so only the temperature counts.</li>
+<li><b>Compute.</b> \(S_{\text{gen}} = 0.850 \times 1.005\ln(409.8/293.15) = 0.286\) kJ/K.</li>
+</ol>
+<p>The air rushed into empty space and its motion died out inside. That waste was never named in Unit 5’s energy balance. The entropy balance finds it from the two end states.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>\(T_b\) belongs to the boundary, in kelvin. It is not the temperature of the steam inside, and not the room’s unless the boundary stands in the room. And \(\Delta S\) is not \(S_{\text{gen}}\). They are equal only when nothing carries entropy across.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The balance says how much entropy was made, and not where. A smaller boundary around one part answers that. The specific heats are constant here, and the kinetic energy of the streams is left out.</p>
+</div>
+</section>
+
 <section class="topic" id="s7">
-<h2><span class="n">07</span>Valves, mixers and exchangers</h2>
-<p class="lead-in">Many devices have no work to lose, so no efficiency was ever defined for them. They still waste something. An entropy balance finds how much.</p>
-<p>Entropy flows with the stream, and heat carries it across the walls. What comes out and did not go in was made inside. For a steady device:</p>
+<h2><span class="n">08</span>Valves, mixers and exchangers</h2>
+<p class="lead-in">Many devices have no work to lose, so no efficiency was ever defined for them. They still waste something. The entropy balance finds how much.</p>
+<p>Entropy flows with the stream, and heat carries it across the walls. What comes out and did not go in was made inside. In steady flow the balance of section 7 leaves:</p>
 \[
 \dot S_{\text{gen}} = \sum_{\text{out}}\dot m s - \sum_{\text{in}}\dot m s - \sum\frac{\dot Q}{T_b}.
 \]
@@ -437,7 +516,7 @@ s_{\text{gen}} = s_2 - s_1.
 </section>
 
 <section class="topic" id="s8">
-<h2><span class="n">08</span>Heat through a wall</h2>
+<h2><span class="n">09</span>Heat through a wall</h2>
 <p class="lead-in">The simplest case has no flow and no machine. Heat goes through a wall, and entropy is made in every slice of it.</p>
 <p>In a steady state the wall itself does not change. The same heat goes in and comes out. But it enters at a high temperature and leaves at a low one, so it carries out more entropy than it brought in.</p>
 <div class="box why"><span class="tag">Why a small difference makes so little</span>
@@ -490,7 +569,7 @@ s_{\text{gen}} = s_2 - s_1.
 </section>
 
 <section class="topic" id="s9">
-<h2><span class="n">09</span>Formula sheet</h2>
+<h2><span class="n">10</span>Formula sheet</h2>
 <ul>
 <li>A solid or a liquid: \(\Delta S = mc\ln(T_2/T_1)\). Surroundings at one temperature: \(\Delta S = Q/T\). Melting or boiling: \(\Delta s = h_{\text{latent}}/T\).</li>
 <li>Steam: read \(s\) in the tables. Inside the dome, \(s = s_f + x(s_g - s_f)\).</li>
@@ -499,6 +578,8 @@ s_{\text{gen}} = s_2 - s_1.
 <li>Ideal gas at constant entropy: \(T_2/T_1 = (p_2/p_1)^{(k-1)/k} = (v_1/v_2)^{k-1}\). With the air table, \(p_{r2}/p_{r1} = p_2/p_1\).</li>
 <li>Ideal pump: \(w_s = v(p_2 - p_1)\).</li>
 <li>Turbine: \(\eta = (h_1 - h_2)/(h_1 - h_{2s})\). Compressor or pump: \(\eta = (h_{2s} - h_1)/(h_2 - h_1)\). Nozzle: \(V_2^2/2 = \eta(h_1 - h_{2s})\).</li>
+<li>All the bodies together, with no heat across the boundary: \(S_{\text{gen}} = \sum\Delta S \ge 0\).</li>
+<li>Closed system: \(S_2 - S_1 = \sum Q/T_b + S_{\text{gen}}\), with \(Q\) positive when it goes in.</li>
 <li>Steady device: \(\dot S_{\text{gen}} = \sum\dot m s_{\text{out}} - \sum\dot m s_{\text{in}} - \sum\dot Q/T_b\). It is never negative.</li>
 <li>Lost work: \(\dot W_{\text{lost}} = T_0\dot S_{\text{gen}}\), with \(T_0\) the surroundings.</li>
 <li>Wall: \(\dot Q = A(T_H - T_L)/R\) and \(\dot S_{\text{gen}} = \dot Q(1/T_L - 1/T_H)\).</li>
@@ -506,6 +587,6 @@ s_{\text{gen}} = s_2 - s_1.
 <p>The steam tables are at the end of Unit 3’s notes, and the air table at the end of Unit 6’s. Thermodynamics II puts these machines together into whole power cycles.</p>
 </section>
 </main>
-<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 6, and OpenStax UP2 §3.5, OpenStax UP2 §3.6, OpenStax UP2 §4.6 and OpenStax UP2 §4.7. Water’s properties are IAPWS-IF97, and air’s come from NASA’s polynomials. The R-values are the US Department of Energy’s summary of the 2021 IECC. Diesel fuel’s autoignition temperature, the compression ratios of diesel engines, the range of turbine efficiencies and Europe’s use of compressed air are as Wikipedia listed them in December 2026, on the pages linked above. Other sizes, flows, temperatures and efficiencies are chosen for the examples.</footer>
+<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 6, and OpenStax UP2 §3.5, OpenStax UP2 §3.6, OpenStax UP2 §4.6 and OpenStax UP2 §4.7. Water’s properties are IAPWS-IF97, and air’s come from NASA’s polynomials. The R-values are the US Department of Energy’s summary of the 2021 IECC. Diesel fuel’s autoignition temperature, the compression ratios of diesel engines, the range of turbine efficiencies and Europe’s use of compressed air, and the vortex tube, are as Wikipedia listed them in December 2026, on the pages linked above. Other sizes, flows, temperatures and efficiencies are chosen for the examples.</footer>
 </body>
 </html>

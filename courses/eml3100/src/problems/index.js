@@ -17,11 +17,12 @@ import english from './bank/english.js';
 import instruments from './bank/instruments.js';
 import stirling from './bank/stirling.js';
 import unsteady from './bank/unsteady.js';
+import entropyBalance from './bank/entropy-balance.js';
 
 /** A problem belongs to its lab's unit. These two balance energy, on the Unit 3 lab's picture. */
 const OWN_UNIT = { 'u2.4.tank-heat': 'u2', 'u2.4.can-heat': 'u2' };
 
-export const PROBLEMS = [...intro, ...energy, ...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments, ...stirling, ...unsteady].map(problem => {
+export const PROBLEMS = [...intro, ...energy, ...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments, ...stirling, ...unsteady, ...entropyBalance].map(problem => {
   const exam = OWN_UNIT[problem.id] ?? LAB_META[problem.lab]?.exam ?? problem.exam;
   // The gas turbine's chapter belongs to Thermodynamics II. It stays for practice, and out of the exams.
   return { ...problem, ...(problem.topics[0] === 'brayton' ? { beyond: true } : {}), exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
