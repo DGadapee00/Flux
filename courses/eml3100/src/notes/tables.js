@@ -10,6 +10,7 @@ import {
   SAT_F_GRID, SAT_PSIA_GRID, SAT_P_GRID, SAT_T_GRID, SUPERHEAT_F_GRID, SUPERHEAT_PSIA_GRID, compressedTable, superheatTable, toC, toF,
 } from '@flux/subjects/thermo';
 import { R134A, WATER } from '@flux/subjects/thermo/fluids.js';
+import { gas, R_UNIVERSAL } from '@flux/subjects/thermo/idealgas.js';
 import { AIR_ROWS } from '../data/air-table.js';
 
 const C0 = 273.15;
@@ -64,6 +65,15 @@ const blockF = ({ p, Tsat, sat, rows }) => fold(
   table(['T, °F', 'v', 'u', 'h', 's'], [[`${fix(1)(toF(Tsat))} sat.`, ...oneF(sat)], ...rows.filter((r) => !r.skip).map((r) => [degF(r.T), ...oneF(r)])]),
 );
 
+/** Gases at 300 K. Helium has one atom, so its c_p is 5R/2. The rest are the property library's. */
+const GASES = [
+  ...[['Air', 'air'], ['Nitrogen', 'glenn:N2'], ['Oxygen', 'glenn:O2'], ['Carbon dioxide', 'CO2'], ['Methane', 'glenn:CH4'], ['Hydrogen', 'H2'], ['Argon', 'AR']].map(([name, id]) => {
+    const g = gas(id);
+    return { name, M: g.W * 1e3, R: g.R, cp: g.cp(300) };
+  }),
+  ...[4.0026].map((M) => ({ name: 'Helium', M, R: (R_UNIVERSAL * 1e3) / M, cp: (2.5 * R_UNIVERSAL * 1e3) / M })),
+];
+
 export const TABLES = {
   'water-sat-t': () => byT(WATER, [...SAT_T_GRID, 360 + C0, 370 + C0, 373 + C0]),
   'water-sat-p': () => byP(WATER, SAT_P_GRID),
@@ -74,7 +84,8 @@ export const TABLES = {
   'water-vapour-psia': () => superheatTable(SUPERHEAT_PSIA_GRID, SUPERHEAT_F_GRID).map(blockF).join(''),
   'r134a-sat-t': () => byT(R134A, steps(-40, 100, 4).map((t) => t + C0)),
   'r134a-vapour': () => R_PRESSURES.map((p) => block(rGas(p))).join(''),
-  'air': () => table(['T, K', 'T, °C', 'h, kJ/kg', 'p<sub>r</sub>'], AIR_ROWS.map(({ T, h, pr }) => [String(T), fix(1)(T - C0), fix(1)(h), sig(4)(pr)])),
+  'gases': () => table(['Gas', 'M, kg/kmol', 'R', 'c<sub>p</sub>', 'c<sub>v</sub>', 'k'], GASES.map(({ name, M, R, cp }) => [name, sig(4)(M), sig(4)(R * KJ), sig(4)(cp * KJ), sig(4)((cp - R) * KJ), sig(4)(cp / (cp - R))])),
+  'air': () => table(['T, K', 'T, °C', 'h', 'u', 'p<sub>r</sub>'], AIR_ROWS.map(({ T, h, u, pr }) => [String(T), fix(1)(T - C0), fix(1)(h), fix(1)(u), sig(4)(pr)])),
 };
 
 /** Put each table where the notes ask for it: `<div data-table="water-sat-t"></div>`. */

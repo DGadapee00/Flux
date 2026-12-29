@@ -1,8 +1,8 @@
 /**
- * Air as an ideal gas whose specific heat grows with temperature: the table in Unit 6's notes, and
+ * Air as an ideal gas whose specific heat grows with temperature: the table in the notes of Units 4 and 6, and
  * the readings a student takes from it. Every cell comes from the property library.
  *
- * h is zero at 0 °C. p_r is the relative pressure: between two states of equal entropy, p_r changes
+ * h is zero at 0 °C, and u = h − RT, so a line's h and a tank's u can be compared. p_r is the relative pressure: between two states of equal entropy, p_r changes
  * in the same ratio as the pressure. It is 1 at 0 °C.
  */
 import { gas } from '@flux/subjects/thermo';
@@ -14,6 +14,7 @@ const steps = (a, b, d) => Array.from({ length: Math.round((b - a) / d) + 1 }, (
 export const AIR_ROWS = [...steps(260, 800, 20), ...steps(850, 1900, 50)].map((T) => ({
   T,
   h: Number(((AIR.h(T) - AIR.h(T0)) / 1e3).toFixed(1)), // kJ/kg, as printed
+  u: Number(((AIR.h(T) - AIR.h(T0) - AIR.R * T) / 1e3).toFixed(1)),
   pr: Number(Math.exp((AIR.s0(T) - AIR.s0(T0)) / AIR.R).toPrecision(4)),
 }));
 

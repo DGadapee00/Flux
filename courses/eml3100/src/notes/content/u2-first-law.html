@@ -29,6 +29,7 @@
     <a href="#s5"><span>06</span>The first law with steam</a>
     <h3>Reference</h3>
     <a href="#s6"><span>07</span>Formula sheet</a>
+    <a href="#s8"><span>08</span>Gas tables</a>
   </nav>
 </header>
 <main>
@@ -237,6 +238,16 @@ c_p = \frac{dh}{dT} = \frac{du}{dT} + R = c_v + R
 </ol>
 <p>The second case costs 38% more heat for the same warm air, because part of it leaves as work. Practice accepts both the table value and the value from \(c_v\) at the average temperature.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · Method · Reading the air table</span>
+<p>Under a fixed load, 1.5 kg of air is heated from 320 K to 900 K. Use the air table in section 8 to find the stored energy, the heat and the work.</p>
+<ol>
+<li><b>Read both rows.</b> At 320 K, \(u = -44.8\) and \(h = 47.1\) kJ/kg. At 900 K, \(u = 401.5\) and \(h = 659.9\) kJ/kg.</li>
+<li><b>Take the stored energy from \(u\).</b> \(\Delta U = 1.5 \times (401.5 + 44.8) = 669.5\) kJ.</li>
+<li><b>Take the heat from \(h\).</b> The pressure is constant, so \(Q = 1.5 \times (659.9 - 47.1) = 919.2\) kJ.</li>
+<li><b>Find the work as the difference.</b> \(W_b = 919.2 - 669.5 = 249.7\) kJ. The gas law agrees: \(mR\,\Delta T = 1.5 \times 0.2871 \times 580 = 249.8\) kJ.</li>
+</ol>
+<p>A negative \(u\) is only a matter of where the table puts its zero. Subtract, and the zero drops out. With \(c_v = 0.7178\) all the way, \(\Delta U\) would come out as 624.5 kJ, 6.7% low.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · Situation · A tire after an hour of driving</span>
 <p>A tire holds 30 L of air at 230 kPa on the gauge, at 15 °C. After an hour on the road the air is at 45 °C. What does the gauge read, and how much energy did the air take in? The size and the temperatures are chosen. The tire hardly stretches.</p>
 <ol>
@@ -251,7 +262,7 @@ c_p = \frac{dh}{dT} = \frac{du}{dT} + R = c_v + R
 <p>\(\Delta U = mc_v\,\Delta T\) does not need constant volume. For an ideal gas it holds on every path. Constant volume matters only when you go on to say \(Q = \Delta U\).</p>
 </div>
 <div class="box key"><span class="tag">The rule</span>
-<p>Ideal gas: \(\Delta u = \int c_v\,dT\) and \(\Delta h = \int c_p\,dT\), from tables. Over a modest range, \(c_v\) at the average temperature is close.</p>
+<p>Ideal gas: \(\Delta u = \int c_v\,dT\) and \(\Delta h = \int c_p\,dT\), on every path. There are three ways to get them, from best to roughest: subtract two rows of a table, use the specific heat at the average temperature, or use its value at 300 K.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>\(u = u(T)\) is exact only for an ideal gas. Steam near its dome is not one: its \(u\) depends on pressure too, so it comes from the tables. The air data here runs from 200 K to 3500 K. Hotter than that, air starts to come apart, and the mixture is no longer the same gas.</p>
@@ -425,6 +436,16 @@ Q = m\,\Delta u\quad (V\ \text{constant})
 \eta = \eta_1\eta_2
 \]
 <p>Signs: heat added to the system and work done by the system are positive. kPa·m³ = kJ. Air at 300 K: \(c_p = 1.005\), \(c_v = 0.7178\) kJ/(kg·K). Water near room temperature: \(c = 4.18\) kJ/(kg·K).</p>
+</section>
+
+<section class="topic" id="s8">
+<h2><span class="n">08</span>Gas tables</h2>
+<h3>Gases at 300 K</h3>
+<p>\(R\), \(c_p\) and \(c_v\) are in kJ/(kg·K), and \(k = c_p/c_v\). For argon and helium they hold at any temperature. For the others they grow as the gas warms.</p>
+<div data-table="gases"></div>
+<h3>Air</h3>
+<p>\(h\) and \(u\) are in kJ/kg. \(h\) is zero at 0 °C, and \(u = h - RT\). Another table may put its zero elsewhere, often at 0 K. Its numbers then differ from these by a constant, and the differences between two rows agree. Take both rows from one table. Unit 6 uses the last column, \(p_r\).</p>
+<div data-table="air"></div>
 </section>
 </main>
 <footer>Written for Flux from Yan, Introduction to Engineering Thermodynamics, Yan Ch 4, and from OpenStax UP2 §1.4, OpenStax UP2 §3.3 and OpenStax UP2 §3.6. Water, steam, air and R-134a properties come from the course's property library. Sizes, powers and leaks in the situations are chosen, and each one says so or is given in the question.</footer>

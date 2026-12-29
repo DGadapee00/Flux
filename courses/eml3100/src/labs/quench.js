@@ -1,7 +1,8 @@
 /**
- * Shows two bodies coming to one temperature. Each body is a column: its width is its heat capacity mc and
- * its height is its temperature. So an area is an amount of heat, and the area the hot part loses is the
- * area the water gains, whatever the shapes. The same two temperatures run beside it against time.
+ * Shows a hot part going into a tank of water, and the two coming to one temperature. Beside the tank, each
+ * body is a column: its width is its heat capacity mc and its height is its temperature. So an area is an
+ * amount of heat, and the area the part loses is the area the water gains, whatever the shapes. Under the
+ * columns, the same two temperatures run against time.
  *
  * Specific heats of metals are OpenStax UP2 §1.4's, at 25 °C, held constant. Water is IAPWS-IF97 at one
  * atmosphere. The contact, G in W/K, is chosen: it sets how long it takes and not where it ends. If the
@@ -16,6 +17,7 @@ import { clock, holdStart } from '@flux/shells/scene/clock.js';
 import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total } from '../scene/lab.js';
+import { createQuenchTank } from '../scene/quench-tank.js';
 import { num } from '../scene/units.js';
 
 const { abs, ceil, max, min, round } = Math;
@@ -34,12 +36,13 @@ const params = (s) => ({ C1: s.m1 * s.c1, T1: s.T1, C2: s.m2 * cWater(s), T2: s.
 const settle = (s) => { const p = params(s); return (6 * p.C1 * p.C2) / (p.G * (p.C1 + p.C2)); };
 const time = clock({ end: settle, watch: 8 });
 const N = 200;
+const FLOOR = [-3.45, -3.3];
 
 function build(ctx) {
   const stage = createStage(ctx);
-  const temp = (name, unit, at) => createWindow(stage, { x: { name, unit, n: 4, at }, y: { name: 'T', unit: '°C', n: 5, at: [-2.6, 3] } });
-  const bars = temp('mc', 'kJ/K', [-4.6, -0.5]);
-  const graph = createWindow(stage, { x: { name: 'time', unit: 's', n: 4, at: [0.7, 4.6] }, y: { name: '', bare: true, n: 5, at: [-2.6, 3] } });
+  const temp = (name, unit, at) => createWindow(stage, { x: { name, unit, n: 5, at: [-0.95, 4.8] }, y: { name: 'T', unit: '°C', n: 4, at } });
+  const bars = temp('mc', 'kJ/K', [0.95, 3.75]);
+  const graph = temp('time', 's', [-3.35, -0.55]);
   const block = (opacity, answer = false) => {
     const m = stage.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0), new THREE.MeshBasicMaterial({ transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })), answer);
     return m;
@@ -48,10 +51,10 @@ function build(ctx) {
   const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })));
   const [hot, cold] = [createTrace(stage, N, M.red), createTrace(stage, N, M.blue)];
   return {
-    stage, bars, graph, hot, cold, knob,
+    tank: createQuenchTank(stage, FLOOR), stage, bars, graph, hot, cold, knob,
     body: [block(0.62), block(0.62)], gave: block(0.34, true), got: block(0.45, true),
     start: [line(M.white, 1.4, 0.6, false), line(M.white, 1.4, 0.6, false)],
-    end: line(M.yellow, 2.2, 0.9), link: [line(M.red, 1.4, 0.5), line(M.blue, 1.4, 0.5)],
+    end: line(M.yellow, 2.2, 0.9), endLow: line(M.yellow, 1.4, 0.6),
     grips: { knob: grip(knob, 0.55), hot: grip(hot.dot, 0.5), cold: grip(cold.dot, 0.5) },
     tags: {
       hot: stage.tag('', { cls: 'part', color: CSS.red, rank: 7, given: true }),
@@ -74,7 +77,7 @@ const deg = (T) => `${T.toFixed(1)} °C`;
 export default defineScene({
   id: 'quench', exam: 'u2', title: 'Quench', hint: 'Drag the top of the hot column.', gapLimit: 1e-6, scenarios,
   scene: {
-    views: { graph: { label: 'Heat and time', flat: true, dir: [0, 0, 1], at: [-0.1, 0.1, 0], w: 5.6, h: 3.7 } },
+    views: { graph: { label: 'Tank and graphs', flat: true, dir: [0, 0, 1], at: [-0.15, 0, 0], w: 5.5, h: 4.4 } },
     hand: {
       parts: (h) => [{ grip: h.grips.knob, axis: 'y', part: 'T1' }, { grip: h.grips.hot, axis: 'x', part: 't' }, { grip: h.grips.cold, axis: 'x', part: 't' }],
       down(s, h, _p, part = _p) {
@@ -104,7 +107,7 @@ export default defineScene({
     ['G', 'Contact with the water (W/K)', (s) => (s.part === 'steel' ? [20, 400, 5] : [2, 60, 1])],
   ],
   hidden: (s, key) => key === 'c1' && s.part === 'steel',
-  note: 'Drag the top of the hot column. Drag a dot on the right through time.',
+  note: 'Drag the top of the hot column. Drag a dot on the lower graph through time.',
   ...time,
   applyScenario(name, s) {
     const { id: scenarioId, name: _n, short: _s, ...values } = scenarios.find((x) => x.id === name) || scenarios[0];
@@ -163,43 +166,48 @@ export default defineScene({
     updateFatLine(h.start[0], [X(0), Y(0), 0.01, X(0), Y(s.T1), 0.01, X(wall), Y(s.T1), 0.01, X(wall), Y(0), 0.01, X(wall), Y(0), 0.01]);
     updateFatLine(h.start[1], [X(wall), Y(0), 0.01, X(wall), Y(s.T2), 0.01, X(all), Y(s.T2), 0.01, X(all), Y(0), 0.01, X(all), Y(0), 0.01]);
     const flat = (o, x0, x1, y) => updateFatLine(o, [x0, y, 0.02, x1, y, 0.02, x1, y, 0.02, x1, y, 0.02, x1, y, 0.02]);
-    flat(h.end, X(0), graph.at.x[1], Y(c.Tf));
-    const xt = graph.X(now.t);
-    flat(h.link[0], X(wall), xt, Y(now.T1));
-    flat(h.link[1], X(all), xt, Y(now.T2));
+    const Yt = graph.Y;
+    flat(h.end, bars.at.x[0], bars.at.x[1], Y(c.Tf));
+    flat(h.endLow, graph.at.x[0], graph.at.x[1], Yt(c.Tf));
     h.knob.position.set(X(wall / 2), Y(s.T1), 0.05);
     const times = Array.from({ length: N }, (_, i) => (long * i) / (N - 1));
     const run = times.map((t) => quench(p, t));
     const u = (now.t / long) * (N - 1);
-    h.hot.draw(run.map((r, i) => [graph.X(times[i]), Y(r.T1), 0.03]), u);
-    h.cold.draw(run.map((r, i) => [graph.X(times[i]), Y(r.T2), 0.03]), u);
+    const xt = graph.X(now.t);
+    h.hot.draw(run.map((r, i) => [graph.X(times[i]), Yt(r.T1), 0.03]), u);
+    h.cold.draw(run.map((r, i) => [graph.X(times[i]), Yt(r.T2), 0.03]), u);
 
-    const name = s.part === 'steel' ? 'steel' : 'block';
-    stage.say(tags.hot, `${name}, ${s.T1} °C`);
-    tags.hot.position.set(X(wall) + 1.1, Y(s.T1) - 0.12, 0);
+    // The part goes in over the first few hundredths of the run, and heat starts to cross when it is under.
+    const steel = s.part === 'steel';
+    const small = innerWidth <= 720;
+    const spot = h.tank.draw({
+      kind: s.part, m1: s.m1, m2: s.m2, boiled: now.boiled || 0, T1: now.T1, f: (now.T2 - s.T2) / (steel ? 80 : 60), sunk: THREE.MathUtils.smoothstep(now.t / long, 0, 0.035),
+      boil: now.boiled > 1e-6 ? max(0, (now.T1 - 101) / (s.T1 - 100)) ** 0.5 : 0, run: (now.t / long) * 10,
+    });
+    stage.say(tags.hot, `${small ? '' : steel ? 'steel part, ' : 'block, '}${s.m1} kg at ${s.T1} °C`);
+    tags.hot.position.set(FLOOR[0], spot.top + 0.32, 0);
+    stage.say(tags.cold, `${small ? '' : 'water, '}${s.m2} kg at ${s.T2} °C`);
+    tags.cold.position.set(FLOOR[0], spot.bottom - 0.32, 0);
+
     stage.say(tags.gave, `gives ${heat(now.Q)}`);
-    tags.gave.position.set(X(wall) + 0.85, Y(s.T1) - 0.62, 0);
-    stage.say(tags.cold, `water from ${s.T2} °C`);
-    stage.say(tags.got, `takes ${heat(now.Q)}`);
+    tags.gave.position.set(X(wall) + 0.85, Y(s.T1) - 0.3, 0);
+    stage.say(tags.got, `water takes ${heat(now.Q)}`);
     stage.say(tags.steam, `${num(now.boiled || 0)} kg is steam`);
     stage.show(tags.steam, now.boiled > 1e-6);
-    // Above the final level, clear of both lines that cross here.
-    let over = max(Y(c.Tf), Y(now.T1) < Y(c.Tf) + 0.95 ? Y(now.T1) : 0) + 0.3;
+    // Above the final level, clear of the line that crosses here.
     const middle = X((wall + all) / 2) + 0.1;
-    for (const o of now.boiled > 1e-6 ? [tags.steam, tags.got, tags.cold] : [tags.got, tags.cold]) {
-      o.position.set(middle, over, 0);
-      over += 0.5;
-    }
+    let over = Y(c.Tf) + 0.3;
+    for (const o of now.boiled > 1e-6 ? [tags.steam, tags.got] : [tags.got]) { o.position.set(middle, over, 0); over += 0.45; }
     stage.say(tags.end, `both end at ${deg(c.Tf)}`);
-    tags.end.position.set(graph.at.x[1] - 1.25, Y(c.Tf) - 0.36, 0);
+    tags.end.position.set(graph.at.x[1] - 1.3, Yt(c.Tf) + 0.36, 0);
     stage.say(tags.nowHot, deg(now.T1));
-    tags.nowHot.position.set(min(xt + 0.55, graph.at.x[1] - 0.3), Y(now.T1) + 0.26, 0);
+    tags.nowHot.position.set(min(xt + 0.65, graph.at.x[1] - 0.4), Yt(now.T1) + 0.28, 0);
     stage.say(tags.nowCold, deg(now.T2));
-    tags.nowCold.position.set(min(xt + 0.55, graph.at.x[1] - 0.3), Y(now.T2) - 0.28, 0);
-    const late = abs(Y(now.T1) - Y(now.T2)) < 0.5;
+    tags.nowCold.position.set(min(xt + 0.6, graph.at.x[1] - 0.4), Yt(now.T2) - 0.28, 0);
+    const late = abs(Yt(now.T1) - Yt(now.T2)) < 0.5;
     stage.show(tags.nowHot, !late);
-    stage.show(tags.nowCold, !late && Y(c.Tf) - Y(now.T2) > 0.1);
-    tags.hint.position.set(X(wall / 2) + 2.6, Y(s.T1) + 0.4, 0);
+    stage.show(tags.nowCold, !late && Yt(c.Tf) - Yt(now.T2) > 0.1 && Yt(now.T2) - 0.42 > graph.at.y[0]);
+    tags.hint.position.set(X(wall / 2) + (small ? 2.9 : 1.75), Y(s.T1) + 0.25, 0);
     stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
     return [];
   },

@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 5 · Chapter 5 · Further reading · Yan Ch 5</p>
   <h1>Control volumes: mass and energy</h1>
-  <p class="lede">Unit 4 followed a fixed mass in a closed system. Most engines are open: fluid flows in, something happens, and it flows out. This unit fixes a region of space instead and balances what crosses it. Part I writes the mass balance and the steady-flow energy equation. Part II applies them to turbines, compressors, pumps, nozzles and diffusers. Part III applies them where no work is done: valves, mixing taps, radiators, condensers and a tankless water heater. The balance is the same each time. Only the terms that vanish change.</p>
+  <p class="lede">Unit 4 followed a fixed mass in a closed system. Most engines are open: fluid flows in, something happens, and it flows out. This unit fixes a region of space instead and balances what crosses it. Part I writes the mass balance and the steady-flow energy equation. Part II applies them to turbines, compressors, pumps, nozzles and diffusers. Part III applies them where no work is done: valves, mixing taps, radiators, condensers and a tankless water heater. Part IV lets the mass inside change, and fills a tank. The balance is the same each time. Only the terms that vanish change.</p>
   <p><strong>Sessions 15–17</strong> · Control Volumes homework. For Review II (18), compare a sealed tank with a steady turbine. Label mass flows before crossing out energy terms. Check both SI and English units. Exam II (19) follows Units 4–5.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
@@ -28,8 +28,10 @@
     <a href="#s5"><span>05</span>Throttles</a>
     <a href="#s6"><span>06</span>Mixing chambers and heat exchangers</a>
     <a href="#s7"><span>07</span>Sizing a tankless water heater</a>
+    <h3>Part IV · When nothing is steady</h3>
+    <a href="#s9"><span>08</span>Filling and emptying tanks</a>
     <h3>Reference</h3>
-    <a href="#s8"><span>08</span>Formula sheet</a>
+    <a href="#s8"><span>09</span>Formula sheet</a>
   </nav>
 </header>
 <main>
@@ -139,7 +141,7 @@ q - w &= (u_2 + P_2v_2) - (u_1 + P_1v_1)\\
 </div>
 <p>In the Turbine, pump and valve lab, the height of the ground is \(h\). A turbine takes the steam downhill, and the height it loses is the work per kilogram.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>Steady flow assumes nothing changes with time. A device starting up or filling a tank is unsteady, and the energy stored inside the volume then matters. This unit leaves it out.</p>
+<p>Steady flow assumes nothing changes with time. A device starting up or filling a tank is unsteady, and the energy stored inside the volume then matters. Section 8 takes that up.</p>
 </div>
 <p class="another-view"><strong>Another view.</strong> MIT OCW 16.050 Thermal Energy (Fall 2002) develops the same open-system balance in its first lectures, on its <a href="https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/pages/calendar/" target="_blank" rel="noopener">calendar page</a>. </p>
 </section>
@@ -459,8 +461,104 @@ h_2 = h_1.
 </div>
 </section>
 
+<div class="part">
+  <div class="eyebrow">Part IV</div>
+  <h2>When nothing is steady</h2>
+  <p>A tank that fills is a control volume whose mass and energy change with time. Part IV keeps the storage terms that steady flow drops. The balance is still in, out and stored.</p>
+</div>
+
+<section class="topic" id="s9">
+<h2><span class="n">08</span>Filling and emptying tanks</h2>
+<p class="lead-in">Every device so far held the same mass and the same energy all day. A tank on an air line does not. Count what is inside at the start and at the end, and count what crossed in between.</p>
+<p>Take the inside of the tank as the control volume. State 1 is before the valve opens, and state 2 is after it shuts. Leave out speed and height:</p>
+\[
+m_{in} - m_{out} = m_2 - m_1
+\]
+\[
+Q - W + m_{in}h_{in} - m_{out}h_{out} = m_2u_2 - m_1u_1
+\]
+<p>This needs the stream that crosses to keep one state. A large supply line does. What is inside is stored, so it counts with \(u\). What crosses is pushed, so it counts with \(h\).</p>
+<div class="box why"><span class="tag">Why the air ends hotter than the line</span>
+<p>Let an insulated tank start empty. Then \(m_1 = 0\), nothing leaves, and \(Q = W = 0\). All of the air inside came through the valve, so \(m_2 = m_{in}\) and the masses cancel:</p>
+\[
+u_2 = h_{line} = u_{line} + (Pv)_{line}
+\]
+<p>The line does work \(Pv\) on each kilogram as it pushes it in. In steady flow the kilogram leaves and hands that work on. Here it stays, and the work becomes internal energy. For constant specific heats, \(c_vT_2 = c_pT_{line}\), so \(T_2 = kT_{line}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Filling an empty tank</span>
+<p>An insulated 200 L tank is empty. A valve opens to an air line at 500 kPa and 20 °C, and shuts when the pressures match. Find the temperature and the mass inside.</p>
+<ol>
+<li><b>Balance.</b> \(u_2 = h_{line}\). In Unit 4's air table, \(h\) at 293.15 K is 20.1 kJ/kg.</li>
+<li><b>Find that number in the \(u\) column.</b> It lies between 400 K (13.0) and 420 K (27.5), at 409.8 K. That is 136.6 °C.</li>
+<li><b>Check with constant specific heats.</b> \(1.4 \times 293.15 = 410.4\) K, or 137.3 °C.</li>
+<li><b>Find the mass.</b> \(m = PV/(RT_2) = 500 \times 0.2/(0.2871 \times 409.8) = 0.850\) kg.</li>
+</ol>
+<p>The size of the tank and the pressure of the line set the mass. They do not appear in the temperature.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Steam into an empty tank</span>
+<p>The same tank is filled from a steam main at 1 MPa and 300 °C. How hot is the steam inside when the valve shuts?</p>
+<ol>
+<li><b>Read the main.</b> \(h = 3051.7\) kJ/kg.</li>
+<li><b>Balance.</b> \(u_2 = 3051.7\) kJ/kg, and \(P_2 = 1\) MPa.</li>
+<li><b>Find it in the superheated table.</b> At 1 MPa, \(u = 3040.8\) at 450 °C and 3124.9 at 500 °C. So \(T_2 = 456.5\) °C.</li>
+<li><b>Find the mass.</b> \(v_2 = 0.3335\) m³/kg there, so \(m = 0.2/0.3335 = 0.600\) kg.</li>
+</ol>
+<p>The steam gains 157 degrees. Steam is no ideal gas here, so \(T_2 = kT_{line}\) would not do. The table does.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Topping up a shop tank</span>
+<p>An insulated 200 L tank holds air at 100 kPa and 20 °C. It is filled from a line at 800 kPa and 20 °C. How much air goes in, and how warm does the tank get?</p>
+<ol>
+<li><b>Find the air already there.</b> \(m_1 = 100 \times 0.2/(0.2871 \times 293.15) = 0.238\) kg.</li>
+<li><b>Balance.</b> \(m_2u_2 - m_1u_1 = (m_2 - m_1)h_{line}\).</li>
+<li><b>Use constant specific heats.</b> Since \(mc_vT = c_vPV/R\), the left side is \(c_vV(P_2 - P_1)/R\). Then
+\[
+m_{in} = \frac{V(P_2 - P_1)}{kRT_{line}} = \frac{0.2 \times 700}{1.4 \times 0.2871 \times 293.15} = 1.188\ \text{kg}
+\]</li>
+<li><b>Find the temperature.</b> \(m_2 = 1.426\) kg, so \(T_2 = 800 \times 0.2/(1.426 \times 0.2871) = 390.8\) K, or 117.7 °C.</li>
+</ol>
+<p>With specific heats that change, it is 117.3 °C. The tank stays 19 degrees cooler than one that starts empty, because the cold air inside takes a share.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The gauge that falls after the fill</span>
+<p>A bare 50 L tank at 100 kPa and 20 °C is filled in 20 s from a line at 1000 kPa and 20 °C. The air is at 112.4 °C when the valve shuts. An hour later the gauge has dropped. Is there a leak?</p>
+<ol>
+<li><b>Fix what cannot change.</b> The valve is shut and the tank is rigid, so \(m\) and \(V\) hold.</li>
+<li><b>Cool it to the room.</b> \(P_3 = 1000 \times 293.15/385.5 = 760\) kPa.</li>
+</ol>
+<p>There is no leak. The tank lost 240 kPa by cooling. Filling slowly, or topping up once it has cooled, gets more air in.</p>
+</div>
+<div class="box why"><span class="tag">Why the air that stays gets cold</span>
+<p>Now let air out of an insulated tank. Each bit \(dm\) leaves with the \(h\) of the air inside at that moment, so \(d(mu) = h\,dm\). Expand the left side and use \(h - u = RT\):</p>
+\[
+mc_v\,dT = RT\,dm
+\]
+<p>Put \(m = PV/(RT)\) and integrate with \(c_v\) constant:</p>
+\[
+\frac{T_2}{T_1} = \left(\frac{P_2}{P_1}\right)^{(k-1)/k}
+\]
+<p>This is Unit 4's polytropic law with \(n = k\). The air that stays expands and pushes the rest out, and it pays for that work from its own store.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Letting air out of a tank</span>
+<p>An insulated 200 L tank holds air at 600 kPa and 20 °C. The valve is opened until the pressure is 150 kPa. How cold does the air inside get, and how much is left?</p>
+<ol>
+<li><b>Find the temperature.</b> \(T_2 = 293.15 \times (150/600)^{0.2857} = 197.3\) K, or −75.9 °C.</li>
+<li><b>Find the masses.</b> \(m_1 = 1.426\) kg and \(m_2 = 150 \times 0.2/(0.2871 \times 197.3) = 0.530\) kg.</li>
+</ol>
+<p>The pressure fell to a quarter, and 37% of the air is still there, because it is cold. A real tank's wall gives it heat, so it does not get this cold. A can of air duster chills your hand for another reason as well: the liquid inside it boils.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Do not write \(u_2 = u_{line}\). That forgets the push, and gives a tank at the line's temperature. And do not use \(h\) for what is stored: air sitting in a tank is pushed by nothing, so it holds \(u\).</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>Stored mass carries \(u\). Crossing mass carries \(h\). For a rigid insulated tank that starts empty, \(u_2 = h_{line}\).</p>
+</div>
+<p>In the Filling a tank lab, start with the empty tank and drag the line's temperature. Then open <b>Then it cools</b> and watch the pressure after the valve shuts.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The air inside is taken as one temperature. In a real fill the far end of the tank is hotter than the end by the valve. The steel also warms up, and it often holds more heat than the air does, so a real tank ends cooler than the insulated answer.</p>
+</div>
+</section>
+
 <section class="topic" id="s8">
-<h2><span class="n">08</span>Formula sheet</h2>
+<h2><span class="n">09</span>Formula sheet</h2>
 <ul>
 <li>Mass: \(\dot m = AV/v = \rho AV\). Steady: \(\sum\dot m_{in} = \sum\dot m_{out}\).</li>
 <li>Energy: \(\dot Q - \dot W = \dot m\left[\Delta h + \tfrac12\Delta V^2 + g\Delta z\right]\), with \(h\) in J/kg inside the kinetic term.</li>
@@ -472,8 +570,12 @@ h_2 = h_1.
 <li>Wet steam in a main: throttle a sample until it is superheated, read \(h\) there, and \(x_1 = (h - h_f)/h_{fg}\).</li>
 <li>Mixer: \(\dot m_3 h_3 = \sum \dot m_i h_i\). Exchanger: \(\dot m_h\Delta h_h = \dot m_c\Delta h_c\).</li>
 <li>Heater: \(\dot Q = \dot m(h_{out} - h_{in})\), electric power \(= \dot Q/\eta\). One US gallon is 0.003785 m³.</li>
+<li>Tank, mass: \(m_{in} - m_{out} = m_2 - m_1\).</li>
+<li>Tank, energy: \(Q - W + m_{in}h_{in} - m_{out}h_{out} = m_2u_2 - m_1u_1\).</li>
+<li>Empty insulated tank: \(u_2 = h_{line}\), and \(T_2 = kT_{line}\) with constant specific heats.</li>
+<li>Air left in an insulated tank: \(T_2/T_1 = (P_2/P_1)^{(k-1)/k}\).</li>
 </ul>
-<p>Unsteady flow, such as filling or emptying a tank, stays out of this unit. Entropy comes in Unit 7.</p>
+<p>Entropy comes in Unit 7.</p>
 </section>
 </main>
 <footer>Written for Flux from Yan, Introduction to Engineering Thermodynamics, Chapter 5, cited by chapter, with MIT OCW 16.050 as Another view. The heater's flow limits and setting come from US Department of Energy guidance; its other inputs are chosen.</footer>

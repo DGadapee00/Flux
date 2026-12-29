@@ -116,7 +116,7 @@ export default defineScene({
   ],
   hidden: (s, key) => (s.fed ? key === 'to' : key === 'pl' || key === 'Tl'),
   set(s, key, value) {
-    const share = s.t / run(s).end;
+    const share = (s.t ?? 0) / run(s).end;
     s[key] = value;
     keep(s);
     s.t = share * run(s).end;
@@ -126,8 +126,9 @@ export default defineScene({
   sweep: (s) => (s.fed ? { key: 'Tl', lo: -10, hi: 80 } : { key: 'to', lo: 105, hi: s.p0 - 20 }),
   compute(s) {
     const r = run(s);
-    const [c, shut, end] = [r.at(s.t), r.at(r.shut), r.at(r.end)];
-    return { t: s.t, T: c.T, p: c.p, m: c.m, lost: c.lost, crossed: abs(c.m - r.m0), push: s.fed ? (c.m - r.m0) * AIR.R * fromC(s.Tl) : 0, leak: s.UA * (c.T - fromC(s.Tr)) * (c.m > 0), shut: r.shut, Tshut: shut.T, pshut: shut.p, mend: shut.m, Tend: end.T, pend: end.p };
+    const t = s.t ?? r.end;
+    const [c, shut, end] = [r.at(t), r.at(r.shut), r.at(r.end)];
+    return { t, T: c.T, p: c.p, m: c.m, lost: c.lost, crossed: abs(c.m - r.m0), push: s.fed ? (c.m - r.m0) * AIR.R * fromC(s.Tl) : 0, leak: s.UA * (c.T - fromC(s.Tr)) * (c.m > 0), shut: r.shut, Tshut: shut.T, pshut: shut.p, mend: shut.m, Tend: end.T, pend: end.p };
   },
   verify(s, c) {
     const { p, m0, shut } = run(s);
