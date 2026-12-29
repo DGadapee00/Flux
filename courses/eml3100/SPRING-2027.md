@@ -11,14 +11,14 @@ The syllabus does not say what each exam covers. The scopes below are read from 
 | 1–2 | 1 · Introduction | Choose a boundary, tell a pound-mass from a pound-force, convert temperatures, and turn a gauge reading into an absolute pressure. |
 | 3–5 | 2 · Energy | Count what is stored, find heat by its three modes, find shaft and electric power, balance them, and combine efficiencies. |
 | 6–8 | 3 · Properties | Locate a state on the dome, read the steam tables in both unit systems, and choose a gas model. |
-| 9–11 | Review I, Exam I and project kickoff | Take **Practice → Exam I**, which draws from Units 1 to 3. Then open Unit 6, section 7, for the Stirling project. |
+| 9–11 | Review I, Exam I and project kickoff | Take **Practice → Exam I**, which draws from Units 1 to 3. Then open Unit 6, section 8, for the Stirling project. |
 | 12–14 | 4 · Closed systems | Compare piston work with a rigid tank and solve a real-fluid balance. |
 | 15–17 | 5 · Control volumes | Balance mass and energy through nozzles, turbines and exchangers. |
 | 18–19 | Review II and Exam II | Take **Practice → Exam II**, which draws from Units 4 and 5. |
-| 20–22 | 6 · Second law | Test feasibility with engine efficiency and heat pump performance. Bound the Stirling result. |
+| 20–22 | 6 · Second law | State what the law forbids, test claims with efficiency and COP, and compare the Stirling engine with its limit. Section 9, the gas turbine, is beyond the syllabus. |
 | 23–25 | 7 · Entropy | Calculate generation, determine an ideal outlet and evaluate machine efficiency. |
 | 26–28 | FE practice, Review III and Exam III | Time yourself on the question in Unit 7, section 5. Then take **Practice → Exam III**, from Units 6 and 7. |
-| 29–31 | Project presentations, final review and final | Use the presentation notes in Unit 6, section 7. Then take **Practice → Final**, from all seven units. |
+| 29–31 | Project presentations, final review and final | Use Unit 6, section 8, for the presentation. Then take **Practice → Final**, from all seven units. |
 
 ## Coverage of the four outcomes on page 2
 
@@ -33,8 +33,8 @@ Every problem is in **Practice**, with one count for each unit. Ask for new numb
 
 - For a system problem, sketch the boundary, mark the arrows and choose the balance.
 - For a steam problem, find the pressure rows on each side of the target. Interpolate in temperature within each block first, then between the blocks.
-- In **Unit 6 → Stirling engine**, turn on **Work it first** and sketch the loop. Then compare Perfect recovery with Partial recovery. Explain why the loop area stays the same while the efficiency changes.
-- The problem “Testing a model Stirling engine” turns loop area, speed and torque into indicated and shaft power. Its numbers are practice data. Use your own measurements for the project.
+- In **Unit 6 → Stirling engine**, turn on **Work it first** and sketch the loop. Then compare **Ideal** with **Losing heat**, and explain why the loop's area stays the same while the efficiency changes. Last, choose **On a crank** and explain why the loop shrinks.
+- “Testing a model Stirling engine” turns loop area, speed and torque into indicated and shaft power. “A Stirling engine on the bench” goes from pressures and temperatures to a share of the Carnot limit. Their numbers are practice data. Use your own measurements for the project.
 
 ## Using Flux alongside class
 
