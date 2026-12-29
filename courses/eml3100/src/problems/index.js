@@ -15,13 +15,15 @@ import ch6entropy from './bank/ch6entropy.js';
 import u5situations from './bank/u5situations.js';
 import english from './bank/english.js';
 import instruments from './bank/instruments.js';
+import stirling from './bank/stirling.js';
 
 /** A problem belongs to its lab's unit. These two balance energy, on the Unit 3 lab's picture. */
 const OWN_UNIT = { 'u2.4.tank-heat': 'u2', 'u2.4.can-heat': 'u2' };
 
-export const PROBLEMS = [...intro, ...energy, ...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments].map(problem => {
+export const PROBLEMS = [...intro, ...energy, ...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments, ...stirling].map(problem => {
   const exam = OWN_UNIT[problem.id] ?? LAB_META[problem.lab]?.exam ?? problem.exam;
-  return { ...problem, exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
+  // The gas turbine's chapter belongs to Thermodynamics II. It stays for practice, and out of the exams.
+  return { ...problem, ...(problem.topics[0] === 'brayton' ? { beyond: true } : {}), exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
 });
 
 const byIdMap = new Map(PROBLEMS.map((p) => [p.id, p]));

@@ -8,8 +8,8 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 6 · Chapter 6 · Further reading · Yan Ch 6</p>
   <h1>Cycles and the second law</h1>
-  <p class="lede">Units 4 and 5 showed that energy is conserved. They never said how much heat can become work. A power station lets go of more heat than it sends out as electricity, and no design can end that. This unit explains why. Part I treats devices that run in cycles: engines that turn heat into work, and refrigerators that use work to move heat. Part II finds the most that any of them can do between two temperatures, and uses it to reject impossible claims. Part III sets real machines against that limit: a gas turbine, and a heat pump through a winter and a summer.</p>
-  <p><strong>Sessions 20–22</strong> · Second Law homework. The Stirling project starts in session 11 and is presented in session 29. Section 7 holds everything for it.</p>
+  <p class="lede">Units 4 and 5 showed that energy is conserved. They never said how much heat can become work. A power station lets go of more heat than it sends out as electricity, and no design can end that. This unit explains why. Part I treats devices that run in cycles: engines that turn heat into work, and refrigerators that use work to move heat. Part II finds the most that any of them can do between two temperatures, and uses it to reject impossible claims. Part III sets real machines against that limit: a heat pump through a winter and a summer, and the Stirling engine of the class project.</p>
+  <p><strong>Sessions 20–22</strong> · Second Law homework. The Stirling project starts in session 11 and is presented in session 29. Section 8 holds everything for it.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -22,15 +22,18 @@
     <a href="#s1"><span>01</span>Heat engines</a>
     <a href="#s2"><span>02</span>Refrigerators and heat pumps</a>
     <h3>Part II · The Carnot limit</h3>
-    <a href="#s3"><span>03</span>The Carnot limit</a>
-    <a href="#s4"><span>04</span>Reversible or impossible</a>
+    <a href="#s11"><span>03</span>What the second law forbids</a>
+    <a href="#s3"><span>04</span>The Carnot limit</a>
+    <a href="#s4"><span>05</span>Reversible or impossible</a>
     <h3>Part III · Real machines</h3>
-    <a href="#s5"><span>05</span>The gas turbine</a>
     <a href="#s6"><span>06</span>Heat pumps through the year</a>
     <a href="#s9"><span>07</span>The Stirling engine</a>
+    <a href="#s10"><span>08</span>The Stirling project</a>
+    <h3>Part IV · Beyond the syllabus</h3>
+    <a href="#s5"><span>09</span>The gas turbine</a>
     <h3>Reference</h3>
-    <a href="#s7"><span>08</span>Formula sheet</a>
-    <a href="#s8"><span>09</span>Air table</a>
+    <a href="#s7"><span>10</span>Formula sheet</a>
+    <a href="#s8"><span>11</span>Air table</a>
   </nav>
 </header>
 <main>
@@ -136,13 +139,60 @@ Q_H = Q_L + W.
 <div class="part">
   <div class="eyebrow">Part II</div>
   <h2>The Carnot limit</h2>
-  <p>The first law allows an engine that turns all of its heat into work. No engine does. Part II finds the limit that the second law sets, which depends on two temperatures and nothing else. It then sorts claims into possible, reversible and impossible.</p>
+  <p>The first law allows an engine that turns all of its heat into work. No engine does. Part II starts with what the second law forbids. From that it finds the limit, which depends on two temperatures and nothing else. It then sorts claims into possible, reversible and impossible.</p>
 </div>
 
+<section class="topic" id="s11">
+<h2><span class="n">03</span>What the second law forbids</h2>
+<p class="lead-in">The first law would let a ship run on the heat of the sea, and a refrigerator run with its plug out. Neither has ever been built. The second law says so in two sentences, one for each machine.</p>
+<ul>
+<li><b>For engines (Kelvin and Planck).</b> No machine that works in a cycle can take heat from one place only and turn all of it into work. Some heat must go to a colder place.</li>
+<li><b>For refrigerators (Clausius).</b> No machine that works in a cycle can move heat from a cold place to a hotter one and do nothing else. Something must pay, and most often it is work.</li>
+</ul>
+<p>The words “in a cycle” matter. A gas that expands once at a constant temperature turns all of its heat into work, but it ends up larger than it began. To bring it back you must squeeze it. Squeezed at the same temperature, it takes back all of the work. Squeezed colder, it gives heat to a colder place.</p>
+<div class="box why"><span class="tag">Why the two statements are one law</span>
+<p>Suppose that a refrigerator needs no work. It moves \(Q_L\) from the cold side to the hot side. Beside it, run an ordinary engine that takes in \(Q_H\) and rejects the same \(Q_L\). The cold side now gains and loses the same heat, so it can be left out. The pair takes</p>
+\[
+Q_H - Q_L = W
+\]
+<p>from the hot side, and turns all of it into work. That is the engine that Kelvin and Planck forbid. So whoever breaks one statement can break the other. OpenStax UP2 §4.4 gives this argument.</p>
+</div>
+<p>A process is <b>reversible</b> if it can be run back so that both the system and its surroundings end as they began. No real process is. Four things spoil it: friction, heat that crosses a real difference in temperature, gas that expands with nothing to push, and mixing. Each one wastes work that could have been had. That gives two rules, which engineers call the Carnot principles:</p>
+<ol>
+<li>Between the same two temperatures, no engine beats a reversible one.</li>
+<li>Between the same two temperatures, all reversible engines have the same efficiency, whatever they are filled with.</li>
+</ol>
+<div class="box ex"><span class="tag">Worked example · Method · Testing the first rule</span>
+<p>A reversible engine between two temperatures turns 40% of its heat into work. An inventor claims 45% between the same two. Each handles 1000 kJ on the hot side. Show that the claim breaks the second law.</p>
+<ol>
+<li><b>Run the claimed engine.</b> It takes 1000 kJ, gives 450 kJ of work and rejects 550 kJ.</li>
+<li><b>Run the reversible one backwards.</b> It needs 400 kJ of work, takes 600 kJ from the cold side and puts 1000 kJ back on the hot side.</li>
+<li><b>Add the two.</b> The hot side is unchanged. The cold side loses \(600 - 550 = 50\) kJ, and \(450 - 400 = 50\) kJ of work comes out.</li>
+</ol>
+<p>The pair turns heat from the cold side alone into work, and that is forbidden. The first law is satisfied at every step.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A ship that runs on the sea</span>
+<p>A designer wants to drive a ship with 20 MW taken from seawater, which leaves 1 °C colder. No fuel is burned. The numbers are chosen. What do the two laws say?</p>
+<ol>
+<li><b>First law.</b> The flow is \(\dot m = 20\,000/(4.18 \times 1) = 4785\) kg/s. A large pump could move that. The energy adds up.</li>
+<li><b>Second law.</b> The heat comes from one place, the sea, and nothing colder takes a share. No cycle can do it.</li>
+<li><b>Look for a second temperature.</b> In the tropics the deep sea is about 20 °C colder than the surface. An engine between the two is allowed. The next section shows how little it can give.</li>
+</ol>
+<p>An engine needs a difference in temperature, as a water wheel needs a drop in height.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The second law does not say that heat can never go from cold to hot. A refrigerator does it all day. It says that this never happens for free. OpenStax UP2 §4.4.</p>
+</div>
+<p>In the Possible or not lab, choose the free cooling case. The refrigerator there asks for less work than the law allows.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>These statements treat each side as a reservoir: so large that heat does not change its temperature. A lake is close to one. A tank of hot water is not, because it cools as it gives its heat.</p>
+</div>
+</section>
+
 <section class="topic" id="s3">
-<h2><span class="n">03</span>The Carnot limit</h2>
-<p class="lead-in">Sections 1 and 2 gave scores but no upper limit. The second law sets one. It tells you the most that a power station could ever deliver, before you design anything.</p>
-<p>Of all engines that run between two temperatures, a reversible one gives the most work. Its efficiency depends on those two temperatures alone. They must be absolute.</p>
+<h2><span class="n">04</span>The Carnot limit</h2>
+<p class="lead-in">Section 3 showed that no engine beats a reversible one. This section says how good that one is. It tells you the most that a power station could ever deliver, before you design anything.</p>
+<p>All reversible engines between the same two temperatures score the same. So the score can depend on those two temperatures and on nothing else. They must be absolute.</p>
 <div class="box why"><span class="tag">Why the limit is one minus T_L over T_H</span>
 <p>A reversible cycle has \(\oint \delta Q/T = 0\). The engine absorbs \(Q_H\) at a single temperature \(T_H\) and rejects \(Q_L\) at a single temperature \(T_L\). Heat in is positive and heat out is negative, so</p>
 \[
@@ -216,7 +266,7 @@ Q_H = Q_L + W.
 </section>
 
 <section class="topic" id="s4">
-<h2><span class="n">04</span>Reversible or impossible</h2>
+<h2><span class="n">05</span>Reversible or impossible</h2>
 <p class="lead-in">With the limit known, any claim can be checked in two lines. That is how to read a sales sheet or a patent before anyone pays for a prototype.</p>
 <p>A claim gives heats and work, and two temperatures. Ask the first law whether the energy adds up. Then ask the second law whether the score is above the limit.</p>
 <div class="box why"><span class="tag">Why the two tests agree</span>
@@ -266,80 +316,8 @@ Q_H = Q_L + W.
 <div class="part">
   <div class="eyebrow">Part III</div>
   <h2>Real machines</h2>
-  <p>Part III puts real machines beside the limit. A gas turbine takes in heat over a range of temperatures, so its efficiency follows its pressure ratio. A heat pump shows how the weather sets the price of heat.</p>
+  <p>Part III puts real machines beside the limit. A heat pump shows how the weather sets the price of heat. A Stirling engine could reach the limit on paper, and shows what a crank and a mesh take away. The class project builds on it.</p>
 </div>
-
-<section class="topic" id="s5">
-<h2><span class="n">05</span>The gas turbine</h2>
-<p class="lead-in">Power stations, ships and aircraft use gas turbines. Air passes through once, but the balance is the same as for a cycle that rejects its heat to the sky. With constant specific heats the efficiency depends on one number.</p>
-<p>The ideal gas turbine follows the Brayton cycle. A compressor squeezes air from state 1 to 2. Burning fuel heats it at constant pressure to state 3. A turbine expands it back to the first pressure, at state 4. The exhaust carries heat away until the next air comes in at state 1. The turbine drives the compressor, and what is left is the net work. Wikipedia’s <a href="https://en.wikipedia.org/wiki/Brayton_cycle" target="_blank" rel="noopener">Brayton cycle</a> describes the machine and its history.</p>
-<div class="box why"><span class="tag">Why the cold-air efficiency depends only on the pressure ratio</span>
-<p>With constant \(k = c_p/c_v\), an isentropic compression of pressure ratio \(r_p\) raises the temperature by</p>
-\[
-\frac{T_2}{T_1} = r_p^{(k-1)/k}.
-\]
-<p>The heat added per kilogram is \(c_p(T_3 - T_2)\) and the heat rejected is \(c_p(T_4 - T_1)\). The two isentropes share the same pressure ratio, so \(T_1/T_2 = T_4/T_3\). The \(c_p\) cancels and</p>
-\[
-\eta = 1 - \frac{T_1}{T_2} = 1 - r_p^{(1-k)/k}.
-\]
-<p>The turbine inlet \(T_3\) drops out. Raising it adds work and heat in the same proportion.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Method · Constant specific heats</span>
-<p>Take \(k = 1.4\), a pressure ratio of 8 and an inlet at 300 K. Find the exit of the compressor and the efficiency.</p>
-<ol>
-<li><b>Turn the pressure ratio into a temperature ratio.</b> \(8^{0.4/1.4} = 1.811\).</li>
-<li><b>Find the exit.</b> \(T_2 = 300 \times 1.811 = 543\) K.</li>
-<li><b>Find the efficiency.</b> \(\eta = 1 - 1/1.811 = 0.448\).</li>
-</ol>
-<p>The pressure ratio is not a temperature ratio. The exponent \((k-1)/k\) turns one into the other.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Method · With the air table</span>
-<p>Air enters at 288 K. The pressure ratio is 12 and the turbine inlet is 1473 K (1200 °C). Use the air table in section 8, so that the specific heat can grow. Find the efficiency and the net work.</p>
-<ol>
-<li><b>Read state 1.</b> Between 280 and 300 K: \(h_1 = 14.9\) kJ/kg and \(p_{r1} = 1.209\).</li>
-<li><b>Compress.</b> \(p_{r2} = 12 \times 1.209 = 14.51\). Reading back, \(T_2 = 581\) K and \(h_2 = 313.9\).</li>
-<li><b>Read state 3.</b> Between 1450 and 1500 K: \(h_3 = 1330\) and \(p_{r3} = 560\).</li>
-<li><b>Expand.</b> \(p_{r4} = 560/12 = 46.7\), so \(T_4 = 795\) K and \(h_4 = 543\).</li>
-<li><b>Balance.</b> \(q_{in} = 1330 - 314 = 1016\) and \(q_{out} = 543 - 15 = 528\), so \(w = 488\) kJ/kg and \(\eta = 0.481\).</li>
-</ol>
-<p>Constant \(c_p\) would give \(1 - 12^{-0.2857} = 0.508\). The gas holds more heat when it is hot, so the shortcut is a little hopeful.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Situation · Checking an engine’s data sheet</span>
-<p>The <a href="https://en.wikipedia.org/wiki/General_Electric_LM2500" target="_blank" rel="noopener">LM2500</a> is an aircraft engine turned into a power plant. Its listed figures are 25 060 kW, a heat rate of 9705 kJ/kWh, and 70.5 kg/s of exhaust at 566 °C. Do they agree with each other?</p>
-<ol>
-<li><b>Find the fuel’s heat.</b> \(25\,060 \times 9705/3600 = 67\,560\) kW. The efficiency is \(3600/9705 = 0.371\).</li>
-<li><b>Find the exhaust’s heat.</b> At 839 K the air table gives 592 kJ/kg, and at 15 °C it gives 15. So \(70.5 \times 577 = 40\,700\) kW leaves.</li>
-<li><b>Add up what comes out.</b> \(25\,060 + 40\,700 = 65\,760\) kW, against 67 560 kW that goes in.</li>
-</ol>
-<p>The two sides agree within 3%. The rest is heat lost from the machine, and the exhaust is not quite air. The exhaust holds more energy than the electricity, so many stations raise steam with it and drive a second turbine.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Situation · A hot afternoon</span>
-<p>The gas turbine of the air-table example works on an afternoon of 38 °C instead of 15 °C. The turbine inlet stays at 1200 °C. What happens to its work?</p>
-<ol>
-<li><b>Compress warmer air.</b> The compressor takes 322 kJ/kg instead of 298. Its work grows with the absolute temperature at the inlet.</li>
-<li><b>Expand.</b> The turbine sees the same inlet and the same ratio, so it still gives 788 kJ/kg.</li>
-<li><b>Subtract.</b> \(w = 788 - 322 = 466\) kJ/kg, down from 489. That is 5% less.</li>
-<li><b>Count the air.</b> Warm air is thinner, by \(288/311 = 0.926\). The same machine swallows 7% less of it.</li>
-</ol>
-<p>Together the power falls by about 12%, on the day when every air conditioner is running. Some stations chill the air at the inlet to win it back.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Situation · Choosing a pressure ratio</span>
-<p>A designer has blades that stand 1200 °C, and air at 15 °C. The choice is a ratio of 12 or 18. What does the higher ratio bring?</p>
-<ol>
-<li><b>Efficiency.</b> It rises from 48.1% to 53.5%.</li>
-<li><b>Work of a kilogram.</b> It rises from 489 to 506 kJ/kg.</li>
-<li><b>Look further.</b> The work is largest at a ratio of 21.5, with 507 kJ/kg. Beyond that the compressor takes more than the turbine gains.</li>
-</ol>
-<p>Up to the ridge, both improve. Past it, a higher ratio saves fuel and gives less power from the same air. An engine that must be light stays near the ridge. The ratios of most gas turbines lie between about 11 and 16.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>The net work is not the turbine’s work. In the table example the compressor takes 298 of 788 kJ/kg, which is 38%. The efficiency is also not \(T_1/T_2\). It is one minus that.</p>
-</div>
-<p>In the Gas turbine lab, the ground is the net work. Follow the white ridge: it marks the ratio of most work for each turbine temperature.</p>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>A real compressor takes more work than this one, and a real turbine gives less. With 38% of the work going back to the compressor, small losses in each cost a lot. The next unit puts a number on them.</p>
-</div>
-</section>
 
 <section class="topic" id="s6">
 <h2><span class="n">06</span>Heat pumps through the year</h2>
@@ -392,40 +370,194 @@ Q_H = Q_L + W.
 
 <section class="topic" id="s9">
 <h2><span class="n">07</span>The Stirling engine</h2>
-<p class="lead-in">How can an engine need more heat to produce the same power? Open the Stirling engine lab. Choose Work it first and draw a clockwise loop before revealing the plot.</p>
+<p class="lead-in">This engine burns nothing inside. The same air stays in it for good, and is warmed from outside at one end and cooled at the other. It is also the engine of your project. On paper it reaches Carnot’s limit, and this section shows what stops a real one.</p>
+<p>Two cylinders share a mass \(m\) of air. One is kept hot at \(T_H\) and the other cold at \(T_L\). Between them is the <b>regenerator</b>, a stack of metal mesh that the air must pass through. The ideal cycle has four steps:</p>
 <ol>
-<li>Expand a fixed mass of air at the hot temperature. Heat replaces the energy that leaves as work.</li>
-<li>Cool the gas at maximum volume. The regenerator stores some or all of the heat released.</li>
-<li>Compress at the cold temperature. The low pressure reduces the work needed.</li>
-<li>Heat at minimum volume. The regenerator returns stored heat. The external heater supplies any shortfall.</li>
+<li><b>1 → 2.</b> The air is in the hot cylinder and expands. Heat comes in as fast as work goes out, so the temperature holds.</li>
+<li><b>2 → 3.</b> Both pistons move together, and the air crosses to the cold side at a constant volume. It leaves its heat in the mesh.</li>
+<li><b>3 → 4.</b> The cold air is compressed. Its pressure is low, so this costs less work than the expansion gave.</li>
+<li><b>4 → 1.</b> The air goes back through the mesh and collects its heat.</li>
 </ol>
-<p>On each isotherm integrate \(P=mRT/V\) against volume. The vertical legs have zero displacement work. With volume ratio \(r=V_{max}/V_{min}\) and recovery fraction \(e\),</p>
-\[ W=mR(T_H-T_C)\ln r \]
-\[ Q_H=mRT_H\ln r+(1-e)mc_v(T_H-T_C) \]
-<div class="box ex"><span class="tag">Worked example · Perfect recovery</span>
-<p>Use 0.10 g of air, \(R=287\) J/(kg K), 600 K and 300 K. Doubling volume from 50 to 100 cm³ gives 11.94 J on expansion. Compression costs 5.97 J. Five cycles per second give 29.84 W of indicated power. With full recovery the efficiency is 50%, the Carnot limit.</p></div>
-<div class="box ex"><span class="tag">Worked example · Replacing lost heat</span>
-<p>Reduce recovery to 70%. With \(c_v=718\) J/(kg K), the extra heat is \(0.30(0.0001)(718)(300)=6.462\) J. Heat input reaches 18.40 J. Efficiency falls to 32.4% while net work stays at 5.97 J. The gas follows the same pressure and volume path.</p></div>
-<h3>For the project</h3>
-<ul>
-<li><b>Kickoff, session 11.</b> You meet this before Unit 6 is taught. Follow one loop in the lab and sketch it on a P–V diagram: expand hot, cool, compress cold, heat. The area inside is the net work of one cycle. The efficiency can wait.</li>
-<li><b>The loop.</b> Trace all four legs. Record volume, temperature and pressure at each corner. The trace slider marks position along the four paths, not elapsed time.</li>
-<li><b>The bench test.</b> Divide rpm by 60 for turns per second. Multiply mean torque by angular speed for shaft power. Practise first with “Testing a model Stirling engine”. Compare shaft power with loop area times cycle frequency.</li>
-<li><b>The limit.</b> Use the measured hot and cold temperatures, in kelvin, in \(1 - T_L/T_H\). At 450 K and 300 K it is one third.</li>
-<li><b>Presentation, session 29.</b> Explain the loop, what you measured and how far to trust it, and where the rest of the limit went. Follow the instructor’s brief and rubric. They decide what to measure and hand in.</li>
-</ul>
+<div class="box why"><span class="tag">Why the regenerator decides the efficiency</span>
+<p>On 1 → 2 and 3 → 4 the temperature is constant, so \(P = mRT/V\) and the work is a logarithm. The other two steps have no change in volume, and no work. With \(r = V_{max}/V_{min}\),</p>
+\[
+W = mR(T_H - T_L)\ln r.
+\]
+<p>The heater pays for the expansion. It also pays for whatever the mesh fails to give back. With \(e\) the share that it does give back,</p>
+\[
+\begin{aligned}
+Q_H ={}& mRT_H\ln r \\
+&+ (1 - e)\,mc_v(T_H - T_L).
+\end{aligned}
+\]
+<p>With \(e = 1\) the second term is gone, and \(W/Q_H = 1 - T_L/T_H\). All the outside heat then enters at \(T_H\) and leaves at \(T_L\), so this is a reversible engine and the second Carnot principle applies. With \(e < 1\) the work is the same and the bill is larger.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Perfect recovery</span>
+<p>An engine holds 0.10 g of air between 600 K and 300 K. The volume goes from 50 to 100 cm³ and back, five times a second. The regenerator returns everything. Find the work of a cycle, the power and the efficiency.</p>
+<ol>
+<li><b>Expand.</b> \(mRT_H\ln r = 0.0001 \times 287 \times 600 \times \ln 2 = 11.94\) J.</li>
+<li><b>Compress.</b> The same at 300 K is half of that, 5.97 J.</li>
+<li><b>Subtract.</b> \(W = 11.94 - 5.97 = 5.97\) J, and five cycles a second give \(29.8\) W.</li>
+<li><b>Divide.</b> \(\eta = 5.97/11.94 = 0.50\), which is \(1 - 300/600\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Replacing lost heat</span>
+<p>The regenerator of that engine returns only 70% of the heat. What changes?</p>
+<ol>
+<li><b>Find what crosses the mesh.</b> \(mc_v(T_H - T_L) = 0.0001 \times 718 \times 300 = 21.54\) J. That is almost twice the heat of the expansion.</li>
+<li><b>Find the shortfall.</b> \(0.30 \times 21.54 = 6.46\) J.</li>
+<li><b>Add it to the bill.</b> \(Q_H = 11.94 + 6.46 = 18.40\) J, and \(\eta = 5.97/18.40 = 0.324\).</li>
+</ol>
+<p>The loop has not moved. A P–V diagram shows the work, and it does not show how well the mesh does its job.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · The same air on a crank</span>
+<p>The ideal steps ask one piston to stand still while the other moves. A crankshaft cannot do that. Put both pistons on one shaft, with the hot one a quarter turn ahead, and keep the air, the temperatures, the largest and smallest volumes and the 70% recovery. What is left?</p>
+<ol>
+<li><b>Find the volumes.</b> Each piston sweeps 35.4 cm³. That leaves 39.6 cm³ that no piston reaches. It is called the dead volume.</li>
+<li><b>Measure the loop.</b> The lab adds up \(P\,dV\) round one turn: 1.61 J. That is 27% of the ideal work.</li>
+<li><b>Find the heat.</b> The hot expansion takes 3.23 J. The mesh now handles 9.50 J and loses 30% of it, 2.85 J. So \(Q_H = 6.08\) J.</li>
+<li><b>Divide.</b> \(\eta = 1.61/6.08 = 0.266\).</li>
+</ol>
+<p>Some of the air is always hot when it should be cold, so the pressure swings less. With perfect recovery the efficiency would still be 50%. The crank costs work, and the mesh costs efficiency.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The regenerator’s heat is not part of \(Q_H\). It goes from the air to the mesh and back again, and never crosses the engine’s boundary. Count only the part that the heater has to replace.</p>
+</div>
+<div class="box key"><span class="tag">Key</span>
+<p>The loop’s area gives the work. The two temperatures give the limit. The regenerator decides how close the engine comes to it.</p>
+</div>
+<p>In the Stirling engine lab, drag the yellow dot round the loop and watch where the air is. Then lower the recovery: the heater’s arrow comes on for the last step as well.</p>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>A real gas may fail to reach the reservoir temperatures at high speed. Leakage, bearing friction and pressure losses reduce shaft output. Holding the modeled path fixed as speed rises assumes heat transfer can keep up.</p></div>
+<p>Real air does not reach the temperature of the metal around it, and the faster the engine turns the further off it is. The mesh also resists the flow. Seals leak, and bearings rub. At some speed the power stops growing, and this model never shows that.</p>
+</div>
+</section>
+
+<section class="topic" id="s10">
+<h2><span class="n">08</span>The Stirling project</h2>
+<p class="lead-in">The project starts in session 11, long before this unit is taught. You can start with the loop alone and add the limit later. Your instructor’s brief decides what to build, measure and hand in. This section covers the thermodynamics that any version of it needs.</p>
+<h3>When to do what</h3>
+<ul>
+<li><b>Session 11, kickoff.</b> Read section 7 as far as the four steps. Open the lab, choose <b>Work it first</b>, and sketch the loop on paper before you reveal it.</li>
+<li><b>Sessions 12–14.</b> Unit 4 teaches work as an area under a curve. Come back and find the area of the loop yourself.</li>
+<li><b>Sessions 20–22.</b> This unit gives the limit. Compare your engine with it.</li>
+<li><b>Session 29, presentation.</b> Show the loop, what you measured, how sure you are of it, and where the rest of the limit went.</li>
+</ul>
+<h3>What to measure, and what each reading gives</h3>
+<ul>
+<li><b>Two temperatures.</b> Measure the metal at the hot end and at the cold end. In kelvin they give the limit \(1 - T_L/T_H\).</li>
+<li><b>Speed.</b> Divide rpm by 60 for turns in a second. Each turn is one cycle.</li>
+<li><b>Pressure and volume together.</b> They draw the loop. Its area times the turns in a second is the <b>indicated power</b>, which the gas gives the piston.</li>
+<li><b>Torque.</b> A brake on the shaft gives it. The <b>shaft power</b> is \(2\pi\) times the torque times the turns in a second. It is less than the indicated power, and friction is the difference.</li>
+<li><b>Heat supplied.</b> For an electric heater it is volts times amps. For a flame, weigh the fuel before and after. Much of a flame’s heat misses the engine, so say which heat you divided by.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · Situation · From bench readings to a result</span>
+<p>A tabletop engine turns at 600 rpm over a 40 W electric heater. Its hot plate is at 200 °C and its cold plate at 40 °C. The piston sweeps 10 cm³. The mean pressure is 118 kPa on the way out and 98 kPa on the way back. These readings are made up. How good is the engine?</p>
+<ol>
+<li><b>Find the loop.</b> \(W = (118 - 98) \times 10^3 \times 10 \times 10^{-6} = 0.200\) J.</li>
+<li><b>Find the power.</b> \(600/60 = 10\) turns a second, so the gas gives 2.00 W.</li>
+<li><b>Find the efficiency.</b> \(2.00/40 = 0.050\).</li>
+<li><b>Find the limit.</b> \(1 - 313.15/473.15 = 0.338\). The engine reaches \(0.050/0.338 = 15\%\) of it.</li>
+<li><b>Ask how sure you are.</b> If each pressure is good to 2 kPa, their difference of 20 is good to \(\sqrt{2^2 + 2^2} = 2.8\) kPa. The work, and all that follows from it, is good to 14%.</li>
+</ol>
+<p>Two readings that are each good to 2% gave a result that is good to 14%, because the work comes from a small difference. Measure that difference directly if you can.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>An efficiency of 5% is not a failure, and 50% would be a mistake. Compare with the limit for your own two temperatures. If the result is above it, look for an error in the readings or the units.</p>
+</div>
+<p>Two problems practise this: “A Stirling engine on the bench” and “Testing a model Stirling engine”. Their numbers are practice data. Use your own readings in your report, and follow the syllabus on AI: page 5 limits it to ideas and organization, and asks you to disclose it.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Many tabletop engines are not built like the lab’s. They have one power piston and a loose block, the displacer, that pushes the air between the hot and cold ends. The loop and the limit work in the same way. The sizes and the crank angle are your engine’s own.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part IV</div>
+  <h2>Beyond the syllabus</h2>
+  <p>The class stops at Entropy, in Unit 7. The gas turbine belongs to Thermodynamics II. It stays here for anyone who wants to see a cycle with real properties of air. Nothing after it depends on it.</p>
+</div>
+
+<section class="topic" id="s5">
+<h2><span class="n">09</span>The gas turbine</h2>
+<p class="lead-in">This lesson goes beyond the syllabus, and the practice exams leave it out. Power stations, ships and aircraft use gas turbines. Air passes through once, but the balance is the same as for a cycle that rejects its heat to the sky. With constant specific heats the efficiency depends on one number.</p>
+<p>The ideal gas turbine follows the Brayton cycle. A compressor squeezes air from state 1 to 2. Burning fuel heats it at constant pressure to state 3. A turbine expands it back to the first pressure, at state 4. The exhaust carries heat away until the next air comes in at state 1. The turbine drives the compressor, and what is left is the net work. Wikipedia’s <a href="https://en.wikipedia.org/wiki/Brayton_cycle" target="_blank" rel="noopener">Brayton cycle</a> describes the machine and its history.</p>
+<div class="box why"><span class="tag">Why the cold-air efficiency depends only on the pressure ratio</span>
+<p>With constant \(k = c_p/c_v\), an isentropic compression of pressure ratio \(r_p\) raises the temperature by</p>
+\[
+\frac{T_2}{T_1} = r_p^{(k-1)/k}.
+\]
+<p>The heat added per kilogram is \(c_p(T_3 - T_2)\) and the heat rejected is \(c_p(T_4 - T_1)\). The two isentropes share the same pressure ratio, so \(T_1/T_2 = T_4/T_3\). The \(c_p\) cancels and</p>
+\[
+\eta = 1 - \frac{T_1}{T_2} = 1 - r_p^{(1-k)/k}.
+\]
+<p>The turbine inlet \(T_3\) drops out. Raising it adds work and heat in the same proportion.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · Constant specific heats</span>
+<p>Take \(k = 1.4\), a pressure ratio of 8 and an inlet at 300 K. Find the exit of the compressor and the efficiency.</p>
+<ol>
+<li><b>Turn the pressure ratio into a temperature ratio.</b> \(8^{0.4/1.4} = 1.811\).</li>
+<li><b>Find the exit.</b> \(T_2 = 300 \times 1.811 = 543\) K.</li>
+<li><b>Find the efficiency.</b> \(\eta = 1 - 1/1.811 = 0.448\).</li>
+</ol>
+<p>The pressure ratio is not a temperature ratio. The exponent \((k-1)/k\) turns one into the other.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · With the air table</span>
+<p>Air enters at 288 K. The pressure ratio is 12 and the turbine inlet is 1473 K (1200 °C). Use the air table in section 11, so that the specific heat can grow. Find the efficiency and the net work.</p>
+<ol>
+<li><b>Read state 1.</b> Between 280 and 300 K: \(h_1 = 14.9\) kJ/kg and \(p_{r1} = 1.209\).</li>
+<li><b>Compress.</b> \(p_{r2} = 12 \times 1.209 = 14.51\). Reading back, \(T_2 = 581\) K and \(h_2 = 313.9\).</li>
+<li><b>Read state 3.</b> Between 1450 and 1500 K: \(h_3 = 1330\) and \(p_{r3} = 560\).</li>
+<li><b>Expand.</b> \(p_{r4} = 560/12 = 46.7\), so \(T_4 = 795\) K and \(h_4 = 543\).</li>
+<li><b>Balance.</b> \(q_{in} = 1330 - 314 = 1016\) and \(q_{out} = 543 - 15 = 528\), so \(w = 488\) kJ/kg and \(\eta = 0.481\).</li>
+</ol>
+<p>Constant \(c_p\) would give \(1 - 12^{-0.2857} = 0.508\). The gas holds more heat when it is hot, so the shortcut is a little hopeful.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Checking an engine’s data sheet</span>
+<p>The <a href="https://en.wikipedia.org/wiki/General_Electric_LM2500" target="_blank" rel="noopener">LM2500</a> is an aircraft engine turned into a power plant. Its listed figures are 25 060 kW, a heat rate of 9705 kJ/kWh, and 70.5 kg/s of exhaust at 566 °C. Do they agree with each other?</p>
+<ol>
+<li><b>Find the fuel’s heat.</b> \(25\,060 \times 9705/3600 = 67\,560\) kW. The efficiency is \(3600/9705 = 0.371\).</li>
+<li><b>Find the exhaust’s heat.</b> At 839 K the air table gives 592 kJ/kg, and at 15 °C it gives 15. So \(70.5 \times 577 = 40\,700\) kW leaves.</li>
+<li><b>Add up what comes out.</b> \(25\,060 + 40\,700 = 65\,760\) kW, against 67 560 kW that goes in.</li>
+</ol>
+<p>The two sides agree within 3%. The rest is heat lost from the machine, and the exhaust is not quite air. The exhaust holds more energy than the electricity, so many stations raise steam with it and drive a second turbine.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A hot afternoon</span>
+<p>The gas turbine of the air-table example works on an afternoon of 38 °C instead of 15 °C. The turbine inlet stays at 1200 °C. What happens to its work?</p>
+<ol>
+<li><b>Compress warmer air.</b> The compressor takes 322 kJ/kg instead of 298. Its work grows with the absolute temperature at the inlet.</li>
+<li><b>Expand.</b> The turbine sees the same inlet and the same ratio, so it still gives 788 kJ/kg.</li>
+<li><b>Subtract.</b> \(w = 788 - 322 = 466\) kJ/kg, down from 489. That is 5% less.</li>
+<li><b>Count the air.</b> Warm air is thinner, by \(288/311 = 0.926\). The same machine swallows 7% less of it.</li>
+</ol>
+<p>Together the power falls by about 12%, on the day when every air conditioner is running. Some stations chill the air at the inlet to win it back.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Choosing a pressure ratio</span>
+<p>A designer has blades that stand 1200 °C, and air at 15 °C. The choice is a ratio of 12 or 18. What does the higher ratio bring?</p>
+<ol>
+<li><b>Efficiency.</b> It rises from 48.1% to 53.5%.</li>
+<li><b>Work of a kilogram.</b> It rises from 489 to 506 kJ/kg.</li>
+<li><b>Look further.</b> The work is largest at a ratio of 21.5, with 507 kJ/kg. Beyond that the compressor takes more than the turbine gains.</li>
+</ol>
+<p>Up to the ridge, both improve. Past it, a higher ratio saves fuel and gives less power from the same air. An engine that must be light stays near the ridge. The ratios of most gas turbines lie between about 11 and 16.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>The net work is not the turbine’s work. In the table example the compressor takes 298 of 788 kJ/kg, which is 38%. The efficiency is also not \(T_1/T_2\). It is one minus that.</p>
+</div>
+<p>In the Gas turbine lab, the ground is the net work. Follow the white ridge: it marks the ratio of most work for each turbine temperature.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>A real compressor takes more work than this one, and a real turbine gives less. With 38% of the work going back to the compressor, small losses in each cost a lot. The next unit puts a number on them.</p>
+</div>
 </section>
 
 <section class="topic" id="s7">
-<h2><span class="n">08</span>Formula sheet</h2>
+<h2><span class="n">10</span>Formula sheet</h2>
 <ul>
 <li>Any cycle, with every term a positive amount: \(Q_H = Q_L + W\).</li>
 <li>Scores: \(\eta = W/Q_H\), \(\mathrm{COP_R} = Q_L/W\), \(\mathrm{COP_{HP}} = Q_H/W = \mathrm{COP_R} + 1\).</li>
 <li>Limits, in kelvin or rankine: \(\eta \le 1 - T_L/T_H\), \(\mathrm{COP_R} \le T_L/(T_H - T_L)\), \(\mathrm{COP_{HP}} \le T_H/(T_H - T_L)\).</li>
 <li>Carnot with an ideal gas: \(q_H = RT_H\ln(v_2/v_1)\), \(q_L = RT_L\ln(v_2/v_1)\).</li>
 <li>Clausius sum of an engine: \(Q_H/T_H - Q_L/T_L\). Negative is possible, zero is reversible, positive is impossible.</li>
+<li>Stirling, with recovery \(e\): \(W = mR(T_H - T_L)\ln r\) and \(Q_H = mRT_H\ln r + (1 - e)mc_v(T_H - T_L)\).</li>
+<li>Power: loop area times cycles a second at the gas, \(2\pi\) times torque times turns a second at the shaft.</li>
 <li>Gas turbine: \(w = (h_3 - h_4) - (h_2 - h_1)\) and \(q_{in} = h_3 - h_2\).</li>
 <li>Gas turbine with constant \(c_p\): \(T_2/T_1 = T_3/T_4 = r_p^{(k-1)/k}\) and \(\eta = 1 - T_1/T_2\).</li>
 <li>Without losses, with the air table: \(p_{r2}/p_{r1} = P_2/P_1\).</li>
@@ -435,11 +567,11 @@ Q_H = Q_L + W.
 </section>
 
 <section class="topic" id="s8">
-<h2><span class="n">09</span>Air table</h2>
+<h2><span class="n">11</span>Air table</h2>
 <p>Air as an ideal gas whose specific heat grows with temperature. \(h\) is zero at 0 °C. \(p_r\) is the relative pressure: along a compression or an expansion without heat or losses, it changes in the same ratio as the pressure. To use it, multiply \(p_r\) by the pressure ratio and read the new temperature beside the result.</p>
 <div data-table="air"></div>
 </section>
 </main>
-<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 6, and OpenStax UP2 §4.2, OpenStax UP2 §4.3 and OpenStax UP2 §4.5. The stations’ temperatures and efficiencies, the LM2500’s figures, Chena’s water temperature and the usual pressure ratios are as Wikipedia listed them in December 2026, on the pages linked above. The heat pump’s curves are from OCHRE 0.9.0 (BSD 3-Clause, © 2020 Alliance for Sustainable Energy, LLC). The air table comes from NASA’s polynomials. Other sizes, flows and loads are chosen for the examples.</footer>
+<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 6, and OpenStax UP2 §4.2, OpenStax UP2 §4.3, OpenStax UP2 §4.4 and OpenStax UP2 §4.5. The stations’ temperatures and efficiencies, the LM2500’s figures, Chena’s water temperature and the usual pressure ratios are as Wikipedia listed them in December 2026, on the pages linked above. The heat pump’s curves are from OCHRE 0.9.0 (BSD 3-Clause, © 2020 Alliance for Sustainable Energy, LLC). The air table comes from NASA’s polynomials. Other sizes, flows and loads are chosen for the examples.</footer>
 </body>
 </html>

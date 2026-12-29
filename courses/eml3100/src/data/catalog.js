@@ -6,7 +6,7 @@ export const EXAMS = [
   ['u1', 'Properties', '6–8', ['phase', 'real-gas']],
   ['u2', 'Closed systems', '12–14', ['piston', 'quench']],
   ['u3', 'Control volumes', '15–17', ['nozzle', 'devices', 'heater']],
-  ['u4', 'Second law', '20–22', ['carnot', 'claims', 'ac', 'brayton', 'stirling']],
+  ['u4', 'Second law', '20–22', ['carnot', 'claims', 'ac', 'stirling', 'brayton']],
   ['u5', 'Entropy', '23–25', ['equilibrium', 'ts', 'efficiency', 'wall']],
 ].map(([id, title, sessions, labs], i) => ({
   id, title, labs, n: i + 1, chapters: String(i + 1),

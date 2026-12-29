@@ -329,7 +329,7 @@ export default [
     exam: 'u4',
     lab: null,
     src: cite('second-law'),
-    topics: ['heat-engine', 'stirling'],
+    topics: ['bench', 'stirling'],
     variety: ['unknown'],
     vars: { rpm: range(240, 1200, 30, 'rpm', RAD_S_PER_RPM), loop: range(0.4, 6, 0.1, 'J'), eta: range(0.35, 0.85, 0.05) },
     // The torque is what the bench reads, to three figures.

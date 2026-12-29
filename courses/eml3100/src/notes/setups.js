@@ -402,10 +402,12 @@ export const SETUPS = {
   },
   u4: {
     s9: [
-      { tag: 'Perfect recovery', lab: 'stirling', scenario: 'ideal',
+      { tag: 'Method · Perfect recovery', lab: 'stirling', scenario: 'ideal',
         read: c => ({ work: [c.work, 5.97], power: [c.power, 29.84], efficiency: [c.efficiency, 0.5] }) },
-      { tag: 'Replacing lost heat', lab: 'stirling', scenario: 'bench',
+      { tag: 'Method · Replacing lost heat', lab: 'stirling', scenario: 'bench',
         read: c => ({ work: [c.work, 5.97], heat: [c.heat, 18.40], efficiency: [c.efficiency, 0.324] }) },
+      { tag: 'Situation · The same air on a crank', lab: 'stirling', scenario: 'crank',
+        read: c => ({ work: [c.work, 1.614], load: [c.load, 9.50], heat: [c.heat, 6.08], efficiency: [c.efficiency, 0.266], dead: [c.dead, 39.6] }) },
     ],
     s1: [
       {
