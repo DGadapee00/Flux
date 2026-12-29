@@ -399,6 +399,32 @@ export const SETUPS = {
         read: (c) => ({ P: [c.elec / KJ, 45.58], Tout: [toC(c.Tout), 41.8], maxGpm: [c.maxGpm, 3.95] }),
       },
     ],
+    s9: [
+      {
+        tag: 'Method · Filling an empty tank',
+        lab: 'fill',
+        scenario: 'empty',
+        read: (c) => ({ T: [toC(c.Tshut), 136.6], m: [c.mend, 0.85] }),
+      },
+      {
+        tag: 'Situation · Topping up a shop tank',
+        lab: 'fill',
+        scenario: 'topup',
+        read: (c) => ({ T: [toC(c.Tshut), 117.3], m: [c.mend, 1.426] }),
+      },
+      {
+        tag: 'Situation · The gauge that falls after the fill',
+        lab: 'fill',
+        scenario: 'cools',
+        read: (c) => ({ T: [toC(c.Tshut), 112.4], p: [c.pshut / KJ, 1000], end: [c.pend / KJ, 760] }),
+      },
+      {
+        tag: 'Situation · Letting air out of a tank',
+        lab: 'fill',
+        scenario: 'vent',
+        read: (c) => ({ T: [toC(c.Tshut), -75.9], m: [c.mend, 0.53] }),
+      },
+    ],
   },
   u4: {
     s9: [

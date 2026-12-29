@@ -63,6 +63,7 @@ export const NOTES = {
       { id: 's7', n: 5, title: 'Solids and liquids', lab: 'quench', ch: ['4'], topics: ['solids-liquids'] },
       { id: 's5', n: 6, title: 'The first law with steam', lab: 'piston', ch: ['4'], topics: ['first-law', 'superheated'] },
       { id: 's6', n: 7, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's8', n: 8, title: 'Gas tables', lab: null, ch: [] },
     ],
   },
   u3: {
@@ -79,7 +80,8 @@ export const NOTES = {
       { id: 's5', n: 5, title: 'Throttles', lab: 'devices', ch: ['5'], topics: ['throttle'] },
       { id: 's6', n: 6, title: 'Mixing chambers and heat exchangers', lab: 'heater', ch: ['5'], topics: ['mixing', 'heat-exchanger'] },
       { id: 's7', n: 7, title: 'Sizing a tankless water heater', lab: 'heater', ch: ['5'], topics: ['english'] },
-      { id: 's8', n: 8, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's9', n: 8, title: 'Filling and emptying tanks', lab: 'fill', ch: ['5'], topics: ['unsteady'] },
+      { id: 's8', n: 9, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },
   u4: {

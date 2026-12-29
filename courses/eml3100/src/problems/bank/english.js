@@ -266,9 +266,9 @@ export default [
     id: 'u3.5.fill-tank',
     title: 'Filling an empty tank',
     exam: 'u3',
-    lab: null,
+    lab: 'fill',
     src: cite('control-volume'),
-    topics: ['control-volume', 'mass-flow'],
+    topics: ['unsteady', 'control-volume'],
     variety: ['configuration'],
     vars: { V: range(50, 500, 10, 'L', 1e-3), p: range(300, 1000, 50, 'kPa', KPA), tC: celsius(10, 40, 2) },
     derive: ($) => {
