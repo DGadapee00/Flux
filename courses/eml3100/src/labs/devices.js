@@ -1,5 +1,6 @@
 /**
- * Shows what a steady-flow device does to enthalpy. The ground is h over pressure and temperature. A valve
+ * Shows what a steady-flow device does to enthalpy. The machine is cut open over its P–h chart, and both
+ * show one state: the fluid's colour in the machine is its temperature on the chart. In 3D the ground is h over pressure and temperature. A valve
  * passes no heat and no work, so the state walks along one level. A turbine takes the state downhill and
  * the height it loses is the work per kilogram. A compressor carries it up. A feed pump raises
  * the pressure nearly a thousand times and hardly climbs, because a liquid's v is so small.
@@ -17,6 +18,7 @@ import { createTrace } from '@flux/shells/scene/box.js';
 import { clock } from '@flux/shells/scene/clock.js';
 import { Arrow, CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
 import { createGround } from '../scene/enthalpy.js';
+import { createMachines } from '../scene/machines.js';
 import { defineScene, term, total } from '../scene/lab.js';
 import { celsius, num, pressure } from '../scene/units.js';
 
@@ -86,12 +88,14 @@ function build(ctx) {
   const [first, last] = [stage.bead(0.11, M.white, false), stage.bead(0.15, M.yellow)];
   for (const o of [first, last]) { o.renderOrder = 7; Object.assign(o.material, { depthTest: false, transparent: true }); }
   return {
-    stage, trace, arrow, first, last, N, grounds: {}, level: line(M.white, 1.8, 0.7), grip: grip(last, 0.6),
+    machines: createMachines(stage, [0, 5.35]), stage, trace, arrow, first, last, N, grounds: {}, level: line(M.white, 1.8, 0.7), grip: grip(last, 0.6),
     tags: {
       one: stage.tag('', { cls: 'part', rank: 7, given: true }),
       two: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
       work: stage.tag('', { cls: 'part', color: CSS.teal, rank: 8, answer: true }),
       level: stage.tag('one level: h does not change', { cls: 'part', rank: 6, answer: true }),
+      flow: stage.tag('', { cls: 'part', rank: 7, given: true }),
+      shaft: stage.tag('', { cls: 'part', color: CSS.teal, rank: 8, answer: true }),
       now: stage.tag('', { cls: 'part', color: CSS.yellow, rank: 5, answer: true }),
       hint: stage.tag('Drag the exit', { cls: 'hint', rank: 8 }),
     },
@@ -105,6 +109,7 @@ export default defineScene({
   id: 'devices', exam: 'u3', title: 'Turbine, pump and valve', hint: 'Drag the yellow exit state.', gapLimit: 1e-6, scenarios,
   scene: {
     views: {
+      machine: { label: 'Machine', flat: true, dir: [0, 0, 1], at: [-0.35, 1.9, 0], w: 5.6, h: 6 },
       space: { label: '3D', dir: [0.62, 0.5, 0.8], at: [0, -0.3, 0], w: 6.1, h: 5.4 },
       map: { label: 'Map', flat: true, dir: [0, 1, 0.001], at: [-0.35, 0, 0.35], w: 5.6, h: 4 },
       drop: { label: 'P–h chart', flat: true, dir: [0, 0, 1], at: [-0.35, -0.1, 0], w: 5.6, h: 3.9 },
@@ -198,6 +203,28 @@ export default defineScene({
     const u = f * (points.length - 1);
     h.trace.draw(points, u);
     const i = min(points.length - 2, Math.floor(u));
+    // The machine stands over the chart in its own view, and is out of the way in the others.
+    const near = face.front && ctx.controls.target.y > 1;
+    h.machines.show(near);
+    const small = innerWidth <= 720;
+    stage.show(tags.flow, near && !small);
+    stage.show(tags.shaft, near && s.device !== 'valve');
+    if (near) {
+      const [cool, hot] = g.limit.T;
+      const along = (key, want) => { const w = (ctx.blind ? 0 : want) * (path.length - 1); const k = min(path.length - 2, Math.floor(w)); const [a, b] = [path[k][key], path[k + 1][key]]; return a === undefined || b === undefined ? a ?? b : a + (w - k) * (b - a); };
+      const spots = h.machines.draw(s.device, {
+        f, go: ctx.blind ? 0 : (s.t ?? WATCH) * 0.16,
+        hue: (q) => (along('T', q) - cool) / (hot - cool), volume: (q) => along('v', q) / along('v', 0),
+        x: (q) => { const x = along('x', q); return x > 0 && x < 1 ? x : 1; },
+      });
+      stage.say(tags.flow, `${num(s.m)} kg/s of ${{ water: s.device === 'pump' || one.x === 0 ? 'water' : 'steam', r134a: 'R-134a', air: 'air' }[s.fluid]}`);
+      tags.flow.position.set(...spots.inlet);
+      if (spots.shaft) {
+        stage.say(tags.shaft, `${s.device === 'turbine' ? 'generator' : 'motor'}: ${power(abs(c.W))}`);
+        const [x, y] = spots.shaft;
+        tags.shaft.position.set(x + (small ? Math.sign(x) * 1.6 : 0), y, 0);
+      }
+    }
     const mix = (k) => path[i][k] + (u - i) * (path[i + 1][k] - path[i][k]);
     const done = f > 0.995;
     h.trace.dot.visible = !done;
@@ -220,19 +247,25 @@ export default defineScene({
     }
     stage.say(tags.work, `work ${w >= 0 ? 'out' : 'in'} ${perKg(w)}`);
     const pumping = s.device === 'pump';
-    tags.work.position.set(here[0] + (here[0] < -2 ? 1.6 : -1.5), pumping ? here[1] + 0.95 : (A[1] + here[1]) / 2, here[2]);
+    // Beside the arrow, on the side the path does not cross.
+    const squeezing = s.device === 'compressor';
+    const wide = small ? 2.4 : 1.4;
+    if (pumping) tags.work.position.set(here[0] - wide, here[1] + 0.34, here[2]);
+    else tags.work.position.set(here[0] + (squeezing || here[0] < -2 ? wide : -wide), squeezing ? A[1] + 0.35 * (here[1] - A[1]) : (A[1] + here[1]) / 2, here[2]);
     stage.show(tags.work, !flat && !face.above && (h.arrow.visible || pumping));
 
     stage.say(tags.one, `in: ${pressure(one.p)}, ${celsius(one.T)}`);
     const right = A[0] > 1.6;
     tags.one.position.set(A[0] + (right ? -0.9 : 0.2), A[1] + (face.above ? 0 : flat || A[1] < 2.2 ? 0.5 : 0.42), A[2] - (face.above ? 0.42 : 0));
+    if (squeezing && face.front) tags.one.position.set(A[0] - wide, A[1] + 0.1, A[2]);
     stage.say(tags.two, `${pressure(two.p)}, ${celsius(two.T)}${two.x > 0 && two.x < 1 ? `, x = ${two.x.toFixed(2)}` : ''}`);
     tags.two.position.set(B[0] + (B[0] < -1.5 ? 1.2 : B[0] > 2 ? -1 : 0), B[1] - (face.above ? 0 : 0.5), B[2] + (face.above ? 0.45 : 0));
+    if (squeezing && face.front) tags.two.position.set(B[0] - 1.2, B[1] + 0.42, B[2]);
     stage.show(tags.level, flat && !face.end && done);
     const mid = points[points.length >> 1];
     tags.level.position.set(mid[0], mid[1] + (face.above ? 0 : 0.36), mid[2] - (face.above ? 0.36 : 0));
     stage.say(tags.now, `${pressure(mix('p'))}, ${celsius(mix('T'))}`);
-    tags.now.position.set(here[0], here[1] + (face.above ? 0 : 0.45), here[2] - (face.above ? 0.4 : 0));
+    tags.now.position.set(here[0] - (squeezing && face.front ? wide : 0), here[1] + (face.above ? 0 : 0.45), here[2] - (face.above ? 0.4 : 0));
     stage.show(tags.now, !done && f > 0.05);
     tags.hint.position.set(B[0] + (B[0] < -2 ? 1.2 : 0), B[1] - (face.above ? 0 : 1.05), B[2] + (face.above ? 1 : 0));
     stage.show(tags.hint, h.offered && !ctx.blind && done);
@@ -244,8 +277,8 @@ export default defineScene({
     + (s.device === 'valve' ? total('work', 'none') : term(`work ${c.w >= 0 ? 'out' : 'in'} per kg`, perKg(c.w), CSS.teal) + total(`power ${c.w >= 0 ? 'out' : 'in'}`, power(abs(c.W)))),
   coach(s, c) {
     if (s.device === 'turbine') return { title: 'Height lost is work done', body: `Each kilogram leaves ${perKg(c.w)} lower than it came, and the shaft takes all of it. ${num(s.m)} kg every second makes ${power(c.W)}. On the way down the steam reaches the boiling cliff and some of it turns to water, so the exit lies part of the way down.` };
-    if (s.device === 'compressor') return { title: 'Work lifts the enthalpy', body: `For an ideal gas the ground is level along the pressure, so h and T climb together. The motor pays ${perKg(c.w)}, and the air leaves at ${celsius(c.T2)}. That is why a compressor has a cooler after it.` };
-    if (s.device === 'pump') return { title: 'Squeezing a liquid costs little', body: `The pressure rises ${num(s.p2 / c.p1)} times and the height hardly changes. Work in is about v times the rise in pressure, and a liquid's v is small: ${perKg(c.w)} here. Vapour has a far larger v, so a turbine gives back far more than its feed pump takes.` };
+    if (s.device === 'compressor') return { title: 'Work lifts the enthalpy', body: `For an ideal gas the ground is level along the pressure, so h and T climb together. The motor pays ${perKg(c.w)}, and the air leaves at ${celsius(c.T2)}. That is why a compressor has a cooler after it. The picture follows one cylinder full of air. Over many strokes the flow is steady.` };
+    if (s.device === 'pump') return { title: 'Squeezing a liquid costs little', body: `The pressure rises ${num(s.p2 / c.p1)} times and the height hardly changes. Work in is about v times the rise in pressure, and a liquid's v is small: ${perKg(c.w)} here. Vapour has a far larger v, so a turbine gives back far more than its feed pump takes. The picture shows one wheel. A real feed pump has several in a row.` };
     if (s.fluid === 'air') return { title: 'Level ground', body: 'A valve keeps h. For an ideal gas h depends on temperature alone, so keeping h keeps T. The pressure is gone and no work was done for it.' };
     if (s.fluid === 'r134a') return { title: 'Cold from a valve', body: `Warm liquid goes in. At the low pressure it can only stay liquid if it is much colder, so ${num((c.x2 ?? 0) * 100, 2)}% of it boils and takes its heat from the rest. It leaves at ${celsius(c.T2)} with the same h, and nothing was pumped out.` };
     return c.x2 !== null ? { title: 'Hot liquid flashes', body: `The level leads into the boiling cliff. ${num(c.x2 * 100, 2)}% of the water turns to steam, and the rest cools to the boiling temperature at the new pressure.` }

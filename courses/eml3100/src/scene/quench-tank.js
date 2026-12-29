@@ -5,6 +5,7 @@
  * 500 °C. Once the water boils, bubbles rise from the part, steam leaves and the level falls.
  */
 import { M, THREE } from '@flux/shells/scene/stage.js';
+import { drift } from './drift.js';
 import { cutaway, part, rod, std } from './solids.js';
 
 const { PI, cbrt, cos, max, min, round, sin } = Math;
@@ -106,16 +107,15 @@ export function createQuenchTank(stage, at) {
       bubbles.visible = steam.visible = boil > 0.02;
       bubbles.count = round(34 * min(1, 0.25 + boil));
       for (let i = 0; i < bubbles.count; i++) {
-        const u = (i * 0.618 + 0.9 * run) % 1;
-        const a = i * 2.4;
-        const x = half * 0.95 * sin(a) + 0.08 * sin(9 * u + i);
+        const [u, across] = drift(i, 0.9 * run);
+        const x = half * 0.95 * (2 * across - 1) + 0.08 * sin(9 * u + i);
         bubbles.setMatrixAt(i, m4.makeTranslation(max(-R + 0.1, min(R - 0.1, x)), min(level - 0.05, deep - 0.3 * half + u * (level - deep + 0.3 * half)), 0.04));
       }
       steam.count = round(16 * min(1, 0.3 + boil));
       for (let i = 0; i < steam.count; i++) {
-        const u = (i * 0.618 + 0.28 * run) % 1;
+        const [u, across] = drift(i, 0.28 * run);
         const s = (0.5 + 1.1 * u) * (1 - 0.6 * u * u);
-        m4.makeScale(s, s, s).setPosition(0.75 * sin(i * 2.4) * (0.6 + 0.6 * u), level + 0.15 + 1.5 * u, 0.1);
+        m4.makeScale(s, s, s).setPosition(0.75 * (2 * across - 1) * (0.6 + 0.6 * u), level + 0.15 + 1.5 * u, 0.1);
         steam.setMatrixAt(i, m4);
       }
       for (const o of [bubbles, steam]) o.instanceMatrix.needsUpdate = true;

@@ -151,6 +151,7 @@ for (const [key, set] of Object.entries(NOTES)) {
     if (!citations.has(`${m[1]} ${m[2]}`)) fail(name, `"${m[0]}" is not a citation in textbook.js`);
   }
 
+  if (/data-table="/.test(html) && !set.load.toString().includes('fillTables')) fail(name, 'its loader does not fill the tables it asks for');
   for (const [, id] of html.matchAll(/data-table="([^"]+)"/g)) {
     if (!TABLES[id]) fail(name, `no table "${id}" in src/notes/tables.js`);
     else if (/NaN|undefined|Infinity/.test(TABLES[id]())) fail(name, `table "${id}" has an empty cell`);

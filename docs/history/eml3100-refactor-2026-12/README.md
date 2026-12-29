@@ -28,6 +28,9 @@ What each rebuilt unit replaced. The design is
 | `notes/u1-properties.html`, `notes/u2-first-law.html` | Units 3 and 4 while they still taught pressure, manometers and the first look at the first law |
 | `labs/balance.js` | The hot-water tank as two graphs, with no tank |
 | `labs/stirling.js`, `labs/stirling-model.js` | The Stirling engine as one flat graph, traced with a slider |
+| `labs/quench.js` | A quench as two graphs, with no part and no water |
+| `labs/heater.js` | The heat exchangers as one graph, with no equipment |
+| `labs/devices.js` | Turbine, compressor, pump and valves as a path over ground, with no machine |
 | `labs/diagram.js`, `labs/widgets.js` | The drawing helpers and sliders of the last flat lab |
 
 ## Unit 2

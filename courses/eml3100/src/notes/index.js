@@ -54,7 +54,7 @@ export const NOTES = {
     title: 'First law for closed systems',
     chapters: '4',
     file: 'u2-first-law.html',
-    load: () => import('./content/u2-first-law.html?raw').then((m) => m.default),
+    load: () => import('./content/u2-first-law.html?raw').then((m) => fillTables(m.default)),
     sections: [
       { id: 's1', n: 1, title: 'The balance for a closed system', lab: null, ch: ['4'], topics: ['first-law'] },
       { id: 's2', n: 2, title: 'Boundary work', lab: 'piston', ch: ['4'], topics: ['boundary-work'], home: true },
