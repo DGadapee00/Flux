@@ -8,8 +8,8 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 6 · Chapter 6 · Further reading · Yan Ch 6</p>
   <h1>Cycles and the second law</h1>
-  <p class="lede">Units 2 and 3 showed that energy is conserved. They never said how much heat can become work. A power station lets go of more heat than it sends out as electricity, and no design can end that. This unit explains why. Part I treats devices that run in cycles: engines that turn heat into work, and refrigerators that use work to move heat. Part II finds the most that any of them can do between two temperatures, and uses it to reject impossible claims. Part III sets real machines against that limit: a gas turbine, and a heat pump through a winter and a summer.</p>
-  <p><strong>Sessions 20–22</strong> · Second Law homework. For the Stirling project, use measured reservoir temperatures in kelvin to bound efficiency. At 450 K and 300 K the limit is one third. Explain why friction and finite temperature differences lower real output.</p>
+  <p class="lede">Units 4 and 5 showed that energy is conserved. They never said how much heat can become work. A power station lets go of more heat than it sends out as electricity, and no design can end that. This unit explains why. Part I treats devices that run in cycles: engines that turn heat into work, and refrigerators that use work to move heat. Part II finds the most that any of them can do between two temperatures, and uses it to reject impossible claims. Part III sets real machines against that limit: a gas turbine, and a heat pump through a winter and a summer.</p>
+  <p><strong>Sessions 20–22</strong> · Second Law homework. The Stirling project starts in session 11 and is presented in session 29. Section 7 holds everything for it.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -406,7 +406,14 @@ Q_H = Q_L + W.
 <p>Use 0.10 g of air, \(R=287\) J/(kg K), 600 K and 300 K. Doubling volume from 50 to 100 cm³ gives 11.94 J on expansion. Compression costs 5.97 J. Five cycles per second give 29.84 W of indicated power. With full recovery the efficiency is 50%, the Carnot limit.</p></div>
 <div class="box ex"><span class="tag">Worked example · Replacing lost heat</span>
 <p>Reduce recovery to 70%. With \(c_v=718\) J/(kg K), the extra heat is \(0.30(0.0001)(718)(300)=6.462\) J. Heat input reaches 18.40 J. Efficiency falls to 32.4% while net work stays at 5.97 J. The gas follows the same pressure and volume path.</p></div>
-<p>For the project, trace all four legs and record volume, temperature and pressure at each corner. The trace slider marks position along the four paths, not elapsed time. To compare with a bench test, divide rpm by 60 for turns per second. Multiply mean torque by angular speed for shaft power. Practise that first with “Testing a model Stirling engine”. Compare shaft power with loop area times cycle frequency. Explain losses and estimate uncertainty before presenting a result.</p>
+<h3>For the project</h3>
+<ul>
+<li><b>Kickoff, session 11.</b> You meet this before Unit 6 is taught. Follow one loop in the lab and sketch it on a P–V diagram: expand hot, cool, compress cold, heat. The area inside is the net work of one cycle. The efficiency can wait.</li>
+<li><b>The loop.</b> Trace all four legs. Record volume, temperature and pressure at each corner. The trace slider marks position along the four paths, not elapsed time.</li>
+<li><b>The bench test.</b> Divide rpm by 60 for turns per second. Multiply mean torque by angular speed for shaft power. Practise first with “Testing a model Stirling engine”. Compare shaft power with loop area times cycle frequency.</li>
+<li><b>The limit.</b> Use the measured hot and cold temperatures, in kelvin, in \(1 - T_L/T_H\). At 450 K and 300 K it is one third.</li>
+<li><b>Presentation, session 29.</b> Explain the loop, what you measured and how far to trust it, and where the rest of the limit went. Follow the instructor’s brief and rubric. They decide what to measure and hand in.</li>
+</ul>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>A real gas may fail to reach the reservoir temperatures at high speed. Leakage, bearing friction and pressure losses reduce shaft output. Holding the modeled path fixed as speed rises assumes heat transfer can keep up.</p></div>
 </section>

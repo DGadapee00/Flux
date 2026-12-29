@@ -53,11 +53,11 @@ function dryTable(v) {
 
 /** Critical constants as OpenStax UP2 §2.1 lists them. */
 const GASES = {
-  nitrogen: { name: 'nitrogen', Tc: 126.2, pc: 3.39 * MPA },
-  oxygen: { name: 'oxygen', Tc: 154.8, pc: 5.08 * MPA },
-  co2: { name: 'carbon dioxide', Tc: 304.2, pc: 7.39 * MPA },
-  ammonia: { name: 'ammonia', Tc: 405.5, pc: 11.28 * MPA },
-  so2: { name: 'sulfur dioxide', Tc: 430.7, pc: 7.88 * MPA },
+  nitrogen: { name: 'nitrogen', Tc: 126.2, pc: 3.39 * MPA, M: 28.013 },
+  oxygen: { name: 'oxygen', Tc: 154.8, pc: 5.08 * MPA, M: 31.999 },
+  co2: { name: 'carbon dioxide', Tc: 304.2, pc: 7.39 * MPA, M: 44.010 },
+  ammonia: { name: 'ammonia', Tc: 405.5, pc: 11.28 * MPA, M: 17.031 },
+  so2: { name: 'sulfur dioxide', Tc: 430.7, pc: 7.88 * MPA, M: 64.064 },
 };
 const label = ($) => ($.slot === 'first' ? [GASES[$.light], GASES[$.heavy]] : [GASES[$.heavy], GASES[$.light]]);
 
@@ -473,6 +473,61 @@ export default [
       read: (c, state, $) => ({ m: $.V / c.v }),
     },
     cases: [kase(cite('non-ideal'), { V: 12, bar: 200, tC: 20 }, { ideal: 2.852, m: 2.780 })],
+  }),
+
+  problem({
+    id: 'u1.3.vdw',
+    title: 'An equation with size and attraction',
+    exam: 'u1',
+    ch: '3',
+    lab: null,
+    src: cite('critical-constants'),
+    topics: ['compressibility', 'ideal-gas'],
+    variety: ['configuration'],
+    vars: {
+      m: range(0.4, 2, 0.1, 'kg'),
+      V: range(10, 40, 2, 'L', LITRE),
+      tC: celsius(40, 120, 5),
+      g: choice(['nitrogen', 'nitrogen'], ['co2', 'carbon dioxide'], ['so2', 'sulfur dioxide'], ['ammonia', 'ammonia']),
+    },
+    derive: ($) => {
+      const { Tc, pc, M } = GASES[$.g];
+      const R = (R_UNIVERSAL * 1e3) / M;
+      const v = $.V / $.m;
+      const T = fromC($.tC);
+      const a = (27 * R * R * Tc * Tc) / (64 * pc);
+      const b = (R * Tc) / (8 * pc);
+      return { R, v, T, a, b, ideal: (R * T) / v, p: (R * T) / (v - b) - a / (v * v) };
+    },
+    // Above its critical temperature, or thin enough to be all vapour, and far enough from ideal to matter.
+    valid: ($) => { const { Tc, pc } = GASES[$.g]; return $.T > 1.02 * Tc || $.p < 0.35 * pc ? $.v > 4 * $.b && Math.abs($.p / $.ideal - 1) > 0.02 : false; },
+    text: (T, $, sig) => String.raw`${T.m} kg of ${T.g} is in a ${T.V} L cylinder at ${T.tC} °C. Its gas constant is $${sig($.R / 1e3)}$ kJ/(kg·K). For van der Waals, $a = ${sig($.a / 1e3)}$ kPa·m⁶/kg² and $b = ${sig($.b)}$ m³/kg. Find the pressure from the ideal-gas law, and then from the van der Waals equation.`,
+    parts: [
+      num('ideal', ($) => $.ideal, 'kPa', { scale: KPA, label: 'ideal gas', traps: [[($) => ($.R * $.tC) / $.v, 'The gas law needs kelvins.'], [($) => $.ideal * $.m, 'Use the specific volume, V/m, or put the mass in once.']] }),
+      num('p', ($) => $.p, 'kPa', {
+        scale: KPA, tol: 0.008, label: 'van der Waals',
+        traps: [
+          [($) => ($.R * $.T) / ($.v - $.b), 'That allows for the size of the molecules. Now take off a/v² for their attraction.'],
+          [($) => $.ideal - $.a / $.v ** 2, 'That allows for attraction. The molecules also take up room: use v − b.'],
+          [($) => ($.R * $.T) / ($.v - $.b) + $.a / $.v ** 2, 'Attraction lowers the pressure on the wall. Subtract a/v².'],
+        ],
+      }),
+    ],
+    level: 2,
+    hints: ['Both equations want the specific volume. Find it first.', String.raw`$P = \dfrac{RT}{v-b} - \dfrac{a}{v^2}$.`],
+    steps: ($, sig) => [
+      String.raw`$v = ${sig($.V)}/${sig($.m)} = ${sig($.v)}$ m³/kg and $T = ${sig($.T)}$ K.`,
+      String.raw`Ideal: $RT/v = ${sig($.R / 1e3)} \times ${sig($.T)}/${sig($.v)} = ${sig($.ideal / 1e3)}$ kPa.`,
+      String.raw`Van der Waals: $RT/(v-b) = ${sig(($.R * $.T) / ($.v - $.b) / 1e3)}$ kPa and $a/v^2 = ${sig($.a / $.v ** 2 / 1e3)}$ kPa.`,
+      String.raw`$P = ${sig($.p / 1e3)}$ kPa, so $Z = ${sig($.p / $.ideal)}$.`,
+    ],
+    // The same equation in reduced form, with every quantity divided by its critical value.
+    second: ($) => {
+      const { Tc, pc } = GASES[$.g];
+      const [t, w] = [$.T / Tc, $.v / (3 * $.b)];
+      return { ideal: (($.m * $.R * $.T) / $.V) / KPA, p: (pc * ((8 * t) / (3 * w - 1) - 3 / (w * w))) / KPA };
+    },
+    cases: [kase(cite('critical-constants'), { m: 1, V: 20, tC: 40, g: 'co2' }, { ideal: 2958, p: 2638 })],
   }),
 
   problem({
