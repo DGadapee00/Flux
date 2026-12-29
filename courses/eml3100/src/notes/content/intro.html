@@ -1,34 +1,374 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Introduction</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Introduction and basic concepts</title>
+</head>
 <body>
 <header class="top">
-  <p class="eyebrow">EML 3100 · Spring 2027 · Chapter 1</p>
-  <h1>Introduction</h1>
-  <p class="lede">Sessions 1–2 · Start with the system boundary. Then measure pressure in the manometer. Finish with Intro practice.</p>
+  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 1 · Chapter 1 · Further reading · Yan Ch 1–2</p>
+  <h1>Introduction and basic concepts</h1>
+  <p class="lede">Thermodynamics follows energy: where it is stored, how it moves, and what limits its use. Every problem starts the same way. Draw a boundary, name the state inside it, and write the numbers in units that agree. Part I does the first two. Part II handles units in both systems and builds the temperature scales. Part III measures pressure, which is the first property you can read off an instrument.</p>
+  <p><strong>Sessions 1–2</strong> · Intro homework. Exam I (session 10) comes after Units 1 to 3.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key</span>
+    <span><i style="background:transparent;outline:1px dashed var(--text-muted)"></i>What the model leaves out</span>
+  </div>
   <nav class="toc" aria-label="Contents">
-    <a href="#s1"><span>01</span>Systems, states and units</a>
-    <a href="#s2"><span>02</span>Pressure and temperature</a>
+    <h3>Part I · Systems and states</h3>
+    <a href="#s1"><span>01</span>Systems and boundaries</a>
+    <a href="#s2"><span>02</span>Properties, states and processes</a>
+    <h3>Part II · Units and temperature</h3>
+    <a href="#s3"><span>03</span>Units in two systems</a>
+    <a href="#s4"><span>04</span>Temperature and the zeroth law</a>
+    <h3>Part III · Pressure</h3>
+    <a href="#s5"><span>05</span>Pressure, gauge and absolute</a>
+    <a href="#s6"><span>06</span>Manometers and barometers</a>
+    <h3>Reference</h3>
+    <a href="#s7"><span>07</span>Formula sheet</a>
   </nav>
 </header>
 <main>
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Systems and states</h2>
+  <p>No equation in this course works until you say what it is about. Part I draws the line around a system and decides what can cross it. Then it says what you must know to describe what is inside.</p>
+</div>
+
 <section class="topic" id="s1">
-<h2><span class="n">01</span>Systems, states and units</h2>
-<p class="lead-in">Draw the boundary before choosing an equation. A closed system follows fixed mass. A control volume can admit flow. An isolated system exchanges neither mass nor energy.</p>
-<p>A state describes equilibrium properties. A process connects states. A cycle returns to its initial state. Two independent intensive properties fix a simple compressible pure substance in equilibrium. Pressure and temperature are dependent at saturation.</p>
-<div class="box ex"><span class="tag">Worked example</span>
-<p>A sealed piston holds 2 kg in 0.6 m³. Its specific volume is 0.3 m³/kg. Double both mass and volume and the ratio stays fixed. Mass and volume are extensive. Specific volume is intensive. Open the inlet to fill the cylinder and use a control volume around it.</p></div>
+<h2><span class="n">01</span>Systems and boundaries</h2>
+<p class="lead-in">The first line of every solution is a sketch with a dashed line round something. What crosses that line decides which balance you may write. This section names the three cases.</p>
+<p>A system is the matter or the region you choose to study. Everything else is the surroundings. The boundary is the surface between them. It can be real, like a tank wall, or imagined, like the plane of an open doorway. It can stay still or move. Yan §1.2 sets out these words.</p>
+<ul>
+<li><b>Closed system</b>, or control mass. No mass crosses. Heat and work can. Gas sealed under a piston is one, even while the piston moves.</li>
+<li><b>Open system</b>, or control volume. Mass crosses, and so can heat and work. A pump, a nozzle and a car engine are open.</li>
+<li><b>Isolated system</b>. Nothing crosses: no mass, no heat, no work.</li>
+</ul>
+<p>Heat and work are the two ways energy crosses without mass. Heat is driven by a temperature difference. Work is every other way: a moving piston, a turning shaft, a current in a wire.</p>
+<div class="box ex"><span class="tag">Worked example · Method · One tank, three boundaries</span>
+<p>A compressor pushes 0.5 kg of air each minute into a steel tank that already holds 2 kg. It runs for 6 minutes. Describe the system in three ways, and find the mass at the end.</p>
+<ol>
+<li><b>Follow the inside of the tank.</b> Air crosses at the inlet, so this is a control volume. Its mass grows: \(2 + 0.5 \times 6 = 5\) kg.</li>
+<li><b>Follow the 5 kg of air that ends up inside.</b> At the start, 2 kg of it is in the tank and 3 kg is still outside. No mass crosses this boundary. It is a closed system, and its boundary shrinks as the air is pushed in.</li>
+<li><b>Follow the tank, the compressor and the whole sealed, insulated room.</b> If no power line crosses either, nothing does. That system is isolated. A cord to the wall makes it closed instead, because electric work crosses.</li>
+</ol>
+<p>All three are correct. The first needs a balance with flow in it. The second needs only the balance for a fixed mass. Choosing the boundary is choosing how hard the problem will be.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Is it heat or work?</span>
+<p>An electric kettle warms water with a coil. Does the water receive heat or work?</p>
+<ol>
+<li><b>Draw the line round the water alone.</b> The coil is outside and hotter. Energy crosses because of the temperature difference. It is heat.</li>
+<li><b>Draw the line round the water and the coil together.</b> Now the wire crosses the boundary, and a current carries the energy in. It is electric work.</li>
+</ol>
+<p>The energy is the same amount either way. The name depends on the line, so draw the line before you name anything.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Draw the boundary first. Ask whether mass crosses it. No mass means a closed system. Any inlet or outlet means a control volume.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Closed does not mean insulated, and it does not mean rigid. A sealed balloon in the sun is closed. It takes in heat, and its skin moves. The only thing a closed system refuses is mass.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Real seals leak and real insulation conducts. A system is closed or insulated when what gets through is small beside everything else in the problem. That is a judgement, and it belongs in your list of assumptions.</p>
+</div>
 </section>
+
 <section class="topic" id="s2">
-<h2><span class="n">02</span>Pressure and temperature</h2>
-<p class="lead-in">An instrument reads relative to a reference. Use absolute pressure and absolute temperature in gas laws.</p>
-<p>Thermal equilibrium means no net heat passes between bodies in thermal contact. Two bodies in thermal equilibrium with the same thermometer are in equilibrium with each other. Add 273.15 to Celsius for kelvin or 459.67 to Fahrenheit for rankine.</p>
-<div class="box ex"><span class="tag">Worked example</span>
-<p>A gauge reads 30 psig where the atmosphere is 14.2 psia. The tank is at 44.2 psia. At 80 °F its absolute temperature is 539.67 °R. In the lab, walk down a water column by 0.20 m. With density 1000 kg/m³ and gravity 9.81 m/s², pressure rises by 1962 Pa. Going up reverses the sign. Only vertical height counts.</p></div>
+<h2><span class="n">02</span>Properties, states and processes</h2>
+<p class="lead-in">The boundary is drawn. Now describe what is inside. A few numbers do it, and this section says which numbers count, how many you need, and what it means for them to change.</p>
+<p>A property is a number that belongs to the system at one moment: mass, volume, pressure, temperature, energy. It does not depend on how the system got there. Heat and work are not properties. They describe a crossing.</p>
+<p>Extensive properties grow with the size of the system: mass \(m\), volume \(V\), energy \(E\). Intensive ones do not: temperature, pressure, density. Yan §1.3 draws that line. Divide an extensive property by mass and it becomes intensive. It is then called specific, and it gets a small letter:</p>
+\[
+v = \frac{V}{m}, \qquad \rho = \frac{m}{V} = \frac{1}{v}
+\]
+<p>Specific volume \(v\) and density \(\rho\) say the same thing. The tables in Unit 3 print \(v\). Specific gravity compares a density with that of water, taken as 1000 kg/m³ or 62.4 lbm/ft³. A liquid of specific gravity 0.85 has a density of 850 kg/m³.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Cut the tank in half</span>
+<p>A tank of 0.60 m³ holds 510 kg of oil at 20 °C. Find its density, specific volume and specific gravity. Then slide a wall into the middle. Which numbers change for one half?</p>
+<ol>
+<li><b>Divide.</b> \(\rho = 510/0.60 = 850\) kg/m³, and \(v = 1/850 = 0.001176\) m³/kg.</li>
+<li><b>Compare with water.</b> The specific gravity is \(850/1000 = 0.85\).</li>
+<li><b>Take one half.</b> It has 255 kg in 0.30 m³. Mass and volume halved. Density, specific volume and temperature are what they were.</li>
+</ol>
+<p>That is a quick test for any property. Cut the system in two. Whatever halves is extensive.</p>
+</div>
+<h3>State and equilibrium</h3>
+<p>The state is the condition of the system, given by its properties. They have one value each only when the system is in equilibrium: the temperature is even, the pressures balance, and nothing changes when the system is left alone. Yan §1.4 defines state, process and cycle.</p>
+<p>How many properties fix a state? For a simple compressible substance, such as water, air or a refrigerant, two are enough, when they are intensive and independent. This is the state postulate, and Unit 3 shows why it holds and where \(T\) and \(P\) stop being independent.</p>
+<h3>Process, path and cycle</h3>
+<p>A process takes a system from one state to another. The path is the series of states in between. When the change is slow enough for the system to stay close to equilibrium all the way, the process is quasi-equilibrium, and the path can be drawn as a line on a diagram. Four paths have names worth learning now:</p>
+<ul>
+<li>isothermal: \(T\) stays constant</li>
+<li>isobaric: \(P\) stays constant</li>
+<li>isochoric: \(V\) stays constant</li>
+<li>adiabatic: no heat crosses</li>
+</ul>
+<p>A cycle ends where it began. Every property returns to its first value, so the change in any property over a cycle is zero. A Stirling engine and a refrigerator both run on that fact.</p>
+<p>Steady is a different word. A steady device has properties that do not change with time, though they may differ from place to place.</p>
+<div class="box ex"><span class="tag">Worked example · Situation · Steady, or in equilibrium?</span>
+<p>A steel rod runs from a furnace at 400 °C to a bucket of ice water at 0 °C. After an hour, a sensor at its middle reads a constant 200 °C. Is the rod in equilibrium?</p>
+<ol>
+<li><b>Ask whether anything changes in time.</b> No sensor on the rod changes its reading. The rod is steady.</li>
+<li><b>Ask whether it is even throughout.</b> It is 400 °C at one end and 0 °C at the other. It has no single temperature.</li>
+<li><b>Isolate it.</b> Pull it out and wrap it in insulation. The hot end cools and the cold end warms. Something happened when it was left alone, so it was not in equilibrium.</li>
+</ol>
+<p>Steady means nothing changes in time. Equilibrium means nothing would change if you cut the system off. Unit 5 is about devices that are steady and never in equilibrium.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>A property depends on the state alone. Over any process its change is final minus initial, whatever the path. Over a cycle its change is zero.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Specific gravity has no units. Do not put it into an equation in place of a density. Multiply it by 1000 kg/m³ or 62.4 lbm/ft³ first.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Density is treated as smooth, as if matter had no grains. That fails only when the sample is so small or so thin that few molecules are in it, such as high in the atmosphere.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Units and temperature</h2>
+  <p>A state is a set of numbers, and a number without its unit says nothing. This course uses SI and English units, and the exams can ask for either. Part II makes both systems safe to use, then sets out the four temperature scales.</p>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">03</span>Units in two systems</h2>
+<p class="lead-in">SI builds force from mass. The English system names both a pound of mass and a pound of force, and that is where most errors start. This section gives one habit that prevents them.</p>
+<p>In SI, one newton gives one kilogram an acceleration of 1 m/s². In the English system, one pound-force is the weight of one pound-mass in standard gravity. So:</p>
+\[
+1\ \text{lbf} = 32.174\ \frac{\text{lbm}\cdot\text{ft}}{\text{s}^2}
+\]
+<p>Read that as a ratio equal to one, and multiply by it when lbm must turn into lbf. Newton's law then reads \(F = ma/32.174\) with \(m\) in lbm, \(a\) in ft/s² and \(F\) in lbf.</p>
+<div class="box ex"><span class="tag">Worked example · Method · A pound here and on the Moon</span>
+<p>A tool case has a mass of 150 lbm. What does it weigh on a high mountain, where \(g = 32.1\) ft/s², and on the Moon, where \(g = 5.32\) ft/s²?</p>
+<ol>
+<li><b>Write the weight with the ratio in it.</b> \(W = mg/32.174\).</li>
+<li><b>On the mountain.</b> \(150 \times 32.1/32.174 = 149.7\) lbf.</li>
+<li><b>On the Moon.</b> \(150 \times 5.32/32.174 = 24.8\) lbf.</li>
+</ol>
+<p>The mass is 150 lbm in both places. On Earth the two numbers nearly match, so a missing 32.174 hides until the problem has an acceleration in it.</p>
+</div>
+<div class="box why"><span class="tag">Why every term must have the same unit</span>
+<p>Only like things add. In \(h + V^2/2\), the first term is energy for each kilogram. The second looks like a speed squared. Work out its unit:</p>
+\[
+\frac{\text{m}^2}{\text{s}^2} = \frac{\text{kg}\cdot\text{m}^2}{\text{kg}\cdot\text{s}^2} = \frac{\text{N}\cdot\text{m}}{\text{kg}} = \frac{\text{J}}{\text{kg}}
+\]
+<p>So \(V^2/2\) comes out in J/kg, and \(h\) is printed in kJ/kg. Divide by 1000 before adding. In English units the divisor is \(32.174 \times 778.17 = 25\,037\) ft²/s² for each Btu/lbm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · How much does speed matter?</span>
+<p>Steam leaves a pipe at 250 m/s, which is 820 ft/s. Its enthalpy is near 3000 kJ/kg. Is the kinetic energy worth keeping?</p>
+<ol>
+<li><b>In SI.</b> \(V^2/2 = 250^2/2 = 31\,250\) J/kg, which is 31.25 kJ/kg.</li>
+<li><b>In English units.</b> \(820^2/(2 \times 25\,037) = 13.43\) Btu/lbm.</li>
+<li><b>Compare.</b> \(31.25/3000\) is about 1%.</li>
+</ol>
+<p>Forget the 1000 and the kinetic energy looks ten times larger than the enthalpy. A quick look at size catches that. At 25 m/s the term is a hundred times smaller again, and most problems drop it.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Write the unit beside every number, and cancel units like factors. When two terms will not add, a conversion is missing.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Dividing by 32.174 twice, or not at all. The factor belongs wherever lbm must become lbf. It does not belong in \(\rho = m/V\) or in \(\dot m h\), where no force appears.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Gravity is taken as 9.807 m/s² or 32.17 ft/s². It changes by about half a percent from the equator to the poles. A checked unit shows that an equation could be right. It cannot show that it is right.</p>
+</div>
+<p class="another-view"><strong>Read more.</strong> OpenStax UP1 §1.4, <a href="https://openstax.org/books/university-physics-volume-1/pages/1-4-dimensional-analysis" target="_blank" rel="noopener">Dimensional Analysis</a>, checks whole equations by their dimensions.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">04</span>Temperature and the zeroth law</h2>
+<p class="lead-in">Everyone has used a thermometer. Few people ask why its reading says anything about the soup. The answer is a law of its own, and it comes before the first one.</p>
+<p>Put a hot body against a cold one. Energy flows as heat until nothing more changes. The two are then in thermal equilibrium, and they have one temperature.</p>
+<div class="box why"><span class="tag">Why a thermometer works: the zeroth law</span>
+<p>If A is in thermal equilibrium with C, and B is in thermal equilibrium with C, then A and B are in thermal equilibrium with each other. Let C be the thermometer. Two bodies that give it the same reading have the same temperature, though they never touched. Without this law a reading would say nothing beyond the one body it was taken on.</p>
+</div>
+<p>The law was named after the first and second were already in use. OpenStax UP2 §1.1 states it.</p>
+<h3>Four scales</h3>
+\[
+\begin{aligned}
+T(\text{K}) &= T(\text{°C}) + 273.15\\
+T(\text{R}) &= T(\text{°F}) + 459.67\\
+T(\text{°F}) &= 1.8\,T(\text{°C}) + 32\\
+T(\text{R}) &= 1.8\,T(\text{K})
+\end{aligned}
+\]
+<p>Kelvin and rankine start at absolute zero. Any formula that multiplies or divides by \(T\) needs one of those two. The gas law is the first one you will meet.</p>
+<p>A difference is another matter. One kelvin is the same size as one degree Celsius, so \(\Delta T\) is the same number in both. One rankine is the same size as one degree Fahrenheit. Between the pairs the factor is 1.8, with no 32.</p>
+<div class="box ex"><span class="tag">Worked example · Method · One reading, one change</span>
+<p>Air in a duct is at 77 °F. A heater raises it by 45 °F. Give the first temperature on the other three scales, and the rise in kelvins.</p>
+<ol>
+<li><b>Convert the reading.</b> \((77 - 32)/1.8 = 25\) °C.</li>
+<li><b>Make both absolute.</b> \(25 + 273.15 = 298.15\) K, and \(77 + 459.67 = 536.67\) R. Check: \(1.8 \times 298.15 = 536.67\).</li>
+<li><b>Convert the rise.</b> \(45/1.8 = 25\) K. The 32 does not enter.</li>
+</ol>
+<p>The rise takes the air from 25 °C to 50 °C. Both numbers happened to be 25 here, and they mean different things: one is a place on the scale and the other is a distance along it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Twice as hot?</span>
+<p>A label says a heat lamp makes a surface “twice as hot”, from 40 °C to 80 °C. Is that right?</p>
+<ol>
+<li><b>Take the ratio on an absolute scale.</b> \(353.15/313.15 = 1.13\).</li>
+<li><b>Try the same claim in Fahrenheit.</b> It goes from 104 °F to 176 °F, a ratio of 1.69.</li>
+</ol>
+<p>A ratio that changes with the scale means nothing. In kelvins or rankines it is 1.13 both ways. The surface is 13% hotter.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Use K or R whenever \(T\) is multiplied, divided or raised to a power. Use any scale you like for a difference, and convert its size by 1.8.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Adding 273.15 to a difference. A rise of 10 °C is a rise of 10 K, not 283 K.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>A thermometer reads its own temperature. It has to come to equilibrium with the body, and it warms or cools the body a little on the way. In a thimble of water that matters.</p>
+</div>
+<p class="another-view"><strong>Read more.</strong> OpenStax UP2 §1.2, <a href="https://openstax.org/books/university-physics-volume-2/pages/1-2-thermometers-and-temperature-scales" target="_blank" rel="noopener">Thermometers and Temperature Scales</a>, shows what different thermometers measure.</p>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>Pressure</h2>
+  <p>Temperature is one of the two properties you can measure directly. Pressure is the other, and it comes with a trap: most gauges do not read what the equations need. Part III clears that up, then reads pressure from a column of liquid.</p>
+</div>
+
+<section class="topic" id="s5">
+<h2><span class="n">05</span>Pressure, gauge and absolute</h2>
+<p class="lead-in">Pressure is a force spread over an area. A tire gauge that reads zero is still full of air at one atmosphere. This section keeps the two zeros apart.</p>
+<p>A fluid pushes on every surface it touches, at right angles to it. The push for each unit of area is the pressure:</p>
+\[
+P = \frac{F}{A}
+\]
+<p>One pascal is one newton on a square metre, about the weight of a sheet of paper laid flat. So engineers use kPa and MPa, bar (100 kPa), and psi, which is lbf/in². OpenStax UP1 §14.1 builds the idea from the molecules of the fluid.</p>
+<p>Absolute pressure is measured from a perfect vacuum. A gauge reads from the air around it:</p>
+\[
+\begin{aligned}
+P_\mathrm{gauge} &= P - P_\mathrm{atm}\\
+P_\mathrm{vac} &= P_\mathrm{atm} - P
+\end{aligned}
+\]
+<p>In English units the letters say which: psia is absolute and psig is gauge. In SI, write the word. The standard atmosphere is 101.325 kPa, or 14.696 psia. The local one is often lower, and a problem will give it.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Gauge above, vacuum below</span>
+<p>The atmosphere is at 14.5 psia. One tank reads 30 psig. Another has a vacuum gauge that reads 5.8 psi. Find both absolute pressures.</p>
+<ol>
+<li><b>Above the atmosphere, add.</b> \(14.5 + 30 = 44.5\) psia.</li>
+<li><b>Below it, subtract.</b> \(14.5 - 5.8 = 8.7\) psia, which is 59.98 kPa.</li>
+<li><b>Check the order.</b> 8.7 is below 14.5, and 44.5 is above it.</li>
+</ol>
+<p>A vacuum can never read more than the atmosphere. If a sum gives a negative absolute pressure, a sign is wrong.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · What a piston adds</span>
+<p>Gas is trapped under a 60 kg piston of area 0.020 m². The atmosphere above is at 101.3 kPa. The piston floats at rest. Find the pressure of the gas.</p>
+<ol>
+<li><b>List the forces.</b> The gas pushes up with \(PA\). The atmosphere pushes down with \(P_\mathrm{atm}A\), and the weight adds \(mg\).</li>
+<li><b>Balance them and divide by the area.</b> \(P = P_\mathrm{atm} + mg/A\).</li>
+<li><b>Put in numbers.</b> \(mg/A = 60 \times 9.807/0.020 = 29\,420\) Pa, so \(P = 101.3 + 29.4 = 130.7\) kPa.</li>
+</ol>
+<p>Nothing in that sum depends on how much gas there is or how hot it is. Heat the gas slowly and the piston rises while the pressure stays at 130.7 kPa. Units 3 and 4 use this again and again.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Why nobody can open a cabin door in flight</span>
+<p>At 35,000 ft the standard atmosphere is 23.8 kPa. The cabin is kept at 75.3 kPa, the pressure at 8,000 ft. An exit panel measures 0.5 m by 0.9 m and opens inwards first. What force holds it shut?</p>
+<ol>
+<li><b>Take the difference.</b> \(75.3 - 23.8 = 51.5\) kPa.</li>
+<li><b>Find the area.</b> \(0.5 \times 0.9 = 0.45\) m².</li>
+<li><b>Multiply.</b> \(51.5 \times 0.45 = 23.2\) kN.</li>
+</ol>
+<p>That is the weight of about 2.4 tonnes. Force needs the pressure on both sides. A gauge or an absolute scale gives the same difference, so either will do here.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Turn every gauge reading into an absolute pressure as soon as you write it down. Tables and gas laws need absolute. Only a difference can stay in gauge.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using 14.7 psia or 101.3 kPa when the problem gives another atmosphere. In Denver the air is near 12 psia, and a tire that reads 32 psig there holds 44 psia, not 46.7.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The piston has no friction and does not accelerate. A sticking seal can hold the pressure off the balance by an amount this sum does not show.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">06</span>Manometers and barometers</h2>
+<p class="lead-in">A column of still liquid is a pressure gauge with nothing to break. Its height gives the pressure, once you know the liquid. Walk the column leg by leg and you have the pressure anywhere in a connected system.</p>
+<p>Go down in a still fluid and the pressure rises, because more fluid rests on what is below. In a liquid of constant density, a drop of \(z\) adds \(\rho g z\). Go up by the same height and you lose it again. Move sideways in the same connected liquid and nothing changes.</p>
+<p>So start at a pressure you know, often the open end, and walk to the point you want. Downward is positive:</p>
+\[
+P = P_\mathrm{atm} + \sum \rho g z
+\]
+<p>A column of water 20 cm high at 20 °C has \(\rho = 998.2\) kg/m³, so it reads \(998.2 \times 9.807 \times 0.20 = 1958\) Pa, or 1.958 kPa. For a gas the same height gives almost nothing, since air is about 800 times lighter. A gas has one pressure throughout a tank.</p>
+<div class="box why"><span class="tag">Why the bore and the length drop out</span>
+<p>The weight of a column is \(\rho g\) times its volume, and the volume is the area times the height. Pressure is that weight divided by the area. The area cancels, and \(\rho g z\) is left. In a sloping tube the wall carries part of the weight. The part that still pushes along the tube is the part that belongs to the vertical height.</p>
+</div>
+<p>On a tube at an angle \(\theta\) above the horizontal, the vertical drop is \(L\sin\theta\). That is useful. A gentle slope spreads a small height over a long reading.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · An air filter that needs changing</span>
-<p>A 12 cm reading on a tube inclined 10° above horizontal means a vertical rise of only 2.084 cm. Water at 20 °C gives a drop of 204 Pa across the filter. Predict how far the water will travel if you decrease the angle while holding the pressure drop fixed.</p></div>
+<p>A water manometer is connected across the filter of an air conditioner. Its tube slopes 10° above the horizontal. The water has moved 12 cm along it. The filter is due for a change when the pressure drop reaches 250 Pa. Is it due, and what reading will say so?</p>
+<ol>
+<li><b>Find the height.</b> \(h = L\sin\theta = 12\sin 10^\circ = 2.084\) cm.</li>
+<li><b>Turn it into a pressure.</b> \(\Delta P = \rho g h = 998.2 \times 9.807 \times 0.02084 = 204.0\) Pa.</li>
+<li><b>Find the reading at the limit.</b> The length is in proportion to the pressure: \(12 \times 250/204.0 = 14.7\) cm.</li>
+</ol>
+<p>The filter is not due yet. Mark the tube at 14.7 cm. On an upright tube the two readings would be 2.1 cm and 2.6 cm, half a centimetre apart. On the slope they are 2.7 cm apart, which is far easier to read.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · Method · Water above mercury</span>
-<p>Walk down 40 mm of mercury and up 12 cm of water. Add 5.314 kPa and subtract 1.175 kPa. The gauge pressure is 4.139 kPa and the absolute pressure is about 105.5 kPa at standard atmosphere.</p></div>
+<p>A U-tube of mercury reads the pressure in a water line. From the open end the path goes down 40 mm of mercury, then up 12 cm of water to the line. Find the pressure there. Mercury at 20 °C has \(\rho = 13\,546\) kg/m³.</p>
+<ol>
+<li><b>Down the mercury.</b> \(13\,546 \times 9.807 \times 0.040 = 5314\) Pa, added.</li>
+<li><b>Up the water.</b> \(998.2 \times 9.807 \times 0.12 = 1175\) Pa, taken away.</li>
+<li><b>Add the legs.</b> \(P_\mathrm{gauge} = 5.314 - 1.175 = 4.139\) kPa.</li>
+<li><b>Make it absolute.</b> \(P = 101.325 + 4.139 = 105.5\) kPa.</li>
+</ol>
+<p>Forgetting the water, or adding it, would be an error of more than 1 kPa. A light liquid still counts when its column is long.</p>
+</div>
+<h3>Measuring the atmosphere itself</h3>
+<p>Close the top of the tube and pump out the air. The atmosphere now pushes the liquid up until the column balances it. That is a barometer: \(P_\mathrm{atm} = \rho g h\).</p>
+<div class="box ex"><span class="tag">Worked example · Situation · A barometer on a mountain road</span>
+<p>A mercury barometer at a pass reads 625 mm. What is the atmosphere there, and how high would a water barometer have to be?</p>
+<ol>
+<li><b>Turn the height into a pressure.</b> \(13\,546 \times 9.807 \times 0.625 = 83\,020\) Pa, or 83.0 kPa. That is 12.0 psia.</li>
+<li><b>Balance the same pressure with water.</b> \(h = 83\,020/(998.2 \times 9.807) = 8.48\) m.</li>
+</ol>
+<p>Mercury is 13.6 times denser than water, so its column is 13.6 times shorter. That is the reason it is used. A forecast corrects such a reading to sea level, so do not take the atmosphere from a weather app for a problem in the mountains.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Down adds, up takes away, sideways in one liquid changes nothing. Use the vertical height, never the length of the tube.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using the length along a slope instead of \(L\sin\theta\) makes the filter reading 1175 Pa, nearly six times too big. Another slip is to treat two points at the same height as equal when a different liquid lies between them. They match only when one connected liquid joins them.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The liquid is still, and its density is constant. A narrow tube also pulls the liquid up a little by surface tension, which this sum ignores. A column that is still swinging has not reached its reading yet.</p>
+</div>
+<p class="another-view"><strong>Read more.</strong> OpenStax UP1 §14.2, <a href="https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure" target="_blank" rel="noopener">Measuring Pressure</a>, compares gauge and absolute pressure and shows other kinds of gauge.</p>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">07</span>Formula sheet</h2>
+\[
+v = \frac{V}{m} = \frac{1}{\rho}, \qquad W = mg
+\]
+\[
+T(\text{K}) = T(\text{°C}) + 273.15, \quad T(\text{R}) = T(\text{°F}) + 459.67
+\]
+\[
+P = P_\mathrm{atm} + P_\mathrm{gauge} = P_\mathrm{atm} - P_\mathrm{vac}
+\]
+\[
+P = P_\mathrm{atm} + \frac{mg}{A}, \qquad P = P_\mathrm{atm} + \sum \rho g z
+\]
+<h3>Conversions to keep at hand</h3>
+<div class="pt-scroll" tabindex="0"><table class="pt"><thead><tr><th scope="col">Quantity</th><th scope="col">English</th><th scope="col">SI</th></tr></thead><tbody>
+<tr><th scope="row">mass</th><td>1 lbm</td><td>0.45359 kg</td></tr>
+<tr><th scope="row">force</th><td>1 lbf = 32.174 lbm·ft/s²</td><td>4.4482 N</td></tr>
+<tr><th scope="row">length</th><td>1 ft</td><td>0.3048 m</td></tr>
+<tr><th scope="row">volume</th><td>1 ft³ = 7.4805 gal</td><td>0.028317 m³</td></tr>
+<tr><th scope="row">pressure</th><td>1 psi = 144 lbf/ft²</td><td>6.8948 kPa</td></tr>
+<tr><th scope="row">energy</th><td>1 Btu = 778.17 ft·lbf</td><td>1.0551 kJ</td></tr>
+<tr><th scope="row">power</th><td>1 hp = 2544.4 Btu/h</td><td>0.7457 kW</td></tr>
+<tr><th scope="row">specific energy</th><td>1 Btu/lbm = 25 037 ft²/s²</td><td>2.326 kJ/kg</td></tr>
+<tr><th scope="row">specific volume</th><td>1 ft³/lbm</td><td>0.062428 m³/kg</td></tr>
+</tbody></table></div>
+<p>Standard gravity is 9.80665 m/s², or 32.174 ft/s². The standard atmosphere is 101.325 kPa, or 14.696 psia. Water near room temperature: 998 kg/m³, or 62.3 lbm/ft³. Mercury at 20 °C: 13 546 kg/m³.</p>
 </section>
 </main>
-<footer>Flux study notes · EML 3100 · Spring 2027 syllabus, pp. 2–4</footer>
-</body></html>
+<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 1 and Yan Ch 2, and the OpenStax sections linked above. Conversions follow from the exact foot, pound and Btu. Water is IAPWS-IF97. Mercury's density is Cook's, as given by Holman and ten Seldam (1994). Pressures at altitude are the standard atmosphere's. Other sizes and settings are chosen for the examples.</footer>
+</body>
+</html>

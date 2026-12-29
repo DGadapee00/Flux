@@ -1,34 +1,401 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Energy</title></head>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy, energy transfer and energy analysis</title>
+</head>
 <body>
 <header class="top">
-  <p class="eyebrow">EML 3100 · Spring 2027 · Chapter 2</p>
-  <h1>Energy</h1>
-  <p class="lede">Sessions 3–5 · Identify energy stores, track transfers and compare useful output with input. Try the hot-water tank before Energy practice.</p>
+  <p class="eyebrow">EML 3100 · Thermodynamics · Unit 2 · Chapter 2 · Further reading · Yan Ch 4</p>
+  <h1>Energy, energy transfer and energy analysis</h1>
+  <p class="lede">Energy is stored in a system, crosses its boundary, and is never made or destroyed. Those three statements are the whole unit. Part I counts what is stored, and picks out the part a machine could use. Part II counts what crosses, as heat or as work. Part III sets one against the other. That is the first law, and it is the balance the rest of the course uses.</p>
+  <p><strong>Sessions 3–5</strong> · Energy homework. Exam I (session 10) comes after Units 1 to 3.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key</span>
+    <span><i style="background:transparent;outline:1px dashed var(--text-muted)"></i>What the model leaves out</span>
+  </div>
   <nav class="toc" aria-label="Contents">
-    <a href="#s1"><span>01</span>Stored energy and transfers</a>
-    <a href="#s2"><span>02</span>Power and efficiency</a>
+    <h3>Part I · Energy that is stored</h3>
+    <a href="#s1"><span>01</span>Forms of energy</a>
+    <a href="#s2"><span>02</span>Mechanical energy of a fluid</a>
+    <h3>Part II · Energy that crosses</h3>
+    <a href="#s3"><span>03</span>Heat</a>
+    <a href="#s4"><span>04</span>Work and power</a>
+    <h3>Part III · The balance</h3>
+    <a href="#s5"><span>05</span>The first law</a>
+    <a href="#s6"><span>06</span>Efficiency</a>
+    <h3>Reference</h3>
+    <a href="#s7"><span>07</span>Formula sheet</a>
   </nav>
 </header>
 <main>
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Energy that is stored</h2>
+  <p>A balance needs something to count. Part I lists the places a system can keep energy and shows how large each one is, so you know which terms to carry and which to drop.</p>
+</div>
+
 <section class="topic" id="s1">
-<h2><span class="n">01</span>Stored energy and transfers</h2>
-<p class="lead-in">Energy stored in a system includes internal, kinetic and gravitational potential energy. Heat crosses a boundary because of a temperature difference. Other energy transfers across a closed boundary are work.</p>
-<p>Take heat in and work out as positive. For a fixed mass, \(\Delta U+\Delta KE+\Delta PE=Q-W\). Shaft input makes work out negative. At rest and fixed height, the entire change goes into internal energy.</p>
-<div class="box ex"><span class="tag">Worked example</span>
-<p>A sealed tank receives 80 Btu of shaft work and loses 15 Btu of heat. Its internal energy rises by 65 Btu. Now give a 2 kg cart 100 J of net work without heating it. If all of it goes to motion from rest, its speed is 10 m/s by the kinetic energy formula.</p></div>
+<h2><span class="n">01</span>Forms of energy</h2>
+<p class="lead-in">A moving truck, a lake behind a dam and a pot of hot water all hold energy. This section gives each kind its formula and compares their sizes.</p>
+<p>The total energy \(E\) of a system has three parts:</p>
+\[
+E = U + \tfrac12 mV^2 + mgz
+\]
+<ul>
+<li><b>Kinetic energy</b>, \(\tfrac12 mV^2\): the system moves as a whole at speed \(V\).</li>
+<li><b>Potential energy</b>, \(mgz\): the system sits at height \(z\) in gravity. Only changes in \(z\) count, so choose zero where you like.</li>
+<li><b>Internal energy</b>, \(U\): everything the molecules hold. Yan §4.1 introduces it.</li>
+</ul>
+<p>Internal energy has parts of its own. Sensible energy is the motion of the molecules, and it shows as temperature. Latent energy is what it takes to pull molecules apart in boiling or melting. Chemical energy sits in the bonds, and nuclear energy in the nuclei. In this course the bonds and the nuclei stay as they are, so only the first two change.</p>
+<p>Kinetic and potential energy are measured against the ground. Internal energy is not. A sealed flask of hot water has the same \(U\) on a shelf and on a train.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Which store is largest?</span>
+<p>Give one kilogram of water 4.18 kJ. That is enough to warm it by 1 °C. How high could the same energy lift it, and how fast could it throw it?</p>
+<ol>
+<li><b>As height.</b> \(gz = 4180\) J/kg, so \(z = 4180/9.807 = 426\) m.</li>
+<li><b>As speed.</b> \(V^2/2 = 4180\) J/kg, so \(V = \sqrt{8360} = 91\) m/s.</li>
+</ol>
+<p>One degree is worth 426 m of height, or the speed of a small plane. That is why \(\Delta KE\) and \(\Delta PE\) drop out of most problems about heating and cooling. Keep them when a problem is about speed or height: nozzles, dams, wind turbines.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · A truck at the bottom of a hill</span>
+<p>A 2000 kg truck comes down a 40 m hill at a steady 25 m/s, then brakes to a stop. How much energy must the brakes take in?</p>
+<ol>
+<li><b>Find the drop in potential energy.</b> \(2000 \times 9.807 \times 40 = 784.5\) kJ.</li>
+<li><b>Find the drop in kinetic energy.</b> \(\tfrac12 \times 2000 \times 25^2 = 625\) kJ.</li>
+<li><b>Add them.</b> \(784.5 + 625 = 1410\) kJ, if air and engine take nothing.</li>
+<li><b>See what that does to the brakes.</b> For 40 kg of iron with \(c = 0.45\) kJ/(kg·K), \(\Delta T = 1410/(40 \times 0.45) = 78\) °C.</li>
+</ol>
+<p>No energy was lost. It changed from kinetic and potential to internal. On a longer hill the brakes would overheat, which is why trucks use the engine to hold their speed.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Write \(\Delta E = \Delta U + \Delta KE + \Delta PE\). Then cross out what does not change, and say why.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Saying that a hot body contains heat. It contains internal energy. Heat is energy on its way across a boundary, and once it is inside it is \(U\).</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Energy stored in electric charge, magnetism, stretched springs and surfaces is left out of \(E\) unless a problem brings it in. Chemical energy returns once, as the heating value of a fuel, in section 6.</p>
+</div>
 </section>
+
 <section class="topic" id="s2">
-<h2><span class="n">02</span>Power and efficiency</h2>
-<p class="lead-in">Power measures energy per time. A kilowatt supplies one kilojoule each second. Multiply constant power by duration before combining it with an energy.</p>
-<p>In the tank lab, compare equal intervals with the heater on and off. At constant water mass and nearly constant specific heat, divide net stored energy by mass and specific heat to estimate the temperature rise. Standby losses reduce the rise.</p>
-<div class="box ex"><span class="tag">Worked example</span>
-<p>A 2 kW motor runs for 60 s. Its electrical input is 120 kJ. At 90% efficiency the shaft delivers 108 kJ. A pump converts 75% of that to useful fluid energy, or 81 kJ. The combined efficiency is 67.5%. The same fraction gives 67.5 Btu useful per 100 Btu supplied.</p></div>
+<h2><span class="n">02</span>Mechanical energy of a fluid</h2>
+<p class="lead-in">Not all stored energy is equally useful. Warm sea water holds a vast amount of internal energy, and no simple turbine can use it. This section picks out the part of a stream's energy that one can.</p>
+<p>Mechanical energy is the part that an ideal machine could turn into work completely. For a stream of constant density, each kilogram carries</p>
+\[
+e_\text{mech} = \frac{P}{\rho} + \frac{V^2}{2} + gz
+\]
+<div class="box why"><span class="tag">Why P/ρ is an energy</span>
+<p>Pressure is a force on an area, and it stores nothing by itself. But a stream has to be pushed along. To move one kilogram past a point, the fluid behind pushes with force \(PA\) over a length \(L\), where \(AL\) is that kilogram's volume, \(1/\rho\). The work is \(PAL = P/\rho\). It is called flow energy. Unit 5 uses it to explain enthalpy.</p>
+</div>
+<p>Multiply by the mass flow for a power. Between two points in a stream:</p>
+\[
+\Delta\dot E_\text{mech} = \dot m\left[\frac{\Delta P}{\rho} + \frac{\Delta(V^2)}{2} + g\,\Delta z\right]
+\]
+<p>A pump raises this number. A turbine lowers it. Friction in a pipe lowers it too, and turns it into internal energy. OpenStax UP1 §14.6 follows the three terms along a pipe.</p>
+<div class="box ex"><span class="tag">Worked example · Method · The power in the wind</span>
+<p>Wind blows at 10 m/s through the circle swept by a rotor 60 m across. The air's density is 1.2 kg/m³. How much power arrives, and how much at 8 m/s?</p>
+<ol>
+<li><b>Keep the term that matters.</b> The air is open to the atmosphere on both sides and stays level. Only \(V^2/2 = 50\) J/kg counts.</li>
+<li><b>Find the mass flow.</b> \(A = \pi 60^2/4 = 2827\) m², so \(\dot m = \rho AV = 1.2 \times 2827 \times 10 = 33\,930\) kg/s.</li>
+<li><b>Multiply.</b> \(33\,930 \times 50 = 1.70\) MW.</li>
+<li><b>Slow the wind.</b> Both the flow and the energy fall, so the power goes as \(V^3\): \(1.70 \times 0.8^3 = 0.87\) MW.</li>
+</ol>
+<p>A wind 20% slower brings about half the power. No rotor can take all of it, because the air must keep moving to get out of the way.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Is this pump worn out?</span>
+<p>A pump moves 0.030 m³/s of water and raises its pressure from 100 to 400 kPa. The pipes in and out are the same size and level with each other. The motor and pump together draw 12.5 kW. New, the set was rated at 78%. How is it doing?</p>
+<ol>
+<li><b>Drop what does not change.</b> Same pipe size means the same speed. Same level means the same height. Only \(\Delta P/\rho\) is left.</li>
+<li><b>Find the power the water gains.</b> \(\dot m\,\Delta P/\rho = \dot V\,\Delta P = 0.030 \times 300 = 9.0\) kW.</li>
+<li><b>Compare with what it draws.</b> \(9.0/12.5 = 72\%\).</li>
+<li><b>Follow the rest.</b> 3.5 kW warms 30 kg of water each second by \(3.5/(30 \times 4.18) = 0.028\) °C.</li>
+</ol>
+<p>It has lost 6 points since it was new. The missing energy is far too thinly spread to find with a thermometer, so the pressure gauges and the power meter are the tools for this job.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>For a liquid in a pipe, the useful power is \(\dot V\,\Delta P\) when speed and height do not change. m³/s times kPa is kW.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Doubling the wind's speed does not double or quadruple its power. The energy of each kilogram goes up four times, and twice as many kilograms arrive. The power goes up eight times.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The density is constant, which suits liquids and slow gases. A gas that expands through a turbine changes density, and then enthalpy from Unit 5 does the counting.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Energy that crosses</h2>
+  <p>What is stored changes only when something crosses the boundary. For a closed system there are two ways across. Part II takes them one at a time: heat, which needs a temperature difference, and work, which does not.</p>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">03</span>Heat</h2>
+<p class="lead-in">Heat is energy crossing a boundary because one side is hotter. There are three ways it can travel, and each has a formula you can use today.</p>
+<p>Write \(Q\) for an amount in kJ and \(\dot Q\) for a rate in kW. A process with no heat is adiabatic. It is adiabatic because the system is well insulated, because it is at the same temperature as its surroundings, or because it is over too quickly for much to cross. Yan §4.2 treats heat, and OpenStax UP2 §1.6 the three ways it moves.</p>
+<h3>Conduction</h3>
+<p>Heat passes through still matter from molecule to molecule. For a flat layer of area \(A\) and thickness \(L\):</p>
+\[
+\dot Q_\text{cond} = kA\,\frac{T_1 - T_2}{L}
+\]
+<p>The conductivity \(k\) belongs to the material. Metals have large values and trapped air has a small one. Hardware shops sell insulation by its resistance, \(R = L/k\) in ft²·°F·h/Btu, so that \(\dot Q = A\,\Delta T/R\) comes out in Btu/h.</p>
+<h3>Convection</h3>
+<p>A moving fluid carries heat away from a surface:</p>
+\[
+\dot Q_\text{conv} = hA\,(T_s - T_f)
+\]
+<p>The coefficient \(h\) is not a property of the fluid. It depends on the flow. A fan raises it, which is why blowing on soup cools it. Here \(h\) will be given. Do not confuse it with enthalpy.</p>
+<h3>Radiation</h3>
+<p>Every surface gives off radiation, even across a vacuum. A small surface inside large surroundings loses, on balance,</p>
+\[
+\dot Q_\text{rad} = \varepsilon\sigma A\,(T_s^4 - T_\text{surr}^4)
+\]
+<p>with \(\sigma = 5.670\times 10^{-8}\) W/(m²·K⁴), or \(0.1714\times 10^{-8}\) Btu/(h·ft²·R⁴). The emissivity \(\varepsilon\) runs from 0 for a perfect mirror to 1 for a perfect black surface. The temperatures must be absolute.</p>
+<div class="box ex"><span class="tag">Worked example · Method · A pipe that loses heat two ways</span>
+<p>A bare pipe 0.10 m across and 10 m long has a surface at 90 °C. The air and the walls of the room are at 20 °C. Take \(h = 8\) W/(m²·K) and \(\varepsilon = 0.80\). Find the heat it loses.</p>
+<ol>
+<li><b>Find the area.</b> \(A = \pi \times 0.10 \times 10 = 3.142\) m².</li>
+<li><b>Convection.</b> \(8 \times 3.142 \times 70 = 1759\) W.</li>
+<li><b>Radiation.</b> \(0.80 \times 5.670\times 10^{-8} \times 3.142 \times (363.15^4 - 293.15^4) = 1426\) W.</li>
+<li><b>Add.</b> \(1759 + 1426 = 3.19\) kW.</li>
+</ol>
+<p>Both leave the same surface at once, so they add. Radiation is nearly half of it, even at 90 °C. Leaving it out is a common way to get this wrong.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · What insulation is worth</span>
+<p>A brick wall of 20 m² is 0.20 m thick with \(k = 0.70\) W/(m·K). Its faces are at 18 °C and 3 °C. The owner adds 0.10 m of foam with \(k = 0.040\) W/(m·K). What happens to the heat loss, if the outer faces stay at the same temperatures?</p>
+<ol>
+<li><b>Bare brick.</b> \(\dot Q = 0.70 \times 20 \times 15/0.20 = 1050\) W.</li>
+<li><b>Add the resistances.</b> The same heat goes through both layers, one after the other, so \(L/k\) adds: \(0.20/0.70 + 0.10/0.040 = 0.286 + 2.50 = 2.786\) m²·K/W.</li>
+<li><b>Divide.</b> \(\dot Q = 20 \times 15/2.786 = 108\) W.</li>
+</ol>
+<p>The loss falls by nine tenths. The foam does almost all the work, though it is half as thick as the brick.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Cold walls, warm air</span>
+<p>Two rooms have air at 22 °C. In one the walls are at 22 °C. In the other, an old house in winter, they are at 10 °C. A person has 1.7 m² of surface at 30 °C with \(\varepsilon = 0.95\). Compare what they lose by radiation.</p>
+<ol>
+<li><b>Walls at 22 °C.</b> \(0.95 \times 5.670\times 10^{-8} \times 1.7 \times (303.15^4 - 295.15^4) = 78\) W.</li>
+<li><b>Walls at 10 °C.</b> With \(283.15^4\) in its place, 185 W.</li>
+</ol>
+<p>The thermometer in the air reads the same in both rooms. The second feels cold because the walls take over 100 W more. Radiation looks at the surfaces, not the air.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Ask what carries the heat. Still matter: conduction. A moving fluid at a surface: convection. A clear line of sight: radiation. More than one can act at once, and then they add.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using °C in \(T^4\). For the pipe above it gives 9 W in place of 1426 W. And \((T_1 - T_2)^4\) is not \(T_1^4 - T_2^4\).</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Finding \(h\) is most of a later course on heat transfer. Here it is given. The wall is flat and steady, and its joints and edges are ignored.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">04</span>Work and power</h2>
+<p class="lead-in">Anything that crosses a closed boundary and is not heat is work. A shaft, a wire, a cable and a moving wall all count. Here are the common ones, as amounts and as rates.</p>
+<p>Work is a force acting through a distance. Power is the rate of doing it, \(\dot W\). OpenStax UP1 §7.4 defines power. Yan §4.3 treats work in thermodynamics.</p>
+<ul>
+<li><b>Electric</b>: \(\dot W = VI\), volts times amps, in watts.</li>
+<li><b>Shaft</b>: \(\dot W = 2\pi\dot n\,\mathrm{T}\), with \(\dot n\) in turns per second and \(\mathrm{T}\) the torque.</li>
+<li><b>Lifting</b>: \(\dot W = mg\,V_z\), with \(V_z\) the upward speed.</li>
+<li><b>Speeding up</b>: \(W = \tfrac12 m(V_2^2 - V_1^2)\).</li>
+<li><b>Spring</b>: \(W = \tfrac12 k(x_2^2 - x_1^2)\), with \(x\) measured from its free length.</li>
+<li><b>Moving boundary</b>: a gas that pushes a piston. Unit 4 is about this one.</li>
+</ul>
+<p>The first five are work done on the thing that is driven. For the engine or the motor that drives it, the same number is work out.</p>
+<div class="box ex"><span class="tag">Worked example · Method · Power on a shaft</span>
+<p>An engine turns at 3000 rpm against a torque of 250 N·m. What power does its shaft carry?</p>
+<ol>
+<li><b>Turn rpm into turns per second.</b> \(3000/60 = 50\).</li>
+<li><b>Multiply.</b> \(2\pi \times 50 \times 250 = 78\,540\) W, or 78.5 kW.</li>
+<li><b>In horsepower.</b> \(78.54/0.7457 = 105\) hp.</li>
+</ol>
+<p>The force at radius \(r\) is \(\mathrm{T}/r\), and in one turn it travels \(2\pi r\). The radius cancels, so any shaft with that torque and speed carries the same power.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Choosing a hoist motor</span>
+<p>A freight hoist must raise 1200 lbm at a steady 5 ft/s, and reach that speed from rest in 2 s. How much power does the load need?</p>
+<ol>
+<li><b>Lift at steady speed.</b> In standard gravity the load weighs 1200 lbf. \(1200 \times 5 = 6000\) ft·lbf/s. Divide by 550: 10.9 hp.</li>
+<li><b>Get it moving.</b> \(\tfrac12 \times 1200 \times 5^2/32.174 = 466\) ft·lbf. Over 2 s that averages 233 ft·lbf/s, or 0.42 hp.</li>
+<li><b>Compare.</b> Lifting takes 25 times as much as speeding up.</li>
+</ol>
+<p>Choose the motor for the lift. Allow for the losses in the gears: at 80% efficiency it must supply \(10.9/0.80 = 13.6\) hp. A counterweight of the same mass as the car would cut the lift to what the friction takes, which is why passenger elevators have one.</p>
+</div>
+<h3>Heat and work belong to the crossing</h3>
+<p>A system has energy. It does not have heat, and it does not have work. Both are amounts that cross during a process, and both depend on how the process is done. So we write \(\Delta U\) for the change in a property, and \(Q\) and \(W\) with no delta. Unit 4 works one change of state by two paths and gets two different heats.</p>
+<div class="box key"><span class="tag">The rule</span>
+<p>Heat needs a temperature difference across the boundary. If energy crosses without mass and without needing one, it is work.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Mixing energy and power. A kilowatt is a rate, 1 kJ each second. A kilowatt-hour is an amount, 3600 kJ. A 2 kW heater does not use “2 kW per hour”. It uses 2 kWh in an hour.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The electric formula is for direct current, or for a plain heater on an alternating supply. A motor on an alternating supply also needs a power factor, which circuits courses cover.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>The balance</h2>
+  <p>Part I counted what is stored and Part II what crosses. Part III joins them. What goes in, less what comes out, is what the system gains. Then it asks how much of what you paid for did the job you wanted.</p>
+</div>
+
+<section class="topic" id="s5">
+<h2><span class="n">05</span>The first law</h2>
+<p class="lead-in">Energy in, less energy out, equals the change in energy stored. That sentence is the first law of thermodynamics. This section gives it signs, a rate form, and a day in the life of a water heater.</p>
+<p>For any system:</p>
+\[
+E_\text{in} - E_\text{out} = \Delta E_\text{system}
+\]
+<p>Energy gets in and out as heat, as work, and with mass. For a closed system the third is zero.</p>
+<div class="box why"><span class="tag">Why Q − W = ΔE</span>
+<p>Energy is neither made nor destroyed. Over a process, what enters minus what leaves is what the system stores. Count heat added to the system as positive, and work done by the system as positive. Then heat adds energy, and work done by the system removes it:</p>
+\[
+Q - W = \Delta U + \Delta KE + \Delta PE
+\]
+<p>A tank or a cylinder at rest has no change in kinetic or potential energy worth counting. The balance shrinks to \(Q - W = \Delta U\). Yan §4.4 states it this way.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Method · A heater and a paddle</span>
+<p>A rigid tank of air holds a hot coil and a paddle wheel. The coil adds 30 kJ of heat. The paddle does 20 kJ of work on the air. Heat of 8 kJ leaks out through the wall. How much does the internal energy rise?</p>
+<ol>
+<li><b>Draw the boundary.</b> Take the air alone. The coil, the paddle and the wall are outside it.</li>
+<li><b>Sign the heat.</b> In is positive: \(Q = 30 - 8 = 22\) kJ.</li>
+<li><b>Sign the work.</b> The paddle works on the air, so the air does negative work: \(W = -20\) kJ.</li>
+<li><b>Balance.</b> \(\Delta U = Q - W = 22 - (-20) = 42\) kJ.</li>
+</ol>
+<p>Check it by common sense. 50 kJ went in and 8 kJ went out, so 42 kJ stayed. Counting the paddle with the wrong sign gives 2 kJ, which that check rules out at once.</p>
+</div>
+<h3>The balance as a rate</h3>
+<p>Divide by time and the same statement holds at each moment. Power in minus power out is how fast the stored energy grows:</p>
+\[
+\dot Q - \dot W = \frac{dU}{dt}
+\]
+<p>For a tank of water, \(U\) grows by \(mc\) for each degree, with \(c\) the specific heat of water. Heat leaks out in proportion to the gap between the water and the room, \(UA\,(T - T_\mathrm{room})\). The number \(UA\) describes the tank: its area, and how poor its jacket is.</p>
 <div class="box ex"><span class="tag">Worked example · Situation · A water heater through a day</span>
-<p>A heater raises 179.8 kg of water from 15 to 55 °C in 6748 seconds. Over the day the element supplies 38.05 MJ and the jacket loses 8.06 MJ. The difference, 29.99 MJ, remains stored above the starting level. Try a thicker jacket and predict which term falls.</p></div>
+<p>An electric heater holds 180 L of water, which is 179.8 kg. It fills with water at 15 °C, and the thermostat is set to 55 °C. The element is 4500 W. The jacket leaks 3 W for each degree above the room, which is at 20 °C. How long is the warm-up, and what does a day cost if nobody draws any water? The sizes are chosen, and typical of a family's tank.</p>
+<ol>
+<li><b>Find the energy to store.</b> \(mc\,\Delta T = 179.8 \times 4.179 \times 40 = 30.06\) MJ.</li>
+<li><b>Divide by the power.</b> \(30.06\times 10^6/4500 = 6680\) s. The leak adds 68 s to that, so the wait is 1 h 52 min.</li>
+<li><b>Find the leak when hot.</b> \(3 \times (55 - 20) = 105\) W. The element could supply it 43 times over.</li>
+<li><b>Coast.</b> The tank holds 751.5 kJ for each degree. At about 98 W it takes \(5 \times 751\,500/98 = 38\,300\) s, 10.6 hours, to drop 5 degrees, and then the element starts again.</li>
+<li><b>Add up the day.</b> 38.05 MJ goes in, 8.06 MJ leaks out, and 29.99 MJ is still in the tank.</li>
+</ol>
+<p>The first warm-up stores energy. After that, every joule the heater draws replaces one that leaked. That is about 2.3 kWh a day for a tank that nobody uses.</p>
+</div>
 <div class="box ex"><span class="tag">Worked example · Situation · Switching it off for a weekend</span>
-<p>After 48 hours without power, the tank reaches 37.4 °C and has lost 13.06 MJ. Holding it near the set point would lose 16.89 MJ. Returning both tanks to the same final state saves 3.83 MJ with the switch off.</p></div>
+<p>The same tank sits at 55 °C on Friday evening. Is it worth switching off for 48 hours? Some say the reheating costs more than it saves.</p>
+<ol>
+<li><b>Solve the cooling.</b> With no power, the gap to the room decays: \(T = 20 + 35\,e^{-UA\,t/mc}\). After 48 h the exponent is \(3 \times 172\,800/741\,800 = 0.699\), so \(T = 37.4\) °C.</li>
+<li><b>Find what leaked.</b> The tank fell 17.6 degrees: \(741.8 \times 17.6 = 13.06\) MJ.</li>
+<li><b>Compare with leaving it on.</b> Kept between 50 °C and 55 °C it leaks 16.89 MJ in the same 48 hours.</li>
+<li><b>Take the difference.</b> Switching off saves 3.83 MJ, about 1.1 kWh.</li>
+</ol>
+<p>The saving is real, because a cooler tank leaks less. The reheat only puts back what leaked. It is also small, and a better jacket makes it smaller. Halve the leak and it falls to 0.80 MJ.</p>
+</div>
+<h3>Around a cycle</h3>
+<p>A cycle ends in the state it began in, so \(\Delta E = 0\). Whatever heat goes in on balance must come out as work:</p>
+\[
+Q_\text{net} = W_\text{net}
+\]
+<div class="box ex"><span class="tag">Worked example · Method · Filling in a cycle</span>
+<p>A gas goes through three processes and returns to its first state. From 1 to 2 it takes in 50 kJ of heat and does 20 kJ of work. From 2 to 3 it gives off 10 kJ of heat at constant volume. From 3 to 1 it gives off 35 kJ. Find the work in the last process.</p>
+<ol>
+<li><b>First process.</b> \(\Delta U_{12} = 50 - 20 = 30\) kJ.</li>
+<li><b>Second.</b> The volume is fixed and there is no shaft, so \(W = 0\) and \(\Delta U_{23} = -10\) kJ.</li>
+<li><b>Close the loop.</b> The three changes add to zero, so \(\Delta U_{31} = -20\) kJ.</li>
+<li><b>Third.</b> \(W_{31} = Q_{31} - \Delta U_{31} = -35 - (-20) = -15\) kJ. The surroundings do 15 kJ on the gas.</li>
+</ol>
+<p>Check with the totals. Net heat is \(50 - 10 - 35 = 5\) kJ, and net work is \(20 + 0 - 15 = 5\) kJ. This is a heat engine, and the whole of Unit 6 grows from it.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Physics texts, OpenStax UP2 §3.3 among them, and this course write \(\Delta U = Q - W\) with \(W\) done by the system. Some engineering texts write \(\Delta U = Q + W\) with \(W\) done on the system. The physics is the same, and the sign of \(W\) flips. Mixing the two conventions in one problem is what goes wrong.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Draw the boundary. List every heat and work crossing it, with signs. Then \(Q - W = \Delta U\) for a stationary closed system.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>The tank is one temperature throughout. In a real one the hot water floats on the cold, so the top is hotter than the average. Drawing hot water lets cold water in, and the tank is then an open system, which is Unit 5. Nothing here reacts, so chemical energy is left out.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">06</span>Efficiency</h2>
+<p class="lead-in">The first law says energy is never lost. Yet a motor gets hot, and some of what you paid for warms the room. Efficiency measures how much did the job you wanted.</p>
+\[
+\eta = \frac{\text{what you wanted}}{\text{what you paid for}}
+\]
+<p>Both must be energies, or both powers, in the same unit. The machine decides what goes on top:</p>
+<ul>
+<li>a motor: shaft power out over electric power in</li>
+<li>a generator: electric power out over shaft power in</li>
+<li>a pump: the rise in the fluid's mechanical power over shaft power in</li>
+<li>a turbine: shaft power out over the drop in the fluid's mechanical power</li>
+<li>a burner: heat into the pan over the fuel's heating value</li>
+</ul>
+<p>The heating value of a fuel is the heat it gives when a unit of it burns completely and the products cool back to room temperature.</p>
+<div class="box why"><span class="tag">Why efficiencies in a chain multiply</span>
+<p>The output of one device is the input of the next. Write \(W_1 = \eta_1 E\) and \(W_2 = \eta_2 W_1\). Then \(W_2 = \eta_1\eta_2 E\). Each device takes its share of what reaches it, not of what went in at the start.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · What a well pump delivers</span>
+<p>A motor of efficiency 0.90 drives a pump of efficiency 0.80. The motor draws 2.5 kW. How much power reaches the water, and where does the rest go?</p>
+<ol>
+<li><b>Follow the shaft.</b> \(0.90 \times 2.5 = 2.25\) kW leaves the motor. The other 0.25 kW warms it.</li>
+<li><b>Follow the water.</b> \(0.80 \times 2.25 = 1.80\) kW leaves the pump. The other 0.45 kW warms the water and the casing.</li>
+<li><b>Multiply for the whole.</b> \(\eta = 0.90 \times 0.80 = 0.72\), and \(0.72 \times 2.5 = 1.80\) kW.</li>
+</ol>
+<p>Averaging the two efficiencies gives 0.85, which would put 2.125 kW into the water. That is wrong because the pump never sees the power the motor lost.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Situation · Gas or electric for the stove?</span>
+<p>An electric cooktop puts 75% of its electricity into the pan. A gas one puts 40% of the gas's heating value there. Electricity costs 15 cents a kWh, and gas costs 1.20 dollars a therm, which is 100,000 Btu or 29.3 kWh. Which is cheaper to cook on? The prices and efficiencies are chosen for the example.</p>
+<ol>
+<li><b>Electric.</b> For each kWh in the pan you buy \(1/0.75 = 1.33\) kWh, which costs 20 cents.</li>
+<li><b>Gas.</b> A kWh of gas costs \(120/29.3 = 4.1\) cents. You buy \(1/0.40 = 2.5\) kWh, which costs 10.2 cents.</li>
+</ol>
+<p>Gas costs half as much here, though it wastes more. The other 1.5 kWh heats the kitchen, and in summer an air conditioner has to carry it out again. Efficiency alone does not choose a machine.</p>
+</div>
+<div class="box key"><span class="tag">The rule</span>
+<p>Say in words what you want and what you pay for. Then divide. In a chain, multiply.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Averaging two efficiencies in series, or dividing by one when you should multiply. Check the size: useful output is always smaller than the input.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>An efficiency is given at one load. Motors and pumps run worse far from the load they were built for. Heat pumps deliver more heat than the electricity they use, so their figure is above 1 and gets another name, in Unit 6.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">07</span>Formula sheet</h2>
+\[
+E = U + \tfrac12 mV^2 + mgz
+\]
+\[
+e_\text{mech} = \frac{P}{\rho} + \frac{V^2}{2} + gz, \qquad \dot W = \dot V\,\Delta P
+\]
+\[
+\dot Q_\text{cond} = \frac{kA\,\Delta T}{L}, \qquad \dot Q_\text{conv} = hA(T_s - T_f)
+\]
+\[
+\dot Q_\text{rad} = \varepsilon\sigma A(T_s^4 - T_\text{surr}^4)
+\]
+\[
+\dot W_\text{elec} = VI, \qquad \dot W_\text{shaft} = 2\pi\dot n\,\mathrm{T}
+\]
+\[
+Q - W = \Delta U + \Delta KE + \Delta PE
+\]
+\[
+\dot Q - \dot W = \frac{dE}{dt}, \qquad Q_\text{net} = W_\text{net}\ \text{(cycle)}
+\]
+\[
+\eta = \frac{\text{useful out}}{\text{in}}, \qquad \eta_\text{chain} = \eta_1\eta_2
+\]
+<p>\(Q\) is positive into the system, and \(W\) is positive when the system does it. 1 kWh is 3600 kJ or 3412 Btu. 1 hp is 550 ft·lbf/s, 2544.4 Btu/h or 0.7457 kW. \(\sigma = 5.670\times 10^{-8}\) W/(m²·K⁴) \(= 0.1714\times 10^{-8}\) Btu/(h·ft²·R⁴).</p>
 </section>
 </main>
-<footer>Flux study notes · EML 3100 · Spring 2027 syllabus, pp. 2–4</footer>
-</body></html>
+<footer>Written for Flux. Reading: Yan, Introduction to Engineering Thermodynamics, Yan Ch 4, and OpenStax University Physics as cited. Conversions follow from the exact foot, pound and Btu. The tank's water is IAPWS-IF97. Conductivities, coefficients, prices, sizes and settings are chosen for the examples.</footer>
+</body>
+</html>

@@ -1,4 +1,6 @@
 import { EXAMS, LAB_META } from '../data/catalog.js';
+import intro from './bank/intro.js';
+import energy from './bank/energy.js';
 import ch2 from './bank/ch2.js';
 import ch3 from './bank/ch3.js';
 import u1concepts from './bank/u1concepts.js';
@@ -17,7 +19,7 @@ import instruments from './bank/instruments.js';
 /** A problem belongs to its lab's unit. These two balance energy, on the Unit 3 lab's picture. */
 const OWN_UNIT = { 'u2.4.tank-heat': 'u2', 'u2.4.can-heat': 'u2' };
 
-export const PROBLEMS = [...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments].map(problem => {
+export const PROBLEMS = [...intro, ...energy, ...ch2, ...ch3, ...u1concepts, ...u1situations, ...ch4, ...u2situations, ...ch5, ...u3situations, ...ch6, ...u4situations, ...ch6entropy, ...u5situations, ...english, ...instruments].map(problem => {
   const exam = OWN_UNIT[problem.id] ?? LAB_META[problem.lab]?.exam ?? problem.exam;
   return { ...problem, exam, ch: EXAMS.find(unit => unit.id === exam).chapters };
 });
