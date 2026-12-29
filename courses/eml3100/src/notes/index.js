@@ -117,9 +117,10 @@ export const NOTES = {
       { id: 's4', n: 4, title: 'The ideal machine', lab: null, ch: ['7'], topics: ['isentropic', 'pump'] },
       { id: 's5', n: 5, title: 'Turbines', lab: 'efficiency', ch: ['7'], topics: ['turbine-efficiency'] },
       { id: 's6', n: 6, title: 'Compressors and nozzles', lab: 'efficiency', ch: ['7'], topics: ['compressor-efficiency', 'nozzle-efficiency'] },
-      { id: 's7', n: 7, title: 'Valves, mixers and exchangers', lab: null, ch: ['7'], topics: ['entropy-flow'] },
-      { id: 's8', n: 8, title: 'Heat through a wall', lab: 'wall', ch: ['7'], topics: ['lost-work', 'english'] },
-      { id: 's9', n: 9, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's10', n: 7, title: 'The entropy balance', lab: null, ch: ['7'], topics: ['entropy-balance'] },
+      { id: 's7', n: 8, title: 'Valves, mixers and exchangers', lab: null, ch: ['7'], topics: ['entropy-flow'] },
+      { id: 's8', n: 9, title: 'Heat through a wall', lab: 'wall', ch: ['7'], topics: ['lost-work', 'english'] },
+      { id: 's9', n: 10, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },
 };
