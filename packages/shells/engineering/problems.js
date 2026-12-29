@@ -101,6 +101,8 @@ function veilNode(el) {
  * @param {object[]} [bank.blockExams] Exams that cover several units: `{ id, title, units, size, minutes }`.
  *   Each unit's list then offers the ones it belongs to, beside its own exam. A problem with `beyond`
  *   set goes past the syllabus: the list has it and no exam does.
+ *   An exam with `own` set asks only the problems written for it, whose `set` is its id. No other
+ *   exam asks those, because its questions have a form of their own.
  */
 export function createPractice(api, bank) {
   const {
@@ -425,7 +427,7 @@ export function createPractice(api, bank) {
   function startExam(blockId) {
     const block = blockExams.find((b) => b.id === blockId);
     const examId = st.listExam;
-    const tpls = (block ? block.units : [examId]).flatMap((id) => problemsForExam(id)).filter((t) => !t.beyond);
+    const tpls = (block ? block.units : [examId]).flatMap((id) => problemsForExam(id)).filter((t) => (block?.own ? t.set === block.id : !t.beyond && !t.set));
     if (!tpls.length) return;
     const set = pickSet(tpls, progress, { n: Math.min(block?.size ?? EXAM_SIZE, tpls.length) });
     const now = Date.now();

@@ -52,6 +52,9 @@ All numbers in the problems are generated. Worked cases use numbers computed for
 cite the section their method comes from. No textbook example or problem number is copied or
 invented.
 
+The 16 FE-style questions in `src/problems/bank/fe.js` are our own. They imitate only the form of a timed
+exam: one question, four choices. No question or handbook page was copied, and none was consulted.
+
 ## Notes
 
 `src/notes/content/` holds one file per unit, written for Flux. They cite Yan and OpenStax by
