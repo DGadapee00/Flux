@@ -576,7 +576,8 @@ export function createPractice(api, bank) {
             </button>`;
     };
 
-    const byPrinciple = loop.on.principles && st.filter.group === 'principle';
+    const canGroup = all.some(loop.tagged);
+    const byPrinciple = canGroup && st.filter.group === 'principle';
     const groups = byPrinciple ? loop.principleGroups(tpls, all, itemHTML) : [];
     for (const ch of byPrinciple ? [] : CHAPTER_ORDER) {
       const inCh = tpls.filter((t) => t.ch === ch);
@@ -614,7 +615,7 @@ export function createPractice(api, bank) {
         ${chip('kind', 'all', 'All')}${chip('kind', 'numeric', 'Numeric')}${chip('kind', 'conceptual', 'Concept')}${chip('kind', 'derivation', 'Derivation')}
         ${labHere ? `<button type="button" class="pb-chip${st.filter.lab ? ' on' : ''}" data-filter="lab:toggle">${esc(LAB_META[labId].title)} lab only</button>` : ''}
       </div>
-      ${loop.on.principles ? `<div class="pb-filters pb-group" role="group" aria-label="Group problems by"><span class="pb-dim">Group by</span>${chip('group', 'chapter', 'Chapter')}${chip('group', 'principle', 'Principle')}</div>` : ''}
+      ${canGroup ? `<div class="pb-filters pb-group" role="group" aria-label="Group problems by"><span class="pb-dim">Group by</span>${chip('group', 'chapter', 'Chapter')}${chip('group', 'principle', 'Principle')}</div>` : ''}
       <div class="pb-list">${groups.join('') || '<p class="pb-empty">No problems match these filters.</p>'}</div>
       <p class="pb-foot">Your first try uses the worksheet's numbers when there is one; after that the numbers change every time. Progress stays in this browser. <button type="button" class="linkish" data-act="reset-progress">Reset progress</button></p>`;
   }

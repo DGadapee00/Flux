@@ -85,3 +85,15 @@ for (const [name, create] of Object.entries({ engineering, math, physics })) {
     }
   });
 }
+
+test('engineering: grouping by principle never hides a problem, and is offered only where a principle is tagged', () => {
+  const bare = (p) => ({ ...p, principle: undefined, principles: undefined });
+  const some = PROBLEMS.map((p) => (p.id === u1[0].id ? p : bare(p)));
+  const { panel } = open(engineering, { problems: some });
+  panel.querySelector('[data-filter="group:principle"]').click();
+  assert.equal(panel.querySelectorAll('[data-open]').length, u1.length);
+
+  const none = open(engineering, { problems: PROBLEMS.map(bare) }).panel;
+  assert.equal(none.querySelector('[data-filter="group:principle"]'), null);
+  assert.equal(none.querySelectorAll('[data-open]').length, u1.length);
+});

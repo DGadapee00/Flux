@@ -29,30 +29,20 @@ copied.
 
 ## What course material is here
 
-Unit 1 is pure substances and ideal gases (Yan Ch 2 and 3). The labs are a manometer
-(`manometer`), a substance on its own surface of pressure, volume and temperature (`phase`), and
-the compressibility factor of a gas (`real-gas`). The problems cover pressure, phases, quality,
-property tables, the ideal-gas law in SI and English units, and when a gas is ideal.
+The units follow the Spring 2027 syllabus: the class's order and names. `SPRING-2027.md` maps them
+to its sessions. Units 3 to 7 keep the older route ids `u1` to `u5`, so saved links and progress work.
 
-Unit 2 is the first law for closed systems (Yan Ch 4). The labs are a piston and cylinder with
-its P–v graph (`piston`), an energy balance that runs for a day (`balance`), and two bodies that
-come to one temperature (`quench`). The problems cover boundary work, polytropic processes,
-specific heats, solids and liquids, and steam in tanks and cylinders.
+| Unit | Id | Reading | Labs |
+|---|---|---|---|
+| 1 Introduction | `intro` | Yan Ch 1, OpenStax UP1 and UP2 | `manometer` |
+| 2 Energy | `energy` | Yan Ch 4, OpenStax UP1 and UP2 | `balance`: a tank, a kettle and a stirred jar |
+| 3 Properties | `u1` | Yan Ch 2 and 3 | `phase`, `real-gas` |
+| 4 Closed systems | `u2` | Yan Ch 4 | `piston`, `quench` |
+| 5 Control volumes | `u3` | Yan Ch 5 | `nozzle`, `devices`, `heater` |
+| 6 Second law | `u4` | Yan Ch 6 | `carnot`, `claims`, `ac`, `brayton`, `stirling` |
+| 7 Entropy | `u5` | Yan Ch 6 | `equilibrium`, `ts`, `efficiency`, `wall` |
 
-Unit 3 is mass and energy for control volumes (Yan Ch 5). The labs are a nozzle (`nozzle`),
-steady-flow devices on an enthalpy surface (`devices`), and two streams that pass heat
-(`heater`). The problems cover mass flow, turbines, compressors, pumps, nozzles, throttles,
-mixing and heat exchangers.
-
-Unit 4 is cycles and the second law (Yan Ch 6). The labs are the Carnot cycle (`carnot`), what
-the second law allows (`claims`), the best a heat pump can do (`ac`), and a gas turbine
-(`brayton`). The problems cover heat engines, refrigerators, the Carnot limit, claims to check,
-and the ideal gas turbine.
-
-Unit 5 is entropy (Yan Ch 6). The labs are two bodies coming to one temperature (`equilibrium`),
-heat as an area on a T–s graph (`ts`), isentropic efficiency (`efficiency`), and the entropy made
-in a wall (`wall`). The problems cover the entropy of steam, liquids and gases, isentropic
-efficiency, and lost work.
+The gas turbine, `brayton`, goes beyond the syllabus. Its chapter belongs to Thermodynamics II.
 
 All numbers in the problems are generated. Worked cases use numbers computed for this bank and
 cite the section their method comes from. No textbook example or problem number is copied or
