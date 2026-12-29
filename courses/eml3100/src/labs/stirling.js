@@ -89,7 +89,7 @@ function build(ctx) {
       qH: stage.tag('', { cls: 'part', color: CSS.red, rank: 6, answer: true }),
       qL: stage.tag('', { cls: 'part', color: CSS.blue, rank: 6, answer: true }),
       mesh: stage.tag('regenerator', { cls: 'part', rank: 5 }),
-      leg: stage.tag('', { cls: 'part', rank: 8 }),
+      leg: stage.tag('', { cls: 'part', rank: 8, given: true }),
     },
     offered: true,
   };
@@ -236,7 +236,7 @@ export default defineScene({
       + total('efficiency', `${percent(c.efficiency)} of ${percent(c.limit)}`);
   },
   coach(s, c) {
-    if (s.crank) return { title: 'Why a real loop is small', body: `A crank cannot stop one piston while the other moves. So some gas is always hot when it should be cold, and ${num(c.dead)} cm³ is never swept at all. The pressure swings less, and the loop holds ${percent(c.work / c.ideal)} of the ideal work. At full recovery the limit on the efficiency is still Carnot's. This leaves out friction, leaks, pressure drops and gas that never reaches the metal's temperature.` };
+    if (s.crank) return { title: 'Why a real loop is small', body: `A crank cannot stop one piston while the other moves, so some gas is always hot when it should be cold. The loop holds ${percent(c.work / c.ideal)} of the ideal work. At full recovery the efficiency would still be Carnot's. Friction and leaks are left out.` };
     if (s.recovery >= 99.5) return { title: 'The regenerator does it', body: `On 2 → 3 the gas leaves ${J(c.load)} in the mesh. On 4 → 1 it takes the same heat back. So the heater only pays for the hot expansion, and the engine reaches Carnot's limit. Lower the recovery and watch the loop: it stays the same while the heater has to give more.` };
     return { title: 'Same loop, bigger bill', body: `The mesh hands back ${num(s.recovery)}% of ${J(c.load)}. The heater makes up the other ${J(c.makeup)} on 4 → 1, on top of ${J(c.expansion)} for the expansion. The work is still ${J(c.work)}, so the efficiency drops to ${percent(c.efficiency)}. The limit is ${percent(c.limit)}.` };
   },

@@ -91,7 +91,7 @@ export const NOTES = {
     sections: [
       { id: 's1', n: 1, title: 'Heat engines', lab: 'claims', ch: ['6'], topics: ['heat-engine', 'second-law'], home: true },
       { id: 's2', n: 2, title: 'Refrigerators and heat pumps', lab: 'carnot', ch: ['6'], topics: ['refrigerator'] },
-      { id: 's11', n: 3, title: 'What the second law forbids', lab: 'claims', ch: ['6'], topics: ['statements'] },
+      { id: 's11', n: 3, title: 'What the second law forbids', lab: 'claims', ch: ['6'], topics: ['statements'], problems: ['u4.6.statements'] },
       { id: 's3', n: 4, title: 'The Carnot limit', lab: 'carnot', ch: ['6'], topics: ['carnot', 'english'] },
       { id: 's4', n: 5, title: 'Reversible or impossible', lab: 'claims', ch: ['6'], topics: ['claim', 'second-law'] },
       { id: 's6', n: 6, title: 'Heat pumps through the year', lab: 'ac', ch: ['6'], topics: ['refrigerator'], problems: ['u4.6.heating-bill', 'u4.6.cold-night', 'u4.6.gas-or-pump', 'u4.6.hot-water-tank', 'u4.6.hidden-lift', 'u4.6.window-unit'] },
