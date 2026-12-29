@@ -252,7 +252,7 @@ export default defineScene({
     const wide = small ? 2.4 : 1.4;
     if (pumping) tags.work.position.set(here[0] - wide, here[1] + 0.34, here[2]);
     else tags.work.position.set(here[0] + (squeezing || here[0] < -2 ? wide : -wide), squeezing ? A[1] + 0.35 * (here[1] - A[1]) : (A[1] + here[1]) / 2, here[2]);
-    stage.show(tags.work, !flat && !face.above && (h.arrow.visible || pumping));
+    stage.show(tags.work, !flat && !face.above && !(near && small) && (h.arrow.visible || pumping));
 
     stage.say(tags.one, `in: ${pressure(one.p)}, ${celsius(one.T)}`);
     const right = A[0] > 1.6;
