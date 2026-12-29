@@ -6,7 +6,7 @@ export const EXAMS = [
   ['u1', 'Pure substances and ideal gases', '6–8', ['phase', 'real-gas']],
   ['u2', 'First law for closed systems', '12–14', ['piston', 'quench']],
   ['u3', 'Control volumes: mass and energy', '15–17', ['nozzle', 'devices', 'heater']],
-  ['u4', 'Cycles and the second law', '20–22', ['carnot', 'claims', 'ac', 'brayton']],
+  ['u4', 'Cycles and the second law', '20–22', ['carnot', 'claims', 'ac', 'brayton', 'stirling']],
   ['u5', 'Entropy', '23–25', ['equilibrium', 'ts', 'efficiency', 'wall']],
 ].map(([id, title, sessions, labs], i) => ({
   id, title, labs, n: i + 1, chapters: String(i + 1),
@@ -14,6 +14,7 @@ export const EXAMS = [
 }));
 
 export const LAB_META = {
+  stirling: { id: 'stirling', exam: 'u4', title: 'Stirling engine', app: true },
   phase: { id: 'phase', exam: 'u1', title: 'Heating a substance' },
   manometer: { id: 'manometer', exam: 'intro', title: 'Manometer' },
   'real-gas': { id: 'real-gas', exam: 'u1', title: 'How ideal is it?' },

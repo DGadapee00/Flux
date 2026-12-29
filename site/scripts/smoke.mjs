@@ -345,7 +345,7 @@ async function main() {
     assertHub(1280, 800, back, hub);
     if (back.resume !== `${hub}eml3100/#/?p=u2.4.series&s=6`) throw new Error(`Continue goes to ${back.resume}`);
     await evalJson(page, `document.querySelector('#continue').click()`);
-    await waitForPrefix(page, `${hub}eml3100/#/eml3100/u2/`);
+    await waitForPrefix(page, `${hub}eml3100/#/eml3100/energy/balance`);
     const landed = await evalJson(page, 'location.href');
     if (!landed.endsWith('?p=u2.4.series&s=6')) throw new Error(`Continue landed on ${landed}`);
     console.log(`Continue → ${landed}`);

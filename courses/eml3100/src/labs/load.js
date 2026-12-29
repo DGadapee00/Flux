@@ -2,6 +2,7 @@ import { createLabLoader } from '@flux/core';
 import { PREDICTIONS } from './predictions.js';
 
 const loaders = {
+  stirling: () => import('./stirling.js'),
   phase: () => import('./phase.js'),
   manometer: () => import('./manometer.js'),
   'real-gas': () => import('./real-gas.js'),

@@ -1,3 +1,4 @@
+import { mountDrills } from './ui/drills.js';
 import '@flux/shells/engineering/styles/main.css';
 import '@flux/shells/engineering/styles/practice.css';
 import '@flux/shells/engineering/styles/stage.css';
@@ -90,7 +91,7 @@ function applyBlind() {
   app.dirty = true;
 }
 function toggleWorkFirst() {
-  if (!app.lab?.scene) return;
+  if (!app.lab) return;
   workFirst = !workFirst;
   applyBlind();
 }
@@ -246,8 +247,8 @@ const hud = createHUD({
   },
   toggleSweep: toggleRun,
   handleKey(e) {
-    if (!app.lab?.scene) return;
     if (e.key === 'w' || e.key === 'W') toggleWorkFirst();
+    if (!app.lab?.scene) return;
     if (e.key === ' ' && !/BUTTON|INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
       e.preventDefault();
       toggleRun();
@@ -348,7 +349,7 @@ function layoutChanged(now) {
 }
 
 function draw() {
-  if (app.lab) stage.show(app.lab, slice());
+  if (app.lab) stage.show(app.lab, slice(), undefined, { blind: blind() });
 }
 
 /** One frame of a scene lab. The panels typeset maths, so they follow the motion a dozen times a second. */
@@ -430,3 +431,4 @@ setExam(boot.examId, boot.labId).then(() => {
   hud.update(publicState(), computed, app.lab);
   frame();
 });
+mountDrills(() => app.labId, setLab);

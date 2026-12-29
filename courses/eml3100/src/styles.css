@@ -1,16 +1,12 @@
 /* EML 3100: scene labs (3D) and plot2d labs share the page. */
 
-/* A plot2d lab has nothing to orbit and no answer layer. */
-body:not(.scene-lab) :is(#label-layer, #btn-work-first, #btn-reset-cam),
+/* Flat diagrams use the same answer switch but have no camera. */
+body:not(.scene-lab) :is(#label-layer, #btn-reset-cam),
 #hint-orbit,
 #hint-plane {
   display: none !important;
 }
 
-/* Then the toggles panel has nothing to show. */
-body:not(.scene-lab) #toggles:not(:has(#toggle-host :is(button, label))) {
-  display: none;
-}
 
 div.tag.live {
   background: rgba(11, 12, 14, 0.82);
@@ -191,3 +187,51 @@ body.work-first .vessel figcaption {
 .nt-doc :is(p, li) a {
   color: var(--blue);
 }
+
+#drills {
+  background: var(--panel-solid);
+  color: var(--text);
+  border: 1px solid var(--border-hover);
+  border-radius: 14px;
+  width: min(640px, 96vw);
+  max-height: 92dvh;
+  margin: auto;
+  padding: clamp(14px, 3vw, 26px);
+  font: 14px/1.5 Inter, system-ui, sans-serif;
+  overflow: auto;
+  color-scheme: dark;
+}
+#drills::backdrop { background: #050607bf; }
+#drills header, .drill-options { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+#drills header { justify-content: space-between; margin-bottom: 16px; }
+#drills h2 { font-size: 20px; }
+#drills :is(p, table, fieldset, .drill-fields, .drill-options) { margin: 14px 0; }
+#drills fieldset { border: 1px solid var(--border); padding: 0 12px; }
+#drills :is(select, input[type=number], button) {
+  background: #1b2026; color: inherit; border: 1px solid var(--border-hover);
+  border-radius: 7px; padding: 8px; font: inherit; max-width: 100%;
+}
+#drills :is(button, label, select) { cursor: pointer; }
+#drills :is(button:hover, button.accent, caption, legend, [role=status]) { color: var(--teal); }
+#drills :is(small, th) { color: var(--text-muted); }
+#drills table { width: 100%; font-size: clamp(11px, 3vw, 14px); font-variant-numeric: tabular-nums; }
+#drills :is(th, td) { text-align: right; padding: 5px 1px; border-bottom: 1px solid var(--border); }
+#drills th:first-child { text-align: left; }
+#drills :is(tr, label):has(:checked) { background: #5cd0b320; color: var(--teal); }
+#drills input { accent-color: var(--teal); }
+.drill-fields { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit,minmax(155px,1fr)); }
+.drill-fields input { display: block; width: 100%; }
+@media (max-width: 720px) {
+  .brand .practice-row { gap: 4px; }
+  .brand .practice-btn { padding: 5px; font-size: 11px; }
+}
+@media (max-width: 370px) {
+  .brand .subtitle { display: none; }
+}
+
+#drills > .drill-options select { width: auto; flex: 1 1 auto; }
+#drills .drill-options button { width: auto; }
+#drills .drill-fields label { display: flex; flex-direction: column; justify-content: end; }
+#drills table label { display: block; padding: 3px 0; }
+#drills label:has(input[type=checkbox]) { padding: 4px; }
+#drills input[type=checkbox] { vertical-align: middle; }

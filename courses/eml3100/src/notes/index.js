@@ -86,8 +86,9 @@ export const NOTES = {
       { id: 's4', n: 4, title: 'Reversible or impossible', lab: 'claims', ch: ['6'], topics: ['claim', 'second-law'] },
       { id: 's5', n: 5, title: 'The gas turbine', lab: 'brayton', ch: ['6'], topics: ['brayton', 'tables'] },
       { id: 's6', n: 6, title: 'Heat pumps through the year', lab: 'ac', ch: ['6'], topics: ['refrigerator'], problems: ['u4.6.heating-bill', 'u4.6.cold-night', 'u4.6.gas-or-pump', 'u4.6.hot-water-tank', 'u4.6.hidden-lift', 'u4.6.window-unit'] },
-      { id: 's7', n: 7, title: 'Formula sheet', lab: null, ch: [] },
-      { id: 's8', n: 8, title: 'Air table', lab: null, ch: [] },
+      { id: 's9', n: 7, title: 'The Stirling engine', lab: 'stirling', ch: ['6'] },
+      { id: 's7', n: 8, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's8', n: 9, title: 'Air table', lab: null, ch: [] },
     ],
   },
   u5: {

@@ -27,9 +27,10 @@
     <h3>Part III · Real machines</h3>
     <a href="#s5"><span>05</span>The gas turbine</a>
     <a href="#s6"><span>06</span>Heat pumps through the year</a>
+    <a href="#s9"><span>07</span>The Stirling engine</a>
     <h3>Reference</h3>
-    <a href="#s7"><span>07</span>Formula sheet</a>
-    <a href="#s8"><span>08</span>Air table</a>
+    <a href="#s7"><span>08</span>Formula sheet</a>
+    <a href="#s8"><span>09</span>Air table</a>
   </nav>
 </header>
 <main>
@@ -389,8 +390,29 @@ Q_H = Q_L + W.
 </div>
 </section>
 
+<section class="topic" id="s9">
+<h2><span class="n">07</span>The Stirling engine</h2>
+<p class="lead-in">How can an engine need more heat to produce the same power? Open the Stirling engine lab. Choose Work it first and draw a clockwise loop before revealing the plot.</p>
+<ol>
+<li>Expand a fixed mass of air at the hot temperature. Heat replaces the energy that leaves as work.</li>
+<li>Cool the gas at maximum volume. The regenerator stores some or all of the heat released.</li>
+<li>Compress at the cold temperature. The low pressure reduces the work needed.</li>
+<li>Heat at minimum volume. The regenerator returns stored heat. The external heater supplies any shortfall.</li>
+</ol>
+<p>On each isotherm integrate \(P=mRT/V\) against volume. The vertical legs have zero displacement work. With volume ratio \(r=V_{max}/V_{min}\) and recovery fraction \(e\),</p>
+\[ W=mR(T_H-T_C)\ln r \]
+\[ Q_H=mRT_H\ln r+(1-e)mc_v(T_H-T_C) \]
+<div class="box ex"><span class="tag">Worked example · Perfect recovery</span>
+<p>Use 0.10 g of air, \(R=287\) J/(kg K), 600 K and 300 K. Doubling volume from 50 to 100 cm³ gives 11.94 J on expansion. Compression costs 5.97 J. Five cycles per second give 29.84 W of indicated power. With full recovery the efficiency is 50%, the Carnot limit.</p></div>
+<div class="box ex"><span class="tag">Worked example · Replacing lost heat</span>
+<p>Reduce recovery to 70%. With \(c_v=718\) J/(kg K), the extra heat is \(0.30(0.0001)(718)(300)=6.462\) J. Heat input reaches 18.40 J. Efficiency falls to 32.4% while net work stays at 5.97 J. The gas follows the same pressure and volume path.</p></div>
+<p>For the project, trace all four legs and record volume, temperature and pressure at each corner. The trace slider marks position along the four paths, not elapsed time. To compare with a bench test, divide rpm by 60 for turns per second. Multiply mean torque by angular speed for shaft power. Try Drills → Stirling test with both unit systems. Compare shaft power with loop area times cycle frequency. Explain losses and estimate uncertainty before presenting a result.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>A real gas may fail to reach the reservoir temperatures at high speed. Leakage, bearing friction and pressure losses reduce shaft output. Holding the modeled path fixed as speed rises assumes heat transfer can keep up.</p></div>
+</section>
+
 <section class="topic" id="s7">
-<h2><span class="n">07</span>Formula sheet</h2>
+<h2><span class="n">08</span>Formula sheet</h2>
 <ul>
 <li>Any cycle, with every term a positive amount: \(Q_H = Q_L + W\).</li>
 <li>Scores: \(\eta = W/Q_H\), \(\mathrm{COP_R} = Q_L/W\), \(\mathrm{COP_{HP}} = Q_H/W = \mathrm{COP_R} + 1\).</li>
@@ -406,7 +428,7 @@ Q_H = Q_L + W.
 </section>
 
 <section class="topic" id="s8">
-<h2><span class="n">08</span>Air table</h2>
+<h2><span class="n">09</span>Air table</h2>
 <p>Air as an ideal gas whose specific heat grows with temperature. \(h\) is zero at 0 °C. \(p_r\) is the relative pressure: along a compression or an expansion without heat or losses, it changes in the same ratio as the pressure. To use it, multiply \(p_r\) by the pressure ratio and read the new temperature beside the result.</p>
 <div data-table="air"></div>
 </section>

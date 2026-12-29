@@ -399,6 +399,12 @@ export const SETUPS = {
     ],
   },
   u4: {
+    s9: [
+      { tag: 'Perfect recovery', lab: 'stirling', scenario: 'ideal',
+        read: c => ({ work: [c.work, 5.97], power: [c.power, 29.84], efficiency: [c.efficiency, 0.5] }) },
+      { tag: 'Replacing lost heat', lab: 'stirling', scenario: 'bench',
+        read: c => ({ work: [c.work, 5.97], heat: [c.heat, 18.40], efficiency: [c.efficiency, 0.324] }) },
+    ],
     s1: [
       {
         tag: 'Situation · A power station’s waste heat',
