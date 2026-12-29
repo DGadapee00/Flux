@@ -24,7 +24,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const src = fs.readFileSync(path.join(root, 'src/notes/index.js'), 'utf8');
 const topics = new Set(PROBLEMS.flatMap((p) => p.topics || []));
 /** Units reworked to the standard (D32): legend, parts, grouped toc, footer. */
-const STRUCTURED = new Set(['u1', 'u2', 'u3', 'u4', 'u5']);
+const STRUCTURED = new Set(['intro', 'energy', 'u1', 'u2', 'u3', 'u4', 'u5']);
 /** Sections to look things up in. They teach nothing new, so they need no example. */
 const REFERENCE = new Set(['Formula sheet', 'Property tables', 'Air table']);
 const fails = [];

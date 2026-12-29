@@ -39,54 +39,6 @@
   <p>Every energy balance later in the course starts from a state. Part I finds what fixes one. Pressure comes first because it is the easiest property to measure. The dome then maps every state of a substance, so you can tell which phase you have before you read a number.</p>
 </div>
 
-<section class="topic" id="s0">
-<h2><span class="n">01</span>Pressure and manometers</h2>
-<p class="lead-in">A state needs numbers, and pressure is the one you can read off a gauge. A manometer reads it with a column of liquid. Walking the column leg by leg gives the pressure anywhere in a connected system.</p>
-<p>Pressure is force divided by area. Yan §2.2 lists it as a property of the state. A property relation always needs the absolute pressure, measured from a perfect vacuum. A gauge reads something else: how far the pressure is above the atmosphere around it.</p>
-\[
-P = P_\mathrm{atm} + P_\mathrm{gauge}
-\]
-<p>A manometer measures the difference with a still column of liquid. Start at the open end, where the pressure is the atmosphere, and walk to the point you want. A leg that descends adds \(\rho g z\). A leg that rises subtracts it.</p>
-\[
-P = P_\mathrm{atm} + \sum \rho g z
-\]
-<p>Here \(z\) is the vertical drop of each leg, and downward is positive. A column of water 20 cm high at 20 °C has \(\rho = 998.2\) kg/m³, so it reads \(998.2 \times 9.807 \times 0.20 = 1958\) Pa, or 1.958 kPa.</p>
-<div class="box why"><span class="tag">Why the bore and the length drop out</span>
-<p>The weight of a column is \(\rho g\) times its volume, and the volume is the area times the height. Pressure is that weight divided by the area. The area cancels, and \(\rho g z\) is left. In a sloping tube the wall carries part of the weight. The part that still pushes along the tube is the part that belongs to the vertical height.</p>
-</div>
-<p>On a tube at an angle \(\theta\) above the horizontal, the vertical drop is \(L\sin\theta\). That is useful. A gentle slope spreads a small height over a long reading.</p>
-<div class="box ex"><span class="tag">Worked example · Situation · An air filter that needs changing</span>
-<p>A water manometer is connected across the filter of an air conditioner. Its tube slopes 10° above the horizontal. The water has moved 12 cm along it. The filter is due for a change when the pressure drop reaches 250 Pa. Is it due, and what reading will say so?</p>
-<ol>
-<li><b>Find the height.</b> \(h = L\sin\theta = 12\sin 10^\circ = 2.084\) cm.</li>
-<li><b>Turn it into a pressure.</b> \(\Delta P = \rho g h = 998.2 \times 9.807 \times 0.02084 = 204.0\) Pa.</li>
-<li><b>Find the reading at the limit.</b> The length is in proportion to the pressure: \(12 \times 250/204.0 = 14.7\) cm.</li>
-</ol>
-<p>The filter is not due yet. Mark the tube at 14.7 cm. On an upright tube the two readings would be 2.1 cm and 2.6 cm, half a centimetre apart. On the slope they are 2.7 cm apart, which is far easier to read.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Method · Water above mercury</span>
-<p>A U-tube of mercury reads the pressure in a water line. From the open end the path goes down 40 mm of mercury, then up 12 cm of water to the line. Find the pressure there. Mercury at 20 °C has \(\rho = 13\,546\) kg/m³.</p>
-<ol>
-<li><b>Down the mercury.</b> \(13\,546 \times 9.807 \times 0.040 = 5314\) Pa, added.</li>
-<li><b>Up the water.</b> \(998.2 \times 9.807 \times 0.12 = 1175\) Pa, taken away.</li>
-<li><b>Add the legs.</b> \(P_\mathrm{gauge} = 5.314 - 1.175 = 4.139\) kPa.</li>
-<li><b>Make it absolute.</b> \(P = 101.325 + 4.139 = 105.5\) kPa.</li>
-</ol>
-<p>Forgetting the water, or adding it, would be an error of more than 1 kPa. A light liquid still counts when its column is long.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the length along a slope instead of \(L\sin\theta\) makes the filter reading 1175 Pa, nearly six times too big. Leaving out the atmosphere is the other classic slip. Every table and every gas law in this course needs absolute pressure.</p>
-</div>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>The liquid is still, and its density is constant. A narrow tube also pulls the liquid up a little by surface tension, which this sum ignores. A column that is still swinging has not reached its reading yet.</p>
-</div>
-<p class="another-view"><strong>Read more.</strong> OpenStax UP1 §14.2, <a href="https://openstax.org/books/university-physics-volume-1/pages/14-2-measuring-pressure" target="_blank" rel="noopener">Measuring Pressure</a>, compares gauge and absolute pressure and shows other kinds of gauge.</p>
-<h3>Session 11 · Stirling engine kickoff</h3>
-<p>Preview Unit 6 → Stirling engine. Trace one full loop and sketch what happens on each leg. Return in Unit 6 for the efficiency calculation.</p>
-<p>Sketch the ideal cycle on a pressure-volume diagram. Follow hot isothermal expansion, constant-volume cooling, cold isothermal compression and constant-volume heating. The regenerator stores energy during cooling and returns it during heating. The enclosed clockwise area gives net work per cycle.</p>
-<div class="box ex"><span class="tag">Project preparation</span><p>If expansion delivers 6 J and compression costs 4 J, the loop gives 2 J per cycle. At five cycles per second that is 10 W of indicated power. Compare with measured shaft power and account for losses. Check the instructor’s brief for required measurements and deliverables.</p></div>
-</section>
-
 <section class="topic" id="s1">
 <h2><span class="n">02</span>Pure substances and phases</h2>
 <p class="lead-in">Pressure is one property. How many does it take to fix a state? For a pure substance, two. This section says why, and follows one kilogram of water as it is heated from liquid to steam.</p>

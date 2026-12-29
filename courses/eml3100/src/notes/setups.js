@@ -14,10 +14,8 @@ const onIsobar = (p, tC) => (s) => {
 };
 
 export const SETUPS = {
-  intro: { get s2() { return SETUPS.u1.s0; } },
-  energy: { get s2() { return SETUPS.u2.s1; } },
-  u1: {
-    s0: [
+  intro: {
+    s6: [
       {
         tag: 'Situation · An air filter that needs changing',
         lab: 'manometer',
@@ -31,6 +29,27 @@ export const SETUPS = {
         read: (c) => ({ gauge: [c.gauge / 1e3, 4.139], p: [c.pAbs / 1e3, 105.5] }),
       },
     ],
+  },
+  energy: {
+    s5: [
+      {
+        tag: 'Situation · A water heater through a day',
+        lab: 'balance',
+        scenario: 'day',
+        read: (c) => ({ put: [c.put / 1e6, 38.05], lost: [c.lost / 1e6, 8.06], first: [c.first, 6748], mass: [c.mass, 179.8] }),
+      },
+      {
+        tag: 'Situation · Switching it off for a weekend',
+        lab: 'balance',
+        scenario: 'off',
+        setup(s) {
+          s.t = 48 * 3600 - 1;
+        },
+        read: (c) => ({ T: [c.T, 37.4], lost: [c.lost / 1e6, 13.06], other: [c.otherLost / 1e6, 16.89], saved: [c.saved / 1e6, 3.83] }),
+      },
+    ],
+  },
+  u1: {
     s1: [
       {
         tag: 'Method · Which phase is it?',
@@ -116,23 +135,6 @@ export const SETUPS = {
     ],
   },
   u2: {
-    s1: [
-      {
-        tag: 'Situation · A water heater through a day',
-        lab: 'balance',
-        scenario: 'day',
-        read: (c) => ({ put: [c.put / 1e6, 38.05], lost: [c.lost / 1e6, 8.06], first: [c.first, 6748], mass: [c.mass, 179.8] }),
-      },
-      {
-        tag: 'Situation · Switching it off for a weekend',
-        lab: 'balance',
-        scenario: 'off',
-        setup(s) {
-          s.t = 48 * 3600 - 1;
-        },
-        read: (c) => ({ T: [c.T, 37.4], lost: [c.lost / 1e6, 13.06], other: [c.otherLost / 1e6, 16.89], saved: [c.saved / 1e6, 3.83] }),
-      },
-    ],
     s2: [
       {
         tag: 'Method · Heating under a fixed load',

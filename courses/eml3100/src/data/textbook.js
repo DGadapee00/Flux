@@ -114,6 +114,13 @@ export const SECTIONS = Object.freeze({
   'entropy-change': { book: 'up2', section: '4.6', title: 'Entropy' },
   'entropy-microscopic': { book: 'up2', section: '4.7', title: 'Entropy on a Microscopic Scale' },
 
+  // OpenStax, for Units 1 and 2: read in December 2026
+  'dimensions': { book: 'up1', section: '1.4', title: 'Dimensional Analysis' },
+  'density': { book: 'up1', section: '14.1', title: 'Fluids, Density, and Pressure' },
+  'power': { book: 'up1', section: '7.4', title: 'Power' },
+  'mechanical-energy': { book: 'up1', section: '14.6', title: 'Bernoulli’s Equation' },
+  'heat-modes': { book: 'up2', section: '1.6', title: 'Mechanisms of Heat Transfer' },
+
   // OpenStax, for Unit 3's situations
   'gauges': { book: 'up1', section: '14.2', title: 'Measuring Pressure' },
   'supercritical': { book: 'chem', section: '10.4', title: 'Phase Diagrams' },

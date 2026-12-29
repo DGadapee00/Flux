@@ -6,21 +6,31 @@ import { fillTables } from './tables.js';
 
 export const NOTES = {
   intro: {
-    exam: 'intro', title: 'Introduction', chapters: '1',
+    exam: 'intro', title: 'Introduction and basic concepts', chapters: '1',
     file: 'intro.html',
     load: () => import('./content/intro.html?raw').then((m) => m.default),
     sections: [
-      { id: 's1', n: 1, title: 'Systems, states and units', lab: 'manometer', ch: ['1'], topics: ['properties'], home: true },
-      { id: 's2', n: 2, title: 'Pressure and temperature', lab: 'manometer', ch: ['1'], topics: ['english'] },
+      { id: 's1', n: 1, title: 'Systems and boundaries', lab: null, ch: ['1'], topics: ['systems'], home: true },
+      { id: 's2', n: 2, title: 'Properties, states and processes', lab: null, ch: ['1'], topics: ['state'] },
+      { id: 's3', n: 3, title: 'Units in two systems', lab: null, ch: ['1'], topics: ['units'] },
+      { id: 's4', n: 4, title: 'Temperature and the zeroth law', lab: null, ch: ['1'], topics: ['temperature'] },
+      { id: 's5', n: 5, title: 'Pressure, gauge and absolute', lab: null, ch: ['1'], topics: ['pressure'] },
+      { id: 's6', n: 6, title: 'Manometers and barometers', lab: 'manometer', ch: ['1'], topics: ['manometer'] },
+      { id: 's7', n: 7, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },
   energy: {
-    exam: 'energy', title: 'Energy', chapters: '2',
+    exam: 'energy', title: 'Energy, energy transfer and energy analysis', chapters: '2',
     file: 'energy.html',
     load: () => import('./content/energy.html?raw').then((m) => m.default),
     sections: [
-      { id: 's1', n: 1, title: 'Stored energy and transfers', lab: 'balance', ch: ['2'], topics: ['first-law'], home: true },
-      { id: 's2', n: 2, title: 'Power and efficiency', lab: 'balance', ch: ['2'], topics: ['english'] },
+      { id: 's1', n: 1, title: 'Forms of energy', lab: null, ch: ['2'], topics: ['energy-forms'], home: true },
+      { id: 's2', n: 2, title: 'Mechanical energy of a fluid', lab: null, ch: ['2'], topics: ['mechanical-energy'] },
+      { id: 's3', n: 3, title: 'Heat', lab: null, ch: ['2'], topics: ['heat-modes'] },
+      { id: 's4', n: 4, title: 'Work and power', lab: null, ch: ['2'], topics: ['power'] },
+      { id: 's5', n: 5, title: 'The first law', lab: 'balance', ch: ['2'], topics: ['first-law'] },
+      { id: 's6', n: 6, title: 'Efficiency', lab: null, ch: ['2'], topics: ['device-efficiency'] },
+      { id: 's7', n: 7, title: 'Formula sheet', lab: null, ch: [] },
     ],
   },
   u1: {
@@ -30,14 +40,13 @@ export const NOTES = {
     file: 'u1-properties.html',
     load: () => import('./content/u1-properties.html?raw').then((m) => fillTables(m.default)),
     sections: [
-      { id: 's0', n: 1, title: 'Pressure and manometers', lab: null, ch: ['3'], topics: ['properties'] },
-      { id: 's1', n: 2, title: 'Pure substances and phases', lab: 'phase', ch: ['3'], topics: ['phase'], home: true },
-      { id: 's2', n: 3, title: 'The saturation dome', lab: 'phase', ch: ['3'], topics: ['quality'] },
-      { id: 's3', n: 4, title: 'Reading property tables', lab: 'phase', ch: ['3'], topics: ['tables', 'interpolation', 'superheated'] },
-      { id: 's4', n: 5, title: 'The ideal-gas law', lab: null, ch: ['3'], topics: ['ideal-gas', 'english'] },
-      { id: 's5', n: 6, title: 'When is a gas ideal?', lab: 'real-gas', ch: ['3'], topics: ['compressibility'] },
-      { id: 's6', n: 7, title: 'Formula sheet', lab: null, ch: [] },
-      { id: 's7', n: 8, title: 'Property tables', lab: null, ch: [] },
+      { id: 's1', n: 1, title: 'Pure substances and phases', lab: 'phase', ch: ['3'], topics: ['phase'], home: true },
+      { id: 's2', n: 2, title: 'The saturation dome', lab: 'phase', ch: ['3'], topics: ['quality'] },
+      { id: 's3', n: 3, title: 'Reading property tables', lab: 'phase', ch: ['3'], topics: ['tables', 'interpolation', 'superheated'] },
+      { id: 's4', n: 4, title: 'The ideal-gas law', lab: null, ch: ['3'], topics: ['ideal-gas', 'english'] },
+      { id: 's5', n: 5, title: 'When is a gas ideal?', lab: 'real-gas', ch: ['3'], topics: ['compressibility'] },
+      { id: 's6', n: 6, title: 'Formula sheet', lab: null, ch: [] },
+      { id: 's7', n: 7, title: 'Property tables', lab: null, ch: [] },
     ],
   },
   u2: {
@@ -47,7 +56,7 @@ export const NOTES = {
     file: 'u2-first-law.html',
     load: () => import('./content/u2-first-law.html?raw').then((m) => m.default),
     sections: [
-      { id: 's1', n: 1, title: 'Energy, heat and work', lab: null, ch: ['4'], topics: ['first-law'] },
+      { id: 's1', n: 1, title: 'The balance for a closed system', lab: null, ch: ['4'], topics: ['first-law'] },
       { id: 's2', n: 2, title: 'Boundary work', lab: 'piston', ch: ['4'], topics: ['boundary-work'], home: true },
       { id: 's3', n: 3, title: 'Polytropic processes', lab: 'piston', ch: ['4'], topics: ['polytropic'] },
       { id: 's4', n: 4, title: 'Internal energy and specific heats', lab: 'piston', ch: ['4'], topics: ['specific-heats'] },

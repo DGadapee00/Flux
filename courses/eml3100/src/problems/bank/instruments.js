@@ -31,8 +31,8 @@ function columnHead(rho, drop) {
 const instruments = [
   problem({
     id: 'intro.pressure', title: 'Pressure above local atmosphere',
-    exam: 'intro', ch: '1', lab: null, src: cite('properties'),
-    topics: ['properties', 'english'], variety: ['pressure'],
+    exam: 'intro', ch: '1', lab: null, src: cite('gauges'),
+    topics: ['pressure', 'english'], variety: ['pressure'],
     vars: { gauge: range(2, 90, 1, 'psig', PA_PER_PSI), atm: range(12, 15, 0.1, 'psia', PA_PER_PSI) },
     text: T => `A tank gauge reads ${T.gauge} psig. Local atmospheric pressure is ${T.atm} psia. Find the absolute tank pressure.`,
     parts: [num('p', s => s.gauge + s.atm, 'psia', {
@@ -44,7 +44,7 @@ const instruments = [
     hints: ['Mark vacuum and the local atmosphere on a pressure axis.', 'Measure the gauge reading from the local atmosphere.'],
     steps: (s, sig) => [`Start at ${sig(s.atm / PA_PER_PSI)} psia and add ${sig(s.gauge / PA_PER_PSI)} psi.`, `The absolute pressure is ${sig((s.atm + s.gauge) / PA_PER_PSI)} psia.`],
     second: s => ({ p: s.atm / PA_PER_PSI + s.gauge / PA_PER_PSI }),
-    cases: [kase(cite('properties'), { gauge: 25, atm: 14 }, { p: 39 })],
+    cases: [kase(cite('gauges'), { gauge: 25, atm: 14 }, { p: 39 })],
   }),
   problem({
     id: 'energy.shaft', title: 'Shaft work and heat loss',
@@ -69,8 +69,8 @@ const instruments = [
     exam: 'intro',
     ch: '2',
     lab: 'manometer',
-    src: cite('properties'),
-    topics: ['properties'],
+    src: cite('gauges'),
+    topics: ['manometer'],
     variety: ['unknown'],
     vars: {
       hCm: range(8, 80, 1, 'cm', 0.01),
@@ -107,7 +107,7 @@ const instruments = [
       setup(s, $) { s.hCm = $.hCm * 100; },
       read: (c) => ({ p: c.pAbs }),
     },
-    cases: [kase(cite('properties'), { hCm: 20 }, { p: 103.283 })],
+    cases: [kase(cite('gauges'), { hCm: 20 }, { p: 103.283 })],
   }),
 
   problem({
@@ -116,8 +116,8 @@ const instruments = [
     exam: 'intro',
     ch: '2',
     lab: 'manometer',
-    src: cite('properties'),
-    topics: ['properties'],
+    src: cite('gauges'),
+    topics: ['manometer'],
     variety: ['configuration'],
     vars: {
       hmMm: range(20, 100, 1, 'mm', 0.001),
@@ -166,7 +166,7 @@ const instruments = [
       },
       read: (c) => ({ p: c.pAbs }),
     },
-    cases: [kase(cite('properties'), { hmMm: 40, hwCm: 12 }, { p: 105.464 })],
+    cases: [kase(cite('gauges'), { hmMm: 40, hwCm: 12 }, { p: 105.464 })],
   }),
 
   problem({
@@ -176,8 +176,8 @@ const instruments = [
     exam: 'intro',
     ch: '2',
     lab: 'manometer',
-    src: cite('properties'),
-    topics: ['properties'],
+    src: cite('gauges'),
+    topics: ['manometer'],
     variety: ['configuration'],
     vars: {
       hCm: range(15, 60, 1, 'cm', 0.01),
@@ -236,9 +236,9 @@ const instruments = [
       },
     },
     cases: [
-      kase(cite('properties'), { hCm: 20, move: 'wide' }, { effect: 'same' }),
-      kase(cite('properties'), { hCm: 20, move: 'tall' }, { effect: 'double' }),
-      kase(cite('properties'), { hCm: 30, move: 'tilt' }, { effect: 'half' }),
+      kase(cite('gauges'), { hCm: 20, move: 'wide' }, { effect: 'same' }),
+      kase(cite('gauges'), { hCm: 20, move: 'tall' }, { effect: 'double' }),
+      kase(cite('gauges'), { hCm: 30, move: 'tilt' }, { effect: 'half' }),
     ],
   }),
 
@@ -249,8 +249,8 @@ const instruments = [
     exam: 'intro',
     ch: '2',
     lab: 'manometer',
-    src: cite('properties'),
-    topics: ['properties'],
+    src: cite('gauges'),
+    topics: ['manometer'],
     variety: ['configuration'],
     vars: {
       extra: range(10, 80, 1, 'mm'),
@@ -296,8 +296,8 @@ const instruments = [
       },
     },
     cases: [
-      kase(cite('properties'), { extra: 20, leg: 'mercury' }, { way: 'rises' }),
-      kase(cite('properties'), { extra: 20, leg: 'water' }, { way: 'falls' }),
+      kase(cite('gauges'), { extra: 20, leg: 'mercury' }, { way: 'rises' }),
+      kase(cite('gauges'), { extra: 20, leg: 'water' }, { way: 'falls' }),
     ],
   }),
 
@@ -356,7 +356,7 @@ const instruments = [
     ch: '4',
     lab: null,
     src: cite('first-law'),
-    topics: ['first-law'],
+    topics: ['device-efficiency'],
     variety: ['unknown'],
     vars: {
       electric: range(1, 6, 0.1, 'kW', KJ),
@@ -450,7 +450,7 @@ const instruments = [
     ch: '4',
     lab: null,
     src: cite('first-law'),
-    topics: ['first-law'],
+    topics: ['device-efficiency'],
     variety: ['configuration'],
     vars: {
       etaM: range(0.6, 0.9, 0.05),

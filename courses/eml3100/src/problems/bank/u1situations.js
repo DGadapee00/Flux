@@ -69,7 +69,7 @@ export default [
     ch: '2',
     lab: 'manometer',
     src: cite('gauges'),
-    topics: ['properties'],
+    topics: ['manometer'],
     variety: ['unknown'],
     vars: {
       L: range(6, 24, 0.5, 'cm', 0.01),

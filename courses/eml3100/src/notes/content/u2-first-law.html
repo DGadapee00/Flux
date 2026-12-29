@@ -8,7 +8,7 @@
 <header class="top">
   <p class="eyebrow">EML 3100 · Thermodynamics · Unit 4 · Chapter 4 · Further reading · Yan Ch 4</p>
   <h1>First law for closed systems</h1>
-  <p class="lede">Unit 3 described a state. This unit follows a system from one state to another. Energy is conserved, so for a closed system, heat in minus work out equals the change in stored energy. Part I sets up that balance on a tank of hot water. Part II finds the work a gas does on a moving piston. Part III finds the stored energy, for gases, for solids and liquids, and for steam.</p>
+  <p class="lede">Unit 3 described a state. This unit follows a system from one state to another. Energy is conserved, so for a closed system, heat in minus work out equals the change in stored energy. Part I sets up that balance between two known states. Part II finds the work a gas does on a moving piston. Part III finds the stored energy, for gases, for solids and liquids, and for steam.</p>
   <p><strong>Sessions 12–14</strong> · Closed Systems homework. Sketch pressure against volume for a rigid tank and a moving piston. Explain which path has zero boundary work. For your Stirling model, compare work along the hot and cold paths.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
@@ -19,7 +19,7 @@
   </div>
   <nav class="toc" aria-label="Contents">
     <h3>Part I · The balance</h3>
-    <a href="#s1"><span>01</span>Energy, heat and work</a>
+    <a href="#s1"><span>01</span>The balance for a closed system</a>
     <h3>Part II · Boundary work</h3>
     <a href="#s2"><span>02</span>Boundary work</a>
     <a href="#s3"><span>03</span>Polytropic processes</a>
@@ -35,70 +35,19 @@
 <div class="part">
   <div class="eyebrow">Part I</div>
   <h2>The balance</h2>
-  <p>A state alone says nothing about what happened to reach it. Part I counts the energy that crosses a closed system's boundary as heat or work, and sets it against what the system stores. That one balance is the first law, and every later unit builds on it.</p>
+  <p>A state alone says nothing about what happened to reach it. Part I brings back the balance from Unit 2 and feeds it with the properties from Unit 3. It then shows why the path matters to heat and work, and not to what is stored.</p>
 </div>
 
 <section class="topic" id="s1">
-<h2><span class="n">01</span>Energy, heat and work</h2>
-<p class="lead-in">Unit 3 fixed a state. Now the state changes, and energy crosses the boundary to change it. This section names the two ways it can cross, heat and work, and balances them against the energy stored.</p>
-<p>A closed system holds a fixed mass. Energy can cross its boundary in two ways. Heat \(Q\) is driven by a temperature difference. Work \(W\) is any other transfer, such as a moving piston, a turning shaft or an electric current. Yan §4.2 treats heat; Yan §4.3 treats work.</p>
-<p>Inside, the system stores energy as kinetic energy, potential energy, and internal energy \(U\): the energy of its molecules. Yan §4.1 introduces \(U\).</p>
-<div class="box why"><span class="tag">Why Q − W = ΔE</span>
-<p>Energy is neither made nor destroyed. Over a process, what enters minus what leaves is what the system stores. Count heat added to the system as positive, and work done by the system as positive. Then heat adds energy, and work done by the system removes it:</p>
+<h2><span class="n">01</span>The balance for a closed system</h2>
+<p class="lead-in">Unit 2 balanced energy, and Unit 3 fixed states. Put them together. When a closed system goes from one state to another, the tables give what it stores, and the balance gives the rest.</p>
+<p>A closed system holds a fixed mass. For one at rest, Unit 2 found</p>
 \[
-Q - W = \Delta U + \Delta KE + \Delta PE
+Q - W = \Delta U = m(u_2 - u_1)
 \]
-<p>A tank or a cylinder at rest has no change in kinetic or potential energy worth counting. The balance shrinks to \(Q - W = \Delta U\). Yan §4.4 states it this way.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Method · A heater and a paddle</span>
-<p>A rigid tank of air holds a hot coil and a paddle wheel. The coil adds 30 kJ of heat. The paddle does 20 kJ of work on the air. Heat of 8 kJ leaks out through the wall. How much does the internal energy rise?</p>
-<ol>
-<li><b>Draw the boundary.</b> Take the air alone. The coil, the paddle and the wall are outside it.</li>
-<li><b>Sign the heat.</b> In is positive: \(Q = 30 - 8 = 22\) kJ.</li>
-<li><b>Sign the work.</b> The paddle works on the air, so the air does negative work: \(W = -20\) kJ.</li>
-<li><b>Balance.</b> \(\Delta U = Q - W = 22 - (-20) = 42\) kJ.</li>
-</ol>
-<p>Check it by common sense. 50 kJ went in and 8 kJ went out, so 42 kJ stayed. Counting the paddle with the wrong sign gives 2 kJ, which that check rules out at once.</p>
-</div>
-<h3>The balance as a rate</h3>
-<p>Divide by time and the same statement holds at each moment. Power in minus power out is how fast the stored energy grows:</p>
-\[
-\dot Q - \dot W = \frac{dU}{dt}
-\]
-<p>For a tank of water, \(U\) grows by \(mc\) for each degree, with \(c\) the specific heat of water. Heat leaks out in proportion to the gap between the water and the room, \(UA\,(T - T_\mathrm{room})\). The number \(UA\) describes the tank: its area, and how poor its jacket is.</p>
-<div class="box ex"><span class="tag">Worked example · Situation · A water heater through a day</span>
-<p>An electric heater holds 180 L of water, which is 179.8 kg. It fills with water at 15 °C, and the thermostat is set to 55 °C. The element is 4500 W. The jacket leaks 3 W for each degree above the room, which is at 20 °C. How long is the warm-up, and what does a day cost if nobody draws any water? The sizes are chosen, and typical of a family's tank.</p>
-<ol>
-<li><b>Find the energy to store.</b> \(mc\,\Delta T = 179.8 \times 4.179 \times 40 = 30.06\) MJ.</li>
-<li><b>Divide by the power.</b> \(30.06\times 10^6/4500 = 6680\) s. The leak adds 68 s to that, so the wait is 1 h 52 min.</li>
-<li><b>Find the leak when hot.</b> \(3 \times (55 - 20) = 105\) W. The element could supply it 43 times over.</li>
-<li><b>Coast.</b> The tank holds 751.5 kJ for each degree. At about 98 W it takes \(5 \times 751\,500/98 = 38\,300\) s, 10.6 hours, to drop 5 degrees, and then the element starts again.</li>
-<li><b>Add up the day.</b> 38.05 MJ goes in, 8.06 MJ leaks out, and 29.99 MJ is still in the tank.</li>
-</ol>
-<p>The first warm-up stores energy. After that, every joule the heater draws replaces one that leaked. That is about 2.3 kWh a day for a tank that nobody uses.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · Situation · Switching it off for a weekend</span>
-<p>The same tank sits at 55 °C on Friday evening. Is it worth switching off for 48 hours? Some say the reheating costs more than it saves.</p>
-<ol>
-<li><b>Solve the cooling.</b> With no power, the gap to the room decays: \(T = 20 + 35\,e^{-UA\,t/mc}\). After 48 h the exponent is \(3 \times 172\,800/741\,800 = 0.699\), so \(T = 37.4\) °C.</li>
-<li><b>Find what leaked.</b> The tank fell 17.6 degrees: \(741.8 \times 17.6 = 13.06\) MJ.</li>
-<li><b>Compare with leaving it on.</b> Kept between 50 °C and 55 °C it leaks 16.89 MJ in the same 48 hours.</li>
-<li><b>Take the difference.</b> Switching off saves 3.83 MJ, about 1.1 kWh.</li>
-</ol>
-<p>The saving is real, because a cooler tank leaks less. The reheat only puts back what leaked. It is also small, and a better jacket makes it smaller. Halve the leak and it falls to 0.80 MJ.</p>
-</div>
-<h3>Power that passes through a chain</h3>
-<div class="box ex"><span class="tag">Worked example · Situation · What a well pump delivers</span>
-<p>A motor of efficiency 0.90 drives a pump of efficiency 0.80. The motor draws 2.5 kW. How much power reaches the water, and where does the rest go?</p>
-<ol>
-<li><b>Follow the shaft.</b> \(0.90 \times 2.5 = 2.25\) kW leaves the motor. The other 0.25 kW warms it.</li>
-<li><b>Follow the water.</b> \(0.80 \times 2.25 = 1.80\) kW leaves the pump. The other 0.45 kW warms the water and the casing.</li>
-<li><b>Multiply for the whole.</b> \(\eta = 0.90 \times 0.80 = 0.72\), and \(0.72 \times 2.5 = 1.80\) kW.</li>
-</ol>
-<p>Averaging the two efficiencies gives 0.85, which would put 2.125 kW into the water. That is wrong because the pump never sees the power the motor lost.</p>
-</div>
+<p>Heat into the system is positive, and work done by the system is positive. Yan §4.4 states it the same way. Unit 3 gives \(u\) at each end: from a table for water or a refrigerant, and from the temperature alone for an ideal gas. That leaves \(Q\) and \(W\). Find one from the process, and the balance gives the other.</p>
 <h3>Heat and work depend on the path</h3>
-<p>Heat and work are not properties. They exist only while crossing the boundary, and their size depends on the path between two states. \(U\) is a property. Its change depends only on the end states.</p>
+<p>\(U\) is a property. Its change depends only on the end states. Heat and work are not. They exist only while crossing the boundary, and their size depends on the path between two states.</p>
 <div class="box ex"><span class="tag">Worked example · Method · Two paths, one change of state</span>
 <p>Air goes from 200 kPa and 0.05 m³ to 100 kPa and 0.10 m³. Path 1 expands at 200 kPa, then cools at constant volume. Path 2 cools at constant volume first, then expands at 100 kPa. Compare the heat and the work.</p>
 <ol>
@@ -108,14 +57,14 @@ Q - W = \Delta U + \Delta KE + \Delta PE
 </ol>
 <p>Same states, same \(\Delta U\), different heat and different work. Asking how much heat a state contains has no answer.</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Physics texts, OpenStax UP2 §3.3 among them, and this course write \(\Delta U = Q - W\) with \(W\) done by the system. Some engineering texts write \(\Delta U = Q + W\) with \(W\) done on the system. The physics is the same, and the sign of \(W\) flips. Mixing the two conventions in one problem is what goes wrong.</p>
-</div>
 <div class="box key"><span class="tag">The rule</span>
-<p>Draw the boundary. List every heat and work crossing it, with signs. Then \(Q - W = \Delta U\) for a stationary closed system.</p>
+<p>Fix both end states first. Then sketch the path on a P–V diagram. The states give \(\Delta U\), the path gives \(W\), and the balance gives \(Q\).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Mixing sign conventions. This course writes \(\Delta U = Q - W\) with \(W\) done by the system. Some texts write \(\Delta U = Q + W\) with \(W\) done on it. When a book or a worksheet differs, draw the arrows and count energy in less energy out.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The tank is one temperature throughout. In a real one the hot water floats on the cold, so the top is hotter than the average. Drawing hot water lets cold water in, and the tank is then an open system, which is Unit 5. Nothing here reacts, so chemical energy is left out.</p>
+<p>The system starts and ends in equilibrium. What happens in between can be as rough as you like, and \(\Delta U\) is still right. The work is harder: a path on the diagram needs a process slow enough for the gas to have one pressure.</p>
 </div>
 </section>
 
