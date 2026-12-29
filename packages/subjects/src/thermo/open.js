@@ -28,6 +28,7 @@ export function coldGas(g) {
     cv: cold(g.cv, () => cp - g.R),
     gamma: cold(g.gamma, () => cp / (cp - g.R)),
     h: cold(g.h, (T) => h - cp * (low - T)),
+    u: cold(g.u, (T) => h - cp * (low - T) - g.R * T),
     s0: cold(g.s0, (T) => s0 + cp * log(T / low)),
   };
 }
