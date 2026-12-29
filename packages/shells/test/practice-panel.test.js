@@ -97,3 +97,14 @@ test('engineering: grouping by principle never hides a problem, and is offered o
   assert.equal(none.querySelector('[data-filter="group:principle"]'), null);
   assert.equal(none.querySelectorAll('[data-open]').length, u1.length);
 });
+
+test('engineering: a problem beyond the syllabus stays in the list and out of every practice exam', () => {
+  const problems = PROBLEMS.map((p) => (p.id === u1[0].id ? { ...p, beyond: true } : p));
+  for (let i = 0; i < 8; i++) {
+    const { practice, panel } = open(engineering, { problems });
+    assert.ok(panel.querySelector(`[data-open="${u1[0].id}"]`), 'it is in the list');
+    panel.querySelector('[data-act="exam-start"]').click();
+    const ids = practice.progress.loadExam().items.map((x) => x.id);
+    assert.ok(ids.length && !ids.includes(u1[0].id), ids.join());
+  }
+});

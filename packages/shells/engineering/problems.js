@@ -99,7 +99,8 @@ function veilNode(el) {
  * @param {object} bank
  * @param {string} bank.homeId Unit selected in the list before one is open.
  * @param {object[]} [bank.blockExams] Exams that cover several units: `{ id, title, units, size, minutes }`.
- *   Each unit's list then offers the ones it belongs to, beside its own exam.
+ *   Each unit's list then offers the ones it belongs to, beside its own exam. A problem with `beyond`
+ *   set goes past the syllabus: the list has it and no exam does.
  */
 export function createPractice(api, bank) {
   const {
@@ -424,7 +425,7 @@ export function createPractice(api, bank) {
   function startExam(blockId) {
     const block = blockExams.find((b) => b.id === blockId);
     const examId = st.listExam;
-    const tpls = block ? block.units.flatMap((id) => problemsForExam(id)) : problemsForExam(examId);
+    const tpls = (block ? block.units : [examId]).flatMap((id) => problemsForExam(id)).filter((t) => !t.beyond);
     if (!tpls.length) return;
     const set = pickSet(tpls, progress, { n: Math.min(block?.size ?? EXAM_SIZE, tpls.length) });
     const now = Date.now();

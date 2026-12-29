@@ -17,20 +17,20 @@ export const PREDICTIONS = {
       why: 'The loop still encloses 5.97 J. Replacing lost heat during constant-volume heating raises input from 11.94 to 18.40 J.',
     },
     {
-      id: 'stirling-speed', scenario: 'bench',
-      ask: 'Double the speed from five to ten cycles per second. Each cycle follows the same path.',
-      apply(s) { s.hz = 10; },
-      watch: [watch('power', 'indicated power', c => c.power)],
-      mode: 'factor', expect: { power: 2 },
-      why: 'Each lap still gives 5.97 J. Twice as many laps per second raise power from 29.8 W to 59.7 W.',
-    },
-    {
       id: 'stirling-ratio', scenario: 'ideal',
       ask: 'Raise the volume ratio from two to four with perfect heat recovery.',
       apply(s) { s.ratio = 4; },
       watch: [watch('work', 'net work', c => c.work), watch('eff', 'efficiency', c => c.efficiency)],
       mode: 'dir', expect: { work: 'bigger', eff: 'same' },
       why: 'The logarithm doubles, so work and heat input both double. Their ratio stays at 50%.',
+    },
+    {
+      id: 'stirling-crank', scenario: 'ideal',
+      ask: 'Put the same air on a crankshaft. Temperatures, volumes and full recovery stay as they are.',
+      apply(s) { s.crank = true; },
+      watch: [watch('work', 'net work', c => c.work), watch('eff', 'efficiency', c => c.efficiency)],
+      mode: 'dir', expect: { work: 'smaller', eff: 'same' },
+      why: 'The pistons never stop, so some gas is always in the wrong cylinder and the loop shrinks to 1.61 J. The heat still enters at 600 K and leaves at 300 K, so the limit is still 50%.',
     },
   ],
   phase: [

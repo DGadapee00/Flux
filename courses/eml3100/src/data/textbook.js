@@ -110,6 +110,7 @@ export const SECTIONS = Object.freeze({
   'adiabatic': { book: 'up2', section: '3.6', title: 'Adiabatic Processes for an Ideal Gas' },
   'heat-engines': { book: 'up2', section: '4.2', title: 'Heat Engines' },
   'refrigerators': { book: 'up2', section: '4.3', title: 'Refrigerators and Heat Pumps' },
+  'second-law-statements': { book: 'up2', section: '4.4', title: 'Statements of the Second Law of Thermodynamics' },
   'carnot': { book: 'up2', section: '4.5', title: 'The Carnot Cycle' },
   'entropy-change': { book: 'up2', section: '4.6', title: 'Entropy' },
   'entropy-microscopic': { book: 'up2', section: '4.7', title: 'Entropy on a Microscopic Scale' },
