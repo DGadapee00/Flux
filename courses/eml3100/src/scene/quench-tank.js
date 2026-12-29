@@ -73,6 +73,7 @@ export function createQuenchTank(stage, at) {
   const colour = new THREE.Color();
 
   return {
+    show(on) { group.visible = on; },
     /**
      * `m1` and `m2` in kg, `boiled` the kg gone as steam, `T1` in °C, `f` the water from 0 to 1, `sunk` how far
      * the part is in, `boil` how hard it boils from 0 to 1, and `run` seconds of watching.

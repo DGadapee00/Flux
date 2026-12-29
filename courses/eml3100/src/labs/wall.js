@@ -1,7 +1,8 @@
 /**
  * Shows where the entropy of a heat loss is made. The top graph is the temperature through a wall. The one
  * below is the entropy that travels with the heat, Q over T. The heat is the same at every depth and the
- * temperature falls, so the entropy grows on the way. What it gains is the entropy generated.
+ * temperature falls, so the entropy grows on the way. What it gains is the entropy generated. The wall itself
+ * stands beside the graphs, cut open, and the graphs count the way through it in resistance.
  *
  * R-values are from the US DOE, for climate zone 4 except marine, from the 2021 IECC: an attic ceiling is
  * R-60, and a wood-frame wall is met by R-20 with R-5 outside it, by R-13 with R-10, or by R-20 outside.
@@ -17,6 +18,7 @@ import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/
 import { createWindow } from '@flux/shells/scene/window.js';
 import { defineScene, term, total } from '../scene/lab.js';
 import { num } from '../scene/units.js';
+import { createWalls } from '../scene/walls.js';
 
 const { abs, ceil, max, min, round } = Math;
 
@@ -38,9 +40,9 @@ const EDGE = 0.22;
 
 function build(ctx) {
   const stage = createStage(ctx);
-  const x = { name: '', bare: true, n: 5, at: [-4.5, 4.5] };
-  const top = createWindow(stage, { x: { ...x }, y: { name: 'T', unit: '°C', n: 4, at: [0.35, 3.1] } });
-  const low = createWindow(stage, { x: { ...x }, y: { name: 'entropy flow Q/T', unit: 'W/K', n: 3, at: [-2.9, -0.75] } });
+  const x = { name: '', bare: true, n: 5, at: [-0.75, 4.8] };
+  const top = createWindow(stage, { x: { ...x }, y: { name: 'T', unit: '°C', n: 4, at: [0.55, 3.2] } });
+  const low = createWindow(stage, { x: { ...x }, y: { name: innerWidth <= 720 ? 'Q/T' : 'entropy flow Q/T', unit: 'W/K', n: 3, at: [-3.1, -0.75] } });
   const plate = stage.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: M.gold, transparent: true, opacity: 0.09, depthWrite: false })));
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(N * 6), 3));
@@ -51,7 +53,7 @@ function build(ctx) {
   const knob = stage.bead(0.15, M.blue, false);
   const [heat, flow] = [createTrace(stage, 240), createTrace(stage, 240, M.red)];
   return {
-    stage, top, low, plate, grown, knob, heat, flow,
+    walls: createWalls(stage, [-3.45, 0.1]), stage, top, low, plate, grown, knob, heat, flow,
     base: line(M.white, 1.6, 0.6), link: line(M.white, 1.2, 0.35), given: line(M.yellow, 2.6, 0.8, false, 4),
     grips: { knob: grip(knob, 0.55), heat: grip(heat.dot, 0.5), flow: grip(flow.dot, 0.5) },
     tags: {
@@ -73,7 +75,7 @@ const perK = (v) => `${num(v)} W/K`;
 export default defineScene({
   id: 'wall', exam: 'u5', title: 'Heat through a wall', hint: 'Drag the outside temperature.', gapLimit: 1e-5, scenarios,
   scene: {
-    views: { graph: { label: 'Through the wall', flat: true, dir: [0, 0, 1], at: [-0.2, 0.05, 0], w: 5.5, h: 3.9 } },
+    views: { graph: { label: 'Wall and graphs', flat: true, dir: [0, 0, 1], at: [-0.15, 0.05, 0], w: 5.5, h: 4 } },
     hand: {
       parts: (h) => [{ grip: h.grips.knob, axis: 'y', part: 'Tout' }, { grip: h.grips.heat, axis: 'x', part: 't' }, { grip: h.grips.flow, axis: 'x', part: 't' }],
       down(s, h) { h.offered = false; Object.assign(s.run, { playing: false, stopAt: null, touched: true }); },
@@ -140,26 +142,42 @@ export default defineScene({
     updateFatLine(h.link, [xh, top.Y(toC(c.here)), 0.01, xh, low.Y(c.flow), 0.01]);
     h.link.visible = !ctx.blind && c.share > 0 && c.share < 1;
     h.plate.scale.set(top.X(1) - top.X(0), top.at.y[1] - low.at.y[0], 1);
-    h.plate.position.set(0, (top.at.y[1] + low.at.y[0]) / 2, -0.05);
+    h.plate.position.set((top.X(0) + top.X(1)) / 2, (top.at.y[1] + low.at.y[0]) / 2, -0.05);
     h.knob.position.set(top.at.x[1], top.Y(toC(c.Tout)), 0.06);
 
+    // The wall itself. The specks run at one pace, and more heat means more of them.
+    const shown = ctx.blind ? 0 : c.share;
+    const [cool, warm] = hot(s) ? [fromC(20), fromC(1000)] : [fromC(-5), fromC(24)];
+    const spot = h.walls.draw(s.layer === 'ceiling' ? 'ceiling' : hot(s) ? 'furnace' : 'wall', {
+      T, f: (t) => (t - cool) / (warm - cool), many: ctx.blind ? 0 : min(1, 0.25 + 0.75 * (c.q / c.area / (hot(s) ? 1700 : 9))), go: 0.12 * (s.t ?? WATCH), u: shown,
+    });
+    h.walls.here.visible = !ctx.blind;
+
+    const small = innerWidth <= 720;
     const [L, R] = [top.at.x[0], top.at.x[1]];
-    stage.say(tags.room, `${hot(s) ? 'furnace' : 'room'} ${deg(c.Tin)}`);
-    tags.room.position.set(L + 0.75, top.Y(toC(c.Tin)) + (top.Y(toC(c.Tin)) > 2.7 ? -0.35 : 0.33), 0);
-    stage.say(tags.out, `outside ${deg(c.Tout)}`);
-    tags.out.position.set(R - 0.75, top.Y(toC(c.Tout)) + (top.Y(toC(c.Tout)) < 0.9 ? 0.4 : -0.38), 0);
-    tags.wall.position.set(0, -0.12, 0);
-    stage.say(tags.here, `${deg(c.here)}, ${perK(c.flow)}`);
-    tags.here.position.set(xh + 0.2, top.Y(toC(c.here)) + 0.42, 0);
+    stage.say(tags.room, `${small ? '' : hot(s) ? 'furnace ' : 'room '}${deg(c.Tin)}`);
+    stage.say(tags.out, `${small ? '' : 'outside '}${deg(c.Tout)}`);
+    // Each stands on its own side of the wall: over and under a ceiling, left and right of the others.
+    const lift = spot.high + 0.5;
+    if (spot.up) {
+      tags.room.position.set(spot.warm[0], spot.warm[1] - 0.25, 0);
+      tags.out.position.set(spot.cold[0], spot.cold[1] + 0.35, 0);
+    } else {
+      tags.room.position.set(spot.warm[0] + 0.35, spot.warm[1] + lift, 0);
+      tags.out.position.set(spot.cold[0] - 0.35, spot.cold[1] + lift, 0);
+    }
+    tags.wall.position.set(top.X(0.27), -0.1, 0);
+    stage.say(tags.here, `${deg(c.here)}${small ? '' : `, ${perK(c.flow)}`}`);
+    tags.here.position.set(min(R - 1, xh + 0.45), top.Y(toC(c.here)) + 0.42, 0);
     stage.show(tags.here, c.share > 0.14 && c.share < 0.86);
     stage.say(tags.in, `in ${perK(c.sIn)}`);
-    tags.in.position.set(L + 0.85, low.Y(c.sIn) + 0.3, 0);
+    tags.in.position.set(L + 0.95, low.Y(c.sIn) + 0.34, 0);
     stage.say(tags.leave, `out ${perK(c.sOut)}`);
-    tags.leave.position.set(R - 0.85, low.Y(c.sOut) + 0.32, 0);
-    stage.say(tags.made, `made on the way ${perK(c.sgen)}`);
+    tags.leave.position.set(R - 0.95, low.Y(c.sOut) + 0.32, 0);
+    stage.say(tags.made, `${small ? 'made' : 'made on the way'} ${perK(c.sgen)}`);
     const high = low.Y(c.sIn) - low.at.y[0] > 0.8;
-    tags.made.position.set(high ? 0.9 : -1.4, high ? low.Y(c.sIn) - 0.42 : low.at.y[1] - 0.4, 0);
-    tags.hint.position.set(R - 1.9, top.Y(toC(c.Tout)) + 0.75, 0);
+    tags.made.position.set(high ? top.X(0.5) : top.X(0.32), high ? low.Y(c.sIn) - 0.45 : low.at.y[1] - 0.4, 0);
+    tags.hint.position.set(R - (small ? 1.7 : 1.3), -0.1, 0);
     stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
     return [];
   },

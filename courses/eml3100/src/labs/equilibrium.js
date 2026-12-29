@@ -1,7 +1,8 @@
 /**
  * Shows why two bodies come to one temperature. Heat passes from one to the other, and the graph adds up
  * their entropies for every amount that could have passed. The total is a hill. Its top is where the two
- * temperatures are equal, so the bodies climb to it from either side and stop.
+ * temperatures are equal, so the bodies climb to it from either side and stop. The bodies themselves stand
+ * beside the graph, in the colour of their temperature.
  *
  * The bodies are the ones of Unit 4's quench. The metal's specific heat is OpenStax UP2 §1.4's, held
  * constant. Water's is IAPWS-IF97 at one atmosphere. The contact G is chosen: it sets the time and not
@@ -12,9 +13,11 @@ import { equilibrate } from '@flux/subjects/thermo/closed.js';
 import { integrate } from '@flux/subjects/math/ode.js';
 import { createTrace } from '@flux/shells/scene/box.js';
 import { clock, holdStart } from '@flux/shells/scene/clock.js';
-import { CSS, M, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
+import { CSS, M, THREE, createStage, fatLine, grip, updateFatLine } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
+import { createBodies } from '../scene/bodies.js';
 import { defineScene, term, total } from '../scene/lab.js';
+import { createQuenchTank } from '../scene/quench-tank.js';
 import { num } from '../scene/units.js';
 
 const { abs, max, min } = Math;
@@ -22,7 +25,7 @@ const ATM = 101325;
 const scenarios = [
   { id: 'steel', short: 'Steel part', name: "Unit 4's hot steel part in water", a: 'steel', b: 'water', m1: 5, c1: 452, T1: fromC(450), m2: 4, c2: null, T2: fromC(20), G: 100, q0: 0 },
   { id: 'blocks', short: 'Two copper blocks', name: 'Two equal blocks of copper', a: 'hot block', b: 'cold block', m1: 1, c1: 387, T1: fromC(200), m2: 1, c2: 387, T2: fromC(0), G: 20, q0: 0 },
-  { id: 'mix', short: 'Hot and cold water', name: 'Hot water poured into cold', a: 'hot water', b: 'cold water', m1: 2, c1: 4190, T1: fromC(80), m2: 3, c2: 4190, T2: fromC(10), G: 900, q0: 0 },
+  { id: 'mix', short: 'Hot and cold water', name: 'Hot and cold water with a copper wall between them', a: 'hot water', b: 'cold water', m1: 2, c1: 4190, T1: fromC(80), m2: 3, c2: 4190, T2: fromC(10), G: 900, q0: 0 },
 ];
 const params = (s) => ({ C1: s.m1 * s.c1, T1: s.T1, C2: s.m2 * (s.c2 ?? waterTP(fromC(min(95, toC(s.T2) + 15)), ATM).cp), T2: s.T2, G: s.G });
 const level = (p) => (p.C1 * p.T1 + p.C2 * p.T2) / (p.C1 + p.C2);
@@ -34,19 +37,22 @@ const parts = (p, Q) => [incompressibleDeltaS(p.C1, p.T1, p.T1 - Q / p.C1), inco
 const settle = (s) => { const p = params(s); return (6 * p.C1 * p.C2) / (p.G * (p.C1 + p.C2)); };
 const time = clock({ end: settle, watch: 7 });
 const N = 220;
+const FLOOR = [-3.45, -1.55];
 
 function build(ctx) {
   const stage = createStage(ctx);
-  const win = createWindow(stage, { x: { name: 'heat passed', unit: 'kJ', times: 1e-3, n: 5, at: [-4.4, 4.4] }, y: { name: 'entropy change', unit: 'J/K', n: 6, at: [-2.6, 2.9] } });
+  const win = createWindow(stage, { x: { name: 'heat passed', unit: 'kJ', times: 1e-3, n: 5, at: [-0.75, 4.8] }, y: { name: 'entropy change', unit: 'J/K', n: 6, at: [-3, 2.9] } });
   const line = (n, color, width, opacity, answer = false) => stage.add(fatLine(new Array(n * 3).fill(0), { color, width, opacity }), answer);
   const hill = createTrace(stage, N);
   hill.dot.scale.setScalar(1.25);
   const start = stage.bead(0.1, M.white, false);
   return {
-    stage, win, hill, start, grip: grip(hill.dot, 0.6),
+    tank: createQuenchTank(stage, [FLOOR[0], FLOOR[1] - 0.5]), bodies: createBodies(stage, [FLOOR[0], FLOOR[1]]), stage, win, hill, start, grip: grip(hill.dot, 0.6),
     a: line(N, M.red, 2.6, 0.85), b: line(N, M.blue, 2.6, 0.85), peak: line(2, M.teal, 1.8, 0.7, true), shape: line(N, M.yellow, 2.6, 0.7),
     tags: {
-      setup: stage.tag('', { cls: 'part', rank: 8, given: true }),
+      bodyA: stage.tag('', { cls: 'part', color: CSS.red, rank: 8, given: true }),
+      bodyB: stage.tag('', { cls: 'part', color: CSS.blue, rank: 8, given: true }),
+      box: stage.tag('', { cls: 'tick', rank: 4, given: true }),
       now: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
       a: stage.tag('', { cls: 'part', color: CSS.red, rank: 7, answer: true }),
       b: stage.tag('', { cls: 'part', color: CSS.blue, rank: 7, answer: true }),
@@ -64,7 +70,7 @@ const perK = (v) => `${num(v)} J/K`;
 export default defineScene({
   id: 'equilibrium', exam: 'u5', title: 'Coming to rest', hint: 'Drag the dot along the hill, and let go.', gapLimit: 1e-5, scenarios,
   scene: {
-    views: { graph: { label: 'Entropy and heat', flat: true, dir: [0, 0, 1], at: [-0.2, 0, 0], w: 5.6, h: 3.9 } },
+    views: { graph: { label: 'Bodies and graph', flat: true, dir: [0, 0, 1], at: [-0.15, 0, 0], w: 5.5, h: 4 } },
     hand: {
       parts: (h) => [{ grip: h.grip, axis: 'x' }],
       down(s, h) { h.offered = false; Object.assign(s.run, { playing: false, stopAt: null, touched: true }); },
@@ -145,27 +151,50 @@ export default defineScene({
     h.start.position.set(X(0), Y(0), 0.04);
     const top = [X(c.Qend), Y(c.sgen)];
     updateFatLine(h.peak, [top[0], win.at.y[0], 0.01, top[0], top[1], 0.01]);
-    stage.say(tags.setup, `${s.a} ${deg(s.T1)}, ${s.b} ${deg(s.T2)}`);
-    tags.setup.position.set(X(0) + 2.1, win.at.y[1] - 0.25, 0);
+    // The bodies now. In practice they stand at their start, which the question gives.
+    const now = ctx.blind ? { T1: s.T1, T2: s.T2 } : c;
+    const steel = s.a === 'steel';
+    const passed = Q / c.Qend;
+    h.tank.show(steel);
+    h.bodies.show(!steel);
+    const warm = (T) => (T - s.T2) / (s.T1 - s.T2);
+    const spot = steel
+      ? h.tank.draw({ kind: 'steel', m1: s.m1, m2: s.m2, boiled: 0, T1: toC(now.T1), f: (now.T2 - s.T2) / 80, sunk: THREE.MathUtils.smoothstep(passed, 0, 0.04), boil: 0, run: 0 })
+      : h.bodies.draw({ kind: s.a === 'hot block' ? 'blocks' : 'mix', m: [s.m1, s.m2], f: [warm(now.T1), warm(now.T2)], passed });
+    stage.say(tags.bodyA, `${steel ? 'steel ' : ''}${deg(now.T1)}`);
+    stage.say(tags.bodyB, `${steel ? 'water ' : ''}${deg(now.T2)}`);
+    if (steel) {
+      tags.bodyA.position.set(FLOOR[0], spot.top + 0.32, 0);
+      tags.bodyB.position.set(FLOOR[0], spot.bottom - 0.32, 0);
+    } else {
+      tags.bodyA.position.set(...spot.a, 0);
+      tags.bodyB.position.set(...spot.b, 0);
+    }
+    stage.say(tags.box, `${s.m1} kg and ${s.m2} kg, no heat escapes`);
+    tags.box.position.set(FLOOR[0], steel ? spot.bottom - 0.72 : spot.floor[1] - 0.3, 0);
+
+    const small = innerWidth <= 720;
+    const [left, right] = win.at.x;
     const [xn, yn] = [X(Q), Y(ctx.blind ? 0 : c.sum)];
-    stage.say(tags.now, `total ${c.sum >= 0 ? '+' : ''}${perK(c.sum)}`);
-    tags.now.position.set(max(X(0) + 1.1, min(win.at.x[1] - 1.1, xn)), yn + 0.42, 0);
+    stage.say(tags.now, `${small ? '' : 'total '}${c.sum >= 0 ? '+' : ''}${perK(c.sum)}`);
+    tags.now.position.set(max(left + 1.1, min(right - 1.1, xn)), yn + 0.42, 0);
     // The two bodies' own curves are named at one place, where they are far apart.
     const k = 0.62 * far;
     const [ak, bk] = parts(p, k);
-    stage.say(tags.a, `${s.a} ${deg(c.T1)}, ${perK(c.dsHot)}`);
-    tags.a.position.set(X(k) - 1.5, Y(ak) - 0.3, 0);
-    stage.say(tags.b, `${s.b} ${deg(c.T2)}, +${perK(c.dsCold)}`);
-    tags.b.position.set(X(k) - 1.5, Y(bk) + 0.3, 0);
-    const total0 = Y(ak + bk);
-    [[s.a, Y(ak) - 0.3, -1.1], [s.b, Y(bk) + 0.3, -1.1], ['both together', total0 + 0.32, 0]].forEach(([name, y, dx], i) => {
+    const own = (name, v) => `${small ? '' : `${name} `}${v > 0 ? '+' : ''}${perK(v)}`;
+    const beside = small ? 0.9 : 1.35;
+    stage.say(tags.a, own(s.a, c.dsHot));
+    tags.a.position.set(X(k) - beside, Y(ak) - 0.34, 0);
+    stage.say(tags.b, own(s.b, c.dsCold));
+    tags.b.position.set(X(k) - beside, Y(bk) + 0.34, 0);
+    [[s.a, Y(ak) - 0.34, -beside], [s.b, Y(bk) + 0.34, -beside], [small ? 'total' : 'both together', Y(ak + bk) + 0.32, 0]].forEach(([name, y, dx], i) => {
       stage.say(tags.names[i], name);
       tags.names[i].position.set(X(k) + dx, y, 0);
       stage.show(tags.names[i], h.bare);
     });
     stage.say(tags.peak, `both at ${deg(c.Tf)}`);
-    tags.peak.position.set(top[0] + (top[0] > 2.6 ? -1.1 : 1.1), win.at.y[0] + 0.3, 0);
-    tags.hint.position.set(X(0) + 2.4, win.at.y[0] + 0.45, 0);
+    tags.peak.position.set(top[0] + (top[0] > right - 2.2 ? -1 : 1), win.at.y[0] + 0.3, 0);
+    tags.hint.position.set(small ? (left + right) / 2 : left + 1.5, win.at.y[0] + 0.85, 0);
     stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
     return [];
   },
@@ -176,6 +205,6 @@ export default defineScene({
     if (s.q0 > c.Qend * 1.02) return { title: 'Too far, so it comes back', body: `You put it where the ${s.b} is hotter than the ${s.a}. Energy allows that. But the total entropy there is below the top, so heat runs back and both end at ${deg(c.Tf)} again.` };
     if (s.a === 'steel') return { title: 'Why it stops at the top', body: `One more joule moved past the top would take more entropy from the steel than it gives to the water. So nothing pushes it on. On the way, ${perK(c.sgen)} of entropy was made, and no process can take that back.` };
     if (s.a === 'hot block') return { title: 'The middle, but not in the entropies', body: `Equal blocks meet half way, at ${deg(c.Tf)}. The cold one gains more entropy than the hot one loses, because the same heat counts for more at a lower temperature. The difference is ${perK(c.sgen)}.` };
-    return { title: 'Easy to mix, hard to unmix', body: `Energy is conserved, and still something is gone. The hot and cold water could have run a small engine, and lukewarm water cannot. The mark it leaves is ${perK(c.sgen)} of new entropy.` };
+    return { title: 'Easy to even out, hard to undo', body: `Energy is conserved, and still something is gone. The hot and cold water could have run a small engine, and lukewarm water cannot. The mark it leaves is ${perK(c.sgen)} of new entropy. Take the wall out now, and nothing more happens.` };
   },
 });
