@@ -6,7 +6,7 @@ import { createEngine } from '@flux/core';
 import {
   ThermoRangeError, covered, cpMolar, fromC, gas, hMolar, molarMass, mixT, region, s0Molar, satP, satT,
   superheatTable, compressedTable, satTableT, satTableP, tableInterp, tableInterp2, printed, waterP, waterTP, waterTv,
-  SAT_T_GRID, SUPERHEAT_P_GRID, SUPERHEAT_T_GRID, R_UNIVERSAL, inUnits,
+  SAT_T_GRID, SUPERHEAT_P_GRID, SUPERHEAT_T_GRID, SAT_F_GRID, SAT_PSIA_GRID, SUPERHEAT_PSIA_GRID, R_UNIVERSAL, inUnits,
 } from '../src/thermo/index.js';
 import { NASA7 } from '../src/thermo/nasa7-data.js';
 
@@ -69,6 +69,15 @@ test('covered() is true exactly where a state can be computed, and the tables ke
   for (const block of compressedTable()) for (const cell of block.rows) assert.ok(!cell.skip, `${cell.p} Pa, ${cell.T} K`);
   assert.equal(satTableT().length, SAT_T_GRID.length);
   assert.ok(satTableP().every((r) => r.vg > r.vf && r.hg > r.hf && r.sg > r.sf));
+});
+
+test('the English grids stay inside IF97, and the first and last rows print as round numbers', () => {
+  for (const T of SAT_F_GRID) assert.ok(satT(T).vg > satT(T).vf);
+  for (const p of SAT_PSIA_GRID) assert.ok(satP(p).hg > satP(p).hf);
+  assert.ok(Math.abs(SAT_F_GRID.at(-1) - (660 + 459.67) / 1.8) < 1e-9);
+  assert.ok(Math.abs(SUPERHEAT_PSIA_GRID.at(-1) / 6894.757293168361 - 2000) < 1e-9);
+  // 14.696 psia is one atmosphere, where water boils close to 212 °F.
+  assert.ok(Math.abs(satP(14.696 * 6894.757293168361).T * 1.8 - 459.67 - 212) < 0.1);
 });
 
 test('English units come from the exact definitions', () => {
