@@ -31,6 +31,9 @@ What each rebuilt unit replaced. The design is
 | `labs/quench.js` | A quench as two graphs, with no part and no water |
 | `labs/heater.js` | The heat exchangers as one graph, with no equipment |
 | `labs/devices.js` | Turbine, compressor, pump and valves as a path over ground, with no machine |
+| `labs/equilibrium.js` | Coming to rest as an entropy hill, with no bodies beside it |
+| `labs/wall.js` | Heat through a wall as two graphs, with no wall |
+| `labs/efficiency.js` | Real machines as a T–s chart, with no machine |
 | `labs/diagram.js`, `labs/widgets.js` | The drawing helpers and sliders of the last flat lab |
 
 ## Unit 2

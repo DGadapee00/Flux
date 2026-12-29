@@ -57,7 +57,7 @@ function build(ctx) {
     tags: {
       one: stage.tag('', { cls: 'part', rank: 8, given: true }),
       two: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
-      heat: stage.tag('', { cls: 'part', rank: 8, answer: true }),
+      heat: stage.tag('', { cls: 'live', rank: 8, answer: true }),
       mean: stage.tag('', { cls: 'part', color: CSS.teal, rank: 7, answer: true }),
       hint: stage.tag('Drag the end', { cls: 'hint', rank: 8 }),
     },
