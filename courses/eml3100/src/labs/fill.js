@@ -237,7 +237,7 @@ export default defineScene({
   },
   coach(s, c) {
     const up = toC(c.Tshut) - s.Tl;
-    if (!s.fed) return { title: 'What stays pushes the rest out', body: `The air left inside expands and does work on the air that leaves, so it cools to ${deg(c.Tshut)}. A can of spray goes cold in your hand for the same reason. With the valve shut, heat from the room warms it and its pressure climbs again.` };
+    if (!s.fed) return { title: 'What stays pushes the rest out', body: `The air left inside expands and does work on the air that leaves, so it cools to ${deg(c.Tshut)}. It pays for that work from its own store. With the valve shut, heat from the room warms it and its pressure climbs again.` };
     if (s.UA) return { title: 'Full, until it cools', body: `The valve shuts at ${num(c.pshut / KPA)} kPa with the air at ${deg(c.Tshut)}. No air leaves, yet the gauge falls to ${num(c.pend / KPA)} kPa as the tank cools. A slower fill gives the heat time to get out, and more air goes in.` };
     if (s.p0) return { title: 'Cold air to share it with', body: `The air that comes in brings its push with it, and warms what was there. The tank ends ${num(up)} degrees above the line. An empty tank would end hotter, because it holds no cooler air to share with.` };
     return { title: 'Hotter than the air that fills it', body: `The line does work ${String.raw`$Pv$`} on every kilogram it pushes in. That work stays inside, so u in the tank equals h in the line, and the air ends ${num(up)} degrees hotter. The size of the tank and the pressure of the line do not matter.` };

@@ -1,5 +1,5 @@
 /**
- * Shows two streams that pass heat. Along X is the heat passed so far, so both streams are on one scale:
+ * Shows two streams that pass heat, as equipment and as a graph of its temperatures. Along X is the heat passed so far, so both streams are on one scale:
  * what one gives up, the other gains. Each line's slope is 1/(m c_p), and the gap between the lines is
  * what drives the heat. Where they touch, no more can pass, however large the exchanger is.
  *
@@ -19,6 +19,7 @@ import { setFatSegments } from '@flux/core/scene3d/manim.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { niceStep } from '@flux/shells/scene/run.js';
 import { defineScene, term, total } from '../scene/lab.js';
+import { createExchangers } from '../scene/exchangers.js';
 import { celsius, num } from '../scene/units.js';
 
 const { abs, ceil, floor, max, min } = Math;
@@ -89,12 +90,12 @@ const N = 120;
 const BEADS = 11;
 function build(ctx) {
   const stage = createStage(ctx);
-  const win = createWindow(stage, { x: { name: 'heat passed', unit: 'kW', times: 1e-3, n: 5, at: [-4.3, 4.3] }, y: { name: 'T', unit: '°C', n: 5, at: [-2.7, 3.1] } });
+  const win = createWindow(stage, { x: { name: 'heat passed', unit: 'kW', times: 1e-3, n: 5, at: [-0.75, 4.75] }, y: { name: 'T', unit: '°C', n: 5, at: [-2.7, 3.1] } });
   const line = (color, width, opacity, answer = true, n = 2) => stage.add(fatLine(new Array(n * 3).fill(0), { color, width, opacity }), answer);
   const knob = (color, answer = false) => stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.14, 24, 16), new THREE.MeshBasicMaterial({ color })), answer);
   const beads = (color) => Array.from({ length: BEADS }, () => stage.bead(0.085, color));
   return {
-    stage, win,
+    stage, win, gear: createExchangers(stage, [-3.4, 0.1]),
     hot: line(M.red, 4, 1, true, N), cold: line(M.blue, 4, 1, true, N),
     between: stage.add(fatSegments(new Array(6 * 24).fill(0), { color: M.white, width: 1.1, opacity: 0.22 }), true),
     tight: line(M.white, 2.2, 0.85), wall: line(M.red, 2.4, 0.9, false), setLine: line(M.white, 1.6, 0.6, false),
@@ -106,6 +107,7 @@ function build(ctx) {
       hotOut: stage.tag('', { cls: 'part', color: CSS.red, rank: 8, answer: true }), coldOut: stage.tag('', { cls: 'part', color: CSS.blue, rank: 8, answer: true }),
       gap: stage.tag('', { cls: 'part', rank: 6, answer: true }), Q: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
       wall: stage.tag('', { cls: 'part', color: CSS.red, rank: 5, given: true }), set: stage.tag('', { cls: 'part', rank: 6, given: true }),
+      flowHot: stage.tag('', { cls: 'part', color: CSS.red, rank: 7, given: true }), flowCold: stage.tag('', { cls: 'part', color: CSS.blue, rank: 7, given: true }),
       hint: stage.tag('', { cls: 'hint', rank: 8 }),
     },
     offered: true,
@@ -117,7 +119,7 @@ const flow = (m) => `${num(m)} kg/s`;
 export default defineScene({
   id: 'heater', exam: 'u3', title: 'Heat exchanger', hint: 'Drag a dot on the lines.', gapLimit: 1e-6, scenarios,
   scene: {
-    views: { graph: { label: 'Heat passed', flat: true, dir: [0, 0, 1], at: [-0.15, -0.05, 0], w: 5.5, h: 4 } },
+    views: { graph: { label: 'Equipment and graph', flat: true, dir: [0, 0, 1], at: [-0.15, -0.05, 0], w: 5.5, h: 4 } },
     hand: {
       parts(h) {
         const g = h.grips;
@@ -243,6 +245,19 @@ export default defineScene({
     h.coldBeads.forEach((o, i) => { const u = (go + i / BEADS) % 1; o.position.set(...at(cold, (mixing || electric ? u : 1 - u) * Q)); });
 
     const alongside = mixing || electric;
+    // The equipment. In practice each stream keeps the colour it came in with.
+    const span = max(1, hotIn - Tci);
+    const share = (T) => (T - Tci) / span;
+    const along = (f, back) => (u) => share(f((back ? 1 - u : u) * Q));
+    const spots = h.gear.draw(s.kind, {
+      hot: ctx.blind || electric ? () => 1 : along(r.hot), cold: ctx.blind ? () => 0 : along(cold, !alongside),
+      go: (s.t || 0) * 0.09, share: s.mh / (s.mh + s.mc || 1), load: electric ? (ctx.blind ? 0.5 : min(1, r.Q / r.give)) : 0,
+    });
+    stage.show(tags.flowHot, true);
+    stage.say(tags.flowHot, electric ? `element, ${num(s.rated / 1e3)} kW` : `${{ counter: 'coolant', condense: 'steam', mix: 'hot' }[s.kind]}, ${flow(s.mh)}`);
+    stage.say(tags.flowCold, electric ? `water, ${num(s.gpm)} gal/min` : `${{ counter: 'air', condense: 'river', mix: 'cold' }[s.kind]}, ${flow(s.mc)}`);
+    tags.flowHot.position.set(...spots.hot, 0);
+    tags.flowCold.position.set(...spots.cold, 0);
     h.hotIn.visible = !electric && s.kind !== 'condense';
     h.hotIn.position.set(X(0), Y(toC(hotIn)), 0);
     // In practice the length of the lines is the answer, so the cold inlet waits at the end of the graph.
@@ -271,7 +286,7 @@ export default defineScene({
     tags.hotOut.position.set(min(h.end.position.x, 3.5), h.end.position.y + 0.32, 0);
     stage.say(tags.coldOut, `${mixing ? 'mixed' : 'out'} ${celsius(coldOut)}`);
     const out = at(cold, alongside ? Q : 0);
-    tags.coldOut.position.set(alongside ? min(out[0] + (mixing ? 0.95 : 0.2), 3.4) : out[0] + 0.85, out[1] + (alongside ? (mixing ? 0 : -0.42) : Y(toC(hotIn)) - out[1] < 1 ? -0.42 : 0.32), 0);
+    tags.coldOut.position.set(alongside ? min(out[0] + (mixing ? 0 : -1.05), 4.1) : out[0] + 0.85, out[1] + (alongside ? (mixing ? 0.55 : 0.12) : Y(toC(hotIn)) - out[1] < 1 ? -0.42 : 0.32), 0);
     // The closest the two streams come.
     const close = !alongside;
     h.tight.visible = close;
@@ -281,13 +296,13 @@ export default defineScene({
       updateFatLine(h.tight, [x, Y(toC(r.hot(r.gap.q))), 0, x, Y(toC(r.cold(r.gap.q))), 0]);
       stage.say(tags.gap, `closest: ${num(r.gap.dT)} °C apart`);
       const y = (Y(toC(r.hot(r.gap.q))) + Y(toC(r.cold(r.gap.q)))) / 2;
-      tags.gap.position.set(x + (x > 0 ? -1.5 : 1.5), y, 0);
+      tags.gap.position.set(x + (x > win.at.x[1] - 2.4 ? -1.35 : 1.35), y, 0);
     }
     stage.say(tags.Q, power(Q));
-    tags.Q.position.set(max(-2.6, (X(0) + X(Q)) / 2), (mixing ? Y(toC((hotIn + Tci) / 2)) : electric ? win.at.y[0] + 0.45 : (Y(toC(r.hot(Q / 2))) + Y(toC(r.cold(Q / 2)))) / 2), 0);
+    tags.Q.position.set(max(X(0) + 0.8, (X(0) + X(Q)) / 2), (mixing ? Y(toC((hotIn + Tci) / 2)) : electric ? win.at.y[0] + 0.45 : (Y(toC(r.hot(Q / 2))) + Y(toC(r.cold(Q / 2)))) / 2), 0);
     const hint = { counter: 'Drag the end along', condense: 'Drag the river\'s outlet', electric: 'Drag for more flow' }[s.kind];
     stage.say(tags.hint, hint || 'Drag an inlet');
-    tags.hint.position.set(...(mixing ? [X(0) + 1.3, Y(toC(hotIn)) - 0.6, 0] : s.kind === 'condense' ? [out[0] + 1.5, out[1] - 0.6, 0] : [min(3.3, h.end.position.x), h.end.position.y - (electric ? 0.95 : 0.55), 0]));
+    tags.hint.position.set(...(mixing ? [X(0) + 1.3, Y(toC(Tci)) - 0.62, 0] : s.kind === 'condense' ? [X(0) + 1.75, win.at.y[0] + 0.5, 0] : [min(3.3, h.end.position.x), electric ? win.at.y[0] + 1.35 : h.end.position.y - 0.55, 0]));
     stage.show(tags.hint, h.offered && !ctx.blind);
     return [];
   },

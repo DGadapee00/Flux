@@ -12,8 +12,8 @@ The syllabus does not say what each exam covers. The scopes below are read from 
 | 3–5 | 2 · Energy | Count what is stored, find heat by its three modes, find shaft and electric power, balance them, and combine efficiencies. |
 | 6–8 | 3 · Properties | Locate a state on the dome, read the steam tables in both unit systems, and choose a gas model. |
 | 9–11 | Review I, Exam I and project kickoff | Take **Practice → Exam I**, which draws from Units 1 to 3. Then open Unit 6, section 8, for the Stirling project. |
-| 12–14 | 4 · Closed systems | Compare piston work with a rigid tank and solve a real-fluid balance. |
-| 15–17 | 5 · Control volumes | Balance mass and energy through nozzles, turbines and exchangers. |
+| 12–14 | 4 · Closed systems | Compare piston work with a rigid tank, solve a real-fluid balance, and read u and h from the air table. |
+| 15–17 | 5 · Control volumes | Balance mass and energy through nozzles, turbines and exchangers. Then fill and empty a tank, where the flow is not steady. |
 | 18–19 | Review II and Exam II | Take **Practice → Exam II**, which draws from Units 4 and 5. |
 | 20–22 | 6 · Second law | State what the law forbids, test claims with efficiency and COP, and compare the Stirling engine with its limit. Section 9, the gas turbine, is beyond the syllabus. |
 | 23–25 | 7 · Entropy | Calculate generation, determine an ideal outlet and evaluate machine efficiency. |
@@ -24,7 +24,7 @@ The syllabus does not say what each exam covers. The scopes below are read from 
 
 1. **Properties in SI and English units.** Units 1 and 3 cover pressure, temperature, ideal and real gases, tables and charts. The Unit 3 notes print the water tables in both systems. Tables 1 to 6 are SI and Tables 7 to 9 are English.
 2. **Processes and diagrams.** Units 3 to 7 use phase, pressure-volume and temperature-entropy diagrams. Sketch each one by hand and mark the state points.
-3. **Conservation.** Units 2, 4 and 5 cover heat, work, storage and steady flow. One problem in Unit 5 fills an evacuated tank. The notes do not treat unsteady flow yet.
+3. **Conservation.** Units 2, 4 and 5 cover heat, work, storage and steady flow. Unit 5, section 8, covers unsteady flow: tanks that fill, top up, cool and empty.
 4. **Second law.** Units 6 and 7 cover limits, entropy changes, generation and isentropic efficiency. In the Possible or not lab, a claim can balance its energy and still be impossible.
 
 ## Solve before revealing
