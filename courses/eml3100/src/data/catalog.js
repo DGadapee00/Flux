@@ -1,12 +1,12 @@
-// Spring 2027 syllabus, pp. 2–4. Keep existing route IDs and practice keys.
+// The class's own unit names and order: Spring 2027 syllabus, pp. 2–4. Keep existing route IDs and practice keys.
 // The dated schedule is from fall 2026, so follow its session numbers only.
 export const EXAMS = [
   ['intro', 'Introduction', '1–2', ['manometer']],
   ['energy', 'Energy', '3–5', ['balance']],
-  ['u1', 'Pure substances and ideal gases', '6–8', ['phase', 'real-gas']],
-  ['u2', 'First law for closed systems', '12–14', ['piston', 'quench']],
-  ['u3', 'Control volumes: mass and energy', '15–17', ['nozzle', 'devices', 'heater']],
-  ['u4', 'Cycles and the second law', '20–22', ['carnot', 'claims', 'ac', 'brayton', 'stirling']],
+  ['u1', 'Properties', '6–8', ['phase', 'real-gas']],
+  ['u2', 'Closed systems', '12–14', ['piston', 'quench']],
+  ['u3', 'Control volumes', '15–17', ['nozzle', 'devices', 'heater']],
+  ['u4', 'Second law', '20–22', ['carnot', 'claims', 'ac', 'brayton', 'stirling']],
   ['u5', 'Entropy', '23–25', ['equilibrium', 'ts', 'efficiency', 'wall']],
 ].map(([id, title, sessions, labs], i) => ({
   id, title, labs, n: i + 1, chapters: String(i + 1),

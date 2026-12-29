@@ -161,6 +161,14 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
           ${inP.map((t) => itemHTML(t, { chTag: true })).join('')}
         </section>`);
     }
+    const rest = ordered.filter((t) => !tagged(t));
+    if (rest.length) {
+      const cc = progress.counts(all.filter((t) => !tagged(t)).map((t) => t.id));
+      out.push(`<section class="pb-ch pb-pgroup" data-principle-group="">
+          <div class="pb-ch-head"><span class="pb-ch-name">Other problems</span><span class="pb-ch-count">${cc.solved}/${cc.total}</span></div>
+          ${rest.map((t) => itemHTML(t, { chTag: true })).join('')}
+        </section>`);
+    }
     return out;
   }
 
@@ -365,6 +373,7 @@ export function createLoop(bank, { esc, prose, tex, progress, body }) {
     byPrinciple,
     orderByPrinciple,
     principleGroups,
+    tagged,
     guideHTML,
     verdict,
     badges,
