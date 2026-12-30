@@ -200,7 +200,7 @@ export default defineScene({
       const out = flat ? -1 : o === one ? -1 : 1;
       put(o.W, at, -PI / 2, W, F, `mg ${fmt(W, 3)} N`, v3(out * 0.8, -0.1, 0));
       o.tip.position.set(q[0], q[1] - W * F, 0.52);
-      o.hold.visible = !ctx.blind;
+      o.tip.visible = !ctx.blind;
       put(o.T, at, flat ? 0 : PI / 2, c.T, F, `T ${fmt(c.T, 3)} N`, flat ? v3(0.35, 0.3, 0) : v3(out * 0.7, 0.05, 0));
       const net = m * c.a * sign;
       const free = flat ? v3(q[0] - 1.25, q[1] + 0.8, 0.5) : v3(q[0] + out * 0.72, q[1] + (net > 0 ? -0.2 : 0.2), 0.5);

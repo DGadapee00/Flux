@@ -23,6 +23,7 @@ import { applyExample } from './notes/setups.js';
 import { applyProblem } from './problems/simbridge.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
 import { course } from './manifest.js';
+import { givenBy } from './scene/given.js';
 import { createHUD } from './ui/hud.js';
 import { createNotes } from './ui/notes.js';
 import { createPredict } from './ui/predict.js';
@@ -656,6 +657,7 @@ function stepViewShift() {
 
 /** One frame of a scene lab. The panels typeset maths, so they follow the motion a dozen times a second. */
 let hudWait = 0;
+let asked = { text: null, ...givenBy(null) };
 function sceneFrame(lab, s, dt) {
   ctx.dt = dt;
   host.syncViews(lab, s);
@@ -669,9 +671,13 @@ function sceneFrame(lab, s, dt) {
   ctx.blind = blind;
   ctx.t = blind ? s.t0 || 0 : s.t;
   ctx.free = host.rig.free;
+  const question = blind ? practice.current()?.view?.text ?? '' : null;
+  if (question !== asked.text) asked = { text: question, ...givenBy(question) };
+  ctx.given = asked.value;
   camera.updateMatrixWorld();
   const avoid = lab.syncViews(s, computed, ctx) || [];
   ctx.handle.stage.settleTags(camera, host.rig.free, avoid);
+  if (blind) for (const el of labels.domElement.querySelectorAll('.tag.axis-label:not(.tick)')) if (!asked.label(el.textContent)) el.style.opacity = 0;
   if (app.dirty || s.dirty) {
     hudWait = 0.08;
     hud.update(publicState(), computed, lab);

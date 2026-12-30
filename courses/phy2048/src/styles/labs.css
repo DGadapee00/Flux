@@ -61,3 +61,20 @@
 body.scene-lab #eq-live .row { gap: 10px; }
 body.scene-lab #eq-live .k { white-space: normal; flex: 0 1 auto; min-width: 0; }
 body.scene-lab #eq-live .v { white-space: normal; flex: 0 1 auto; text-align: right; }
+
+/* A figure in the notes: its own drawing, never wider than the text. */
+.nt-doc .fig { margin: 18px 0; }
+.nt-doc .fig svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: 12.5px;
+}
+.nt-doc .fig figcaption {
+  max-width: 520px;
+  margin: 8px auto 0;
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+}

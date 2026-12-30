@@ -219,7 +219,9 @@ export default defineScene({
     // The speeds friction can hold.
     const goal = scale(s);
     if (!h.held) h.top = goal;
-    h.ruler.fit(0, h.top);
+    const told = ctx.given(v);
+    if (told) h.ruler.fit(0, h.top); else h.ruler.hide();
+    h.speed.visible = told;
     const X = (q) => h.ruler.X(min(h.top, q));
     h.speed.position.set(X(v), -2.75, 0.1);
     stage.say(tags.now, `${v.toFixed(1)} m/s`);

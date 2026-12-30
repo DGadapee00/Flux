@@ -11,10 +11,11 @@ await Promise.all([0,1,2,3].map(async () => { const p = await b.newPage({ viewpo
     const bad = { cover: 0, touch: 0, exp: 0, tex: 0, n, clip: 0, ex: '' };
     for (let i = 0; i < Math.max(1, n); i++) {
       if (n) await p.evaluate((i) => { const s = document.querySelector('#scenario'); s.selectedIndex = i; s.dispatchEvent(new Event('change', { bubbles: true })); }, i);
-      await p.waitForTimeout(60);
+      // A scene fades its labels in and out as they move, so give it time to settle. One marked off is on its way out.
+      await p.waitForTimeout(await p.evaluate(() => document.body.classList.contains('scene-lab')) ? 900 : 60);
       const r = await p.evaluate(() => {
         const vis = (e) => { const s = getComputedStyle(e); const q = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.1 && q.width > 1 && q.height > 1; };
-        const labs = [...document.querySelectorAll('#label-layer > div')].filter((e) => !e.closest('#controls, #brand, .brand, #eq-panel, #readout, #problems, #notes') && vis(e) && e.textContent.trim());
+        const labs = [...document.querySelectorAll('#label-layer > div')].filter((e) => !e.closest('#controls, #brand, .brand, #eq-panel, #readout, #problems, #notes') && vis(e) && e.dataset.on !== '' && e.textContent.trim());
         const box = labs.map((e) => [e.textContent.trim().slice(0, 18), e.getBoundingClientRect()]);
         const panels = ['#brand', '#eq-panel', '#controls', '#toggles'].map((s) => document.querySelector(s)).filter(Boolean).map((e) => e.getBoundingClientRect());
         const hit = (a, c, m = 0) => a.left < c.right - m && c.left < a.right - m && a.top < c.bottom - m && c.top < a.bottom - m;

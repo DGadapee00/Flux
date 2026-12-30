@@ -191,7 +191,7 @@ export default defineScene({
     h.ground.position.x = FOOT[0];
     h.knob.position.set(...top, 0.05);
     stage.say(tags.angle, `θ = ${fmt(s.theta, 3)}°`);
-    tags.angle.position.set(FOOT[0] - 1.95 * cos(th / 2), FOOT[1] + (s.theta < 12 ? -0.3 : 1.95 * sin(th / 2)), 0);
+    tags.angle.position.set(FOOT[0] - 1.78 * cos(th / 2), FOOT[1] + (s.theta < 12 ? -0.3 : 1.78 * sin(th / 2)), 0);
 
     // The slope whose tangent is μ. Steeper than this, the pull down the slope beats the most friction can give.
     const edge = atan(s.mu);
@@ -239,7 +239,7 @@ export default defineScene({
     stage.say(tags.along, `mg sin θ ${fmt(c.W * sin(th), 3)}`);
     stage.say(tags.into, `mg cos θ ${fmt(c.N, 3)}`);
     tags.along.position.set(mid[0] + 0.5 * a * d[0] + 0.85, mid[1] + 0.5 * a * d[1] + 0.12, 0);
-    tags.into.position.set(mid[0] + 0.8 + 0.25 * a, mid[1] - 1.75 + 0.36, 0);
+    tags.into.position.set(mid[0] + 0.72 + 0.25 * a, mid[1] - 1.75 + 0.3, 0);
     stage.show(tags.along, show); stage.show(tags.into, show);
     stage.say(tags.verdict, s.motion === 'rest' ? (c.holds ? 'It stays put' : 'It slides: friction is at its limit') : '');
     tags.verdict.position.set(-1.6, 2.7, 0);
