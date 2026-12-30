@@ -374,7 +374,7 @@ export default [
     ],
     hints: [
       String.raw`The wood's force does negative work $-F\,d$ and removes all of the bullet's kinetic energy: $F\,d = \tfrac12mv^2$.`,
-      'Put the mass in kilograms and the distance in metres before you divide.',
+      'Put the mass in kilograms and the distance in meters before you divide.',
     ],
     steps: ($) => [
       String.raw`$K = \tfrac12mv^2 = ${texNum($.K)}\ \mathrm{J}$`,
@@ -458,7 +458,7 @@ export default [
       const r = climbPower({ mass: $.m, speed: $.kmh * MPS_PER_KMH, grade: $.grade / 100, lossShare: $.share / 100 });
       return { th: r.theta, climb: r.climb, total: r.total };
     },
-    // Energy over one kilometre of road, divided by the time it takes.
+    // Energy over one kilometer of road, divided by the time it takes.
     second: ($) => {
       const v = $.kmh / 3.6;
       const rise = (1000 * ($.grade / 100)) / Math.sqrt(1 + ($.grade / 100) ** 2);
@@ -528,7 +528,7 @@ export default [
       String.raw`$W = Fd\cos\phi$. The sign comes from $\cos\phi$, where $\phi$ is the angle between the force and the motion.`,
       'Along the motion: positive. Against it: negative. At right angles: zero, however big the force.',
     ],
-    steps: ($) => [{ 1: 'N is at 90° to the ramp: W = 0.', 2: 'Friction is at 180° to the slide: W < 0.', 3: 'The turning force points to the centre, at 90° to the velocity: W = 0, and the speed stays the same.' }[$.q]],
+    steps: ($) => [{ 1: 'N is at 90° to the ramp: W = 0.', 2: 'Friction is at 180° to the slide: W < 0.', 3: 'The turning force points to the center, at 90° to the velocity: W = 0, and the speed stays the same.' }[$.q]],
     sim: { scenario: 'push', setup: () => {} },
     cases: [
       kase('OpenStax University Physics Vol. 1 §7.1: a force perpendicular to the displacement does no work; kinetic friction opposes the motion and does negative work', { q: 2 }, { ans: 'neg' }),
@@ -563,7 +563,7 @@ export default [
       mc('ans', ($) => [
         ['same', 'The same', $.q === 3 ? 'Right: every force on it doubles with the mass, so the net work doubles; ½mv² with twice m then needs the same v.' : 'It changes: kinetic energy grows with the square of the speed.'],
         ['x2', 'Twice as much', $.q === 3 ? 'Twice the energy, yes, but also twice the mass. The speed does not change.' : 'That would hold if K grew in step with v. It grows with v².'],
-        ['x4', 'Four times as much', $.q === 3 ? 'Nothing here is squared: both the work and ½mv² double with the mass.' : (($.q === 1) ? 'Right: K = ½mv², and 2² = 4.' : 'Right: friction removes the same energy per metre, and there is four times as much to remove.')],
+        ['x4', 'Four times as much', $.q === 3 ? 'Nothing here is squared: both the work and ½mv² double with the mass.' : (($.q === 1) ? 'Right: K = ½mv², and 2² = 4.' : 'Right: friction removes the same energy per meter, and there is four times as much to remove.')],
       ], ($) => $.ans, { label: 'the answer' }),
     ],
     hints: [

@@ -15,23 +15,28 @@
  * components. The check is the pilot's sine rule: sin(WCA) = crosswind / airspeed, and
  * ground speed = airspeed · cos(WCA) − headwind.
  */
-import * as THREE from 'three';
 import { MPS_PER_KMH, MPS_PER_KNOT } from '@flux/subjects/convert.js';
 import { headingForTrack } from '@flux/subjects/mechanics/kinematics.js';
 import { fromAngle2D } from '@flux/subjects/mechanics/vectors.js';
-import { Arrow, M, label, labelBeside, placeArrow, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { clock, runOn } from '@flux/shells/scene/clock.js';
+import { WHITE, createAim, createLink, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { createBody, v3 } from '../scene/bodies.js';
+import { createMap, easeFrame, flat3 } from '../scene/frames.js';
+import { defineScene } from '../scene/lab.js';
+import { fmt } from './define.js';
 
+const { abs, atan2, hypot, max, min, round } = Math;
 const DEG = Math.PI / 180;
-const FRAME = M.teal;
-const RESULT = M.gold;
 /** Knots to km/h, through the exact definitions. */
 const kn = (x) => Number(((x * MPS_PER_KNOT) / MPS_PER_KMH).toFixed(1));
 
-const SCENARIOS = [
-  { id: 'book', name: 'The book’s plane: 300 km/h, wind from the northeast', air: 300, wind: 90, from: 45, track: 0, leg: 300 },
-  { id: 'cessna', name: 'A Cessna 172 in a 20 kn crosswind', air: kn(120), wind: kn(20), from: 270, track: 0, leg: 150 },
-  { id: 'airliner', name: 'An airliner into a 150 kn jet stream', air: kn(450), wind: kn(150), from: 270, track: 270, leg: 1000 },
+const show = { ride: false, lost: true };
+const scenarios = [
+  { id: 'book', short: 'Light plane', name: 'A plane at 300 km/h, wind from the northeast', air: 300, wind: 90, from: 45, track: 0, leg: 300, show },
+  { id: 'cessna', short: 'Cessna 172', name: 'A Cessna 172 in a 20 kn crosswind', air: kn(120), wind: kn(20), from: 270, track: 0, leg: 150, show },
+  { id: 'airliner', short: 'Airliner', name: 'An airliner into a 150 kn jet stream', air: kn(450), wind: kn(150), from: 270, track: 270, leg: 1000, show },
 ];
 
 /** Compass bearing (clockwise from north) to the lab's math angle (counterclockwise from east), and back. */
@@ -42,16 +47,61 @@ const wrap180 = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 /** The wind as a velocity: it blows toward the bearing opposite the one it comes from. */
 const windVector = (s) => fromAngle2D(s.wind, toMath(s.from + 180));
 
-export default defineLab({
-  id: 'wind-triangle',
-  exam: 'u2',
-  title: 'Wind triangle',
-  app: true,
-  hint: 'Set the airspeed, the wind and the course. The lab finds the heading that holds the course.',
-  orbit: false,
-  fit: { w: 12, h: 10.6 },
-  camera: { pos: new THREE.Vector3(0, 0, 24), target: new THREE.Vector3(0, 0, 0) },
-  scenarios: SCENARIOS,
+const time = clock({ end: () => 1, watch: 6.5 });
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const map = createMap(stage);
+  const link = (color, width, o = {}) => createLink(stage, { color, width, opacity: 0.9, ...o });
+  const far = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })));
+  const ghost = createBody(stage, 'planeTop', 0xc0503f);
+  ghost.o.traverse((o) => { if (o.material) Object.assign(o.material, { transparent: true, opacity: 0.45 }); });
+  return {
+    stage, map, far, turn: grip(far, 0.45), near: stage.bead(0.09, M.white, false),
+    course: link(M.white, 1.6, { opacity: 0.45, answer: false }), path: link(M.gold, 3.4), lost: link(M.red, 2.2, { opacity: 0.75 }),
+    plane: createBody(stage, 'planeTop', 0x4f86a8), ghost,
+    wind: createAim(stage, { color: M.teal, css: CSS.teal, rank: 8, reach: 0.42 }),
+    air: stage.force(M.white, WHITE, 7), ground: stage.force(M.gold, CSS.gold, 9),
+    angle: createLines(stage, { width: 2, opacity: 0.9, answer: true }),
+    tags: {
+      angle: stage.tag('', { rank: 6, answer: true }),
+      leg: stage.tag('', { rank: 5, given: true }),
+      frame: stage.tag('', { cls: 'live', rank: 6, given: true }),
+      lost: stage.tag('', { cls: 'part', color: CSS.red, rank: 6, answer: true }),
+      none: stage.tag('The crosswind is faster than the plane', { cls: 'live', rank: 9, answer: true }),
+      hint: stage.tag('Drag the wind', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'wind-triangle', exam: 'u2', title: 'Wind triangle', app: true, scenarios,
+  hint: 'Drag the wind’s tip, or the end of the course. The plane finds the heading that holds it.',
+  scene: {
+    views: { map: { label: 'Map', flat: true, dir: [0, 0, 1], at: [0, 0, 0], w: 4.2, h: 4.1 } },
+    hand: {
+      parts: (h) => [{ grip: h.wind.grip, axis: 'xy', key: 'wind' }, { grip: h.turn, axis: 'xy', key: 'track' }],
+      down(s, h, { key }) { take(s, h); if (key === 'track') s.t = 0; },
+      move(s, h, at, { key }) {
+        if (key === 'track') { s.track = round(toBearing(atan2(at.y - h.near.position.y, at.x - h.near.position.x) / DEG)) % 360; return; }
+        const [x, y] = [(at.x - h.P.x) / h.Kv, (at.y - h.P.y) / h.Kv];
+        s.wind = min(400, max(0, round(hypot(x, y) / 2) * 2));
+        if (s.wind > 0) s.from = round(toBearing(atan2(-y, -x) / DEG)) % 360;
+      },
+      up(s, h) { h.held = false; runOn(s); },
+    },
+  },
+  sliders: [
+    ['air', 'Airspeed (km/h)', [100, 1000, 1]],
+    ['wind', 'Wind speed (km/h)', [0, 400, 1], CSS.teal],
+    ['from', 'Wind from (compass °)', [0, 360, 1], CSS.teal],
+    ['track', 'Course to fly (compass °)', [0, 360, 1], CSS.gold],
+    ['leg', 'Length of the leg (km)', [10, 2000, 10]],
+  ],
+  switches: [['ride', 'Ride the air'], ['lost', 'No correction']],
+  note: 'Red is the same plane with its nose on the course and no correction.',
+  ...time,
   predictions: [
     {
       id: 'wt-headwind',
@@ -89,55 +139,6 @@ export default defineLab({
       why: String.raw`Head on, the whole wind subtracts: $833 - 278 = 556\ \mathrm{km/h}$. Across the course the airliner turns $19.5^\circ$ into it and keeps $833\cos 19.5^\circ = 786\ \mathrm{km/h}$. A crosswind costs much less than a headwind of the same speed.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('wt-air', 'Airspeed (km/h)', 300, 100, 1000, 1)}${sliderRow('wt-wind', 'Wind speed (km/h)', 90, 0, 400, 1)}${sliderRow('wt-from', 'Wind from (compass °)', 45, 0, 360, 1)}${sliderRow('wt-track', 'Course to fly (compass °)', 0, 0, 360, 1)}${sliderRow('wt-leg', 'Length of the leg (km)', 300, 10, 2000, 10)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'wt-air', (s, x) => { s.air = x; });
-    bindSlider(api, 'wt-wind', (s, x) => { s.wind = x; });
-    bindSlider(api, 'wt-from', (s, x) => { s.from = x; });
-    bindSlider(api, 'wt-track', (s, x) => { s.track = x; });
-    bindSlider(api, 'wt-leg', (s, x) => { s.leg = x; });
-  },
-  syncControls(state) {
-    putSlider('wt-air', state.air, 1);
-    putSlider('wt-wind', state.wind, 1);
-    putSlider('wt-from', state.from, 0);
-    putSlider('wt-track', state.track, 0);
-    putSlider('wt-leg', state.leg, 0);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const air = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, QUANTITY_COLORS.v);
-    const wind = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FRAME);
-    const ground = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, RESULT, undefined, undefined, 0.04);
-    const airName = label('', 0, 0, 0, 'graph-axis');
-    const windName = label('', 0, 0, 0, 'graph-axis');
-    const groundName = label('', 0, 0, 0, 'graph-axis');
-    const north = new Arrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(4.6, 3.4, 0), 0.9, M.grey, undefined, undefined, 0.014);
-    const nName = label('N', 4.6, 4.65, 0, 'graph-axis');
-    group.add(ground, air, wind, airName, windName, groundName, north, nName);
-    group.visible = false;
-    return { group, air, wind, ground, airName, windName, groundName };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const sol = headingForTrack({ airspeed: state.air, wind: windVector(state), trackDeg: toMath(state.track) });
     computed.ok = !!sol;
@@ -168,37 +169,90 @@ export default defineLab({
       minutes: ground > 0 ? (60 * state.leg) / ground : NaN,
     };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const on = computed.ok;
-    for (const o of [h.air, h.wind, h.ground, h.airName, h.windName, h.groundName]) o.visible = on;
-    if (!on) return;
-    const a = computed.airVec;
-    const g = computed.groundVec;
-    const xs = [0, a.x, g.x];
-    const ys = [0, a.y, g.y];
-    const lo = { x: Math.min(...xs), y: Math.min(...ys) };
-    const hi = { x: Math.max(...xs), y: Math.max(...ys) };
-    const k = Math.min(6.6 / Math.max(hi.x - lo.x, 1e-9), 7.2 / Math.max(hi.y - lo.y, 1e-9));
-    const cx = -0.5 * (lo.x + hi.x) * k + 0.1;
-    const cy = -0.5 * (lo.y + hi.y) * k - 0.2;
-    const P = (p) => [cx + p.x * k, cy + p.y * k];
-    const [ox, oy] = P({ x: 0, y: 0 });
-    const [ax, ay] = P(a);
-    const [gx, gy] = P(g);
-    // A flat triangle (wind along the course) would draw the ground speed on top of the others: slide it aside.
-    const flat = Math.abs((ax - ox) * (gy - oy) - (ay - oy) * (gx - ox)) < 0.4;
-    const L = Math.hypot(gx - ox, gy - oy) || 1;
-    const sx = flat ? ((gy - oy) / L) * 0.32 : 0;
-    const sy = flat ? (-(gx - ox) / L) * 0.32 : 0;
-    placeArrow(h.air, ox, oy, ax, ay, 0.05);
-    placeArrow(h.wind, ax, ay, gx, gy, 0.05);
-    placeArrow(h.ground, ox + sx, oy + sy, gx + sx, gy + sy, 0.04);
-    labelBeside(h.airName, `heading ${fmt(computed.heading, 3)}°<br>${fmt(state.air, 3)} km/h`, ox, oy, ax, ay, gx, gy);
-    labelBeside(h.windName, `wind<br>${fmt(state.wind, 3)} km/h`, ax, ay, gx, gy, ox, oy);
-    labelBeside(h.groundName, `course ${fmt(state.track, 3)}°<br>${fmt(computed.ground, 4)} km/h`, ox + sx, oy + sy, gx + sx, gy + sy, ax, ay, -1);
+    const { stage, tags, map } = h;
+    const t = ctx.blind ? 0 : min(1, max(0, s.t));
+    const w = windVector(s);
+    const dir = fromAngle2D(1, toMath(s.track));
+    // The leg starts low on the course, so the arrows still fit when it ends.
+    const [LEG, HOME] = [5, -3.1];
+    const ride = easeFrame(h, s.show.ride === true, ctx.dt);
+    // The run is one leg, drawn LEG long. Without a way through, the plane stays where it is.
+    const goes = c.ok && c.ground > 0;
+    const K = goes ? LEG / c.ground : 0;
+    const slide = (u) => flat3(w, -ride * K * (u - 0.5));
+    const now = slide(t);
+    const at = (v, u) => flat3(dir, HOME).add(flat3(v, K * u)).add(slide(u));
+    map.draw({ ground: now, medium: flat3(w, K * (t - 0.5)).add(now), along: flat3(w, 1 / (s.wind || 1)), speed: s.wind, river: null });
+    const [A, B] = [flat3(dir, HOME).add(now), flat3(dir, HOME + LEG).add(now)];
+    h.course.set(A.toArray(), B.toArray());
+    h.near.position.copy(A);
+    h.far.position.copy(B);
+    h.turn.visible = !ctx.blind && ride === 0;
+    stage.say(tags.leg, `${fmt(s.leg, 4)} km`);
+    tags.leg.position.copy(B).add(v3(dir.y > 0.5 || dir.y < -0.5 ? 0.75 : 0, abs(dir.y) > 0.5 ? 0 : 0.35, 0));
+
+    const ground = c.groundVec || { x: 0, y: 0 };
+    const P = at(ground, t);
+    h.P = P;
+    const heading = c.ok ? toMath(c.heading) * DEG : toMath(s.track) * DEG;
+    h.plane.place(P.x, P.y, heading, 0.95, 0.15);
+    h.path.set(at(ground, 0).toArray(), P.toArray());
+    h.path.o.material.color.set(ride > 0.5 ? M.white : M.gold);
+    if (!goes) h.path.hide();
+
+    // The same plane with its nose on the course: the wind carries it off.
+    const lost = s.show.lost !== false && goes && !ctx.blind;
+    const free = { x: s.air * dir.x + w.x, y: s.air * dir.y + w.y };
+    // It leaves the picture if the wind is strong, so it stops at the edge.
+    const inside = (q) => abs(q.x) < map.x[1] - 0.25 && abs(q.y) < map.y[1] - 0.25;
+    let last = t;
+    while (last > 0 && !inside(at(free, last))) last -= 0.01;
+    const Q = at(free, max(0, last));
+    h.ghost.o.visible = lost;
+    h.ghost.place(Q.x, Q.y, toMath(s.track) * DEG, 0.7, 0.05);
+    if (lost) h.lost.set(at(free, 0).toArray(), Q.toArray()); else h.lost.hide();
+    const missed = abs(c.crosswind) * (s.leg / (c.ground || 1)) * t;
+    stage.say(tags.lost, `${fmt(missed, 3)} km off course`);
+    tags.lost.position.copy(Q).add(v3(Q.x > P.x ? 0.2 : -0.2, -0.55, 0));
+    stage.show(tags.lost, lost && ride < 0.02 && t >= 1 && missed > 0);
+
+    // Wind first, then the airspeed, which has to end on the course line. That is how a pilot draws it.
+    if (!h.held) h.Kv = 2 / max(s.air, abs(c.ground) || 0, s.wind);
+    const { Kv } = h;
+    const O = P.clone().setZ(0.25);
+    const W = flat3(w, Kv);
+    const side = Math.sign(dir.x * w.y - dir.y * w.x) || 1;
+    const out = v3(-dir.y * side, dir.x * side, 0);
+    // A wind along the course puts all three arrows on one line, so they stand a little apart.
+    const apart = abs(c.crosswind) < 0.06 * s.air ? 0.17 : 0;
+    const gap = v3(-dir.y, dir.x, 0).multiplyScalar(apart);
+    h.wind.set(O, W, `wind ${fmt(s.wind, 3)}`, [out.x * 0.35 + 0.1, -0.32 + out.y * 0.2, 0]);
+    h.wind.hold(!ctx.blind);
+    h.angle.o.visible = c.ok && abs(c.correction) > 1.5;
+    if (c.ok) {
+      const from = O.clone().add(W).add(gap);
+      const air = flat3(c.airVec, Kv);
+      h.air.set(from, air.clone().normalize(), s.air * Kv, `${fmt(s.air, 3)} through the air`, v3(out.x * 1.1, out.y * 0.35 + 1.2 * gap.y, 0).add(v3(3.5 * gap.x, 0, 0)));
+      const g = flat3(c.groundVec, Kv);
+      h.ground.set(O.clone().sub(gap), g.clone().normalize(), abs(c.ground) * Kv, `${fmt(c.ground, 3)} over the ground`, v3(-out.x * 1.15, -out.y * 0.35 - 1.2 * gap.y, 0).add(v3(-3.5 * gap.x, 0, 0)));
+      const [a0, a1] = [toMath(s.track) * DEG, heading];
+      const d = atan2(Math.sin(a1 - a0), Math.cos(a1 - a0));
+      if (h.angle.o.visible) h.angle.draw(arc(P.x, P.y, 0.85, a0, a0 + d, 14).map(([x, y]) => [x, y, 0.2]));
+      const m = a0 + d / 2;
+      stage.say(tags.angle, `${fmt(abs(c.correction), 3)}°`);
+      tags.angle.position.set(P.x + 1.1 * Math.cos(m), P.y + 1.1 * Math.sin(m), 0.2);
+    } else { h.air.hide(); h.ground.hide(); }
+    stage.show(tags.angle, h.angle.o.visible);
+    tags.none.position.set(0, -3.4, 0);
+    stage.show(tags.none, !c.ok);
+    stage.say(tags.frame, ride > 0.5 ? 'Seen from the air' : 'Seen from the ground');
+    tags.frame.position.set(-2.6, map.y[1] - 0.3, 0);
+    tags.hint.position.copy(O).add(W).add(v3(-0.2, -0.75, 0));
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: h.plane.o, r: 0.22 }];
   },
   law: () => [
     String.raw`\vec v_{PG} = \vec v_{PA} + \vec v_{AG}`,
@@ -226,7 +280,7 @@ export default defineLab({
       body: [
         String.raw`The plane's velocity over the ground is its velocity through the air plus the wind's: $\vec v_{PG} = \vec v_{PA} + \vec v_{AG}$. The wind is given; the pilot chooses only where the nose points. To stay on the course, the airspeed must cancel the wind's part across it: $v_{PA}\sin(\text{WCA}) = w_\perp$. Here that is $${fmt(Math.abs(computed.crosswind), 3)}$ km/h, so the nose turns $${fmt(Math.abs(computed.correction), 3)}^\circ$ into the wind.`,
         String.raw`What is left of the airspeed points along the course, $v_{PA}\cos(\text{WCA})$, and the wind's other part adds or subtracts: a ground speed of $${fmt(computed.ground, 4)}$ km/h. Flight planners compute this triangle for every leg, because the ground speed sets the fuel.`,
-        String.raw`<b>What the course model leaves out.</b> The wind here is one steady vector. A real wind changes with height and along the route, so pilots take a forecast for each leg and correct in flight. Airspeed is the true airspeed; the instrument reads less at altitude, where the air is thin. Compass headings need the local magnetic variation added. Over long legs the shortest route on the curved Earth is a great circle whose course changes as the plane flies. Climb and descent are left out.`,
+        String.raw`<b>What the model leaves out.</b> The wind here is one steady vector. A real wind changes with height and along the route, so pilots take a forecast for each leg and correct in flight. Airspeed is the true airspeed; the instrument reads less at altitude, where the air is thin. Compass headings need the local magnetic variation added. Over long legs the shortest route on the curved Earth is a great circle whose course changes as the plane flies. Climb and descent are left out.`,
       ],
     };
   },

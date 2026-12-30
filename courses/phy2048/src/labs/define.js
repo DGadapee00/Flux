@@ -66,22 +66,30 @@ export function putSlider(id, value, digits = 2) {
   el.value = String(Number(value.toFixed(digits)));
 }
 
-/** A number for a readout. Finite values only; the check rejects anything else. */
+const RAISED = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/** Smaller than any quantity in the course: the rounding error left where a sum should be zero. */
+const NOTHING = 1e-13;
+
+/**
+ * A number for a readout, to `n` significant figures: 14.71, −3.5, 1.797×10⁸. The characters are ones
+ * KaTeX reads too, so the same text goes inside a formula. The check rejects a value that is not finite.
+ */
 export function fmt(x, n = 4) {
   if (!Number.isFinite(x)) return '—';
-  if (x === 0) return '0';
   const a = Math.abs(x);
-  if (a >= 0.01 && a < 1e5) return String(Number(x.toPrecision(n)));
+  if (a < NOTHING) return '0';
+  if (a >= 0.01 && a < 1e5) return String(Number(x.toPrecision(n))).replace('-', '−');
   const [m, e] = x.toExponential(n - 1).split('e');
-  return `${Number(m)}e${Number(e)}`;
+  return `${Number(m)}×10${[...String(Number(e))].map((c) => RAISED[c]).join('')}`.replace('-', '−');
 }
 
 /**
  * A slider over a quantity that spans decades (a radius from 1 m to 2 km). It holds log10 of the
  * value; the shell's box shows the value itself (`data-log`).
  */
-export function logSliderRow(id, label, value, min, max) {
-  return `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="${id}" min="${Math.log10(min)}" max="${Math.log10(max)}" step="0.001" value="${Math.log10(value)}" data-log="10" /></div></label>`;
+/** `unit` is the size of one box unit in SI, such as 1e3 when the label says km. */
+export function logSliderRow(id, label, value, min, max, unit = 1) {
+  return `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="${id}" min="${Math.log10(min)}" max="${Math.log10(max)}" step="any" value="${Math.log10(value)}" data-log="10"${unit === 1 ? '' : ` data-box-scale="${unit}"`} /></div></label>`;
 }
 
 /** Bind a log slider: the state gets the value, to three significant figures. */
@@ -90,7 +98,7 @@ export function bindLogSlider(api, id, set) {
 }
 
 export function putLogSlider(id, value) {
-  if (value > 0) putSlider(id, Math.log10(value), 4);
+  if (value > 0) putSlider(id, Math.log10(value), 9);
 }
 
 /** A choice among a few named options: [[value, label], ...]. */

@@ -11,6 +11,7 @@
  *   5. a symbolic key evaluates to get(), carries the stated units, and
  *      the grader rejects a perturbed expression
  */
+import { sourceTalk } from './source-talk.mjs';
 import { createTex, mathPieces } from '@flux/core';
 import { dimEqual, parseUnit } from '@flux/subjects/mechanics/units.js';
 import { BANK_CHAPTERS, CHAPTERS, LAB_META, unitForChapter } from '../src/catalog.js';
@@ -55,6 +56,8 @@ function checkRender(tpl, inst) {
   for (const s of strings) {
     if (mathPieces(s).some((piece) => piece.unclosed)) err(tpl.id, `unclosed math: ${s}`);
     if (mathProse(s).includes('katex-error')) err(tpl.id, `KaTeX cannot parse this: ${s}`);
+    if (sourceTalk(s)) err(tpl.id, `talks about its source: ${s.slice(0, 140)}`);
+    if (/\d[eE][+-]?\d/.test(s)) err(tpl.id, `computer notation: ${s.slice(0, 140)}`);
   }
 }
 

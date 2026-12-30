@@ -9,30 +9,105 @@
  * answers are 64.3 m and 90.0 m braking, plus 15.0 m of reaction, so 79.3 m and 105 m in all.
  * The closed form is d = v t_r + v²/(2a). The check steps the stop in small time steps instead.
  */
-import * as THREE from 'three';
 import { stoppingDistance } from '@flux/subjects/mechanics/kinematics.js';
-import { M, createGraph, dot, fatLine, label, niceStep, updateFatLine, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { createFlashes } from '@flux/shells/scene/bodies.js';
+import { createTrace } from '@flux/shells/scene/box.js';
+import { clock, runOn } from '@flux/shells/scene/clock.js';
+import { WHITE, createArea, createLink, createRuler, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createBody, paint, v3 } from '../scene/bodies.js';
+import { defineScene } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const SCENARIOS = [
-  { id: 'dry', name: 'Dry concrete, 30 m/s', v0: 30, a: 7, tr: 0.5 },
-  { id: 'wet', name: 'Wet concrete, 30 m/s', v0: 30, a: 5, tr: 0.5 },
-  { id: 'slow', name: 'Dry concrete, 15 m/s', v0: 15, a: 7, tr: 0.5 },
+const { max, min, round } = Math;
+const scenarios = [
+  { id: 'dry', short: 'Dry', name: 'Dry concrete, 30 m/s', v0: 30, a: 7, tr: 0.5 },
+  { id: 'wet', short: 'Wet', name: 'Wet concrete, 30 m/s', v0: 30, a: 5, tr: 0.5 },
+  { id: 'slow', short: 'Half speed', name: 'Dry concrete, 15 m/s', v0: 15, a: 7, tr: 0.5 },
 ];
 
-const ROAD_W = 11.4;
-const ROAD_Y = 3.6;
+const ROAD = 2.35;
+const ENDS = [-3.6, 3.7];
+const N = 121;
+const clamp = (x, lo, hi) => min(hi, max(lo, x));
+const stop = (s) => stoppingDistance({ v0: s.v0, a: s.a, tReact: s.tr });
+/** How far, and how fast, t seconds after the light turns red. */
+function at(s, t) {
+  const b = clamp(t - s.tr, 0, s.v0 / s.a);
+  return { x: s.v0 * min(t, s.tr) + s.v0 * b - 0.5 * s.a * b * b, v: s.v0 - s.a * b };
+}
+const base = clock({ end: (s) => stop(s).tTotal, watch: 5 });
+const time = { ...base, pace(s) { s.run.speed = max(0.7, base.end(s) / 6.5); } };
 
-export default defineLab({
-  id: 'stopping-distance',
-  exam: 'u1',
-  title: 'Stopping distance',
-  app: true,
-  hint: 'A driver sees a red light. Set the speed, the road and the reaction time.',
-  orbit: false,
-  fit: { w: 12.8, h: 10.6 },
-  camera: { pos: new THREE.Vector3(0, 0.4, 22), target: new THREE.Vector3(0, 0.4, 0) },
-  scenarios: SCENARIOS,
+function build(ctx) {
+  const stage = createStage(ctx);
+  const ruler = createRuler(stage, { x: ENDS, y: ROAD - 0.1, name: '', unit: 'm' });
+  const tar = stage.add(new THREE.Mesh(new THREE.BoxGeometry(ENDS[1] - ENDS[0] + 1.6, 0.1, 1.1), paint(0x3a3d40, { roughness: 0.95 })));
+  tar.position.set(0.05, ROAD - 0.05, 0);
+  const win = createWindow(stage, { x: { name: 'time', unit: 's', at: [-3.6, 3.7], n: 6 }, y: { name: 'v', unit: 'm/s', at: [-3.3, 0.6], n: 5 } });
+  const handle = (color) => {
+    const o = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.135, 20, 14), new THREE.MeshBasicMaterial({ color, depthTest: false, transparent: true })), true);
+    o.renderOrder = 9;
+    return Object.assign(o, { hold: grip(o, 0.4) });
+  };
+  const trace = createTrace(stage, N, M.white);
+  const part = (color) => ({
+    past: createArea(stage, { n: 60, color, opacity: 0.42 }), ahead: createArea(stage, { n: 60, color, opacity: 0.1 }),
+    road: createLink(stage, { color, width: 7, opacity: 0.95 }), rest: createLink(stage, { color, width: 3, opacity: 0.35 }),
+    sum: stage.tag('', { cls: 'part', color: color === M.gold ? CSS.gold : CSS.red, rank: 6, answer: true }),
+    tag: stage.tag('', { cls: 'part', color: color === M.gold ? CSS.gold : CSS.red, rank: 7, answer: true }),
+  });
+  return {
+    stage, ruler, win, trace, scrub: grip(trace.dot, 0.34),
+    car: createBody(stage, 'carSide', 0x4f86a8),
+    flashes: createFlashes(stage, { most: 40, color: M.white, r: 0.045 }),
+    react: part(M.gold), brake: part(M.red),
+    knots: { v0: handle(M.white), tr: handle(M.gold), end: handle(M.red) },
+    v: stage.force(M.white, WHITE, 8),
+    end: createLink(stage, { color: M.white, width: 2, opacity: 0.7 }),
+    total: stage.tag('', { rank: 9, answer: true }),
+    hint: stage.tag('Drag a corner', { cls: 'hint', rank: 10 }),
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'stopping-distance', exam: 'u1', title: 'Stopping distance', app: true, scenarios,
+  hint: 'A driver sees a red light. Drag the corners of the velocity graph.',
+  scene: {
+    views: { road: { label: 'Road', flat: true, dir: [0, 0, 1], at: [0, -0.25, 0], w: 4.35, h: 4.25 } },
+    hand: {
+      parts: (h) => [
+        { grip: h.knots.v0.hold, axis: 'y', key: 'v0' }, { grip: h.knots.end.hold, axis: 'x', key: 'a' },
+        { grip: h.knots.tr.hold, axis: 'x', key: 'tr' }, { grip: h.scrub, axis: 'x', key: 't' },
+      ],
+      down(s, h) { take(s, h); },
+      move(s, h, u, { key }) {
+        if (key === 'v0') s.v0 = clamp(round(h.win.inv('y', u)), 1, 45);
+        else {
+          const t = h.win.inv('x', u);
+          if (key === 't') { s.t = clamp(t, 0, time.end(s)); return; }
+          if (key === 'tr') s.tr = clamp(round(t * 20) / 20, 0, 2.5);
+          else s.a = clamp(round((s.v0 / max(0.1, t - s.tr)) * 4) / 4, 1, 10);
+        }
+        s.t = time.end(s);
+        h.pulled = true;
+      },
+      up(s, h) {
+        h.held = false;
+        if (h.pulled) { time.pace(s); runOn(s); }
+        h.pulled = false;
+      },
+    },
+  },
+  sliders: [
+    ['v0', 'Speed (m/s)', [1, 45, 0.5]],
+    ['a', 'Braking (m/s²)', [1, 10, 0.25], CSS.red],
+    ['tr', 'Reaction time (s)', [0, 2.5, 0.05], CSS.gold],
+  ],
+  note: 'White corner: speed. Gold: when the brakes go on. Red: how hard they grip.',
+  ...time,
   predictions: [
     {
       id: 'sd-speed',
@@ -73,54 +148,6 @@ export default defineLab({
       why: String.raw`The car travels at $30\ \mathrm{m/s}$ for the whole reaction time, so three times the time is three times the distance. Braking starts at the same speed with the same $a$, so its distance does not change at all.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('dry', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('sd-v', 'Speed (m/s)', 30, 5, 40, 1)}${sliderRow('sd-a', 'Braking deceleration (m/s²)', 7, 1, 9, 0.25)}${sliderRow('sd-tr', 'Reaction time (s)', 0.5, 0, 2.5, 0.1)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'sd-v', (s, v) => { s.v0 = v; });
-    bindSlider(api, 'sd-a', (s, v) => { s.a = v; });
-    bindSlider(api, 'sd-tr', (s, v) => { s.tr = v; });
-  },
-  syncControls(state) {
-    putSlider('sd-v', state.v0, 0);
-    putSlider('sd-a', state.a, 2);
-    putSlider('sd-tr', state.tr, 1);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const road = fatLine([-ROAD_W / 2, ROAD_Y, 0, ROAD_W / 2, ROAD_Y, 0], { color: M.greyDark, width: 2 });
-    const reactionBar = fatLine([0, 0, 0, 1, 0, 0], { color: QUANTITY_COLORS.mark, width: 11 });
-    const brakingBar = fatLine([0, 0, 0, 1, 0, 0], { color: QUANTITY_COLORS.a, width: 11 });
-    const stopLine = fatLine([0, ROAD_Y - 0.5, 0, 0, ROAD_Y + 0.3, 0], { color: M.white, width: 2.5 });
-    const car = dot(M.blue, 0.2);
-    const ticks = Array.from({ length: 9 }, () => label('', 0, 0, 0, 'graph-tick x'));
-    const reactionLabel = label('', 0, ROAD_Y + 0.7, 0, 'graph-axis');
-    const brakingLabel = label('', 0, ROAD_Y + 0.7, 0, 'graph-axis');
-    const stopLabel = label('', 0, ROAD_Y + 1.25, 0, 'graph-axis');
-    const startLabel = label('light turns red', -ROAD_W / 2 + 1.05, ROAD_Y + 1.25, 0, 'graph-axis');
-    group.add(road, reactionBar, brakingBar, stopLine, car, reactionLabel, brakingLabel, stopLabel, startLabel, ...ticks);
-    const graph = createGraph(group, { x: -ROAD_W / 2, y: -3.4, w: ROAD_W, h: 3.4, color: QUANTITY_COLORS.v, name: String.raw`<i>v</i> (m/s)`, xName: 'time <i>t</i> (s)' });
-    group.visible = false;
-    return { group, road, reactionBar, brakingBar, stopLine, car, ticks, reactionLabel, brakingLabel, stopLabel, graph };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const r = stoppingDistance({ v0: state.v0, a: state.a, tReact: state.tr });
     computed.reaction = r.reaction;
@@ -149,39 +176,63 @@ export default defineLab({
     }
     return { total: x, reaction: xReact, braking: x - xReact };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const L = Math.max(10, niceStep(computed.total * 1.1, 1) * Math.ceil((computed.total * 1.1) / niceStep(computed.total * 1.1, 1)));
-    const sx = (m) => -ROAD_W / 2 + (m / L) * ROAD_W;
-    const xr = sx(computed.reaction);
-    const xs = sx(computed.total);
-    updateFatLine(h.reactionBar, [sx(0), ROAD_Y, 0.02, xr, ROAD_Y, 0.02]);
-    updateFatLine(h.brakingBar, [xr, ROAD_Y, 0.02, xs, ROAD_Y, 0.02]);
-    updateFatLine(h.stopLine, [xs, ROAD_Y - 0.5, 0, xs, ROAD_Y + 0.3, 0]);
-    h.car.position.set(sx(0), ROAD_Y, 0.05);
-    h.reactionLabel.element.innerHTML = computed.reaction > 0.3 ? `reaction ${fmt(computed.reaction, 3)} m` : '';
-    h.reactionLabel.position.set(sx(computed.reaction / 2), ROAD_Y - 0.55, 0);
-    h.brakingLabel.element.innerHTML = `braking ${fmt(computed.braking, 3)} m`;
-    h.brakingLabel.position.set((xr + xs) / 2, ROAD_Y - 0.55, 0);
-    h.stopLabel.element.innerHTML = `stops after ${fmt(computed.total, 3)} m`;
-    h.stopLabel.position.set(Math.min(xs, ROAD_W / 2 - 1.4), ROAD_Y + 1.15, 0);
-    const step = niceStep(L, 5);
-    h.ticks.forEach((t, i) => {
-      const m = i * step;
-      t.visible = m <= L + 1e-9;
-      t.element.textContent = `${m}`;
-      t.position.set(sx(m), ROAD_Y + 0.5, 0);
-    });
-    h.graph.set({
-      t0: 0,
-      t1: computed.tTotal * 1.04,
-      lo: -state.v0 * 0.06,
-      hi: state.v0 * 1.12,
-      f: (t) => (t < state.tr ? state.v0 : Math.max(0, state.v0 - state.a * (t - state.tr))),
-    });
-    h.graph.mark(computed.tTotal, 0);
+    const { stage, ruler, win, react, brake } = h;
+    const T = c.tTotal;
+    const t = ctx.blind ? 0 : clamp(s.t, 0, T);
+    if (!h.held) {
+      const span = [40, 60, 90, 120, 180, 250, 400, 600, 1200].find((x) => x >= c.total * 1.04) || c.total * 1.1;
+      ruler.fit(0, span);
+      win.fit({ x: [0, T * 1.08], y: [0, s.v0 * 1.18] });
+    } else {
+      // While a corner is held the scales only grow, so a longer stop looks longer.
+      if (c.total > ruler.range[1]) ruler.fit(0, c.total * 1.04);
+      win.fit({ x: [0, max(win.goal.x[1], T * 1.02)], y: win.goal.y });
+    }
+    win.face(ctx);
+    const S = (x) => ruler.X(x);
+    const [X, Y] = [(u) => min(win.X(u), win.at.x[1] + 0.3), win.Y];
+    const now = at(s, t);
+    // Nose at the distance covered.
+    const size = 1.35;
+    h.car.place(S(now.x) - 0.5 * size, ROAD, 0, size);
+    h.car.roll((S(now.x) - S(0)) / (0.085 * size));
+    h.car.brake(t > s.tr && t > 0);
+    h.trace.draw(Array.from({ length: N }, (_, i) => { const u = (T * i) / (N - 1); return [X(u), Y(at(s, u).v), 0.03]; }), (t / T) * (N - 1));
+    const y = ROAD + 0.95;
+    const wash = (g, a, b, x0, x1, name) => {
+      const mid = clamp(t, a, b);
+      const fill = (area, p, q) => area.draw((f) => { const u = p + f * (q - p); return [X(u), Y(0), Y(at(s, u).v), 0.01]; });
+      fill(g.past, a, mid);
+      fill(g.ahead, mid, b);
+      const gone = at(s, mid).x;
+      if (gone > x0 + 1e-6) g.road.set([S(x0), y, 0], [S(gone), y, 0]); else g.road.hide();
+      if (gone < x1 - 1e-6) g.rest.set([S(gone), y, 0], [S(x1), y, 0]); else g.rest.hide();
+      const text = `${fmt(gone - x0, 3)} m`;
+      stage.say(g.tag, `${name} ${text}`);
+      g.tag.position.set((S(x0) + S(x1)) / 2 + (name === 'reacting' ? -0.1 : 0), y + (name === 'reacting' ? 0.62 : 0.28), 0);
+      stage.show(g.tag, gone - x0 > 0.05);
+      stage.say(g.sum, `area ${text}`);
+      g.sum.position.set(X(a + (b - a) * (name === 'reacting' ? 0.5 : 0.3)), Y(s.v0 * 0.3), 0);
+      stage.show(g.sum, X(mid) - X(a) > 0.9 || (t >= T && X(b) - X(a) > 0.9));
+    };
+    wash(react, 0, s.tr, 0, c.reaction, 'reacting');
+    wash(brake, s.tr, T, c.reaction, c.total, 'braking');
+    h.flashes.draw((u) => [S(at(s, u).x), ROAD + 0.72, 0], T, T > 8 ? 1 : 0.5, t);
+    h.v.set(v3(S(now.x) + 0.08, ROAD + 0.32, 0), v3(1, 0, 0), 0.045 * now.v, `${fmt(now.v, 2)} m/s`, v3(0.35, 0.25, 0));
+    h.end.set([S(c.total), ROAD, 0], [S(c.total), y + 0.2, 0]);
+    stage.say(h.total, `stops at ${fmt(c.total, 3)} m`);
+    h.total.position.set(clamp(S(c.total), -2.4, 2.9), ROAD - 0.95, 0);
+    stage.show(h.total, t >= T);
+    h.knots.v0.position.set(X(0), Y(s.v0), 0.06);
+    h.knots.tr.position.set(X(s.tr), Y(s.v0), 0.07);
+    h.knots.end.position.set(X(T), Y(0), 0.06);
+    for (const k of Object.values(h.knots)) k.visible = !ctx.blind;
+    h.hint.position.set(X(s.tr) + 1.05, Y(s.v0) + 0.2, 0);
+    stage.show(h.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: h.car.o, r: 0.35 }];
   },
   law: () => [
     String.raw`d = v\,t_r + \dfrac{v^2}{2a}`,
@@ -202,7 +253,7 @@ export default defineLab({
       body: [
         String.raw`For the first $${fmt(state.tr, 3)}$ s the driver has not yet touched the brake, so the car keeps its speed and covers $v t_r = ${fmt(computed.reaction, 3)}$ m. Then the brakes slow it at a steady $a$. Setting the final speed to zero in $v^2 = v_0^2 - 2 a d$ gives the braking distance $v_0^2/(2a) = ${fmt(computed.braking, 3)}$ m. The area under the velocity graph is the whole stop, ${fmt(computed.area, 3)} m.`,
         String.raw`Speed enters the two parts differently. The reaction part grows with the speed. The braking part grows with its square, so a car at twice the speed needs four times the braking distance. That is why the speed limit near a school is low.`,
-        String.raw`<b>What the course model leaves out.</b> The deceleration here is a constant, taken from the book's example. On a real road it is set by the friction between tyre and road, so it changes with the tyres, the surface and the slope, and it fades if the brakes overheat. Air drag helps a little at highway speed. Driver reaction time is not one number: it is about half a second for an alert driver and longer for a tired or distracted one. The 7.00 and 5.00 m/s² are the book's dry and wet values.`,
+        String.raw`<b>What the model leaves out.</b> The deceleration here is a constant. On a real road it is set by the friction between tire and road, so it changes with the tires, the surface and the slope, and it fades if the brakes overheat. Air drag helps a little at highway speed. Driver reaction time is not one number: it is about half a second for an alert driver and longer for a tired or distracted one.`,
       ],
     };
   },

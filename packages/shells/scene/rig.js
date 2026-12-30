@@ -26,12 +26,13 @@ export function freeSpace() {
     const bottom = Math.min(H, ...all.filter((r) => !upper.includes(r)).map((r) => r.top)) - 4;
     return { left: 0, right: W, top, bottom: Math.max(bottom, top + 120) };
   }
-  const left = Math.max(8, ...['#eq-panel', '#problems', '#notes'].map((s) => box(s)?.right ?? 0)) + 8;
+  const left = Math.max(8, ...['#eq-panel', '#problems', '#units-ref', '#notes'].map((s) => box(s)?.right ?? 0)) + 8;
   const right = Math.min(W, ...['#controls'].map((s) => box(s)?.left ?? W)) - 8;
   return { left: Math.min(left, right - 240), right, top: (box('#views')?.bottom ?? 60) + 6, bottom: H - 36 };
 }
 
-export function createRig({ camera, controls, onView }) {
+/** `foot` keeps that many pixels clear under the picture on a phone, for a line of text below its graph. */
+export function createRig({ camera, controls, onView, foot = 0 }) {
   let views = {};
   let first = '';
   let view = '';
@@ -43,6 +44,7 @@ export function createRig({ camera, controls, onView }) {
 
   function measure(instant) {
     free = freeSpace();
+    if (foot && innerWidth <= 720) free.bottom = Math.max(free.bottom - foot, free.top + 120);
     const W = innerWidth;
     const H = innerHeight;
     const x = (free.left + free.right) / 2 - W / 2;

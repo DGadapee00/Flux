@@ -31,7 +31,7 @@ export default {
       home: true,
     },
     {
-      id: 's5', n: 5, title: 'Doppler and shock waves', lab: 'train-horn', ch: ['17'],
+      id: 's5', n: 5, title: 'Doppler and shock waves', lab: 'doppler', ch: ['17'],
       topics: ['doppler', 'shock'],
       problems: ['ch17.horn', 'ch17.mach', 'ch17.concept-doppler', 'ch17.concept-boom'],
       home: true,

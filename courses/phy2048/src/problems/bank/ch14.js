@@ -361,7 +361,7 @@ export default [
       num('v2', ($) => $.v2, 'm/s', { label: 'nozzle speed' }),
     ],
     hints: [
-      'The volume flow is area times speed. Convert litres per second to cubic metres per second before dividing.',
+      'The volume flow is area times speed. Convert litres per second to cubic meters per second before dividing.',
       'The nozzle speed is the hose speed times (d1/d2)².',
     ],
     steps: ($) => [
@@ -435,7 +435,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §14.6',
     title: 'A nozzle up a ladder',
     topics: ['bernoulli', 'continuity'],
-    lab: 'fire-hose',
+    lab: 'bernoulli',
     vars: {
       Q: range(10, 60, 2, 'L/s', 0.001),
       d1: range(4, 8, 0.2, 'cm', 0.01),
@@ -443,7 +443,8 @@ export default [
       p1: range(0.8e6, 2.2e6, 0.02e6, 'Pa'),
       h: range(0, 20, 1, 'm'),
     },
-    valid: ($) => $.d1 > $.d2 * 1.3,
+    // The hose must be able to push that much through: no gauge pressure far below the air's.
+    valid: ($) => $.d1 > $.d2 * 1.3 && $.p2 > -5000,
     derive: ($) => {
       const v1 = flowSpeed($.Q, circleArea($.d1));
       const v2 = flowSpeed($.Q, circleArea($.d2));
@@ -471,8 +472,8 @@ export default [
       String.raw`$p_2 = ${texNum($.p2)}\ \mathrm{Pa}$`,
     ],
     sim: {
-      scenario: 'book',
-      setup: (s, $) => { s.Q = $.Q; s.d1 = $.d1; s.d2 = $.d2; s.p1 = $.p1; s.h = $.h; s.rho = 1000; },
+      scenario: 'raised',
+      setup: (s, $) => { s.Q = $.Q; s.d1 = $.d1; s.d2 = $.d2; s.p1 = $.p1; s.h1 = 0; s.h2 = $.h; s.rho = 1000; },
       read: (c) => ({ v1: c.v1, v2: c.v2, p2: c.p2 }),
     },
     cases: [
@@ -577,14 +578,14 @@ export default [
       const v = $.Q / (Math.PI * $.r ** 2);
       return { v, NR: (2 * $.rho * v * $.r) / $.eta };
     },
-    text: (T) => `Air of density ${T.rho} kg/m³ and viscosity ${T.eta} Pa·s flows at ${T.Q} m³/s through a duct of radius ${T.r} m. Find the mean speed and the Reynolds number. The section writes N_R = 2ρvr/η and calls the flow laminar below 2000.`,
+    text: (T) => `Air of density ${T.rho} kg/m³ and viscosity ${T.eta} Pa·s flows at ${T.Q} m³/s through a duct of radius ${T.r} m. Find the mean speed and the Reynolds number. The Reynolds number here is N_R = 2ρvr/η, and the flow is laminar below about 2000.`,
     parts: [
       num('v', ($) => $.v, 'm/s', { label: 'mean speed' }),
       num('NR', ($) => $.NR, '', { label: 'Reynolds number' }),
     ],
     hints: [
       'The mean speed is the volume flow divided by the cross-sectional area.',
-      'The 2 in the Reynolds number is there because the section uses the diameter, which is 2r.',
+      'The 2 in the Reynolds number is there because the formula uses the diameter, which is 2r.',
     ],
     steps: ($) => [
       String.raw`$v = ${texNum($.v)}\ \mathrm{m/s}$`,
@@ -655,7 +656,7 @@ export default [
     lab: 'pressure-depth',
     vars: {
       q: choice(
-        [1, 'A tyre gauge reads the pressure:'],
+        [1, 'A tire gauge reads the pressure:'],
         [2, 'Absolute pressure equals:'],
         [3, 'In an open U-tube the two free surfaces feel:'],
       ),
@@ -790,7 +791,7 @@ export default [
     vars: {
       q: choice(
         [1, 'In laminar pipe flow, halving the radius, with the pressure difference fixed:'],
-        [2, 'The section calls a flow laminar when the Reynolds number is:'],
+        [2, 'A flow in a smooth pipe is laminar when the Reynolds number is:'],
         [3, 'Doubling the length of the duct, with everything else fixed:'],
       ),
     },
@@ -807,7 +808,7 @@ export default [
     parts: [
       mc('ans', [
         ['sixteenth', 'cuts the flow to 1/16', 'Poiseuille’s law has r⁴. Half the radius is one sixteenth of the flow.'],
-        ['below', 'below 2000', 'The duct example treats 1835 as laminar because it is under 2000.'],
+        ['below', 'below 2000', 'At low Reynolds number viscosity damps every disturbance, and the flow stays in layers. Below about 2000 it is laminar.'],
         ['half', 'halves the flow', 'The length is in the denominator once. Twice the length is half the flow.'],
         ['same', 'leaves the flow unchanged', 'Radius and length are both in the law. Changing either one changes the flow.'],
       ], ($) => $.ans),

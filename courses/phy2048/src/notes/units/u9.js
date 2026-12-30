@@ -13,7 +13,7 @@ export default {
       home: true,
     },
     {
-      id: 's2', n: 2, title: "Gravitation near Earth's surface", lab: 'iss-orbit', ch: ['13'],
+      id: 's2', n: 2, title: "Gravitation near Earth's surface", lab: 'orbit', ch: ['13'],
       topics: ['gravity', 'field'],
       problems: ['ch13.earth-mass', 'ch13.height', 'ch13.weightless', 'ch13.concept-weight', 'ch13.concept-radius'],
       home: true,
@@ -25,7 +25,7 @@ export default {
       home: true,
     },
     {
-      id: 's4', n: 4, title: 'Orbits and their energy', lab: 'iss-orbit', ch: ['13'],
+      id: 's4', n: 4, title: 'Orbits and their energy', lab: 'orbit', ch: ['13'],
       topics: ['orbit'],
       problems: ['ch13.iss', 'ch13.concept-mass'],
       home: true,

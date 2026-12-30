@@ -7,6 +7,7 @@
  */
 import { G } from './constants.js';
 import {
+  amplitudeFromSamples, stringMarch, twoWaveAmplitude,
   beatFrequency, beatPeriodFromEnvelope, closedPipeFrequency, closedPipeLength, decibels,
   doppler, dopplerFromArrivals, intensityFromDecibels, intensityFromPressure,
   intensityFromPressureSamples, lengthFromPitch, levelChange, machAngle, machAngleFromWavefront,
@@ -143,6 +144,13 @@ const openT = pipePeriodFromCrossings({ speed: v22, length: stopped, end: 'open'
 approx(openT, 1 / 256, 4e-3, 'the open pipe of that length crosses at 256 Hz');
 const open2 = pipePeriodFromCrossings({ speed: v22, length: stopped, end: 'open', harmonic: 2 });
 approx(open2, 1 / 512, 4e-3, 'and at its second harmonic');
+
+console.log('Two waves on one string');
+const [amp, lag] = [0.05, 2];
+approx(twoWaveAmplitude(amp, 2 * Math.PI / 3), amp, 1e-12, 'a third of a cycle out of step: no taller than one wave');
+approx(amplitudeFromSamples((t) => amp * Math.sin(t) + amp * Math.sin(t + lag), 2 * Math.PI), twoWaveAmplitude(amp, lag), 1e-12, 'samples of the sum give 2A cos(φ/2)');
+const meet = (x, t) => amp * Math.sin(3 * (x - 2 * t)) + amp * Math.sin(3 * (x + 2 * t));
+approx(stringMarch({ shape: meet, v: 2, x: 0.4, t: 0.7 }), 2 * amp * Math.sin(1.2) * Math.cos(4.2), 1e-9, 'a marched string stands still as 2A sin(kx) cos(ωt)');
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

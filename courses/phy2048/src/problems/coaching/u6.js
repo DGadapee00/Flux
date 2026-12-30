@@ -106,7 +106,7 @@ export default {
   'ch10.torque': {
     traps: {
       tau: [
-        [($) => $.r * $.F * Math.cos($.phiUsed * DEG), 'That uses cosine. Torque is r F sin φ, with φ the angle between the lever arm and the force.'],
+        [($) => $.r * $.F * Math.cos($.phiUsed * DEG), 'That uses cosine. Torque is r F sin φ, with φ the angle between the radius and the force.'],
         [($) => $.r * $.F, 'That is rF, which holds only for a perpendicular force. At any other angle, multiply by sin φ.'],
       ],
     },
@@ -114,7 +114,7 @@ export default {
   'ch10.net': {
     traps: {
       tauA: [
-        [($) => $.F1, 'That drops the 4.0 m lever arm. This force is perpendicular, so its torque is 4.0 times F.'],
+        [($) => $.F1, 'That drops the 4.0 m radius. This force is perpendicular, so its torque is 4.0 times F.'],
         [($) => 4 * $.F1 * (Math.PI / 2), 'That multiplies by the angle in radians. A right angle has sine 1, so the torque is rF.'],
       ],
       tauNet: [

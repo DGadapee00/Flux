@@ -80,14 +80,14 @@ export default {
   s5: [
     {
       tag: 'approaching',
-      lab: 'train-horn',
-      scenario: 'in',
+      lab: 'doppler',
+      scenario: 'approach',
       read: (c) => ({ fObs: [c.fObs, 167.2] }),
     },
     {
       tag: 'receding',
-      lab: 'train-horn',
-      scenario: 'out',
+      lab: 'doppler',
+      scenario: 'recede',
       read: (c) => ({ fObs: [c.fObs, 136] }),
     },
     {

@@ -8,17 +8,22 @@
  * Pascal Puts on the Brakes" (100 N on the pedal, 500 N on a 0.500 cm master piston,
  * 2.50 cm wheel pistons, 1.25×10⁴ N at each wheel).
  */
-import * as THREE from 'three';
 import { circleArea, hydraulicStroke } from '@flux/subjects/mechanics/fluids.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createFace, paint, v3 } from '../scene/bodies.js';
+import { defineScene, loopClock, shortUnit } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const FORCE = QUANTITY_COLORS.a;
-const base = { Fpedal: 100, lever: 5, d1: 0.005, d2: 0.025, x1: 0.02, wheels: 4 };
-const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s brake' },
-  { ...base, id: 'harder', name: 'Twice the pedal force', Fpedal: 200 },
-  { ...base, id: 'larger', name: 'A 5.00 cm wheel piston', d2: 0.05 },
+const { PI, atan2, cos, max, min, round, sin } = Math;
+
+const base = { Fpedal: 100, lever: 5, d1: 0.005, d2: 0.025, x1: 0.02, wheels: 4, press: 0.5 };
+const scenarios = [
+  { ...base, id: 'book', short: 'A brake', name: '100 N on the pedal, 500 N after the lever' },
+  { ...base, id: 'harder', short: 'Press harder', name: 'Twice the pedal force', Fpedal: 200 },
+  { ...base, id: 'larger', short: 'Bigger piston', name: 'A 5.00 cm wheel piston', d2: 0.05 },
 ];
 
 function closed(state) {
@@ -28,20 +33,72 @@ function closed(state) {
   return { F1, F2: hydro.F2, x2: hydro.x2, W: hydro.W, p, wheels: state.wheels };
 }
 
-function piston(x, half) {
-  return [x, -half, 0, x + 0.7, -half, 0, x + 0.7, half, 0, x, half, 0, x, -half, 0];
+/** One press of the pedal and its return. Halfway through, the pedal is all the way in. */
+const clock = loopClock({ key: 'press', end: () => 1, watch: 5 });
+const part = (s) => 0.5 - 0.5 * cos(2 * PI * s.press);
+
+/** The picture, in its own units. The bores share one scale, and so do the two strokes. */
+const PIVOT = [-3.45, 3.55];
+const ARM = 2.3;
+const MASTER = { x: -2.45, end: -0.55 };
+const CUP = { x: 1.0, end: 2.0, y: 2.0 };
+const AXLE = 2.95;
+const TRAVEL = 0.19;
+const bore = (d2) => (d2 <= 0.05 ? 1.9 / 5 : 1.9 / 8);
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const add = (g, m) => stage.add(new THREE.Mesh(g, m));
+  const arm = add(new THREE.BoxGeometry(0.12, ARM, 0.12), steel());
+  const pad = add(new THREE.BoxGeometry(0.14, 0.55, 0.4), iron());
+  const small = add(new THREE.BoxGeometry(0.22, 1, 0.4), steel());
+  const large = add(new THREE.BoxGeometry(0.3, 1, 0.4), steel());
+  const shoe = add(new THREE.BoxGeometry(0.2, 1.7, 0.4), paint(0x8a5a3c));
+  const disc = add(new THREE.BoxGeometry(0.16, 2.9, 0.5), paint(0x9aa0a4, { metalness: 0.5 }));
+  const far = add(new THREE.BoxGeometry(0.2, 1.7, 0.4), paint(0x8a5a3c));
+  const edge = stage.bead(0.09, M.white, false);
+  const oil = () => createFace(stage, { color: 0xd98a3c, opacity: 0.5, answer: false });
+  const fill = (color) => createFace(stage, { color, opacity: 0.5 });
+  return {
+    stage, arm, pad, small, large, shoe, disc, far, edge, hold: { x1: grip(pad, 0.45), d2: grip(edge, 0.4) }, oil: [oil(), oil(), oil(), oil()],
+    rod: createLines(stage, { width: 5, opacity: 0.9, most: 6 }), shell: createLines(stage, { width: 2.8, opacity: 0.8, most: 24 }), dims: createLines(stage, { width: 1.4, opacity: 0.45, most: 8 }),
+    F: stage.force(M.gold, CSS.gold, 8), F1: stage.force(M.gold, CSS.gold, 8), F2: stage.force(M.yellow, CSS.yellow, 9),
+    win: createWindow(stage, { x: { name: 'how far each piston moves', unit: 'cm', times: 100, at: [-2.8, 3.4], n: 6 }, y: { name: 'force on it', unit: 'N', at: [-3.35, -1.1], n: 4, secret: true } }),
+    into: fill(M.gold), out: fill(M.yellow), rim: [createLines(stage, { color: M.gold, width: 2.2, opacity: 1, answer: true, most: 6 }), createLines(stage, { color: M.yellow, width: 2.2, opacity: 1, answer: true, most: 6 })],
+    tags: {
+      p: stage.tag('', { cls: 'live', color: 'var(--gold)', rank: 9, answer: true }), pedal: stage.tag('pedal', { cls: 'part', rank: 4 }), master: stage.tag('master cylinder', { cls: 'part', rank: 5 }), cup: stage.tag('one wheel', { cls: 'part', rank: 5 }), disc: stage.tag('disc', { cls: 'part', rank: 4 }),
+      into: stage.tag('', { cls: 'part', color: CSS.gold, rank: 7, answer: true }), out: stage.tag('', { cls: 'part', color: CSS.yellow, rank: 8, answer: true }), hint: stage.tag('Drag the pedal, or the edge of the wheel piston', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-export default defineLab({
-  id: 'brake-hydraulics',
-  exam: 'u10',
-  title: 'Brake hydraulics',
-  app: true,
+export default defineScene({
+  id: 'brake-hydraulics', exam: 'u10', title: 'Brake hydraulics', app: true, scenarios,
   hint: 'The pedal force is multiplied once by the lever and again by the area ratio. Each wheel cylinder sees the same pressure.',
-  orbit: false,
-  fit: { w: 12.4, h: 8.2 },
-  camera: { pos: new THREE.Vector3(0, 0.2, 22), target: new THREE.Vector3(0, 0.2, 0) },
-  scenarios: SCENARIOS,
+  note: 'The force arrows are not to scale. The graph is.',
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold.x1, axis: 'x', key: 'x1' }, { grip: h.hold.d2, axis: 'y', key: 'd2' }],
+      down(s, h, { key }) { take(s, h); s.run.goal = null; if (key === 'x1') s.press = 0.5; h.kept = bore(s.d2); },
+      move(s, h, at, { key }) {
+        if (key === 'd2') s.d2 = min(0.08, max(s.d1, round((2 * (at - CUP.y)) / h.kept * 10) / 1000));
+        else s.x1 = min(0.06, max(0.002, round(((at - (PIVOT[0] - 0.1)) / (5 * TRAVEL)) * 10) / 1000));
+      },
+      up(s, h) { h.held = false; },
+    },
+  },
+  get: (s, key) => (['d1', 'd2', 'x1'].includes(key) ? s[key] * 100 : s[key]),
+  sliders: [
+    ['Fpedal', 'Force on the pedal (N)', [20, 400, 5], CSS.gold],
+    ['d1', 'Diameter of the master piston (cm)', [0.3, 2, 0.05]],
+    ['d2', 'Diameter of the wheel piston (cm)', [1, 8, 0.1]],
+    ['x1', 'Travel of the master piston (cm)', [0.2, 6, 0.1]],
+    ['lever', 'Lever of the pedal', [1, 8, 0.1]],
+  ],
+  set(s, key, x) { s[key] = ['d1', 'd2', 'x1'].includes(key) ? x / 100 : x; },
+  ...clock,
   predictions: [
     {
       id: 'brake-force',
@@ -66,50 +123,6 @@ export default defineLab({
       why: 'The area grows with the square of the diameter. The pressure is unchanged, so the force is multiplied by 4.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('bk-F', 'Pedal force (N)', 100, 20, 400, 5)}${sliderRow('bk-d1', 'Master diameter (cm)', 0.5, 0.3, 2, 0.05)}${sliderRow('bk-d2', 'Wheel diameter (cm)', 2.5, 1, 8, 0.1)}${sliderRow('bk-x', 'Master travel (cm)', 2, 0.5, 6, 0.1)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'bk-F', (s, v) => { s.Fpedal = v; });
-    bindSlider(api, 'bk-d1', (s, v) => { s.d1 = v / 100; });
-    bindSlider(api, 'bk-d2', (s, v) => { s.d2 = v / 100; });
-    bindSlider(api, 'bk-x', (s, v) => { s.x1 = v / 100; });
-  },
-  syncControls(state) {
-    putSlider('bk-F', state.Fpedal, 0);
-    putSlider('bk-d1', state.d1 * 100, 2);
-    putSlider('bk-d2', state.d2 * 100, 2);
-    putSlider('bk-x', state.x1 * 100, 1);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const master = fatLine(piston(-3.2, 0.45), { color: M.gold, width: 3 });
-    const wheel = fatLine(piston(1.6, 1.5), { color: M.gold, width: 3 });
-    const line = fatLine([-2.5, 0, 0, 1.6, 0, 0], { color: M.blue, width: 3 });
-    const push = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.014);
-    const out = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.016);
-    const name = label('brake', 0, -3.2, 0, 'graph-axis');
-    group.add(master, wheel, line, push, out, name);
-    group.visible = false;
-    return { group, master, wheel, line, push, out, name };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.d1 = Math.max(state.d1, 1e-4);
     state.d2 = Math.max(state.d2, state.d1);
@@ -126,17 +139,77 @@ export default defineLab({
     if (Math.abs(F1 * state.x1 - F2 * x2) > 1e-8 * Math.max(1, Math.abs(F1 * state.x1))) return { F2: NaN };
     return { F1, F2, x2, W: F1 * state.x1, p: F1 / A1, wheels: state.wheels };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.master) return;
-    ctx.grid.visible = false;
-    const small = 0.28 + 0.5 * Math.min(state.d1 / 0.01, 1.5);
-    const big = 0.6 + 1.5 * Math.min(state.d2 / 0.04, 1.6);
-    updateFatLine(h.master, piston(-3.2, small));
-    updateFatLine(h.wheel, piston(1.6, big));
-    placeArrow(h.push, -4.4, 0, -3.3, 0, 0.05);
-    placeArrow(h.out, 2.4, 0, 2.4 + 0.5 + big, 0, 0.05);
-    h.name.element.textContent = `${state.wheels} wheels`;
+    const { stage, tags, win } = h;
+    const f = ctx.blind ? 0 : part(s);
+    const in1 = s.x1 * 100 * f;
+    const in2 = c.x2 * 100 * f;
+    const kB = h.held ? h.kept : bore(s.d2);
+    const [r1, r2] = [s.d1, s.d2].map((d) => (d * 100 * kB) / 2);
+    const rect = (o, x0, y0, x1, y1, z = 0) => { o.o.visible = x1 > x0 + 1e-6 && y1 > y0; o.draw([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]]); };
+    // The pedal turns about its top end. The rod sits near the pivot, so it moves less and pushes harder.
+    const shift = TRAVEL * in1;
+    const foot = [PIVOT[0] - 0.1 + 5 * shift, PIVOT[1] - ARM];
+    const lean = atan2(foot[0] - PIVOT[0], PIVOT[1] - foot[1]);
+    const L = Math.hypot(foot[0] - PIVOT[0], foot[1] - PIVOT[1]);
+    h.arm.position.set((foot[0] + PIVOT[0]) / 2, (foot[1] + PIVOT[1]) / 2, 0);
+    h.arm.rotation.z = lean;
+    h.arm.scale.y = L / ARM;
+    h.pad.position.set(foot[0], foot[1], 0.1);
+    h.pad.rotation.z = lean;
+    const yM = PIVOT[1] - 0.55;
+    const head = MASTER.x + shift;
+    h.small.position.set(head, yM, 0);
+    h.small.scale.y = 2 * r1;
+    h.rod.draw([[PIVOT[0] + 0.55 * Math.tan(lean), yM, 0.1], [head - 0.11, yM, 0.1]]);
+    const face = CUP.x + 0.45 + TRAVEL * in2;
+    h.large.position.set(face + 0.15, CUP.y, 0);
+    h.large.scale.y = 2 * r2;
+    h.shoe.position.set(face + 0.42, CUP.y, 0);
+    h.disc.position.set(AXLE - 0.86 + 0.02, CUP.y, 0);
+    h.far.position.set(AXLE - 0.86 + 0.24, CUP.y, 0);
+    h.edge.position.set(face + 0.15, CUP.y + r2, 0.3);
+    h.edge.visible = h.hold.d2.visible = h.hold.x1.visible = !ctx.blind;
+    const pipe = 0.05;
+    const bend = 0.35;
+    rect(h.oil[0], head + 0.11, yM - r1, MASTER.end, yM + r1);
+    rect(h.oil[1], MASTER.end, yM - pipe, bend + pipe, yM + pipe);
+    rect(h.oil[2], bend - pipe, CUP.y - pipe, bend + pipe, yM + pipe);
+    rect(h.oil[3], CUP.x, CUP.y - r2, face, CUP.y + r2);
+    h.shell.draw(
+      [[MASTER.x - 0.1, yM + r1], [MASTER.end, yM + r1], [MASTER.end, yM + pipe], [bend + pipe, yM + pipe], [bend + pipe, CUP.y + pipe], [CUP.x, CUP.y + pipe], [CUP.x, CUP.y + r2], [CUP.end - 0.3, CUP.y + r2]],
+      [[MASTER.x - 0.1, yM - r1], [MASTER.end, yM - r1], [MASTER.end, yM - pipe], [bend - pipe, yM - pipe], [bend - pipe, CUP.y - pipe], [CUP.x, CUP.y - pipe], [CUP.x, CUP.y - r2], [CUP.end - 0.3, CUP.y - r2]],
+    );
+    h.F.set(v3(foot[0] + 0.12, foot[1], 0.4), v3(1, 0, 0), 0.5, `${fmt(s.Fpedal, 3)} N`, v3(0.35, -0.26, 0));
+    h.F1.set(v3(head + 0.14, yM, 0.4), v3(1, 0, 0), 0.62, `F₁ ${fmt(c.F1, 3)} N`, v3(0.1, r1 + 0.28, 0));
+    h.F2.set(v3(AXLE - 0.45, CUP.y, 0.4), v3(1, 0, 0), 1.1, `F₂ ${fmt(c.F2, 3)} N`, v3(-0.05, 0.34, 0));
+    const { unit: pu, times: pt } = shortUnit(c.p, 'Pa');
+    stage.say(tags.p, `p ${fmt(c.p * pt, 3)} ${pu} everywhere in the liquid`);
+    tags.p.position.set(-0.75, 0.3, 0);
+    tags.pedal.position.set(foot[0] + 0.05, foot[1] - 0.48, 0);
+    tags.master.position.set((MASTER.x + MASTER.end) / 2, yM - r1 - 0.24, 0);
+    tags.cup.position.set(CUP.x + 0.4, CUP.y - r2 - 0.24, 0);
+    tags.disc.position.set(AXLE - 0.86 + 0.05, CUP.y - 1.65, 0);
+    h.dims.draw();
+
+    // Force against travel. Each rectangle is the work of one piston, so the two have the same area.
+    const { unit, times } = shortUnit(c.F2, 'N');
+    win.label({ y: { unit, times } });
+    if (!h.held) win.fit({ x: [0, 1.12 * max(s.x1, c.x2)], y: [0, 1.12 * max(c.F2, c.F1)] });
+    win.face(ctx);
+    const cap = (y) => min(win.at.y[1] + 0.05, y);
+    const [X, Y] = [(x) => min(win.at.x[1], win.X(x)), (F) => cap(win.Y(F))];
+    rect(h.into, X(0), Y(0), X(s.x1 * f), Y(c.F1), 0.03);
+    rect(h.out, X(0), Y(0), X(c.x2 * f), Y(c.F2), 0.04);
+    [[s.x1, c.F1], [c.x2, c.F2]].forEach(([x, F], i) => h.rim[i].draw([[X(0), Y(F), 0.06], [X(x), Y(F), 0.06], [X(x), Y(0), 0.06]]));
+    stage.say(tags.into, `master: F₁x₁ = ${fmt(c.F1 * s.x1 * f, 3)} J`); stage.say(tags.out, `wheel: F₂x₂ = ${fmt(c.F2 * c.x2 * f, 3)} J`);
+    tags.into.position.set(max(-1.2, win.X(0.6 * s.x1)), Y(c.F1) + 0.24, 0);
+    tags.out.position.set(X(c.x2) + 1.35, Y(0.78 * c.F2), 0);
+    tags.hint.position.set(-0.4, 4.0, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -158,8 +231,8 @@ export default defineLab({
     return {
       title: 'The lever, then the liquid',
       body: [
-        String.raw`The pedal’s $${fmt(state.Fpedal, 4)}$ N becomes $${fmt(computed.F1, 4)}$ N on the master piston, a lever of $${fmt(state.lever, 2)}$. Each wheel then pushes with $${fmt(computed.F2)}$ N. The master moves $${fmt(state.x1 * 100, 3)}$ cm and one wheel moves $${fmt(computed.x2 * 100, 3)}$ cm. The works match.`,
-        '<b>What the course model leaves out.</b> The book’s 100 N is the driver’s push. The 500 N is already after the lever, and that is the force this picture multiplies. Air in the lines compresses before the pads move, which is why the lines are bled. A power brake adds a pump, so the driver is no longer the whole source of the work. Each of the four wheels gets the same force only while the pistons match.',
+        String.raw`The pedal’s $${fmt(state.Fpedal, 4)}$ N becomes $${fmt(computed.F1, 4)}$ N on the master piston, a lever of $${fmt(state.lever, 2)}$. Each wheel then pushes with $${fmt(computed.F2)}$ N. If all the liquid goes to one wheel, the master moves $${fmt(state.x1 * 100, 3)}$ cm and that wheel moves $${fmt(computed.x2 * 100, 3)}$ cm. The works match. Four wheels share the liquid, so each moves a quarter as far.`,
+        '<b>What the model leaves out.</b> Air in the lines compresses before the pads move, which is why the lines are bled. A power brake adds a pump, so the driver is no longer the whole source of the work. Each of the four wheels gets the same force only while the pistons match.',
       ],
     };
   },

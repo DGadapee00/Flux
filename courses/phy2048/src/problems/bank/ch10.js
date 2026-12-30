@@ -488,7 +488,7 @@ export default [
     topics: ['torque'],
     lab: 'rotor',
     vars: {
-      aim: choice(['angle', 'at an angle to the lever arm'], ['square', 'perpendicular to the lever arm']),
+      aim: choice(['angle', 'at an angle to the radius'], ['square', 'perpendicular to the radius']),
       r: range(0.2, 2, 0.1, 'm'),
       F: range(5, 80, 5, 'N'),
       phi: range(20, 160, 10, '°'),
@@ -504,14 +504,14 @@ export default [
     },
     valid: ($) => $.tau > 0.5,
     text: (T, $) => ($.aim === 'square'
-      ? `A force of ${T.F} N is applied ${T.r} m from a fixed axis. The force is perpendicular to the lever arm. Find the torque about the axis.`
-      : `A force of ${T.F} N is applied ${T.r} m from a fixed axis. The angle between the lever arm and the force is ${T.phi}°. Find the torque about the axis.`),
+      ? `A force of ${T.F} N is applied ${T.r} m from a fixed axis. The force is perpendicular to the line from the axis to that point. Find the torque about the axis.`
+      : `A force of ${T.F} N is applied ${T.r} m from a fixed axis. The angle between the force and the line from the axis to that point is ${T.phi}°. Find the torque about the axis.`),
     parts: [
       num('tau', ($) => $.tau, 'N·m', { label: 'torque' }),
     ],
     hints: [
-      String.raw`The magnitude is $r F\sin\phi$. Measure $\phi$ between the lever arm and the force, and use the sine of that angle in degrees.`,
-      'A perpendicular force has $\\sin 90^\\circ = 1$, so the torque is $rF$. A force along the lever arm has no torque.',
+      String.raw`The magnitude is $r F\sin\phi$. Measure $\phi$ between the radius and the force, and use the sine of that angle in degrees.`,
+      'A perpendicular force has $\\sin 90^\\circ = 1$, so the torque is $rF$. A force along the radius has no torque. Its line runs through the axis.',
     ],
     steps: ($) => [
       String.raw`$\phi = ${texNum($.phiUsed)}^\circ$`,
@@ -558,7 +558,7 @@ export default [
     },
     valid: ($) => Math.abs($.tauNet) > 5,
     text: (T, $) => ($.which === 'square'
-      ? `Two forces act on a body that can turn about the origin. A ${T.F1} N force sits 4.0 m out, perpendicular to its lever arm, and counterclockwise. A ${T.F2} N force sits 3.0 m out, also perpendicular, and clockwise. Find the torque of the 4.0 m force, and the net torque. Counterclockwise is positive.`
+      ? `Two forces act on a body that can turn about the origin. A ${T.F1} N force sits 4.0 m out, perpendicular to its radius, and counterclockwise. A ${T.F2} N force sits 3.0 m out, also perpendicular, and clockwise. Find the torque of the 4.0 m force, and the net torque. Counterclockwise is positive.`
       : `Four forces act on a body that can turn about the origin. Take counterclockwise as positive. One is ${T.F1} N at 4.0 m and 90°, counterclockwise. One is ${T.F2} N at 3.0 m and 90°, clockwise. One is ${T.F3} N at 5.0 m and 53°, counterclockwise. One is ${T.F4} N at 1.0 m and 30°, counterclockwise. Find the torque of the 4.0 m force, and the net torque.`),
     parts: [
       num('tauA', ($) => $.tauA, 'N·m', { label: 'torque of the 4 m force' }),

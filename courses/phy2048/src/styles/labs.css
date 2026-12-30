@@ -35,3 +35,52 @@
     font-size: 16px;
   }
 }
+
+/* The left column is one width. A header wider than the panel under it covers the lab's graphs. */
+@media (min-width: 721px) {
+  .brand { min-width: 0; width: min(360px, calc(100vw - 360px)); }
+}
+@media (min-width: 721px) and (max-width: 980px) {
+  .brand { width: min(280px, calc(100vw - 40px)); }
+}
+
+/* A scene lab's panels are narrower (shells/styles/scene.css): the header row and the prediction card tighten up. */
+@media (min-width: 721px) {
+  body.scene-lab .mode-switch button { padding-left: 10px; padding-right: 10px; }
+  body.scene-lab .units-btn { padding-left: 10px; padding-right: 10px; }
+  body.scene-lab .practice-row { gap: 6px; }
+  /* A running exam's clock has a line of its own: beside the buttons it would be a letter wide. */
+  .practice-row:has(.practice-stat:not(:empty)) { flex-wrap: wrap; }
+  .practice-row .practice-stat:not(:empty) { flex: 1 0 100%; margin-left: 0; }
+  body.scene-lab .pr-head { gap: 4px; }
+  body.scene-lab .pr-title, body.scene-lab .pr-count, body.scene-lab .pr-nav { white-space: nowrap; }
+  body.scene-lab .pr-title { font-size: 14px; }
+}
+
+/* An unsolved problem's lab hides a number at once. A fade would show the answer for a moment. */
+body.problem-blind #label-layer .tag { transition: none; }
+
+/* A long unit name ends in an ellipsis, clear of the menu's arrow. */
+#exam-select { padding-right: 26px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+
+/* A scene lab's rows of live numbers: a long name wraps, and the number never leaves the panel. */
+body.scene-lab #eq-live .row { gap: 10px; }
+body.scene-lab #eq-live .k { white-space: normal; flex: 0 1 auto; min-width: 0; }
+body.scene-lab #eq-live .v { white-space: normal; flex: 0 1 auto; text-align: right; }
+
+/* A figure in the notes: its own drawing, never wider than the text. */
+.nt-doc .fig { margin: 18px 0; }
+.nt-doc .fig svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: 12.5px;
+}
+.nt-doc .fig figcaption {
+  max-width: 520px;
+  margin: 8px auto 0;
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
+}

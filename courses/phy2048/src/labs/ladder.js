@@ -5,20 +5,24 @@
  * The closed form is the moment balance about the floor. The check is the same body
  * solved as three unknown reactions.
  */
-import * as THREE from 'three';
 import { rigidBody2D } from '@flux/subjects/mechanics/statics.js';
 import { v } from '@flux/subjects/mechanics/vectors.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { PURPLE, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createFace, createPerson, paint, v3 } from '../scene/bodies.js';
+import { defineScene } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const FORCE = QUANTITY_COLORS.a;
-const LADDER = 4.4;
+const { PI, atan2, cos, hypot, max, min, round, sin } = Math;
+const DEG = PI / 180;
 
-const base = { ladderW: 400, personW: 0, frac: 0.5, theta: 53 };
-const SCENARIOS = [
-  { ...base, id: 'book', name: 'A 400.0 N ladder at 53° to the floor' },
-  { ...base, id: 'person', name: 'A 700 N person halfway up', personW: 700, frac: 0.5 },
-  { ...base, id: 'high', name: 'The same person, most of the way up', personW: 700, frac: 0.85 },
+const base = { ladderW: 400, personW: 0, frac: 0.5, theta: 53, grip: 0.5 };
+const scenarios = [
+  { ...base, id: 'book', short: 'Empty', name: 'A 400.0 N ladder at 53° to the floor' },
+  { ...base, id: 'person', short: 'Halfway up', name: 'A 700 N person halfway up', personW: 700, frac: 0.5 },
+  { ...base, id: 'high', short: 'Near the top', name: 'The same person, most of the way up', personW: 700, frac: 0.85 },
 ];
 
 function closed(state) {
@@ -49,15 +53,89 @@ function solved(state) {
   return { normal, wall, friction, mu: friction / normal };
 }
 
-export default defineLab({
-  id: 'ladder',
-  exam: 'u8',
-  title: 'Ladder',
+/**
+ * With a person on it, the run is a climb from the floor to the top. With nobody on it, the foot slides out from a steep
+ * angle to a shallow one. Either way the opening run stops where the setup is.
+ */
+const sweep = (s) => (s.personW > 0 ? { key: 'frac', from: 0, to: 1 } : { key: 'theta', from: 78, to: 25 });
+const time = {
+  end: () => 1,
+  pace(s) { const { key } = sweep(s); Object.assign(s.run, { key, mark: s[key] }); },
+  seek(s) { if (s.run.mark != null) s[s.run.key] = s.run.mark; },
+  begin(s) { const { key, from } = sweep(s); s.run.goal = s.run.mark; s[key] = from; },
+  tick(dt, s) {
+    if (!s.run.playing) return false;
+    const { key, from, to } = sweep(s);
+    const way = Math.sign(to - from);
+    const stop = s.run.goal ?? to;
+    s[key] += ((to - from) / 6) * dt * s.run.rate;
+    if ((s[key] - stop) * way >= 0) { s[key] = stop; Object.assign(s.run, { playing: false, goal: null }); }
+    return true;
+  },
+  replay(s) { const { key, from, to } = sweep(s); s.run.goal = null; if ((s[key] - to) * Math.sign(to - from) >= -1e-9) s[key] = from; },
+};
+const settle = (s) => Object.assign(s.run, { playing: false, goal: null, mark: null, touched: true });
+
+const WALL = -2.55;
+const FLOOR = -0.35;
+const LONG = 4.05;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const wood = paint(0xa9835a);
+  const rails = stage.add(new THREE.Group());
+  for (const z of [-0.2, 0.2]) { const r = new THREE.Mesh(new THREE.BoxGeometry(LONG, 0.09, 0.07), wood); r.position.set(LONG / 2, 0, z); rails.add(r); }
+  for (let i = 1; i < 12; i += 1) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.42, 12), wood); r.rotation.x = PI / 2; r.position.set((LONG * i) / 12, 0, 0); rails.add(r); }
+  const box = (w, h, x, y) => { const m = stage.add(new THREE.Mesh(new THREE.BoxGeometry(w, h, 1), paint(0x2b3238, { roughness: 1 }))); m.position.set(x, y, -0.3); return m; };
+  box(0.3, 4.4, WALL - 0.15, FLOOR + 2.2);
+  box(6.4, 0.16, 0.35, FLOOR - 0.08);
+  const person = createPerson(stage);
+  const foot = stage.bead(0.1, M.yellow, false);
+  const F = (color, css, rank = 8) => stage.force(color, css, rank);
+  const line = (color, o = {}) => createLines(stage, { color, width: 1.5, opacity: 0.5, answer: true, most: 20, ...o });
+  return {
+    stage, rails, person, foot, climb: grip(person.o, 0.5), slide: grip(foot, 0.45),
+    Wl: F(M.blue, CSS.blue, 7), Wp: F(M.blue, CSS.blue, 7), N: F(M.green, CSS.green), f: F(M.red, CSS.red), Fw: F(M.green, CSS.green),
+    meet: line(M.white), arc: createLines(stage, { width: 1.6, opacity: 0.6, most: 20 }), at: stage.bead(0.06, M.white),
+    win: createWindow(stage, { x: { name: '', at: [-2.6, 3.1], n: 6 }, y: { name: 'μ needed', at: [-3.35, -1.5], n: 4, secret: true } }),
+    curve: line(M.red, { width: 3.4, opacity: 1, most: 90 }), limit: line(M.white, { width: 1.8, opacity: 0.8 }), bad: createFace(stage, { color: M.red, opacity: 0.18 }), dot: stage.bead(0.1, M.red),
+    tags: {
+      th: stage.tag('', { cls: 'part', rank: 8, given: true }), limit: stage.tag('', { cls: 'part', rank: 6, answer: true }), slip: stage.tag('', { cls: 'live', color: CSS.red, rank: 9, answer: true }), mu: stage.tag('', { cls: 'part', color: CSS.red, rank: 8, answer: true }),
+      meet: stage.tag('the three lines meet', { cls: 'part', rank: 4, answer: true }), hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'ladder', exam: 'u8', title: 'Ladder', scenarios,
   hint: 'The wall is smooth. The floor’s friction is what keeps the ladder from slipping, and the length cancels.',
-  orbit: false,
-  fit: { w: 12.4, h: 8.2 },
-  camera: { pos: new THREE.Vector3(0, 0.3, 22), target: new THREE.Vector3(0, 0.3, 0) },
-  scenarios: SCENARIOS,
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.1, 0], w: 4, h: 4.15 } },
+    hand: {
+      parts: (h) => [{ grip: h.climb, axis: 'xy', key: 'frac' }, { grip: h.slide, axis: 'x', key: 'theta' }],
+      down(s, h) { take(s, h); settle(s); },
+      move(s, h, at, { key }) {
+        if (key === 'theta') s.theta = min(80, max(20, round(Math.acos(min(0.95, max(0.17, (at - WALL) / LONG))) / DEG)));
+        else {
+          const th = s.theta * DEG;
+          const x0 = WALL + LONG * cos(th);
+          s.frac = min(1, max(0, round((((x0 - at.x) * cos(th) + (at.y - 0.4 - FLOOR) * sin(th)) / LONG) * 50) / 50));
+        }
+      },
+      up(s, h) { h.held = false; },
+    },
+  },
+  sliders: [
+    ['theta', 'Angle with the floor (°)', [20, 80, 1]],
+    ['personW', 'Weight of the person (N)', [0, 1500, 10], CSS.blue],
+    ['frac', 'Person, fraction of the way up', [0, 1, 0.01]],
+    ['ladderW', 'Weight of the ladder (N)', [50, 2000, 10], CSS.blue],
+    ['grip', 'Grip of this floor, μs', [0.1, 1, 0.01], CSS.red],
+  ],
+  hidden: (s, key) => key === 'frac' && !(s.personW > 0),
+  set(s, key, x) { settle(s); s[key] = x; },
+  ...time,
   predictions: [
     {
       id: 'lad-high',
@@ -89,78 +167,79 @@ export default defineLab({
       why: 'Both the friction and the normal force double. Their ratio, μ, does not care how heavy the ladder is.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('ld-w', 'Ladder weight (N)', 400, 50, 2000, 10)}${sliderRow('ld-p', 'Person weight (N)', 0, 0, 1500, 10)}${sliderRow('ld-f', 'Person, fraction of the way up', 0.5, 0, 1, 0.01)}${sliderRow('ld-th', 'Angle with the floor (°)', 53, 20, 80, 1)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'ld-w', (s, v) => { s.ladderW = v; });
-    bindSlider(api, 'ld-p', (s, v) => { s.personW = v; });
-    bindSlider(api, 'ld-f', (s, v) => { s.frac = v; });
-    bindSlider(api, 'ld-th', (s, v) => { s.theta = v; });
-  },
-  syncControls(state) {
-    putSlider('ld-w', state.ladderW, 0);
-    putSlider('ld-p', state.personW, 0);
-    putSlider('ld-f', state.frac, 2);
-    putSlider('ld-th', state.theta, 0);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const wall = fatLine([0, 0, 0, 0, 1, 0], { color: M.grey, width: 2 });
-    const floor = fatLine([0, 0, 0, 1, 0, 0], { color: M.grey, width: 2 });
-    const rail = fatLine([0, 0, 0, 1, 1, 0], { color: M.blue, width: 3 });
-    const normal = new Arrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.016);
-    const friction = new Arrow(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.016);
-    const push = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, M.white, undefined, undefined, 0.016);
-    const weight = new Arrow(new THREE.Vector3(0, -1, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.014);
-    const name = label('f', 0, 0, 0, 'graph-axis');
-    group.add(wall, floor, rail, normal, friction, push, weight, name);
-    group.visible = false;
-    return { group, wall, floor, rail, normal, friction, push, weight, name };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     Object.assign(computed, closed(state));
   },
   second(state) {
     return solved(state);
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.rail) return;
-    ctx.grid.visible = false;
-    const th = state.theta * Math.PI / 180;
-    const xWall = -2.3;
-    const y0 = -1.7;
-    const xBase = xWall + LADDER * Math.cos(th);
-    const yTop = y0 + LADDER * Math.sin(th);
-    updateFatLine(h.wall, [xWall, y0 - 0.2, 0, xWall, yTop + 0.3, 0]);
-    updateFatLine(h.floor, [xWall - 0.2, y0, 0, xBase + 0.8, y0, 0]);
-    updateFatLine(h.rail, [xBase, y0, 0.02, xWall, yTop, 0.02]);
-    const midX = (xBase + xWall) / 2;
-    const midY = (y0 + yTop) / 2;
-    placeArrow(h.weight, midX, midY, midX, midY - 1.05, 0.05);
-    placeArrow(h.normal, xBase, y0, xBase, y0 + 1.15, 0.06);
-    const fLen = Math.max(0.4, Math.min(1.5, computed.friction / Math.max(computed.normal, 1) * 2.2));
-    placeArrow(h.friction, xBase, y0, xBase - fLen, y0, 0.07);
-    h.name.position.set(xBase - fLen - 0.25, y0 + 0.28, 0);
-    placeArrow(h.push, xWall, yTop, xWall + 1.15, yTop, 0.06);
+    const { stage, tags, win } = h;
+    const th = s.theta * DEG;
+    const foot = [WALL + LONG * cos(th), FLOOR + 0.05];
+    const along = (f) => [foot[0] - f * LONG * cos(th), foot[1] + f * LONG * sin(th)];
+    const top = along(1);
+    h.rails.position.set(...foot, 0);
+    h.rails.rotation.z = PI - th;
+    const on = s.personW > 0;
+    h.person.o.visible = h.climb.visible = on;
+    const P = along(s.frac);
+    if (on) h.person.place(P[0] + 0.1, P[1] + 0.05, 0.12, 0.92);
+    h.climb.position.y = 0.45;
+    h.foot.position.set(foot[0], foot[1], 0.4);
+    h.foot.visible = h.slide.visible = !ctx.blind;
+    h.arc.draw(arc(...foot, 0.6, PI - th, PI, 18));
+    stage.say(tags.th, `${fmt(s.theta, 3)}°`);
+    tags.th.position.set(foot[0] - 0.92 * cos(th / 2), foot[1] + 0.85 * sin(th / 2) + 0.02, 0);
+
+    const K = 1.45 / c.normal;
+    const down = v3(0, -1, 0);
+    const slips = c.mu > s.grip;
+    const mid = along(0.5);
+    const together = on && Math.abs(s.frac - 0.5) < 0.08;
+    h.Wl.set(v3(...mid, 0.5), down, s.ladderW * K, `${fmt(s.ladderW, 3)} N`, v3(together ? 0.62 : -0.6, -0.05, 0));
+    if (on) h.Wp.set(v3(P[0] + (together ? 0.12 : 0), P[1], 0.6), down, s.personW * K, `${fmt(s.personW, 3)} N`, v3(together ? -0.75 : 0.6, together ? 0.25 : -0.05, 0)); else h.Wp.hide();
+    h.N.set(v3(...foot, 0.55), v3(0, 1, 0), c.normal * K, `N ${fmt(c.normal, 3)} N`, v3(0.78, 0.2, 0));
+    h.f.set(v3(foot[0], foot[1], 0.6), v3(-1, 0, 0), max(0.16, c.friction * K), `f ${fmt(c.friction, 3)} N`, v3(0, -0.33, 0));
+    h.Fw.set(v3(...top, 0.55), v3(1, 0, 0), max(0.16, c.wall * K), `F ${fmt(c.wall, 3)} N`, v3(0.7, 0.24, 0));
+    // The two weights together act along one upright line. It meets the wall's push on the line of the floor's whole push.
+    const xw = (s.ladderW * mid[0] + s.personW * P[0]) / c.normal;
+    const meet = [xw, top[1]];
+    const reach = hypot(meet[0] - foot[0], meet[1] - foot[1]);
+    const dash = ([x0, y0], [x1, y1], n = 14) => Array.from({ length: n }, (_, i) => [0, 0.55].map((d) => { const q = (i + d) / n; return [x0 + (x1 - x0) * q, y0 + (y1 - y0) * q, 0.3]; }));
+    h.meet.draw(...dash(foot, meet), ...dash(top, meet, 6));
+    h.at.position.set(...meet, 0.35);
+    tags.meet.position.set(meet[0] + 1.15, meet[1] - 0.05, 0);
+    stage.show(tags.meet, reach > 0.5 && meet[1] > 1.2);
+
+    // The coefficient the floor must have, all the way through the climb or through every angle.
+    const { key, from, to } = sweep(s);
+    const [a, b] = on ? [0, 1] : [20, 80];
+    win.label({ x: on ? { name: 'fraction of the way up', unit: '' } : { name: 'angle with the floor', unit: '°' } });
+    const need = (x) => closed({ ...s, [key]: x }).mu;
+    const most = on ? max(need(1), 1.15 * s.grip) * 1.12 : 1.45;
+    win.fit({ x: [a, b], y: [0, most] });
+    win.face(ctx);
+    const put = (x, z = 0.05) => [win.X(x), min(win.at.y[1], win.Y(need(x))), z];
+    h.curve.draw(Array.from({ length: 61 }, (_, i) => put(a + ((b - a) * i) / 60)));
+    h.dot.position.set(...put(s[key], 0.1));
+    const cap = win.Y(s.grip);
+    h.limit.draw([[win.at.x[0], cap, 0.04], [win.at.x[1], cap, 0.04]]);
+    h.bad.draw([[win.at.x[0], cap, 0.01], [win.at.x[1], cap, 0.01], [win.at.x[1], win.at.y[1], 0.01], [win.at.x[0], win.at.y[1], 0.01]]);
+    stage.say(tags.limit, `this floor gives up to ${fmt(s.grip, 3)}`);
+    tags.limit.position.set(on ? -1.4 : 2.0, cap + 0.17, 0);
+    stage.say(tags.mu, `μ = ${fmt(c.mu, 3)}`);
+    const D = put(s[key]);
+    tags.mu.position.set(D[0] + (D[0] > 2.4 ? -0.55 : 0.5), D[1] - 0.24, 0);
+    stage.show(tags.slip, slips && !ctx.blind);
+    stage.say(tags.slip, 'the foot slides out');
+    tags.slip.position.set(min(2.9, foot[0] + 1.2), FLOOR + 0.18 + (foot[0] > 0.6 ? 1.75 : 0), 0);
+    stage.say(tags.hint, on ? 'Drag the person, or the foot' : 'Drag the foot of the ladder');
+    tags.hint.position.set(1.9, 3.95, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return on ? [{ object: h.climb, r: 0.34 }] : [];
   },
   law() {
     return [String.raw`N = W_{\mathrm{ladder}} + W_{\mathrm{person}}`, String.raw`f = \left(\tfrac12 W_{\mathrm{ladder}} + f_p W_{\mathrm{person}}\right)\cot\theta`];

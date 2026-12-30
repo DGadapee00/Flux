@@ -78,7 +78,7 @@ export default {
     traps: {
       ans: [
         [($) => ($.q === 'F' ? (2 * $.K) / $.d : (200 * $.K) / $.F), 'That uses mv² for the kinetic energy. K = ½mv².'],
-        [($) => ($.q === 'F' ? $.K / ($.d * 100) : $.K / $.F), 'Units: the depth must be in metres when you divide, and the answer in centimetres.'],
+        [($) => ($.q === 'F' ? $.K / ($.d * 100) : $.K / $.F), 'Units: the depth must be in meters when you divide, and the answer in centimeters.'],
       ],
     },
   },
@@ -154,7 +154,7 @@ export default {
   'ch8.loop': {
     traps: {
       ans: [
-        [($) => ({ min: 2 * $.R, top: Math.sqrt(2 * G * $.h), N: ($.m * $.v2) / $.R }[$.q]), ($) => ({ min: 'At exactly 2R the car would reach the top at rest and fall. It needs v² ≥ gR there.', top: 'That is the speed at the bottom of the loop. At the top the car is 2R higher and slower.', N: 'At the top gravity also points down, toward the centre: N = mv²/R − mg.' }[$.q])],
+        [($) => ({ min: 2 * $.R, top: Math.sqrt(2 * G * $.h), N: ($.m * $.v2) / $.R }[$.q]), ($) => ({ min: 'At exactly 2R the car would reach the top at rest and fall. It needs v² ≥ gR there.', top: 'That is the speed at the bottom of the loop. At the top the car is 2R higher and slower.', N: 'At the top gravity also points down, toward the center: N = mv²/R − mg.' }[$.q])],
         [($) => ({ min: 3 * $.R, top: Math.sqrt(G * $.R), N: ($.m * $.v2) / $.R + $.m * G }[$.q]), ($) => ({ min: 'The ½ went missing: ½mv² with v² = gR is ½mgR, so h = 2R + R/2.', top: 'That is the least speed that keeps it on. This car starts higher than that needs.', N: 'At the top N and mg point the same way, down: N + mg = mv²/R.' }[$.q])],
       ],
     },

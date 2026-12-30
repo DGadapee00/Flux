@@ -14,8 +14,8 @@ export default {
     },
     {
       id: 's2', n: 2, title: 'The wave function', lab: 'traveling-wave', ch: ['16'],
-      topics: ['wave-math', 'interference'],
-      problems: ['ch16.function', 'ch16.particle', 'ch16.superpose'],
+      topics: ['wave-math'],
+      problems: ['ch16.function', 'ch16.particle'],
       home: true,
     },
     {
@@ -31,11 +31,17 @@ export default {
       home: true,
     },
     {
-      id: 's5', n: 5, title: 'Standing waves', lab: 'standing-wave', ch: ['16'],
-      topics: ['standing'],
-      problems: ['ch16.modes', 'ch16.concept-end'],
+      id: 's5', n: 5, title: 'Adding waves', lab: 'superposition', ch: ['16'],
+      topics: ['interference'],
+      problems: ['ch16.sum', 'ch16.phase', 'ch16.superpose', 'ch16.concept-add'],
       home: true,
     },
-    { id: 's6', n: 6, title: 'Formula sheet', lab: null, ch: [] },
+    {
+      id: 's6', n: 6, title: 'Standing waves', lab: 'standing-wave', ch: ['16'],
+      topics: ['standing'],
+      problems: ['ch16.modes', 'ch16.tension', 'ch16.concept-end'],
+      home: true,
+    },
+    { id: 's7', n: 7, title: 'Formula sheet', lab: null, ch: [] },
   ],
 };

@@ -13,15 +13,19 @@
  * power summed over the sphere, and, for the plane wave, the period average
  * of pressure times particle velocity.
  */
-import * as THREE from 'three';
 import {
   I0, decibels, intensityFromPressure, intensityFromPressureSamples, radiatedPower,
   sphereIntensity,
 } from '@flux/subjects/mechanics/waves.js';
-import { M, QUANTITY_COLORS, createGraph, fatLine, label, updateFatLine } from '../scene/kit.js';
-import {
-  bindLogSlider, bindSlider, defineLab, fmt, logSliderRow, putLogSlider, putSlider, sliderRow,
-} from './define.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { WHITE, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip, iron } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createDots, createFace, createPerson } from '../scene/bodies.js';
+import { defineScene, loopClock, onPhone } from '../scene/lab.js';
+import { fmt } from './define.js';
+
+const { PI, abs, cos, log10, max, min, round, sin } = Math;
 
 const RHO = 1.29;
 const V_AIR = 331;
@@ -29,16 +33,6 @@ const DP = 0.656;
 const BOOK_I = intensityFromPressure(DP, RHO, V_AIR);
 const AT = 2;
 const BOOK_P = BOOK_I * 4 * Math.PI * AT * AT;
-const ARC = 28;
-
-function arc(cx, cy, r, a0, a1, n) {
-  const out = [];
-  for (let i = 0; i <= n; i += 1) {
-    const a = a0 + ((a1 - a0) * i) / n;
-    out.push(cx + r * Math.cos(a), cy + r * Math.sin(a), 0);
-  }
-  return out;
-}
 
 function fields(state) {
   const pressure = state.kind === 'pressure';
@@ -57,23 +51,65 @@ function fields(state) {
   };
 }
 
-const spread = { kind: 'sphere', power: BOOK_P, radius: AT, sources: 1, dp: DP, rho: RHO, speed: V_AIR };
-const SCENARIOS = [
-  { ...spread, id: 'pressure', name: 'A 0.656 Pa plane wave, 0 °C air', kind: 'pressure' },
-  { ...spread, id: 'spread', name: 'That intensity at 2.00 m, spreading' },
-  { ...spread, id: 'pair', name: 'Two such speakers, incoherent', sources: 2 },
+const spread = { kind: 'sphere', power: BOOK_P, radius: AT, sources: 1, dp: DP, rho: RHO, speed: V_AIR, cycles: 0 };
+const scenarios = [
+  { ...spread, id: 'pressure', short: 'A steady wave', name: 'A 0.656 Pa plane wave, 0 °C air', kind: 'pressure' },
+  { ...spread, id: 'spread', short: 'One speaker', name: 'That intensity at 2.00 m, spreading' },
+  { ...spread, id: 'pair', short: 'Two speakers', name: 'Two such speakers, incoherent', sources: 2 },
 ];
 
-export default defineLab({
-  id: 'intensity',
-  exam: 'u13',
-  title: 'Intensity',
+const clock = loopClock({ key: 'cycles', end: () => 2, watch: 8 });
+
+/** The speaker, the picture's scale, and the box the sound is drawn in. */
+const HORN = [-3.45, 2.0];
+const K = 0.82;
+const BOX = [-3.8, 3.75, 0.35, 3.75];
+const SPREAD = 0.62;
+const RAYS = Array.from({ length: 27 }, (_, i) => -SPREAD + (2 * SPREAD * i) / 26);
+const inside = ([x, y]) => x >= BOX[0] && x <= BOX[1] && y >= BOX[2] && y <= BOX[3];
+const TUBE = { x: [-3.7, 3.6], y: [1.0, 3.0] };
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const cone = () => { const g = new THREE.Group(); const body = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.5, 0.4), iron()); const mouth = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.09, 0.14, 32).rotateZ(-PI / 2), iron()); mouth.position.x = 0.22; g.add(body, mouth); return stage.add(g); };
+  const line = (color, o = {}) => createLines(stage, { color, width: 3.4, opacity: 1, answer: true, most: 200, ...o });
+  const you = createPerson(stage, {});
+  const patch = (color, opacity) => createFace(stage, { color, opacity });
+  return {
+    stage, horns: [cone(), cone()], you, hold: grip(you.o, 0.6),
+    dots: createDots(stage, { most: 1400, r: 0.024, opacity: 0.6, answer: false }), fronts: createLines(stage, { width: 1.6, opacity: 0.3, most: 400 }), wedge: createLines(stage, { color: M.yellow, width: 1.6, opacity: 0.7, most: 8, answer: true }), squares: [patch(M.yellow, 0.75), patch(M.yellow, 0.35)], tube: createLines(stage, { width: 2.4, opacity: 0.7, most: 6 }),
+    win: createWindow(stage, { x: { name: 'distance', unit: 'm', at: [-2.9, 3.4], n: 8 }, y: { name: 'level', unit: 'dB', at: [-3.35, -0.95], n: 5, secret: true } }),
+    curve: line(M.yellow), one: line(M.white, { width: 1.8, opacity: 0.5 }), dot: stage.bead(0.11, M.yellow), next: stage.bead(0.08, M.white), steps: createLines(stage, { width: 1.6, opacity: 0.7, most: 8, answer: true }),
+    tags: {
+      r: stage.tag('', { cls: 'part', rank: 8, answer: true }), I: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }), same: stage.tag('one square here', { cls: 'part', color: CSS.yellow, rank: 6, answer: true }), four: stage.tag('covers four here', { cls: 'part', color: CSS.yellow, rank: 6, answer: true }), step: stage.tag('', { cls: 'part', color: WHITE, rank: 7, answer: true }), alone: stage.tag('one speaker', { cls: 'part', rank: 5, answer: true }),
+      way: stage.tag('the air, squeezed and thinned', { cls: 'part', rank: 5 }), hint: stage.tag('Drag the listener', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'intensity', exam: 'u13', title: 'Intensity', scenarios,
   hint: 'A point source spreads its power over a sphere. Twice the distance is a quarter of the intensity, about 6 dB down. A second identical source adds about 3 dB, not a second copy of the level.',
-  orbit: false,
-  keys: { ' ': 'sweep', r: 'reset', R: 'reset' },
-  fit: { w: 12.2, h: 9.4 },
-  camera: { pos: new THREE.Vector3(0.1, 0.15, 18), target: new THREE.Vector3(0.1, 0.15, 0) },
-  scenarios: SCENARIOS,
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => (h.plane ? [] : [{ grip: h.hold, axis: 'x', key: 'radius' }]),
+      down: (s, h) => { h.offered = false; h.held = true; },
+      move(s, h, x) { s.radius = min(8, max(0.5, round(((x - HORN[0]) / K) * 20) / 20)); },
+      up(s, h) { h.held = false; },
+    },
+  },
+  choices: [['sources', 'Speakers', [[1, 'One'], [2, 'Two, side by side']]]],
+  get: (s, key) => (key === 'power' ? log10(s.power) : s[key]),
+  sliders: [
+    ['radius', 'Distance (m)', [0.5, 8, 0.05]],
+    ['power', 'Power (mW)', [-6, -1.3, 0.01], CSS.yellow, [10, 1e-3]],
+    ['dp', 'Pressure amplitude (Pa)', [0.02, 2, 0.001], CSS.blue],
+  ],
+  hidden: (s, key) => (s.kind === 'pressure' ? ['radius', 'power', 'sources'] : ['dp']).includes(key),
+  set(s, key, x) { s[key] = key === 'power' ? 10 ** x : key === 'sources' ? Number(x) : x; },
+  ...clock,
   predictions: [
     {
       id: 'level-distance',
@@ -98,73 +134,12 @@ export default defineLab({
       why: 'Incoherent sources add intensities, not decibels. Twice the intensity is 10 log10(2) = 3.01 dB, so 60 dB and 60 dB make 63 dB.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('spread', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[1];
-    Object.assign(state, sc, { scenarioId: sc.id, anim: { playing: true }, cycles: 0 });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block"><button type="button" class="btn" id="in-play">Play</button>${logSliderRow('in-P', 'Power (W)', BOOK_P, 1e-6, 0.05)}${sliderRow('in-r', 'Distance (m)', AT, 0.5, 8, 0.1)}${sliderRow('in-n', 'Speakers', 1, 1, 2, 1)}${sliderRow('in-dp', 'Pressure amplitude (Pa)', DP, 0.02, 2, 0.001)}</div>`;
-  },
-  bind(api) {
-    document.getElementById('in-play').addEventListener('click', () => api.toggleSweep());
-    bindLogSlider(api, 'in-P', (s, v) => { s.power = v; s.kind = 'sphere'; });
-    bindSlider(api, 'in-r', (s, v) => { s.radius = v; s.kind = 'sphere'; });
-    bindSlider(api, 'in-n', (s, v) => { s.sources = v; s.kind = 'sphere'; });
-    bindSlider(api, 'in-dp', (s, v) => { s.dp = v; s.kind = 'pressure'; });
-  },
-  syncControls(state) {
-    const play = document.getElementById('in-play');
-    if (play) play.textContent = state.anim?.playing ? 'Pause' : 'Play';
-    putLogSlider('in-P', state.power);
-    putSlider('in-r', state.radius, 2);
-    putSlider('in-n', state.sources, 0);
-    putSlider('in-dp', state.dp, 3);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const box = fatLine([-4.55, -0.7, 0, -3.15, -0.7, 0, -3.15, 0.85, 0, -4.55, 0.85, 0, -4.55, -0.7, 0], { color: M.grey, width: 2.8 });
-    const cone = fatLine([-3.15, -0.28, 0.02, -2.55, -0.62, 0.02, -2.55, 0.72, 0.02, -3.15, 0.38, 0.02], { color: M.gold, width: 2.6 });
-    const cap = fatLine(arc(-2.55, 0.05, 0.67, -Math.PI / 2, Math.PI / 2, 18), { color: M.gold, width: 2 });
-    const person = fatLine([
-      0, -0.55, 0, 0, 0.35, 0, -0.28, 0.05, 0, 0, 0.35, 0, 0.22, 0.55, 0, 0, 0.35, 0,
-      0, 0.72, 0,
-    ], { color: M.blue, width: 2.4 });
-    const head = fatLine(arc(0, 0.95, 0.22, 0, 2 * Math.PI, 18), { color: M.blue, width: 2.2 });
-    const who = label('listener', 0, 1.4, 0, 'graph-axis');
-    const waves = Array.from({ length: 4 }, () => fatLine(new Array((ARC + 1) * 3).fill(0), { color: M.blue, width: 1.6 }));
-    const graph = createGraph(group, {
-      x: -4.7, y: -4.05, w: 8.6, h: 1.9, color: QUANTITY_COLORS.x, samples: 121,
-      name: 'level (dB)', xName: '',
-    });
-    const xCap = label('distance (m)', -0.4, -4.85, 0, 'graph-axis');
-    group.add(box, cone, cap, person, head, who, xCap, ...waves);
-    group.visible = false;
-    return { group, person, head, who, waves, graph, xCap };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.power = Math.max(state.power, 1e-8);
     state.radius = Math.max(state.radius, 0.2);
     state.sources = Math.max(1, Math.round(state.sources));
     state.dp = Math.max(state.dp, 1e-4);
     Object.assign(computed, fields(state));
-  },
-  tick(dt, state) {
-    if (!state.anim?.playing) return false;
-    state.cycles = (state.cycles + dt) % 2;
-    return true;
   },
   second(state) {
     const row = fields(state);
@@ -177,49 +152,95 @@ export default defineLab({
     }
     return { I: row.I, beta: row.beta };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.waves) return;
-    ctx.grid.visible = false;
-    const speaker = -2.55;
-    const xListener = speaker + 1.15 + 0.55 * state.radius;
-    const pose = [xListener, -0.55, 0, xListener, 0.35, 0, xListener - 0.28, 0.05, 0, xListener, 0.35, 0, xListener + 0.22, 0.55, 0, xListener, 0.35, 0, xListener, 0.72, 0];
-    updateFatLine(h.person, pose);
-    const head = arc(xListener, 0.95, 0.22, 0, 2 * Math.PI, 18);
-    updateFatLine(h.head, head);
-    h.who.position.set(xListener, 1.4, 0);
-    h.waves.forEach((wave, k) => {
-      const phase = (k + state.cycles) / 4;
-      const reach = 0.25 + phase * (xListener - speaker);
-      updateFatLine(wave, arc(speaker, 0.05, reach, -0.9, 0.9, ARC));
-    });
-    if (computed.pressure) {
-      h.xCap.element.textContent = 'time (s)';
-      h.graph.set({
-        t0: 0,
-        t1: 1,
-        lo: -0.9,
-        hi: 0.9,
-        name: 'pressure (Pa)',
-        f: (t) => state.dp * Math.sin(2 * Math.PI * t),
-      });
-      h.graph.mark(state.cycles % 1, state.dp * Math.sin(2 * Math.PI * state.cycles));
-    } else {
-      h.xCap.element.textContent = 'distance (m)';
-      const r0 = 0.5;
-      const r1 = 8;
-      const low = decibels(sphereIntensity(state.power, r1) * state.sources);
-      const high = decibels(sphereIntensity(state.power, r0) * state.sources);
-      h.graph.set({
-        t0: r0,
-        t1: r1,
-        lo: low - 2,
-        hi: high + 2,
-        name: 'level (dB)',
-        f: (r) => decibels(sphereIntensity(state.power, r) * state.sources),
-      });
-      h.graph.mark(state.radius, computed.beta);
+    const { stage, tags, win } = h;
+    const plane = (h.plane = c.pressure);
+    const phase = s.cycles;
+    h.horns.forEach((o, i) => { o.visible = !plane && i < s.sources; o.position.set(HORN[0] - 0.22, HORN[1] + (s.sources > 1 ? (i ? -0.3 : 0.3) : 0), 0); });
+    h.you.o.visible = h.hold.visible = !plane;
+    for (const o of [tags.r, tags.same, tags.four, tags.step]) stage.show(o, !plane);
+    stage.show(tags.way, plane); stage.show(tags.alone, !plane && s.sources > 1);
+    h.squares.forEach((f) => { f.o.visible = !plane; });
+    h.next.visible = !plane;
+    if (plane) {
+      // Slices of air swing back and forth along the tube. Where they crowd, the pressure is high.
+      const [x0, x1] = TUBE.x;
+      const [y0, y1] = TUBE.y;
+      const k = (2 * PI) / 2.4;
+      const w = 2 * PI * phase;
+      const push = 0.24 * min(1, (s.dp / 0.656) ** 0.5);
+      const list = [];
+      for (let i = 0; i <= 74; i += 1) { const X = x0 + 0.1 + ((x1 - x0 - 0.2) * i) / 74; const x = X + push * sin(k * X - w); if (x > x0 && x < x1) for (let j = 0; j < 14; j += 1) list.push([x, y0 + 0.1 + ((y1 - y0 - 0.2) * j) / 13, 0]); }
+      h.dots.draw(list);
+      h.tube.draw([[x0, y0], [x1, y0]], [[x0, y1], [x1, y1]]);
+      h.fronts.draw(); h.wedge.draw(); h.one.draw(); h.steps.draw();
+      tags.way.position.set(0, y1 + 0.25, 0);
+      win.label({ x: { name: 'time, in periods', unit: '', step: 0.5 }, y: { name: onPhone() ? 'pressure' : 'pressure above or below the air', unit: 'Pa' } });
+      const most = 1.2 * s.dp;
+      win.fit({ x: [0, 2], y: [-most, most] });
+      win.face(ctx);
+      const p = (t) => -s.dp * cos(k * x0 - 2 * PI * t);
+      h.curve.draw(Array.from({ length: 121 }, (_, i) => [win.X(i / 60), win.Y(p(i / 60)), 0.05]));
+      h.dot.position.set(win.X(phase), win.Y(p(phase)), 0.1);
+      stage.say(tags.I, `I = ${fmt(c.I, 3)} W/m², ${fmt(c.beta, 3)} dB`);
+      tags.I.position.set(0.3, 0.3, 0);
+      stage.show(tags.hint, false);
+      return [];
     }
+
+    h.tube.draw();
+    const r = s.radius;
+    // Each ray carries the same power. The dots keep their number as they spread, so they thin out.
+    const list = [];
+    const step = 0.3;
+    for (let q = 0; q < s.sources; q += 1) RAYS.forEach((a, i) => {
+      for (let d = ((phase * 1.1 + (i % 2) * 0.5 + q * 0.25) % 1) * step + 0.35; d < 7.6; d += step) { const p = [HORN[0] + d * cos(a + q * 0.02), HORN[1] + d * sin(a + q * 0.02), 0]; if (inside(p)) list.push(p); }
+    });
+    h.dots.draw(list);
+    const chains = [];
+    for (let d = (phase % 1) * 1.1 + 0.35; d < 7.6; d += 1.1) { const seen = arc(...HORN, d, -SPREAD, SPREAD, 36).filter(inside); if (seen.length > 1) chains.push(seen); }
+    h.fronts.draw(...chains);
+    const at = (d) => HORN[0] + K * d;
+    const x = at(r);
+    h.you.place(x, HORN[1] - 1.62, 0, 1.3);
+    h.hold.visible = !ctx.blind;
+    stage.say(tags.r, `${fmt(r, 3)} m`);
+    tags.r.position.set(x, 0.18, 0);
+    // One small square at the listener. Its share of the sound covers four of them at twice the distance.
+    const side = 0.17;
+    const square = (f, X, e) => f.draw([[X - 0.05, HORN[1] - e, 0.4], [X + 0.05, HORN[1] - e * 1.12, 0.4], [X + 0.05, HORN[1] + e * 1.12, 0.4], [X - 0.05, HORN[1] + e, 0.4]]);
+    const far = at(2 * r);
+    const seen = far < 3.6;
+    square(h.squares[0], x, side); square(h.squares[1], far, 2 * side);
+    h.squares[1].o.visible = seen;
+    h.wedge.draw(...[-1, 1].map((e) => [[HORN[0], HORN[1], 0.3], [seen ? far : x, HORN[1] + e * side * (seen ? 2 : 1), 0.3]]));
+    stage.show(tags.same, seen); stage.show(tags.four, seen);
+    tags.same.position.set(x, HORN[1] + 0.52, 0); tags.four.position.set(far, HORN[1] + 0.68, 0);
+
+    win.label({ x: { name: 'distance', unit: 'm', step: 1 }, y: { name: 'level', unit: 'dB' } });
+    const level = (d) => decibels(sphereIntensity(s.power, d) * s.sources);
+    const top = level(0.5);
+    win.fit({ x: [0, 8.2], y: [10 * Math.floor((level(8) - 3) / 10), top + 2] });
+    win.face(ctx);
+    const curve = (off) => Array.from({ length: 101 }, (_, i) => { const d = 0.5 + (7.7 * i) / 100; return [win.X(d), win.Y(level(d) - off), 0.05]; });
+    h.curve.draw(curve(0));
+    h.one.draw(s.sources > 1 ? curve(decibels(2 * I0)) : []);
+    tags.alone.position.set(win.X(7), win.Y(level(7) - 3) - 0.24, 0);
+    h.dot.position.set(win.X(r), win.Y(c.beta), 0.1);
+    const twice = 2 * r <= 8.2;
+    h.next.visible = twice;
+    if (twice) h.next.position.set(win.X(2 * r), win.Y(level(2 * r)), 0.1);
+    h.steps.draw(...(twice ? [[[win.X(r), win.Y(c.beta), 0.04], [win.X(2 * r), win.Y(c.beta), 0.04], [win.X(2 * r), win.Y(level(2 * r)), 0.04]]] : []));
+    stage.show(tags.step, twice);
+    stage.say(tags.step, 'twice as far: 6 dB less');
+    tags.step.position.set(win.X(2 * r) + (2 * r > 5.5 ? -0.2 : 1.1), win.Y(c.beta) + (2 * r > 5.5 ? 0.25 : -0.1), 0);
+    stage.say(tags.I, `${fmt(c.beta, 3)} dB`);
+    tags.I.position.set(win.X(r) + 0.55, win.Y(c.beta) + 0.28, 0);
+    tags.hint.position.set(0.3, 4.0, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -254,8 +275,8 @@ export default defineLab({
       return {
         title: 'A pressure amplitude',
         body: [
-          String.raw`The intensity is $I = (\Delta p)^{2}/(2\rho v) = ${fmt(computed.I)}\ \mathrm{W/m^{2}}$, so the level is ${fmt(computed.beta)} dB. Section 17.3 prints $5.04\times 10^{-4}\ \mathrm{W/m^{2}}$ and 87 dB. The air is at $0^{\circ}\mathrm{C}$: $\rho = 1.29\ \mathrm{kg/m^{3}}$ and $v = 331\ \mathrm{m/s}$.`,
-          'This is a plane wave. Distance is not in the formula. The picture still draws a speaker so the wave has a home. The plot is the pressure, not a level.',
+          String.raw`The intensity is $I = (\Delta p)^{2}/(2\rho v) = ${fmt(computed.I)}\ \mathrm{W/m^{2}}$, so the level is ${fmt(computed.beta)} dB. The air is at $0^{\circ}\mathrm{C}$: $\rho = 1.29\ \mathrm{kg/m^{3}}$ and $v = 331\ \mathrm{m/s}$.`,
+          'This is a plane wave. Distance is not in the formula. The graph is the pressure at the left end of the tube, not a level.',
         ],
       };
     }
@@ -264,7 +285,7 @@ export default defineLab({
       title: state.sources > 1 ? 'Two speakers' : 'Spreading',
       body: [
         String.raw`At ${fmt(state.radius)} m the intensity is ${fmt(computed.I)} W/m², which is ${fmt(computed.beta)} dB above $10^{-12}\ \mathrm{W/m^{2}}$. Twice as far, the level would be ${fmt(twice)} dB. That drop is $10\log_{10} 4 = 6.02$ dB. A second identical source would add 3.01 dB, not another ${fmt(computed.beta)} dB.`,
-        'The wave is a sphere, and none of the power is absorbed on the way. A real room reflects. The picture draws a few crests so the spreading is visible. The plot is the true level.',
+        'The wave is a sphere, and none of the power is absorbed on the way. A real room reflects. The dots thin out because the same number of them fills a larger sphere.',
       ],
     };
   },

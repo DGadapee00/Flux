@@ -23,10 +23,10 @@ const EARTH_R = 6.37e6;
 
 const base = { M: EARTH_M, R: EARTH_R, alt: 4e5, m: 4.2e5 };
 const SCENARIOS = [
-  { ...base, id: 'iss', name: '400 km, the book’s ISS altitude' },
+  { ...base, id: 'iss', name: '400 km up, where the ISS flies' },
   { ...base, id: 'surface', name: 'A circular orbit at the surface', alt: 0 },
   { ...base, id: 'higher', name: '2 000 km up', alt: 2e6 },
-  { ...base, id: 'gps', name: 'About 20 000 km, the book’s round GPS altitude', alt: 2.0e7 },
+  { ...base, id: 'gps', name: 'About 20 000 km, where GPS flies', alt: 2.0e7 },
 ];
 
 function radius(state) {
@@ -112,7 +112,7 @@ export default defineLab({
     delete state.name;
   },
   controls() {
-    return `<div class="lab-block">${sliderRow('iss-alt', 'Altitude (km)', 400, 0, 20000, 10)}${logSliderRow('iss-m', 'Station mass (kg)', base.m, 100, 1e7)}${logSliderRow('iss-M', 'Planet mass (kg)', EARTH_M, 1e22, 1e26)}${logSliderRow('iss-R', 'Planet radius (m)', EARTH_R, 1e6, 1e8)}</div>`;
+    return `<div class="lab-block">${sliderRow('iss-alt', 'Altitude (km)', 400, 0, 20000, 10)}${logSliderRow('iss-m', 'Station mass (metric tons)', base.m, 100, 1e7, 1e3)}${logSliderRow('iss-M', 'Planet mass (10²⁴ kg)', EARTH_M, 1e22, 1e26, 1e24)}${logSliderRow('iss-R', 'Planet radius (km)', EARTH_R, 1e6, 1e8, 1e3)}</div>`;
   },
   bind(api) {
     bindSlider(api, 'iss-alt', (s, v) => { s.alt = v * 1000; });
@@ -201,7 +201,7 @@ export default defineLab({
       body: [
         String.raw`At this altitude g is $${fmt(computed.g)}$ m/s², the speed is $${fmt(computed.v)}$ m/s, and the period is $${fmt(minutes, 4)}$ minutes. The station is falling the whole time. The ground curves away under it.`,
         'Doubling the mass leaves the speed and the period where they are. The drawing is to scale, so a 400 km shell sits close to the surface.',
-        '<b>What the course model leaves out.</b> The book’s example gives the 400 km altitude, Earth’s mass, and Earth’s radius. It does not give the station’s mass, and the speed does not need it. The 4.20×10⁵ kg is a round figure. A real station also drags on the upper atmosphere, so it reboosts. The orbit is not a perfect circle, and Earth is not a perfect sphere.',
+        '<b>What the model leaves out.</b> The speed does not need the station’s mass, about 4.20×10⁵ kg. A real station also drags on the upper atmosphere, so it reboosts. The orbit is not a perfect circle, and Earth is not a perfect sphere.',
       ],
     };
   },

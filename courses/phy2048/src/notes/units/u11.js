@@ -10,7 +10,7 @@ export default {
       id: 's1', n: 1, title: 'Simple harmonic motion', lab: 'spring-mass', ch: ['15'],
       topics: ['shm'],
       problems: [
-        'ch15.ultrasound', 'ch15.block', 'ch15.motion', 'ch15.vertical',
+        'ch15.ultrasound', 'ch15.block', 'ch15.motion', 'ch15.vertical', 'ch15.addmass',
         'ch15.concept-period', 'ch15.concept-phase',
       ],
       home: true,
@@ -18,19 +18,19 @@ export default {
     {
       id: 's2', n: 2, title: 'Energy in the oscillation', lab: 'spring-mass', ch: ['15'],
       topics: ['shm-energy'],
-      problems: ['ch15.energy'],
+      problems: ['ch15.energy', 'ch15.clock'],
       home: true,
     },
     {
       id: 's3', n: 3, title: 'Pendulums', lab: 'pendulum', ch: ['15'],
       topics: ['pendulum'],
-      problems: ['ch15.pendulum-g', 'ch15.concept-pendulum'],
+      problems: ['ch15.pendulum-g', 'ch15.length', 'ch15.concept-pendulum'],
       home: true,
     },
     {
       id: 's4', n: 4, title: 'Damped and driven motion', lab: 'resonance', ch: ['15'],
       topics: ['damping', 'resonance'],
-      problems: ['ch15.damped', 'ch15.driven', 'ch15.concept-resonance'],
+      problems: ['ch15.damped', 'ch15.fade', 'ch15.driven', 'ch15.concept-resonance'],
       home: true,
     },
     {

@@ -8,21 +8,24 @@
  * energy. The check finds the acceleration from Newton's second law and the final speed from
  * v² = v0² + 2ad, with no work in it.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import { kineticEnergy, work } from '@flux/subjects/mechanics/energy.js';
-import { Arrow, M, fatLine, label, placeArrow, updateFatLine, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { arc, createBlock, createLines, scaleFor, sizeOf } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { WHITE, createAim, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createPerson, v3 } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, watchSpeed } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const DEG = Math.PI / 180;
-const FORCE = QUANTITY_COLORS.a;
-/** The bar chart's zero line, under the ramp. */
-const BASE = -3.0;
+const { PI, abs, atan2, cos, hypot, max, min, round, sin, sqrt } = Math;
+const DEG = PI / 180;
 
-const SCENARIOS = [
-  { id: 'push', name: 'Pushing a 50 kg crate 3 m up a 10° ramp', mode: 'push', m: 50, theta: 10, F: 300, phi: 0, mu: 0.3, d: 3, v0: 0 },
-  { id: 'shove', name: 'A 2 kg box shoved up a 20° ramp at 4 m/s', mode: 'shove', m: 2, theta: 20, F: 0, phi: 0, mu: 0.2, d: 1, v0: 4 },
-  { id: 'slide', name: 'A 2 kg box sliding 2 m down a 30° ramp', mode: 'slide', m: 2, theta: 30, F: 0, phi: 0, mu: 0.2, d: 2, v0: 0 },
+const scenarios = [
+  { id: 'push', short: 'Push', name: 'Pushing a 50 kg crate 3 m up a 10° ramp', mode: 'push', m: 50, theta: 10, F: 300, phi: 0, mu: 0.3, d: 3, v0: 0 },
+  { id: 'shove', short: 'Shove', name: 'A 2 kg box shoved up a 20° ramp at 4 m/s', mode: 'shove', m: 2, theta: 20, F: 0, phi: 0, mu: 0.2, d: 1, v0: 4 },
+  { id: 'slide', short: 'Slide', name: 'A 2 kg box sliding 2 m down a 30° ramp', mode: 'slide', m: 2, theta: 30, F: 0, phi: 0, mu: 0.2, d: 2, v0: 0 },
 ];
 
 /** The works over the trip, the distance, and the final kinetic energy. */
@@ -44,15 +47,83 @@ function trip(s) {
   return { N, D, K0, WF, Wg, WN: Math.abs(WN) < 1e-9 ? 0 : WN, Wf, Wnet, Kf, vf: Math.sqrt((2 * Kf) / s.m), stalls: K0 + Wnet < -1e-9 };
 }
 
-export default defineLab({
-  id: 'work-energy',
-  exam: 'u4',
-  title: 'Work and energy',
-  hint: 'Each force does work along the motion. Their sum is the change in kinetic energy.',
-  orbit: false,
-  fit: { w: 8.6, h: 12.6 },
-  camera: { pos: new THREE.Vector3(0, 0.1, 24), target: new THREE.Vector3(0, 0.1, 0) },
-  scenarios: SCENARIOS,
+/** The foot of the ramp, and the bars' zero line. */
+const FOOT = [-3.55, 0.95];
+const BASE = -3.35;
+const TALL = 2.75;
+
+/** The trip in time: how far along at t, how long it lasts, and where it gives out if the push is too weak. */
+function motion(s) {
+  const r = trip(s);
+  const a = r.D > 0 ? r.Wnet / (s.m * r.D) : 0;
+  if (s.v0 < 1e-9 && a <= 1e-9) return { T: 2.5, far: 0, a: 0, at: () => 0, D: r.D };
+  const far = r.stalls ? (s.v0 * s.v0) / (-2 * a) : r.D;
+  const end = sqrt(max(0, s.v0 * s.v0 + 2 * a * far));
+  const T = (2 * far) / (s.v0 + end);
+  return { T, far, a, D: r.D, at: (t) => min(far, s.v0 * t + 0.5 * a * t * t) };
+}
+const time = clock({ end: (s) => motion(s).T });
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const f = (color, css, rank) => stage.force(color, css, rank);
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })));
+  const hill = new THREE.Shape([[0, 0], [1, 0], [1, 1]].map(([x, y]) => new THREE.Vector2(x, y)));
+  return {
+    stage, knob, tilt: grip(knob, 0.5),
+    ground: stage.add(new THREE.Mesh(new THREE.ShapeGeometry(hill), new THREE.MeshBasicMaterial({ color: M.blueE, transparent: true, opacity: 0.16, side: THREE.DoubleSide }))),
+    slope: createLines(stage, { width: 4, opacity: 0.85 }), base: createLines(stage, { width: 1.8, opacity: 0.5 }),
+    marks: createLines(stage, { width: 2, opacity: 0.8, most: 8 }),
+    crate: createBlock(stage, { w: 0.86, h: 0.7 }), person: createPerson(stage, { pose: 'push' }),
+    push: createAim(stage, { color: M.gold, css: CSS.gold, rank: 9 }), start: createAim(stage, { color: M.white, css: WHITE, rank: 8 }),
+    W: f(M.blue, CSS.blue, 8), N: f(M.green, CSS.green, 7), f: f(M.red, CSS.red, 7),
+    bars: createBars(stage, [['K at the start', M.white, WHITE], ['push', M.gold, CSS.gold], ['gravity', M.blue, CSS.blue], ['normal', M.green, CSS.green], ['friction', M.red, CSS.red], ['K now', M.white, WHITE]]),
+    tags: {
+      angle: stage.tag('', { rank: 6, given: true }), d: stage.tag('', { cls: 'part', rank: 6, given: true }),
+      title: stage.tag('work done so far (J)', { cls: 'part', rank: 5 }),
+      stall: stage.tag('', { cls: 'live', rank: 9, answer: true }),
+      hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'work-energy', exam: 'u4', title: 'Work and energy', scenarios,
+  hint: 'Each force does work along the motion. The bars step from the energy at the start to the energy at the end.',
+  scene: {
+    views: { side: { label: 'Side', flat: true, dir: [0, 0, 1], at: [-0.05, 0.1, 0], w: 4.1, h: 4.3 } },
+    hand: {
+      parts: (h) => [{ grip: h.push.grip, axis: 'xy', key: 'F' }, { grip: h.start.grip, axis: 'xy', key: 'v0' }, { grip: h.tilt, axis: 'xy', key: 'theta' }],
+      down(s, h) { take(s, h); s.t = 0; },
+      move(s, h, at, { key }) {
+        const th = s.theta * DEG;
+        if (key === 'theta') s.theta = min(45, max(0, round(atan2(at.y - FOOT[1], at.x - FOOT[0]) / DEG)));
+        else if (key === 'v0') s.v0 = min(15, max(0.2, round(((at.x - h.from[0]) * cos(th) + (at.y - h.from[1]) * sin(th)) / h.speedK * 10) / 10));
+        else {
+          const [x, y] = [at.x - h.from[0], at.y - h.from[1]];
+          s.F = min(800, max(0, round((hypot(x, y) / h.K) / 5) * 5));
+          s.phi = min(60, max(0, round((atan2(y, x) - th) / DEG)));
+        }
+      },
+      up(s, h) { h.held = false; this.go(s); },
+      go(s) { s.t = 0; s.run.speed = watchSpeed(time.end(s), 3, 7); s.run.playing = true; },
+    },
+  },
+  sliders: [
+    ['m', 'Mass (kg)', [0.5, 100, 0.5], CSS.blue],
+    ['theta', 'Angle of the ramp (°)', [0, 45, 1]],
+    ['F', 'Push (N)', [0, 800, 5], CSS.gold],
+    ['phi', 'Angle of the push above the ramp (°)', [0, 60, 1], CSS.gold],
+    ['mu', 'Coefficient of kinetic friction', [0, 1, 0.01], CSS.red],
+    ['d', 'Distance (m)', [0.1, 10, 0.1]],
+    ['v0', 'Starting speed (m/s)', [0, 15, 0.1]],
+  ],
+  hidden: (s, key) => (s.mode === 'shove' ? ['F', 'phi', 'd'] : s.mode === 'slide' ? ['F', 'phi'] : []).includes(key),
+  set(s, key, x) { s[key] = x; s.t = min(s.t, time.end(s)); s.run.speed = watchSpeed(time.end(s), 3, 7); },
+  note: 'Each bar starts where the last one ended.',
+  ...time,
+  pace(s) { s.run.speed = watchSpeed(time.end(s), 3, 7); },
   predictions: [
     {
       id: 'we-speed',
@@ -64,7 +135,7 @@ export default defineLab({
         { id: 'D', label: 'how far it slides', get: (c) => c.D, mode: 'factor' },
       ],
       expect: { K0: 4, D: 4 },
-      why: String.raw`$K = \tfrac12mv^2$, so twice the speed is four times the energy. Gravity and friction take it away at a fixed rate per metre, so it takes four times the distance to remove it.`,
+      why: String.raw`$K = \tfrac12mv^2$, so twice the speed is four times the energy. Gravity and friction take it away at a fixed rate per meter, so it takes four times the distance to remove it.`,
     },
     {
       id: 'we-normal',
@@ -88,69 +159,6 @@ export default defineLab({
       why: String.raw`Gravity and friction both do twice the work on twice the mass, so the box gains twice the kinetic energy. But $\tfrac12mv^2$ with twice $m$ needs the same $v$: the speed does not change.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('push', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('we-m', 'Mass (kg)', 50, 0.5, 100, 0.5)}${sliderRow('we-theta', 'Angle of the ramp (°)', 10, 0, 45, 1)}${sliderRow('we-F', 'Push (N), when pushing', 300, 0, 800, 5)}${sliderRow('we-phi', 'Angle of the push above the ramp (°)', 0, 0, 60, 1)}${sliderRow('we-mu', 'Coefficient of kinetic friction', 0.3, 0, 1, 0.01)}${sliderRow('we-d', 'Distance (m), when pushing or sliding', 3, 0.1, 10, 0.1)}${sliderRow('we-v0', 'Starting speed (m/s)', 0, 0, 15, 0.1)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'we-m', (s, x) => { s.m = x; });
-    bindSlider(api, 'we-theta', (s, x) => { s.theta = x; });
-    bindSlider(api, 'we-F', (s, x) => { s.F = x; });
-    bindSlider(api, 'we-phi', (s, x) => { s.phi = x; });
-    bindSlider(api, 'we-mu', (s, x) => { s.mu = x; });
-    bindSlider(api, 'we-d', (s, x) => { s.d = x; });
-    bindSlider(api, 'we-v0', (s, x) => { s.v0 = x; });
-  },
-  syncControls(state) {
-    putSlider('we-m', state.m, 1);
-    putSlider('we-theta', state.theta, 0);
-    putSlider('we-F', state.F, 0);
-    putSlider('we-phi', state.phi, 0);
-    putSlider('we-mu', state.mu, 2);
-    putSlider('we-d', state.d, 1);
-    putSlider('we-v0', state.v0, 1);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const ramp = fatLine(new Array(4 * 3).fill(0), { color: M.grey, width: 2.5 });
-    const block = fatLine(new Array(5 * 3).fill(0), { color: M.blue, width: 3 });
-    const arrows = {};
-    for (const key of ['F', 'w', 'N', 'f']) arrows[key] = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE);
-    const motion = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, QUANTITY_COLORS.v, undefined, undefined, 0.016);
-    const names = {};
-    for (const [key, html] of [['F', '<i>F</i>'], ['w', '<i>mg</i>'], ['N', '<i>N</i>'], ['f', '<i>f</i>'], ['d', '<i>d</i>']]) names[key] = label(html, 0, 0, 0, 'graph-title');
-    const base = fatLine([-3.4, BASE, 0, 3.4, BASE, 0], { color: M.greyDark, width: 1.5 });
-    const bars = [];
-    const barNames = [];
-    const barValues = [];
-    for (const key of ['W_F', 'W_g', 'W_N', 'W_f', 'W_net', 'ΔK']) {
-      bars.push(fatLine([0, 0, 0, 0, 1, 0], { color: key === 'ΔK' ? M.yellow : (key === 'W_net' ? M.white : FORCE), width: 16 }));
-      barNames.push(label(key.replace('_', '<sub>') + (key.includes('_') ? '</sub>' : ''), 0, 0, 0, 'graph-axis'));
-      barValues.push(label('', 0, 0, 0, 'graph-tick x'));
-    }
-    // Above the tallest bar's value and below the ramp.
-    const title = label('work over the trip (J)', 1.9, 0.35, 0, 'graph-title');
-    group.add(ramp, block, motion, base, title, ...Object.values(arrows), ...Object.values(names), ...bars, ...barNames, ...barValues);
-    group.visible = false;
-    return { group, ramp, block, arrows, motion, names, bars, barNames, barValues };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     Object.assign(computed, trip(state));
     computed.dK = computed.Kf - computed.K0;
@@ -166,54 +174,90 @@ export default defineLab({
     const v2 = state.v0 * state.v0 + 2 * a * D;
     return { D, vf: Math.sqrt(Math.max(0, v2)), N };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const th = state.theta * DEG;
-    const L = 6.8;
-    const x0 = -3.4;
-    const y0 = 0.9;
-    const top = { x: x0 + L * Math.cos(th), y: y0 + L * Math.sin(th) };
-    updateFatLine(h.ramp, [x0, y0, 0, top.x, y0, 0, top.x, top.y, 0, x0, y0, 0]);
-    const u = { x: Math.cos(th), y: Math.sin(th) };
-    const n = { x: -Math.sin(th), y: Math.cos(th) };
-    const base = { x: x0 + 0.5 * L * u.x, y: y0 + 0.5 * L * u.y };
-    const s = 0.8;
-    const c = { x: base.x + n.x * s * 0.5, y: base.y + n.y * s * 0.5 };
-    const corner = (a, b) => [base.x + u.x * a * s + n.x * b * s, base.y + u.y * a * s + n.y * b * s, 0.02];
-    updateFatLine(h.block, [...corner(-0.5, 0), ...corner(0.5, 0), ...corner(0.5, 1), ...corner(-0.5, 1), ...corner(-0.5, 0)]);
-    const k = 1.8 / Math.max(state.m * G, state.mode === 'push' ? state.F : 0, 1e-9);
-    const push = state.mode === 'push' ? state.F : 0;
-    const pd = { x: Math.cos(th + state.phi * DEG), y: Math.sin(th + state.phi * DEG) };
-    placeArrow(h.arrows.F, c.x - pd.x * push * k, c.y - pd.y * push * k, c.x, c.y, 0.05);
-    placeArrow(h.arrows.w, c.x, c.y, c.x, c.y - state.m * G * k, 0.05);
-    placeArrow(h.arrows.N, c.x, c.y, c.x + n.x * computed.N * k, c.y + n.y * computed.N * k, 0.05);
-    const fdir = state.mode === 'slide' ? 1 : -1;
-    placeArrow(h.arrows.f, base.x, base.y, base.x + u.x * fdir * state.mu * computed.N * k, base.y + u.y * fdir * state.mu * computed.N * k, 0.05);
-    const mdir = state.mode === 'slide' ? -1 : 1;
-    placeArrow(h.motion, c.x + n.x * 1.3, c.y + n.y * 1.3, c.x + n.x * 1.3 + u.x * mdir * 1.2, c.y + n.y * 1.3 + u.y * mdir * 1.2, 0.05);
-    h.names.F.visible = h.arrows.F.visible;
-    h.names.F.position.set(c.x - pd.x * push * k * 0.6 + n.x * 0.35, c.y - pd.y * push * k * 0.6 + n.y * 0.35, 0);
-    h.names.w.position.set(c.x + 0.4, c.y - state.m * G * k * 0.8, 0);
-    h.names.N.position.set(c.x + n.x * (computed.N * k + 0.3), c.y + n.y * (computed.N * k + 0.3), 0);
-    h.names.f.visible = h.arrows.f.visible;
-    h.names.f.position.set(base.x + u.x * fdir * (state.mu * computed.N * k + 0.3) - n.x * 0.3, base.y + u.y * fdir * (state.mu * computed.N * k + 0.3) - n.y * 0.3, 0);
-    h.names.d.position.set(c.x + n.x * 1.7 + u.x * mdir * 0.6, c.y + n.y * 1.7 + u.y * mdir * 0.6, 0);
-    // The bar chart: one bar per force's work, then their sum, then ΔK, which matches it.
-    const vals = [computed.WF, computed.Wg, computed.WN, computed.Wf, computed.Wnet, computed.dK];
-    const big = Math.max(...vals.map(Math.abs), 1e-9);
-    const scale = 2.6 / big;
-    vals.forEach((val, i) => {
-      const x = -2.75 + i * 1.1;
-      const y1 = BASE + val * scale;
-      // A zero bar would draw as a blob; its value label says zero instead.
-      h.bars[i].visible = Math.abs(val * scale) > 0.02;
-      if (h.bars[i].visible) updateFatLine(h.bars[i], [x, BASE, 0.01, x, y1, 0.01]);
-      h.barNames[i].position.set(x, val >= 0 ? BASE - 0.45 : BASE + 0.4, 0);
-      h.barValues[i].element.textContent = String(fmt(val, 3)).replace('-', '−');
-      h.barValues[i].position.set(x, y1 + (val >= 0 ? 0.3 : -0.3), 0);
-    });
+    const { stage, tags } = h;
+    const th = s.theta * DEG;
+    const go = motion(s);
+    const t = ctx.blind ? 0 : min(go.T, max(0, s.t));
+    const long = min(7.1 / cos(th), 2.85 / max(sin(th), 0.01));
+    const d = [cos(th), sin(th)];
+    const n = [-sin(th), cos(th)];
+    const on = (q, up = 0) => [FOOT[0] + q * d[0] + up * n[0], FOOT[1] + q * d[1] + up * n[1]];
+    const top = on(long);
+    h.slope.draw([FOOT, top]);
+    h.base.draw([FOOT, [top[0], FOOT[1]]], s.theta > 3 ? arc(...FOOT, 1.3, 0, th) : []);
+    h.ground.position.set(...FOOT, -0.3);
+    h.ground.scale.set(top[0] - FOOT[0], top[1] - FOOT[1] || 0.001, 1);
+    h.knob.position.set(...top, 0.05);
+    h.knob.visible = h.tilt.visible = !ctx.blind;
+    stage.say(tags.angle, `θ = ${fmt(s.theta, 3)}°`);
+    tags.angle.position.set(FOOT[0] + 1.75 * cos(th / 2), FOOT[1] + 1.75 * sin(th / 2) - (s.theta < 14 ? 0.52 : 0), 0);
+    stage.show(tags.angle, s.theta > 0);
+
+    // The trip is drawn from one mark to the other, whatever its length in metres.
+    const lo = s.mode === 'push' ? 2.1 : 1.0;
+    const hi = long - 0.75;
+    const up = s.mode !== 'slide';
+    const along = (x) => (up ? lo + ((hi - lo) * x) / go.D : hi - ((hi - lo) * x) / go.D);
+    const x = go.at(t);
+    const q = along(x);
+    const size = s.mode === 'push' ? 1 : sizeOf(s.m, 2) * 0.85;
+    const mid = on(q, 0.36 * size + 0.03);
+    h.crate.place(...mid, th, size);
+    h.person.o.visible = s.mode === 'push';
+    if (s.mode === 'push') h.person.place(...on(q - 0.83, 0.03), th, 1.02);
+    h.marks.draw([on(lo, 0), on(lo, -0.2)], [on(hi, 0), on(hi, -0.2)], [on(lo, -0.1), on(hi, -0.1)]);
+    stage.say(tags.d, `d = ${fmt(go.D, 3)} m`);
+    tags.d.position.set(...on(0.5 * (lo + hi), -0.38), 0);
+
+    const F = s.mode === 'push' ? s.F : 0;
+    const K = h.held ? h.K : scaleFor([F, c.N, s.m * G], 1.3);
+    Object.assign(h, { K, from: mid });
+    const C = v3(...mid, 0.4);
+    const side = (angle, size_, text, g, off) => g.set(C, v3(cos(angle), sin(angle), 0), size_ * K, text, off);
+    side(-PI / 2, s.m * G, `mg ${fmt(s.m * G, 3)} N`, h.W, v3(0.75, -0.2, 0));
+    side(th + PI / 2, c.N, `N ${fmt(c.N, 3)} N`, h.N, v3(-0.72, 0.1, 0));
+    const drag = s.mu * c.N;
+    h.f.set(v3(...on(q + (up ? -0.35 : 0.35) * size, 0.05), 0.42), v3(up ? -d[0] : d[0], up ? -d[1] : d[1], 0), drag * K, `f ${fmt(drag, 3)} N`, v3(up ? -0.45 : 0.55, up ? -0.5 : -0.42, 0));
+    if (s.mode === 'push') {
+      const a = th + s.phi * DEG;
+      h.push.set(C, v3(F * K * cos(a), F * K * sin(a), 0), `${fmt(F, 3)} N${s.phi ? ` at ${fmt(s.phi, 2)}°` : ''}`, [0.2, 0.36, 0]);
+      h.push.hold(!ctx.blind);
+    } else h.push.hide();
+    if (s.mode === 'shove') {
+      const from = on(lo, 0.36 * size + 0.03);
+      h.speedK = h.held ? h.speedK : 1.7 / max(4, s.v0);
+      h.from = from;
+      h.start.set(v3(...on(lo, 0.95), 0.3), v3(s.v0 * h.speedK * d[0], s.v0 * h.speedK * d[1], 0), `${fmt(s.v0, 3)} m/s`, [0.1, 0.32, 0]);
+      h.start.hold(!ctx.blind);
+      h.from = on(lo, 0.95);
+    } else h.start.hide();
+
+    // The works so far. Each one starts at the level the last one reached, from K at the start to K now.
+    const share = go.D > 0 ? x / go.D : 0;
+    const works = [c.WF, c.Wg, c.WN, c.Wf];
+    const levels = [c.K0];
+    for (const w of works) levels.push(levels.at(-1) + w * share);
+    const ends = [c.K0];
+    for (const w of works) ends.push(ends.at(-1) + w);
+    const k = TALL / max(1e-9, max(0, ...ends) - min(0, ...ends));
+    const y = BASE - min(0, ...ends) * k;
+    const X = (i) => -3.05 + i * 1.22;
+    h.bars.draw([
+      { x: X(0), from: 0, to: c.K0, text: fmt(c.K0, 3) },
+      ...works.map((w, i) => ({ x: X(i + 1), from: levels[i], to: levels[i + 1], text: `${w * share > 0 ? '+' : ''}${fmt(w * share, 3)}`, off: i === 0 && s.mode !== 'push' })),
+      { x: X(5), from: 0, to: max(0, levels.at(-1)), text: fmt(max(0, levels.at(-1)), 3) },
+    ], { y, k, x: [-3.7, 3.7], under: BASE - 0.3, join: true });
+    tags.title.position.set(-2.55, BASE + TALL + 0.62, 0);
+    stage.say(tags.stall, go.far === 0 ? 'The push is too weak to move it' : 'It stops before the end');
+    tags.stall.position.set(1.4, BASE + TALL + 0.62, 0);
+    stage.show(tags.stall, !!c.stalls);
+    stage.say(tags.hint, s.mode === 'push' ? 'Drag the push' : s.mode === 'shove' ? 'Drag the arrow to shove harder' : 'Drag the top of the ramp');
+    tags.hint.position.set(...(s.mode === 'slide' ? [top[0] - 1.6, top[1] + 0.42] : [mid[0] + 1.9, mid[1] + 1.3]), 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
   law: () => [
     String.raw`W = Fd\cos\phi`,

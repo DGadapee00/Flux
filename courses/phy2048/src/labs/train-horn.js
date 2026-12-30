@@ -238,8 +238,8 @@ export default defineLab({
       body: [
         passing
           ? String.raw`The horn is ${fmt(state.f)} Hz and the train is doing ${fmt(state.speed)} m/s. Only the part of that velocity aimed at the listener shifts the pitch, so the note heard now is ${fmt(computed.fObs)} Hz. Far up the track this is the head-on pair: ${fmt(computed.fin)} Hz in, ${fmt(computed.fout)} Hz out.`
-          : String.raw`Head-on, the pitch is $f v/(v \mp v_s) = ${fmt(computed.fObs)}$ Hz. Section 17.7 prints 167 Hz approaching and 136 Hz receding, from 150 Hz at 35.0 m/s in air at 340 m/s. The rise is about 17 Hz and the drop is 14 Hz.`,
-        '<b>What the course model leaves out.</b> The printed numbers assume the train is far enough that its motion is along the line to the listener. A 12 m miss, used only while it passes, is not in the section. The horn is not a point, the ground reflects, and wind is ignored. The picture takes two seconds to pass and the locomotive is enlarged. The plot is the true pitch.',
+          : String.raw`Head-on, the pitch is $f v/(v \mp v_s) = ${fmt(computed.fObs)}$ Hz. The rise is about 17 Hz and the drop is 14 Hz.`,
+        '<b>What the model leaves out.</b> Head-on, the train is far enough away to be coming straight at the listener. The horn is not a point, the ground reflects, and wind is ignored. The picture takes two seconds to pass and the locomotive is enlarged. The plot is the true pitch.',
       ],
     };
   },

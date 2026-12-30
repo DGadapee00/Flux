@@ -23,11 +23,11 @@ export default {
   'ch16.snapshot': {
     traps: {
       v: [
-        [($) => ($.shift / $.dt) * 100, 'That is the speed in cm/s typed as if it were m/s. A centimetre is 0.01 m, so 2.00 cm/s is 0.0200 m/s.'],
-        [($) => $.shift * $.dt, 'That multiplies the shift by the time. The speed is the shift divided by the time, in metres per second.'],
+        [($) => ($.shift / $.dt) * 100, 'That is the speed in cm/s typed as if it were m/s. A centimeter is 0.01 m, so 2.00 cm/s is 0.0200 m/s.'],
+        [($) => $.shift * $.dt, 'That multiplies the shift by the time. The speed is the shift divided by the time, in meters per second.'],
       ],
       T: [
-        [($) => $.lambda, 'That is the wavelength in metres, not the period. The period is λ/v.'],
+        [($) => $.lambda, 'That is the wavelength in meters, not the period. The period is λ/v.'],
         [($) => (2 * $.lambda) / $.v, 'That is two periods. One cycle is λ/v.'],
       ],
       f: [
@@ -56,7 +56,7 @@ export default {
     traps: {
       vmax: [
         [($) => $.A * $.omega / (2 * Math.PI), 'That is A times the frequency in hertz. The transverse speed has amplitude Aω.'],
-        [($) => $.A, 'That is the amplitude, in metres. The maximum transverse speed is Aω.'],
+        [($) => $.A, 'That is the amplitude, in meters. The maximum transverse speed is Aω.'],
       ],
       v: [
         [($) => $.omega * $.k, 'That multiplies k and ω. The wave speed is ω/k.'],
@@ -117,6 +117,46 @@ export default {
       y: [
         [($) => $.A * Math.sin($.k * $.x - $.omega * $.t), 'That is one of the two waves. The string shows the sum, 2 A sin(kx) cos(ωt).'],
         [($) => 2 * $.A, 'That adds the amplitudes everywhere. The sum reaches 2A only where sin(kx) and cos(ωt) are both ±1.'],
+      ],
+    },
+  },
+  'ch16.sum': {
+    traps: {
+      peak: [
+        [($) => 2 * $.A, 'That is the sum for two waves in step. Out of step, multiply by cos(φ/2).'],
+        [($) => 2 * $.A * Math.abs(Math.cos($.phi)), 'Take half the phase before the cosine. The amplitude is 2A cos(φ/2).'],
+      ],
+      path: [
+        [($) => ($.phi * $.lambda) / Math.PI, 'A full cycle is 2π, not π. The shift is λφ/2π.'],
+        [($) => ($.phi * $.lambda) / (4 * Math.PI), 'The half angle belongs in the amplitude. The shift uses the whole phase, λφ/2π.'],
+      ],
+    },
+  },
+  'ch16.phase': {
+    traps: {
+      phi: [
+        [($) => Math.acos($.R / (2 * $.A)), 'That is half the phase. The formula has cos(φ/2), so double the angle you found.'],
+        [($) => ($.phi * 180) / Math.PI, 'That is the phase in degrees. The part asks for radians.'],
+      ],
+      lag: [
+        [($) => ($.lambda * $.phi) / (4 * Math.PI), 'That used half the phase. The distance is λφ/2π, with the whole φ.'],
+        [($) => ($.lambda * $.phi) / Math.PI, 'A full cycle is 2π, not π. The distance is λφ/2π.'],
+      ],
+    },
+  },
+  'ch16.tension': {
+    traps: {
+      lambda: [
+        [($) => $.L / $.n, 'That is the length of one loop. A loop is half a wavelength.'],
+        [($) => 2 * $.L, 'That is the wavelength of the first mode. With n loops, λ = 2L/n.'],
+      ],
+      v: [
+        [($) => 2 * $.L * $.f, 'That treats the drive frequency as the fundamental. The fundamental is f/n.'],
+        [($) => ($.L * $.f) / $.n, 'That used one loop as the wavelength. A loop is half a wavelength.'],
+      ],
+      F: [
+        [($) => $.mu * $.v, 'The speed has to be squared. F = μv².'],
+        [($) => 1000 * $.mu * $.v * $.v, 'That left the mass per length in grams. One gram per meter is 0.001 kg/m.'],
       ],
     },
   },

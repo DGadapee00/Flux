@@ -34,7 +34,7 @@ export default {
   s2: [
     {
       tag: 'surface gravity',
-      lab: 'iss-orbit',
+      lab: 'orbit',
       scenario: 'surface',
       read: (c) => ({
         g: [c.g, gravityField(EARTH_M, EARTH_R)],
@@ -42,7 +42,7 @@ export default {
     },
     {
       tag: '400 km up',
-      lab: 'iss-orbit',
+      lab: 'orbit',
       scenario: 'iss',
       read: (c) => ({
         g: [c.g, gravityField(EARTH_M, ISS_R)],
@@ -50,9 +50,9 @@ export default {
     },
     {
       tag: 'a weightless day',
-      lab: 'iss-orbit',
+      lab: 'orbit',
       scenario: 'surface',
-      setup: (s) => { s.M = surfaceM; s.R = EARTH_R; s.alt = 0; },
+      setup: (s) => { s.M = surfaceM; s.R = EARTH_R; s.r = EARTH_R; },
       read: (c) => ({
         v: [c.v, surfaceV],
         T: [c.T, (2 * Math.PI * EARTH_R) / surfaceV],
@@ -84,7 +84,7 @@ export default {
   s4: [
     {
       tag: 'the station',
-      lab: 'iss-orbit',
+      lab: 'orbit',
       scenario: 'iss',
       read: (c) => ({
         v: [c.v, circularOrbitSpeed(EARTH_M, ISS_R)],

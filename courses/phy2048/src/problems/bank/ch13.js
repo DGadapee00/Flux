@@ -91,7 +91,7 @@ export default [
       const F = (GRAV * m * m) / (sep * sep);
       return { F, accel: F / m };
     },
-    text: (T) => `Two galaxies have equal mass. Each is ${T.n} billion solar masses, and a solar mass is ${T.mSun} kg. Their centers are ${T.ly} million light-years apart. Take a light-year as ${LY.toExponential(2)} m and ${GTEX}. Find the force on one galaxy and its acceleration.`,
+    text: (T) => `Two galaxies have equal mass. Each is ${T.n} billion solar masses, and a solar mass is ${T.mSun} kg. Their centers are ${T.ly} million light-years apart. Take a light-year as $${texNum(LY)}$ m and ${GTEX}. Find the force on one galaxy and its acceleration.`,
     parts: [
       num('F', ($) => $.F, 'N', { label: 'force' }),
       num('accel', ($) => $.accel, 'm/s²', { abs: 1e-16, label: 'acceleration' }),
@@ -126,7 +126,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.2',
     title: 'The mass of a planet from g',
     topics: ['gravity'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       g: range(1.5, 25, 0.1, 'm/s²'),
       R: range(1e6, 8e6, 1e5, 'm'),
@@ -146,7 +146,7 @@ export default [
     ],
     sim: {
       scenario: 'surface',
-      setup: (s, $) => { s.M = $.M; s.R = $.R; s.alt = 0; },
+      setup: (s, $) => { s.M = $.M; s.R = $.R; s.r = $.R; },
       read: (c, s) => ({ M: s.M }),
     },
     cases: [
@@ -166,7 +166,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.2',
     title: 'g above the surface',
     topics: ['field', 'gravity'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       alt: range(100, 2000, 50, 'km', 1000),
       R: range(6e6, 7e6, 1e5, 'm'),
@@ -187,7 +187,7 @@ export default [
     ],
     sim: {
       scenario: 'iss',
-      setup: (s, $) => { s.M = $.M; s.R = $.R; s.alt = $.alt; },
+      setup: (s, $) => { s.M = $.M; s.R = $.R; s.r = $.R + $.alt; },
       read: (c) => ({ g: c.g }),
     },
     cases: [
@@ -205,7 +205,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.2',
     title: 'A day with no apparent weight',
     topics: ['orbit', 'gravity'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       g: range(8, 12, 0.1, 'm/s²'),
       R: range(5e6, 8e6, 1e5, 'm'),
@@ -234,7 +234,7 @@ export default [
     ],
     sim: {
       scenario: 'surface',
-      setup: (s, $) => { s.R = $.R; s.alt = 0; s.M = massFromSurface($.g, $.R); },
+      setup: (s, $) => { s.R = $.R; s.r = $.R; s.M = massFromSurface($.g, $.R); },
       read: (c) => ({ v: c.v, T: c.T }),
     },
     cases: [
@@ -295,7 +295,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.4',
     title: 'Speed and period of a circular orbit',
     topics: ['orbit'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       alt: range(200, 2000, 50, 'km', 1000),
       R: range(6e6, 7e6, 1e5, 'm'),
@@ -332,7 +332,7 @@ export default [
     ],
     sim: {
       scenario: 'iss',
-      setup: (s, $) => { s.M = $.M; s.R = $.R; s.alt = $.alt; s.m = $.m; },
+      setup: (s, $) => { s.M = $.M; s.R = $.R; s.r = $.R + $.alt; s.m = $.m; },
       read: (c) => ({ v: c.v, T: c.T }),
     },
     cases: [
@@ -616,7 +616,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.2',
     title: 'Weight in orbit',
     topics: ['gravity', 'orbit'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       q: choice(
         [1, 'An astronaut on the station is often called weightless. The gravitational force on the astronaut:'],
@@ -657,7 +657,7 @@ export default [
       'g at 400 km is smaller than 9.8 m/s² and it is not zero. Compare the orbital speed with the escape speed before you say the craft has left.',
     ],
     steps: ($) => [['The force is still there.', 'The scale reads zero because both are falling.', 'The station falls around Earth.'][$.q - 1]],
-    sim: { scenario: 'iss', setup: (s) => { s.alt = 4e5; } },
+    sim: { scenario: 'iss', setup: (s) => { s.r = s.R + 4e5; } },
     cases: [
       kase('OpenStax University Physics Vol. 1 §13.2, "Gravity above Earth’s Surface": g at 400 km is 8.67 m/s², not zero', { q: 1 }, { ans: 'there' }),
     ],
@@ -672,7 +672,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §13.2',
     title: 'Which distance goes in the formula',
     topics: ['field', 'gravity'],
-    lab: 'iss-orbit',
+    lab: 'orbit',
     vars: {
       q: choice(
         [1, 'You want g at a height h above a planet of radius R. The r in g = GM/r² is:'],
@@ -713,7 +713,7 @@ export default [
       'Inside a uniform sphere, the mass that counts is the mass closer to the center than you are. The field then grows with r, from zero at the center to the surface value.',
     ],
     steps: ($) => [['r = R + h.', 'Doubling h does not double r.', 'Inside, g is proportional to r.'][$.q - 1]],
-    sim: { scenario: 'higher', setup: (s) => { s.alt = 2e6; } },
+    sim: { scenario: 'higher', setup: (s) => { s.r = s.R + 2e6; } },
     cases: [
       kase('OpenStax University Physics Vol. 1 §13.2, "Gravity above Earth’s Surface": r = 6.37×10⁶ m + 400 km', { q: 1 }, { ans: 'sum' }),
     ],

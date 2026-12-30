@@ -9,18 +9,23 @@
  * Numbers from OpenStax University Physics Vol. 1 §9.4, "Analyzing a Car Crash": 1200 kg, 3000 kg,
  * 10 m, μ = 0.62. The book rounds √(2μgd) to 11.0 m/s and prints 27.5 m/s for the car.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { WHITE, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createBody, v3 } from '../scene/bodies.js';
+import { defineScene, watchSpeed } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const VEL = QUANTITY_COLORS.v;
+const { max, min, round, sqrt } = Math;
 const MODELS = [['stop', 'The car stops, the truck skids'], ['stick', 'They stick and skid as one']];
 
-const SCENARIOS = [
-  { id: 'book', name: 'The book’s crash: 1200 kg into a parked 3000 kg truck, 10 m, μ = 0.62', model: 'stop', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
-  { id: 'stick', name: 'The same crash, if they had stuck', model: 'stick', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
-  { id: 'long', name: 'A longer skid, 20 m', model: 'stop', mc: 1200, mt: 3000, d: 20, mu: 0.62 },
+const scenarios = [
+  { id: 'book', short: 'Truck', name: '1200 kg into a parked 3000 kg truck, 10 m, μ = 0.62', model: 'stop', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
+  { id: 'stick', short: 'Stuck', name: 'The same crash, if they had stuck', model: 'stick', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
+  { id: 'long', short: 'Long skid', name: 'A longer skid, 20 m', model: 'stop', mc: 1200, mt: 3000, d: 20, mu: 0.62 },
 ];
 
 function skidDistance(speed, mu) {
@@ -65,19 +70,74 @@ function searched(state) {
   return fromSpeed(state, speedFromSkid(state.mu, state.d));
 }
 
-function block() {
-  return fatLine(new Array(15).fill(0), { color: M.blue, width: 3 });
+/** The road before the hit, as a share of the skid. */
+const BEFORE = 0.32;
+/** Seconds before the hit and after it, and where things are at time t. x = 0 is the spot of the hit. */
+function motion(s) {
+  const { vT, vC } = closed(s);
+  const a = s.mu * G;
+  const lead = (BEFORE * s.d) / vC;
+  const T = vT / a;
+  return {
+    lead, end: lead + T,
+    at(t) {
+      if (t < lead) return { hit: false, car: vC * (t - lead), truck: 0, v: vC };
+      const q = min(T, t - lead);
+      const x = vT * q - 0.5 * a * q * q;
+      return { hit: true, car: s.model === 'stick' ? x : 0, truck: x, v: max(0, vT - a * q) };
+    },
+  };
+}
+const base = clock({ end: (s) => motion(s).end });
+const time = { ...base, pace(s) { s.run.speed = watchSpeed(motion(s).end, 3.5, 7); } };
+
+const ROAD = 2.0;
+const [CAR, TRUCK] = [1.05, 1.55];
+const ZERO = -1.75;
+const LOW = -3.2;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.red })));
+  return {
+    stage, knob, hold: grip(knob, 0.5),
+    car: createBody(stage, 'carSide', 0x3f8fb5), truck: createBody(stage, 'truckSide', 0xb98436),
+    road: createLines(stage, { width: 4, opacity: 0.8, most: 1 }), skid: createLines(stage, { color: 0x8a8580, width: 7, opacity: 0.9, most: 2 }),
+    tape: createLines(stage, { color: M.red, width: 2, opacity: 0.9, most: 4 }), drop: createLines(stage, { width: 1.2, opacity: 0.4, most: 30 }),
+    win: createWindow(stage, { x: { name: 'distance from the hit', unit: 'm', at: [ZERO - 1.4, 3.9], n: 6 }, y: { name: 'speed', unit: 'm/s', at: [LOW, 0.15], n: 5 } }),
+    carLine: createLines(stage, { color: M.blue, width: 3.4, opacity: 1, answer: true, most: 4 }), truckLine: createLines(stage, { color: M.gold, width: 3.4, opacity: 1, answer: true, most: 90 }),
+    dot: stage.bead(0.12, M.white), v: stage.force(M.white, WHITE, 9), f: stage.force(M.red, CSS.red, 8),
+    tags: {
+      d: stage.tag('', { cls: 'part', color: CSS.red, rank: 8, given: true }),
+      vC: stage.tag('', { cls: 'part', color: CSS.blue, rank: 8, answer: true }), vT: stage.tag('', { cls: 'part', color: CSS.gold, rank: 8, answer: true }),
+      hit: stage.tag('', { cls: 'live', rank: 9, answer: true }),
+      hint: stage.tag('Drag the end of the skid', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-export default defineLab({
-  id: 'crash-reconstruction',
-  exam: 'u5',
-  title: 'Crash reconstruction',
-  hint: 'The skid length gives the truck’s speed after the hit. Momentum gives the car’s speed before it.',
-  orbit: false,
-  fit: { w: 12.2, h: 8.2 },
-  camera: { pos: new THREE.Vector3(0, -0.3, 24), target: new THREE.Vector3(0, -0.3, 0) },
-  scenarios: SCENARIOS,
+export default defineScene({
+  id: 'crash-reconstruction', exam: 'u5', title: 'Crash reconstruction', app: true, scenarios,
+  hint: 'Read it backward: the skid gives the speed after the hit, and momentum gives the speed before it.',
+  scene: {
+    views: { side: { label: 'Side', flat: true, dir: [0, 0, 1], at: [0, -0.15, 0], w: 4.1, h: 4.2 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'x', key: 'd' }],
+      down(s, h) { take(s, h); s.t = time.end(s); },
+      move(s, h, x) { s.d = min(40, max(1, round(((x - ZERO) / h.scale) * 2) / 2)); s.t = time.end(s); },
+      up(s, h) { h.held = false; s.t = 0; time.pace(s); s.run.playing = true; },
+    },
+  },
+  choices: [['model', 'How they leave the hit', MODELS]],
+  sliders: [
+    ['d', 'Skid length (m)', [1, 40, 0.5], CSS.red],
+    ['mu', 'Coefficient of friction', [0.1, 1, 0.01], CSS.red],
+    ['mc', 'Mass of the car (kg)', [400, 3000, 50], CSS.blue],
+    ['mt', 'Mass of the truck (kg)', [500, 6000, 50], CSS.gold],
+  ],
+  set(s, key, x) { const share = s.t / time.end(s); s[key] = x; s.t = share * time.end(s); time.pace(s); },
+  ...time,
   predictions: [
     {
       id: 'crash-length',
@@ -116,76 +176,62 @@ export default defineLab({
       why: 'The skid is now the shared speed, not the truck’s alone. The car had to be carrying the momentum of both masses, so its speed before the hit comes out higher.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${selectRow('cr-model', 'Reading', MODELS, 'stop')}${sliderRow('cr-mc', 'Car mass (kg)', 1200, 400, 3000, 50)}${sliderRow('cr-mt', 'Truck mass (kg)', 3000, 500, 6000, 50)}${sliderRow('cr-d', 'Skid length (m)', 10, 1, 40, 0.5)}${sliderRow('cr-mu', 'Friction μ', 0.62, 0.1, 1, 0.01)}</div>`;
-  },
-  bind(api) {
-    bindSelect(api, 'cr-model', (s, v) => { s.model = v; });
-    bindSlider(api, 'cr-mc', (s, v) => { s.mc = v; });
-    bindSlider(api, 'cr-mt', (s, v) => { s.mt = v; });
-    bindSlider(api, 'cr-d', (s, v) => { s.d = v; });
-    bindSlider(api, 'cr-mu', (s, v) => { s.mu = v; });
-  },
-  syncControls(state) {
-    putSelect('cr-model', state.model);
-    putSlider('cr-mc', state.mc, 0);
-    putSlider('cr-mt', state.mt, 0);
-    putSlider('cr-d', state.d, 1);
-    putSlider('cr-mu', state.mu, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const road = fatLine([-5.2, 0.2, 0, 5.2, 0.2, 0], { color: M.greyDark, width: 2.5 });
-    const skid = fatLine([-1, 0.2, 0, 2, 0.2, 0], { color: M.gold, width: 4 });
-    const bodies = [block(), block()];
-    bodies[1].material = bodies[1].material.clone();
-    const arrows = [0, 1].map(() => new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, VEL, undefined, undefined, 0.018));
-    const names = ['car', 'truck'].map((t) => label(t, 0, 0, 0, 'graph-axis'));
-    group.add(road, skid, ...bodies, ...arrows, ...names);
-    group.visible = false;
-    return { group, skid, bodies, arrows, names };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     Object.assign(computed, closed(state));
   },
   second(state) {
     return searched(state);
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.bodies) return;
-    ctx.grid.visible = false;
-    const y = 0.2;
-    const setBlock = (line, x, w, color) => {
-      line.material.color.set(color);
-      updateFatLine(line, [x - w, y, 0.02, x + w, y, 0.02, x + w, y + 0.7, 0.02, x - w, y + 0.7, 0.02, x - w, y, 0.02]);
-    };
-    setBlock(h.bodies[0], -2.3, 0.42, M.blue);
-    setBlock(h.bodies[1], 1.6, 0.62, M.gold);
-    h.names[0].position.set(-2.3, 1.2, 0);
-    h.names[1].position.set(1.6, 1.25, 0);
-    const len = Math.min(3.2, 0.22 * state.d);
-    updateFatLine(h.skid, [1.6, y + 0.02, 0.03, 1.6 + len, y + 0.02, 0.03]);
-    const scale = 1.6 / Math.max(computed.vT, computed.vC, 5);
-    placeArrow(h.arrows[0], -3.6, 1.55, -3.6 + computed.vC * scale, 1.55, 0.08);
-    placeArrow(h.arrows[1], 1.6, 1.7, 1.6 + computed.vT * scale, 1.7, 0.08);
+    const { stage, tags, win } = h;
+    const go = motion(s);
+    const now = go.at(ctx.blind ? 0 : min(go.end, max(0, s.t)));
+    if (!h.held) h.scale = 3.95 / s.d;
+    const X = (x) => ZERO + x * h.scale;
+    h.road.draw([[-4.0, ROAD], [4.0, ROAD]]);
+    h.car.place(X(now.car) - CAR / 2, ROAD + 0.03, 0, CAR);
+    h.car.roll(now.hit && s.model === 'stop' ? 0 : (now.car * h.scale) / 0.09);
+    h.truck.place(X(now.truck) + TRUCK / 2, ROAD + 0.03, 0, TRUCK);
+    // The rear wheels start at the hit, so their mark is as long as the skid.
+    const w = X(0) + 0.25 * TRUCK;
+    const far = ctx.blind ? s.d : now.truck;
+    h.skid.draw(...(far > 0 ? [[[w, ROAD - 0.03, 0.2], [w + far * h.scale, ROAD - 0.03, 0.2]]] : []));
+    const y = ROAD - 0.42;
+    h.tape.draw([[w, y], [w + s.d * h.scale, y]], [[w, y - 0.1], [w, y + 0.1]], [[w + s.d * h.scale, y - 0.1], [w + s.d * h.scale, y + 0.1]]);
+    h.knob.position.set(w + s.d * h.scale, y, 0.05);
+    h.knob.visible = h.hold.visible = !ctx.blind;
+    stage.say(tags.d, `skid ${fmt(s.d, 3)} m`);
+    tags.d.position.set(w + 0.5 * s.d * h.scale, y - 0.24, 0);
+    const lead = now.hit ? X(now.truck) + TRUCK / 2 : X(now.car) - CAR / 2;
+    const long = 1.5 / max(c.vC, c.vT);
+    h.v.set(v3(lead - 0.3, ROAD + (now.hit ? 0.95 : 0.68), 0.3), v3(1, 0, 0), now.v * long, `${fmt(now.v, 3)} m/s`, v3(0, 0.27, 0));
+    const M_ = s.mt + (s.model === 'stick' ? s.mc : 0);
+    h.f.set(v3(X(now.truck) + 0.1, ROAD + 0.12, 0.45), v3(-1, 0, 0), now.hit && now.v > 1e-6 ? 0.75 : 0, `μmg ${fmt(s.mu * M_ * G, 3)} N`, v3(-0.55, -0.27, 0));
+
+    // Speed against place, on the same scale as the road above it.
+    const top = 1.22 * max(c.vC, c.vT);
+    if (!h.held) win.fit({ x: [(win.at.x[0] - ZERO) / h.scale, (win.at.x[1] - ZERO) / h.scale], y: [0, top] }, true);
+    win.face(ctx);
+    const Y = (v) => min(win.at.y[1], win.Y(v));
+    const stuck = s.model === 'stick';
+    h.carLine.draw([[win.at.x[0], Y(c.vC), 0.03], [X(0), Y(c.vC), 0.03], [X(0), Y(stuck ? c.vT : 0), 0.03]]);
+    h.truckLine.draw([[X(0), LOW, 0.04], ...Array.from({ length: 81 }, (_, i) => { const x = (s.d * i) / 80; return [X(x), Y(sqrt(max(0, c.vT * c.vT - 2 * s.mu * G * x))), 0.04]; })]);
+    const spot = now.hit ? [X(now.truck), Y(now.v)] : [X(now.car), Y(c.vC)];
+    h.dot.position.set(...spot, 0.06);
+    h.dot.visible = spot[0] >= win.at.x[0];
+    stage.say(tags.vC, `car ${fmt(c.vC, 3)} m/s`);
+    tags.vC.position.set(X(0) - 0.72, Y(c.vC) + 0.22, 0);
+    stage.say(tags.vT, `${stuck ? 'both' : 'truck'} ${fmt(c.vT, 3)} m/s`);
+    tags.vT.center.set(0, 0.5);
+    tags.vT.position.set(X(0) + 0.35, Y(c.vT) + 0.12, 0);
+    stage.say(tags.hit, `${fmt(s.mc, 4)} × ${fmt(c.vC, 3)} = ${fmt(stuck ? s.mc + s.mt : s.mt, 4)} × ${fmt(c.vT, 3)} kg·m/s`);
+    tags.hit.position.set(1.4, 0.0, 0);
+    stage.show(tags.hit, now.hit);
+    tags.hint.position.set(2.0, 3.75, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law(state) {
     const share = state.model === 'stick' ? String.raw`m_c v_c = (m_c+m_t)v_t` : String.raw`m_c v_c = m_t v_t`;
@@ -201,14 +247,14 @@ export default defineLab({
   },
   coach(state, computed) {
     const reading = state.model === 'stick'
-      ? 'This reading locks the car to the truck. The skid speed is the shared speed, so the car was faster before the hit than in the book’s reading.'
-      : 'This is the book’s reading: the car stops, and the truck carries the whole momentum away into the skid.';
+      ? 'This reading locks the car to the truck. The skid speed is the shared speed, so the car was faster before the hit than if it had stopped dead.'
+      : 'In this reading the car stops dead, and the truck carries the whole momentum away into the skid.';
     return {
       title: 'A skid is a speed',
       body: [
         String.raw`Friction $\mu = ${fmt(state.mu, 2)}$ over $${fmt(state.d)}$ m means the truck was moving at $${fmt(computed.vT)}$ m/s just after the hit. The car’s speed before it was $${fmt(computed.vC)}$ m/s.`,
         reading,
-        String.raw`<b>What the course model leaves out.</b> A real skid is not one constant $\mu$, the vehicles can spin, and energy also goes into bending metal. The book rounds $\sqrt{2\mu g d}$ to 11.0 m/s and prints 27.5 m/s for the car. The unrounded truck speed is 11.03 m/s.`,
+        String.raw`<b>What the model leaves out.</b> A real skid is not one constant $\mu$, the vehicles can spin, and energy also goes into bending metal.`,
       ],
     };
   },

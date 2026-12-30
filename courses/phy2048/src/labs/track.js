@@ -9,19 +9,22 @@
  * drives the cart along the track with Newton's second law, m dv/dt = −mg sin θ − f, stepped in time by
  * RK4, and reads the speed where it arrives.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import { gravitationalEnergy, kineticEnergy } from '@flux/subjects/mechanics/energy.js';
-import { M, dot, fatLine, label, updateFatLine, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { PURPLE, WHITE, createArea, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createBody, v3 } from '../scene/bodies.js';
+import { defineScene, markClock } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-/** The energy bars' zero line, above the track. */
-const BASE = 2.6;
+const { PI, abs, atan2, cos, hypot, max, min, round, sqrt } = Math;
 
-const SCENARIOS = [
-  { id: 'hills', name: 'Over the hills from 1 m/s, no friction', mode: 'hills', m: 400, v0: 1, f: 0, h: 5, R: 2, zero: 0, at: 2.0 },
-  { id: 'rough', name: 'Over the hills at 1 m/s, with 200 N of rolling resistance', mode: 'hills', m: 400, v0: 1, f: 200, h: 5, R: 2, zero: 0, at: 2.0 },
-  { id: 'loop', name: 'A loop of radius 2 m, released from 6 m', mode: 'loop', m: 400, v0: 0, f: 0, h: 6, R: 2, zero: 0, at: 2.5 },
+const scenarios = [
+  { id: 'hills', short: 'Hills', name: 'Over the hills from 1 m/s, no friction', mode: 'hills', m: 400, v0: 1, f: 0, h: 5, R: 2, zero: 0, at: 2.0 },
+  { id: 'rough', short: 'With friction', name: 'Over the hills at 1 m/s, with 200 N of rolling resistance', mode: 'hills', m: 400, v0: 1, f: 200, h: 5, R: 2, zero: 0, at: 2.0 },
+  { id: 'loop', short: 'Loop', name: 'A loop of radius 2 m, released from 6 m', mode: 'loop', m: 400, v0: 0, f: 0, h: 6, R: 2, zero: 0, at: 2.5 },
 ];
 
 /** A piece of track: a point and its derivative for u from 0 to 1. */
@@ -140,15 +143,159 @@ function fallen(s, i, u, v, round) {
 /** A cart left at rest on a flat crest, with friction holding it, never starts. */
 const stuck = (s) => s.v0 <= 0 && s.f > 0;
 
-export default defineLab({
-  id: 'track',
-  exam: 'u4',
-  title: 'Energy track',
-  hint: 'Move the cart along the track. Watch the energy bars trade, and where friction sends the rest.',
-  orbit: false,
-  fit: { w: 11.6, h: 13.2 },
-  camera: { pos: new THREE.Vector3(0, 0.05, 24), target: new THREE.Vector3(0, 0.05, 0) },
-  scenarios: SCENARIOS,
+/** The whole track as a list of places, with the distance along it. Kept until the track changes shape. */
+const STEPS = 120;
+let kept = { key: '' };
+function table(s) {
+  const key = `${s.mode},${s.h},${s.R}`;
+  if (kept.key === key) return kept;
+  const ps = pieces(s);
+  const list = [];
+  let d = 0;
+  ps.forEach((piece, i) => {
+    for (let k = i ? 1 : 0; k <= STEPS; k += 1) {
+      const p = piece.p(k / STEPS);
+      const last = list.at(-1);
+      if (last) d += hypot(p.x - last.x, p.y - last.y);
+      const q = piece.d(k / STEPS);
+      list.push({ x: p.x, y: p.y, s: d, turn: atan2(q.y, q.x), rate: hypot(q.x, q.y) });
+    }
+  });
+  kept = { key, list, L: d, n: ps.length };
+  return kept;
+}
+/** The height at a distance along the track. */
+function spotAt(list, d) {
+  let [lo, hi] = [0, list.length - 1];
+  while (hi - lo > 1) { const k = (lo + hi) >> 1; if (list[k].s <= d) lo = k; else hi = k; }
+  const f = (d - list[lo].s) / (list[hi].s - list[lo].s || 1);
+  return list[lo].y + min(1, max(0, f)) * (list[hi].y - list[lo].y);
+}
+/** The place `at` pieces along, and the kinetic energy there. */
+function spot(s, at) {
+  const { list } = table(s);
+  const w = min(list.length - 1, max(0, at * STEPS));
+  const i = min(list.length - 2, Math.floor(w));
+  const [a, b] = [list[i], list[i + 1]];
+  const mix = (k) => a[k] + (w - i) * (b[k] - a[k]);
+  const turn = a.turn + (w - i) * atan2(Math.sin(b.turn - a.turn), cos(b.turn - a.turn));
+  const y = mix('y');
+  const K = kineticEnergy(s.m, s.v0) + s.m * G * (s.h - y) - s.f * mix('s');
+  return { x: mix('x'), y, s: mix('s'), turn, rate: mix('rate'), K };
+}
+/** The push of the track while the cart is in the loop. It falls to zero where the cart leaves. */
+const loopPush = (s, q) => (2 * q.K) / s.R + s.m * G * cos(q.turn);
+/** How far the cart gets: to the end, to where its energy runs out, or to where it leaves the loop. */
+function reach(s) {
+  const { list, n } = table(s);
+  const end = { at: n, why: '' };
+  if (stuck(s)) return { at: 0, why: 'stuck' };
+  for (let i = 1; i < list.length; i += 1) {
+    const q = spot(s, i / STEPS);
+    if (s.mode === 'loop' && i > 2 * STEPS && i <= 2.5 * STEPS && loopPush(s, q) < 0) return { at: i / STEPS, why: 'off' };
+    if (q.K < -1e-6) return { at: (i - 1) / STEPS, why: 'stalls' };
+  }
+  return end;
+}
+
+const mark = markClock({ key: 'at', end: (s) => table(s).n });
+const time = {
+  ...mark,
+  pace(s) { mark.pace(s); s.run.speed = 0.8; s.run.fly = null; },
+  begin(s) { mark.begin(s); s.run.fly = null; },
+  replay(s) { s.run.goal = null; if (s.run.fly != null || s.at >= reach(s).at - 1e-6) { s.at = 0; s.run.fly = null; } },
+  tick(dt, s) {
+    const { run } = s;
+    if (!run.playing) return false;
+    const far = reach(s);
+    if (run.fly != null) {
+      run.fly += dt * run.rate * run.speed;
+      if (flight(s, run.fly).y <= 0) run.playing = false;
+      return true;
+    }
+    const stop = min(run.goal ?? far.at, far.at);
+    for (let i = 0; i < 6; i += 1) {
+      const q = spot(s, s.at);
+      // A cart at rest on a level crest is nudged off it.
+      const v = max(s.at < 0.2 ? 0.5 : 0.05, sqrt(max(0, (2 * q.K) / s.m)));
+      s.at += (v / q.rate) * ((dt * run.rate * run.speed) / 6);
+    }
+    if (s.at >= stop) {
+      s.at = stop;
+      if (far.why === 'off' && far.at <= stop + 1e-9) run.fly = 0;
+      else Object.assign(run, { playing: false, goal: null });
+    }
+    return true;
+  },
+};
+/** A cart that has left the loop is a projectile. */
+function flight(s, t) {
+  const q = spot(s, reach(s).at);
+  const v = sqrt(max(0, (2 * q.K) / s.m));
+  return { x: q.x + v * cos(q.turn) * t, y: q.y + v * Math.sin(q.turn) * t - 0.5 * G * t * t, turn: q.turn - 1.6 * t };
+}
+
+const LEFT = -3.65;
+const GROUND = -0.5;
+const N = 160;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const knob = (color) => { const o = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color }))); return Object.assign(o, { hold: grip(o, 0.42) }); };
+  const cart = createBody(stage, 'cartSide', 0x4f86a8);
+  const area = (color) => ({ past: createArea(stage, { n: N, color, opacity: 0.6 }), ahead: createArea(stage, { n: N, color, opacity: 0.13 }) });
+  return {
+    stage, cart, scrub: grip(cart.o, 0.5), top: knob(M.white), round: knob(M.white), level: knob(M.teal), points: [],
+    rail: createLines(stage, { width: 4, opacity: 0.9, most: 520 }), ties: createLines(stage, { width: 1.6, opacity: 0.32, most: 90 }),
+    ground: createLines(stage, { width: 1.8, opacity: 0.5, most: 2 }), zero: createLines(stage, { color: M.teal, width: 1.8, opacity: 0.85, most: 40 }),
+    win: createWindow(stage, { x: { name: 'distance along the track', unit: 'm', at: [-3.2, 3.45], n: 6 }, y: { name: 'energy', unit: 'kJ', times: 1e-3, at: [-3.3, -1.55], n: 3 } }),
+    U: area(M.blue), K: area(M.white), Eth: area(M.red),
+    total: createLines(stage, { color: M.yellow, width: 2.6, opacity: 0.95, answer: true, most: 2 }), now: createLines(stage, { width: 1.8, opacity: 0.9, answer: true, most: 2 }),
+    N: stage.force(M.green, CSS.green, 7), W: stage.force(M.blue, CSS.blue, 7), v: stage.force(M.white, WHITE, 8),
+    tags: {
+      h: stage.tag('', { rank: 7, given: true }), zero: stage.tag('U = 0', { cls: 'part', color: CSS.teal, rank: 5 }),
+      U: stage.tag('', { cls: 'part', color: CSS.blue, rank: 7, answer: true }), K: stage.tag('', { cls: 'part', color: WHITE, rank: 8, answer: true }), Eth: stage.tag('', { cls: 'part', color: CSS.red, rank: 6, answer: true }),
+      total: stage.tag('', { cls: 'part', color: CSS.yellow, rank: 5, answer: true }), R: stage.tag('', { cls: 'part', rank: 4, given: true }),
+      said: stage.tag('', { cls: 'live', color: PURPLE, rank: 9, answer: true }), hint: stage.tag('Drag the start higher or lower', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'track', exam: 'u4', title: 'Energy track', scenarios,
+  hint: 'Below the track is the cart’s energy at each point of it. Blue is potential, white is kinetic, red is thermal.',
+  scene: {
+    views: { side: { label: 'Track', flat: true, dir: [0, 0, 1], at: [-0.05, 0.05, 0], w: 4.0, h: 4.35 } },
+    hand: {
+      parts: (h) => [{ grip: h.top.hold, axis: 'y', key: 'h' }, { grip: h.round.hold, axis: 'y', key: 'R' }, { grip: h.level.hold, axis: 'y', key: 'zero' }, { grip: h.scrub, key: 'at', track: (q) => ({ points: q.points, i: q.i }) }],
+      down(s, h, { key }) { take(s, h); s.run.fly = null; if (key !== 'zero' && key !== 'at') s.at = 0; },
+      move(s, h, u, { key }) {
+        if (key === 'at') { s.at = min(reach(s).at, u / 40); return; }
+        const y = (u - GROUND) / h.q;
+        if (key === 'h') s.h = min(7.5, max(1, round(y * 10) / 10));
+        if (key === 'R') s.R = min(2.5, max(1, round((y / 2) * 20) / 20));
+        if (key === 'zero') s.zero = min(6, max(-1, round(y * 10) / 10));
+      },
+      up(s, h, { key }) { h.held = false; if (key === 'h' || key === 'R') { s.at = 0; s.run.goal = null; s.run.playing = true; } },
+    },
+  },
+  sliders: [
+    ['at', 'Where the cart is, along the track (%)', [0, 100, 0.5]],
+    ['h', 'Start height (m)', [1, 7.5, 0.1]],
+    ['v0', 'Starting speed (m/s)', [0, 10, 0.1]],
+    ['f', 'Rolling resistance (N)', [0, 1000, 10], CSS.red],
+    ['zero', 'Height where U = 0 (m)', [-2, 6, 0.1], CSS.teal],
+    ['R', 'Radius of the loop (m)', [1, 2.5, 0.05]],
+    ['m', 'Mass of the cart and riders (kg)', [100, 1000, 10]],
+  ],
+  hidden: (s, key) => key === 'R' && s.mode !== 'loop',
+  get: (s, key) => (key === 'at' ? round((1000 * s.at) / table(s).n) / 10 : s[key]),
+  set(s, key, x) {
+    s.run.fly = null;
+    if (key === 'at') { s.at = (x / 100) * table(s).n; s.run.playing = false; } else s[key] = x;
+  },
+  ...time,
   predictions: [
     {
       id: 'track-zero',
@@ -186,63 +333,6 @@ export default defineLab({
       why: String.raw`At the top the track can only push down, so gravity alone must be enough to turn the cart: $v^2 \ge gR$. Energy then needs $mgh \ge mg(2R) + \tfrac12 mgR$, so $h \ge 2.5R = 5\ \mathrm{m}$. From the loop's own height the cart has no speed left at the top, and it leaves the track well before.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('hills', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('tr-at', 'Where the cart is, along the track (%)', 50, 0, 100, 0.5)}${sliderRow('tr-h', 'Start height (m)', 5, 1, 7.5, 0.1)}${sliderRow('tr-v0', 'Starting speed (m/s)', 0, 0, 10, 0.1)}${sliderRow('tr-f', 'Rolling resistance (N)', 0, 0, 1000, 10)}${sliderRow('tr-zero', 'Height where U = 0 (m)', 0, -2, 6, 0.1)}${sliderRow('tr-R', 'Radius of the loop (m)', 2, 1, 2.5, 0.05)}${sliderRow('tr-m', 'Mass of the cart and riders (kg)', 400, 100, 1000, 10)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'tr-at', (s, x) => { s.at = (x / 100) * pieces(s).length; });
-    bindSlider(api, 'tr-h', (s, x) => { s.h = x; });
-    bindSlider(api, 'tr-v0', (s, x) => { s.v0 = x; });
-    bindSlider(api, 'tr-f', (s, x) => { s.f = x; });
-    bindSlider(api, 'tr-zero', (s, x) => { s.zero = x; });
-    bindSlider(api, 'tr-R', (s, x) => { s.R = x; });
-    bindSlider(api, 'tr-m', (s, x) => { s.m = x; });
-  },
-  syncControls(state) {
-    putSlider('tr-at', (100 * state.at) / pieces(state).length, 1);
-    putSlider('tr-h', state.h, 1);
-    putSlider('tr-v0', state.v0, 1);
-    putSlider('tr-f', state.f, 0);
-    putSlider('tr-zero', state.zero, 1);
-    putSlider('tr-R', state.R, 2);
-    putSlider('tr-m', state.m, 0);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const track = fatLine(new Array(400 * 3).fill(0), { color: M.grey, width: 3 });
-    const ground = fatLine([0, 0, 0, 1, 0, 0], { color: M.greyDark, width: 1.5 });
-    const zero = fatLine([0, 0, 0, 1, 0, 0], { color: M.teal, width: 1.5, opacity: 0.8 });
-    const zeroName = label('<i>U</i> = 0', 0, 0, 0, 'graph-axis');
-    const cart = dot(M.blue, 0.22);
-    const base = fatLine([-2.8, BASE, 0, 2.8, BASE, 0], { color: M.greyDark, width: 1.5 });
-    const keys = [['U', '<i>U</i>', QUANTITY_COLORS.x], ['K', '<i>K</i>', M.white], ['Eth', '<i>E</i><sub>th</sub>', QUANTITY_COLORS.a], ['E0', 'total', M.yellow]];
-    const bars = keys.map(([, , color]) => fatLine([0, 0, 0, 0, 1, 0], { color, width: 16 }));
-    const barNames = keys.map(([, html]) => label(html, 0, 0, 0, 'graph-axis'));
-    const barValues = keys.map(() => label('', 0, 0, 0, 'graph-tick x'));
-    const title = label('energy (kJ)', 4.1, 5.4, 0, 'graph-title');
-    const warn = label('', 0, 0, 0, 'graph-axis');
-    group.add(track, ground, zero, zeroName, cart, base, title, warn, ...bars, ...barNames, ...barValues);
-    group.visible = false;
-    return { group, track, ground, zero, zeroName, cart, bars, barNames, barValues, keys, warn };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const e = energies(state);
     computed.U = e.U;
@@ -280,51 +370,99 @@ export default defineLab({
     out.v = fallen(state, i, u, v, round) ? null : v;
     return out;
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const X0 = -5.25;
-    const Y0 = -6.2;
-    const ps = pieces(state);
-    const per = Math.floor(400 / ps.length);
-    const pts = [];
-    for (let k = 0; k < 400; k += 1) {
-      const j = Math.min(ps.length - 1, Math.floor(k / per));
-      const p = ps[j].p(Math.min(1, (k - j * per) / (per - 1)));
-      pts.push(X0 + p.x, Y0 + p.y, 0);
+    const { stage, tags, win } = h;
+    const { list, L, n } = table(s);
+    const far = reach(s);
+    const at = ctx.blind ? 0 : min(s.at, far.at);
+    const flying = !ctx.blind && s.run.fly != null;
+    const here = spot(s, at);
+    if (!h.held) h.q = min(7.2 / 10.6, 4.0 / max(s.h, s.mode === 'loop' ? 2 * s.R : 0, 3));
+    const q = h.q;
+    const P = (x, y, z = 0) => [LEFT + 0.05 + x * (7.2 / 10.6), GROUND + y * q, z];
+    // One scale across and up, so the loop stays round. A lower scale leaves the track short of the right edge.
+    const put = (x, y, z = 0) => [LEFT + 0.05 + x * q, GROUND + y * q, z];
+    h.rail.draw(list.map((p) => put(p.x, p.y)));
+    h.ties.draw(...list.filter((p, i) => i % 12 === 6 && abs(p.turn) < 1.3 && !(s.mode === 'loop' && i > 2 * STEPS && i < 3 * STEPS) && p.y > 0.15).map((p) => [put(p.x, p.y, -0.1), put(p.x, 0, -0.1)]));
+    h.ground.draw([P(-0.05, 0), P(10.65, 0)]);
+    h.top.position.set(...put(0, s.h, 0.1));
+    h.top.visible = h.top.hold.visible = !ctx.blind;
+    stage.say(tags.h, `${fmt(s.h, 3)} m`);
+    tags.h.position.set(LEFT + 0.45, GROUND + s.h * q + 0.42, 0);
+    const looped = s.mode === 'loop';
+    h.round.visible = h.round.hold.visible = looped && !ctx.blind;
+    h.round.position.set(...put(7.5, 2 * s.R, 0.1));
+    stage.say(tags.R, `R = ${fmt(s.R, 3)} m`);
+    tags.R.position.set(...put(7.5, s.R));
+    stage.show(tags.R, looped);
+    const x1 = P(10.65, 0)[0];
+    h.zero.draw(...(abs(s.zero) > 1e-9 ? Array.from({ length: 26 }, (_, i) => [[LEFT + (i * (x1 - LEFT)) / 26, GROUND + s.zero * q, -0.05], [LEFT + ((i + 0.55) * (x1 - LEFT)) / 26, GROUND + s.zero * q, -0.05]]) : []));
+    h.level.position.set(x1, GROUND + s.zero * q, 0.05);
+    h.level.visible = h.level.hold.visible = !ctx.blind;
+    tags.zero.position.set(x1 - 0.55, GROUND + s.zero * q + 0.25, 0);
+
+    // The cart, and once it has left the loop, its fall.
+    const body = flying ? flight(s, s.run.fly) : here;
+    const [cx, cy] = put(body.x, max(0, body.y), 0.1);
+    h.cart.place(cx, cy, body.turn, 0.74, 0.1);
+    h.cart.roll(here.s / 0.15);
+    h.points = list.filter((_, i) => i % 3 === 0).map((p) => put(p.x, p.y, 0.1));
+    h.i = at * 40;
+    const v = sqrt(max(0, (2 * here.K) / s.m));
+    const up = v3(-Math.sin(here.turn), cos(here.turn), 0);
+    const seat = v3(cx, cy, 0.3).addScaledVector(up, 0.2);
+    const inLoop = looped && at > 2 && at < 3;
+    const F = 0.62 / (s.m * G);
+    if (inLoop && !flying) {
+      const N_ = max(0, loopPush(s, here));
+      h.W.set(seat, v3(0, -1, 0), s.m * G * F, 'mg', v3(-0.26, -0.1, 0));
+      h.N.set(seat, up, min(1.7, N_ * F), `N ${fmt(N_, 3)} N`, v3(0.62, 0, 0).addScaledVector(up, abs(up.x) > 0.7 ? 0.15 : 0).setX(abs(up.x) > 0.7 ? 0 : 0.62).add(v3(0, abs(up.x) > 0.7 ? 0.28 : 0, 0)));
+    } else { h.N.hide(); h.W.hide(); }
+    if (v > 0.05 && !flying) h.v.set(v3(cx, cy, 0.3).addScaledVector(up, 0.46), v3(cos(here.turn), Math.sin(here.turn), 0), 0.25 + 0.09 * v, `${fmt(v, 3)} m/s`, inLoop ? v3(0, 0, 0).addScaledVector(up, 0.27) : v3(0.2, 0.26, 0)); else h.v.hide();
+
+    // The energies along the track. Moving the zero shifts the whole stack, and leaves the white part as it was.
+    const U = (y) => s.m * G * (y - s.zero);
+    const E0 = c.E0;
+    const lows = [0, U(0), U(max(s.h, looped ? 2 * s.R : 0))];
+    const top = max(E0, 0.02 * abs(lows[1]), ...(E0 > 0 ? [] : lows));
+    const low = min(...lows);
+    const room = 0.06 * (top - low);
+    if (!h.held || h.key !== `${s.scenarioId}`) { win.fit({ x: [0, L], y: [low - (low < 0 ? room : 0), top + room] }); h.key = s.scenarioId; }
+    win.face(ctx);
+    const upto = spot(s, far.at).s;
+    const layers = (e) => {
+      const y = spotAt(list, e);
+      const Eth = s.f * e;
+      return [U(y), E0 - Eth, E0];
+    };
+    const fill = (piece, from, to, pick) => piece.draw((e) => { const d = from + e * (to - from); const [a, b] = pick(layers(d)); return [win.X(d), win.Y(a), win.Y(b), 0.01]; });
+    for (const [k, pick] of [['U', ([u]) => [0, u]], ['K', ([u, r]) => [min(u, r), r]], ['Eth', ([, r, e]) => [r, e]]]) {
+      fill(h[k].past, 0, here.s, pick);
+      fill(h[k].ahead, here.s, max(here.s, upto), pick);
     }
-    updateFatLine(h.track, pts);
-    updateFatLine(h.ground, [X0 - 0.3, Y0, 0, X0 + 10.8, Y0, 0]);
-    updateFatLine(h.zero, [X0 - 0.3, Y0 + state.zero, 0.01, X0 + 10.8, Y0 + state.zero, 0.01]);
-    h.zero.visible = Math.abs(state.zero) > 1e-9;
-    h.zeroName.visible = h.zero.visible;
-    h.zeroName.position.set(X0 + 10.4, Y0 + state.zero + 0.3, 0);
-    const { i, u } = locate(state);
-    const here = ps[i].p(u);
-    // The cart rides on top of the track: offset along the normal on the side away from the loop's centre.
-    const d = ps[i].d(u);
-    const dl = Math.hypot(d.x, d.y) || 1;
-    const n = { x: -d.y / dl, y: d.x / dl };
-    h.cart.position.set(X0 + here.x + n.x * 0.24, Y0 + here.y + n.y * 0.24, 0.05);
-    h.warn.visible = !!computed.stalls || !!computed.fallen;
-    h.warn.element.textContent = computed.stalls ? 'it never gets this far' : 'too slow: it has left the track';
-    h.warn.position.set(X0 + here.x, Y0 + here.y + (ps[i].loop ? -0.75 : 0.75), 0);
-    // The bars, in kilojoules, on a common scale.
-    const vals = [computed.U, computed.K, computed.Eth, computed.E0];
-    // Room for 3.4 units above the zero line and 1.4 below, where only a negative U can go.
-    const up = Math.max(...vals, 1e-9);
-    const down = Math.max(...vals.map((v) => -v), 1e-9);
-    const scale = Math.min(3.4 / up, 1.4 / down);
-    vals.forEach((val, k) => {
-      const x = -2.1 + k * 1.4;
-      const y1 = BASE + val * scale;
-      h.bars[k].visible = Math.abs(val * scale) > 0.02;
-      if (h.bars[k].visible) updateFatLine(h.bars[k], [x, BASE, 0.01, x, y1, 0.01]);
-      h.barNames[k].position.set(x, val >= 0 ? BASE - 0.45 : BASE + 0.4, 0);
-      h.barValues[k].element.textContent = String(fmt(val / 1000, 3)).replace('-', '−');
-      h.barValues[k].position.set(x, y1 + (val >= 0 ? 0.3 : -0.3), 0);
-    });
+    h.total.draw([[win.X(0), win.Y(E0), 0.03], [win.X(L), win.Y(E0), 0.03]]);
+    h.now.draw([[win.X(here.s), win.Y(min(0, U(here.y))), 0.04], [win.X(here.s), win.Y(E0), 0.04]]);
+    const right = here.s < 0.76 * L ? 1 : -1;
+    const kJ = (x) => `${fmt(x / 1000, 3)} kJ`;
+    const K = max(0, here.K);
+    for (const [k, a, b, text] of [['U', 0, U(here.y), `U ${kJ(U(here.y))}`], ['K', U(here.y), U(here.y) + K, `K ${kJ(K)}`], ['Eth', E0 - s.f * here.s, E0, `thermal ${kJ(s.f * here.s)}`]]) {
+      stage.say(tags[k], text);
+      tags[k].center.set(right > 0 ? 0 : 1, 0.5);
+      tags[k].element.style.color = right > 0 ? { U: CSS.blue, Eth: CSS.red }[k] || '' : '';
+      tags[k].position.set(win.X(here.s) + 0.12 * right, max(win.at.y[0] + 0.16, win.Y((a + b) / 2)), 0.05);
+      stage.show(tags[k], k !== 'Eth' || s.f > 0);
+    }
+    stage.say(tags.total, `total ${kJ(E0)}`);
+    tags.total.position.set(win.X(L) - 0.5, win.Y(E0) + 0.2, 0);
+    const over = !ctx.blind && at >= far.at - 1e-6 && far.why;
+    stage.say(tags.said, { off: 'Too slow: it leaves the track', stalls: 'It has no energy left to climb', stuck: 'Friction holds it: it never starts' }[far.why] || '');
+    tags.said.position.set(0.9, 3.95, 0);
+    stage.show(tags.said, !!over);
+    tags.hint.position.set(LEFT + 1.75, GROUND + s.h * q + 0.42, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
   law: () => [
     String.raw`K_0 + U_0 = K + U + E_{\text{th}},\qquad U = mgy,\quad E_{\text{th}} = fs`,

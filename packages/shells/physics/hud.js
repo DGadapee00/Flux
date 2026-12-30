@@ -319,7 +319,8 @@ export function createHUD(api, catalog) {
   labHost.addEventListener('input', () => api.userEdit?.());
   labHost.addEventListener('click', (e) => {
     const b = e.target.closest('button');
-    if (!b || b.disabled || /sweep|fit|play|focus/i.test(b.id)) return;
+    // A scene lab's chips load presets, and its row of buttons runs the clock and hides parts.
+    if (!b || b.disabled || b.closest('.scene-chips, .scene-row') || /sweep|fit|play|focus/i.test(b.id)) return;
     api.userEdit?.();
   });
 

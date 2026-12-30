@@ -82,7 +82,7 @@ export default {
   'ch13.soyuz': {
     traps: {
       dU: [
-        [($) => $.m * 9.81 * $.alt, 'That is mgh with the surface g held fixed. Over hundreds of kilometres the field changes, and the potential is −GMm/r.'],
+        [($) => $.m * 9.81 * $.alt, 'That is mgh with the surface g held fixed. Over hundreds of kilometers the field changes, and the potential is −GMm/r.'],
         [($) => gravityEnergy($.m, $.M, $.alt) - gravityEnergy($.m, $.M, $.R), 'That treats the altitude as a distance from the center. The orbit is at R + h.'],
       ],
       K: [

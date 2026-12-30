@@ -6,40 +6,80 @@
  * Closed form from momentum and the restitution. The check solves the same two equations by
  * eliminating one unknown, and checks the lost energy against ½μ(1−e²)v_rel².
  */
-import * as THREE from 'three';
 import { kineticEnergy } from '@flux/subjects/mechanics/energy.js';
 import { collide1D, impactLoss } from '@flux/subjects/mechanics/momentum.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { createLines, sizeOf } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { PURPLE, WHITE, createAim, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, createStage } from '@flux/shells/scene/stage.js';
+import { createBody, v3 } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const VEL = QUANTITY_COLORS.v;
+const { abs, max, min, round, sign } = Math;
 
-const SCENARIOS = [
-  { id: 'exchange', name: 'Equal masses, elastic', m1: 2, m2: 2, u1: 4, u2: 0, e: 1 },
-  { id: 'stick', name: 'Equal masses, they stick', m1: 2, m2: 2, u1: 4, u2: 0, e: 0 },
-  { id: 'heavy', name: 'Heavy target, elastic', m1: 2, m2: 6, u1: 4, u2: 0, e: 1 },
+const scenarios = [
+  { id: 'exchange', short: 'Equal', name: 'Equal masses, elastic', m1: 2, m2: 2, u1: 4, u2: 0, e: 1 },
+  { id: 'stick', short: 'They stick', name: 'Equal masses, they stick', m1: 2, m2: 2, u1: 4, u2: 0, e: 0 },
+  { id: 'heavy', short: 'Heavy target', name: 'Heavy target, elastic', m1: 2, m2: 6, u1: 4, u2: 0, e: 1 },
 ];
 
-function block(w, h) {
-  return fatLine(new Array(5 * 3).fill(0), { color: M.blue, width: 3 });
+/** The run has a unit of time before the hit and another after it. `REACH` is how far the fastest cart goes in one. */
+const time = clock({ end: () => 2, watch: 5 });
+const REACH = 2.7;
+const TRACK = 1.75;
+const FLOOR = -3.0;
+const TALL = 2.5;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const [one, two] = [[M.blue, CSS.blue], [M.gold, CSS.gold]];
+  const cm = stage.bead(0.08, M.purple || 0xb58bc8);
+  return {
+    stage, cm, carts: [createBody(stage, 'trolley', 0x3f8fb5), createBody(stage, 'trolley', 0xb98436)],
+    track: createLines(stage, { width: 5, opacity: 0.8, most: 1 }), stem: createLines(stage, { color: 0xb58bc8, width: 1.6, opacity: 0.8, answer: true, most: 1 }),
+    aims: [createAim(stage, { color: M.white, css: WHITE, rank: 9 }), createAim(stage, { color: M.white, css: WHITE, rank: 8 })],
+    out: [stage.force(M.white, WHITE, 9), stage.force(M.white, WHITE, 8)],
+    p: createBars(stage, [['1', ...one], ['2', ...two], ['1', ...one], ['2', ...two]], { w: 0.5 }),
+    K: createBars(stage, [['1', ...one], ['2', ...two], ['1', ...one], ['2', ...two], ['lost', M.red, CSS.red]], { w: 0.5 }),
+    level: createLines(stage, { color: M.teal, width: 2.4, opacity: 0.95, answer: true, most: 1 }), levelK: createLines(stage, { color: M.white, width: 1.8, opacity: 0.7, answer: true, most: 1 }),
+    tags: {
+      n: ['1', '2'].map((t, i) => stage.tag(t, { cls: 'name', color: [CSS.blue, CSS.gold][i], rank: 6 })),
+      cm: stage.tag('center of mass', { cls: 'part', color: PURPLE, rank: 5, answer: true }),
+      heads: [['momentum (kg·m/s)', -2.3], ['kinetic energy (J)', 2.05]].map(([t, x]) => stage.tag(t, { cls: 'part', rank: 7, x, y: 0.42 })),
+      sides: [['before', -3.15], ['after', -1.45], ['before', 0.9], ['after', 2.8]].map(([t, x]) => stage.tag(t, { cls: 'part', rank: 5, x, y: FLOOR - 0.72 })),
+      p: stage.tag('', { cls: 'part', color: CSS.teal, rank: 8, answer: true }),
+      warn: stage.tag('Cart 1 never catches cart 2', { cls: 'live', rank: 9, x: 0, y: 0.75 }),
+      hint: stage.tag('Drag a starting arrow', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-function setBlock(line, x, y, w, h, color) {
-  line.material.color.set(color);
-  updateFatLine(line, [
-    x - w, y, 0.02, x + w, y, 0.02, x + w, y + h, 0.02, x - w, y + h, 0.02, x - w, y, 0.02,
-  ]);
-}
-
-export default defineLab({
-  id: 'collide',
-  exam: 'u5',
-  title: 'Collisions',
-  hint: 'Slide the restitution from 1 (elastic) to 0 (they stick). Momentum is kept either way.',
-  orbit: false,
-  fit: { w: 12.2, h: 8.4 },
-  camera: { pos: new THREE.Vector3(0, -0.2, 24), target: new THREE.Vector3(0, -0.2, 0) },
-  scenarios: SCENARIOS,
+export default defineScene({
+  id: 'collide', exam: 'u5', title: 'Collisions', scenarios,
+  hint: 'Slide the restitution from 1 (elastic) to 0 (they stick). The momentum adds to the same total either way.',
+  scene: {
+    views: { side: { label: 'Side', flat: true, dir: [0, 0, 1], at: [0, -0.05, 0], w: 4.15, h: 4.1 } },
+    hand: {
+      parts: (h) => h.aims.map((a, i) => ({ grip: a.grip, axis: 'x', key: `u${i + 1}` })),
+      down(s, h) { take(s, h); s.t = 0; },
+      move(s, h, x, { key }) {
+        const i = key === 'u1' ? 0 : 1;
+        s[key] = min(12, max(-8, round(((x - h.from[i]) / h.unit) * 10) / 10));
+      },
+      up(s, h) { h.held = false; s.t = 0; time.pace(s); s.run.playing = true; },
+    },
+  },
+  sliders: [
+    ['e', 'Restitution e', [0, 1, 0.01]],
+    ['m1', 'Mass of cart 1 (kg)', [0.01, 20, 0.01], CSS.blue],
+    ['m2', 'Mass of cart 2 (kg)', [0.01, 20, 0.01], CSS.gold],
+    ['u1', 'Velocity of cart 1 (m/s)', [-8, 12, 0.01], CSS.blue],
+    ['u2', 'Velocity of cart 2 (m/s)', [-8, 12, 0.01], CSS.gold],
+  ],
+  ...time,
   predictions: [
     {
       id: 'collide-stick',
@@ -51,7 +91,7 @@ export default defineLab({
       ],
       mode: 'dir',
       expect: { lost: 'bigger' },
-      why: String.raw`An elastic collision keeps the kinetic energy, so the loss is zero. Sticking throws away the motion relative to the centre of mass, which is the most this collision can lose. Momentum is conserved in both.`,
+      why: String.raw`An elastic collision keeps the kinetic energy, so the loss is zero. Sticking throws away the motion relative to the center of mass, which is the most this collision can lose. Momentum is conserved in both.`,
     },
     {
       id: 'collide-speed',
@@ -77,55 +117,6 @@ export default defineLab({
       why: String.raw`Equal masses exchange velocities, so the incoming mass stops. A heavier target sends it back, and the velocity changes sign.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('exchange', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('co-m1', 'Incoming mass (kg)', 2, 0.01, 20, 0.01)}${sliderRow('co-m2', 'Target mass (kg)', 2, 0.01, 20, 0.01)}${sliderRow('co-u1', 'Incoming velocity (m/s)', 4, -8, 12, 0.01)}${sliderRow('co-u2', 'Target velocity (m/s)', 0, -8, 12, 0.01)}${sliderRow('co-e', 'Restitution e', 1, 0, 1, 0.01)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'co-m1', (s, v) => { s.m1 = v; });
-    bindSlider(api, 'co-m2', (s, v) => { s.m2 = v; });
-    bindSlider(api, 'co-u1', (s, v) => { s.u1 = v; });
-    bindSlider(api, 'co-u2', (s, v) => { s.u2 = v; });
-    bindSlider(api, 'co-e', (s, v) => { s.e = v; });
-  },
-  syncControls(state) {
-    putSlider('co-m1', state.m1, 2);
-    putSlider('co-m2', state.m2, 2);
-    putSlider('co-u1', state.u1, 2);
-    putSlider('co-u2', state.u2, 2);
-    putSlider('co-e', state.e, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const track = fatLine([-5.2, 0.55, 0, 5.2, 0.55, 0], { color: M.greyDark, width: 2.5 });
-    const bodies = [block(), block()];
-    bodies[1].material = bodies[1].material.clone();
-    const arrows = ['u1', 'u2', 'v1', 'v2'].map(() => new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, VEL, undefined, undefined, 0.018));
-    const names = ['1', '2'].map((t) => label(t, 0, 0, 0, 'graph-axis'));
-    const base = fatLine([-3.4, -2.15, 0, 3.4, -2.15, 0], { color: M.grey, width: 1.5 });
-    const bars = [0, 1, 2, 3].map((i) => fatLine([0, 0, 0, 0, 1, 0], { color: i < 2 ? M.teal : M.white, width: 14 }));
-    const barNames = ['p before', 'p after', 'K before', 'K after'].map((t) => label(t, 0, 0, 0, 'graph-axis'));
-    const title = label('momentum and energy', 0, -3.35, 0, 'graph-title');
-    group.add(track, ...bodies, ...arrows, ...names, base, ...bars, ...barNames, title);
-    group.visible = false;
-    return { group, bodies, arrows, names, bars, barNames };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     const hit = collide1D(state.m1, state.m2, state.u1, state.u2, state.e);
     const K0 = kineticEnergy(state.m1, state.u1) + kineticEnergy(state.m2, state.u2);
@@ -149,37 +140,73 @@ export default defineLab({
     const K = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
     return { v1, v2, K0, K, lost: impactLoss(m1, m2, u1, u2, e), p0: p, p: m1 * v1 + m2 * v2 };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.bodies) return;
-    ctx.grid.visible = false;
-    const w1 = Math.min(0.7, 0.28 + 0.12 * Math.sqrt(state.m1));
-    const w2 = Math.min(0.7, 0.28 + 0.12 * Math.sqrt(state.m2));
-    const y = 0.55;
-    const hgt = 0.7;
-    setBlock(h.bodies[0], -1.7, y, w1, hgt, M.blue);
-    setBlock(h.bodies[1], 1.7, y, w2, hgt, M.gold);
-    h.names[0].position.set(-1.7, y + hgt + 0.35, 0);
-    h.names[1].position.set(1.7, y + hgt + 0.35, 0);
-    const speeds = [state.u1, state.u2, computed.v1, computed.v2];
-    const scale = 1.5 / Math.max(2, ...speeds.map((v) => Math.abs(v)));
-    const spots = [[-1.7, 2.15], [1.7, 2.15], [-1.7, y + 0.35], [1.7, y + 0.35]];
-    speeds.forEach((v, i) => {
-      const [x, yy] = spots[i];
-      placeArrow(h.arrows[i], x, yy, x + v * scale, yy, 0.06);
+    const { stage, tags } = h;
+    const meet = s.u1 > s.u2;
+    const t = ctx.blind ? 0 : min(2, max(0, s.t));
+    const tau = meet ? t - 1 : t;
+    const after = meet && tau > 0;
+    const top = max(1e-30, abs(s.u1), abs(s.u2), ...(meet ? [abs(c.v1), abs(c.v2)] : []));
+    if (!h.held) h.unit = 1.25 / max(1e-30, abs(s.u1), abs(s.u2), abs(c.v1), abs(c.v2));
+    const k = REACH / top;
+    const big = max(s.m1, s.m2);
+    const size = [s.m1, s.m2].map((m) => max(0.62, 1.2 * Math.cbrt(m / big)));
+    const v = after ? [c.v1, c.v2] : [s.u1, s.u2];
+    h.track.draw([[-4.05, TRACK], [4.05, TRACK]]);
+    const place = [];
+    v.forEach((u, i) => {
+      const x = (i ? 0.5 : -0.5) * size[i] + k * u * tau;
+      place.push(x);
+      const seen = abs(x) < 4.05;
+      h.carts[i].o.visible = seen;
+      h.carts[i].place(x, TRACK + 0.03, 0, size[i]);
+      h.carts[i].roll(x / (0.07 * size[i]));
+      stage.show(tags.n[i], seen);
+      tags.n[i].position.set(x, TRACK - 0.26, 0);
+      const y = TRACK + 0.62 * size[i] + 0.3 + (i ? 0.42 : 0);
+      // The arrow for the start stays where the cart set off, so it can be held at any time.
+      const before = [s.u1, s.u2][i];
+      h.from ||= [0, 0];
+      if (!h.held) h.from[i] = max(-3.9, min(3.9, (i ? 0.5 : -0.5) * size[i] + (meet ? -k * before : 0)));
+      h.aims[i].set(v3(h.from[i], i ? 3.2 : 3.6, 0.3), v3(before * h.unit, 0, 0), `${fmt(before, 3)} m/s`, [0, 0.25, 0]);
+      h.aims[i].hold(!ctx.blind);
+      if (after && seen) h.out[i].set(v3(x, y, 0.3), v3(sign(u) || 1, 0, 0), abs(u) * h.unit, `${fmt(abs(u) < 1e-9 * top ? 0 : u, 3)} m/s`, v3(0, 0.27, 0)); else h.out[i].hide();
     });
-    const vals = [computed.p0, computed.p, computed.K0, computed.K];
-    const scaleB = 1.5 / Math.max(1, ...vals.map((v) => Math.abs(v)));
-    vals.forEach((val, i) => {
-      const x = -2.4 + i * 1.6;
-      const top = -2.15 + val * scaleB;
-      if (Math.abs(val * scaleB) < 0.03) h.bars[i].visible = false;
-      else {
-        h.bars[i].visible = true;
-        updateFatLine(h.bars[i], [x, -2.15, 0.02, x, top, 0.02]);
-      }
-      h.barNames[i].position.set(x, -2.7, 0);
-    });
+    const X = (s.m1 * place[0] + s.m2 * place[1]) / (s.m1 + s.m2);
+    h.cm.position.set(X, TRACK - 0.52, 0.1);
+    h.cm.visible = abs(X) < 4;
+    h.stem.draw([[X, TRACK - 0.05, 0.1], [X, TRACK - 0.52, 0.1]]);
+    h.stem.o.visible = h.cm.visible;
+    tags.cm.position.set(X, TRACK - 0.78, 0);
+    stage.show(tags.cm, h.cm.visible);
+    stage.show(tags.warn, !meet && !ctx.blind);
+
+    // Two stacks each time: cart 2 starts where cart 1 ends, so the far end is the total.
+    const stack = (a, b, x) => [{ x, from: 0, to: a, text: fmt(a, 3) }, { x: x + 0.6, from: a, to: a + b, text: fmt(b, 3) }];
+    const later = (rows) => rows.map((r) => ({ ...r, off: !after }));
+    const [a, b, a2, b2] = [s.m1 * s.u1, s.m2 * s.u2, s.m1 * c.v1, s.m2 * c.v2];
+    const levels = [0, a, a + b, ...(meet ? [a2, a2 + b2] : [])];
+    const [lo, hi] = [min(...levels), max(...levels)];
+    const kp = TALL / max(1e-30, hi - lo);
+    const y0 = FLOOR - lo * kp;
+    const clean = (rows) => rows.map((r) => ({ ...r, text: fmt(abs(r.to - r.from) < 1e-9 * (hi - lo) ? 0 : r.to - r.from, 3) }));
+    h.p.draw([...clean(stack(a, b, -3.45)), ...later(clean(stack(a2, b2, -1.75)))], { y: y0, k: kp, x: [-3.9, -0.7], under: FLOOR - 0.3, join: true });
+    h.level.draw([[-3.9, y0 + (a + b) * kp, 0.04], [-0.7, y0 + (a + b) * kp, 0.04]]);
+    stage.say(tags.p, `total ${fmt(c.p0, 3)}`);
+    tags.p.center.set(0, 0.5);
+    tags.p.position.set(-0.66, y0 + (a + b) * kp, 0);
+    const [K1, K2, L1, L2] = [kineticEnergy(s.m1, s.u1), kineticEnergy(s.m2, s.u2), kineticEnergy(s.m1, c.v1), kineticEnergy(s.m2, c.v2)];
+    const kK = TALL / max(1e-60, c.K0);
+    const lost = abs(c.lost) < 1e-9 * c.K0 ? 0 : c.lost;
+    const energy = [...stack(K1, K2, 0.6), ...later([...stack(L1, L2, 2.2), { x: 3.4, from: L1 + L2, to: L1 + L2 + lost, text: fmt(lost, 3) }])];
+    h.K.draw(energy.map((r) => ({ ...r, text: fmt(abs(r.to - r.from) < 1e-9 * c.K0 ? 0 : r.to - r.from, 3) })), { y: FLOOR, k: kK, x: [0.2, 3.8], under: FLOOR - 0.3, join: true });
+    h.levelK.draw([[0.2, FLOOR + TALL, 0.04], [3.8, FLOOR + TALL, 0.04]]);
+    for (const i of [1, 3]) stage.show(tags.sides[i], after);
+    tags.hint.position.set(2.3, 3.8, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && meet);
+    return [];
   },
   law() {
     return [String.raw`m_1 u_1 + m_2 u_2 = m_1 v_1 + m_2 v_2`, String.raw`v_2 - v_1 = e\,(u_1 - u_2)`];

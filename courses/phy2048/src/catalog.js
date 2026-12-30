@@ -30,7 +30,7 @@ export const UNITS = [
     title: "Newton's laws and their applications",
     chapters: ['5', '6'],
     date: null,
-    labs: ['incline', 'atwood', 'banked-curve', 'drag', 'elevator-scale', 'skydiver'],
+    labs: ['incline', 'atwood', 'banked-curve', 'drag', 'elevator-scale'],
     coming: [],
   },
   {
@@ -84,7 +84,7 @@ export const UNITS = [
     title: 'Gravitation',
     chapters: ['13'],
     date: null,
-    labs: ['orbit', 'kepler', 'iss-orbit'],
+    labs: ['orbit', 'kepler'],
     coming: [],
   },
   {
@@ -93,7 +93,7 @@ export const UNITS = [
     title: 'Fluid mechanics',
     chapters: ['14'],
     date: null,
-    labs: ['pressure-depth', 'buoyancy', 'bernoulli', 'brake-hydraulics', 'fire-hose'],
+    labs: ['pressure-depth', 'buoyancy', 'bernoulli', 'brake-hydraulics'],
     coming: [],
   },
   {
@@ -111,7 +111,7 @@ export const UNITS = [
     title: 'Waves',
     chapters: ['16'],
     date: null,
-    labs: ['traveling-wave', 'standing-wave', 'guitar-string'],
+    labs: ['traveling-wave', 'superposition', 'standing-wave', 'guitar-string'],
     coming: [],
   },
   {
@@ -120,9 +120,22 @@ export const UNITS = [
     title: 'Sound',
     chapters: ['17'],
     date: null,
-    labs: ['intensity', 'pipe-modes', 'doppler', 'train-horn'],
+    labs: ['intensity', 'pipe-modes', 'doppler'],
     coming: [],
   },
+];
+
+/**
+ * Exams that cover several units. There is no syllabus, so the scopes, sizes and times are Flux's: a
+ * midterm after energy, one after gravitation, and a final over the whole course.
+ */
+const span = (from, to) => UNITS.slice(from - 1, to).map((unit) => unit.id);
+export const BLOCK_EXAMS = [
+  { id: 'midterm1', title: 'Midterm 1', units: span(1, 4), size: 10, minutes: 75 },
+  { id: 'midterm2', title: 'Midterm 2', units: span(5, 9), size: 10, minutes: 75 },
+  { id: 'final', title: 'Final exam', units: span(1, 13), size: 17, minutes: 120 },
+  // Short questions with four choices, three minutes each. They are a set of their own.
+  { id: 'fe', title: 'FE-style', units: span(1, 13), size: 16, minutes: 48, own: true },
 ];
 
 export const CHAPTERS = {
@@ -157,6 +170,9 @@ export function unitById(id) {
   return UNITS.find((unit) => unit.id === id) || null;
 }
 
+/** Labs that were folded into another. A saved link to the old one opens the new one. */
+export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit', 'fire-hose': 'bernoulli', 'train-horn': 'doppler' };
+
 /** The shell's names for these: a unit is what other courses call an exam. */
 export const EXAMS = UNITS;
 
@@ -174,7 +190,6 @@ export const LAB_META = {
   'banked-curve': { id: 'banked-curve', exam: 'u3', title: 'Banked curve' },
   drag: { id: 'drag', exam: 'u3', title: 'Drag' },
   'elevator-scale': { id: 'elevator-scale', exam: 'u3', title: 'Elevator scale', app: true },
-  skydiver: { id: 'skydiver', exam: 'u3', title: 'Skydiver', app: true },
   'work-energy': { id: 'work-energy', exam: 'u4', title: 'Work and energy' },
   'work-path': { id: 'work-path', exam: 'u4', title: 'Work along a path' },
   track: { id: 'track', exam: 'u4', title: 'Energy track' },
@@ -202,23 +217,21 @@ export const LAB_META = {
   'car-balance': { id: 'car-balance', exam: 'u8', title: 'Car weight balance', app: true },
   orbit: { id: 'orbit', exam: 'u9', title: 'Orbit' },
   kepler: { id: 'kepler', exam: 'u9', title: "Kepler's laws" },
-  'iss-orbit': { id: 'iss-orbit', exam: 'u9', title: 'ISS orbit', app: true },
   'pressure-depth': { id: 'pressure-depth', exam: 'u10', title: 'Pressure and depth' },
   buoyancy: { id: 'buoyancy', exam: 'u10', title: 'Buoyancy' },
   bernoulli: { id: 'bernoulli', exam: 'u10', title: 'Bernoulli' },
   'brake-hydraulics': { id: 'brake-hydraulics', exam: 'u10', title: 'Brake hydraulics', app: true },
-  'fire-hose': { id: 'fire-hose', exam: 'u10', title: 'Fire hose', app: true },
   'spring-mass': { id: 'spring-mass', exam: 'u11', title: 'Spring and mass' },
   pendulum: { id: 'pendulum', exam: 'u11', title: 'Pendulum' },
   resonance: { id: 'resonance', exam: 'u11', title: 'Resonance' },
   'skyscraper-damper': { id: 'skyscraper-damper', exam: 'u11', title: 'Skyscraper damper', app: true },
   'traveling-wave': { id: 'traveling-wave', exam: 'u12', title: 'Traveling wave' },
+  superposition: { id: 'superposition', exam: 'u12', title: 'Adding waves' },
   'standing-wave': { id: 'standing-wave', exam: 'u12', title: 'Standing wave' },
   'guitar-string': { id: 'guitar-string', exam: 'u12', title: 'Guitar string', app: true },
   intensity: { id: 'intensity', exam: 'u13', title: 'Intensity' },
   'pipe-modes': { id: 'pipe-modes', exam: 'u13', title: 'Pipe modes' },
   doppler: { id: 'doppler', exam: 'u13', title: 'Doppler effect' },
-  'train-horn': { id: 'train-horn', exam: 'u13', title: 'Train horn', app: true },
 };
 
 export function examById(id) {

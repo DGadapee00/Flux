@@ -8,17 +8,25 @@
  * radius 25 cm, mass 5 kg, a 25 m drop, Mars g = 3.71 m/s², modeled as a hoop.
  * The book prints 9.63 m/s.
  */
-import * as THREE from 'three';
 import { inertiaDisk, inertiaHoop, inertiaSphere, rollingSpeed } from '@flux/subjects/mechanics/rotation.js';
-import { M, QUANTITY_COLORS, fatLine, label, updateFatLine } from '../scene/kit.js';
-import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
+import { createBlock, createLines } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { PURPLE, WHITE, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createFace, createRoller, paint, v3 } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, watchSpeed } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const SHAPES = [['hoop', 'Thin hoop, the book model'], ['disk', 'Solid disk'], ['sphere', 'Solid sphere'], ['slide', 'Slides, no friction']];
-const base = { shape: 'hoop', m: 5, R: 0.25, h: 25, g: 3.71, theta: 20 };
-const SCENARIOS = [
-  { ...base, id: 'mars', name: 'Curiosity’s wheel, a hoop, 25 m down on Mars' },
-  { ...base, id: 'slide', name: 'The same drop with no friction, so it slides', shape: 'slide' },
-  { ...base, id: 'earth', name: 'The same hoop dropped 25 m on Earth', g: 9.81 },
+const { PI, cos, max, min, round, sin, sqrt } = Math;
+
+const SHAPES = [['hoop', 'Thin hoop'], ['disk', 'Solid disk'], ['sphere', 'Solid sphere'], ['slide', 'Slides, no friction']];
+const base = { shape: 'hoop', m: 5, R: 0.25, h: 25, g: 3.71, theta: 20, t: 0 };
+const scenarios = [
+  { ...base, id: 'mars', short: 'On Mars', name: 'Curiosity’s wheel, a hoop, 25 m down on Mars' },
+  { ...base, id: 'slide', short: 'It slides', name: 'The same drop with no friction, so it slides', shape: 'slide' },
+  { ...base, id: 'earth', short: 'On Earth', name: 'The same hoop dropped 25 m on Earth', g: 9.81 },
 ];
 
 function moment(state) {
@@ -59,24 +67,61 @@ function stepped(state) {
   return { ...exact, v, omega, Ktrans: 0.5 * state.m * v * v, Krot: 0.5 * I * omega * omega };
 }
 
-function ring(x, y, r) {
-  const pts = [];
-  for (let i = 0; i <= 40; i += 1) {
-    const a = (i / 40) * Math.PI * 2;
-    pts.push(x + r * Math.cos(a), y + r * Math.sin(a), 0.03);
-  }
-  return pts;
+/** How long the wheel and a block with no friction take over the same slope, from rest. */
+const lasts = (s, k) => sqrt((2 * s.h * (1 + k)) / s.g) / sin((s.theta * PI) / 180);
+const time = clock({ end: (s) => lasts(s, closed(s).k) });
+const pace = (s) => { s.run.speed = watchSpeed(time.end(s), 4, 6); };
+
+const FOOT = [2.55, 0.35];
+const LOW = -3.05;
+/** Scene units for each metre of drop, so that the slope fills the picture. */
+const sizeOf = (s) => min(2.8, 4.8 * Math.tan((s.theta * PI) / 180)) / s.h;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const block = createBlock(stage, { w: 0.62, h: 0.36, d: 0.4 });
+  Object.assign(block.o, { material: paint(0x8a857f, { transparent: true, opacity: 0.6 }) });
+  const knob = stage.bead(0.11, M.white, false);
+  const line = (color, opacity = 1, width = 3.2) => createLines(stage, { color, width, opacity, answer: true, most: 60 });
+  return {
+    stage, block, wheel: createRoller(stage, { color: 0x9a6b4f, depth: 0.3 }), knob, hold: grip(knob, 0.5),
+    soil: createFace(stage, { n: 4, color: 0x6b4230, opacity: 0.55, answer: false }), ground: createLines(stage, { width: 3, opacity: 0.85, most: 4 }), drop: createLines(stage, { color: M.blue, width: 2, opacity: 0.8, most: 40 }),
+    v: stage.force(M.white, WHITE, 8), u: stage.force(M.grey, WHITE, 6),
+    bars: createBars(stage, [['mgh lost', M.blue, CSS.blue], ['½mv²', M.white, WHITE], ['½Iω²', M.purple, PURPLE]], { w: 0.7 }),
+    win: createWindow(stage, { x: { name: 'height fallen', unit: 'm', at: [0.55, 3.75], n: 4 }, y: { name: 'v', unit: 'm/s', at: [-2.9, -0.85], n: 4, secret: true } }),
+    roll: line(M.yellow), slide: line(M.white, 0.5, 2.2), dots: [stage.bead(0.08, M.white), stage.bead(0.1, M.yellow)],
+    tags: {
+      h: stage.tag('', { color: CSS.blue, rank: 9, given: true }), th: stage.tag('', { cls: 'part', rank: 6, given: true }), ghost: stage.tag('slides, no friction', { cls: 'part', rank: 5 }),
+      roll: stage.tag('', { cls: 'part', color: CSS.yellow, rank: 7, answer: true }), slide: stage.tag('slides', { cls: 'part', rank: 6, answer: true }), energy: stage.tag('energy of the wheel (J)', { cls: 'part', rank: 6, x: -2.1, y: -0.32 }),
+      hint: stage.tag('Drag the top of the slope', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-export default defineLab({
-  id: 'rover-wheel',
-  exam: 'u7',
-  title: 'Rover wheel',
+export default defineScene({
+  id: 'rover-wheel', exam: 'u7', title: 'Rover wheel', scenarios,
   hint: 'A rolling wheel is slower than a slide down the same drop. Part of the energy is in the spin.',
-  orbit: false,
-  fit: { w: 12.4, h: 8.2 },
-  camera: { pos: new THREE.Vector3(0, 0.1, 24), target: new THREE.Vector3(0, 0.1, 0) },
-  scenarios: SCENARIOS,
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.15, 0], w: 4.1, h: 4.1 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'y', key: 'h' }],
+      down(s, h) { take(s, h); h.K = sizeOf(s); s.t = 0; },
+      move(s, h, y) { const top = min(3.2, 6 * Math.tan((s.theta * PI) / 180)); s.h = max(1, round((min(top, max(0.4, y - FOOT[1])) / h.K) * 2) / 2); },
+      up(s, h) { h.held = false; pace(s); s.t = 0; s.run.playing = true; },
+    },
+  },
+  choices: [['shape', 'Body', SHAPES]],
+  sliders: [
+    ['h', 'Drop (m)', [1, 60, 0.5], CSS.blue],
+    ['theta', 'Slope (°)', [10, 45, 1]],
+    ['g', 'g (m/s²)', [1, 12, 0.01]],
+    ['m', 'Mass (kg)', [1, 20, 0.1]],
+    ['R', 'Radius (m)', [0.05, 1, 0.01]],
+  ],
+  set(s, key, x) { s[key] = x; pace(s); s.t = min(s.t, time.end(s)); },
+  ...time,
+  pace,
   predictions: [
     {
       id: 'rover-drop',
@@ -108,74 +153,80 @@ export default defineLab({
       why: String.raw`A slide puts the whole drop into $\frac12 mv^2$. Rolling also fills $\frac12 I\omega^2$, so the center is slower.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('mars', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${selectRow('rw-shape', 'Model', SHAPES, 'hoop')}${sliderRow('rw-m', 'Mass (kg)', 5, 1, 20, 0.1)}${sliderRow('rw-R', 'Radius (m)', 0.25, 0.05, 1, 0.01)}${sliderRow('rw-h', 'Drop (m)', 25, 1, 40, 0.5)}${sliderRow('rw-g', 'g (m/s²)', 3.71, 1, 12, 0.01)}${sliderRow('rw-th', 'Slope (°)', 20, 10, 45, 1)}</div>`;
-  },
-  bind(api) {
-    bindSelect(api, 'rw-shape', (s, v) => { s.shape = v; });
-    bindSlider(api, 'rw-m', (s, v) => { s.m = v; });
-    bindSlider(api, 'rw-R', (s, v) => { s.R = v; });
-    bindSlider(api, 'rw-h', (s, v) => { s.h = v; });
-    bindSlider(api, 'rw-g', (s, v) => { s.g = v; });
-    bindSlider(api, 'rw-th', (s, v) => { s.theta = v; });
-  },
-  syncControls(state) {
-    putSelect('rw-shape', state.shape);
-    putSlider('rw-m', state.m, 1);
-    putSlider('rw-R', state.R, 2);
-    putSlider('rw-h', state.h, 1);
-    putSlider('rw-g', state.g, 2);
-    putSlider('rw-th', state.theta, 0);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const basin = fatLine([-3.2, 1.4, 0, 0.4, -1.6, 0, 3.2, -1.6, 0], { color: M.grey, width: 2 });
-    const wheel = fatLine(new Array(41 * 3).fill(0), { color: M.blue, width: 2.5 });
-    const hub = fatLine(new Array(6).fill(0), { color: M.gold, width: 2 });
-    const kTrans = fatLine(new Array(6).fill(0), { color: QUANTITY_COLORS.v, width: 8 });
-    const kRot = fatLine(new Array(6).fill(0), { color: M.gold, width: 8 });
-    const n1 = label('move', 0, 0, 0, 'graph-axis');
-    const n2 = label('spin', 0, 0, 0, 'graph-axis');
-    group.add(basin, wheel, hub, kTrans, kRot, n1, n2);
-    group.visible = false;
-    return { group, basin, wheel, hub, kTrans, kRot, n1, n2 };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     Object.assign(computed, closed(state));
   },
   second(state) {
     return stepped(state);
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.wheel) return;
-    ctx.grid.visible = false;
-    updateFatLine(h.wheel, ring(-1.15, -0.15, 0.72));
-    updateFatLine(h.hub, [-1.15 - 0.55, -0.15, 0.04, -1.15 + 0.55, -0.15, 0.04]);
-    const scale = 1.6 / Math.max(computed.Ktrans, computed.Krot, 1);
-    const y0 = -1.5;
-    updateFatLine(h.kTrans, [0.8, y0, 0.02, 0.8, y0 + computed.Ktrans * scale, 0.02]);
-    updateFatLine(h.kRot, [1.8, y0, 0.02, 1.8, y0 + Math.max(computed.Krot, 0) * scale, 0.02]);
-    h.n1.position.set(0.8, y0 - 0.35, 0);
-    h.n2.position.set(1.8, y0 - 0.35, 0);
-    void state;
+    const { stage, tags, win } = h;
+    const slides = s.shape === 'slide';
+    const T = time.end(s);
+    const t = ctx.blind ? 0 : min(T, max(0, s.t));
+    if (!h.held) h.K = sizeOf(s);
+    const th = (s.theta * PI) / 180;
+    const [ux, uy, nx, ny] = [cos(th), -sin(th), sin(th), cos(th)];
+    const tall = h.K * s.h;
+    const head = [FOOT[0] - tall / Math.tan(th), FOOT[1] + tall];
+    const len = tall / sin(th);
+    // The wheel is drawn far larger than the slope would make it, so that its turning shows.
+    const r = 0.32;
+    const run = len - 2 * r - 0.1;
+    const fell = (k) => min(1, (t / lasts(s, k)) ** 2);
+    const spot = (f, up) => [head[0] + (r + 0.1 + run * f) * ux + up * nx, head[1] + (r + 0.1 + run * f) * uy + up * ny];
+    const f = fell(c.k);
+    const W = spot(f, r);
+    h.wheel.shape(slides ? 'hoop' : s.shape);
+    h.wheel.place(...W, slides ? 0 : -(run * f) / r, r, 0.25);
+    const g = fell(0);
+    const Q = spot(g, 0.18);
+    h.block.place(...Q, -th);
+    h.block.o.position.z = -0.35;
+    h.block.o.visible = !slides;
+    h.ground.draw([head, FOOT, [3.85, FOOT[1]]]);
+    h.soil.draw([[head[0], FOOT[1], -0.3], [FOOT[0], FOOT[1], -0.3], [...head, -0.3], [...head, -0.3]]);
+    h.knob.position.set(...head, 0.3);
+    h.knob.visible = h.hold.visible = !ctx.blind;
+    const X = head[0] - 0.22;
+    h.drop.draw([[X, head[1]], [X, FOOT[1]]], [[X - 0.1, FOOT[1]], [X + 0.1, FOOT[1]]]);
+    stage.say(tags.h, `h = ${fmt(s.h, 3)} m`);
+    tags.h.position.set(max(-3.2, X + 0.72), FOOT[1] - 0.24, 0);
+    stage.say(tags.th, `${fmt(s.theta, 3)}°`);
+    tags.th.position.set(FOOT[0] - 1.25, FOOT[1] + 0.2, 0);
+    const v = c.v * sqrt(f);
+    const u = sqrt(2 * s.g * s.h * g);
+    const K = 0.95 / sqrt(2 * s.g * s.h);
+    const down = v3(ux, uy, 0);
+    const live = !h.held && t > 0;
+    if (live) h.v.set(v3(...W, 0.75), down, v * K, `${fmt(v, 3)} m/s`, v3(0.55 * nx - 0.1, 0.5 * ny, 0)); else h.v.hide();
+    if (live && !slides && g < 1) h.u.set(v3(...Q, 0.1), down, u * K, `${fmt(u, 3)} m/s`, v3(0.6 * nx + 0.25, 0.5 * ny, 0)); else h.u.hide();
+    tags.ghost.position.set(3.1, FOOT[1] - 0.24, 0);
+    stage.show(tags.ghost, !slides && g >= 1);
+
+    const all = s.m * s.g * s.h;
+    const [lost, move, spin] = [all * f, 0.5 * s.m * v * v, 0.5 * c.I * (slides ? 0 : v / s.R) ** 2];
+    h.bars.draw([
+      { x: -3.35, from: 0, to: lost, text: fmt(lost, 3) }, { x: -2.15, from: 0, to: move, text: fmt(move, 3) }, { x: -0.95, from: move, to: move + spin, text: fmt(spin, 3), off: slides },
+    ], { y: LOW, k: 2.15 / all, x: [-3.85, -0.45], under: LOW - 0.26, join: true });
+
+    const most = max(sqrt(2 * s.g * s.h), 1e-9);
+    if (!h.held) win.fit({ x: [0, 1.06 * s.h], y: [0, 1.12 * most] });
+    win.face(ctx);
+    const put = (y, k, z = 0.05) => [win.X(y), min(win.at.y[1], win.Y(sqrt((2 * s.g * y) / (1 + k)))), z];
+    const curve = (k) => Array.from({ length: 51 }, (_, i) => put(min(s.h, win.range.x[1]) * (i / 50) ** 2, k));
+    h.slide.draw(curve(0)); h.roll.draw(...(slides ? [] : [curve(c.k)]));
+    h.dots[0].position.set(...put(s.h * g, 0, 0.09)); h.dots[1].position.set(...put(s.h * f, c.k, 0.1));
+    h.dots[0].visible = !slides;
+    tags.slide.position.set(win.X(0.36 * s.h), put(0.36 * s.h, 0)[1] + 0.26, 0);
+    stage.say(tags.roll, `${{ hoop: 'hoop', disk: 'disk', sphere: 'sphere' }[s.shape] || ''} rolls`);
+    tags.roll.position.set(win.X(0.72 * s.h), put(0.72 * s.h, c.k)[1] - 0.27, 0);
+    stage.show(tags.roll, !slides);
+    tags.hint.position.set(min(2.4, head[0] + 1.5), head[1] + 0.55, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
   law: (state) => (state.shape === 'slide'
     ? [String.raw`v = \sqrt{2gh}`]
@@ -193,10 +244,10 @@ export default defineLab({
       title: 'Some of the drop is in the spin',
       body: [
         String.raw`The wheel arrives at $${fmt(computed.v)}$ m/s. Translation holds $${fmt(computed.Ktrans)}$ J and rotation $${fmt(computed.Krot)}$ J.`,
-        state.scenarioId === 'mars'
-          ? 'The book prints 9.63 m/s. The wheel is a thin hoop, so k = 1 and v = √(gh) on Mars, where the book uses g = 3.71 m/s². The 5 kg cancels.'
+        state.shape === 'hoop'
+          ? 'The wheel is a thin hoop, so k = 1 and v = √(gh). Its mass cancels.'
           : 'A steeper slope changes the time, not this speed. Without slipping, the drop and the shape are the whole story.',
-        String.raw`<b>What the course model leaves out.</b> A real rover wheel is not a thin hoop, and the basin is not a straight ramp. The tire sinks, and the sand drags. The book’s 25 cm, 5 kg, 25 m, and 3.71 m/s² are the figures for this example. The no-friction slide is a comparison, not a second reading of the book.`,
+        String.raw`<b>What the model leaves out.</b> A real rover wheel is not a thin hoop, and the basin is not a straight ramp. The tire sinks, and the sand drags. The no-friction slide is there to compare with.`,
       ],
     };
   },

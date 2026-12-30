@@ -127,6 +127,89 @@ export default {
       ],
     },
   },
+  'ch11.uphill': {
+    traps: {
+      s: [
+        [($) => ($.v0 * $.v0) / (2 * G * Math.sin($.theta * DEG)), 'That is a block sliding up with no friction. A rolling body also brings its spin energy, so it goes 1 + k times as far.'],
+        [($) => ((1 + kOf($.shape)) * $.v0 * $.v0) / (2 * G), 'That is the height it gains. The distance along the hill is that height divided by sinθ.'],
+      ],
+      t: [
+        [($) => $.v0 / (G * Math.sin($.theta * DEG)), 'That uses g sinθ for the slowing. A rolling body slows at g sinθ/(1 + k).'],
+        [($) => $.s / $.v0, 'That uses the starting speed for the whole climb. The average speed is half of it.'],
+      ],
+    },
+  },
+  'ch11.yoyo': {
+    traps: {
+      a: [
+        [() => (2 / 3) * G, 'That is a string wound on the rim. This one is on the axle, so the lever arm is r and k is R²/(2r²).'],
+        [($) => G / (1 + ($.R * $.R) / ($.r * $.r)), 'That uses I = mR², a hoop. A solid disk has half of that.'],
+      ],
+      T: [
+        [($) => $.m * G, 'That is the weight. The yo-yo speeds up as it falls, so the string pulls with less than that.'],
+        [($) => $.m * $.a, 'That is the net force, ma. The tension is mg − ma.'],
+      ],
+      alpha: [
+        [($) => $.a / $.R, 'The string unwinds from the axle, so a = rα with the axle’s radius r.'],
+      ],
+    },
+  },
+  'ch11.skid': {
+    traps: {
+      v: [
+        [($) => $.v0 / 2, 'That is right for a hoop only. The answer is v₀/(1 + k), and k depends on the shape.'],
+        [($) => $.v0 / Math.sqrt(1 + kOf($.shape)), 'That keeps the kinetic energy. Kinetic friction takes some of it away during the skid.'],
+      ],
+      t: [
+        [($) => $.v0 / ($.mu * G), 'That is the time to stop a block. The skid ends sooner, when the rim matches the center.'],
+      ],
+      d: [
+        [($) => ($.v0 * $.v0) / (2 * $.mu * G), 'That is the distance to stop a block. The skid ends at the rolling speed, not at rest.'],
+        [($) => $.v0 * $.t, 'That uses the starting speed for the whole skid. The center slows as it goes.'],
+      ],
+    },
+  },
+  'ch11.platform': {
+    traps: {
+      rpm1: [
+        [($) => ($.rpm * $.r0 * $.r0) / ($.r * $.r), 'That leaves out the platform. Its own moment stays the same while the people move.'],
+        [($) => $.rpm * Math.sqrt(($.I + $.n * $.m * $.r0 ** 2) / ($.I + $.n * $.m * $.r ** 2)), 'That keeps the kinetic energy. The people do work as they walk in, so K rises. L is what stays.'],
+        [($) => ($.rpm * ($.I + $.m * $.r0 ** 2)) / ($.I + $.m * $.r ** 2), 'That counts one person. Every one of them moves in.'],
+      ],
+      work: [
+        [() => 0, 'K is not kept here. Each person has to push inward to walk in, and that work goes into the spin.'],
+        [($) => ($.work * 3600) / (4 * Math.PI ** 2), 'That puts rev/min into ½Iω². The formula needs rad/s.'],
+      ],
+    },
+  },
+  'ch11.clay': {
+    traps: {
+      w: [
+        [($) => ($.m * $.v * $.part) / ((($.M / 12) + $.m * $.part * $.part) * $.L), 'That is a rod about its middle. This one turns about its end, so it is ⅓ML².'],
+        [($) => (3 * $.m * $.v * $.part) / ($.M * $.L), 'That leaves the clay out of the moment of inertia. It sticks, so it turns with the rod.'],
+        [($) => $.v / ($.part * $.L), 'That gives the rod the speed the clay had before the hit. The clay slows when it hits.'],
+      ],
+      lost: [
+        [() => 0, 'The clay sticks, so the hit is inelastic. Compare ½Iω² with ½mv².'],
+        [($) => 100 - $.lost, 'That is the share that is left. The question asks for the share lost.'],
+      ],
+      swing: [
+        [($) => Math.acos(Math.max(-1, 1 - ($.v * $.v) / (2 * G * $.part * $.L))) * 57.29578, 'That gives the clay all of its first speed after the hit. Most of the kinetic energy is lost when it sticks.'],
+      ],
+    },
+  },
+  'ch11.wheel-spin': {
+    traps: {
+      L: [
+        [($) => ($.m * G * $.d) / $.T, 'That divides by T. The rate is Ω = 2π/T, so L = mgdT/(2π) needs a multiplication by T.'],
+        [($) => $.m * G * $.d * $.T, 'That uses 1/T for the precession rate. In radians per second it is 2π/T.'],
+      ],
+      rev: [
+        [($) => $.rev * 2 * Math.PI, 'That is ω in rad/s. Divide by 2π for turns per second.'],
+        [($) => ($.shape === 'hoop' ? $.rev * 2 : $.rev / 2), 'That uses the other shape. A thin hoop is mR² and a solid disk is ½mR².'],
+      ],
+    },
+  },
   'ch11.precess': {
     traps: {
       omegaP: [

@@ -8,27 +8,33 @@
  * observer's velocity is subtracted instead. The primary computation adds components. The check
  * solves the same triangle with the law of cosines for its length and the sine rule for its angle.
  */
-import * as THREE from 'three';
 import { add, angle2D, fromAngle2D, mag, scale } from '@flux/subjects/mechanics/vectors.js';
 import { relativeVelocity } from '@flux/subjects/mechanics/kinematics.js';
-import { Arrow, M, label, labelBeside, placeArrow, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindLogSlider, bindSlider, defineLab, fmt, logSliderRow, putLogSlider, putSlider, sliderRow } from './define.js';
+import { createFlashes } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { WHITE, createAim, createLink, take } from '@flux/shells/scene/parts.js';
+import { niceStep } from '@flux/shells/scene/run.js';
+import { CSS, M, createStage } from '@flux/shells/scene/stage.js';
+import { createBody, v3 } from '../scene/bodies.js';
+import { createMap, easeFrame, flat3 } from '../scene/frames.js';
+import { defineScene } from '../scene/lab.js';
+import { fmt } from './define.js';
 
+const { abs, atan2, hypot, max, min, round } = Math;
 const DEG = Math.PI / 180;
-const FRAME = M.teal;
-const RESULT = M.gold;
 
 /** What each arrow is, by scenario. `minus` means the second velocity is the observer's, and is subtracted. */
 const NAMES = {
-  river: { u: 'boat in the water', w: 'current', r: 'boat over the ground', minus: false },
-  plane: { u: 'plane in the air', w: 'wind', r: 'plane over the ground', minus: false },
-  truck: { u: 'car over the ground', w: 'minus the truck', r: 'car seen from the truck', minus: true },
+  river: { u: 'boat in the water', w: 'current', r: 'boat over the ground', minus: false, body: 'boat', ride: 'Seen from the water', tags: ['heading', 'current', 'track'] },
+  plane: { u: 'plane in the air', w: 'wind', r: 'plane over the ground', minus: false, body: 'plane', ride: 'Seen from the air', tags: ['heading', 'wind', 'track'] },
+  truck: { u: 'car over the ground', w: 'minus the truck', r: 'car seen from the truck', minus: true, body: 'car', ride: 'Seen from the truck', tags: ['car', '− truck', 'seen from truck'] },
 };
 
-const SCENARIOS = [
-  { id: 'river', name: 'A boat crossing a 60 m river', kind: 'river', unit: 'm/s', u: { s: 4.5, dir: 90 }, w: { s: 3, dir: 0 }, width: 60 },
-  { id: 'plane', name: 'A plane in a wind from the northeast', kind: 'plane', unit: 'km/h', u: { s: 300, dir: 77.75 }, w: { s: 90, dir: 225 }, width: 0 },
-  { id: 'truck', name: 'A car seen from a truck', kind: 'truck', unit: 'km/h', u: { s: 80, dir: 0 }, w: { s: 70, dir: 270 }, width: 0 },
+const off = { ride: false };
+const scenarios = [
+  { id: 'river', short: 'River', name: 'A boat crossing a 60 m river', kind: 'river', unit: 'm/s', u: { s: 4.5, dir: 90 }, w: { s: 3, dir: 0 }, width: 60, show: off },
+  { id: 'plane', short: 'Plane', name: 'A plane in a wind from the northeast', kind: 'plane', unit: 'km/h', u: { s: 300, dir: 77.75 }, w: { s: 90, dir: 225 }, width: 0, show: off },
+  { id: 'truck', short: 'Truck', name: 'A car seen from a truck', kind: 'truck', unit: 'km/h', u: { s: 80, dir: 0 }, w: { s: 70, dir: 270 }, width: 0, show: off },
 ];
 
 /** The second arrow of the triangle: the frame's velocity, or minus the observer's. */
@@ -39,15 +45,94 @@ function secondArrow(state) {
 
 const wrap180 = (d) => ((((d + 180) % 360) + 360) % 360) - 180;
 
-export default defineLab({
-  id: 'relative-motion',
-  exam: 'u2',
-  title: 'Relative motion',
-  hint: 'Two velocities add tip to tail. Turn the heading, change the current, and watch the track.',
-  orbit: false,
-  fit: { w: 12, h: 10.6 },
-  camera: { pos: new THREE.Vector3(0, 0, 24), target: new THREE.Vector3(0, 0, 0) },
-  scenarios: SCENARIOS,
+/** The three velocities, how long the run is, and how many scene units one unit of distance takes. */
+function trip(s) {
+  const u = fromAngle2D(s.u.s, s.u.dir);
+  const w = fromAngle2D(s.w.s, s.w.dir);
+  const { minus } = NAMES[s.kind];
+  const r = minus ? relativeVelocity(u, w) : add(u, w);
+  const ground = minus ? u : r;
+  const seen = minus ? r : u;
+  if (s.kind === 'river') {
+    const T = r.y > 1e-3 * s.u.s ? s.width / r.y : (1.5 * s.width) / max(s.u.s, s.w.s, 1e-9);
+    const wide = max(abs(ground.x), abs(seen.x)) * T;
+    return { u, w, r, ground, seen, T, K: min(4.2 / s.width, wide ? 6 / wide : Infinity) };
+  }
+  return { u, w, r, ground, seen, T: 1, K: 5 / max(mag(ground), mag(seen), mag(w), 1e-9) };
+}
+const time = clock({ end: (s) => trip(s).T, watch: 6 });
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const map = createMap(stage);
+  const link = (color, width, o = {}) => createLink(stage, { color, width, opacity: 0.9, ...o });
+  const names = { u: WHITE, w: CSS.teal };
+  return {
+    stage, map,
+    bodies: { boat: createBody(stage, 'boatTop', 0xb4553f), plane: createBody(stage, 'planeTop', 0x4f86a8), car: createBody(stage, 'carTop', 0x4f86a8) },
+    truck: createBody(stage, 'truckTop', 0xb4553f),
+    roads: [link(0x3a3f43, 26, { answer: false, opacity: 0.9 }), link(0x3a3f43, 26, { answer: false, opacity: 0.9 })],
+    path: link(M.gold, 3), rest: link(M.gold, 1.6, { opacity: 0.4 }), marks: createFlashes(stage, { most: 12, color: M.white, r: 0.05 }),
+    drift: link(M.teal, 4), docks: [stage.bead(0.09, M.white, false), stage.bead(0.09, M.white, false)],
+    u: createAim(stage, { color: M.white, css: names.u, rank: 8, reach: 0.4 }), w: createAim(stage, { color: M.teal, css: names.w, rank: 7, reach: 0.4 }),
+    r: stage.force(M.gold, CSS.gold, 9),
+    tags: {
+      frame: stage.tag('', { cls: 'live', rank: 6, given: true }),
+      drift: stage.tag('', { cls: 'part', color: CSS.teal, rank: 6, answer: true }),
+      width: stage.tag('', { rank: 5, given: true }),
+      hint: stage.tag('Drag a tip', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+const log = (key) => ({ get: (s) => Math.log10(s[key].s), set: (s, x) => { s[key].s = Number((10 ** x).toPrecision(4)); } });
+const KEYS = {
+  us: log('u'), ws: log('w'),
+  ud: { get: (s) => s.u.dir, set: (s, x) => { s.u.dir = x; } }, wd: { get: (s) => s.w.dir, set: (s, x) => { s.w.dir = x; } },
+  width: { get: (s) => s.width || 60, set: (s, x) => { s.width = x; } },
+};
+const START = v3();
+
+export default defineScene({
+  id: 'relative-motion', exam: 'u2', title: 'Relative motion', scenarios,
+  hint: 'Drag a velocity’s tip. Then ride along and see the same trip from the other frame.',
+  scene: {
+    views: { map: { label: 'Map', flat: true, dir: [0, 0, 1], at: [0, 0, 0], w: 4.2, h: 4.1 } },
+    hand: {
+      parts: (h) => [{ grip: h.w.grip, axis: 'xy', key: 'w' }, { grip: h.u.grip, axis: 'xy', key: 'u' }],
+      down(s, h) { take(s, h); },
+      move(s, h, at, { key }) {
+        const { minus } = NAMES[s.kind];
+        const u = fromAngle2D(s.u.s, s.u.dir);
+        let [x, y] = [(at.x - h.P.x) / h.Kv, (at.y - h.P.y) / h.Kv];
+        if (key === 'w') { x -= u.x; y -= u.y; }
+        if (key === 'w' && minus) { x = -x; y = -y; }
+        if (key === 'w' && s.kind === 'river') y = 0;
+        const step = niceStep(h.top / 60);
+        s[key] = { s: Number((max(1, round(hypot(x, y) / step)) * step).toPrecision(6)), dir: (round(atan2(y, x) / DEG) + 360) % 360 };
+      },
+      up(s, h) {
+        h.held = false;
+        time.pace(s);
+        s.t = 0;
+        s.run.playing = true;
+      },
+    },
+  },
+  sliders: [
+    ['us', 'White arrow: speed', [-1, 3, 0.001], '', 10],
+    ['ud', 'White arrow: direction (° from east, counterclockwise)', [0, 360, 1]],
+    ['ws', 'Teal arrow: speed (current, wind, or truck)', [-1, 3, 0.001], CSS.teal, 10],
+    ['wd', 'Teal arrow: direction (° from east, counterclockwise)', [0, 360, 1], CSS.teal],
+    ['width', 'Width of the river (m)', [10, 500, 5]],
+  ],
+  get: (s, key) => KEYS[key].get(s),
+  set(s, key, x) { KEYS[key].set(s, x); time.pace(s); if (!s.run.playing) s.t = time.end(s); },
+  hidden: (s, key) => (key === 'width' ? s.kind !== 'river' : key === 'wd' ? s.kind === 'river' : false),
+  switches: [['ride', 'Ride along']],
+  note: 'Ride along moves you into the other frame: afloat on the water, in the air, or in the truck.',
+  ...time,
   predictions: [
     {
       id: 'rm-current',
@@ -86,55 +171,6 @@ export default defineLab({
       why: String.raw`Seen from the truck the car moves at $\vec v_{CE} - \vec v_{TE}$. The two velocities are still at right angles, so the size is still $\sqrt{80^2 + 70^2} = 106\ \mathrm{km/h}$. Only the direction flips, from north of east to south of east.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('river', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, structuredClone(sc), { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${logSliderRow('rm-us', 'White arrow: speed', 4.5, 0.1, 1000)}${sliderRow('rm-ud', 'White arrow: direction (° from east, counterclockwise)', 90, 0, 360, 1)}${logSliderRow('rm-ws', 'Teal arrow: speed (current, wind, or truck)', 3, 0.1, 1000)}${sliderRow('rm-wd', 'Teal arrow: direction (° from east, counterclockwise)', 0, 0, 360, 1)}${sliderRow('rm-width', 'Width of the river (m)', 60, 10, 500, 5)}</div>`;
-  },
-  bind(api) {
-    bindLogSlider(api, 'rm-us', (s, x) => { s.u.s = x; });
-    bindSlider(api, 'rm-ud', (s, x) => { s.u.dir = x; });
-    bindLogSlider(api, 'rm-ws', (s, x) => { s.w.s = x; });
-    bindSlider(api, 'rm-wd', (s, x) => { s.w.dir = x; });
-    bindSlider(api, 'rm-width', (s, x) => { s.width = x; });
-  },
-  syncControls(state) {
-    putLogSlider('rm-us', state.u.s);
-    putSlider('rm-ud', state.u.dir, 2);
-    putLogSlider('rm-ws', state.w.s);
-    putSlider('rm-wd', state.w.dir, 2);
-    putSlider('rm-width', state.width || 60, 0);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const uArrow = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, QUANTITY_COLORS.v);
-    const wArrow = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FRAME);
-    const rArrow = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, RESULT, undefined, undefined, 0.04);
-    const uName = label('', 0, 0, 0, 'graph-axis');
-    const wName = label('', 0, 0, 0, 'graph-axis');
-    const rName = label('', 0, 0, 0, 'graph-axis');
-    const north = new Arrow(new THREE.Vector3(0, 1, 0), new THREE.Vector3(4.6, 3.4, 0), 0.9, M.grey, undefined, undefined, 0.014);
-    const nName = label('N', 4.6, 4.65, 0, 'graph-axis');
-    group.add(rArrow, uArrow, wArrow, uName, wName, rName, north, nName);
-    group.visible = false;
-    return { group, uArrow, wArrow, rArrow, uName, wName, rName };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const u = fromAngle2D(state.u.s, state.u.dir);
     const w = fromAngle2D(state.w.s, state.w.dir);
@@ -146,7 +182,8 @@ export default defineLab({
     computed.speed = mag(r);
     computed.dirDeg = angle2D(r);
     computed.driftDeg = wrap180(computed.dirDeg - state.u.dir);
-    computed.compass = (((90 - computed.dirDeg) % 360) + 360) % 360;
+    // Due north is 0, whichever side of it roundoff falls.
+    computed.compass = Number((((90 - computed.dirDeg) % 360) + 360).toFixed(9)) % 360;
     // The river runs east, along +x, and the far bank is north. Only v_y carries the boat across.
     const crossing = state.kind === 'river' && r.y > 1e-9;
     computed.crossTime = crossing ? state.width / r.y : NaN;
@@ -171,37 +208,89 @@ export default defineLab({
     }
     return out;
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const u = fromAngle2D(state.u.s, state.u.dir);
-    const w = secondArrow(state);
-    const r = { x: computed.rx, y: computed.ry };
-    // Fit the triangle O, A = u, B = u + w in a 8.4 by 7.6 box, centred.
-    const xs = [0, u.x, r.x];
-    const ys = [0, u.y, r.y];
-    const lo = { x: Math.min(...xs), y: Math.min(...ys) };
-    const hi = { x: Math.max(...xs), y: Math.max(...ys) };
-    const k = Math.min(6.6 / Math.max(hi.x - lo.x, 1e-9), 7.2 / Math.max(hi.y - lo.y, 1e-9));
-    const cx = -0.5 * (lo.x + hi.x) * k + 0.1;
-    const cy = -0.5 * (lo.y + hi.y) * k - 0.2;
-    const P = (p) => [cx + p.x * k, cy + p.y * k];
-    const [ox, oy] = P({ x: 0, y: 0 });
-    const [axp, ayp] = P(u);
-    const [bx, by] = P(r);
-    // A flat triangle (the two velocities in line) would draw the sum on top of them: slide it aside.
-    const flat = Math.abs((axp - ox) * (by - oy) - (ayp - oy) * (bx - ox)) < 0.4;
-    const L = Math.hypot(bx - ox, by - oy) || 1;
-    const sx = flat ? ((by - oy) / L) * 0.32 : 0;
-    const sy = flat ? (-(bx - ox) / L) * 0.32 : 0;
-    placeArrow(h.uArrow, ox, oy, axp, ayp, 0.05);
-    placeArrow(h.wArrow, axp, ayp, bx, by, 0.05);
-    placeArrow(h.rArrow, ox + sx, oy + sy, bx + sx, by + sy, 0.04);
-    const names = NAMES[state.kind];
-    labelBeside(h.uName, `${names.u}<br>${fmt(state.u.s, 3)} ${state.unit}`, ox, oy, axp, ayp, bx, by);
-    labelBeside(h.wName, `${names.w}<br>${fmt(state.w.s, 3)} ${state.unit}`, axp, ayp, bx, by, ox, oy);
-    labelBeside(h.rName, `${names.r}<br>${fmt(computed.speed, 3)} ${state.unit}`, ox + sx, oy + sy, bx + sx, by + sy, axp, ayp, -1);
+    const { stage, tags, map } = h;
+    const names = NAMES[s.kind];
+    const f = trip(s);
+    const { T, K } = f;
+    const river = s.kind === 'river';
+    const t = ctx.blind ? 0 : min(T, max(0, s.t));
+    const ride = easeFrame(h, s.show.ride === true, ctx.dt);
+    // Every place is worked out over the ground, then moved by how far the frame has gone.
+    const slide = (u) => flat3(f.w, -ride * K * (u - T / 2));
+    const H = river ? s.width * K : 0;
+    const from = river ? v3(-f.ground.x * K * T / 2, -H / 2, 0) : flat3(f.ground, -K * T / 2);
+    const place = (u) => from.clone().add(flat3(f.ground, K * u)).add(slide(u));
+    const P = place(t);
+    h.P = P;
+    const now = slide(t);
+    map.draw({ ground: now, medium: names.minus ? now : flat3(f.w, K * (t - T / 2)).add(now), along: flat3(f.w, 1 / (s.w.s || 1)), speed: names.minus ? 0 : s.w.s, river: river ? [-H / 2, H / 2] : null });
+
+    const turn = s.u.dir * DEG;
+    for (const [k, b] of Object.entries(h.bodies)) {
+      b.o.visible = k === names.body;
+      b.place(P.x, P.y, turn, k === 'plane' ? 0.85 : 0.8, 0.1);
+    }
+    h.truck.o.visible = names.minus;
+    for (const [i, road] of h.roads.entries()) {
+      const d = i ? s.w.dir * DEG : turn;
+      if (!names.minus) { road.hide(); continue; }
+      const a = v3(Math.cos(d), Math.sin(d), 0);
+      // The part of the road that lies inside the map.
+      const ends = [-1, 1].map((k) => {
+        const reach = [0, 1].map((j) => { const [lo, hi] = j ? map.y : map.x; const [p, q] = [now.getComponent(j), k * a.getComponent(j)]; return abs(q) < 1e-9 ? Infinity : ((q > 0 ? hi : lo) - p) / q; });
+        return now.clone().addScaledVector(a, k * max(0, min(...reach) - 0.17));
+      });
+      road.set([ends[0].x, ends[0].y, -0.25 + 0.01 * i], [ends[1].x, ends[1].y, -0.25 + 0.01 * i]);
+    }
+    if (names.minus) {
+      const q = flat3(f.w, K * (t - 0.2 * T)).add(now);
+      h.truck.place(q.x, q.y, s.w.dir * DEG, 1.05, 0.1);
+    }
+
+    // The path so far, as this frame sees it. White is the first velocity alone and gold is the sum.
+    const gold = names.minus ? ride > 0.5 : ride <= 0.5;
+    const [a, b] = [place(0), place(T)];
+    for (const o of [h.path, h.rest]) o.o.material.color.set(gold ? M.gold : M.white);
+    h.path.set(a.toArray(), P.toArray());
+    h.rest.set(P.toArray(), b.toArray());
+    h.marks.draw((u) => place(u).toArray(), T, T / 6, t);
+    const dock = (o, x, y) => { o.visible = river && abs(x + now.x) < 4; o.position.set(x + now.x, y, 0); };
+    dock(h.docks[0], from.x, -H / 2);
+    dock(h.docks[1], from.x, H / 2);
+    const landed = river && Number.isFinite(c.drift) && t >= T && ride < 0.02;
+    if (landed && abs(c.drift) * K > 0.05) h.drift.set([from.x, H / 2, 0.02], [from.x + c.drift * K, H / 2, 0.02]); else h.drift.hide();
+    stage.say(tags.drift, `${fmt(abs(c.drift), 3)} m ${c.drift < 0 ? 'upstream' : 'downstream'}`);
+    tags.drift.position.set(from.x + (c.drift * K) / 2 || 0, H / 2 + 0.32, 0);
+    stage.show(tags.drift, landed);
+    stage.say(tags.width, `${fmt(s.width, 3)} m`);
+    tags.width.position.set(-3.5, 0, 0);
+    stage.show(tags.width, river);
+    stage.say(tags.frame, ride > 0.5 ? names.ride : 'Seen from the ground');
+    tags.frame.position.set(-2.6, map.y[1] - 0.3, 0);
+
+    // The triangle of velocities, on the moving body. In a hand it keeps its scale.
+    if (!h.held) {
+      h.top = max(s.u.s, s.w.s, c.speed, 1e-9);
+      h.Kv = 1.75 / h.top;
+    }
+    const { Kv } = h;
+    const second = flat3(secondArrow(s), Kv);
+    const U = flat3(f.u, Kv);
+    const base = START.copy(P).setZ(0.2);
+    const tip = base.clone().add(U);
+    const sum = U.clone().add(second);
+    const beside = (v, k) => { const n = v3(-v.y, v.x, 0).normalize().multiplyScalar(k); return [n.x * 1.9, n.y * 0.75, 0]; };
+    const hand = U.x * second.y - U.y * second.x >= 0 ? 1 : -1;
+    h.u.set(base, U, `${names.tags[0]} ${fmt(s.u.s, 3)}`, beside(U, -0.36 * hand).map((q, i) => q - 0.4 * U.getComponent(i)));
+    h.w.set(tip, second, `${names.tags[1]} ${fmt(s.w.s, 3)}`, beside(second, -0.36 * hand).map((q, i) => q - 0.4 * second.getComponent(i)));
+    h.u.hold(!ctx.blind); h.w.hold(!ctx.blind);
+    h.r.set(base, sum.clone().normalize(), c.speed * Kv, `${names.tags[2]} ${fmt(c.speed, 3)} ${s.unit}`, sum.clone().multiplyScalar(0.25).add(v3(0, sum.y < -0.3 ? -0.3 : 0.32, 0)));
+    tags.hint.position.copy(tip).add(v3(0.2, 0.42, 0));
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: h.bodies[names.body].o, r: 0.2 }];
   },
   law: (state) => (state && NAMES[state.kind]?.minus
     ? [String.raw`\vec v_{CT} = \vec v_{CE} + \vec v_{ET} = \vec v_{CE} - \vec v_{TE}`]
@@ -211,8 +300,8 @@ export default defineLab({
     const rows = [
       [`Speed of the ${names.r}`, `${fmt(computed.speed, 4)} ${state.unit}`],
       ['Direction, from east', `${fmt(computed.dirDeg, 4)}°`],
-      ['Compass bearing', `${fmt(computed.compass, 4)}°`],
-      ['Angle from the white arrow to the gold one', `${fmt(computed.driftDeg, 4)}°`],
+      ['Compass bearing', `${computed.compass.toFixed(1)}°`],
+      ['From white to gold', `${fmt(computed.driftDeg, 4)}°`],
     ];
     if (state.kind === 'river') {
       rows.push(['Time to cross', `${fmt(computed.crossTime, 4)} s`]);

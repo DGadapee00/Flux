@@ -7,19 +7,26 @@
  * Numbers: OpenStax University Physics Vol. 1 §15.1, "Determining the Equations of Motion
  * for a Block and a Spring" (2.00 kg, 32.0 N/m, released from rest at +0.0200 m).
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import {
   shm, shmEnergy, springOmega, springPeriod, springPeriodFromCrossings, verticalShift,
 } from '@flux/subjects/mechanics/oscillation.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { WHITE, ladder, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createSpring, paint, v3 } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, loopClock, shortUnit } from '../scene/lab.js';
+import { fmt } from './define.js';
+
+const { abs, cbrt, max, min } = Math;
 
 const base = { m: 2, k: 32, A: 0.02, t: 0, hang: 'flat' };
-const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s block, 2.00 kg' },
-  { ...base, id: 'heavy', name: 'Twice the mass', m: 4 },
-  { ...base, id: 'hang', name: 'The same spring, hung', hang: 'hang', t: 0.2 },
+const scenarios = [
+  { ...base, id: 'book', short: 'On a table', name: 'A 2.00 kg block' },
+  { ...base, id: 'heavy', short: 'Twice the mass', name: 'Twice the mass', m: 4 },
+  { ...base, id: 'hang', short: 'Hung up', name: 'The same spring, hung', hang: 'hang', A: 0.2 },
 ];
 
 function closed(state) {
@@ -41,37 +48,65 @@ function closed(state) {
   };
 }
 
-const ZIG = 8;
+const T = (s) => springPeriod(s.m, s.k);
+const clock = loopClock({ key: 't', end: (s) => 3 * T(s), watch: (s) => min(9, max(4, 3 * T(s))) });
 
-function coil(x0, x1, y, amp, vertical) {
-  const pts = [];
-  const segs = ZIG * 2;
-  for (let i = 0; i <= segs; i += 1) {
-    const along = x0 + ((x1 - x0) * i) / segs;
-    const side = i === 0 || i === segs ? 0 : (i % 2 === 0 ? amp : -amp);
-    if (vertical) pts.push(side, along, 0);
-    else pts.push(along, y + side, 0);
-  }
-  return pts;
+const WALL = -3.75;
+const REST = -1.05;
+const TABLE = 1.75;
+const ROOF = 3.8;
+const HOOK = -2.3;
+const LOOSE = 2.85;
+const N = 220;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const block = stage.add(new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), paint(0x4f86a8)));
+  const hold = new THREE.Group();
+  stage.add(hold);
+  const line = (color, o = {}) => createLines(stage, { color, width: 3.4, opacity: 1, answer: true, most: N, ...o });
+  return {
+    stage, block, hold, grip: grip(hold, 0.6), spring: createSpring(stage), solid: createLines(stage, { width: 3, opacity: 0.8, most: 12 }), rest: createLines(stage, { width: 1.4, opacity: 0.5, most: 40 }), dims: createLines(stage, { width: 1.4, opacity: 0.5, most: 12, answer: true }),
+    v: stage.force(M.white, WHITE, 8), F: stage.force(M.gold, CSS.gold, 7),
+    bars: createBars(stage, [['K', M.white, WHITE], ['U', M.blue, CSS.blue], ['total', M.yellow, CSS.yellow]], { w: 0.5 }),
+    win: createWindow(stage, { x: { name: 'time', unit: 's', at: [-2.9, 3.4], n: 7, secret: true }, y: { name: 'distance from rest', unit: 'cm', times: 100, at: [-3.35, -0.9], n: 4 } }),
+    past: line(M.yellow), ahead: line(M.yellow, { width: 1.8, opacity: 0.4 }), dot: stage.bead(0.1, M.yellow), zero: createLines(stage, { width: 1.4, opacity: 0.5, most: 4 }),
+    tags: {
+      rest: stage.tag('rest', { cls: 'part', rank: 6 }), loose: stage.tag('unstretched', { cls: 'part', rank: 5 }), shift: stage.tag('', { cls: 'part', color: CSS.green, rank: 7, answer: true }), T: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 8, answer: true }), energy: stage.tag('energy (J)', { cls: 'part', rank: 5, answer: true }),
+      hint: stage.tag('Pull the block and let go', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-function box(cx, cy, w, h) {
-  const x0 = cx - w / 2;
-  const x1 = cx + w / 2;
-  const y0 = cy - h / 2;
-  const y1 = cy + h / 2;
-  return [x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y1, 0, x0, y0, 0];
-}
-
-export default defineLab({
-  id: 'spring-mass',
-  exam: 'u11',
-  title: 'Spring and mass',
+export default defineScene({
+  id: 'spring-mass', exam: 'u11', title: 'Spring and mass', scenarios,
   hint: 'The period cares about the mass and the spring. The amplitude, and hanging the spring, do not change it.',
-  orbit: false,
-  fit: { w: 12, h: 8 },
-  camera: { pos: new THREE.Vector3(0, 0.2, 18), target: new THREE.Vector3(0, 0.2, 0) },
-  scenarios: SCENARIOS,
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => [{ grip: h.grip, axis: h.hung ? 'y' : 'x', key: 'A' }],
+      down(s, h) { take(s, h); s.run.goal = null; h.from = h.hold.position[h.hung ? 'y' : 'x']; h.start = shm({ A: s.A, omega: springOmega(s.m, s.k), t: s.t }).x; s.t = 0; },
+      move(s, h, at) { s.A = min(0.5, max(0.002, Number(abs(h.start + (at - h.from) / h.fit).toPrecision(2)))); h.flip = h.start + (at - h.from) / h.fit < 0 ? -1 : 1; },
+      up(s, h) { h.held = false; h.flip = 1; s.t = 0; clock.pace(s); s.run.playing = true; },
+    },
+  },
+  choices: [['hang', 'The spring', [['flat', 'On a table'], ['hang', 'Hung up']]]],
+  get: (s, key) => (key === 'A' ? s.A * 100 : s[key]),
+  sliders: [
+    ['m', 'Mass (kg)', [0.2, 8, 0.1]],
+    ['k', 'Spring constant (N/m)', [4, 80, 1]],
+    ['A', 'Amplitude (cm)', [0.5, 30, 0.1], CSS.yellow],
+    ['t', 'Time (s)', (s) => [0, Number((3 * T(s)).toPrecision(3)), 0.01]],
+  ],
+  set(s, key, x) {
+    if (key === 't') { Object.assign(s.run, { playing: false, goal: null }); s.t = x; return; }
+    s[key] = key === 'A' ? x / 100 : x;
+    const at = s.t;
+    clock.pace(s);
+    s.t = at % clock.end(s);
+  },
+  ...clock,
   predictions: [
     {
       id: 'spring-mass',
@@ -96,52 +131,6 @@ export default defineLab({
       why: 'The amplitude is not in T = 2π√(m/k). A larger swing takes a faster trip over a longer path, and the period stays put.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${selectRow('sm-hang', 'Spring', [['flat', 'Horizontal'], ['hang', 'Hung vertically']], 'flat')}${sliderRow('sm-m', 'Mass (kg)', 2, 0.2, 8, 0.1)}${sliderRow('sm-k', 'Spring constant (N/m)', 32, 4, 80, 1)}${sliderRow('sm-A', 'Amplitude (cm)', 2, 0.5, 8, 0.1)}${sliderRow('sm-t', 'Time (s)', 0, 0, 3, 0.01)}</div>`;
-  },
-  bind(api) {
-    bindSelect(api, 'sm-hang', (s, v) => { s.hang = v; });
-    bindSlider(api, 'sm-m', (s, v) => { s.m = v; });
-    bindSlider(api, 'sm-k', (s, v) => { s.k = v; });
-    bindSlider(api, 'sm-A', (s, v) => { s.A = v / 100; });
-    bindSlider(api, 'sm-t', (s, v) => { s.t = v; });
-  },
-  syncControls(state) {
-    putSelect('sm-hang', state.hang);
-    putSlider('sm-m', state.m, 2);
-    putSlider('sm-k', state.k, 1);
-    putSlider('sm-A', state.A * 100, 2);
-    putSlider('sm-t', state.t, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const wall = fatLine([0, 0, 0, 0, 1, 0], { color: M.grey, width: 6 });
-    const spring = fatLine(coil(-3, -0.6, 0, 0.28, false), { color: M.gold, width: 3 });
-    const block = fatLine(box(0, 0, 0.7, 0.7), { color: M.blue, width: 4 });
-    const mark = fatLine([0, 0, 0, 0.4, 0, 0], { color: M.yellow, width: 2 });
-    const speed = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, QUANTITY_COLORS.v, undefined, undefined, 0.012);
-    const name = label('block', 0, -2.6, 0, 'graph-axis');
-    group.add(wall, spring, block, mark, speed, name);
-    group.visible = false;
-    return { group, wall, spring, block, mark, speed, name };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.m = Math.max(state.m, 1e-4);
     state.k = Math.max(state.k, 1e-4);
@@ -169,31 +158,71 @@ export default defineLab({
       shift: state.hang === 'hang' ? (state.m * G) / state.k : 0,
     };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.spring) return;
-    ctx.grid.visible = false;
-    const swing = (computed.x / state.A) * 0.7;
-    const hang = state.hang === 'hang';
-    if (hang) {
-      const end = 0.2 + swing;
-      const blockY = end - 0.45;
-      updateFatLine(h.wall, [-0.55, 2.4, 0, 0.55, 2.4, 0]);
-      updateFatLine(h.spring, coil(2.4, end, 0, 0.22, true));
-      updateFatLine(h.block, box(0, blockY, 0.7, 0.7));
-      updateFatLine(h.mark, [-1.05, -0.25, 0, 1.05, -0.25, 0]);
-      const dir = computed.v >= 0 ? 0.65 : -0.65;
-      placeArrow(h.speed, 0.55, blockY, 0.55, blockY + dir, 0.05);
+    const { stage, tags, win } = h;
+    const hung = (h.hung = s.hang === 'hang');
+    const x = ctx.blind ? s.A : h.held ? s.A * (h.flip || 1) : c.x;
+    const v = ctx.blind || h.held ? 0 : c.v;
+    if (!h.held) h.fit = hung ? 2.05 / ladder(1.02 * (c.shift + s.A)) : 1.25 / ladder(s.A);
+    const K = h.fit;
+    const size = 0.62 * min(1.3, max(0.6, cbrt(s.m / 2)));
+    const y = hung ? LOOSE - K * c.shift + K * x : TABLE + size / 2;
+    const X = hung ? HOOK : REST + K * x;
+    const middle = hung ? y - size / 2 : y;
+    h.block.position.set(X, middle, 0);
+    h.block.scale.setScalar(size);
+    h.hold.position.set(X, middle, 0.4);
+    if (hung) {
+      h.spring.draw([HOOK, ROOF], [HOOK, y]);
+      h.solid.draw([[HOOK - 0.7, ROOF], [HOOK + 0.7, ROOF]]);
     } else {
-      const end = -0.5 + swing;
-      updateFatLine(h.wall, [-3.3, -0.7, 0, -3.3, 0.7, 0]);
-      updateFatLine(h.spring, coil(-3.3, end - 0.35, 0, 0.28, false));
-      updateFatLine(h.block, box(end + 0.15, 0, 0.75, 0.75));
-      updateFatLine(h.mark, [-0.35, -1.15, 0, -0.35, -0.7, 0]);
-      const reach = computed.v >= 0 ? 0.75 : -0.75;
-      placeArrow(h.speed, end + 0.15, 0.55, end + 0.15 + reach, 0.55, 0.05);
+      h.spring.draw([WALL, y], [X - size / 2, y]);
+      h.solid.draw([[WALL, TABLE + 1.15], [WALL, TABLE], [1.0, TABLE]]);
     }
-    h.name.element.textContent = hang ? 'hung' : 'horizontal';
+    const level = LOOSE - K * c.shift;
+    const dash = (a, b, n) => Array.from({ length: n }, (_, i) => { const at = (f) => a.map((q, j) => q + (b[j] - q) * f); return [at(i / n), at((i + 0.55) / n)]; });
+    if (hung) h.rest.draw(...dash([HOOK - 0.7, LOOSE], [HOOK + 0.9, LOOSE], 9), ...dash([HOOK - 0.7, level], [HOOK + 0.9, level], 9));
+    else h.rest.draw(...dash([REST, TABLE - 0.12], [REST, TABLE + 1.45], 9));
+    h.dims.draw(...(hung ? [[[HOOK + 0.75, LOOSE], [HOOK + 0.75, level]]] : []));
+    tags.rest.position.set(hung ? HOOK - 1.05 : REST, hung ? level : TABLE + 1.62, 0);
+    tags.loose.position.set(HOOK - 1.2, LOOSE, 0);
+    stage.show(tags.loose, hung); stage.show(tags.shift, hung);
+    stage.say(tags.shift, `mg/k = ${fmt(c.shift, 3)} m`);
+    tags.shift.position.set(HOOK + 1.55, (LOOSE + level) / 2, 0);
+
+    // Speed and the pull back toward rest. They take turns.
+    const along = hung ? v3(0, 1, 0) : v3(1, 0, 0);
+    const Lv = v / c.vmax;
+    const La = -x / s.A;
+    const from = (off) => (hung ? v3(X + off, middle, 0.8) : v3(X, y + off, 0.8));
+    const side = hung ? v3(0.7, 0, 0) : v3(0, 0.26, 0);
+    h.v.set(from(hung ? 0.12 : size / 2 + 0.2), along.clone().multiplyScalar(Lv < 0 ? -1 : 1), 0.95 * abs(Lv), `v ${fmt(v, 3)} m/s`, side);
+    if (hung) h.F.hide(); else h.F.set(from(0), along.clone().multiplyScalar(La < 0 ? -1 : 1), 0.95 * abs(La), `−kx ${fmt(-s.k * x, 3)} N`, v3(0, -size / 2 - 0.27, 0));
+
+    const E = 0.5 * s.k * s.A * s.A;
+    const U = 0.5 * s.k * x * x;
+    h.bars.draw([{ x: 1.9, from: 0, to: E - U, text: fmt(E - U, 3) }, { x: 2.65, from: 0, to: U, text: fmt(U, 3) }, { x: 3.4, from: 0, to: E, text: fmt(E, 3) }], { y: TABLE - 0.1, k: 1.55 / E, x: [1.55, 3.8] });
+    tags.energy.position.set(2.65, 0.98, 0);
+
+    const { unit, times } = shortUnit(3 * c.T, 's');
+    const cm = s.A >= 0.01;
+    win.label({ x: { unit, times }, y: { unit: cm ? 'cm' : 'mm', times: cm ? 100 : 1000 } });
+    const reach = 1.12 * ladder(1.02 * s.A);
+    win.fit({ x: [0, 3 * c.T], y: [-reach, reach] });
+    win.face(ctx);
+    const wave = (t) => [win.X(t), win.Y(s.A * Math.cos(c.omega * t)), 0.05];
+    const upto = (a, b) => Array.from({ length: N + 1 }, (_, i) => wave(a + ((b - a) * i) / N));
+    const now = h.held ? 0 : min(s.t, 3 * c.T);
+    h.ahead.draw(upto(0, 3 * c.T)); h.past.draw(now > 0 ? upto(0, now) : []);
+    h.dot.position.set(...wave(now).slice(0, 2), 0.1);
+    h.zero.draw([[win.X(0), win.Y(0)], [win.X(3 * c.T), win.Y(0)]]);
+    stage.say(tags.T, `one period: ${fmt(c.T, 3)} s`);
+    tags.T.position.set(win.X(1.5 * c.T), win.at.y[1] + 0.35, 0);
+    tags.hint.position.set(0.3, 4.0, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -221,7 +250,7 @@ export default defineLab({
         hung
           ? String.raw`Hung, the spring stretches $${fmt(computed.shift)}$ m and then oscillates about that point. The period is still $${fmt(computed.T)}$ s, the same $${fmt(computed.omega)}$ rad/s as on the table.`
           : String.raw`Released from rest at $${fmt(state.A)}$ m, the block has period $${fmt(computed.T)}$ s. The fastest it gets is $${fmt(computed.vmax)}$ m/s. Doubling the amplitude leaves that period alone.`,
-        'The picture stretches the swing so a 2 cm motion is visible. The readouts keep the metres.',
+        'Speed is greatest at the rest point, where the spring pulls with nothing. The pull is greatest at the ends, where the block stops. The energy moves between the two and its total stays.',
       ],
     };
   },

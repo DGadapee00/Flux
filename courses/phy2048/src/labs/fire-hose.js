@@ -17,7 +17,7 @@ import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
 
 const base = { Q: 0.04, d1: 0.064, d2: 0.03, p1: 1.62e6, h: 10, rho: 1000 };
 const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s hose, 10.0 m up' },
+  { ...base, id: 'book', name: 'A hose nozzle 10.0 m up' },
   { ...base, id: 'level', name: 'The same hose, no rise', h: 0 },
   { ...base, id: 'wider', name: 'A 4.00 cm nozzle', d2: 0.04 },
 ];
@@ -162,7 +162,7 @@ export default defineLab({
       title: 'Speed, then the climb',
       body: [
         String.raw`The hose moves at $${fmt(computed.v1)}$ m/s and the nozzle at $${fmt(computed.v2)}$ m/s. After the rise of $${fmt(state.h)}$ m the gauge pressure is $${fmt(computed.p2)}$ Pa.`,
-        '<b>What the course model leaves out.</b> The book rounds those speeds to 12.4 m/s and 56.6 m/s and prints −2.9 kPa, which is zero next to the air pressure outside the nozzle. This readout keeps the unrounded speeds, so the residual is a little different, and still nothing beside 1.62 MPa. A real nozzle also loses pressure to friction and to the bend, and the stream breaks up in the air. None of that is in Bernoulli’s sum.',
+        '<b>What the model leaves out.</b> The gauge pressure left at the nozzle is a few kPa, which is nothing beside 1.62 MPa: the water leaves at the pressure of the air. A real nozzle also loses pressure to friction and to the bend, and the stream breaks up in the air. None of that is in Bernoulli’s sum.',
       ],
     };
   },

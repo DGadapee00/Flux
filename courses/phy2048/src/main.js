@@ -2,12 +2,16 @@
 import '@flux/shells/physics/styles/main.css';
 import '@flux/shells/physics/styles/practice.css';
 import '@flux/shells/physics/styles/mobile.css';
+import '@flux/shells/styles/scene.css';
 import './styles/labs.css';
 import 'katex/dist/katex.min.css';
 import { mountTrackBar } from '@flux/core';
 import * as THREE from 'three';
 import { renderChrome } from '@flux/shells/physics/chrome.js';
 import { createScene } from '@flux/core/scene3d/createScene.js';
+import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
+import { createSceneHost } from '@flux/shells/scene/host.js';
+import { openAt } from '@flux/shells/scene/run.js';
 import { defaultView, refit, sceneScale, setFrame, workPlane } from '@flux/core/scene3d/frame.js';
 import './engine/frame.js';
 import { EXAMS, examById, examForLab } from './catalog.js';
@@ -19,6 +23,7 @@ import { applyExample } from './notes/setups.js';
 import { applyProblem } from './problems/simbridge.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
 import { course } from './manifest.js';
+import { givenBy } from './scene/given.js';
 import { createHUD } from './ui/hud.js';
 import { createNotes } from './ui/notes.js';
 import { createPredict } from './ui/predict.js';
@@ -35,10 +40,13 @@ renderChrome(document.getElementById('app'), {
 });
 
 mountTrackBar(document.getElementById('brand'));
+// The view buttons a scene lab puts over its picture.
+document.getElementById('app').append(Object.assign(document.createElement('div'), { id: 'views', role: 'group', ariaLabel: 'View' }));
 
 const $id = (id) => document.getElementById(id);
 const canvas = $id('c');
 const { renderer, scene, camera, controls, labels, grid } = createScene(canvas);
+camera.layers.enable(ANSWER_LAYER);
 const pool = createViewPool(scene);
 const clock = new THREE.Clock();
 const ctx = { scene, camera, controls, pool, grid, clock, renderer };
@@ -91,6 +99,38 @@ function publicState() {
   s.lab = app.labId;
   s.examId = app.examId;
   return s;
+}
+
+/**
+ * Two kinds of lab share the canvas. A flat lab draws a figure that the camera frames once. A scene lab
+ * (src/scene/lab.js) has moving bodies, a clock and parts to drag, and `host` runs its camera, its hand
+ * and its buttons. `blind` is true while a practice problem on the lab is unsolved.
+ */
+let blind = false;
+const isScene = () => !!app.lab?.scene;
+/** Room under the picture on a phone for the name of a graph's lower axis. */
+const FOOT = 20;
+const host = createSceneHost({
+  foot: FOOT,
+  canvas,
+  camera,
+  controls,
+  viewBar: $id('views'),
+  current: () => ({ lab: app.lab, handle: app.handles[app.labId], s: slice() }),
+  blind: () => blind,
+  touched: () => {
+    practice?.noteEdit();
+    markCustom();
+  },
+  setScenario: (id) => setScenario(id),
+});
+
+/** A scene's setup was loaded for it: play it from the start, or up to the time the setup names. */
+function playSetup() {
+  const s = slice();
+  app.lab.pace?.(s);
+  if (!app.lab.markKey && s.t > (s.t0 || 0)) openAt(s, { still: host.still.matches });
+  else host.start(app.lab, s);
 }
 
 const hud = createHUD({
@@ -199,6 +239,8 @@ function fitCamera(lab, cam) {
 }
 
 function goCamera(lab) {
+  // A scene has its own camera rig, which refits its view whenever a panel opens.
+  if (lab?.scene) return;
   let cam = lab?.cameraFor?.(slice()) || lab?.camera;
   if (!cam) return;
   cam = fitCamera(lab, cam);
@@ -222,6 +264,7 @@ function stepCamera(dt) {
 }
 
 function resetCamera() {
+  if (isScene()) host.rig.go();
   goCamera(app.lab);
 }
 
@@ -232,13 +275,20 @@ function setOrbit(on) {
 
 function toggleShow(key) {
   const s = slice();
-  if (!s.show) s.show = {};
-  s.show[key] = !s.show[key];
+  // A scene's switches start on, so a missing entry means shown.
+  s.show = { ...s.show, [key]: isScene() ? s.show?.[key] === false : !s.show?.[key] };
   app.dirty = true;
 }
 
 function toggleSweep() {
   const s = slice();
+  if (isScene()) {
+    s.run.playing = !s.run.playing;
+    if (s.run.playing) app.lab.replay?.(s);
+    s.run.stopAt = null;
+    app.dirty = true;
+    return;
+  }
   if (!s.anim) return;
   s.anim.playing = !s.anim.playing;
   app.dirty = true;
@@ -247,6 +297,11 @@ function toggleSweep() {
 function handleKey(e) {
   const lab = app.lab;
   if (!lab) return;
+  if (e.key === ' ' && isScene() && !blind && !/BUTTON|INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
+    e.preventDefault();
+    toggleSweep();
+    return;
+  }
   const action = lab.keys[e.key];
   if (action === 'sweep') {
     e.preventDefault();
@@ -268,6 +323,7 @@ function applyLabScenario(lab, id, s) {
 function applyFrame({ force = false } = {}) {
   const lab = app.lab;
   const s = slice();
+  if (lab?.scene) return;
   if (lab?.frame) {
     s.view = refit(s, { force, extent: lab.extent?.(s) });
     setFrame(s.view);
@@ -283,6 +339,10 @@ function setScenario(id) {
   if (!lab) return;
   practice?.noteEdit();
   applyLabScenario(lab, id, slice());
+  if (lab.scene) {
+    host.start(lab, slice());
+    if (!host.rig.view) host.rig.go();
+  }
   applyFrame({ force: true });
   goCamera(lab);
   bump();
@@ -309,15 +369,27 @@ async function setExam(examId, preferredLab) {
     return;
   }
   // A unit with no lab built yet: its problems still work.
-  if (app.lab) app.lab.exit(ctx, app.handles[app.labId], slice());
+  leaveLab();
   app.lab = null;
   app.labId = null;
+  host.enter(null);
   pool.hideAll();
   hud.mount(null, exam, { examId: exam.id });
   practice?.onMount({ byProblem: loadingProblem });
   afterMount();
   writeHash(exam.id, '', { replace: booting, query: app.query });
   app.dirty = true;
+}
+
+function leaveLab() {
+  if (!app.lab) return;
+  host.grab.drop();
+  app.lab.exit(ctx, app.handles[app.labId], slice());
+  if (isScene()) {
+    grid.group.visible = true;
+    // The rig moved the picture into the free space its own way: work the offset out afresh.
+    Object.assign(view, { shift: 0, lift: 0, w: 0, h: 0 });
+  }
 }
 
 /** Switch to a lab, under the unit already showing when that unit lists it. */
@@ -331,7 +403,7 @@ async function setLab(labId, { examId = app.examId } = {}) {
   const lab = await loadLab(labId);
   if (!lab || my !== app.gen) return;
 
-  if (app.lab) app.lab.exit(ctx, app.handles[app.labId], slice());
+  leaveLab();
 
   app.examId = exam.id;
   app.labId = labId;
@@ -341,11 +413,17 @@ async function setLab(labId, { examId = app.examId } = {}) {
   if (!app.slices[labId]) app.slices[labId] = freshSlice(lab);
   const s = app.slices[labId];
   s.lab = labId;
+  host.enter(lab);
   applyFrame();
   lab.enter(ctx, app.handles[labId], s);
-  setOrbit(lab.orbit);
+  if (!lab.scene) setOrbit(lab.orbit);
   goCamera(lab);
   hud.mount(lab, examById(app.examId), s);
+  if (lab.scene) {
+    camTween = null;
+    host.fillChips(lab);
+    host.syncViews(lab, s);
+  }
   practice?.onMount({ byProblem: loadingProblem });
   afterMount();
   writeHash(app.examId, labId, { replace: booting, query: app.query });
@@ -357,6 +435,7 @@ function freshSlice(lab) {
   const s = lab.defaultState();
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   if (list[0]) applyLabScenario(lab, list[0].id, s);
+  if (lab.scene) host.start(lab, s);
   return s;
 }
 
@@ -374,6 +453,10 @@ async function openProblemInApp(inst, { push = true, query = true } = {}) {
     if (tpl.lab && app.lab?.id === tpl.lab && tpl.sim) {
       note = applyProblem(app.lab, slice(), inst);
       slice().custom = false;
+      if (isScene()) {
+        app.lab.pace?.(slice());
+        Object.assign(slice().run, { playing: false, touched: true });
+      }
       applyFrame();
       goCamera(app.lab);
       bump();
@@ -410,8 +493,12 @@ practice = createPractice({
     app.query = '';
     writeHash(app.examId, app.labId, { replace: !push });
   },
-  /** Blind mode: the lab's own numbers are veiled by the panel; there are no answer arrows yet. */
+  /** Blind mode: the panel veils the lab's numbers, and the parts of a scene that show the answer are not drawn. */
   setSceneBlind(on) {
+    blind = on;
+    if (on) camera.layers.disable(ANSWER_LAYER);
+    else camera.layers.enable(ANSWER_LAYER);
+    app.dirty = true;
     hud.setBlind(on);
   },
   labId: () => app.labId,
@@ -431,6 +518,8 @@ const predict = createPredict({
   bump,
   setScenario,
   practiceActive: () => !!practice.current(),
+  /** The change is made: run a scene from its start, so what changed can be watched. */
+  replay: () => isScene() && playSetup(),
 });
 
 /*
@@ -452,6 +541,11 @@ notes = createNotes({
     if (app.lab?.id !== ex.lab) await setLab(ex.lab, { examId });
     if (app.lab?.id !== ex.lab) return;
     applyExample(app.lab, slice(), ex);
+    if (isScene()) {
+      playSetup();
+      slice().run.touched = true;
+      if (!host.rig.view) host.rig.go();
+    }
     applyFrame({ force: true });
     goCamera(app.lab);
     bump();
@@ -564,8 +658,49 @@ function stepViewShift() {
   } else camera.setViewOffset(w, h, -next, nextLift, w, h);
 }
 
+/** One frame of a scene lab. The panels typeset maths, so they follow the motion a dozen times a second. */
+let hudWait = 0;
+let asked = { text: null, ...givenBy(null) };
+function sceneFrame(lab, s, dt) {
+  ctx.dt = dt;
+  host.syncViews(lab, s);
+  if (host.grab.held) app.dirty = true;
+  // The panel is drawn once more when the run stops, so it ends on the last value.
+  if (!blind && lab.tick(dt, s, computed, ctx) && ((hudWait -= dt) <= 0 || !s.run.playing)) app.dirty = true;
+  host.rig.step(dt);
+  host.place();
+  recompute();
+  // A problem not solved yet shows the start, never the state it asks about.
+  ctx.blind = blind;
+  ctx.t = blind ? s.t0 || 0 : s.t;
+  ctx.free = host.rig.free;
+  const question = blind ? practice.current()?.view?.text ?? '' : null;
+  if (question !== asked.text) asked = { text: question, ...givenBy(question) };
+  ctx.given = asked.value;
+  camera.updateMatrixWorld();
+  const avoid = lab.syncViews(s, computed, ctx) || [];
+  // The name of a graph's lower axis may use the margin under the picture.
+  const { free } = host.rig;
+  const bottom = innerWidth > PHONE_MAX ? Math.max(free.bottom, innerHeight - 10) : free.bottom + FOOT + 3;
+  ctx.handle.stage.settleTags(camera, { ...free, bottom }, avoid);
+  if (blind) for (const el of labels.domElement.querySelectorAll('.tag.axis-label:not(.tick)')) if (!asked.label(el.textContent)) el.style.opacity = 0;
+  if (app.dirty || s.dirty) {
+    hudWait = 0.08;
+    hud.update(publicState(), computed, lab);
+    host.syncChips(s);
+    practice.afterUpdate();
+    app.dirty = false;
+    s.dirty = false;
+  }
+}
+
 function frame() {
   const dt = Math.min(0.05, clock.getDelta());
+  if (isScene()) {
+    sceneFrame(app.lab, slice(), dt);
+    drawFrame();
+    return;
+  }
   stepCamera(dt);
   stepViewShift();
   controls.update();
@@ -584,9 +719,12 @@ function frame() {
     app.dirty = false;
     if (s.dirty !== undefined) s.dirty = false;
   }
+  drawFrame();
+}
+
+function drawFrame() {
   practice.frame();
   predict.sync();
-
   renderer.render(scene, camera);
   labels.render(scene, camera);
   requestAnimationFrame(frame);
@@ -602,6 +740,15 @@ window.__phy2048 = {
   controls,
   practice,
   predict,
+  rig: host.rig,
+  /** Where each thing that can be held sits on the screen, for tests that drag. */
+  grips() {
+    if (!isScene()) return [];
+    return app.lab.scene.hand.parts(app.handles[app.labId]).map((part) => {
+      const at = part.grip.getWorldPosition(controls.target.clone()).project(camera);
+      return { x: ((at.x + 1) / 2) * innerWidth, y: ((1 - at.y) / 2) * innerHeight, axis: part.axis, on: part.grip.visible };
+    });
+  },
 };
 
 const boot = parseHash();
@@ -615,8 +762,10 @@ setExam(boot.examId, boot.labId).then(() => {
   else if (bare) practice.open();
   if (bootNotes && !boot.problemId) notes.open({ examId: app.examId, section: bootNotes });
   syncModeSwitch();
-  recompute();
-  syncViews();
-  hud.update(publicState(), computed, app.lab);
+  if (!isScene()) {
+    recompute();
+    syncViews();
+    hud.update(publicState(), computed, app.lab);
+  }
   frame();
 });
