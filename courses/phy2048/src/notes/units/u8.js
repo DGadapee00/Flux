@@ -27,7 +27,7 @@ export default {
     {
       id: 's4', n: 4, title: 'Stress and strain', lab: 'stress-strain', ch: ['12'],
       topics: ['stress', 'strain'],
-      problems: ['ch12.rod', 'ch12.pillar', 'ch12.shear', 'ch12.concept-stress'],
+      problems: ['ch12.rod', 'ch12.pillar', 'ch12.shear', 'ch12.bulk', 'ch12.concept-stress'],
       home: true,
     },
     {

@@ -529,6 +529,54 @@ export default [
 
   problem({
     ...U,
+    id: 'ch12.bulk',
+    level: 2,
+    variety: ['configuration'],
+    src: 'OpenStax University Physics Vol. 1 §12.3',
+    title: 'A block lowered into the sea',
+    topics: ['stress', 'strain'],
+    vars: {
+      B: choice([160, 'steel block, with a bulk modulus of 160 GPa'], [140, 'copper block, with a bulk modulus of 140 GPa'], [100, 'brass block, with a bulk modulus of 100 GPa'], [75, 'aluminum block, with a bulk modulus of 75 GPa']),
+      V: range(200, 2000, 100, 'cm³'),
+      h: range(1, 8, 0.5, 'km', 1e3),
+    },
+    derive: ($) => {
+      const dp = 1025 * G * $.h;
+      const strain = dp / ($.B * 1e9);
+      return { dp: dp / 1e6, strain: strain * 1e4, dV: strain * $.V * 1e3 };
+    },
+    second: ($) => {
+      // A cube of the same material: each edge shrinks by a third of the volume strain. The rest is of order strain².
+      const dp = 1.025 * G * ($.h / 1e3);
+      const strain = 3 * (dp / (3 * $.B * 1e3));
+      const edge = Math.cbrt($.V);
+      return { dp, strain: strain * 1e4, dV: 3 * edge * edge * ((edge * strain) / 3) * 1e3 };
+    },
+    text: (T) => `A solid ${T.B}, has a volume of ${T.V} cm³ at the surface of the sea. It is lowered ${T.h} km. Seawater has a density of 1025 kg/m³. Take g = ${G} m/s², and leave out the small squeeze of the water. Find the rise in pressure on the block, the size of its volume strain, and the volume it loses.`,
+    parts: [
+      num('dp', ($) => $.dp, 'MPa', { label: 'rise in pressure' }),
+      num('strain', ($) => $.strain, '', { label: 'size of ΔV/V, in units of 10⁻⁴', abs: 0.002 }),
+      num('dV', ($) => $.dV, 'mm³', { label: 'volume lost' }),
+    ],
+    hints: [
+      String.raw`The pressure rises by $\Delta p = \rho gh$. It pushes on every side of the block.`,
+      String.raw`The size of the volume strain is $\Delta p/B$, with both in the same unit. The lost volume is that strain times $V$, and $1\ \mathrm{cm^3} = 1000\ \mathrm{mm^3}$.`,
+    ],
+    steps: ($) => [
+      String.raw`$\Delta p = \rho gh = ${texNum($.dp)}\ \mathrm{MPa}$`,
+      String.raw`$|\Delta V|/V = \Delta p/B = ${texNum($.strain)}\times 10^{-4}$`,
+      String.raw`$|\Delta V| = ${texNum($.dV)}\ \mathrm{mm^3}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §12.3, problem 61: a bulk modulus of 10¹¹ N/m² under a rise of 10⁷ N/m²', { B: 100, V: 1000, h: 0.99452 }, { dp: 10, strain: 1, dV: 100 }, {
+        note: 'The book prints 0.01%, which is 1 in units of 10⁻⁴. The sea and the depth are ours: 994.5 m of seawater gives that pressure.',
+      }),
+      kase('hand', { B: 160, V: 1000, h: 4 }, { dp: 40.22, strain: 2.514, dV: 251.4 }),
+    ],
+  }),
+
+  problem({
+    ...U,
     id: 'ch12.yield',
     level: 2,
     variety: ['configuration'],

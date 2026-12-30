@@ -141,6 +141,22 @@ export default {
       ],
     },
   },
+  'ch12.bulk': {
+    traps: {
+      dp: [
+        [($) => $.dp * 1e6, 'That is in pascals. One megapascal is a million pascals.'],
+        [($) => (1000 * 9.81 * $.h) / 1e6, 'That uses fresh water, 1000 kg/m³. Seawater is 1025 kg/m³.'],
+      ],
+      strain: [
+        [($) => $.strain / 3, 'That is the strain of one edge. The volume strain is Δp/B, three times as large.'],
+        [($) => $.strain / 1e4, 'That is ΔV/V itself. The answer is asked for in units of 10⁻⁴.'],
+      ],
+      dV: [
+        [($) => $.dV / 1000, 'That is in cubic centimeters. One cm³ is 1000 mm³.'],
+        [($) => $.dV / 100, 'One cm³ is 1000 mm³, not 10. The factor of ten counts three times.'],
+      ],
+    },
+  },
   'ch12.yield': {
     traps: {
       stress: [

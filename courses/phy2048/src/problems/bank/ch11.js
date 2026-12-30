@@ -630,6 +630,321 @@ export default [
 
   problem({
     ...U,
+    id: 'ch11.uphill',
+    level: 2,
+    variety: ['configuration'],
+    src: 'OpenStax University Physics Vol. 1 §11.1',
+    title: 'Rolling up a hill',
+    topics: ['rolling'],
+    vars: {
+      shape: choice(...SHAPE),
+      v0: range(2, 9, 0.5, 'm/s'),
+      theta: range(10, 40, 5, '°'),
+    },
+    derive: ($) => {
+      const a = rollingIncline({ mass: 1, radius: 1, I: moment($.shape, 1, 1), thetaDeg: $.theta, g: G }).a;
+      return { s: ($.v0 * $.v0) / (2 * a), t: $.v0 / a, dir: 'up' };
+    },
+    second: ($) => {
+      const k = kOf($.shape);
+      const s = ((1 + k) * $.v0 * $.v0) / (2 * G * Math.sin($.theta * DEG));
+      // The torque that slows the spin is f R = I α, so f has the sign of the pull down the hill.
+      const f = (k / (1 + k)) * G * Math.sin($.theta * DEG);
+      return { s, t: (2 * s) / $.v0, dir: f > 0 ? 'up' : 'down' };
+    },
+    text: (T) => `A ${T.shape} rolls up a ${T.theta}° hill without slipping. At the foot of the hill its center moves at ${T.v0} m/s. Take g = ${G} m/s². Find how far along the hill it goes, the time it takes to stop, and the direction of the friction on it while it climbs.`,
+    parts: [
+      num('s', ($) => $.s, 'm', { label: 'distance along the hill' }),
+      num('t', ($) => $.t, 's', { label: 'time to stop' }),
+      mc('dir', [
+        ['up', 'Up the hill', 'The spin has to slow as the center slows. The friction at the contact is the only force with a torque about the center, and up the hill is the direction that slows the spin.'],
+        ['down', 'Down the hill', 'Friction down the hill would spin the body faster while its center slows. The contact would then slip.'],
+        ['none', 'There is none', 'With no friction the spin would never change, and the center would slow alone. The contact would slip.'],
+      ], 'up', { label: 'the friction points' }),
+    ],
+    hints: [
+      String.raw`The size of the acceleration is the same as on the way down, $a = g\sin\theta/(1+k)$. It points down the hill.`,
+      String.raw`From $v_0$ to rest, $s = v_0^2/(2a)$ and $t = v_0/a$. For the friction, ask which way the torque must act to slow the spin.`,
+    ],
+    steps: ($) => [
+      String.raw`$s = (1+k)v_0^2/(2g\sin\theta) = ${texNum($.s)}\ \mathrm{m}$`,
+      String.raw`$t = 2s/v_0 = ${texNum($.t)}\ \mathrm{s}$`,
+      'The friction points up the hill. It slows the spin.',
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.1, problem 31: a solid cylinder starts up a 20° incline at 10 m/s', { shape: 'disk', v0: 10, theta: 20 }, { s: 22.5, t: 4.47, dir: 'up' }, {
+        note: 'The book prints 22.5 m, from a height rounded to 7.7 m. Ours is 22.35 m. The time and the friction are our own parts.',
+      }),
+      kase('hand', { shape: 'hoop', v0: 4.905, theta: 30 }, { s: 4.905, t: 2, dir: 'up' }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch11.yoyo',
+    level: 3,
+    variety: ['configuration', 'unknown'],
+    src: 'OpenStax University Physics Vol. 1 §11.1',
+    title: 'A yo-yo on its string',
+    topics: ['rolling'],
+    vars: {
+      m: range(0.05, 0.3, 0.01, 'kg'),
+      R: range(3, 6, 0.5, 'cm', 0.01),
+      r: range(0.5, 2.5, 0.25, 'cm', 0.01),
+    },
+    derive: ($) => {
+      const k = inertiaDisk($.m, $.R) / ($.m * $.r * $.r);
+      const a = G / (1 + k);
+      return { a, T: $.m * (G - a), alpha: a / $.r };
+    },
+    second: ($) => {
+      // Energy over a drop of one meter gives a. The torque of the string gives T.
+      const drop = 1;
+      const v2 = ($.m * G * drop) / (0.5 * $.m + (0.25 * $.m * $.R * $.R) / ($.r * $.r));
+      const a = v2 / (2 * drop);
+      return { a, T: (0.5 * $.m * $.R * $.R * a) / ($.r * $.r), alpha: Math.sqrt(v2) / $.r / (Math.sqrt(v2) / a) };
+    },
+    text: (T) => `A yo-yo is a solid disk of mass ${T.m} kg and radius ${T.R} cm. Its string is wound on a thin axle of radius ${T.r} cm, and the axle has no mass worth counting. You hold the end of the string still and let the yo-yo go. The string stays vertical and does not slip. Take g = ${G} m/s². Find the acceleration of its center, the tension in the string, and its angular acceleration.`,
+    parts: [
+      num('a', ($) => $.a, 'm/s²', { label: 'acceleration of the center', abs: 0.005 }),
+      num('T', ($) => $.T, 'N', { label: 'tension', abs: 0.002 }),
+      num('alpha', ($) => $.alpha, 'rad/s²', { label: 'angular acceleration' }),
+    ],
+    hints: [
+      String.raw`Two equations: $mg - T = ma$ for the center, and $Tr = I\alpha$ about it. The string has the lever arm $r$, not $R$. It unwinds without slipping, so $a = r\alpha$.`,
+      String.raw`With $I = \frac12 mR^2$, $a = \dfrac{g}{1 + R^2/(2r^2)}$. A thin axle makes a slow yo-yo.`,
+    ],
+    steps: ($) => [
+      String.raw`$a = g/(1 + R^2/(2r^2)) = ${texNum($.a)}\ \mathrm{m/s^2}$`,
+      String.raw`$T = m(g - a) = ${texNum($.T)}\ \mathrm{N}$`,
+      String.raw`$\alpha = a/r = ${texNum($.alpha)}\ \mathrm{rad/s^2}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.1, problem 26: a yo-yo with its string wound on the rim', { m: 0.1, R: 4, r: 4 }, { a: 6.54, T: 0.327, alpha: 163.5 }, {
+        note: 'The book gives symbols and prints no answer. With the string on the rim, r = R and a = 2g/3. The numbers are ours, and so is the axle.',
+      }),
+      kase('hand', { m: 0.1, R: 4, r: 2 }, { a: 3.27, T: 0.654, alpha: 163.5 }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch11.skid',
+    level: 3,
+    variety: ['configuration', 'unknown'],
+    src: 'OpenStax University Physics Vol. 1 §11.1',
+    title: 'A skid that turns into a roll',
+    topics: ['slipping', 'rolling'],
+    vars: {
+      shape: choice(...SHAPE),
+      v0: range(3, 9, 0.5, 'm/s'),
+      mu: range(0.05, 0.3, 0.01, ''),
+    },
+    derive: ($) => {
+      const k = kOf($.shape);
+      const a = $.mu * G;
+      const t = $.v0 / (a * (1 + 1 / k));
+      return { v: $.v0 - a * t, t, d: $.v0 * t - 0.5 * a * t * t };
+    },
+    second: ($) => {
+      // Friction has no torque about a point of the floor, so L about that point is kept: v0 = v(1 + k).
+      const v = $.v0 / (1 + moment($.shape, 1, 1));
+      return { v, t: ($.v0 - v) / ($.mu * G), d: ($.v0 * $.v0 - v * v) / (2 * $.mu * G) };
+    },
+    text: (T) => `A ${T.shape} lands on a level floor at ${T.v0} m/s with no spin, and skids. The coefficient of kinetic friction is ${T.mu}. Take g = ${G} m/s². Find the speed at which it starts to roll without slipping, the time that takes, and how far it skids.`,
+    parts: [
+      num('v', ($) => $.v, 'm/s', { label: 'speed when it rolls' }),
+      num('t', ($) => $.t, 's', { label: 'time spent skidding' }),
+      num('d', ($) => $.d, 'm', { label: 'distance it skids' }),
+    ],
+    hints: [
+      String.raw`Friction $\mu_k mg$ slows the center at $\mu_k g$. The same friction has the torque $\mu_k mgR$ about the center, so $R\omega$ grows at $\mu_k g/k$, with $k = I/(mR^2)$.`,
+      String.raw`Rolling starts when $v_0 - \mu_k gt = \mu_k gt/k$. That gives $v = v_0/(1+k)$, whatever the friction is.`,
+    ],
+    steps: ($) => [
+      String.raw`$v = v_0/(1+k) = ${texNum($.v)}\ \mathrm{m/s}$`,
+      String.raw`$t = (v_0 - v)/(\mu_k g) = ${texNum($.t)}\ \mathrm{s}$`,
+      String.raw`$d = (v_0^2 - v^2)/(2\mu_k g) = ${texNum($.d)}\ \mathrm{m}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.1, problem 96: a bowling ball tossed at 9.0 m/s on a lane with μk = 0.3', { shape: 'sphere', v0: 9, mu: 0.3 }, { v: 6.429, t: 0.874, d: 6.741 }, {
+        note: 'The book asks for the time and the distance and prints no answer. The radius it gives cancels.',
+      }),
+      kase('hand', { shape: 'sphere', v0: 7, mu: 0.12 }, { v: 5, t: 1.699, d: 10.19 }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch11.platform',
+    level: 2,
+    variety: ['configuration', 'unknown'],
+    src: 'OpenStax University Physics Vol. 1 §11.3',
+    title: 'People walk in on a turning platform',
+    topics: ['angular-conservation'],
+    vars: {
+      I: range(400, 1500, 50, 'kg·m²'),
+      n: range(2, 8, 1, ''),
+      m: range(30, 80, 5, 'kg'),
+      r0: range(2, 4, 0.25, 'm'),
+      r: range(0.5, 1.5, 0.25, 'm'),
+      rpm: range(3, 10, 0.5, 'rev/min'),
+    },
+    derive: ($) => {
+      const I0 = $.I + $.n * inertiaPoint($.m, $.r0);
+      const I1 = $.I + $.n * inertiaPoint($.m, $.r);
+      const w0 = ($.rpm * 2 * Math.PI) / 60;
+      const w1 = spinAfter(I0, w0, I1);
+      return { rpm1: (w1 * 60) / (2 * Math.PI), work: 0.5 * I1 * w1 * w1 - 0.5 * I0 * w0 * w0 };
+    },
+    second: ($) => {
+      // The work as a sum: each step in, the walkers push against the pull that keeps them on a circle.
+      const w0 = ($.rpm * 2 * Math.PI) / 60;
+      const L = ($.I + $.n * $.m * $.r0 * $.r0) * w0;
+      const spin = (r) => L / ($.I + $.n * $.m * r * r);
+      const N = 2000;
+      const h = ($.r0 - $.r) / N;
+      const pull = (r) => $.n * $.m * spin(r) ** 2 * r;
+      let work = pull($.r) + pull($.r0);
+      for (let i = 1; i < N; i += 1) work += (i % 2 ? 4 : 2) * pull($.r + i * h);
+      return { rpm1: ($.rpm * spin($.r)) / spin($.r0), work: (work * h) / 3 };
+    },
+    text: (T) => `A round platform turns freely about a vertical axle. Its own moment of inertia is ${T.I} kg·m². At its edge, ${T.r0} m from the axle, stand ${T.n} people of ${T.m} kg each, and it turns at ${T.rpm} rev/min. They all walk straight in and stop ${T.r} m from the axle. Treat each person as a point. Find the new spin of the platform and the work the people do as they walk in.`,
+    parts: [
+      num('rpm1', ($) => $.rpm1, 'rev/min', { label: 'new spin' }),
+      num('work', ($) => $.work, 'J', { label: 'work done by the people' }),
+    ],
+    hints: [
+      String.raw`The axle is free, so $L = I\omega$ is kept. The moment is the platform’s own plus $mr^2$ for each person. A ratio of two spins can stay in rev/min.`,
+      String.raw`The work is the rise in $\frac12 I\omega^2$. For that, turn both spins into rad/s.`,
+    ],
+    steps: ($) => [
+      String.raw`$\omega_1 = \omega_0 I_0/I_1 = ${texNum($.rpm1)}\ \mathrm{rev/min}$`,
+      String.raw`$W = \frac12 I_1\omega_1^2 - \frac12 I_0\omega_0^2 = ${texNum($.work)}\ \mathrm{J}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.3, problem 91: eight children of 40 kg walk in from 4.0 m to 0.75 m on a 1000 kg·m² merry-go-round at 6.0 rev/min', { I: 1000, n: 8, m: 40, r0: 4, r: 0.75, rpm: 6 }, { rpm1: 31.1, work: 5058 }, {
+        note: 'The book prints moments of 6120 and 1180 kg·m² and 31.1 rev/min. The work is our own part.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch11.clay',
+    level: 3,
+    variety: ['configuration', 'unknown'],
+    src: 'OpenStax University Physics Vol. 1 §11.3',
+    title: 'Clay sticks to a hanging rod',
+    topics: ['angular-conservation'],
+    vars: {
+      m: range(0.05, 0.4, 0.05, 'kg'),
+      v: range(2, 12, 0.5, 'm/s'),
+      M: range(0.5, 3, 0.25, 'kg'),
+      L: range(0.6, 2, 0.2, 'm'),
+      part: choice([1, 'at its free end'], [0.5, 'at its middle'], [0.75, 'three quarters of the way down']),
+    },
+    derive: ($) => {
+      const d = $.part * $.L;
+      const I = inertiaRodEnd($.M, $.L) + inertiaPoint($.m, d);
+      const w = ($.m * $.v * d) / I;
+      const cosine = 1 - (0.5 * I * w * w) / (G * ($.m * d + ($.M * $.L) / 2));
+      return { w, lost: 100 * (1 - (0.5 * I * w * w) / (0.5 * $.m * $.v * $.v)), cosine, swing: Math.acos(cosine) / DEG };
+    },
+    valid: ($) => $.cosine > -0.8,
+    second: ($) => {
+      // Give the rod the mass it seems to have at the point of the hit, then share the momentum along a line.
+      const seems = $.M / (3 * $.part * $.part);
+      const after = ($.m * $.v) / ($.m + seems);
+      const w = after / ($.part * $.L);
+      // Follow the swing itself, in small steps, until it stops.
+      const I = ($.M * $.L * $.L) / 3 + $.m * ($.part * $.L) ** 2;
+      const pull = (th) => (-G * ($.m * $.part * $.L + ($.M * $.L) / 2) * Math.sin(th)) / I;
+      const h = 1e-4;
+      let [th, om] = [0, w];
+      let was = 0;
+      while (om > 0) {
+        was = th;
+        const mid = om + (pull(th) * h) / 2;
+        th += mid * h;
+        om = mid + (pull(th) * h) / 2;
+      }
+      const top = Math.max(th, was);
+      return { w, lost: (100 * seems) / ($.m + seems), swing: top / DEG };
+    },
+    text: (T) => `A uniform rod of mass ${T.M} kg and length ${T.L} m hangs at rest from a pivot at its top end. A lump of clay of mass ${T.m} kg flies in level at ${T.v} m/s, hits the rod ${T.part}, and sticks. Take g = ${G} m/s². Find the angular speed of the rod right after the hit, the share of the kinetic energy that is lost in the hit, and the largest angle the rod swings to from the vertical.`,
+    parts: [
+      num('w', ($) => $.w, 'rad/s', { label: 'angular speed after the hit' }),
+      num('lost', ($) => $.lost, '%', { label: 'kinetic energy lost' }),
+      num('swing', ($) => $.swing, '°', { label: 'largest angle' }),
+    ],
+    hints: [
+      String.raw`The pivot pushes on the rod during the hit, so the momentum is not kept. That push has no torque about the pivot, so $L$ about the pivot is kept: $mvd = I\omega$.`,
+      String.raw`$I = \frac13 ML^2 + md^2$, where $d$ is the distance from the pivot to the clay. Compare $\frac12 I\omega^2$ with $\frac12 mv^2$ for the loss. After the hit the energy is kept, and it lifts the clay and the middle of the rod.`,
+    ],
+    steps: ($) => [
+      String.raw`$\omega = mvd/(\frac13 ML^2 + md^2) = ${texNum($.w)}\ \mathrm{rad/s}$`,
+      String.raw`The share lost is $1 - I\omega^2/(mv^2) = ${texNum($.lost)}\ \%$.`,
+      String.raw`$\frac12 I\omega^2 = (md + \frac12 ML)\,g\,(1 - \cos\theta)$ gives $\theta = ${texNum($.swing)}^\circ$.`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.3, problem 98: a bug at 1.0 m/s sticks to the end of a stick of 10 times its mass, which swings to 5.0°', { m: 0.001, v: 1, M: 0.01, L: 0.516, part: 1 }, { w: 0.447, lost: 76.9, swing: 5 }, {
+        note: 'The book gives the 5.0° and asks for the length, and it prints no answer. A length of 0.516 m gives back the 5.0°.',
+      }),
+      kase('hand', { m: 0.2, v: 5, M: 0.6, L: 1, part: 1 }, { w: 2.5, lost: 50, swing: 41.83 }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch11.wheel-spin',
+    level: 2,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §11.4',
+    title: 'The spin of a wheel from its precession',
+    topics: ['precession'],
+    vars: {
+      shape: choice(['hoop', 'thin hoop'], ['disk', 'solid disk']),
+      m: range(1, 3, 0.25, 'kg'),
+      R: range(0.25, 0.35, 0.01, 'm'),
+      d: range(0.1, 0.25, 0.01, 'm'),
+      T: range(4, 12, 0.5, 's'),
+    },
+    derive: ($) => {
+      const Omega = (2 * Math.PI) / $.T;
+      const L = ($.m * G * $.d) / Omega;
+      return { L, rev: L / moment($.shape, $.m, $.R) / (2 * Math.PI) };
+    },
+    second: ($) => {
+      const k = kOf($.shape);
+      const omega = (G * $.d * $.T) / (2 * Math.PI * k * $.R * $.R);
+      const back = precessionRate({ mass: $.m, r: $.d, I: moment($.shape, $.m, $.R), omega, g: G }).period;
+      return { L: k * $.m * $.R * $.R * omega * (back / $.T), rev: omega / (2 * Math.PI) };
+    },
+    valid: ($) => $.rev > 1.5,
+    text: (T) => `A wheel of mass ${T.m} kg spins on a level axle. One end of the axle hangs from a cord, ${T.d} m from the center of the wheel. The wheel goes once around the cord every ${T.T} s. Treat the wheel as a ${T.shape} of radius ${T.R} m and the axle as massless. Take g = ${G} m/s². Find the angular momentum of the wheel’s spin, and its spin rate.`,
+    parts: [
+      num('L', ($) => $.L, 'kg·m²/s', { label: 'angular momentum' }),
+      num('rev', ($) => $.rev, 'rev/s', { label: 'spin rate' }),
+    ],
+    hints: [
+      String.raw`The precession rate is $\Omega = 2\pi/T$. The weight has the torque $mgd$ about the cord, and $\Omega = mgd/L$.`,
+      String.raw`$L = mgd/\Omega$. Then $\omega = L/I$ with $I = mR^2$ for a thin hoop and $\frac12 mR^2$ for a solid disk. Divide by $2\pi$ for turns per second.`,
+    ],
+    steps: ($) => [
+      String.raw`$L = mgdT/(2\pi) = ${texNum($.L)}\ \mathrm{kg\cdot m^2/s}$`,
+      String.raw`$\omega/(2\pi) = L/(2\pi I) = ${texNum($.rev)}\ \mathrm{rev/s}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §11.4, problem 76: a 0.4 kg disk of radius 30 cm, 40 cm from the pivot, precesses at 1.0 rad/s', { shape: 'disk', m: 0.4, R: 0.3, d: 0.4, T: 2 * Math.PI }, { L: 1.57, rev: 13.88 }, {
+        note: 'The book asks for the rotation rate and prints no answer. A rate of 1.0 rad/s is a period of 2π s.',
+      }),
+      kase('hand', { shape: 'hoop', m: 2, R: 0.3, d: 0.2, T: 2 * Math.PI }, { L: 3.924, rev: 21.8 / (2 * Math.PI) }),
+    ],
+  }),
+
+  problem({
+    ...U,
     id: 'ch11.concept-race',
     src: 'OpenStax University Physics Vol. 1 §11.1',
     title: 'Which shape is fastest',
