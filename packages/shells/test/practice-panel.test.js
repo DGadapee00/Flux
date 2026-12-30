@@ -121,3 +121,43 @@ test('engineering: a problem beyond the syllabus stays in the list and out of ev
     assert.ok(ids.length && !ids.includes(u1[0].id), ids.join());
   }
 });
+
+test('physics: exams that cover several units, and one that asks only its own questions', () => {
+  const mine = new Set(PROBLEMS.slice(0, 1).map((p) => p.id));
+  const problems = PROBLEMS.map((p) => (mine.has(p.id) ? { ...p, set: 'quick' } : p));
+  const units = [...new Set(PROBLEMS.map((p) => p.exam))];
+  const blockExams = [
+    { id: 'all', title: 'Everything', units, size: 3, minutes: 20 },
+    { id: 'quick', title: 'Quick', units, size: 1, minutes: 9, own: true },
+    { id: 'other', title: 'Another unit', units: ['nowhere'], size: 3, minutes: 9 },
+  ];
+  const start = (pick) => {
+    const { practice, panel } = open(physics, { problems, blockExams });
+    assert.equal(panel.querySelector('[data-block="other"]'), null, 'a unit offers only the exams that cover it');
+    panel.querySelector(pick).click();
+    return { exam: practice.progress.loadExam(), panel };
+  };
+  const ids = (e) => e.items.map((x) => x.id);
+  const quick = start('[data-block="quick"]').exam;
+  assert.deepEqual(new Set(ids(quick)), mine);
+  assert.equal(quick.endsAt - quick.startedAt, 9 * 60e3);
+  const all = start('[data-block="all"]');
+  assert.equal(all.exam.items.length, 3);
+  assert.ok(new Set(ids(all.exam).map((id) => problems.find((p) => p.id === id).exam)).size > 1, 'it reaches past one unit');
+  assert.ok(ids(all.exam).every((id) => !mine.has(id)));
+  assert.match(all.panel.innerHTML, /Practice exam · Everything/);
+  const own = start('[data-act="exam-start"]').exam;
+  assert.ok(ids(own).every((id) => !mine.has(id)), 'the unit exam leaves the set alone');
+  assert.equal(own.block, undefined);
+});
+
+test('physics: the results of an exam over several units offer that same exam again', () => {
+  globalThis.confirm = () => true;
+  const blockExams = [{ id: 'all', title: 'Everything', units: [...new Set(PROBLEMS.map((p) => p.exam))], size: 4, minutes: 20 }];
+  const { practice, panel } = open(physics, { blockExams });
+  panel.querySelector('[data-block="all"]').click();
+  panel.querySelector('[data-act="exam-submit"]').click();
+  assert.match(panel.innerHTML, /Practice exam · Everything · \d+ min/);
+  panel.querySelector('[data-act="exam-start"]').click();
+  assert.equal(practice.progress.loadExam().block, 'all');
+});

@@ -16,7 +16,7 @@ import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { createBody, paint, v3 } from '../scene/bodies.js';
 import { createBars } from '../scene/charts.js';
-import { defineScene } from '../scene/lab.js';
+import { defineScene, onPhone } from '../scene/lab.js';
 import { fmt } from './define.js';
 
 const { PI, max, min, round, sin } = Math;
@@ -193,7 +193,7 @@ export default defineScene({
     stage.show(tags.flight, s.v > 0);
     h.bars.draw([{ x: 2.2, from: 0, to: c.Krot, text: fmt(c.Krot / 1000, 3) }, { x: 3.3, from: 0, to: c.Ktrans, text: fmt(c.Ktrans / 1000, 3) }], { y: LOW, k: 2.5 / max(1e-9, c.Krot, c.Ktrans), x: [1.6, 3.95], under: LOW - 0.28 });
     stage.say(tags.up, `The spin alone could lift the machine ${fmt(c.Krot / (s.mHeli * G), 3)} m`);
-    tags.up.position.set(0, 0.52, 0);
+    tags.up.position.set(0, onPhone() ? 0.72 : 0.52, 0);
     tags.hint.position.set(-0.5, -4.05, 0);
     stage.show(tags.hint, h.offered && !ctx.blind);
     return [];

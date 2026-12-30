@@ -121,7 +121,7 @@ function build(ctx) {
     stage, flame, knob, hold: grip(knob, 0.45),
     stars: Array.from({ length: 34 }, (_, i) => { const o = stage.add(new THREE.Mesh(star, new THREE.MeshBasicMaterial({ color: 0x9aa4ad }))); const r = (k) => (sin((i + 1) * k) * 43758.5453) % 1; o.userData = { x: -3.95 + 2.95 * abs(r(12.9898)), y: 7.6 * abs(r(78.233)) }; return o; }),
     dry: createFace(stage, { color: 0xb9b2a9, opacity: 0.85, answer: false }), fuel: createFace(stage, { color: 0xd08a3c, opacity: 0.85, answer: false }), hull: createLines(stage, { width: 2.4, opacity: 0.8, most: 6 }),
-    speed: win(0, 'speed', 'm/s', [0.65, 3.35]), acc: win(0, 'acceleration', 'm/s²', [-3.15, -0.95]),
+    speed: win(0, 'speed', 'm/s', [0.65, 3.35]), acc: win(0, 'acceleration', 'm/s²', [-3.15, -1.08]),
     v: createLines(stage, { width: 3.4, opacity: 1, answer: true, most: N + 2 }), vAhead: createLines(stage, { width: 1.8, opacity: 0.45, answer: true, most: N + 2 }), free: createLines(stage, { color: M.blue, width: 1.8, opacity: 0.75, answer: true, most: 50 }),
     a: createLines(stage, { color: 0xe58ac0, width: 3.4, opacity: 1, answer: true, most: N + 2 }), aAhead: createLines(stage, { color: 0xe58ac0, width: 1.8, opacity: 0.45, answer: true, most: N + 2 }), zero: createLines(stage, { width: 1.4, opacity: 0.5, most: 2 }),
     dots: [stage.bead(0.11, M.white), stage.bead(0.11, 0xe58ac0)],
@@ -282,12 +282,14 @@ export default defineScene({
   coach(state, computed) {
     const lifts = computed.thrust > computed.weight;
     return {
-      title: lifts ? 'Thrust beats the weight' : 'Thrust loses to the weight',
+      title: !state.gOn ? 'Every push adds speed' : lifts ? 'Thrust beats the weight' : 'Thrust loses to the weight',
       body: [
-        String.raw`The mass ratio is $${fmt(computed.ratio, 3)}$, so a coast would gain $${fmt(state.ve * Math.log(computed.ratio))}$ m/s. Gravity over the burn subtracts $${fmt((state.gOn ? G : 0) * computed.tb)}$ m/s.`,
-        lifts
+        String.raw`The mass ratio is $${fmt(computed.ratio, 3)}$, so the burn adds $${fmt(state.ve * Math.log(computed.ratio))}$ m/s with no gravity.${state.gOn ? ` Gravity over the burn subtracts $${fmt(G * computed.tb)}$ m/s.` : ''}`,
+        !state.gOn
+          ? String.raw`Far from any planet the thrust, $${fmt(computed.thrust)}$ N, is the whole force. On Earth the rocket would weigh $${fmt(state.m0 * G)}$ N${state.m0 * G > computed.thrust ? ', and this thrust could not lift it' : ''}.`
+          : lifts
           ? 'The thrust arrow is longer than the weight. Drag and a nozzle that spreads the exhaust speed are left out.'
-          : 'This thruster pushes with 5.00 × 10⁴ N. The rocket weighs about 1.96 × 10⁵ N, so it cannot lift itself. It is made for space, where the thrust is the whole force.',
+          : String.raw`This thruster pushes with $${fmt(computed.thrust)}$ N. The rocket weighs $${fmt(computed.weight)}$ N at the start, so it cannot lift itself. It is made for space, where the thrust is the whole force.`,
         'Doubling the propellant does not double Δv. The gain is a logarithm of the mass ratio.',
       ],
     };

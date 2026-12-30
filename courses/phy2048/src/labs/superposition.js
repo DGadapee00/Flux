@@ -13,7 +13,7 @@ import { ladder, take } from '@flux/shells/scene/parts.js';
 import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { v3 } from '../scene/bodies.js';
-import { defineScene, loopClock, shortUnit } from '../scene/lab.js';
+import { defineScene, loopClock, onPhone, shortUnit } from '../scene/lab.js';
 import { fmt } from './define.js';
 
 const { PI, abs, cos, exp, max, min, round, sin } = Math;
@@ -194,7 +194,7 @@ export default defineScene({
 
     const reach = 1.12 * 2 * ladder(1.02 * s.A);
     if (s.kind === 'same') {
-      win.label({ x: { name: 'how far out of step', unit: '°', times: 1 / DEG, step: 60 }, y: { name: 'amplitude of the sum' } });
+      win.label({ x: { name: 'how far out of step', unit: '°', times: 1 / DEG, step: 60 }, y: { name: onPhone() ? 'sum' : 'amplitude of the sum' } });
       win.fit({ x: [0, 2 * PI], y: [0, reach] });
       win.face(ctx);
       h.curve.draw(Array.from({ length: 121 }, (_, i) => { const p = (2 * PI * i) / 120; return [win.X(p), win.Y(twoWaveAmplitude(s.A, p)), 0.05]; }));

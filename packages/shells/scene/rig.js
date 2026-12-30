@@ -31,7 +31,8 @@ export function freeSpace() {
   return { left: Math.min(left, right - 240), right, top: (box('#views')?.bottom ?? 60) + 6, bottom: H - 36 };
 }
 
-export function createRig({ camera, controls, onView }) {
+/** `foot` keeps that many pixels clear under the picture on a phone, for a line of text below its graph. */
+export function createRig({ camera, controls, onView, foot = 0 }) {
   let views = {};
   let first = '';
   let view = '';
@@ -43,6 +44,7 @@ export function createRig({ camera, controls, onView }) {
 
   function measure(instant) {
     free = freeSpace();
+    if (foot && innerWidth <= 720) free.bottom = Math.max(free.bottom - foot, free.top + 120);
     const W = innerWidth;
     const H = innerHeight;
     const x = (free.left + free.right) / 2 - W / 2;

@@ -67,9 +67,20 @@ export function fmtTime(t) {
   return `${fmt(t / size, 3)} ${unit}`;
 }
 
-/** An axis unit that keeps its numbers short: `{ unit, times }` for values up to `most`, for createWindow. */
+/** A phone's picture is small: a lab may shorten a name there, or move a line of text out of its way. */
+export const onPhone = () => innerWidth <= 720;
+
+/**
+ * An axis unit that keeps its numbers short: `{ unit, times }` for values up to `most`, for createWindow. Past the
+ * prefixes a reader knows, the unit carries a power of ten: `10²¹ m`.
+ */
 export function shortUnit(most, unit) {
-  const [k, letter] = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ']].find(([size]) => Math.abs(most) >= 1.5 * size) || [1, ''];
+  const size = Math.abs(most);
+  if (size >= 1.5e15 || (size > 0 && size < 1.5e-9)) {
+    const e = 3 * Math.floor(Math.log10(size) / 3);
+    return { unit: `10${[...String(e)].map((c) => (c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[c])).join('')} ${unit}`, times: 10 ** -e };
+  }
+  const [k, letter] = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ'], [1e-9, 'n']].find(([k]) => size >= 1.5 * k) || [1, ''];
   return { unit: letter + unit, times: 1 / k };
 }
 

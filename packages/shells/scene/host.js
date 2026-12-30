@@ -8,11 +8,12 @@
 import { createGrab } from './grab.js';
 import { createRig } from './rig.js';
 
-export function createSceneHost({ canvas, camera, controls, viewBar, current, blind, touched, setScenario }) {
+export function createSceneHost({ canvas, camera, controls, viewBar, current, blind, touched, setScenario, foot }) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const rig = createRig({
     camera,
     controls,
+    foot,
     onView(name) {
       for (const b of viewBar.children) b.setAttribute('aria-pressed', String(b.dataset.view === name));
     },

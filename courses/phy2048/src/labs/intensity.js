@@ -22,7 +22,7 @@ import { WHITE, take } from '@flux/shells/scene/parts.js';
 import { CSS, M, THREE, createStage, grip, iron } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { createDots, createFace, createPerson } from '../scene/bodies.js';
-import { defineScene, loopClock } from '../scene/lab.js';
+import { defineScene, loopClock, onPhone } from '../scene/lab.js';
 import { fmt } from './define.js';
 
 const { PI, abs, cos, log10, max, min, round, sin } = Math;
@@ -177,7 +177,7 @@ export default defineScene({
       h.tube.draw([[x0, y0], [x1, y0]], [[x0, y1], [x1, y1]]);
       h.fronts.draw(); h.wedge.draw(); h.one.draw(); h.steps.draw();
       tags.way.position.set(0, y1 + 0.25, 0);
-      win.label({ x: { name: 'time, in periods', unit: '', step: 0.5 }, y: { name: 'pressure above or below the air', unit: 'Pa' } });
+      win.label({ x: { name: 'time, in periods', unit: '', step: 0.5 }, y: { name: onPhone() ? 'pressure' : 'pressure above or below the air', unit: 'Pa' } });
       const most = 1.2 * s.dp;
       win.fit({ x: [0, 2], y: [-most, most] });
       win.face(ctx);

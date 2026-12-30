@@ -16,9 +16,11 @@ import ch14 from './bank/ch14.js';
 import ch15 from './bank/ch15.js';
 import ch16 from './bank/ch16.js';
 import ch17 from './bank/ch17.js';
+import fe from './bank/fe.js';
 import { foldCoaching } from '@flux/shells/practice/coaching.js';
 import { BANK_CHAPTERS, CHAPTERS } from '../catalog.js';
 import coaching from './coaching/index.js';
+import { typeset } from './prose.js';
 
 export const BY_CHAPTER = {
   1: ch1,
@@ -44,10 +46,10 @@ export const BY_CHAPTER = {
  * Traps, wrong-option explanations and extra hints live beside the bank (src/problems/coaching/),
  * one file per unit, and are folded in here so the app and the checks see the same thing.
  */
-export const PROBLEMS = foldCoaching([
+export const PROBLEMS = typeset(foldCoaching([
   ...ch1, ...ch2, ...ch3, ...ch4, ...ch5, ...ch6, ...ch7, ...ch8,
-  ...ch9, ...ch10, ...ch11, ...ch12, ...ch13, ...ch14, ...ch15, ...ch16, ...ch17,
-], coaching);
+  ...ch9, ...ch10, ...ch11, ...ch12, ...ch13, ...ch14, ...ch15, ...ch16, ...ch17, ...fe,
+], coaching));
 
 const byId = new Map(PROBLEMS.map((p) => [p.id, p]));
 

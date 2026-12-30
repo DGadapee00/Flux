@@ -19,7 +19,7 @@ import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
 import { createWindow } from '@flux/shells/scene/window.js';
 import { createFace, createRoller, paint, v3 } from '../scene/bodies.js';
 import { createBars } from '../scene/charts.js';
-import { defineScene, fmtTime, shortUnit } from '../scene/lab.js';
+import { defineScene, fmtTime, onPhone, shortUnit } from '../scene/lab.js';
 import { fmt } from './define.js';
 
 const { PI, acos, cbrt, cos, hypot, max, min, round, sin, sqrt } = Math;
@@ -323,9 +323,9 @@ export default defineScene({
       tags.end.position.set(0, 3.4, 0);
       stage.show(tags.end, !ctx.blind);
       const { unit, times } = shortUnit(s.r * 1.3, 'm');
-      if (h.axis !== 'pair') { h.axis = 'pair'; win.label({ y: { name: 'pull on each', unit: 'N', times: 1 } }); }
-      const long = s.r * 1.3 >= 1e14 ? { unit: 'm', times: 1 } : { unit, times };
-      win.label({ x: { name: 'distance apart', ...long } });
+      h.axis = 'pair';
+      // The size of the unit would hint at a force that is still being asked for.
+      win.label({ x: { name: 'distance apart', unit, times }, y: { name: 'pull on each', ...(ctx.blind ? { unit: 'N', times: 1 } : shortUnit(8 * c.force, 'N')) } });
       if (!h.held) win.fit({ x: [0, 1.3 * s.r], y: [0, 8 * c.force] });
       win.face(ctx);
       const pull = (x) => (GRAV * s.M * s.m) / (x * x);
@@ -377,7 +377,7 @@ export default defineScene({
       stage.say(tags.alt, s.r > s.R * 1.0001 ? `${fmt((s.r - s.R) / 1e3, 3)} km up` : 'at the surface');
       tags.alt.position.set(min(0.9, start[0] + 0.15), start[1] - 0.32, 0);
       stage.say(tags.end, { round: `one orbit: ${fmtTime(c.T)}`, ground: 'this path meets the ground', far: c.bound ? `far out, and back after ${fmtTime(c.T)}` : 'it never comes back', meet: '' }[path.ends]);
-      tags.end.position.set(-1.3, -0.82, 0);
+      tags.end.position.set(onPhone() ? -0.4 : -1.3, -0.82, 0);
       stage.show(tags.end, !ctx.blind);
 
       // Energy where the craft is now. The sum stays put.

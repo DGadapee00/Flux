@@ -108,7 +108,10 @@ function publicState() {
  */
 let blind = false;
 const isScene = () => !!app.lab?.scene;
+/** Room under the picture on a phone for the name of a graph's lower axis. */
+const FOOT = 20;
 const host = createSceneHost({
+  foot: FOOT,
   canvas,
   camera,
   controls,
@@ -676,7 +679,10 @@ function sceneFrame(lab, s, dt) {
   ctx.given = asked.value;
   camera.updateMatrixWorld();
   const avoid = lab.syncViews(s, computed, ctx) || [];
-  ctx.handle.stage.settleTags(camera, host.rig.free, avoid);
+  // The name of a graph's lower axis may use the margin under the picture.
+  const { free } = host.rig;
+  const bottom = innerWidth > PHONE_MAX ? Math.max(free.bottom, innerHeight - 10) : free.bottom + FOOT + 3;
+  ctx.handle.stage.settleTags(camera, { ...free, bottom }, avoid);
   if (blind) for (const el of labels.domElement.querySelectorAll('.tag.axis-label:not(.tick)')) if (!asked.label(el.textContent)) el.style.opacity = 0;
   if (app.dirty || s.dirty) {
     hudWait = 0.08;

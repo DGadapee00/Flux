@@ -125,6 +125,19 @@ export const UNITS = [
   },
 ];
 
+/**
+ * Exams that cover several units. There is no syllabus, so the scopes, sizes and times are Flux's: a
+ * midterm after energy, one after gravitation, and a final over the whole course.
+ */
+const span = (from, to) => UNITS.slice(from - 1, to).map((unit) => unit.id);
+export const BLOCK_EXAMS = [
+  { id: 'midterm1', title: 'Midterm 1', units: span(1, 4), size: 10, minutes: 75 },
+  { id: 'midterm2', title: 'Midterm 2', units: span(5, 9), size: 10, minutes: 75 },
+  { id: 'final', title: 'Final exam', units: span(1, 13), size: 17, minutes: 120 },
+  // Short questions with four choices, three minutes each. They are a set of their own.
+  { id: 'fe', title: 'FE-style', units: span(1, 13), size: 16, minutes: 48, own: true },
+];
+
 export const CHAPTERS = {
   1: 'Units and measurement',
   2: 'Vectors',

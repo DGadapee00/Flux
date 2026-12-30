@@ -109,7 +109,9 @@ function veilNode(el) {
  *   sheetItems, sheetCaseLabel and caseIndex (the course's sheets), exprToTex and GLYPH (the symbol
  *   palette), paletteConsts (constants offered in it), unitName and unitNamePlural (what the course
  *   calls a unit: "unit", or "exam"), chapterTag(ch) (the short tag in a principle's list, "Ch n" by
- *   default) and partNames (a part id with no label, to its symbol: { w: 'ω' }).
+ *   default), partNames (a part id with no label, to its symbol: { w: 'ω' }) and blockExams (exams
+ *   that cover several units: `{ id, title, units, size, minutes }`; with `own`, one that asks only
+ *   the problems whose `set` is its id, which every other exam leaves out).
  */
 export function createPractice(api, bank) {
   const {
@@ -156,6 +158,7 @@ export function createPractice(api, bank) {
     unitNamePlural = `${unitName}s`,
     chapterTag = (ch) => `Ch ${ch}`,
     partNames = {},
+    blockExams = [],
   } = bank;
   const pname = (id) => PRINCIPLES[id]?.name || id;
 
@@ -495,7 +498,7 @@ export function createPractice(api, bank) {
   }
 
   // Enrichment problems (beyond the course's practice sheets) are for browsing, not for drilling.
-  const drillable = (examId) => problemsForExam(examId).filter((t) => !t.enrichment);
+  const drillable = (examId) => problemsForExam(examId).filter((t) => !t.enrichment && !t.set);
 
   /** Practise one principle: up to SET_SIZE of its problems from any exam, weakest first. */
   function startPrinciple(pid) {
@@ -513,17 +516,22 @@ export function createPractice(api, bank) {
   }
 
   // ------------------------------------------------------------------ practice exam
-  function startExam() {
+  const examTitle = (ex) => blockExams.find((b) => b.id === ex.block)?.title || examById(ex.examId).title;
+
+  function startExam(blockId) {
+    const block = blockExams.find((b) => b.id === blockId);
     const examId = st.listExam;
-    const tpls = drillable(examId);
-    const set = pickSet(tpls, progress, { n: Math.min(EXAM_SIZE, tpls.length) });
+    const tpls = (block?.units ?? [examId]).flatMap((id) => (block?.own ? problemsForExam(id).filter((t) => t.set === block.id) : drillable(id)));
+    if (!tpls.length) return;
+    const set = pickSet(tpls, progress, { n: Math.min(block?.size ?? EXAM_SIZE, tpls.length) });
     const now = Date.now();
     st.exam = {
       examId,
+      ...(block ? { block: block.id } : {}),
       items: set.map((t) => ({ id: t.id, seed: 1 + Math.floor(Math.random() * 99999), inputs: {} })),
       i: 0,
       startedAt: now,
-      endsAt: now + EXAM_MINUTES * 60e3,
+      endsAt: now + (block?.minutes ?? EXAM_MINUTES) * 60e3,
       done: false,
     };
     progress.saveExam(st.exam);
@@ -668,15 +676,20 @@ export function createPractice(api, bank) {
     // The list is the main thing. The practice exam is one small link, until one is running.
     const ex = st.exam;
     const running = ex && !ex.done;
-    const examLabelTxt = running ? `Resume practice exam · ${fmtClock(ex.endsAt - Date.now())} left` : `Practice exam · ${Math.min(EXAM_SIZE, all.length)} problems · ${EXAM_MINUTES} min`;
+    const examLabelTxt = running ? `Resume practice exam · ${fmtClock(ex.endsAt - Date.now())} left` : `Practice exam · ${Math.min(EXAM_SIZE, drillable(exam.id).length)} problems · ${EXAM_MINUTES} min`;
     let actionsHTML = running ? `<button type="button" class="btn accent" data-act="exam-resume">${examLabelTxt}</button>` : '';
     // Every question from the practice sheets, class activities and worksheets, worked in order.
     const nSheets = sheetItems(all).length;
     if (nSheets) {
       actionsHTML += `<div class="pb-row"><button type="button" class="btn pb-sheets" data-act="sheets" title="Every question from this ${unitName}'s practice sheets, class activities and worksheets, in order, with the sheets' own numbers">Course sheets, in order · ${nSheets}</button></div>`;
     }
-    if (!running) actionsHTML += `<button type="button" class="linkish" data-act="exam-start">${examLabelTxt}</button>`;
-    const lastResults = ex && ex.done && ex.examId === exam.id ? `<button type="button" class="linkish" data-act="exam-results">Last exam results</button>` : '';
+    if (!running) {
+      actionsHTML += `<button type="button" class="linkish" data-act="exam-start">${examLabelTxt}</button>`;
+      for (const b of blockExams.filter((x) => x.units.includes(exam.id))) {
+        actionsHTML += `<button type="button" class="linkish" data-act="exam-start" data-block="${esc(b.id)}">${esc(b.title)} · ${b.size} problems · ${b.minutes} min</button>`;
+      }
+    }
+    const lastResults = ex && ex.done && (blockExams.find((b) => b.id === ex.block)?.units.includes(exam.id) ?? ex.examId === exam.id) ? `<button type="button" class="linkish" data-act="exam-results">Last exam results</button>` : '';
 
     const chip = (key, value, label) =>
       `<button type="button" class="pb-chip${st.filter[key] === value ? ' on' : ''}" data-filter="${key}:${value}">${label}</button>`;
@@ -1199,7 +1212,7 @@ export function createPractice(api, bank) {
         })
         .join('');
       head = `<div class="pb-head">
-          <div><div class="pb-kicker">Practice exam · ${esc(examById(ex.examId).title)}</div><div class="pb-timer" id="pb-timer">${fmtClock(ex.endsAt - Date.now())}</div></div>
+          <div><div class="pb-kicker">Practice exam · ${esc(examTitle(ex))}</div><div class="pb-timer" id="pb-timer">${fmtClock(ex.endsAt - Date.now())}</div></div>
           <button type="button" class="btn ghost" data-act="exam-submit">Submit exam</button>
         </div>
         <nav class="pb-examnav" aria-label="Exam problems">${nav}</nav>`;
@@ -1299,7 +1312,7 @@ export function createPractice(api, bank) {
       })
       .join('');
     return `<div class="pb-head">
-        <div><div class="pb-kicker">Practice exam · ${esc(examById(ex.examId).title)} · ${mins} min</div><h2 class="pb-h">Score ${pct}%</h2></div>
+        <div><div class="pb-kicker">Practice exam · ${esc(examTitle(ex))} · ${mins} min</div><h2 class="pb-h">Score ${pct}%</h2></div>
         <button type="button" class="pb-x" data-act="close" aria-label="Close practice">×</button>
       </div>
       <div class="pb-meter"><div class="pb-meter-bar"><i style="width:${pct}%"></i></div><div class="pb-meter-text"><span>${right} of ${scored} answer parts right</span><span>Sketch parts aren't scored</span></div></div>
@@ -1307,7 +1320,7 @@ export function createPractice(api, bank) {
       <h3 class="pb-sub">Problems — open one for the worked solution</h3>
       <div class="pb-list">${items}</div>
       <div class="pb-row">
-        <button type="button" class="btn accent" data-act="exam-start">New practice exam</button>
+        <button type="button" class="btn accent" data-act="exam-start"${ex.block ? ` data-block="${esc(ex.block)}"` : ''}>New practice exam</button>
         <button type="button" class="btn" data-act="list">All problems</button>
       </div>
       <p class="pb-foot">The problem list now shows each of these as solved or missed.</p>`;
@@ -1512,7 +1525,7 @@ export function createPractice(api, bank) {
       case 'exam-start':
         if (examActive() && !confirm('Abandon the practice exam in progress and start a new one?')) break;
         st.listExam = st.exam && st.view === 'results' ? st.exam.examId : st.listExam;
-        startExam();
+        startExam(t.dataset.block);
         break;
       case 'exam-resume':
         showExamItem(st.exam?.i || 0);

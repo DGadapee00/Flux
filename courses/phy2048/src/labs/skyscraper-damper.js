@@ -83,7 +83,7 @@ function build(ctx) {
   const panel = (name, unit, times, y) => createWindow(stage, { x: { name: 'time', unit: 's', at: [0.35, 3.6], n: 4 }, y: { name, unit, times, at: y, n: name[0] === 's' ? 3 : 6, secret: true } });
   return {
     stage, beam, tip, hold: grip(tip, 0.45), frame: createLines(stage, { width: 3.4, opacity: 0.85, most: 40 }), floors: createLines(stage, { width: 1.6, opacity: 0.45, most: 40 }), still: createLines(stage, { width: 1.2, opacity: 0.4, most: 40 }),
-    top: panel('sway of the tower', 'cm', 100, [0.95, 3.2]), low: panel('angle of the beam', '°', 1 / DEG, [-3.35, -1.1]),
+    top: panel('sway', 'cm', 100, [0.95, 3.2]), low: panel('angle of the beam', '°', 1 / DEG, [-3.35, -1.1]),
     alone: line(M.white, { width: 1.8, opacity: 0.45 }), x: line(M.white), th: line(M.gold), faint: [line(M.white, { width: 1.8, opacity: 0.35 }), line(M.gold, { width: 1.8, opacity: 0.35 })], dots: [stage.bead(0.09, M.white), stage.bead(0.09, M.gold)],
     tags: {
       L: stage.tag('', { cls: 'live', color: CSS.gold, rank: 9, answer: true }), alone: stage.tag('with no beam', { cls: 'part', color: WHITE, rank: 5, answer: true }), hint: stage.tag('Drag the end of the beam', { cls: 'hint', rank: 10 }),

@@ -1,5 +1,5 @@
 import { createPractice as createPhysicsPractice } from '@flux/shells/physics/problems.js';
-import { LAB_META, chapterSpan, examById, examLabel } from '../catalog.js';
+import { BLOCK_EXAMS, LAB_META, chapterSpan, examById, examLabel } from '../catalog.js';
 import { GLYPH, checkUnits, choiceOptions, compile, exprToTex, expected, grade, instance, render, sig, withinTol } from '../problems/engine.js';
 import { CHAPTER_ORDER, CHAPTER_TITLES, PROBLEMS, problemById, problemsForExam } from '../problems/index.js';
 import { sectionForProblem } from '../notes/index.js';
@@ -40,5 +40,6 @@ export function createPractice(api) {
     paletteConsts: ['g', 'pi'],
     unitName: 'unit',
     partNames: PART_NAMES,
+    blockExams: BLOCK_EXAMS,
   });
 }

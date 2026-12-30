@@ -16,6 +16,15 @@ The units follow that volume's chapters in the book's order (D33), as set in `do
 
 The catalog of 13 units, the page wiring, the citation map `src/data/textbook.js` (section titles only), and a problem bank for chapters 1–17. The course runs on the physics shell (`npm run dev`, port 5180) with Practice, Notes, the units reference and Predict first. Unit 1 (Ch 1–3) is built: three labs, notes, and 34 problems. Unit 2 (Ch 4) is built: four labs, notes, and 17 problems. Unit 3 (Ch 5–6) is built: five labs, notes, and 25 problems. Unit 4 (Ch 7–8) is built: five labs, notes, and 27 problems. Unit 5 (Ch 9) is built: seven labs, notes, and 18 problems. Unit 6 (Ch 10) is built: four labs, notes, and 19 problems. Unit 7 (Ch 11) is built: five labs, notes, and 21 problems. Unit 8 (Ch 12) is built: four labs, notes, and 17 problems. Unit 9 (Ch 13) is built: two labs, notes, and 17 problems. Unit 10 (Ch 14) is built: five labs, notes, and 18 problems. Unit 11 (Ch 15) is built: four labs, notes, and 14 problems. Unit 12 (Ch 16) is built: three labs, notes, and 13 problems. Unit 13 (Ch 17) is built: four labs, notes, and 16 problems. The hub links the course.
 
+## Exams
+
+The two midterms and the final draw from the bank. There is no syllabus, so their scopes, sizes and times
+are Flux's.
+
+The 32 FE-style questions in `src/problems/bank/fe.js` are our own, and so are their numbers. They imitate
+only the form of a timed exam: one question, four choices. No question or handbook page was copied, and none
+was consulted. Each cites the section that teaches its idea.
+
 ## Application lab numbers
 
 - `stopping-distance` (Unit 1): OpenStax §3.4, "How Far Does a Car Go?".
