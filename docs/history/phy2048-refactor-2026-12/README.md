@@ -55,3 +55,7 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/bernoulli.js` | An outline of a pipe. Drops now speed up in the neck, beside the energy bars |
 | `labs/fire-hose.js` | Folded into `bernoulli` |
 | `labs/brake-hydraulics.js` | Two rectangles. A pedal now moves two pistons and a disc |
+| `labs/spring-mass.js` | An outline of a block. You now pull the block and let go, beside its graph and its energy |
+| `labs/pendulum.js` | A dot on a line. The true swing now runs beside a faint small-angle one |
+| `labs/resonance.js` | A block and a slider. You now drag a dot along the response curve, or let the block ring down |
+| `labs/skyscraper-damper.js` | An outline of a tower. You now drag the end of the beam, and the tower leans |

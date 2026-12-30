@@ -415,7 +415,7 @@ export default [
       String.raw`$\omega = ${texNum($.omegaD)}\ \mathrm{rad/s}$`,
     ],
     sim: {
-      scenario: 'light',
+      scenario: 'ring',
       setup: (s, $) => {
         s.m = $.m;
         s.k = $.k;

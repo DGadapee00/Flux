@@ -84,8 +84,8 @@ export default {
     {
       tag: 'a ring-down',
       lab: 'resonance',
-      scenario: 'light',
-      setup: (s) => { s.m = 1; s.k = 100; s.b = 2; s.A0 = 0.05; s.t = 0.4; s.F0 = 2; s.omega = 10; },
+      scenario: 'ring',
+      setup: (s) => { s.m = 1; s.k = 100; s.b = 2; s.A0 = 0.05; s.t = 0.4; },
       read: (c) => ({
         envelope: [c.envelope, ring.envelope],
         omegaD: [c.omegaD, ring.omega],
