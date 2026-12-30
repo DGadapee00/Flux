@@ -1,0 +1,61 @@
+/**
+ * A lab whose picture is the page (`packages/shells/scene/`): a real object that moves beside its graph, with
+ * something to drag. It keeps this course's contract, so the notes, the bank and the checks need nothing new:
+ *
+ *   - `compute(state)` gives the numbers and `second(state)` finds them another way, for labs-check.
+ *   - `readoutCells(state, computed)` lists `[label, value, css colour]`. The first two head the panel.
+ *   - `predictions` as in every lab.
+ */
+import { createDefineScene } from '@flux/shells/scene/lab.js';
+import { cells } from '@flux/shells/physics/shared.js';
+import { defineLab } from '../labs/define.js';
+
+const TONE = { ok: 'var(--green)', warn: 'var(--gold)' };
+const row = ([k, v, css]) => `<div class="row"><span class="k">${k}</span><span class="v"${css ? ` style="color:${TONE[css] || css}"` : ''}>${v}</span></div>`;
+
+export const defineScene = createDefineScene((spec) => {
+  const { readoutCells, ...rest } = spec;
+  return Object.assign(defineLab(rest), {
+    readoutCells,
+    readout: (s, c) => cells(readoutCells(s, c).slice(0, 2).map(([k, v]) => [k, v])),
+    liveRows: (s, c) => readoutCells(s, c).slice(2).map(row).join(''),
+  });
+});
+
+/**
+ * Time for a lab whose state already names the moment of interest, such as `t0` or a fraction of the flight.
+ * Opening a setup runs from 0 up to that moment and stops there. Play carries on to the end.
+ */
+export const markClock = ({ key, end, watch = 6 }) => ({
+  markKey: key,
+  end,
+  pace(s) {
+    s.run.speed = end(s) / watch;
+    Object.assign(s.run, { key, mark: s[key] });
+  },
+  seek(s) {
+    if (s.run.mark != null) s[key] = s.run.mark;
+  },
+  begin(s) {
+    s.run.goal = s.run.mark;
+    s[key] = 0;
+  },
+  tick(dt, s) {
+    const { run } = s;
+    if (!run.playing) return false;
+    s[key] += dt * run.rate * run.speed;
+    const stop = run.goal ?? end(s);
+    if (s[key] >= stop) {
+      s[key] = stop;
+      Object.assign(run, { playing: false, goal: null });
+    }
+    return true;
+  },
+  replay(s) {
+    s.run.goal = null;
+    if (s[key] >= end(s) - 1e-9 * Math.abs(end(s))) s[key] = 0;
+  },
+});
+
+/** Seconds of watching for a run of T seconds: real time where it can be, never too quick or too long. */
+export const watchSpeed = (T, least = 4, most = 9) => (T > most ? T / most : T < least ? T / least : 1);

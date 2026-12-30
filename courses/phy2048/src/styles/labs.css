@@ -43,3 +43,16 @@
 @media (min-width: 721px) and (max-width: 980px) {
   .brand { width: min(280px, calc(100vw - 40px)); }
 }
+
+/* A scene lab's panels are narrower (shells/styles/scene.css): the header row and the prediction card tighten up. */
+@media (min-width: 721px) {
+  body.scene-lab .mode-switch button { padding-left: 10px; padding-right: 10px; }
+  body.scene-lab .units-btn { padding-left: 10px; padding-right: 10px; }
+  body.scene-lab .practice-row { gap: 6px; }
+  body.scene-lab .pr-head { gap: 4px; }
+  body.scene-lab .pr-title, body.scene-lab .pr-count, body.scene-lab .pr-nav { white-space: nowrap; }
+  body.scene-lab .pr-title { font-size: 14px; }
+}
+
+/* A long unit name ends in an ellipsis, clear of the menu's arrow. */
+#exam-select { padding-right: 26px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }

@@ -26,7 +26,7 @@ export function freeSpace() {
     const bottom = Math.min(H, ...all.filter((r) => !upper.includes(r)).map((r) => r.top)) - 4;
     return { left: 0, right: W, top, bottom: Math.max(bottom, top + 120) };
   }
-  const left = Math.max(8, ...['#eq-panel', '#problems', '#notes'].map((s) => box(s)?.right ?? 0)) + 8;
+  const left = Math.max(8, ...['#eq-panel', '#problems', '#units-ref', '#notes'].map((s) => box(s)?.right ?? 0)) + 8;
   const right = Math.min(W, ...['#controls'].map((s) => box(s)?.left ?? W)) - 8;
   return { left: Math.min(left, right - 240), right, top: (box('#views')?.bottom ?? 60) + 6, bottom: H - 36 };
 }

@@ -1,0 +1,146 @@
+/**
+ * The things that move in this course's labs: cars, a train, a boat, a plane, a person. Each is a group whose
+ * nose points along +x, about one unit long. `side` bodies are seen from the side and stand on y = 0. `top`
+ * bodies are seen from above. No sums: a lab gives every place and angle.
+ */
+import { M, THREE, iron } from '@flux/shells/scene/stage.js';
+
+export const v3 = (...q) => new THREE.Vector3(...q);
+export const paint = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.55, metalness: 0.15, ...o });
+const GLASS = () => paint(0x1d2a33, { roughness: 0.25, metalness: 0.4 });
+
+const shape = (points) => new THREE.Shape(points.map(([x, y]) => new THREE.Vector2(x, y)));
+/** A flat outline given thickness, centred on z = 0. */
+function slab(points, depth, material, bevel = 0.012) {
+  const g = new THREE.ExtrudeGeometry(shape(points), { depth, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 2, curveSegments: 6 });
+  g.translate(0, 0, -depth / 2);
+  return new THREE.Mesh(g, material);
+}
+const block = (w, h, d, material, x = 0, y = 0, z = 0) => {
+  const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+  o.position.set(x, y, z);
+  return o;
+};
+function wheel(r, x, z) {
+  const o = new THREE.Group();
+  const tire = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.07, 28), iron());
+  tire.rotation.x = Math.PI / 2;
+  o.add(tire, block(1.5 * r, 0.018, 0.075, paint(0xbdb6ae)), block(0.018, 1.5 * r, 0.075, paint(0xbdb6ae)));
+  o.position.set(x, r, z);
+  return o;
+}
+
+const mirror = (half) => [...half, ...half.filter(([, y]) => y).map(([x, y]) => [x, -y]).reverse()];
+
+const MAKERS = {
+  carSide(color) {
+    const wheels = [-0.3, 0.3].flatMap((x) => [wheel(0.085, x, 0.17), wheel(0.085, x, -0.17)]);
+    const lamp = block(0.02, 0.045, 0.3, new THREE.MeshBasicMaterial({ color: 0x5a1a16 }), -0.505, 0.19);
+    return {
+      parts: [
+        slab([[-0.5, 0.07], [-0.5, 0.21], [-0.33, 0.245], [0.27, 0.235], [0.46, 0.195], [0.5, 0.14], [0.5, 0.07]], 0.36, paint(color)),
+        slab([[-0.36, 0.24], [-0.23, 0.355], [0.05, 0.36], [0.24, 0.235]], 0.3, GLASS()),
+        ...wheels, lamp,
+      ],
+      roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }),
+      brake: (on) => lamp.material.color.set(on ? 0xff5142 : 0x5a1a16),
+    };
+  },
+  truckSide(color) {
+    const wheels = [-0.34, -0.2, 0.33].flatMap((x) => [wheel(0.075, x, 0.17), wheel(0.075, x, -0.17)]);
+    return {
+      parts: [slab([[-0.5, 0.1], [-0.5, 0.46], [0.2, 0.46], [0.2, 0.1]], 0.36, paint(0xb9b2a9)), slab([[0.22, 0.08], [0.22, 0.38], [0.38, 0.38], [0.48, 0.22], [0.5, 0.08]], 0.34, paint(color)), ...wheels],
+      roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }),
+    };
+  },
+  carTop(color) {
+    return {
+      parts: [
+        slab(mirror([[0.5, 0], [0.49, 0.13], [0.42, 0.19], [-0.44, 0.2], [-0.5, 0.15], [-0.5, 0]]), 0.1, paint(color)),
+        slab(mirror([[0.2, 0], [0.18, 0.14], [0.06, 0.155], [0.06, 0]]), 0.13, GLASS()),
+        slab(mirror([[-0.24, 0], [-0.24, 0.14], [-0.34, 0.14], [-0.34, 0]]), 0.13, GLASS()),
+      ],
+    };
+  },
+  truckTop(color) {
+    return { parts: [slab(mirror([[0.24, 0], [0.24, 0.2], [-0.5, 0.2], [-0.5, 0]]), 0.2, paint(0xb9b2a9)), slab(mirror([[0.5, 0], [0.48, 0.16], [0.3, 0.18], [0.3, 0]]), 0.16, paint(color))] };
+  },
+  trainTop(color) {
+    const car = (x) => slab(mirror([[x + 0.15, 0], [x + 0.15, 0.13], [x - 0.15, 0.13], [x - 0.15, 0]]), 0.12, paint(0xb9b2a9));
+    return { parts: [slab(mirror([[0.5, 0], [0.46, 0.09], [0.38, 0.13], [0.18, 0.13], [0.18, 0]]), 0.12, paint(color)), car(0), car(-0.33)] };
+  },
+  boatTop(color) {
+    return { parts: [slab(mirror([[0.5, 0], [0.3, 0.13], [0.02, 0.2], [-0.42, 0.17], [-0.46, 0]]), 0.1, paint(color)), slab(mirror([[0.14, 0], [0.1, 0.1], [-0.2, 0.1], [-0.2, 0]]), 0.17, paint(0xe8e2da))] };
+  },
+  planeTop(color) {
+    return {
+      parts: [
+        slab(mirror([[0.5, 0], [0.44, 0.045], [0.3, 0.06], [-0.3, 0.05], [-0.48, 0.02], [-0.48, 0]]), 0.09, paint(0xe8e2da)),
+        slab([[0.16, 0], [-0.08, 0.5], [-0.17, 0.5], [-0.08, 0], [-0.17, -0.5], [-0.08, -0.5]], 0.03, paint(color)),
+        slab([[-0.36, 0], [-0.45, 0.19], [-0.51, 0.19], [-0.47, 0], [-0.51, -0.19], [-0.45, -0.19]], 0.03, paint(color)),
+      ],
+    };
+  },
+};
+
+/** `kind` is one of the names above. `place(x, y, turn, size)` moves it. */
+export function createBody(stage, kind, color = M.blue) {
+  const o = stage.add(new THREE.Group());
+  const { parts, ...moves } = MAKERS[kind](color);
+  o.add(...parts);
+  return {
+    o,
+    roll() {},
+    brake() {},
+    ...moves,
+    place(x, y, turn = 0, size = 1, z = 0) {
+      o.position.set(x, y, z);
+      o.rotation.z = turn;
+      o.scale.setScalar(size);
+    },
+  };
+}
+
+/** A person about one unit tall. `pose` is 'stand' (feet at y = 0) or 'spread' (falling belly down, centred). */
+export function createPerson(stage, { pose = 'stand', color = 0x4f86a8 } = {}) {
+  const o = stage.add(new THREE.Group());
+  const skin = paint(0xd9b48f);
+  const limb = (r, a, b, material) => {
+    const [p, q] = [v3(...a), v3(...b)];
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, p.distanceTo(q), 6, 14), material);
+    m.position.copy(p).add(q).multiplyScalar(0.5);
+    m.quaternion.setFromUnitVectors(v3(0, 1, 0), q.sub(p).normalize());
+    return m;
+  };
+  const cloth = paint(color);
+  const legs = paint(0x39424b);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 18), skin);
+  if (pose === 'stand') {
+    head.position.set(0, 0.92, 0);
+    o.add(head, limb(0.1, [0, 0.55, 0], [0, 0.74, 0], cloth), limb(0.05, [-0.06, 0.06, 0], [-0.05, 0.46, 0], legs), limb(0.05, [0.06, 0.06, 0], [0.05, 0.46, 0], legs), limb(0.035, [-0.14, 0.78, 0], [-0.17, 0.48, 0], cloth), limb(0.035, [0.14, 0.78, 0], [0.17, 0.48, 0], cloth));
+  } else {
+    head.position.set(0.36, 0.05, 0);
+    o.add(head, limb(0.09, [0.02, 0, 0], [0.22, 0.01, 0], cloth), limb(0.045, [-0.03, 0, 0.05], [-0.28, 0.02, 0.17], legs), limb(0.045, [-0.28, 0.02, 0.17], [-0.42, 0.16, 0.19], legs), limb(0.045, [-0.03, 0, -0.05], [-0.28, 0.02, -0.17], legs), limb(0.045, [-0.28, 0.02, -0.17], [-0.42, 0.16, -0.19], legs), limb(0.035, [0.2, 0.02, 0.1], [0.26, 0.05, 0.32], cloth), limb(0.035, [0.26, 0.05, 0.32], [0.42, 0.12, 0.36], skin), limb(0.035, [0.2, 0.02, -0.1], [0.26, 0.05, -0.32], cloth), limb(0.035, [0.26, 0.05, -0.32], [0.42, 0.12, -0.36], skin));
+  }
+  return { o, place(x, y, turn = 0, size = 1) { o.position.set(x, y, 0); o.rotation.z = turn; o.scale.setScalar(size); } };
+}
+
+/** A filled polygon of up to `n` corners, redrawn as they move. */
+export function createFace(stage, { n = 4, color = M.blue, opacity = 0.24, answer = true } = {}) {
+  const g = new THREE.BufferGeometry();
+  const pos = new Float32Array(n * 3);
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(Array.from({ length: n - 2 }, (_, i) => [0, i + 1, i + 2]).flat());
+  const o = stage.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide, depthWrite: false })), answer);
+  o.frustumCulled = false;
+  return {
+    o,
+    draw(points) {
+      for (let i = 0; i < n; i++) {
+        const [x, y, z = 0] = points[Math.min(i, points.length - 1)];
+        pos.set([x, y, z], i * 3);
+      }
+      g.attributes.position.needsUpdate = true;
+    },
+  };
+}
