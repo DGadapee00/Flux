@@ -52,6 +52,29 @@ const MAKERS = {
     const rider = (x) => { const g = new THREE.Group(); const head = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), paint(0xd9b48f)); head.position.set(x, 0.56, 0); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.12, 6, 14), paint(0x8d5a9e)); body.position.set(x, 0.4, 0); g.add(head, body); return g; };
     return { parts: [slab([[-0.46, 0.09], [-0.5, 0.42], [-0.4, 0.42], [-0.36, 0.26], [-0.02, 0.26], [0.02, 0.4], [0.08, 0.26], [0.34, 0.26], [0.5, 0.2], [0.46, 0.09]], 0.34, paint(color)), rider(-0.24), rider(0.2), ...wheels], roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }) };
   },
+  /** An open car, so the driver shows. */
+  carOpen(color) {
+    const wheels = [-0.3, 0.3].flatMap((x) => [wheel(0.085, x, 0.17), wheel(0.085, x, -0.17)]);
+    const skin = paint(0xd9b48f);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.06, 20, 14), skin);
+    head.position.set(-0.07, 0.47, 0);
+    const chest = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.13, 6, 14), paint(0xb8573f));
+    chest.position.set(-0.08, 0.31, 0);
+    const arm = block(0.17, 0.035, 0.035, skin, 0.02, 0.33, 0.07);
+    const seat = block(0.045, 0.26, 0.2, iron(), -0.17, 0.32, 0);
+    seat.rotation.z = 0.14;
+    const rim = block(0.02, 0.13, 0.13, iron(), 0.12, 0.33, 0);
+    rim.rotation.z = 0.35;
+    return {
+      parts: [slab([[-0.5, 0.07], [-0.5, 0.24], [-0.24, 0.25], [-0.2, 0.17], [0.13, 0.17], [0.18, 0.26], [0.42, 0.22], [0.5, 0.15], [0.5, 0.07]], 0.36, paint(color)), block(0.015, 0.16, 0.3, GLASS(), 0.17, 0.33, 0), head, chest, arm, seat, rim, ...wheels],
+      roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }),
+    };
+  },
+  /** A lab cart with a bumper at each end. */
+  trolley(color) {
+    const wheels = [-0.26, 0.26].map((x) => wheel(0.07, x, 0.12));
+    return { parts: [block(0.86, 0.14, 0.34, paint(color), 0, 0.19), block(0.5, 0.2, 0.26, paint(0xb9b2a9), 0, 0.36), block(0.07, 0.1, 0.2, iron(), -0.465, 0.19), block(0.07, 0.1, 0.2, iron(), 0.465, 0.19), ...wheels], roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }) };
+  },
   truckSide(color) {
     const wheels = [-0.34, -0.2, 0.33].flatMap((x) => [wheel(0.075, x, 0.17), wheel(0.075, x, -0.17)]);
     return {

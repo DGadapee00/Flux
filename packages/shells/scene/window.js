@@ -173,6 +173,7 @@ export function createWindow(stage, axes) {
     names.x.position.set(...(turned ? [at.x[1] + 0.4, at.y[0], at.z[0]] : above ? [mid('x'), at.y[0], zx + 0.8] : [mid('x'), at.y[0] - 0.78, zx]));
     names.y.position.set(yx, at.y[1] + 0.42, yz);
     if (names.z) names.z.position.set(...(turned ? [at.x[0] - 0.8, at.y[0], mid('z')] : above ? [xz, at.y[0], zFar - 0.45] : [xz, at.y[0] - 0.78, mid('z')]));
+    frame.visible = true;
     setFatSegments(frame, [
       ...(end ? [] : turned ? [at.x[0], at.y[0], at.z[0], at.x[1], at.y[0], at.z[0]] : [at.x[0], at.y[0], zx, at.x[1], at.y[0], zx]),
       ...(above ? [] : [yx, at.y[0], yz, yx, at.y[1], yz]),
@@ -180,7 +181,13 @@ export function createWindow(stage, axes) {
     ]);
     return { front, end, above, turned, right, looking, moved, still: keys.every((k) => range[k][0] === goal[k][0] && range[k][1] === goal[k][1]) };
   }
-  return { fit, label, flat, face, X, Y, Z, inv, at, range, goal, ticks, names };
+  /** Put the whole window away, for a scenario that has none. The next `face` brings it back. */
+  function hide() {
+    for (const [o] of Object.values(planes).flat()) o.visible = false;
+    frame.visible = false;
+    for (const k of keys) for (const o of [...ticks[k], names[k]]) stage.show(o, false);
+  }
+  return { fit, label, flat, face, hide, X, Y, Z, inv, at, range, goal, ticks, names };
 }
 
 /**

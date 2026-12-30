@@ -7,47 +7,28 @@
  * ½μ(1 − e²)v_rel,n². The wreck adds the momenta as vectors. The check recomputes the shared
  * kinetic energy as p²/2M.
  */
-import * as THREE from 'three';
 import { kineticEnergy } from '@flux/subjects/mechanics/energy.js';
 import { collide1D, discCollision, impactLoss } from '@flux/subjects/mechanics/momentum.js';
-import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } from '../scene/kit.js';
-import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { WHITE, createAim, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createBody, paint, v3 } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, shortUnit } from '../scene/lab.js';
+import { fmt } from './define.js';
 
+const { PI, abs, asin, atan2, cos, hypot, max, min, round, sin, sqrt } = Math;
 const DEG = Math.PI / 180;
 /** A sum that should cancel leaves roundoff, and that is zero beside the momentum that went in. */
 const left = (p, s) => fmt(Math.abs(p) < 1e-9 * (Math.abs(s.m1 * s.u1) + Math.abs(s.m2 * s.u2)) ? 0 : p);
-const VEL = QUANTITY_COLORS.v;
-const N = 40;
-
 const MODES = [['disc', 'Smooth discs'], ['wreck', 'Wreck: they move as one']];
 
-const SCENARIOS = [
-  { id: 'equal', name: 'Equal discs, one at rest, elastic', mode: 'disc', m1: 0.5, m2: 0.5, u1: 2, u2: 0, theta: 40, e: 1 },
-  { id: 'heavy', name: 'A light disc into a heavy one', mode: 'disc', m1: 0.2, m2: 0.8, u1: 3, u2: 0, theta: 30, e: 1 },
-  { id: 'traffic', name: 'A wreck at a crossing: 1200 kg at 16.67 m/s and 3000 kg at 11.1 m/s, at 90°', mode: 'wreck', m1: 1200, m2: 3000, u1: 16.67, u2: 11.1, theta: 90, e: 0 },
+const scenarios = [
+  { id: 'equal', short: 'Equal discs', name: 'Equal discs, one at rest, elastic', mode: 'disc', m1: 0.5, m2: 0.5, u1: 2, u2: 0, theta: 40, e: 1 },
+  { id: 'heavy', short: 'Heavy target', name: 'A light disc into a heavy one', mode: 'disc', m1: 0.2, m2: 0.8, u1: 3, u2: 0, theta: 30, e: 1 },
+  { id: 'traffic', short: 'Wreck', name: 'A wreck at a crossing: 1200 kg at 16.67 m/s and 3000 kg at 11.1 m/s, at 90°', mode: 'wreck', m1: 1200, m2: 3000, u1: 16.67, u2: 11.1, theta: 90, e: 0 },
 ];
-
-function circle(color) {
-  return fatLine(new Array((N + 1) * 3).fill(0), { color, width: 2.5 });
-}
-
-function setCircle(line, x, y, r) {
-  const pts = [];
-  for (let i = 0; i <= N; i += 1) {
-    const a = (i / N) * Math.PI * 2;
-    pts.push(x + r * Math.cos(a), y + r * Math.sin(a), 0.02);
-  }
-  updateFatLine(line, pts);
-}
-
-function block() {
-  return fatLine(new Array(15).fill(0), { color: M.blue, width: 3 });
-}
-
-function setBlock(line, x, y, w, h, color) {
-  line.material.color.set(color);
-  updateFatLine(line, [x - w, y, 0.02, x + w, y, 0.02, x + w, y + h, 0.02, x - w, y + h, 0.02, x - w, y, 0.02]);
-}
 
 /** Closed form. Disc 1 moves along +x. Disc 2 moves along +x too. The contact normal is at θ. */
 function discClosed(state) {
@@ -136,15 +117,112 @@ function pack(v1x, v1y, v2x, v2y, K0, K, px, py) {
   };
 }
 
-export default defineLab({
-  id: 'collide-2d',
-  exam: 'u5',
-  title: 'Collisions in two dimensions',
-  hint: 'Disc 1 comes in along +x. The contact normal sits at θ. A wreck adds the two momenta and leaves as one body.',
-  orbit: false,
-  fit: { w: 12.2, h: 8.6 },
-  camera: { pos: new THREE.Vector3(0, -0.2, 24), target: new THREE.Vector3(0, -0.2, 0) },
-  scenarios: SCENARIOS,
+/** The run has a unit of time before the hit and another after it. */
+const time = clock({ end: () => 2, watch: 5 });
+/** The table seen from above, in scene places, and the spot of the hit. */
+const TABLE = { x: [-3.95, 3.95], y: [0.5, 3.95] };
+const HIT = [0.2, 1.75];
+const FLOOR = -3.2;
+
+/** Where a wreck happens, so that both roads and the way out all fit. */
+function spot(s, c, th) {
+  const ends = [[-s.u1, 0], [-s.u2 * cos(th), -s.u2 * sin(th)], [c.v1x, c.v1y]];
+  const [xs, ys] = [0, 1].map((i) => ends.map((q) => q[i]));
+  const middle = (list) => (max(...list) + min(...list)) / 2;
+  const k = min(6.4 / max(1e-9, max(...xs) - min(...xs)), 2.3 / max(1e-9, max(...ys) - min(...ys)));
+  return [-k * middle(xs), 2.35 - k * middle(ys)];
+}
+/** Where the two bodies touch, how big they are, and the scale that keeps the whole run on the table. */
+function layout(s, c) {
+  const th = s.theta * DEG;
+  const wreck = s.mode === 'wreck';
+  const [a, b] = [sqrt(s.m1), sqrt(s.m2)];
+  const share = min(0.68, max(0.32, a / (a + b)));
+  const r = [0.86 * share, 0.86 * (1 - share)];
+  const hit = wreck ? spot(s, c, th) : HIT;
+  const at = wreck ? [[hit[0] - 0.45, hit[1] + 0.1], [hit[0] - 0.55 * cos(th) + 0.1, hit[1] - 0.55 * sin(th)]] : [[HIT[0] - 0.86 * cos(th), HIT[1]], [HIT[0], HIT[1] + 0.86 * sin(th)]];
+  const u = [[s.u1, 0], wreck ? [s.u2 * cos(th), s.u2 * sin(th)] : [s.u2, 0]];
+  const v = [[c.v1x, c.v1y], [c.v2x, c.v2y]];
+  let k = Infinity;
+  const room = (q, w, [lo, hi]) => { if (abs(w) > 1e-12) k = min(k, (w > 0 ? hi - q : q - lo) / abs(w)); };
+  at.forEach(([x, y], i) => {
+    const pad = wreck ? 0.4 : r[i];
+    const inX = [TABLE.x[0] + pad, TABLE.x[1] - pad];
+    const inY = [TABLE.y[0] + pad * 0.6, TABLE.y[1] - pad * 0.6];
+    room(x, v[i][0], inX); room(y, v[i][1], inY);
+    room(x, -u[i][0], inX); room(y, -u[i][1], inY);
+  });
+  return { wreck, th, r, at, hit, u, v, k: Number.isFinite(k) ? k : 1, meet: wreck || (s.u1 - s.u2) * cos(th) > 0 };
+}
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const disc = (color) => {
+    const o = stage.add(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 0.16, 56), paint(color)));
+    o.rotation.x = PI / 2;
+    return o;
+  };
+  const [one, two] = [[M.blue, CSS.blue], [M.gold, CSS.gold]];
+  const discs = [disc(0x3f8fb5), disc(0xb98436)];
+  const spot2 = stage.add(new THREE.Group());
+  return {
+    stage, discs, spot2, move: grip(spot2, 0.42), ghosts: createLines(stage, { width: 1.8, opacity: 0.45, most: 100 }), cars: [createBody(stage, 'carTop', 0x3f8fb5), createBody(stage, 'truckTop', 0xb98436)],
+    lanes: createLines(stage, { width: 1.4, opacity: 0.35, most: 60 }), trails: [M.blue, M.gold].map((color) => createLines(stage, { color, width: 2.4, opacity: 0.8, answer: true, most: 1 })),
+    aims: [createAim(stage, { color: M.white, css: WHITE, rank: 9 }), createAim(stage, { color: M.white, css: WHITE, rank: 8 })],
+    out: [stage.force(M.white, WHITE, 9), stage.force(M.white, WHITE, 8)],
+    square: createLines(stage, { width: 1.8, opacity: 0.8, answer: true, most: 24 }),
+    p: [stage.force(...one, 8), stage.force(...two, 8), stage.force(M.teal, CSS.teal, 9)],
+    K: createBars(stage, [['1', ...one], ['2', ...two], ['1', ...one], ['2', ...two], ['lost', M.red, CSS.red]], { w: 0.4 }),
+    level: createLines(stage, { width: 1.8, opacity: 0.7, answer: true, most: 1 }),
+    tags: {
+      n: ['1', '2'].map((t, i) => stage.tag(t, { cls: 'name', color: [CSS.blue, CSS.gold][i], rank: 6 })),
+      angle: stage.tag('', { cls: 'live', rank: 9, answer: true }), theta: stage.tag('', { rank: 6, given: true }),
+      heads: [['momentum, tip to tail (kg·m/s)', -2.1], ['kinetic energy (J)', 2.6]].map(([t, x]) => stage.tag(t, { cls: 'part', rank: 7, x, y: -0.12 })),
+      sides: [['before', 1.7], ['after', 3.2]].map(([t, x]) => stage.tag(t, { cls: 'part', rank: 5, x, y: FLOOR - 0.68 })),
+      warn: stage.tag('Disc 1 never reaches disc 2', { cls: 'live', rank: 9, x: 0, y: 3.8 }),
+      hint: stage.tag('', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'collide-2d', exam: 'u5', title: 'Collisions in two dimensions', scenarios,
+  hint: 'Move the second disc to change how squarely they meet. The momenta always close the same triangle.',
+  scene: {
+    views: { top: { label: 'From above', flat: true, dir: [0, 0, 1], at: [0, 0, 0], w: 4.1, h: 4.15 } },
+    hand: {
+      parts: (h) => [{ grip: h.aims[0].grip, axis: 'x', key: 'u1' }, { grip: h.aims[1].grip, axis: 'xy', key: 'u2' }, { grip: h.move, axis: 'y', key: 'theta' }],
+      down(s, h) { take(s, h); s.t = 0; },
+      move(s, h, at, { key }) {
+        if (key === 'theta') s.theta = min(85, max(5, round(asin(min(1, max(0, (at - HIT[1]) / 0.86))) / DEG)));
+        else if (key === 'u1') s.u1 = min(40, max(0, round(((at - h.from[0][0]) / h.unit) * 10) / 10));
+        else {
+          const [x, y] = [at.x - h.from[1][0], at.y - h.from[1][1]];
+          s.u2 = min(40, max(0, round(((s.mode === 'wreck' ? hypot(x, y) : x) / h.unit) * 10) / 10));
+          if (s.mode === 'wreck' && s.u2 > 0) s.theta = min(170, max(5, round(atan2(y, x) / DEG)));
+        }
+      },
+      up(s, h) { h.held = false; s.t = 0; time.pace(s); s.run.playing = true; },
+    },
+  },
+  choices: [['mode', 'Model', MODES]],
+  sliders: [
+    ['theta', 'Angle θ (°)', (s) => [5, s.mode === 'wreck' ? 170 : 85, 1]],
+    ['e', 'Restitution e', [0, 1, 0.01]],
+    ['m1', 'Mass 1 (kg)', (s) => (s.mode === 'wreck' ? [500, 4000, 10] : [0.1, 5, 0.1]), CSS.blue],
+    ['m2', 'Mass 2 (kg)', (s) => (s.mode === 'wreck' ? [500, 4000, 10] : [0.1, 5, 0.1]), CSS.gold],
+    ['u1', 'Speed 1, along +x (m/s)', (s) => (s.mode === 'wreck' ? [0, 40, 0.1] : [0, 10, 0.1]), CSS.blue],
+    ['u2', 'Speed 2 (m/s)', (s) => (s.mode === 'wreck' ? [0, 40, 0.1] : [0, 10, 0.1]), CSS.gold],
+  ],
+  hidden: (s, key) => key === 'e' && s.mode === 'wreck',
+  set(s, key, x) {
+    if (key === 'mode' && x !== s.mode) {
+      const { mode, m1, m2, u1, u2, theta, e } = scenarios.find((q) => q.mode === x);
+      Object.assign(s, { mode, m1, m2, u1, u2, theta, e, t: 0 });
+    } else s[key] = x;
+  },
+  ...time,
   predictions: [
     {
       id: 'angle-fixed',
@@ -191,62 +269,6 @@ export default defineLab({
       why: String.raw`Both momenta double, and so does the shared velocity. The kinetic energy lost scales with the square of the speeds.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('equal', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${selectRow('c2-mode', 'Model', MODES, 'disc')}${sliderRow('c2-m1', 'Mass 1 (kg)', 0.5, 0.1, 4000, 0.1)}${sliderRow('c2-m2', 'Mass 2 (kg)', 0.5, 0.1, 4000, 0.1)}${sliderRow('c2-u1', 'Speed 1, along +x (m/s)', 2, 0, 40, 0.01)}${sliderRow('c2-u2', 'Speed 2 (m/s)', 0, 0, 40, 0.01)}${sliderRow('c2-th', 'Angle θ (°)', 40, 5, 170, 1)}<div id="c2-rest">${sliderRow('c2-e', 'Restitution e (discs)', 1, 0, 1, 0.01)}</div></div>`;
-  },
-  bind(api) {
-    bindSelect(api, 'c2-mode', (s, v) => { s.mode = v; });
-    bindSlider(api, 'c2-m1', (s, v) => { s.m1 = v; });
-    bindSlider(api, 'c2-m2', (s, v) => { s.m2 = v; });
-    bindSlider(api, 'c2-u1', (s, v) => { s.u1 = v; });
-    bindSlider(api, 'c2-u2', (s, v) => { s.u2 = v; });
-    bindSlider(api, 'c2-th', (s, v) => { s.theta = v; });
-    bindSlider(api, 'c2-e', (s, v) => { s.e = v; });
-  },
-  syncControls(state) {
-    const rest = document.getElementById('c2-rest');
-    if (rest) rest.hidden = state.mode !== 'disc';
-    putSelect('c2-mode', state.mode);
-    putSlider('c2-m1', state.m1, 1);
-    putSlider('c2-m2', state.m2, 1);
-    putSlider('c2-u1', state.u1, 2);
-    putSlider('c2-u2', state.u2, 2);
-    putSlider('c2-th', state.theta, 0);
-    putSlider('c2-e', state.e, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const rings = [circle(M.blue), circle(M.gold)];
-    const boxes = [block(), block()];
-    boxes[1].material = boxes[1].material.clone();
-    const normal = fatLine([-2, 0, 0, 2, 0, 0], { color: M.grey, width: 1.5 });
-    const arrows = [0, 1, 2, 3].map(() => new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, VEL, undefined, undefined, 0.016));
-    const names = ['1', '2'].map((t) => label(t, 0, 0, 0, 'graph-axis'));
-    const base = fatLine([-3.4, -2.35, 0, 3.4, -2.35, 0], { color: M.grey, width: 1.5 });
-    const bars = [0, 1, 2, 3].map((i) => fatLine([0, 0, 0, 0, 1, 0], { color: i < 2 ? M.teal : M.white, width: 14 }));
-    const barNames = ['p before', 'p after', 'K before', 'K after'].map((t) => label(t, 0, 0, 0, 'graph-axis'));
-    const title = label('momentum and energy', 0, -3.45, 0, 'graph-title');
-    group.add(normal, ...rings, ...boxes, ...arrows, ...names, base, ...bars, ...barNames, title);
-    group.visible = false;
-    return { group, rings, boxes, normal, arrows, names, bars, barNames };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     const r = state.mode === 'wreck' ? wreckClosed(state) : discClosed(state);
     const th = state.theta * DEG;
@@ -265,55 +287,98 @@ export default defineLab({
     r.p = Math.hypot(p0x + r.px, p0y + r.py);
     return r;
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.rings) return;
-    ctx.grid.visible = false;
-    const disc = state.mode === 'disc';
-    h.rings.forEach((line) => { line.visible = disc; });
-    h.boxes.forEach((line) => { line.visible = !disc; });
-    h.normal.visible = disc;
-    const th = state.theta * DEG;
-    if (disc) {
-      const r1 = 0.28 + 0.12 * Math.sqrt(state.m1);
-      const r2 = 0.28 + 0.12 * Math.sqrt(state.m2);
-      const x1 = -1.5;
-      const y1 = 0.4;
-      const x2 = x1 + (r1 + r2 + 0.08) * Math.cos(th);
-      const y2 = y1 + (r1 + r2 + 0.08) * Math.sin(th);
-      setCircle(h.rings[0], x1, y1, r1);
-      setCircle(h.rings[1], x2, y2, r2);
-      updateFatLine(h.normal, [x1 - 1.1 * Math.cos(th), y1 - 1.1 * Math.sin(th), 0, x2 + 0.8 * Math.cos(th), y2 + 0.8 * Math.sin(th), 0]);
-      h.names[0].position.set(x1, y1 + r1 + 0.28, 0);
-      h.names[1].position.set(x2, y2 + r2 + 0.28, 0);
-      const scale = 1.3 / Math.max(1.5, state.u1, state.u2, computed.speed1, computed.speed2);
-      placeArrow(h.arrows[0], x1 - state.u1 * scale, y1 + r1 + 0.55, x1, y1 + r1 + 0.55, 0.08);
-      placeArrow(h.arrows[1], x2 - state.u2 * scale, y2 + r2 + 0.55, x2, y2 + r2 + 0.55, 0.08);
-      placeArrow(h.arrows[2], x1, y1, x1 + computed.v1x * scale, y1 + computed.v1y * scale, 0.05);
-      placeArrow(h.arrows[3], x2, y2, x2 + computed.v2x * scale, y2 + computed.v2y * scale, 0.05);
-    } else {
-      setBlock(h.boxes[0], -1.6, 0.15, 0.45, 0.55, M.blue);
-      setBlock(h.boxes[1], 0.3, 1.15, 0.55, 0.4, M.gold);
-      h.names[0].position.set(-1.6, 1.05, 0);
-      h.names[1].position.set(0.3, 1.85, 0);
-      placeArrow(h.arrows[0], -3.1, 0.45, -2.2, 0.45, 0.08);
-      placeArrow(h.arrows[1], 0.3 - 0.9 * Math.cos(th), 1.35 - 0.9 * Math.sin(th), 0.3, 1.35, 0.08);
-      const sp = Math.hypot(computed.v1x, computed.v1y) || 1;
-      placeArrow(h.arrows[2], -0.6, 0.7, -0.6 + 1.3 * computed.v1x / sp, 0.7 + 1.3 * computed.v1y / sp, 0.06);
-      h.arrows[3].visible = false;
-    }
-    const vals = [computed.p0, computed.p, computed.K0, computed.K];
-    const scaleB = 1.4 / Math.max(1, ...vals.map((v) => Math.abs(v)));
-    vals.forEach((val, i) => {
-      const x = -2.4 + i * 1.6;
-      const top = -2.35 + Math.abs(val) * scaleB;
-      if (Math.abs(val) * scaleB < 0.03) h.bars[i].visible = false;
-      else {
-        h.bars[i].visible = true;
-        updateFatLine(h.bars[i], [x, -2.35, 0.02, x, top, 0.02]);
-      }
-      h.barNames[i].position.set(x, -2.85, 0);
+    const { stage, tags } = h;
+    const g = layout(s, c);
+    const t = ctx.blind ? 0 : min(2, max(0, s.t));
+    const tau = g.meet ? t - 1 : min(0, t - 1);
+    const after = g.meet && tau > 0;
+    const k = h.held ? min(h.k, g.k) : g.k;
+    h.k = k;
+    const vel = after ? g.v : g.u;
+    const pos = g.at.map(([x, y], i) => [x + k * vel[i][0] * tau, y + k * vel[i][1] * tau]);
+    const start = g.at.map(([x, y], i) => [x - k * g.u[i][0], y - k * g.u[i][1]]);
+    const top = max(1e-12, ...[...g.u, ...g.v].map((q) => hypot(...q)));
+    if (!h.held) h.unit = 1.35 / top;
+    h.from ||= [];
+    h.spot2.position.set(...start[1], 0.2);
+    h.ghosts.draw(...(g.wreck ? [] : start.map(([x, y], i) => arc(x, y, g.r[i], 0, 2 * PI, 48).map(([p1, p2]) => [p1, p2, -0.15]))));
+    pos.forEach(([x, y], i) => {
+      h.discs[i].visible = !g.wreck;
+      h.cars[i].o.visible = g.wreck;
+      if (g.wreck) h.cars[i].place(x, y, i ? g.th : 0, i ? 1.25 : 0.95);
+      else { h.discs[i].position.set(x, y, 0); h.discs[i].scale.set(g.r[i], 1, g.r[i]); }
+      tags.n[i].position.set(x, y, 0.3);
+      const speed = hypot(...vel[i]);
+      const d = speed > 1e-12 ? v3(vel[i][0] / speed, vel[i][1] / speed, 0) : v3(1, 0, 0);
+      const size = g.wreck ? [0.52, 0.66][i] : g.r[i];
+      if (after) { h.out[i].set(v3(x, y, 0.35), d, speed < 1e-9 * top ? 0 : speed * h.unit + (g.wreck ? 0 : size * 0.6), `${fmt(speed, 3)} m/s`, v3()); h.out[i].label.position.add(d.clone().multiplyScalar((speed * h.unit + (g.wreck ? 0 : size * 0.6)) * 0.25 + 0.2)).add(v3(d.x * 0.3, 0, 0)); } else h.out[i].hide();
+      // The arrow for the start stays where the body set off, clear of the disc, so that both can be held at any time.
+      const [sx, sy] = start[i];
+      const set = hypot(...g.u[i]);
+      const way = set > 1e-12 ? [g.u[i][0] / set, g.u[i][1] / set] : [1, 0];
+      if (!h.held) h.from[i] = g.wreck ? (i ? [sx + way[1] * 0.55, sy - way[0] * 0.55] : [sx - 0.4, sy + 0.5]) : [sx, sy + size + 0.22];
+      h.aims[i].set(v3(...h.from[i], 0.35), v3(g.u[i][0] * h.unit, g.u[i][1] * h.unit, 0), `${fmt(set, 3)} m/s`, g.wreck && i ? [0.62, 0, 0] : [0.05, 0.27, 0]);
+      h.aims[i].hold(!ctx.blind);
+      h.trails[i].draw(...(after ? [[[...g.at[i], -0.1], [x, y, -0.1]]] : []));
     });
+    if (after && g.wreck) h.out[1].hide();
+    h.move.visible = !ctx.blind && !g.wreck;
+    const dash = ([x0, y0], [x1, y1]) => Array.from({ length: 24 }, (_, i) => [[x0 + ((x1 - x0) * i) / 24, y0 + ((y1 - y0) * i) / 24, -0.2], [x0 + ((x1 - x0) * (i + 0.5)) / 24, y0 + ((y1 - y0) * (i + 0.5)) / 24, -0.2]]);
+    const line = (i) => dash(start[i], [g.at[i][0] + g.u[i][0] * k * 0.6, g.at[i][1] + g.u[i][1] * k * 0.6]);
+    h.lanes.draw(...line(0), ...(hypot(...g.u[1]) > 0 ? line(1) : []));
+    stage.say(tags.theta, `θ = ${fmt(s.theta, 3)}°`);
+    const bend = g.wreck ? [g.hit[0] + 1.25, g.hit[1] + 0.4] : [HIT[0] - 0.95, HIT[1] + 0.4 + 0.5 * sin(g.th)];
+    tags.theta.position.set(...bend, 0);
+    stage.show(tags.theta, !after);
+    // Before a hit of discs the angle is the one the line of centers makes, so that line is drawn at the hit.
+    const ang = (q) => atan2(q[1], q[0]);
+    const [a1, a2] = [ang(g.v[0]), ang(g.v[1])];
+    const corner = g.at[1];
+    h.square.draw(...(g.wreck ? (after ? [] : [arc(...g.hit, 0.75, 0, g.th)]) : after ? [] : [[g.at[0], corner], arc(...g.at[0], 0.42, 0, g.th)]));
+    stage.say(tags.angle, g.wreck ? `${fmt(c.angle, 3)}° from the first car’s road` : `${fmt(c.angle, 3)}° between the two paths`);
+    tags.angle.position.set(-2.0, 3.8, 0);
+    stage.show(tags.angle, after && (g.wreck || (abs(a1 - a2) > 0 && min(c.speed1, c.speed2) > 1e-9 * top)));
+
+    // Momentum arrows, tip to tail. The parts before a wreck, or after a glance, close on the same total.
+    const parts = (g.wreck ? g.u : g.v).map(([x, y], i) => [x * [s.m1, s.m2][i], y * [s.m1, s.m2][i]]);
+    const sum = [s.m1 * g.u[0][0] + s.m2 * g.u[1][0], s.m1 * g.u[0][1] + s.m2 * g.u[1][1]];
+    const pts = [[0, 0], parts[0], sum];
+    const [xs, ys] = [0, 1].map((i) => pts.map((q) => q[i]));
+    const [w, tall] = [max(...xs) - min(...xs), max(...ys) - min(...ys)];
+    const q = min(3.9 / max(w, 1e-12), 2.35 / max(tall, 1e-12));
+    const P = ([x, y]) => v3(-2.15 + (x - (max(...xs) + min(...xs)) / 2) * q, -1.95 + (y - (max(...ys) + min(...ys)) / 2) * q, 0.05);
+    const draw = (arrow, a, b, text, off, on) => {
+      const [A, B] = [P(a), P(b)];
+      const d = B.clone().sub(A);
+      const L = d.length();
+      if (!on || L < 1e-6) { arrow.hide(); return; }
+      d.normalize();
+      arrow.set(A, d, L, text, v3());
+      arrow.label.position.copy(A).addScaledVector(d, L * 0.5).add(v3(-d.y * off * 1.7, d.x * off, 0));
+    };
+    const shown = g.wreck || after;
+    const over = parts[0][1] >= 0 ? 1 : -1;
+    draw(h.p[0], [0, 0], parts[0], `p₁ ${fmt(hypot(...parts[0]), 3)}`, g.wreck ? -0.24 : 0.26 * over, shown);
+    draw(h.p[1], parts[0], sum, `p₂ ${fmt(hypot(...parts[1]), 3)}`, g.wreck ? -0.3 : 0.26 * over, shown);
+    draw(h.p[2], [0, 0], sum, `total ${fmt(hypot(...sum), 3)}`, g.wreck ? 0.3 : -0.26 * over, !g.wreck || after);
+
+    const E = (m, q2) => kineticEnergy(m, hypot(...q2));
+    const [K1, K2, L1, L2] = [E(s.m1, g.u[0]), E(s.m2, g.u[1]), E(s.m1, g.v[0]), E(s.m2, g.v[1])];
+    const kK = 2.4 / max(1e-60, c.K0);
+    const J = c.K0 >= 1e4 ? shortUnit(c.K0, 'J') : { unit: 'J', times: 1 };
+    stage.say(tags.heads[1], `kinetic energy (${J.unit})`);
+    const rows = [[1.4, 0, K1], [1.9, K1, K1 + K2], [2.75, 0, L1], [3.25, L1, L1 + L2], [3.75, L1 + L2, max(L1 + L2, c.K0)]];
+    h.K.draw(rows.map(([x, from, to], i) => ({ x, from, to, text: fmt(to - from < 1e-9 * c.K0 ? 0 : (to - from) * J.times, 3), off: i > 1 && !after })), { y: FLOOR, k: kK, x: [1.1, 4.0], under: FLOOR - 0.28, join: true });
+    h.level.draw([[1.1, FLOOR + 2.4, 0.04], [4.0, FLOOR + 2.4, 0.04]]);
+    stage.show(tags.sides[1], after);
+    stage.show(tags.warn, !g.meet && !ctx.blind);
+    stage.say(tags.hint, g.wreck ? 'Drag an arrow to change a speed or a road' : 'Drag disc 2 up or down');
+    tags.hint.position.set(g.wreck ? -1.9 : 2.3, g.wreck ? 3.45 : 0.75, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
   law(state) {
     if (state.mode === 'wreck') return [String.raw`\vec p_1 + \vec p_2 = (m_1+m_2)\vec v`, String.raw`K = \dfrac{p^2}{2M}`];

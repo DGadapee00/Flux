@@ -60,3 +60,9 @@ export const markClock = ({ key, end, watch = 6, through = false }) => ({
 
 /** Seconds of watching for a run of T seconds: real time where it can be, never too quick or too long. */
 export const watchSpeed = (T, least = 4, most = 9) => (T > most ? T / most : T < least ? T / least : 1);
+
+/** An axis unit that keeps its numbers short: `{ unit, times }` for values up to `most`, for createWindow. */
+export function shortUnit(most, unit) {
+  const [k, letter] = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ']].find(([size]) => Math.abs(most) >= 1.5 * size) || [1, ''];
+  return { unit: letter + unit, times: 1 / k };
+}
