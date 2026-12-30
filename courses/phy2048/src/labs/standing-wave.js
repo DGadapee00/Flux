@@ -66,7 +66,7 @@ function build(ctx) {
     nodes: Array.from({ length: 6 }, () => stage.bead(0.08, M.white)),
     win: createWindow(stage, { x: { name: 'time', unit: 's', at: [-2.9, 0.35], n: 4, secret: true }, y: { name: 'height of a loop', unit: 'cm', times: 100, at: [-3.35, -1.35], n: 4 } }),
     past: line(M.yellow), ahead: line(M.yellow, { width: 1.8, opacity: 0.4 }), dot: stage.bead(0.1, M.yellow), high: stage.bead(0.1, M.yellow),
-    bars: createBars(stage, [...FIVE.map(() => ['', M.white, 'var(--dim)']), ['', M.yellow, CSS.yellow]], { w: 0.38 }), names: FIVE.map((n) => stage.tag(String(n), { cls: 'tick', rank: 5, answer: true })),
+    bars: createBars(stage, [...FIVE.map((n) => [String(n), M.white, 'var(--dim)']), ['', M.yellow, CSS.yellow]], { w: 0.38 }), 
     tags: {
       L: stage.tag('', { cls: 'part', rank: 8, given: true }), m: stage.tag('', { cls: 'part', rank: 7, given: true }), node: stage.tag('node', { cls: 'part', rank: 5, answer: true }), one: stage.tag('to the right', { cls: 'part', color: CSS.blue, rank: 6, answer: true }), two: stage.tag('to the left', { cls: 'part', color: CSS.gold, rank: 6, answer: true }),
       f: stage.tag('frequency of each mode (Hz)', { cls: 'part', rank: 5, answer: true }), hint: stage.tag('Drag the pulley', { cls: 'hint', rank: 10 }),
@@ -192,8 +192,7 @@ export default defineScene({
     const top = 5 * c.f1;
     const at = (n) => 1.25 + (n - 1) * 0.58;
     const cell = (n) => ({ x: at(n), from: 0, to: n * c.f1, text: fmt(n * c.f1, 3) });
-    h.bars.draw([...FIVE.map((n) => ({ ...cell(n), text: n === s.n ? '' : cell(n).text, off: n === s.n })), cell(s.n)], { y: -3.35, k: 1.7 / top, x: [0.95, 3.9] });
-    h.names.forEach((o, i) => o.position.set(at(i + 1), -3.62, 0));
+    stage.say(h.bars.rows[5].name, String(s.n)); h.bars.draw([...FIVE.map((n) => ({ ...cell(n), text: n === s.n ? '' : cell(n).text, off: n === s.n })), cell(s.n)], { y: -3.35, k: 1.7 / top, x: [0.95, 3.9] });
     tags.f.position.set(2.45, -1.2, 0);
     tags.hint.position.set(0.3, 4.0, 0);
     stage.show(tags.hint, h.offered && !ctx.blind);

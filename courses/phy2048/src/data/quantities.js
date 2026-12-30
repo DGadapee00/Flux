@@ -50,6 +50,7 @@ export const QUANTITIES = {
   Qflow: { sym: 'Q', name: 'Volume flow', unit: 'm^3/s', unitName: '', from: 'Q = A v' },
   freq: { sym: 'f', name: 'Frequency', unit: 'Hz', unitName: 'hertz', from: 'f = 1/T' },
   amp: { sym: 'A', name: 'Amplitude', unit: 'm', unitName: 'meter', from: 'x = A\\cos(\\omega t)' },
+  lambda: { sym: '\\lambda', name: 'Wavelength', unit: 'm', unitName: 'meter', from: 'v = f\\lambda' },
   muS: { sym: '\\mu', name: 'Mass per length', unit: 'kg/m', unitName: '', from: 'v = \\sqrt{F/\\mu}' },
   len: { sym: 'L', name: 'Length', unit: 'm', unitName: 'meter', from: 'f = v/(2L)' },
   intens: { sym: 'I', name: 'Intensity', unit: 'W/m^2', unitName: '', from: 'I = P/(4\\pi r^{2})' },
@@ -108,7 +109,6 @@ export const LAB_UNITS = {
   intensity: ['intens', 'beta', 'P', 'r'],
   'pipe-modes': ['v', 'freq', 'len', 'T'],
   doppler: ['freq', 'v', 'theta'],
-  'train-horn': ['freq', 'v'],
 };
 
 const BASE = ['kg', 'm', 's', 'A'];

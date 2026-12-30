@@ -630,7 +630,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §17.7',
     title: 'Who is moving',
     topics: ['doppler'],
-    lab: 'train-horn',
+    lab: 'doppler',
     vars: {
       q: choice(
         [1, 'A horn approaches you at 35 m/s. Compared with you walking toward a still horn at 35 m/s, the approaching horn is:'],
@@ -663,7 +663,7 @@ export default [
       'If both move together at one speed, the factors cancel and the pitch is unchanged.',
     ],
     steps: () => ['The approaching horn is the higher of the two 35 m/s cases. The shifts are unequal. A rider hears the emitted pitch.'],
-    sim: { scenario: 'in', setup: (s) => { s.mode = 'head'; s.sense = 1; s.speed = 35; s.f = 150; s.v = 340; } },
+    sim: { scenario: 'approach', setup: (s) => { s.kind = 'horn'; s.vs = 35; s.vo = 0; s.f = 150; s.v = 340; } },
     cases: [
       kase('OpenStax University Physics Vol. 1 §17.7, source and observer are not interchangeable', { q: 1 }, { ans: 'higher' }),
     ],

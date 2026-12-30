@@ -11,18 +11,24 @@
  * The closed form is the mode formula and the beat formula. The check is the
  * period read from a finite-difference pipe, and the spacing of the envelope.
  */
-import * as THREE from 'three';
 import {
   beatFrequency, beatPeriodFromEnvelope, closedPipeFrequency, closedPipeLength,
   modeFrequency, pipePeriodFromCrossings, soundSpeed, wavelength,
 } from '@flux/subjects/mechanics/waves.js';
-import { M, QUANTITY_COLORS, createGraph, fatLine, label, updateFatLine } from '../scene/kit.js';
-import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
+import { createLines } from '@flux/shells/scene/bodies.js';
+import { ladder } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createDots } from '../scene/bodies.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, loopClock, shortUnit } from '../scene/lab.js';
+import { fmt } from './define.js';
+
+const { PI, abs, cos, max, min, round, sin } = Math;
 
 const TEMP = 22;
 const V0 = soundSpeed(TEMP);
 const LENGTH = closedPipeLength(V0, 128);
-const NSHAPE = 64;
 
 function fields(state) {
   const v = soundSpeed(state.temp);
@@ -35,39 +41,65 @@ function fields(state) {
   return { v, f, L: state.length, lambda: wavelength(v, f), n, beats: false };
 }
 
-const base = { temp: TEMP, length: LENGTH, end: 'closed', m: 1, f1: 256, f2: 512 };
-const SCENARIOS = [
-  { ...base, id: 'stopped', name: 'Stopped pipe, 128 Hz, 22.0 °C' },
-  { ...base, id: 'open', name: 'The same pipe, open at both ends', end: 'open' },
-  { ...base, id: 'forks', name: 'Forks at 256 Hz and 512 Hz', end: 'beats' },
+const base = { temp: TEMP, length: LENGTH, end: 'closed', m: 1, f1: 256, f2: 512, cycles: 0 };
+const scenarios = [
+  { ...base, id: 'stopped', short: 'Closed end', name: 'Stopped pipe, 128 Hz, 22.0 °C' },
+  { ...base, id: 'open', short: 'Both ends open', name: 'The same pipe, open at both ends', end: 'open' },
+  { ...base, id: 'close', short: 'Forks, nearly alike', name: 'Forks at 256 Hz and 260 Hz', end: 'beats', f2: 260 },
+  { ...base, id: 'forks', short: 'Forks, an octave', name: 'Forks at 256 Hz and 512 Hz', end: 'beats' },
 ];
 
-function modePoints(end, n, amp) {
-  const pts = new Array(NSHAPE * 3);
-  for (let i = 0; i < NSHAPE; i += 1) {
-    const s = i / (NSHAPE - 1);
-    const y = -0.35 + s * 3.15;
-    let shape;
-    // s = 0 is the mouth. A stopped pipe is open there and closed at the cap.
-    if (end === 'closed') shape = Math.cos(n * Math.PI * s / 2);
-    else shape = Math.cos(n * Math.PI * s);
-    pts[i * 3] = 0.85 + amp * shape;
-    pts[i * 3 + 1] = y;
-    pts[i * 3 + 2] = 0.03;
-  }
-  return pts;
+const clock = loopClock({ key: 'cycles', end: () => 2, watch: 6 });
+const MOUTH = -3.3;
+const TUBE = { y: 2.2, half: 0.6 };
+const FIVE = [1, 2, 3, 4, 5];
+const N = 900;
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const add = (g, m) => stage.add(new THREE.Mesh(g, m));
+  const cap = add(new THREE.BoxGeometry(0.16, 2 * TUBE.half + 0.2, 0.4), steel());
+  const end = stage.bead(0.12, M.white, false);
+  const line = (color, o = {}) => createLines(stage, { color, width: 3.2, opacity: 1, answer: true, most: 300, ...o });
+  const fork = () => { const g = new THREE.Group(); const tines = [-1, 1].map((e) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.05, 0.08).translate(0.31, 0, 0), iron()); m.position.y = 0.1 * e; return m; }); const back = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.25, 0.08), iron()); const stem = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.05, 0.08), iron()); stem.position.x = -0.16; g.add(back, stem, ...tines); stage.add(g); return { g, tines }; };
+  return {
+    stage, cap, end, hold: grip(end, 0.45), forks: [fork(), fork()],
+    air: createDots(stage, { most: 1200, r: 0.026, answer: false }), walls: createLines(stage, { width: 4, opacity: 0.85, most: 6 }), swing: line(M.yellow, { width: 2 }), still: [0, 1, 2, 3, 4, 5].map(() => stage.bead(0.07, M.white)), dims: createLines(stage, { width: 1.4, opacity: 0.55, most: 8 }),
+    bars: createBars(stage, [...FIVE.map(() => ['', M.white, 'var(--dim)']), ['', M.yellow, CSS.yellow]], { w: 0.7 }),
+    tops: [M.blue, M.gold].map((color) => line(color, { width: 2, most: N, answer: false })), win: createWindow(stage, { x: { name: 'time', unit: 's', at: [-2.9, 3.4], n: 6, secret: true }, y: { name: 'the two together', unit: '', at: [-3.35, -0.75], n: 4, secret: true } }), sum: line(M.yellow, { width: 1.8, most: N }), shell: line(M.white, { width: 2, opacity: 0.8 }), now: createLines(stage, { width: 1.4, opacity: 0.6, most: 4 }), dot: stage.bead(0.09, M.yellow),
+    tags: {
+      L: stage.tag('', { cls: 'part', rank: 8, answer: true }), left: stage.tag('open', { cls: 'part', rank: 5 }), right: stage.tag('', { cls: 'part', rank: 5 }), node: stage.tag('white: air that stays still', { cls: 'part', rank: 6, answer: true }), title: stage.tag('notes this pipe can hold (Hz)', { cls: 'part', rank: 6, answer: true }), beat: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
+      one: stage.tag('', { cls: 'part', color: CSS.blue, rank: 8, given: true }), two: stage.tag('', { cls: 'part', color: CSS.gold, rank: 8, given: true }), hint: stage.tag('Drag the end of the pipe', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-export default defineLab({
-  id: 'pipe-modes',
-  exam: 'u13',
-  title: 'Pipe modes',
+export default defineScene({
+  id: 'pipe-modes', exam: 'u13', title: 'Pipe modes', scenarios,
   hint: 'A stopped pipe holds only odd harmonics, and its lowest note is v/(4L). Open both ends and every whole multiple appears, at twice that fundamental. Two close tones beat at the difference.',
-  orbit: false,
-  keys: { ' ': 'sweep', r: 'reset', R: 'reset' },
-  fit: { w: 11.6, h: 9.6 },
-  camera: { pos: new THREE.Vector3(0.35, 0.15, 18), target: new THREE.Vector3(0.35, 0.15, 0) },
-  scenarios: SCENARIOS,
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => (h.beats ? [] : [{ grip: h.hold, axis: 'x', key: 'length' }]),
+      down: (s, h) => { h.offered = false; h.held = true; },
+      move(s, h, x) { s.length = min(2, max(0.2, round(((x - MOUTH) / h.fit) * 200) / 200)); },
+      up(s, h) { h.held = false; },
+    },
+  },
+  choices: [
+    ['end', 'Sounding', [['closed', 'A pipe, one end closed'], ['open', 'A pipe, both ends open'], ['beats', 'Two forks']]],
+    ['m', 'Mode', FIVE.map((n) => [n, ['Lowest', 'Second', 'Third', 'Fourth', 'Fifth'][n - 1]])],
+  ],
+  sliders: [
+    ['length', 'Length (m)', [0.2, 2, 0.001]],
+    ['temp', 'Air temperature (°C)', [0, 40, 0.5]],
+    ['f1', 'Fork 1 (Hz)', [200, 600, 1], CSS.blue],
+    ['f2', 'Fork 2 (Hz)', [200, 600, 1], CSS.gold],
+  ],
+  hidden: (s, key) => (s.end === 'beats' ? ['length', 'temp', 'm'] : ['f1', 'f2']).includes(key),
+  set(s, key, x) { s[key] = key === 'm' ? Number(x) : x; },
+  ...clock,
   predictions: [
     {
       id: 'pipe-length',
@@ -91,73 +123,22 @@ export default defineLab({
       expect: { f: 2 },
       why: 'An open pipe fits half a wavelength, so f1 = v/(2L). That is twice the stopped fundamental, v/(4L).',
     },
+    {
+      id: 'pipe-beats',
+      scenario: 'close',
+      ask: 'The forks are 4 Hz apart. Move the higher one so that they are 2 Hz apart. What happens to the number of beats each second?',
+      apply(s) { s.f2 = 258; },
+      watch: [{ id: 'f', label: 'the beats each second', get: (c) => c.f }],
+      mode: 'factor',
+      factors: [4, 2, 1, 0.5],
+      expect: { f: 0.5 },
+      why: 'The beat frequency is |f₂ − f₁|. Half the difference is half as many beats, so each swell lasts twice as long.',
+    },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('stopped', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id, anim: { playing: true }, cycles: 0 });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block"><button type="button" class="btn" id="pi-play">Play</button>${selectRow('pi-end', 'Pipe', [['closed', 'Stopped'], ['open', 'Open'], ['beats', 'Two forks']], 'closed')}${sliderRow('pi-T', 'Air temperature (°C)', TEMP, 0, 40, 0.5)}${sliderRow('pi-L', 'Length (m)', LENGTH, 0.2, 2, 0.001)}${sliderRow('pi-m', 'Mode', 1, 1, 5, 1)}${sliderRow('pi-c', 'Cycles', 0, 0, 2, 0.01)}</div>`;
-  },
-  bind(api) {
-    document.getElementById('pi-play').addEventListener('click', () => api.toggleSweep());
-    bindSelect(api, 'pi-end', (s, v) => { s.end = v; });
-    bindSlider(api, 'pi-T', (s, v) => { s.temp = v; });
-    bindSlider(api, 'pi-L', (s, v) => { s.length = v; });
-    bindSlider(api, 'pi-m', (s, v) => { s.m = Math.round(v); });
-    bindSlider(api, 'pi-c', (s, v) => { s.cycles = v; });
-  },
-  syncControls(state) {
-    const play = document.getElementById('pi-play');
-    if (play) play.textContent = state.anim?.playing ? 'Pause' : 'Play';
-    putSelect('pi-end', state.end);
-    putSlider('pi-T', state.temp, 1);
-    putSlider('pi-L', state.length, 3);
-    putSlider('pi-m', state.m, 0);
-    putSlider('pi-c', state.cycles, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const wall = fatLine([-0.42, -0.4, 0, -0.42, 2.85, 0, 0.42, 2.85, 0, 0.42, -0.4, 0], { color: M.grey, width: 2.8 });
-    const bore = fatLine([-0.22, -0.15, 0.02, -0.22, 2.7, 0.02, 0.22, 2.7, 0.02, 0.22, -0.15, 0.02], { color: M.greyDark, width: 1.4 });
-    const mouth = fatLine([0.42, -0.05, 0.03, 0.62, 0.15, 0.03, 0.42, 0.35, 0.03], { color: M.gold, width: 2.4 });
-    const cap = fatLine([-0.5, 2.85, 0.04, 0.5, 2.85, 0.04], { color: M.grey, width: 4 });
-    const shape = fatLine(new Array(NSHAPE * 3).fill(0), { color: M.gold, width: 2.4 });
-    const nodes = Array.from({ length: 5 }, () => fatLine([0, 0, 0, 0.01, 0, 0], { color: M.yellow, width: 6 }));
-    const forkA = fatLine([-2.55, -0.15, 0, -2.55, 1.45, 0, -1.85, 1.45, 0, -1.85, -0.15, 0], { color: M.gold, width: 2.6 });
-    const forkB = fatLine([1.55, -0.15, 0, 1.55, 1.45, 0, 2.25, 1.45, 0, 2.25, -0.15, 0], { color: M.blue, width: 2.6 });
-    const tagA = label('256 Hz', -2.05, 1.9, 0, 'graph-axis');
-    const tagB = label('512 Hz', 1.85, 1.9, 0, 'graph-axis');
-    const graph = createGraph(group, {
-      x: -4.5, y: -4.15, w: 8.2, h: 1.85, color: QUANTITY_COLORS.x, samples: 161,
-      name: 'antinode', xName: 'time (s)',
-    });
-    group.add(wall, bore, mouth, cap, shape, forkA, forkB, tagA, tagB, ...nodes);
-    group.visible = false;
-    return { group, wall, bore, mouth, cap, shape, nodes, forkA, forkB, tagA, tagB, graph };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.length = Math.max(state.length, 0.05);
     state.m = Math.max(1, Math.round(state.m));
     Object.assign(computed, fields(state));
-  },
-  tick(dt, state) {
-    if (!state.anim?.playing) return false;
-    state.cycles = (state.cycles + dt) % 2;
-    return true;
   },
   second(state) {
     const row = fields(state);
@@ -174,52 +155,84 @@ export default defineLab({
     if (!(Math.abs(got - want) <= 0.006 * want)) return { f: NaN };
     return { v: row.v, f: row.f, L: row.L };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.shape) return;
-    ctx.grid.visible = false;
-    const beats = computed.beats;
-    h.wall.visible = !beats;
-    h.bore.visible = !beats;
-    h.mouth.visible = !beats;
-    h.cap.visible = !beats && state.end === 'closed';
-    h.shape.visible = !beats;
-    h.forkA.visible = beats;
-    h.forkB.visible = beats;
-    h.tagA.visible = beats;
-    h.tagB.visible = beats;
-    const phase = Math.cos(2 * Math.PI * state.cycles);
-    if (!beats) {
-      updateFatLine(h.shape, modePoints(state.end, computed.n, 0.7 * phase));
-      h.nodes.forEach((node, i) => {
-        const closed = state.end === 'closed';
-        const count = closed ? (computed.n + 1) / 2 : computed.n;
-        node.visible = i < count;
-        if (i >= count) return;
-        const s = closed ? (2 * i + 1) / computed.n : (2 * i + 1) / (2 * computed.n);
-        const y = -0.35 + Math.min(Math.max(s, 0), 1) * 3.15;
-        updateFatLine(node, [0.85, y, 0.05, 0.95, y, 0.05]);
-      });
-    } else {
-      h.nodes.forEach((node) => { node.visible = false; });
+    const { stage, tags, win } = h;
+    const beats = (h.beats = c.beats);
+    h.cap.visible = !beats && s.end === 'closed';
+    h.end.visible = h.hold.visible = !beats && !ctx.blind;
+    h.air.o.visible = !beats;
+    h.forks.forEach((f) => { f.g.visible = beats; });
+    h.dot.visible = beats;
+    for (const o of [tags.L, tags.left, tags.right, tags.node, tags.title]) stage.show(o, !beats);
+    for (const o of [tags.one, tags.two, tags.beat]) stage.show(o, beats);
+    if (beats) {
+      h.walls.draw(); h.swing.draw(); h.dims.draw(); h.bars.hide(); h.still.forEach((o) => { o.visible = false; });
+      const gap = max(c.f, 0.5);
+      const last = min(2 / gap, 30 / s.f1 * 40);
+      const t = (s.cycles / 2) * last;
+      // The drawn time is long, so the forks are drawn shaking slowly.
+      h.forks.forEach((f, i) => { const y = i ? 1.35 : 2.95; const a = 0.1 * sin(2 * PI * s.cycles * (i ? 6 * (s.f2 / s.f1) : 6)); f.g.position.set(-3.45, y, 0); f.tines[0].rotation.z = -a; f.tines[1].rotation.z = a; });
+      const X = (u) => win.at.x[0] + 0.4 + ((win.at.x[1] - win.at.x[0] - 0.4) * u) / last;
+      [s.f1, s.f2].forEach((f, i) => h.tops[i].draw(Array.from({ length: N + 1 }, (_, j) => { const u = (last * j) / N; return [X(u), (i ? 1.35 : 2.95) + 0.36 * sin(2 * PI * f * u), 0.05]; })));
+      const { unit, times } = shortUnit(last, 's');
+      win.label({ x: { unit, times } });
+      win.fit({ x: [0, last], y: [-2.3, 2.3] });
+      win.face(ctx);
+      const both = (u) => sin(2 * PI * s.f1 * u) + sin(2 * PI * s.f2 * u);
+      const env = (u) => 2 * abs(cos(PI * (s.f2 - s.f1) * u));
+      h.sum.draw(Array.from({ length: N + 1 }, (_, j) => { const u = (last * j) / N; return [win.X(u), win.Y(both(u)), 0.04]; }));
+      h.shell.draw(...[-1, 1].map((e) => Array.from({ length: 121 }, (_, j) => { const u = (last * j) / 120; return [win.X(u), win.Y(e * env(u)), 0.06]; })));
+      h.now.draw([[win.X(t), win.at.y[0], 0.03], [win.X(t), win.at.y[1], 0.03]]);
+      h.dot.position.set(win.X(t), win.Y(env(t)), 0.1);
+      stage.say(tags.one, `${fmt(s.f1, 4)} Hz`); stage.say(tags.two, `${fmt(s.f2, 4)} Hz`);
+      tags.one.position.set(-3.35, 3.35, 0); tags.two.position.set(-3.35, 1.75, 0);
+      stage.say(tags.beat, `${fmt(c.f, 3)} beats a second`);
+      tags.beat.position.set(1.2, win.at.y[1] + 0.25, 0);
+      stage.show(tags.hint, false);
+      return [];
     }
-    // Two cycles, as the picture runs two before it starts again, so the dot stays on its curve.
-    const period = 2 / computed.f;
-    h.graph.set({
-      t0: 0,
-      t1: period,
-      lo: -2.2,
-      hi: 2.2,
-      name: computed.beats ? 'sum' : 'antinode',
-      f: (t) => (computed.beats
-        ? Math.sin(2 * Math.PI * state.f1 * t) + Math.sin(2 * Math.PI * state.f2 * t)
-        : Math.cos(2 * Math.PI * computed.f * t)),
-    });
-    const now = (state.cycles / 2) * period;
-    const yNow = computed.beats
-      ? Math.sin(2 * Math.PI * state.f1 * now) + Math.sin(2 * Math.PI * state.f2 * now)
-      : Math.cos(2 * Math.PI * computed.f * now);
-    h.graph.mark(now, yNow);
+
+    win.hide(); h.tops.forEach((o) => o.draw()); h.sum.draw(); h.shell.draw(); h.now.draw();
+    if (!h.held) h.fit = 6.6 / ladder(1.02 * s.length);
+    const len = h.fit * s.length;
+    const right = MOUTH + len;
+    const { y, half } = TUBE;
+    h.walls.draw([[MOUTH, y - half], [right, y - half]], [[MOUTH, y + half], [right, y + half]]);
+    h.cap.position.set(right + 0.08, y, 0);
+    h.end.position.set(right, y + half, 0.3);
+    // How far the air swings along the pipe at each place. It is largest at an open end and zero at a closed one.
+    const k = (c.n * PI) / (s.end === 'closed' ? 2 : 1);
+    const shape = (f) => cos(k * f);
+    const beat = ctx.blind ? 0 : cos(2 * PI * s.cycles);
+    const room = 0.42 * min(0.5, len / c.n / 2.6);
+    const cols = round(len / 0.13);
+    const list = [];
+    for (let i = 0; i <= cols; i += 1) { const f = i / cols; const x = MOUTH + len * f + room * shape(f) * beat; for (let j = 0; j < 9; j += 1) list.push([x, y - half + 0.12 + ((2 * half - 0.24) * j) / 8, 0]); }
+    h.air.draw(list);
+    h.swing.draw(...[-1, 1].map((e) => Array.from({ length: 121 }, (_, i) => [MOUTH + (len * i) / 120, y + 0.85 * half * e * shape(i / 120), 0.2])));
+    const count = s.end === 'closed' ? s.m : c.n;
+    h.still.forEach((o, i) => { o.visible = i < count; o.position.set(MOUTH + len * ((2 * i + 1) / c.n) * (s.end === 'closed' ? 1 : 0.5), y, 0.25); });
+    const yd = y - half - 0.3;
+    h.dims.draw([[MOUTH, yd], [right, yd]], [[MOUTH, yd - 0.08], [MOUTH, yd + 0.08]], [[right, yd - 0.08], [right, yd + 0.08]]);
+    stage.say(tags.L, `${fmt(s.length, 3)} m`);
+    tags.L.position.set((MOUTH + right) / 2, yd - 0.22, 0);
+    tags.left.position.set(MOUTH, y + half + 0.25, 0);
+    stage.say(tags.right, s.end === 'closed' ? 'closed' : 'open');
+    tags.right.position.set(right, y + half + 0.32, 0);
+    tags.node.position.set((MOUTH + right) / 2, y + half + 0.3, 0);
+
+    const of = (m) => (s.end === 'closed' ? 2 * m - 1 : m);
+    const f1 = c.f / c.n;
+    const at = (m) => -2.7 + (m - 1) * 1.35;
+    const top = ladder(1.02 * of(5) * f1);
+    h.bars.draw([...FIVE.map((m) => ({ x: at(m), from: 0, to: of(m) * f1, text: m === s.m ? '' : fmt(of(m) * f1, 4), off: m === s.m })), { x: at(s.m), from: 0, to: c.f, text: fmt(c.f, 4) }], { y: -3.3, k: 2.7 / top, x: [-3.4, 3.4] });
+    h.bars.rows.forEach((o, i) => stage.say(o.name, `n = ${i < 5 ? of(i + 1) : c.n}`));
+    tags.title.position.set(-2.0, -0.2, 0);
+    tags.hint.position.set(0.3, 4.0, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -252,8 +265,10 @@ export default defineLab({
       return {
         title: 'Two forks',
         body: [
-          String.raw`The beat frequency is $|f_2 - f_1| = ${fmt(computed.f)}$ Hz. The picture moves the forks once a second. The plot is the true sum, over two beat periods.`,
-          'A beat this fast is an octave, not the slow throb of two close notes. The same formula gives that throb when the forks are a few hertz apart.',
+          String.raw`The beat frequency is $|f_2 - f_1| = ${fmt(computed.f)}$ Hz. The lower graph is the true sum of the two waves, over two beats. The forks are drawn shaking slowly.`,
+          computed.f > 20
+            ? 'A beat this fast is an octave, not the slow throb of two close notes. The same formula gives that throb when the forks are a few hertz apart.'
+            : 'The two waves drift in and out of step. In step they add, and half a beat later they cancel. The ear hears one note that swells and fades.',
         ],
       };
     }
@@ -263,7 +278,7 @@ export default defineLab({
       body: [
         String.raw`At ${fmt(state.temp)} °C the sound speed is ${fmt(computed.v)} m/s. Mode ${computed.n} of a ${fmt(state.length)} m pipe sounds at ${fmt(computed.f)} Hz.`,
         stopped
-          ? 'A stopped end is a displacement node. An open end is an antinode. Only odd n fits. The picture is one cycle per second, and the swing is enlarged. The plot is that swing against true time.'
+          ? 'A stopped end is a displacement node. An open end is an antinode. Only odd n fits. The dots are the air, slowed down, with its swing enlarged. The curves show how far each slice swings along the pipe.'
           : 'Both ends open, so half a wavelength fits and every whole n is allowed. The same length as the 128 Hz stopped pipe sounds at 256 Hz. End correction, a fraction of the radius, is not in f = nv/(2L).',
       ],
     };

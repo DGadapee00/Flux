@@ -62,3 +62,7 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/traveling-wave.js` | A line and a dot. A hand now shakes a rope, and you slide the bead |
 | `labs/standing-wave.js` | Three modes. Now five, with the two waves each one is made of |
 | `labs/guitar-string.js` | An outline of a guitar. You now slide a finger along its neck |
+| `labs/intensity.js` | A few arcs and a curve. The sound now thins out as it spreads, and you drag the listener |
+| `labs/pipe-modes.js` | An outline of a pipe. The air in it now moves, you drag its end, and two close forks beat |
+| `labs/doppler.js` | Crests spaced for the eye. They are now at their true places around a moving train |
+| `labs/train-horn.js` | Folded into `doppler`, as the scenarios `approach`, `recede` and `pass` |

@@ -55,7 +55,6 @@ const loaders = {
   intensity: () => import('./intensity.js'),
   'pipe-modes': () => import('./pipe-modes.js'),
   doppler: () => import('./doppler.js'),
-  'train-horn': () => import('./train-horn.js'),
 };
 
 const labs = createLabLoader(loaders);

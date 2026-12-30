@@ -120,7 +120,7 @@ export const UNITS = [
     title: 'Sound',
     chapters: ['17'],
     date: null,
-    labs: ['intensity', 'pipe-modes', 'doppler', 'train-horn'],
+    labs: ['intensity', 'pipe-modes', 'doppler'],
     coming: [],
   },
 ];
@@ -158,7 +158,7 @@ export function unitById(id) {
 }
 
 /** Labs that were folded into another. A saved link to the old one opens the new one. */
-export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit', 'fire-hose': 'bernoulli' };
+export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit', 'fire-hose': 'bernoulli', 'train-horn': 'doppler' };
 
 /** The shell's names for these: a unit is what other courses call an exam. */
 export const EXAMS = UNITS;
@@ -219,7 +219,6 @@ export const LAB_META = {
   intensity: { id: 'intensity', exam: 'u13', title: 'Intensity' },
   'pipe-modes': { id: 'pipe-modes', exam: 'u13', title: 'Pipe modes' },
   doppler: { id: 'doppler', exam: 'u13', title: 'Doppler effect' },
-  'train-horn': { id: 'train-horn', exam: 'u13', title: 'Train horn', app: true },
 };
 
 export function examById(id) {
