@@ -228,7 +228,7 @@ export default defineScene({
     const at = (m) => -2.7 + (m - 1) * 1.35;
     const top = ladder(1.02 * of(5) * f1);
     h.bars.draw([...FIVE.map((m) => ({ x: at(m), from: 0, to: of(m) * f1, text: m === s.m ? '' : fmt(of(m) * f1, 4), off: m === s.m })), { x: at(s.m), from: 0, to: c.f, text: fmt(c.f, 4) }], { y: -3.3, k: 2.7 / top, x: [-3.4, 3.4] });
-    h.bars.rows.forEach((o, i) => stage.say(o.name, `n = ${i < 5 ? of(i + 1) : c.n}`));
+    h.bars.rows.forEach((o, i) => stage.say(o.name, ctx.blind ? '' : `n = ${i < 5 ? of(i + 1) : c.n}`));
     tags.title.position.set(-2.0, -0.2, 0);
     tags.hint.position.set(0.3, 4.0, 0);
     stage.show(tags.hint, h.offered && !ctx.blind);
