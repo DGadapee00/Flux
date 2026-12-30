@@ -7,34 +7,100 @@
  * vectors and projects the sum on the plane. It also checks that the work of the net force over 1 m
  * equals the kinetic energy gained.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import { incline } from '@flux/subjects/mechanics/dynamics.js';
-import { Arrow, M, fatLine, label, placeArrow, updateFatLine, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { arc, createBlock, createFlashes, createLines, flashEvery, put, sizeOf } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { PURPLE, createLink, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createPerson, paint, v3 } from '../scene/bodies.js';
+import { defineScene, watchSpeed } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const DEG = Math.PI / 180;
-const FORCE = QUANTITY_COLORS.a;
+const { PI, abs, atan, atan2, cos, max, min, round, sin, sqrt } = Math;
+const DEG = PI / 180;
 
-const SCENARIOS = [
-  { id: 'snowboard', name: 'A snowboarder on a 13° slope, μk = 0.20', m: 60, theta: 13, mu: 0.2, motion: 'down' },
-  { id: 'shove', name: 'A crate shoved up a 30° ramp, μk = 0.10', m: 20, theta: 30, mu: 0.1, motion: 'up' },
-  { id: 'rest', name: 'A box set down on a 25° ramp, μs = 0.30', m: 2, theta: 25, mu: 0.3, motion: 'rest' },
+const scenarios = [
+  { id: 'snowboard', short: 'Snowboard', name: 'A snowboarder on a 13° slope, μk = 0.20', body: 'rider', m: 60, theta: 13, mu: 0.2, motion: 'down' },
+  { id: 'shove', short: 'Shoved up', name: 'A crate shoved up a 30° ramp, μk = 0.10', body: 'crate', m: 20, theta: 30, mu: 0.1, motion: 'up' },
+  { id: 'rest', short: 'Set down', name: 'A box set down on a 25° ramp, μs = 0.30', body: 'crate', m: 2, theta: 25, mu: 0.3, motion: 'rest' },
 ];
 
-/** Length in scene units of a force of size F, when the weight is drawn 2.6 long. */
-const per = (state) => 2.6 / (state.m * G);
+/** The foot of the slope, its length, and the stretch the block runs, which stands for 10 m. */
+const FOOT = [3.3, -2.75];
+const LONG = 6.7;
+const RUN = [1.1, 5.5];
+const METRES = 10;
 
-export default defineLab({
-  id: 'incline',
-  exam: 'u3',
-  title: 'Incline',
-  hint: 'Steepen the slope, change the mass or the friction, and see whether the block slides.',
-  orbit: false,
-  fit: { w: 13, h: 10 },
-  camera: { pos: new THREE.Vector3(0, 0, 24), target: new THREE.Vector3(0, 0, 0) },
-  toggles: [{ key: 'parts', label: 'Parts of the weight' }],
-  scenarios: SCENARIOS,
+const solve = (s) => incline({ mass: s.m, thetaDeg: s.theta, mu: s.mu, g: G, motion: s.motion });
+/** The run: metres down the slope at time t, how long it lasts, and the starting speed (downhill positive). */
+function ride(s) {
+  const { aDown: a, holds } = solve(s);
+  if (s.motion === 'rest' && holds) return { T: 2.5, v0: 0, a: 0, at: () => METRES * 0.4 };
+  if (s.motion === 'up') {
+    if (a < 0.05) return { T: 4, v0: -2, a, at: (t) => METRES - 2 * t };
+    const v0 = -sqrt(2 * a * 0.9 * METRES);
+    return { T: -v0 / a, v0, a, at: (t) => METRES + v0 * t + 0.5 * a * t * t };
+  }
+  if (abs(a) < 0.02) return { T: 5, v0: 2, a, at: (t) => 2 * t };
+  const v0 = a > 0 ? 0 : sqrt(-2 * a * METRES);
+  return { T: a > 0 ? sqrt((2 * METRES) / a) : -v0 / a, v0, a, at: (t) => v0 * t + 0.5 * a * t * t };
+}
+const time = clock({ end: (s) => ride(s).T });
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const knob = stage.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 24, 16), new THREE.MeshBasicMaterial({ color: M.white })));
+  const rider = createPerson(stage);
+  const board = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.045, 0.3), paint(0xc0503f));
+  board.position.y = 0.02;
+  rider.o.add(board);
+  const f = (color, css, rank) => stage.force(color, css, rank);
+  const hill = new THREE.Shape([[0, 0], [1, 0], [1, 1]].map(([x, y]) => new THREE.Vector2(x, y)));
+  const ground = stage.add(new THREE.Mesh(new THREE.ShapeGeometry(hill), new THREE.MeshBasicMaterial({ color: M.blueE, transparent: true, opacity: 0.16, side: THREE.DoubleSide })));
+  return {
+    stage, knob, tilt: grip(knob, 0.5), ground,
+    bodies: { rider, crate: createBlock(stage, { w: 0.8, h: 0.62 }) },
+    slope: createLines(stage, { width: 4, opacity: 0.85 }), base: createLines(stage, { width: 1.8, opacity: 0.5 }),
+    slip: createLines(stage, { color: M.red, width: 1.8, opacity: 0.6, answer: true, most: 40 }),
+    parts: createLines(stage, { color: M.blue, width: 1.8, opacity: 0.75, answer: true }),
+    bar: createLink(stage, { color: M.red, width: 13, opacity: 0.26 }),
+    flashes: createFlashes(stage, { most: 30, color: M.white, r: 0.05 }),
+    W: f(M.blue, CSS.blue, 8), N: f(M.green, CSS.green, 8), f: f(M.red, CSS.red, 9), ma: f(M.purple, PURPLE, 7),
+    tags: {
+      angle: stage.tag('', { rank: 7, given: true }),
+      slip: stage.tag('', { cls: 'part', color: CSS.red, rank: 5, answer: true }),
+      along: stage.tag('', { cls: 'part', color: CSS.blue, rank: 6, answer: true }), into: stage.tag('', { cls: 'part', color: CSS.blue, rank: 6, answer: true }),
+      verdict: stage.tag('', { cls: 'live', rank: 9, answer: true }),
+      hint: stage.tag('Drag the top of the slope', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'incline', exam: 'u3', title: 'Incline', scenarios,
+  hint: 'Lift the top of the slope. The red line is the angle where the slope beats friction.',
+  scene: {
+    views: { side: { label: 'Side', flat: true, dir: [0, 0, 1], at: [-0.1, -0.75, 0], w: 3.9, h: 3.5 } },
+    hand: {
+      parts: (h) => [{ grip: h.tilt, axis: 'xy' }],
+      down(s, h) { take(s, h); s.t = 0; },
+      move(s, h, at) { s.theta = min(60, max(0, round(atan2(at.y - FOOT[1], FOOT[0] - at.x) / DEG))); },
+      up(s, h) { h.held = false; this.go(s); },
+      go(s) { s.t = 0; s.run.speed = watchSpeed(time.end(s), 2.5, 7); s.run.playing = true; },
+    },
+  },
+  sliders: [
+    ['theta', 'Angle of the slope (°)', [0, 60, 1]],
+    ['mu', 'Coefficient of friction (μs at rest, μk sliding)', [0, 1.2, 0.01], CSS.red],
+    ['m', 'Mass (kg)', [0.5, 150, 0.5], CSS.blue],
+  ],
+  set(s, key, x) { s[key] = x; s.t = min(s.t, time.end(s)); s.run.speed = watchSpeed(time.end(s), 2.5, 7); },
+  switches: [['parts', 'Parts of the weight']],
+  note: 'The slope on the picture stands for 10 m. White marks are equal times apart.',
+  ...time,
+  pace(s) { s.run.speed = watchSpeed(time.end(s), 2.5, 7); },
   predictions: [
     {
       id: 'incline-mass',
@@ -71,56 +137,6 @@ export default defineLab({
       why: String.raw`The friction it can call on, $\mu_s mg\cos\theta$, grows with the mass, and so does the pull down the slope, $mg\sin\theta$. The mass cancels: the box holds only when $\mu_s \ge \tan\theta$, and $\tan25^\circ = 0.47$ is more than 0.30.`,
     },
   ],
-  defaultState() {
-    const state = { show: { parts: true } };
-    this.applyScenario('snowboard', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('in-m', 'Mass (kg)', 60, 0.5, 150, 0.5)}${sliderRow('in-theta', 'Angle of the slope (°)', 13, 0, 60, 1)}${sliderRow('in-mu', 'Coefficient of friction (μs at rest, μk sliding)', 0.2, 0, 1.2, 0.01)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'in-m', (s, x) => { s.m = x; });
-    bindSlider(api, 'in-theta', (s, x) => { s.theta = x; });
-    bindSlider(api, 'in-mu', (s, x) => { s.mu = x; });
-  },
-  syncControls(state) {
-    putSlider('in-m', state.m, 1);
-    putSlider('in-theta', state.theta, 0);
-    putSlider('in-mu', state.mu, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const ground = fatLine([0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0], { color: M.grey, width: 2.5 });
-    const block = fatLine(new Array(5 * 3).fill(0), { color: M.blue, width: 3 });
-    const arrows = {};
-    for (const key of ['w', 'N', 'f', 'wx', 'wy']) {
-      const thin = key === 'wx' || key === 'wy';
-      arrows[key] = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, thin ? 0.014 : 0.028);
-    }
-    const acc = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, M.yellow, undefined, undefined, 0.02);
-    const names = {};
-    for (const [key, html] of [['w', '<i>mg</i>'], ['N', '<i>N</i>'], ['f', '<i>f</i>'], ['wx', '<i>mg</i> sin θ'], ['wy', '<i>mg</i> cos θ'], ['a', '<i>a</i>']]) {
-      names[key] = label(html, 0, 0, 0, key === 'wx' || key === 'wy' ? 'graph-axis' : 'graph-title');
-    }
-    const thetaName = label('θ', 0, 0, 0, 'graph-title');
-    group.add(ground, block, acc, ...Object.values(arrows), ...Object.values(names), thetaName);
-    group.visible = false;
-    return { group, ground, block, arrows, acc, names, thetaName };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const b = incline({ mass: state.m, thetaDeg: state.theta, mu: state.mu, g: G, motion: state.motion });
     computed.a = b.aDown;
@@ -156,60 +172,81 @@ export default defineLab({
     const v1 = Math.sqrt((2 * Math.abs(net.x * d.x + net.y * d.y) * 1) / state.m);
     return { a, N: Nmag, f: Math.abs(fSigned), holds, v1 };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const th = state.theta * DEG;
-    const L = 9;
-    const x0 = -4.5;
-    const y0 = -3.6;
-    const top = { x: x0, y: y0 + L * Math.sin(th) };
-    const foot = { x: x0 + L * Math.cos(th), y: y0 };
-    updateFatLine(h.ground, [x0, y0, 0, foot.x, foot.y, 0, top.x, top.y, 0, x0, y0, 0]);
-    // The block sits halfway down the slope.
-    const d = { x: Math.cos(th), y: -Math.sin(th) };
-    const n = { x: Math.sin(th), y: Math.cos(th) };
-    const s = 0.9;
-    const base = { x: top.x + 0.5 * L * d.x, y: top.y + 0.5 * L * d.y };
-    const c = { x: base.x + n.x * s * 0.5, y: base.y + n.y * s * 0.5 };
-    const corner = (u, v) => [c.x + d.x * u * s + n.x * v * s, c.y + d.y * u * s + n.y * v * s, 0.02];
-    updateFatLine(h.block, [...corner(-0.5, -0.5), ...corner(0.5, -0.5), ...corner(0.5, 0.5), ...corner(-0.5, 0.5), ...corner(-0.5, -0.5)]);
-    const k = per(state);
-    const W = computed.W * k;
-    const put = (key, x1, y1, from = c) => {
-      placeArrow(h.arrows[key], from.x, from.y, from.x + x1, from.y + y1, 0.05);
-    };
-    put('w', 0, -W);
-    put('N', n.x * computed.N * k, n.y * computed.N * k);
-    // Friction opposes the motion, or the tendency to slide down when at rest.
-    const fDir = state.motion === 'up' ? 1 : -1;
-    const contact = { x: base.x, y: base.y };
-    put('f', d.x * fDir * computed.f * k, d.y * fDir * computed.f * k, contact);
-    h.arrows.f.visible = computed.f > 1e-9;
-    const parts = !!state.show?.parts;
-    h.arrows.wx.visible = parts;
-    h.arrows.wy.visible = parts;
-    h.names.wx.visible = parts;
-    h.names.wy.visible = parts;
-    if (parts) {
-      const along = computed.W * Math.sin(th) * k;
-      const across = computed.W * Math.cos(th) * k;
-      put('wx', d.x * along, d.y * along);
-      put('wy', -n.x * across, -n.y * across);
-      h.names.wx.position.set(c.x + d.x * along + 0.9, c.y + d.y * along - 0.15, 0);
-      h.names.wy.position.set(c.x - n.x * across - 0.95, c.y - n.y * across - 0.1, 0);
+    const { stage, tags } = h;
+    const th = s.theta * DEG;
+    const go = ride(s);
+    const t = ctx.blind ? 0 : min(go.T, max(0, s.t));
+    const d = [cos(th), -sin(th)];
+    const n = [sin(th), cos(th)];
+    const top = [FOOT[0] - LONG * d[0], FOOT[1] - LONG * d[1]];
+    const on = (q, up = 0) => [top[0] + q * d[0] + up * n[0], top[1] + q * d[1] + up * n[1]];
+    h.slope.draw([top, FOOT]);
+    h.base.draw([[top[0], FOOT[1]], FOOT], arc(...FOOT, 1.35, PI - th, PI));
+    h.ground.position.set(top[0], FOOT[1], -0.3);
+    h.ground.scale.set(FOOT[0] - top[0], top[1] - FOOT[1] || 0.001, 1);
+    h.ground.scale.x *= -1;
+    h.ground.position.x = FOOT[0];
+    h.knob.position.set(...top, 0.05);
+    stage.say(tags.angle, `θ = ${fmt(s.theta, 3)}°`);
+    tags.angle.position.set(FOOT[0] - 1.95 * cos(th / 2), FOOT[1] + (s.theta < 12 ? -0.3 : 1.95 * sin(th / 2)), 0);
+
+    // The slope whose tangent is μ. Steeper than this, the pull down the slope beats the most friction can give.
+    const edge = atan(s.mu);
+    const far = (q) => [FOOT[0] - q * cos(edge), FOOT[1] + q * sin(edge)];
+    h.slip.draw(...Array.from({ length: 16 }, (_, i) => [far(1.5 + i * 0.33), far(1.5 + i * 0.33 + 0.18)]));
+    stage.say(tags.slip, `tan⁻¹ μ = ${fmt(edge / DEG, 3)}°`);
+    const over = s.theta < edge / DEG;
+    tags.slip.position.set(far(LONG)[0] + (over ? 0.7 : 0.8), far(LONG)[1] + (over ? 0.28 : -0.3), 0);
+    stage.show(tags.slip, abs(edge / DEG - s.theta) > 2 && s.mu > 0.02);
+
+    const at = (q) => RUN[0] + ((RUN[1] - RUN[0]) * q) / METRES;
+    const q = at(go.at(t));
+    const kind = s.body || 'crate';
+    const size = kind === 'crate' ? sizeOf(s.m, s.motion === 'rest' ? 2 : 20) : 1;
+    for (const [k, b] of Object.entries(h.bodies)) {
+      b.o.visible = k === kind;
+      if (k === 'crate') b.place(...on(q, 0.31 * size + 0.03), -th, size);
+      else b.place(...on(q, 0.03), -th, 1.15);
     }
-    // The acceleration, along the plane, drawn 1.6 long per g.
-    const aLen = 1.6 * (computed.a / G);
-    placeArrow(h.acc, c.x + n.x * 1.2, c.y + n.y * 1.2, c.x + n.x * 1.2 + d.x * aLen, c.y + n.y * 1.2 + d.y * aLen, 0.06);
-    h.names.a.visible = h.acc.visible;
-    h.names.a.position.set(c.x + n.x * 1.6 + d.x * aLen, c.y + n.y * 1.6 + d.y * aLen, 0);
-    h.names.w.position.set(c.x + 0.35, c.y - W - 0.2, 0);
-    h.names.N.position.set(c.x + n.x * (computed.N * k + 0.35), c.y + n.y * (computed.N * k + 0.35), 0);
-    h.names.f.visible = h.arrows.f.visible;
-    h.names.f.position.set(contact.x + d.x * fDir * (computed.f * k + 0.35) - n.x * 0.3, contact.y + d.y * fDir * (computed.f * k + 0.35) - n.y * 0.3, 0);
-    h.thetaName.position.set(foot.x - 1.4, foot.y + 0.3, 0);
+    const moving = !(s.motion === 'rest' && c.holds);
+    h.flashes.draw((u) => (moving ? [...on(at(go.at(u)), 0.03), 0] : null), go.T, flashEvery(go.T, 8), t);
+
+    // Weight sets the scale, so a heavier block shows the same picture with bigger numbers.
+    const F = 1.75 / c.W;
+    const mid = on(q, kind === 'crate' ? 0.31 * size : 0.62);
+    const C = v3(...mid, 0.4);
+    put(h.W, C, -PI / 2, c.W, F, `mg ${fmt(c.W, 3)} N`, v3(-0.72, 0.3, 0));
+    put(h.N, C, PI / 2 - th, c.N, F, `N ${fmt(c.N, 3)} N`, v3(0.75, 0.2, 0));
+    const pullsUp = s.motion !== 'up';
+    const foot = on(q + (pullsUp ? -1 : 1) * 0.42 * size, 0.05);
+    const away = pullsUp ? PI - th : -th;
+    put(h.f, v3(...foot, 0.42), away, c.f, F, `friction ${fmt(c.f, 3)} N`, v3(pullsUp ? -0.35 : 0.75, pullsUp ? -0.32 : 0.2, 0));
+    const most = s.mu * c.N * F;
+    if (s.motion === 'rest' && most > 0.02) h.bar.set([...foot, 0.36], [foot[0] - most * d[0], foot[1] - most * d[1], 0.36]); else h.bar.hide();
+    const net = c.holds && s.motion === 'rest' ? 0 : s.m * c.a;
+    const ghost = on(q + 0.55, kind === 'crate' ? 1.05 * size : 1.2);
+    put(h.ma, v3(...ghost, 0.4), net >= 0 ? -th : PI - th, abs(net), F, `ma ${fmt(abs(net), 3)} N`, v3(0.45, 0.28, 0));
+
+    // The weight's two parts: down the slope and into it.
+    const show = s.show.parts !== false && s.theta > 1;
+    const a = c.W * sin(th) * F;
+    const p = [mid[0] + a * d[0], mid[1] + a * d[1], 0.38];
+    h.parts.o.visible = show;
+    if (show) h.parts.draw([[...mid, 0.38], p, [mid[0], mid[1] - 1.75, 0.38]]);
+    stage.say(tags.along, `mg sin θ ${fmt(c.W * sin(th), 3)}`);
+    stage.say(tags.into, `mg cos θ ${fmt(c.N, 3)}`);
+    tags.along.position.set(mid[0] + 0.5 * a * d[0] + 0.85, mid[1] + 0.5 * a * d[1] + 0.12, 0);
+    tags.into.position.set(mid[0] + 0.8 + 0.25 * a, mid[1] - 1.75 + 0.36, 0);
+    stage.show(tags.along, show); stage.show(tags.into, show);
+    stage.say(tags.verdict, s.motion === 'rest' ? (c.holds ? 'It stays put' : 'It slides: friction is at its limit') : '');
+    tags.verdict.position.set(-1.6, 2.7, 0);
+    stage.show(tags.verdict, s.motion === 'rest');
+    tags.hint.position.set(top[0] + 1.0, top[1] + 0.5, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [];
   },
   law(state) {
     if (state.motion === 'rest') return [String.raw`\text{holds when } \mu_s \ge \tan\theta`, String.raw`N = mg\cos\theta`];

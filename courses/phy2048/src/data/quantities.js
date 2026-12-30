@@ -66,7 +66,6 @@ export const LAB_UNITS = {
   'banked-curve': ['m', 'v', 'r', 'theta', 'N', 'f', 'mu'],
   drag: ['m', 'v', 'FD', 'b', 'C', 'A', 'rho', 'vt'],
   'elevator-scale': ['m', 'N', 'a', 'g'],
-  skydiver: ['m', 'FD', 'C', 'A', 'rho', 'vt'],
   'work-energy': ['m', 'theta', 'mu', 'F', 'N', 'W', 'K', 'v'],
   'work-path': ['F', 'k', 'W', 'x'],
   track: ['m', 'x', 'U', 'K', 'v', 'g', 'mu'],

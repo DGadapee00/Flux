@@ -30,7 +30,7 @@ export const UNITS = [
     title: "Newton's laws and their applications",
     chapters: ['5', '6'],
     date: null,
-    labs: ['incline', 'atwood', 'banked-curve', 'drag', 'elevator-scale', 'skydiver'],
+    labs: ['incline', 'atwood', 'banked-curve', 'drag', 'elevator-scale'],
     coming: [],
   },
   {
@@ -157,6 +157,9 @@ export function unitById(id) {
   return UNITS.find((unit) => unit.id === id) || null;
 }
 
+/** Labs that were folded into another. A saved link to the old one opens the new one. */
+export const MOVED = { skydiver: 'drag' };
+
 /** The shell's names for these: a unit is what other courses call an exam. */
 export const EXAMS = UNITS;
 
@@ -174,7 +177,6 @@ export const LAB_META = {
   'banked-curve': { id: 'banked-curve', exam: 'u3', title: 'Banked curve' },
   drag: { id: 'drag', exam: 'u3', title: 'Drag' },
   'elevator-scale': { id: 'elevator-scale', exam: 'u3', title: 'Elevator scale', app: true },
-  skydiver: { id: 'skydiver', exam: 'u3', title: 'Skydiver', app: true },
   'work-energy': { id: 'work-energy', exam: 'u4', title: 'Work and energy' },
   'work-path': { id: 'work-path', exam: 'u4', title: 'Work along a path' },
   track: { id: 'track', exam: 'u4', title: 'Energy track' },

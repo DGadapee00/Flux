@@ -9,19 +9,25 @@
  * ½(m₁ + m₂)v² equals the work of gravity less the work of friction, so a = v²/2h, and T follows from
  * the other block alone.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import { atwood, hangingIncline } from '@flux/subjects/mechanics/dynamics.js';
-import { Arrow, M, dot, fatLine, label, placeArrow, updateFatLine, QUANTITY_COLORS } from '../scene/kit.js';
-import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
+import { arc, createBlock, createLines, createRope, createWheel, put } from '@flux/shells/scene/bodies.js';
+import { clock } from '@flux/shells/scene/clock.js';
+import { PURPLE, createLink, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip } from '@flux/shells/scene/stage.js';
+import { v3 } from '../scene/bodies.js';
+import { defineScene, watchSpeed } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const FORCE = QUANTITY_COLORS.a;
+const { PI, abs, cbrt, max, min, round, sqrt } = Math;
 const DROP = 1;
+/** Scene units for each metre of travel. */
+const K = 1.5;
 
-const SCENARIOS = [
-  { id: 'atwood', name: 'An Atwood machine: 2.00 kg and 4.00 kg', mode: 'atwood', m1: 2, m2: 4, mu: 0 },
-  { id: 'table', name: 'A 5.00 kg block on a smooth table, 3.00 kg hanging', mode: 'table', m1: 5, m2: 3, mu: 0 },
-  { id: 'rough', name: 'The same on a rough table, μ = 0.20', mode: 'table', m1: 5, m2: 3, mu: 0.2 },
+const scenarios = [
+  { id: 'atwood', short: 'Two hang', name: 'An Atwood machine: 2.00 kg and 4.00 kg', mode: 'atwood', m1: 2, m2: 4, mu: 0 },
+  { id: 'table', short: 'Table', name: 'A 5.00 kg block on a smooth table, 3.00 kg hanging', mode: 'table', m1: 5, m2: 3, mu: 0 },
+  { id: 'rough', short: 'Rough', name: 'The same on a rough table, μ = 0.20', mode: 'table', m1: 5, m2: 3, mu: 0.2 },
 ];
 
 /** a is positive when m2 (the right-hand or hanging block) goes down. */
@@ -34,17 +40,55 @@ function solve(s) {
   return { a: r.a, T: r.T, holds: r.holds };
 }
 
-const box = (m) => 0.45 + 0.22 * Math.cbrt(m);
+/** Seconds for the hanging block to drop a metre from rest. */
+const time = clock({ end: (s) => { const { a } = solve(s); return abs(a) > 0.01 ? sqrt((2 * DROP) / abs(a)) : 2; } });
+const pace = (s) => { s.run.speed = watchSpeed(time.end(s), 3, 7); };
+const sizeFor = (m) => min(1.7, max(0.5, 0.42 + 0.33 * cbrt(m)));
 
-export default defineLab({
-  id: 'atwood',
-  exam: 'u3',
-  title: 'Atwood machine',
-  hint: 'Change the masses and the friction. Compare the tension with the hanging weight.',
-  orbit: false,
-  fit: { w: 12, h: 10.4 },
-  camera: { pos: new THREE.Vector3(0, 0, 24), target: new THREE.Vector3(0, 0, 0) },
-  scenarios: SCENARIOS,
+function build(ctx) {
+  const stage = createStage(ctx);
+  const f = (color, css, rank) => stage.force(color, css, rank);
+  const side = () => {
+    const tip = stage.bead(0.09, M.blue, false);
+    return { W: f(M.blue, CSS.blue, 8), T: f(M.gold, CSS.gold, 9), ma: f(M.purple, PURPLE, 6), tip, hold: grip(tip, 0.42), block: createBlock(stage, { w: 0.62, h: 0.62 }), tag: stage.tag('', { rank: 9, given: true }) };
+  };
+  const top = stage.add(new THREE.Mesh(new THREE.BoxGeometry(1, 0.14, 1.1), new THREE.MeshStandardMaterial({ color: 0x5b4a3a, roughness: 0.9 })));
+  return {
+    stage, one: side(), two: side(), top,
+    wheel: createWheel(stage, 1.15), small: createWheel(stage, 0.36), rope: createRope(stage),
+    frame: createLines(stage, { width: 2.4, opacity: 0.55 }), rough: createLines(stage, { color: M.red, width: 2, opacity: 0.8, most: 60 }),
+    N: f(M.green, CSS.green, 6), f: f(M.red, CSS.red, 7),
+    level: createLink(stage, { color: M.blue, width: 2, opacity: 0.8 }),
+    tags: {
+      level: stage.tag('as long as its weight', { cls: 'part', color: CSS.blue, rank: 5, answer: true }),
+      hint: stage.tag('Drag a weight', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'atwood', exam: 'u3', title: 'Atwood machine', scenarios,
+  hint: 'Pull the tip of a weight to change the mass. Compare the gold pull with the blue weight.',
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, -0.05, 0], w: 3.9, h: 4 } },
+    hand: {
+      parts: (h) => [{ grip: h.two.hold, axis: 'y', key: 'm2', side: 'two' }, { grip: h.one.hold, axis: 'y', key: 'm1', side: 'one' }],
+      down(s, h, { side }) { take(s, h); h.from = h[side].tip.position.y + s[side === 'one' ? 'm1' : 'm2'] * G * h.F; },
+      move(s, h, y, { key }) { s[key] = min(20, max(0.1, round(((h.from - y) / (G * h.F)) * 10) / 10)); },
+      up(s, h) { h.held = false; pace(s); s.t = 0; s.run.playing = true; },
+    },
+  },
+  sliders: [
+    ['m1', 'Mass 1, left or on the table (kg)', [0.1, 20, 0.1], CSS.blue],
+    ['m2', 'Mass 2, hanging on the right (kg)', [0.1, 20, 0.1], CSS.blue],
+    ['mu', 'Friction on the table, μ (static and kinetic)', [0, 1, 0.01], CSS.red],
+  ],
+  set(s, key, x) { s[key] = x; pace(s); s.t = min(s.t, time.end(s)); },
+  hidden: (s, key) => key === 'mu' && s.mode === 'atwood',
+  note: 'The hanging block runs 1 m from rest. All forces share one scale.',
+  ...time,
+  pace,
   predictions: [
     {
       id: 'atwood-double',
@@ -81,59 +125,6 @@ export default defineLab({
       why: String.raw`Friction holds the table block back, so the pair speeds up more slowly. The hanging block then needs less net force, $m_2 a$, so the string holds back more of its weight: $T = m_2(g - a)$ grows from 18.4 to 22.1 N.`,
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('atwood', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block">${sliderRow('at-m1', 'Mass 1, left or on the table (kg)', 2, 0.1, 20, 0.1)}${sliderRow('at-m2', 'Mass 2, hanging on the right (kg)', 4, 0.1, 20, 0.1)}${sliderRow('at-mu', 'Friction on the table, μ (static and kinetic)', 0, 0, 1, 0.01)}</div>`;
-  },
-  bind(api) {
-    bindSlider(api, 'at-m1', (s, x) => { s.m1 = x; });
-    bindSlider(api, 'at-m2', (s, x) => { s.m2 = x; });
-    bindSlider(api, 'at-mu', (s, x) => { s.mu = x; });
-  },
-  syncControls(state) {
-    putSlider('at-m1', state.m1, 2);
-    putSlider('at-m2', state.m2, 2);
-    putSlider('at-mu', state.mu, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const ring = [];
-    for (let i = 0; i <= 40; i += 1) ring.push(0.5 * Math.cos((i / 40) * 2 * Math.PI), 0.5 * Math.sin((i / 40) * 2 * Math.PI), 0);
-    const pulley = fatLine(ring, { color: M.grey, width: 2.5 });
-    const axle = dot(M.grey, 0.07);
-    const string = fatLine(new Array(4 * 3).fill(0), { color: M.white, width: 1.8 });
-    const table = fatLine(new Array(3 * 3).fill(0), { color: M.grey, width: 2.5 });
-    const box1 = fatLine(new Array(5 * 3).fill(0), { color: M.blue, width: 3 });
-    const box2 = fatLine(new Array(5 * 3).fill(0), { color: M.blue, width: 3 });
-    const arrows = {};
-    for (const key of ['T1', 'T2', 'W1', 'W2', 'f']) arrows[key] = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE);
-    const acc1 = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, M.yellow, undefined, undefined, 0.02);
-    const acc2 = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, M.yellow, undefined, undefined, 0.02);
-    const names = {};
-    for (const [key, html] of [['T1', '<i>T</i>'], ['T2', '<i>T</i>'], ['W1', '<i>m</i>₁<i>g</i>'], ['W2', '<i>m</i>₂<i>g</i>'], ['f', '<i>f</i>'], ['m1', '1'], ['m2', '2']]) {
-      names[key] = label(html, 0, 0, 0, 'graph-title');
-    }
-    group.add(table, pulley, axle, string, box1, box2, acc1, acc2, ...Object.values(arrows), ...Object.values(names));
-    group.visible = false;
-    return { group, pulley, axle, string, table, box1, box2, arrows, acc1, acc2, names };
-  },
-  enter(ctx, handle) {
-    handle.group.visible = true;
-  },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-  },
   recompute(state, computed) {
     const r = solve(state);
     computed.a = r.a;
@@ -162,69 +153,74 @@ export default defineLab({
     else T = a > 0 ? state.m1 * a + state.mu * state.m1 * G : state.m2 * G;
     return { a, T, v };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h) return;
-    ctx.grid.visible = false;
-    const k = 2.4 / Math.max(state.m1 * G, state.m2 * G, computed.T, 1e-9);
-    const s1 = box(state.m1);
-    const s2 = box(state.m2);
-    const sq = (cx, cy, s) => [cx - s / 2, cy - s / 2, 0.02, cx + s / 2, cy - s / 2, 0.02, cx + s / 2, cy + s / 2, 0.02, cx - s / 2, cy + s / 2, 0.02, cx - s / 2, cy - s / 2, 0.02];
-    const aLen = 1.6 * (computed.a / G);
-    let p;
-    let b1;
-    let b2;
-    if (state.mode === 'atwood') {
-      p = { x: 0, y: 3.4 };
-      b1 = { x: -0.5, y: -0.4 };
-      b2 = { x: 0.5, y: -0.4 };
-      // The heavier block hangs lower, so the picture shows which way it goes.
-      const shift = Math.max(-1, Math.min(1, computed.a / G)) * 0.8;
-      b1.y += shift;
-      b2.y -= shift;
-      b1.x = -1.6;
-      b2.x = 1.6;
-      h.table.visible = false;
-      updateFatLine(h.string, [b1.x, b1.y + s1 / 2, 0, b1.x, p.y, 0, b2.x, p.y, 0, b2.x, b2.y + s2 / 2, 0]);
-      updateFatLine(h.box1, sq(b1.x, b1.y, s1));
-      updateFatLine(h.box2, sq(b2.x, b2.y, s2));
-      placeArrow(h.arrows.T1, b1.x, b1.y + s1 / 2, b1.x, b1.y + s1 / 2 + computed.T * k, 0.05);
-      placeArrow(h.arrows.W1, b1.x, b1.y - s1 / 2, b1.x, b1.y - s1 / 2 - state.m1 * G * k, 0.05);
-      placeArrow(h.acc1, b1.x - s1 / 2 - 0.45, b1.y, b1.x - s1 / 2 - 0.45, b1.y + aLen, 0.06);
-      placeArrow(h.acc2, b2.x + s2 / 2 + 0.45, b2.y, b2.x + s2 / 2 + 0.45, b2.y - aLen, 0.06);
-      h.names.T1.position.set(b1.x - 0.35, b1.y + s1 / 2 + computed.T * k * 0.6, 0);
-      h.names.W1.position.set(b1.x - 0.55, b1.y - s1 / 2 - state.m1 * G * k * 0.6, 0);
-      h.arrows.f.visible = false;
-      h.names.f.visible = false;
+    const { stage, tags, one, two } = h;
+    const table = s.mode === 'table';
+    const t = ctx.blind ? 0 : min(time.end(s), max(0, s.t));
+    // How far block 2 has gone down, in metres. Negative when it is the one that rises.
+    const gone = c.holds ? 0 : 0.5 * c.a * t * t;
+    const [W1, W2] = [s.m1 * G, s.m2 * G];
+    if (!h.held) h.F = 1.75 / max(W1, W2, c.T);
+    const { F } = h;
+    const [b1, b2] = [sizeFor(s.m1), sizeFor(s.m2)];
+    let p1;
+    let p2;
+    const { r } = h.wheel;
+    h.wheel.o.visible = !table;
+    h.small.o.visible = h.top.visible = table;
+    if (table) {
+      const y = 1.35;
+      const edge = 0.95;
+      const lift = 0.31 * b1;
+      const hub = [edge + 0.42, y + lift - h.small.r];
+      p1 = [-2.25 + gone * K, y + lift];
+      p2 = [hub[0] + h.small.r, 0.05 - gone * K];
+      h.top.position.set((edge - 3.7) / 2, y - 0.09, -0.1);
+      h.top.scale.x = edge + 3.7;
+      h.frame.draw([[-3.4, y - 0.16], [-3.4, -3.3]], [[edge - 0.35, y - 0.16], [edge - 0.35, -3.3]], [[edge, y - 0.1], hub]);
+      h.small.place(...hub, (-gone * K) / h.small.r);
+      h.rope.draw([[p1[0] + 0.31 * b1, y + lift], ...arc(...hub, h.small.r, PI / 2, 0, 12), [p2[0], p2[1] + 0.31 * b2]], gone * K);
+      // Bristles where the table is rough.
+      h.rough.draw(...(s.mu > 0 ? Array.from({ length: 26 }, (_, i) => [[-3.5 + i * 0.165, y - 0.02], [-3.44 + i * 0.165, y + 0.05]]) : []));
     } else {
-      p = { x: 2.6, y: 1.6 };
-      b1 = { x: -1.8, y: 1.6 - 0.5 + s1 / 2 };
-      b2 = { x: 3.1, y: -1.6 };
-      h.table.visible = true;
-      updateFatLine(h.table, [-5.5, 1.1, 0, 2.6, 1.1, 0, 2.6, -4.2, 0]);
-      updateFatLine(h.string, [b1.x + s1 / 2, b1.y, 0, p.x, p.y, 0, b2.x, p.y, 0, b2.x, b2.y + s2 / 2, 0]);
-      updateFatLine(h.box1, sq(b1.x, b1.y, s1));
-      updateFatLine(h.box2, sq(b2.x, b2.y, s2));
-      placeArrow(h.arrows.T1, b1.x + s1 / 2, b1.y, b1.x + s1 / 2 + computed.T * k, b1.y, 0.05);
-      placeArrow(h.arrows.W1, b1.x, b1.y, b1.x, b1.y - state.m1 * G * k, 0.05);
-      h.arrows.W1.visible = false;
-      placeArrow(h.arrows.f, b1.x - s1 / 2, 1.1 + 0.08, b1.x - s1 / 2 - computed.f * k, 1.1 + 0.08, 0.05);
-      h.arrows.f.visible = computed.f > 1e-9;
-      h.names.f.visible = h.arrows.f.visible;
-      h.names.f.position.set(b1.x - s1 / 2 - computed.f * k * 0.6, 1.55, 0);
-      placeArrow(h.acc1, b1.x, b1.y + s1 / 2 + 0.45, b1.x + aLen, b1.y + s1 / 2 + 0.45, 0.06);
-      placeArrow(h.acc2, b2.x + s2 / 2 + 0.45, b2.y, b2.x + s2 / 2 + 0.45, b2.y - aLen, 0.06);
-      h.names.T1.position.set(b1.x + s1 / 2 + computed.T * k * 0.55, b1.y + 0.35, 0);
+      const hub = [0, 2.15];
+      p1 = [-r, -0.55 + gone * K];
+      p2 = [r, -0.55 - gone * K];
+      h.frame.draw([[-1.2, 3.65], [1.2, 3.65]], [[0, 3.65], hub]);
+      h.rough.draw();
+      h.wheel.place(...hub, (-gone * K) / r);
+      h.rope.draw([[p1[0], p1[1] + 0.31 * b1], [p1[0], hub[1]], ...arc(...hub, r, PI, 0, 30), [p2[0], hub[1]], [p2[0], p2[1] + 0.31 * b2]], gone * K);
     }
-    h.names.W1.visible = state.mode === 'atwood';
-    h.pulley.position.set(p.x, p.y - (state.mode === 'atwood' ? 0 : 0.5), 0);
-    h.axle.position.set(p.x, p.y - (state.mode === 'atwood' ? 0 : 0.5), 0);
-    placeArrow(h.arrows.T2, b2.x, b2.y + s2 / 2, b2.x, b2.y + s2 / 2 + computed.T * k, 0.05);
-    placeArrow(h.arrows.W2, b2.x, b2.y - s2 / 2, b2.x, b2.y - s2 / 2 - state.m2 * G * k, 0.05);
-    h.names.T2.position.set(b2.x + 0.35, b2.y + s2 / 2 + computed.T * k * 0.6, 0);
-    h.names.W2.position.set(b2.x + 0.6, b2.y - s2 / 2 - state.m2 * G * k * 0.6, 0);
-    h.names.m1.position.set(b1.x, b1.y, 0.1);
-    h.names.m2.position.set(b2.x, b2.y, 0.1);
+    for (const [o, m, q, b, W, sign] of [[one, s.m1, p1, b1, W1, 1], [two, s.m2, p2, b2, W2, -1]]) {
+      o.block.place(...q, 0, b);
+      const at = v3(...q, 0.5);
+      const flat = table && o === one;
+      const out = flat ? -1 : o === one ? -1 : 1;
+      put(o.W, at, -PI / 2, W, F, `mg ${fmt(W, 3)} N`, v3(out * 0.8, -0.1, 0));
+      o.tip.position.set(q[0], q[1] - W * F, 0.52);
+      o.hold.visible = !ctx.blind;
+      put(o.T, at, flat ? 0 : PI / 2, c.T, F, `T ${fmt(c.T, 3)} N`, flat ? v3(0.35, 0.3, 0) : v3(out * 0.7, 0.05, 0));
+      const net = m * c.a * sign;
+      const free = flat ? v3(q[0] - 1.25, q[1] + 0.8, 0.5) : v3(q[0] + out * 0.72, q[1] + (net > 0 ? -0.2 : 0.2), 0.5);
+      put(o.ma, free, flat ? 0 : net > 0 ? PI / 2 : -PI / 2, abs(net), F, `ma ${fmt(abs(net), 3)}`, flat ? v3(0.4, 0.28, 0) : v3(out * 0.62, 0, 0));
+      stage.say(o.tag, `${fmt(m, 3)} kg`);
+      o.tag.position.set(q[0] + (flat ? -0.95 : out * -0.78), q[1], 0);
+    }
+    if (table) {
+      const at = v3(...p1, 0.5);
+      put(h.N, at, PI / 2, W1, F, `N ${fmt(W1, 3)} N`, v3(-0.7, 0, 0));
+      put(h.f, v3(p1[0] - 0.31 * b1, 1.42, 0.5), PI, c.f, F, `friction ${fmt(c.f, 3)} N`, v3(-0.1, -0.35, 0));
+    } else { h.N.hide(); h.f.hide(); }
+    // Where the pull on the hanging block would end if it matched the weight.
+    const y = p2[1] + W2 * F;
+    h.level.set([p2[0] - 0.24, y, 0.55], [p2[0] + 0.24, y, 0.55]);
+    tags.level.position.set(p2[0] + 1.25, y + 0.24, 0);
+    stage.show(tags.level, abs(c.T - W2) * F > 0.12);
+    tags.hint.position.set(p2[0] + 1.05, p2[1] - W2 * F - 0.1, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind && !s.run.playing);
+    return [{ object: one.block.o, r: 0.25 }, { object: two.block.o, r: 0.25 }];
   },
   law(state) {
     if (state && state.mode === 'table') {

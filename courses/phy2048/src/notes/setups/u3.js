@@ -23,8 +23,8 @@ export default {
     { tag: 'a steeply banked curve', lab: 'banked-curve', scenario: 'banked', read: (c) => ({ vDesign: [c.vDesign, 24.3] }) },
   ],
   s11: [
-    { tag: 'a skydiver, spread-eagle', lab: 'skydiver', scenario: 'spread', read: (c) => ({ vt1: [c.vt1, 44.4] }) },
-    { tag: 'head first', lab: 'skydiver', scenario: 'headfirst', read: (c) => ({ vt1: [c.vt1, 98.2] }) },
+    { tag: 'a skydiver, spread-eagle', lab: 'drag', scenario: 'spread', read: (c) => ({ vt: [c.vt, 44.4] }) },
+    { tag: 'head first', lab: 'drag', scenario: 'headfirst', read: (c) => ({ vt: [c.vt, 98.2] }) },
     { tag: 'a bead sinking in oil', lab: 'drag', scenario: 'oil', read: (c) => ({ vt: [c.vt, 0.981], vTau: [c.vTau, 0.620] }) },
   ],
 };

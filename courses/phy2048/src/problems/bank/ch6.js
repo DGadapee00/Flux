@@ -714,7 +714,7 @@ export default [
     id: 'ch6.terminal',
     level: 2,
     variety: ['unknown'],
-    lab: 'skydiver',
+    lab: 'drag',
     src: 'OpenStax University Physics Vol. 1 §6.4',
     title: 'Terminal speed',
     topics: ['drag'],

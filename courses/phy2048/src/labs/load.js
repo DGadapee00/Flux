@@ -13,7 +13,6 @@ const loaders = {
   'banked-curve': () => import('./banked-curve.js'),
   drag: () => import('./drag.js'),
   'elevator-scale': () => import('./elevator-scale.js'),
-  skydiver: () => import('./skydiver.js'),
   'work-energy': () => import('./work-energy.js'),
   'work-path': () => import('./work-path.js'),
   track: () => import('./track.js'),
