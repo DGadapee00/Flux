@@ -124,7 +124,7 @@ function build(ctx) {
     stage, bar, roof, mass, pillar, rest, statue, shelf, boards, knob, hold: grip(knob, 0.5),
     ground: createLines(stage, { width: 2, opacity: 0.6, most: 4 }), ghost: createLines(stage, { width: 1.5, opacity: 0.55, most: 30 }), gap: createLines(stage, { color: M.yellow, width: 2, opacity: 0.9, most: 12 }),
     F: stage.force(M.gold, CSS.gold, 8), F2: stage.force(M.gold, CSS.gold, 5), W: stage.force(M.blue, CSS.blue, 8), inside: createArea(stage, { n: 24, color: M.purple, opacity: 0.4 }),
-    win: createWindow(stage, { x: { name: 'strain', at: [0.85, 3.65], n: 4 }, y: { name: 'stress', at: [-2.35, 2.75], n: 6, secret: true } }),
+    win: createWindow(stage, { x: { name: 'strain', at: [0.85, 3.65], n: 4, secret: true }, y: { name: 'stress', at: [-2.35, 2.75], n: 6, secret: true } }),
     path: line(M.yellow), ahead: line(M.white, { width: 1.8, opacity: 0.4 }), back: line(M.purple), dot: stage.bead(0.11, M.yellow), set: stage.bead(0.09, M.purple),
     tags: {
       load: stage.tag('', { cls: 'part', color: CSS.gold, rank: 8, given: true }), len: stage.tag('', { cls: 'part', rank: 7, given: true }), gap: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
@@ -345,8 +345,8 @@ export default defineScene({
     const small = xm < 0.05 ? 10 ** Math.ceil(-Math.log10(xm)) : 1;
     const power = String(round(Math.log10(small))).replace(/./g, (q) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[q]);
     const { unit, times } = shortUnit(ym, 'Pa');
-    const key = `${small}${unit}${mode}`;
-    if (key !== h.key) { h.key = key; win.label({ x: { name: mode === 'shear' ? 'shear strain' : 'strain', unit: small > 1 ? `10⁻${power}` : '', times: small }, y: { unit, times } }); }
+    const key = `${small}${unit}${mode}${ctx.blind}`;
+    if (key !== h.key) { h.key = key; win.label({ x: { name: mode === 'shear' ? 'shear strain' : 'strain', unit: small > 1 && !ctx.blind ? `10⁻${power}` : '', times: small }, y: { unit, times } }); }
     win.fit({ x: [0, xm], y: [0, ym] });
     win.face(ctx);
     const put = (e, q, z = 0.05) => [win.X(e), min(win.at.y[1], win.Y(q)), z];

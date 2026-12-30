@@ -84,7 +84,7 @@ export const UNITS = [
     title: 'Gravitation',
     chapters: ['13'],
     date: null,
-    labs: ['orbit', 'kepler', 'iss-orbit'],
+    labs: ['orbit', 'kepler'],
     coming: [],
   },
   {
@@ -158,7 +158,7 @@ export function unitById(id) {
 }
 
 /** Labs that were folded into another. A saved link to the old one opens the new one. */
-export const MOVED = { skydiver: 'drag' };
+export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit' };
 
 /** The shell's names for these: a unit is what other courses call an exam. */
 export const EXAMS = UNITS;
@@ -204,7 +204,6 @@ export const LAB_META = {
   'car-balance': { id: 'car-balance', exam: 'u8', title: 'Car weight balance', app: true },
   orbit: { id: 'orbit', exam: 'u9', title: 'Orbit' },
   kepler: { id: 'kepler', exam: 'u9', title: "Kepler's laws" },
-  'iss-orbit': { id: 'iss-orbit', exam: 'u9', title: 'ISS orbit', app: true },
   'pressure-depth': { id: 'pressure-depth', exam: 'u10', title: 'Pressure and depth' },
   buoyancy: { id: 'buoyancy', exam: 'u10', title: 'Buoyancy' },
   bernoulli: { id: 'bernoulli', exam: 'u10', title: 'Bernoulli' },

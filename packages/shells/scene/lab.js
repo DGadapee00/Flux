@@ -9,13 +9,14 @@ const id = (lab, key) => `${lab}-${key}`;
 
 /** Sliders as `[key, label, [min, max, step], css colour]`, where the range may be a function of the state, and buttons as `[key, label]`.
  * `choices` are lists to pick from, as `[key, label, [[value, text], …]]`.
- * A fifth entry marks a slider that runs over log₁₀ of an SI value. It is the factor from SI to the unit in the label, which the number box shows. */
+ * A fifth entry marks a slider that runs over log₁₀ of an SI value. It is the factor from SI to the unit in the label, which the number box shows.
+ * On the physics shell it is the base instead: 10, or `[10, size]`, where `size` is one unit of the label in SI. */
 function controls(spec) {
   return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${(spec.choices || [])
     .map(([key, label, list]) => `<label class="field" id="${id(spec.id, key)}-field"><span>${label}</span><select id="${id(spec.id, key)}">${list.map(([v, text]) => `<option value="${v}">${text}</option>`).join('')}</select></label>`)
     .join('')}${spec.sliders
     .map(([key, label, range, hue, log]) => [key, label, ...(typeof range === 'function' ? [0, 1, 0.01] : range), hue, log])
-    .map(([key, label, lo, hi, step, hue, log]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}"${log ? ` data-log="${log}"` : ''} /></div></label>`)
+    .map(([key, label, lo, hi, step, hue, log]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}"${log ? ` data-log="${[].concat(log)[0]}"${Array.isArray(log) ? ` data-box-scale="${log[1]}"` : ''}` : ''} /></div></label>`)
     .join('')}<div class="scene-row">${spec.moves === false ? '' : `<button type="button" class="btn" id="${id(spec.id, 'play')}">Pause</button><button type="button" class="btn" id="${id(spec.id, 'slow')}" aria-pressed="false">¼ speed</button>`}${(spec.switches || [])
     .map(([key, label]) => `<button type="button" class="btn" id="${id(spec.id, key)}" aria-pressed="true">${label}</button>`)
     .join('')}</div>${spec.note ? `<p class="tiny">${spec.note}</p>` : ''}${spec.figure || ''}`;

@@ -38,3 +38,15 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/inertia.js` | Outlines. It is now a set of solids you hold on an axis you move |
 | `labs/massive-pulley.js` | A circle and two boxes. The wheel now has mass you can see, beside the light one |
 | `labs/helicopter-rotor.js` | A line drawing. It is now a machine whose rotor spins up |
+| `labs/rolling.js` | A circle on a line. You now lift the hill, and three shapes race down it |
+| `labs/particle-l.js` | A dot and an arrow. You now drag the origin and watch the area swept |
+| `labs/spinner.js` | Bars and a number. It is now a person, a gymnast, two wheels and an arm that turn |
+| `labs/gyro.js` | A circle seen from above. The disk now precesses on its post |
+| `labs/rover-wheel.js` | A flat ramp and two bars. The wheel now rolls beside a block that slides |
+| `labs/beam.js` | Arrows on a line. A person now walks the board until it tips |
+| `labs/ladder.js` | A line and arrows. You now drag the person and the foot |
+| `labs/car-balance.js` | A box on two dots. The car now brakes, and you drag its center of mass |
+| `labs/stress-strain.js` | A bar and a curve. Each specimen now stretches beside its curve |
+| `labs/orbit.js` | A path and a dot. You now drag the launch, with its speed and energy beside it |
+| `labs/kepler.js` | Two outlined wedges. The body now sweeps equal areas, and you drag the ellipse |
+| `labs/iss-orbit.js` | Folded into `orbit` |

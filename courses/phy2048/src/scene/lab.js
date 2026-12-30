@@ -8,7 +8,7 @@
  */
 import { createDefineScene } from '@flux/shells/scene/lab.js';
 import { cells, mathText } from '@flux/shells/physics/shared.js';
-import { defineLab } from '../labs/define.js';
+import { defineLab, fmt } from '../labs/define.js';
 
 const TONE = { ok: 'var(--green)', warn: 'var(--gold)' };
 const row = ([k, v, css]) => `<div class="row"><span class="k">${mathText(k)}</span><span class="v"${css ? ` style="color:${TONE[css] || css}"` : ''}>${mathText(v)}</span></div>`;
@@ -60,6 +60,12 @@ export const markClock = ({ key, end, watch = 6, through = false }) => ({
 
 /** Seconds of watching for a run of T seconds: real time where it can be, never too quick or too long. */
 export const watchSpeed = (T, least = 4, most = 9) => (T > most ? T / most : T < least ? T / least : 1);
+
+/** A length of time in the unit a person would use: seconds up to years. */
+export function fmtTime(t) {
+  const [size, unit] = [[365 * 86400, 'years'], [86400, 'days'], [3600, 'hours'], [60, 'min']].find(([q]) => t >= 2 * q) || [1, 's'];
+  return `${fmt(t / size, 3)} ${unit}`;
+}
 
 /** An axis unit that keeps its numbers short: `{ unit, times }` for values up to `most`, for createWindow. */
 export function shortUnit(most, unit) {
