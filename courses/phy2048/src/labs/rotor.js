@@ -263,7 +263,9 @@ export default defineScene({
     stage.say(tags.phi, `φ = ${fmt(s.phi, 3)}°`);
     tags.phi.position.set(P[0] + 0.78 * cos(lean + 0.25), P[1] + 0.78 * sin(lean) - 0.05, 0);
     stage.say(tags.r, `r = ${fmt(g.radius, 3)} m`);
-    tags.r.position.set(HUB[0] + 0.55 * cos(lean) + (rod ? 0.42 : 0.2) * sin(lean), HUB[1] + 0.55 * sin(lean) - 0.2 * cos(lean), 0.5);
+    // The radius is named on the side the lever arm leaves free.
+    const free = (tilted && sin(phi) * cos(phi) > 0 ? -1 : 1) * (rod ? 0.2 + 0.24 * abs(sin(lean)) : 0.2);
+    tags.r.position.set(HUB[0] + 0.55 * cos(lean) + free * sin(lean), HUB[1] + 0.55 * sin(lean) - free * cos(lean), 0.5);
     h.rider.visible = !rod && s.rider > 0;
     if (h.rider.visible) {
       const q = on(a + 2.4, (RIM * s.riderAt) / s.R);

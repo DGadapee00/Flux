@@ -53,7 +53,7 @@ export default {
   ],
   s6: [
     {
-      tag: 'a force perpendicular to its lever arm',
+      tag: 'a force perpendicular to its radius',
       lab: 'rotor',
       scenario: 'disk',
       setup: (s) => { Object.assign(s, { shape: 'disk', m: 2, R: 4, F: 40, phi: 90, w0: 0, t: 1, rider: 0, riderAt: 0 }); },

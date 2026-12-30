@@ -292,6 +292,195 @@ const F = {
     c.line([[0, vt], [19, vt]], 'green', 1.4, '6 4').line([[0, 0], [7, 7 * G]], 'muted', 1.4, '4 4').line(range(0, 19).map(at(0)), 'yellow', 2.6).line(range(0, 19).map(at(70)), 'red', 2.6);
     return c.text('no drag', [6.9, 66], 'muted', 8, 0, 'start').text('out of a dive at 70 m/s', [7.3, 55], 'red', 0, 0, 'start').text('from rest', [5.3, 33], 'yellow', 12, 6, 'start').text(`*v_t* = ${vt.toFixed(1)} m/s`, [15, vt], 'green', 0, 15).done('Speed against time for the skydiver. From rest and from a 70 metre a second dive, the speed settles at 44.4 metres a second');
   },
+  // Unit 4
+  mower() {
+    const c = draw(190, 1, [0, 190]);
+    const P = [92, 62];
+    const F = pol(110, -35);
+    c.line([[16, 30], [344, 30]], 'muted', 1.8).box(P, 52, 24).ring([74, 38], 8).ring([110, 38], 8).line([[66, 74], [30, 126]], 'muted', 3);
+    const Q = [120, 150];
+    c.arrow(Q, add(Q, F), 'gold', '*F* 75 N', -26, 12).arrow(Q, add(Q, [F[0], 0]), 'green', '*F* cos 35° = 61.4 N, along the motion', 58, -13).arrow(add(Q, [F[0], 0]), add(Q, F), 'red', '43 N, no work', 8, 0, 'start');
+    c.arc(Q, 34, -35, 0).text('35°', add(Q, pol(48, -17)), 'text');
+    return c.arrow([140, 46], [330, 46], 'text', '*d* = 25 m', 0, -12).done('A push of 75 newtons at 35 degrees below the horizontal. Its level part of 61.4 newtons does the work over 25 metres. Its downward part does none');
+  },
+  forcearea() {
+    const c = draw(190, [48, 11], [44, 155]).axes([0, 6.4], [0, 12], '*x* (m)', '*F* (N)', [2, 5], [10]);
+    c.area([[0, 0], [2, 10], [2, 0]], 'blue', 0.3).area([[2, 0], [2, 10], [5, 10], [5, 0]], 'green', 0.25).line([[0, 0], [2, 10], [5, 10]], 'gold', 2.6).line([[2, 0], [2, 10]], 'muted', 1, '4 4').line([[5, 0], [5, 10]], 'muted', 1, '4 4');
+    return c.text('10 J', [1.35, 2.6], 'blue').text('30 J', [3.5, 5], 'green').done('Force against position. It rises to 10 newtons over 2 metres, an area of 10 joules, and holds for 3 metres, an area of 30 joules');
+  },
+  springarea() {
+    const k = 3;
+    const c = draw(200, [17.5, 3.7], [48, 165]).axes([0, 17.4], [0, 38], 'stretch (cm)', '*F* (N)', [6, 12], [18, 36]);
+    c.area([[0, 0], [6, 6 * k], [6, 0]], 'blue', 0.3).area([[6, 0], [6, 6 * k], [12, 12 * k], [12, 0]], 'red', 0.22).line([[0, 0], [12, 12 * k]], 'gold', 2.6).line([[6, 0], [6, 6 * k]], 'muted', 1, '4 4').line([[12, 0], [12, 12 * k]], 'muted', 1, '4 4');
+    return c.text('0.54 J', [4.2, 5], 'blue').text('1.62 J', [9.2, 11], 'red').done('Pull against stretch for a spring of 3 newtons per centimetre. The first 6 centimetres take 0.54 joules and the next 6 take three times as much');
+  },
+  hills() {
+    const [m, f, s] = [400, 200, 11.03];
+    const E0 = 0.5 * m + m * G * 5;
+    const [U1, Q] = [m * G * 3, f * s];
+    const K1 = E0 - U1 - Q;
+    const c = draw(205, [1, 6.6 / 1000], [0, 172]).line([[24, 0], [340, 0]], 'muted', 1.4).line([[24, E0], [340, E0]], 'yellow', 1.2, '6 4').text('19.82 kJ in all', [184, E0], 'yellow', 0, -10);
+    const bar = (x, a, b, hue, t) => { c.area([[x, a], [x + 58, a], [x + 58, b], [x, b]], hue, 0.42); if (t) c.text(t, [x + 66, (a + b) / 2], hue, 0, 0, 'start'); };
+    bar(40, 0, m * G * 5, 'blue', '*U* 19.62'); bar(40, m * G * 5, E0, 'text', ''); c.text('*K* 0.20', [106, E0], 'text', 0, 9, 'start');
+    bar(214, 0, U1, 'blue', '*U* 11.77'); bar(214, U1, U1 + K1, 'text', `*K* ${(K1 / 1000).toFixed(2)}`); bar(214, U1 + K1, E0, 'red', `heat ${(Q / 1000).toFixed(2)}`);
+    return c.text('at the first crest', [69, 0], 'muted', 8, 15).text('at the second top', [243, 0], 'muted', 8, 15).done('The cart’s energy in kilojoules at the first crest and at the second top. The total stays at 19.82. Friction has turned 2.21 of it into heat');
+  },
+  loop() {
+    const c = draw(235, 28, [30, 205]);
+    const O = [7.6, 2];
+    const y = (x) => 6 * (1 - x / 4.6) ** 2;
+    c.line([...range(0, 4.6, 40).map((x) => [x, y(x)]), [11.4, 0]], 'text', 2.2).ring(O, 2, 'text', 2.2).dot([0, 6], 'yellow', 5).text('released from rest', [0, 6], 'yellow', 10, -8, 'start');
+    const T = add(O, [0, 2]);
+    c.arrow(add(T, [-0.12, -0.1]), add(T, [-0.12, -1.6]), 'blue', '*mg*', -14, 0).arrow(add(T, [0.14, -0.1]), add(T, [0.14, -1.6]), 'green', '*N*', 12, 0).dot(T, 'yellow', 5).text('top: *v*² = 2*g*(*h* − 2*R*)', T, 'yellow', 0, -13);
+    c.line([[-0.3, 6], [11.2, 6]], 'muted', 1, '4 4').arrow([10.9, 0], [10.9, 6], 'muted', '*h*', 11, 0).arrow([4.95, 0], [4.95, 4], 'muted', '2*R*', -14, -8).line([[4.75, 4], [7.6, 4]], 'muted', 1, '4 4');
+    return c.done('A cart released from height h runs down into a loop of radius R. At the top of the loop its weight and the push of the track both point down, toward the center');
+  },
+  doublewell() {
+    const U = (x) => 2 * (x ** 4 - x ** 2);
+    const E = -0.25;
+    const c = draw(230, [128, 150], [180, 100]);
+    const c1 = range(-1.12, 1.12, 90).map((x) => [x, U(x)]);
+    const [a, b] = [0.383, 0.924];
+    for (const s of [-1, 1]) c.area([...range(a, b, 30).map((x) => [s * x, U(x)]), [s * b, E], [s * a, E]], 'text', 0.14);
+    c.line([[-1.3, 0], [1.3, 0]], 'muted', 1.2).text('*x*', [1.3, 0], 'muted', 0, 13).line(c1, 'blue', 2.6).text('*U*', c1.at(-1), 'blue', 14, 0).line([[-1.25, E], [1.25, E]], 'yellow', 1.8, '6 4').text('*E*', [1.25, E], 'yellow', 11, 0);
+    for (const s of [-1, 1]) { c.dot([s * a, E], 'yellow').dot([s * b, E], 'yellow').dot([s * 0.7071, -0.5], 'green'); }
+    c.dot([0, 0], 'red').text('unstable', [0, 0], 'red', 0, -13).text('stable', [0.7071, -0.5], 'green', 0, 14).text('stable', [-0.7071, -0.5], 'green', 0, 14).text('*K*', [0.68, -0.37], 'text').text('*K*', [-0.68, -0.37], 'text');
+    return c.text('0.383', [a, E], 'yellow', -21, 13).text('0.924', [b, E], 'yellow', 26, 13).done('The double well with the energy line at minus 0.25 joules. The body is held between the turning points at 0.383 and 0.924 metres. The gap between the line and the curve is the kinetic energy');
+  },
+  // Unit 5
+  pulses() {
+    const c = draw(165, 1, [0, 132]);
+    const shape = (x0, l, hue, t, name) => { const q = l.map(([u, w]) => [x0 + 92 * u, 88 * w]); c.area([[x0, 0], ...q, [x0 + 92, 0]], hue, 0.24).line([[x0, 0], ...q, [x0 + 92, 0]], hue, 2.4).line([[x0 - 8, 0], [x0 + 100, 0]], 'muted', 1.2).text(t, [x0 + 46, 34], hue).text(name, [x0 + 46, 0], 'muted', 0, 17); };
+    c.line([[14, 88], [350, 88]], 'muted', 1, '4 4').text('*F*', [14, 88], 'muted', -6, 0);
+    shape(24, [[0, 1], [1, 1]], 'blue', '*FT*', 'rectangle'); shape(138, [[0.5, 1]], 'red', '½*FT*', 'triangle'); shape(252, range(0, 1, 40).map((u) => [u, sin(PI * u)]), 'green', '2*FT*/*π*', 'half-sine');
+    return c.done('Three pulses with one peak and one duration. The rectangle has area F T, the triangle half of that, and the half-sine 2 F T over pi');
+  },
+  stick() {
+    const c = draw(190, 1, [0, 190]);
+    const v = (0.5 * 1.33 + 0.675 * 0.75) / 1.175;
+    const row = (y, t) => c.line([[20, y], [340, y]], 'muted', 1.6).text(t, [20, y], 'muted', 0, 14, 'start');
+    row(108, 'before'); row(28, 'after');
+    c.box([70, 122], 46, 22, 0, '0.500').box([208, 122], 58, 22, 0, '0.675').arrow([95, 122], [95 + 60 * 1.33, 122], 'blue', '1.33 m/s', 0, -13).arrow([239, 122], [239 + 45, 122], 'gold', '0.750 m/s', 12, -13);
+    c.box([150, 42], 46, 22, 0, '0.500').box([202, 42], 58, 22, 0, '0.675').arrow([233, 42], [233 + 60 * v, 42], 'green', `${v.toFixed(3)} m/s`, 14, -13);
+    return c.done('Before, a 0.500 kilogram cart at 1.33 metres a second catches a 0.675 kilogram cart at 0.750. After, they move as one at 0.997');
+  },
+  approach() {
+    const [m1, m2, u] = [12, 15, 2.5];
+    const [v1, v2] = [((m1 - m2) * u) / (m1 + m2), (2 * m1 * u) / (m1 + m2)];
+    const c = draw(190, 1, [0, 190]);
+    const row = (y, t, end) => c.line([[20, y - 16], [340, y - 16]], 'muted', 1.4).text(t, [20, y - 16], 'muted', 0, 14, 'start').text(end, [340, y - 16], 'text', 0, 14, 'end');
+    row(134, 'before', 'the gap closes at 2.50 m/s'); row(48, 'after', 'the gap opens at 2.50 m/s');
+    c.ring([80, 134], 14, 'blue', 2).text('12 g', [80, 134]).ring([230, 134], 16, 'gold', 2).text('15 g', [230, 134]).arrow([97, 134], [97 + 40 * u, 134], 'blue', '2.50 m/s', 0, -13).text('at rest', [230, 134], 'gold', 0, -25);
+    c.ring([130, 48], 14, 'blue', 2).text('12 g', [130, 48]).ring([200, 48], 16, 'gold', 2).text('15 g', [200, 48]).arrow([114, 48], [114 + 40 * v1, 48], 'blue', '').text(`${v1.toFixed(3).replace('-', '−')} m/s`, [108, 48], 'blue', -36, -13).arrow([219, 48], [219 + 40 * v2, 48], 'gold', `${v2.toFixed(2)} m/s`, 4, -13);
+    return c.done('An elastic hit. Before, the 12 gram puck closes on the 15 gram puck at 2.50 metres a second. After, one goes back at 0.278 and the other on at 2.22, so the gap opens at 2.50');
+  },
+  crossing() {
+    const [p1, p2] = [1200 * 16.67, 3000 * 11.1];
+    const k = 1 / 215;
+    const c = draw(220, k, [120, 185]);
+    c.arrow([0, 0], [p1, 0], 'blue', '*p*_1 = 20 004', 0, 15).arrow([p1, 0], [p1, p2], 'gold', '*p*_2 = 33 300', 8, 0, 'start').arrow([0, 0], [p1, p2], 'green', `*P* = ${Math.round(hypot(p1, p2)).toLocaleString('en-US').replace(',', ' ')}`, -46, -4);
+    c.arc([0, 0], 5400, 0, atan2(p2, p1) / DEG).text('59°', pol(8400, 26), 'text');
+    return c.done('The two momenta in kilogram metres a second, tip to tail. The car’s 20 004 along x and the truck’s 33 300 along y add to 38 846 at 59 degrees');
+  },
+  glance() {
+    const c = draw(215, 1, [150, 105]);
+    const R = 24;
+    const n = 40;
+    const B = pol(2 * R, n);
+    const k = 58;
+    c.ring([0, 0], R, 'blue', 2).ring(B, R, 'gold', 2).arrow([-26 - 2 * k * 0.8, 0], [-26, 0], 'blue', '2.0 m/s', 0, -13).line([pol(-66, n), pol(182, n)], 'muted', 1, '4 4').line([[0, 0], [150, 0]], 'muted', 1, '4 4').arc([0, 0], 64, 0, n).text('40°', pol(78, 17));
+    const [v2, v1] = [2 * cos(n * DEG), 2 * sin(n * DEG)];
+    c.arrow(add(B, pol(R, n)), add(B, pol(R + v2 * k, n)), 'gold', `${v2.toFixed(2)} m/s`, 38, 14).arrow(pol(R, n - 90), pol(R + v1 * k * 0.8, n - 90), 'blue', `${v1.toFixed(2)} m/s`, 48, 0);
+    return c.done('An elastic glancing hit of equal discs, with the contact normal at 40 degrees. The struck disc leaves along the normal at 1.53 metres a second. The other leaves at right angles to it at 1.29');
+  },
+  balance() {
+    const c = draw(165, 130, [50, 85]);
+    c.line([[0, 0], [2, 0]], 'text', 6).dot([2, 0], 'gold', 11).text('1 kg', [2, 0], 'gold', 0, -20).text('rod, 3 kg', [0.35, 0], 'text', 0, -14);
+    c.arrow([1, 0], [1, -0.42], 'blue', '3*g*', -14, 6).arrow([2, -0.08], [2, -0.22], 'blue', '*g*', 12, 4).dot([1, 0], 'muted');
+    const P = [1.25, 0];
+    c.line([P, [1.17, -0.2], [1.33, -0.2], P], 'green', 2).text('1.25 m', [1.25, -0.2], 'green', 0, 12);
+    return c.text('0', [0, 0], 'muted', 0, 16).text('rod’s middle, 1 m', [1, 0], 'muted', 0, -14).done('A 3 kilogram rod 2 metres long with a 1 kilogram mass on its far end. It balances at 1.25 metres, where 3 g at 0.25 metres on one side matches g at 0.75 metres on the other');
+  },
+  puff() {
+    const c = draw(200, 1, [0, 200]);
+    const ship = (x, y, w) => c.line([[x - w, y - 15], [x + w - 16, y - 15], [x + w + 8, y], [x + w - 16, y + 15], [x - w, y + 15], [x - w, y - 15]], 'text', 1.8);
+    ship(150, 148, 46); c.text('*m*', [146, 148]).arrow([206, 148], [266, 148], 'blue', '*v*', 0, -12).text('before', [20, 148], 'muted', 0, 0, 'start');
+    ship(196, 58, 38); c.text('*m* − *δ*', [190, 58]).arrow([244, 58], [322, 58], 'blue', '*v* + *dv*', 0, -12).ring([104, 58], 12, 'gold', 2).text('*δ*', [104, 58], 'gold').arrow([104, 38], [150, 38], 'gold', '').text('*v* − *v_e* over the ground', [104, 38], 'gold', 18, 14).text('after', [20, 58], 'muted', 0, 0, 'start');
+    return c.done('Before, a rocket of mass m at speed v. After, a rocket of mass m minus delta at v plus d v, and a puff of mass delta behind it that moves at v minus the exhaust speed');
+  },
+  // Unit 6
+  turbine() {
+    const w = (t) => (t - 30) ** 2 / 100;
+    const c = draw(215, [8.3, 16], [44, 180]).axes([0, 37], [0, 10], '*t* (s)', '*ω* (rad/s)', [15], [9]);
+    c.line([[0, 9], [30, 0]], 'red', 1.8, '6 4').line([[0, 9], [13.5, 0.9]], 'gold', 1.8).line([[7.5, 4.5], [22.5, 0]], 'green', 1.8).line(range(0, 30).map((t) => [t, w(t)]), 'blue', 2.6).dot([0, 9], 'gold').dot([15, 2.25], 'green');
+    return c.text('average slope −0.300', [14, 5.7], 'red', 0, 0, 'start').text('slope −0.600 at the start', [2.6, 7.6], 'gold', 26, -14, 'start').text('−0.300 at 15 s', [23, 3.2], 'green', 0, 0, 'start').text('30', [30, 0], 'muted', -6, 15).done('The turbine’s spin against time falls as a square. The tangent at the start is twice as steep as the average line. The tangent at 15 seconds is parallel to it');
+  },
+  rim() {
+    const c = draw(215, 1, [160, 120]);
+    const r = 82;
+    const P = pol(r, 35);
+    const u = pol(1, 125);
+    c.ring([0, 0], r, 'text', 1.8).dot([0, 0], 'muted', 3).line([[0, 0], P], 'muted', 1.2).text('*r*', pol(16, 35), 'muted', 5, 9);
+    const [at, ac] = [add([0, 0], u, -34), pol(-56, 35)];
+    c.arrow(P, add(P, u, 74), 'text', '*v* = *rω*', 34, -8).arrow(P, add(P, at), 'gold', '*a_t* = *rα*', 38, 6).arrow(P, add(P, ac), 'red', '*a_c* = *rω*²', -40, -14).arrow(P, add(add(P, at), ac), 'purple', '*a*', 15, -4).line([add(P, at), add(add(P, at), ac), add(P, ac)], 'muted', 1, '4 4').dot(P, 'text');
+    return c.arc([0, 0], 98, 150, 200, 'blue').text('*ω*, slowing', [-106, -54], 'blue').done('A point on the rim of a wheel that is slowing. Its velocity runs along the rim. Its acceleration has a part toward the axis and a part backward along the rim');
+  },
+  shapes() {
+    const c = draw(185, 1, [0, 185]);
+    const name = (x, a, b) => c.text(a, [x, 66], 'muted').text(b, [x, 44], 'text');
+    c.ring([50, 128], 38, 'blue', 4).dot([50, 128], 'gold', 3); name(50, 'hoop', '*mR*²');
+    c.area(range(0, 360, 60).map((d) => pol(38, d, [140, 128])), 'blue', 0.35).ring([140, 128], 38, 'blue', 1.6).dot([140, 128], 'gold', 3); name(140, 'disk', '½ *mR*²');
+    c.area(range(0, 360, 60).map((d) => pol(38, d, [230, 128])), 'blue', 0.35).ring([230, 128], 38, 'blue', 1.6).line(range(180, 360, 30).map((d) => [230 + 38 * cos(d * DEG), 128 + 11 * sin(d * DEG)]), 'muted', 1).dot([230, 128], 'gold', 3); name(230, 'solid sphere', '⅖ *mR*²');
+    c.line([[290, 146], [350, 146]], 'blue', 5).dot([320, 146], 'gold', 4).text('*mL*²/12', [320, 146], 'text', 0, -15).line([[290, 96], [350, 96]], 'blue', 5).dot([290, 96], 'gold', 4).text('*mL*²/3', [320, 96], 'text', 0, -15).text('rod', [320, 66], 'muted');
+    return c.text('gold marks the axis, seen end on', [180, 14], 'gold').done('Moments of inertia about the marked axes. A hoop has m R squared, a disk a half of that, a solid sphere two fifths, a rod m L squared over 12 about its middle and over 3 about its end');
+  },
+  parallel() {
+    const c = draw(190, 1, [165, 98]);
+    const blob = range(0, 360, 60).map((d) => pol(66 + 9 * sin(2 * d * DEG) + 5 * cos(3 * d * DEG), d));
+    c.area(blob, 'blue', 0.22).line(blob, 'blue', 1.6);
+    const [A, P] = [[-52, -8], [34, 34]];
+    c.line([A, [0, 0]], 'gold', 2).text('*d*', [-26, -4], 'gold', 2, 13).arrow([0, 0], P, 'muted', '').arrow(A, P, 'green', '*r*', -6, -11).dot([0, 0], 'text').text('center of mass: *I*_{cm}', [0, 0], 'text', 104, 66).line([[3, -4], [58, -54]], 'muted', 1).dot(A, 'gold').text('new axis: *I*_{cm} + *md*²', [-52, -8], 'gold', -14, 76).line([[-54, -14], [-62, -68]], 'muted', 1).dot(P, 'green', 4).text('*dm*', P, 'green', 15, -4);
+    return c.done('A flat body with two parallel axes seen end on, one through its center of mass and one a distance d away. A piece of mass d m sits at distance r from the new axis');
+  },
+  leverarm() {
+    const c = draw(236, 1, [78, 112]);
+    const [r, phi] = [170, 53];
+    const P = [r, 0];
+    const foot = add(P, pol(r * cos(phi * DEG), phi), -1);
+    c.line([[0, 0], P], 'text', 5).text('*r*', [r * 0.55, 0], 'text', 0, 14).arrow(P, add(P, pol(118, phi)), 'gold', '*F*', 14, 4).arrow(P, add(P, [0, 118 * sin(phi * DEG)]), 'red', '*F* sin *φ*', -32, -14);
+    c.line([P, add(foot, pol(30, phi), -1)], 'muted', 1, '4 4').line([[0, 0], foot], 'green', 2.6).text('lever arm *r* sin *φ*', add([0, 0], foot, 0.5), 'green', -12, 12, 'end').line([P, add(P, [52, 0])], 'muted', 1, '4 4').arc(P, 32, 0, phi).text('*φ*', add(P, pol(44, phi / 2)));
+    const e = add(foot, pol(10, phi));
+    const q = pol(10, phi + 90);
+    c.line([e, add(e, q), add(foot, q)], 'muted', 1);
+    return c.dot([0, 0], 'yellow', 5).text('axis', [0, 0], 'yellow', -8, -13).text('line of the force', add(foot, pol(12, phi), -1), 'muted', 10, 14, 'start').done('A force F at angle phi to the radius r. The part of it across the radius is F sine phi. The lever arm, from the axis square to the line of the force, is r sine phi');
+  },
+  fourforces() {
+    const c = draw(225, 27, [176, 112]);
+    const one = (r, dir, off, F, hue, label, dx, dy) => {
+      const P = pol(r, dir);
+      const tip = add(P, pol(F / 21, dir + off));
+      c.line([[0, 0], P], 'muted', 1.6).arrow(P, tip, hue, '').text(label, tip, hue, dx, dy).text(`${r} m`, pol(r * 0.62, dir), 'muted', dir === 90 || dir > 180 ? 18 : 0, dir === 0 ? 12 : dir === 90 ? 0 : -9);
+    };
+    one(4, 0, 90, 40, 'green', '40 N: +160', 0, -11);
+    one(3, 90, -90, 20, 'red', '20 N: −60', 40, 0);
+    one(5, 180, 53, 30, 'green', '30 N at 53°: +119.8', 58, 13);
+    one(1, 270, 30, 20, 'green', '20 N at 30°: +10', 8, 12);
+    c.dot([0, 0], 'yellow', 5);
+    return c.done('Four forces on one body and their torques in newton metres. 160 counterclockwise at 4 metres, 60 clockwise at 3 metres, 119.8 at 5 metres and 10 at 1 metre add to 229.8');
+  },
+  pulley() {
+    const a = (2 * G) / 5;
+    const [T1, T2] = [G + a, 3 * (G - a)];
+    const c = draw(235, 1, [0, 235]);
+    const k = 2.6;
+    const [A, W, B] = [[62, 110], [180, 130], [298, 128]];
+    c.box(A, 30, 26, 0, '1 kg').box(B, 40, 30, 0, '3 kg').ring(W, 38, 'text', 2).dot(W, 'muted', 3).text('*α*', W, 'purple', 0, -12).line(range(130, 56, 16).map((d) => pol(26, d, W)), 'purple', 2.4).arrow(pol(26, 62, W), pol(27, 32, W), 'purple', '');
+    c.arrow(add(A, [0, 13]), add(A, [0, 13 + T1 * k]), 'gold', '').text(`*T*_1 ${T1.toFixed(1)} N`, add(A, [0, 13 + T1 * k]), 'gold', 0, -9).arrow(add(A, [0, -13]), add(A, [0, -13 - G * k]), 'blue', '').text('9.8 N', add(A, [0, -13 - G * k]), 'blue', 0, 12);
+    c.arrow(add(B, [0, 15]), add(B, [0, 15 + T2 * k]), 'gold', '').text(`*T*_2 ${T2.toFixed(1)} N`, add(B, [0, 15 + T2 * k]), 'gold', 0, -9).arrow(add(B, [0, -15]), add(B, [0, -15 - 3 * G * k]), 'blue', '').text('29.4 N', add(B, [0, -15 - 3 * G * k]), 'blue', 0, 12);
+    c.arrow(add(W, [-38, 0]), add(W, [-38, -T1 * k]), 'gold', '').text(`${T1.toFixed(1)} N`, add(W, [-38, -T1 * k]), 'gold', 0, 12).arrow(add(W, [38, 0]), add(W, [38, -T2 * k]), 'gold', '').text(`${T2.toFixed(1)} N`, add(W, [38, -T2 * k]), 'gold', 0, 12);
+    c.arrow([22, 98], [22, 98 + a * 9], 'purple', '').text('*a* 3.92', [22, 98 + a * 9], 'purple', 0, -9).arrow([338, 146], [338, 146 - a * 9], 'purple', '').text('*a* 3.92', [338, 146 - a * 9], 'purple', 0, 12);
+    return c.done('Free-body diagrams of the two hanging masses and the pulley. The rope pulls 13.7 newtons on one side and 17.7 on the other, and the difference turns the pulley');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);
