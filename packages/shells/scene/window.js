@@ -21,7 +21,7 @@ const LINES = 160;
 /**
  * An axis is { name, color, unit, times, n, at: [a, b] }: `at` is where its two ends sit in the
  * scene, `times` turns the value into the unit shown, `step` fixes the ticks, such as 90 for an angle,
- * and `bare` leaves its numbers off. Leave `z` out for a flat window.
+ * `bare` leaves its numbers off, and `secret` leaves them off while a question is open, for a scale that would answer it. Leave `z` out for a flat window.
  */
 export function createWindow(stage, axes) {
   const keys = ['x', 'y', 'z'].filter((k) => axes[k]);
@@ -63,6 +63,7 @@ export function createWindow(stage, axes) {
   let [zNear, zFar] = [Math.max(...at.z), Math.min(...at.z)];
   let drawn = '';
   let stale = false;
+  let asked = false;
 
   function rule() {
     // Round in the unit that is shown, not in the one underneath.
@@ -87,7 +88,7 @@ export function createWindow(stage, axes) {
     for (const k of keys) {
       ticks[k].forEach((o, i) => {
         const v = r[k].list[i];
-        o.userData.live = v !== undefined && !axes[k].bare;
+        o.userData.live = v !== undefined && !axes[k].bare && !(asked && axes[k].secret);
         o.userData.value = (v ?? 0) / times(k);
         if (v !== undefined) stage.say(o, signed(v));
       });
@@ -117,7 +118,11 @@ export function createWindow(stage, axes) {
   const looking = new THREE.Vector3();
   const right = new THREE.Vector3();
   /** Glide, rule the planes that face the viewer, and put each axis's numbers on its nearest edge. */
-  function face({ camera, controls, dt = 0.016 }) {
+  function face({ camera, controls, dt = 0.016, blind = false }) {
+    if (blind !== asked) {
+      asked = blind;
+      stale = true;
+    }
     const f = Math.min(1, dt * 7);
     for (const k of keys) for (const i of [0, 1]) {
       range[k][i] += (goal[k][i] - range[k][i]) * f;

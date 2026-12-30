@@ -82,6 +82,20 @@ const MAKERS = {
       roll: (turn) => wheels.forEach((w) => { w.rotation.z = -turn; }),
     };
   },
+  /** A light helicopter without its main rotor, which a lab draws and turns. Its skids sit on y = 0. */
+  heliSide(color) {
+    const tail = new THREE.Group();
+    tail.add(block(0.018, 0.17, 0.02, paint(0xb9b2a9)), block(0.17, 0.018, 0.02, paint(0xb9b2a9)));
+    tail.position.set(-0.6, 0.36, 0.03);
+    return {
+      parts: [
+        slab([[-0.12, 0.13], [-0.2, 0.24], [-0.17, 0.4], [-0.02, 0.45], [0.2, 0.44], [0.36, 0.33], [0.42, 0.21], [0.36, 0.13]], 0.24, paint(color), 0.025),
+        slab([[0.13, 0.245], [0.13, 0.4], [0.2, 0.4], [0.32, 0.32], [0.37, 0.245]], 0.28, GLASS()),
+        slab([[-0.16, 0.27], [-0.62, 0.33], [-0.62, 0.37], [-0.12, 0.39]], 0.06, paint(color)), slab([[-0.58, 0.32], [-0.69, 0.5], [-0.62, 0.5], [-0.51, 0.34]], 0.025, paint(color)),
+        block(0.05, 0.12, 0.05, iron(), 0.05, 0.5), block(0.6, 0.02, 0.02, iron(), 0.12, 0.02, 0.13), block(0.6, 0.02, 0.02, iron(), 0.12, 0.02, -0.13), block(0.02, 0.14, 0.02, iron(), -0.02, 0.08, 0.12), block(0.02, 0.14, 0.02, iron(), 0.26, 0.08, 0.12), tail,
+      ],
+    };
+  },
   carTop(color) {
     return {
       parts: [
