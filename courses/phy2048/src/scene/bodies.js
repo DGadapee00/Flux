@@ -144,6 +144,24 @@ export function createBody(stage, kind, color = M.blue) {
   };
 }
 
+/** A round body of radius 1 whose turning shows: 'disk', 'sphere' or 'hoop'. `place(x, y, turn, r)` rolls it. */
+export function createRoller(stage, { color = 0x5c7886, depth = 0.4 } = {}) {
+  const o = stage.add(new THREE.Group());
+  const lie = (m) => { m.rotation.x = Math.PI / 2; return m; };
+  const spokes = (r, w) => [0, 1, 2].map((i) => { const b = block(2 * r, w, w, paint(0xc9c3bd)); b.rotation.z = (i * Math.PI) / 3; return b; });
+  const kinds = {
+    disk: [lie(new THREE.Mesh(new THREE.CylinderGeometry(1, 1, depth, 64), paint(color))), ...[0, 1, 2, 3, 4].map((i) => { const h = lie(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, depth + 0.03, 20), paint(0x1b2024))); h.position.set(0.72 * Math.cos((i * 2 * Math.PI) / 5), 0.72 * Math.sin((i * 2 * Math.PI) / 5), 0); return h; })],
+    sphere: [new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), paint(color)), ...[0, 1].map((i) => { const h = new THREE.Mesh(new THREE.TorusGeometry(1, 0.025, 10, 64), paint(0xc9c3bd)); h.rotation.set(Math.PI / 2, (i * Math.PI) / 2, 0, 'YXZ'); return h; })],
+    hoop: [new THREE.Mesh(new THREE.TorusGeometry(0.93, 0.07, 16, 72), paint(color)), ...spokes(0.92, 0.025)],
+  };
+  const groups = Object.fromEntries(Object.entries(kinds).map(([k, parts]) => { const g = new THREE.Group(); g.add(...parts); o.add(g); return [k, g]; }));
+  return {
+    o,
+    shape(name) { for (const [k, g] of Object.entries(groups)) g.visible = k === name; },
+    place(x, y, turn = 0, r = 1, z = 0) { o.position.set(x, y, z); o.rotation.z = turn; o.scale.setScalar(r); },
+  };
+}
+
 /** A person about one unit tall. `pose` is 'stand' or 'push' (feet at y = 0) or 'spread' (falling belly down, centred). */
 export function createPerson(stage, { pose = 'stand', color = 0x4f86a8 } = {}) {
   const o = stage.add(new THREE.Group());
