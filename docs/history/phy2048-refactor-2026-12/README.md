@@ -59,3 +59,6 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/pendulum.js` | A dot on a line. The true swing now runs beside a faint small-angle one |
 | `labs/resonance.js` | A block and a slider. You now drag a dot along the response curve, or let the block ring down |
 | `labs/skyscraper-damper.js` | An outline of a tower. You now drag the end of the beam, and the tower leans |
+| `labs/traveling-wave.js` | A line and a dot. A hand now shakes a rope, and you slide the bead |
+| `labs/standing-wave.js` | Three modes. Now five, with the two waves each one is made of |
+| `labs/guitar-string.js` | An outline of a guitar. You now slide a finger along its neck |

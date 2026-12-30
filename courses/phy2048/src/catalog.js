@@ -111,7 +111,7 @@ export const UNITS = [
     title: 'Waves',
     chapters: ['16'],
     date: null,
-    labs: ['traveling-wave', 'standing-wave', 'guitar-string'],
+    labs: ['traveling-wave', 'superposition', 'standing-wave', 'guitar-string'],
     coming: [],
   },
   {
@@ -213,6 +213,7 @@ export const LAB_META = {
   resonance: { id: 'resonance', exam: 'u11', title: 'Resonance' },
   'skyscraper-damper': { id: 'skyscraper-damper', exam: 'u11', title: 'Skyscraper damper', app: true },
   'traveling-wave': { id: 'traveling-wave', exam: 'u12', title: 'Traveling wave' },
+  superposition: { id: 'superposition', exam: 'u12', title: 'Adding waves' },
   'standing-wave': { id: 'standing-wave', exam: 'u12', title: 'Standing wave' },
   'guitar-string': { id: 'guitar-string', exam: 'u12', title: 'Guitar string', app: true },
   intensity: { id: 'intensity', exam: 'u13', title: 'Intensity' },

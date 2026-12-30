@@ -102,6 +102,7 @@ export const LAB_UNITS = {
   resonance: ['m', 'k', 'b', 'omega', 'amp', 'F'],
   'skyscraper-damper': ['freq', 'T', 'm', 'I', 'g'],
   'traveling-wave': ['v', 'freq', 'T', 'amp', 'tension', 'muS', 'P'],
+  superposition: ['amp', 'lambda', 'v', 'T', 'freq'],
   'standing-wave': ['v', 'freq', 'len', 'tension', 'muS', 'P'],
   'guitar-string': ['v', 'freq', 'len', 'tension', 'muS'],
   intensity: ['intens', 'beta', 'P', 'r'],

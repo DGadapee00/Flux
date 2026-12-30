@@ -10,16 +10,18 @@
  * The closed form is v = √(F/μ) and f = v/(2L). The check is the finite-difference
  * period of the open string.
  */
-import * as THREE from 'three';
 import {
   lengthFromPitch, modeFrequency, standingPeriodFromCrossings, tensionForSpeed, waveSpeed,
 } from '@flux/subjects/mechanics/waves.js';
-import {
-  M, QUANTITY_COLORS, createGraph, fatLine, label, updateFatLine,
-} from '../scene/kit.js';
-import {
-  bindLogSlider, bindSlider, defineLab, fmt, logSliderRow, putLogSlider, putSlider, sliderRow,
-} from './define.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { ladder } from '@flux/shells/scene/parts.js';
+import { CSS, M, createStage, grip } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createFace } from '../scene/bodies.js';
+import { defineScene, loopClock } from '../scene/lab.js';
+import { fmt } from './define.js';
+
+const { PI, acos, cos, max, min, round, sin } = Math;
 
 const HIGH_MU = 3.09e-4;
 const LOW_MU = 5.78e-3;
@@ -27,14 +29,14 @@ const HIGH_T = 56.4;
 const HIGH_PITCH = 329.63;
 const LOW_PITCH = 82.41;
 const SCALE = lengthFromPitch(waveSpeed(HIGH_T, HIGH_MU), HIGH_PITCH);
-const N = 81;
 
-const high = { mu: HIGH_MU, tension: HIGH_T, length: SCALE, pitch: HIGH_PITCH };
-const SCENARIOS = [
-  { ...high, id: 'high', name: 'High E at 56.40 N' },
+const high = { mu: HIGH_MU, tension: HIGH_T, length: SCALE, pitch: HIGH_PITCH, cycles: 0 };
+const scenarios = [
+  { ...high, id: 'high', short: 'High E', name: 'High E at 56.40 N' },
   {
     ...high,
     id: 'same',
+    short: 'Low E, too tight',
     name: 'Low E at the high-E speed',
     mu: LOW_MU,
     tension: tensionForSpeed(LOW_MU, waveSpeed(HIGH_T, HIGH_MU)),
@@ -43,6 +45,7 @@ const SCENARIOS = [
   {
     ...high,
     id: 'tuned',
+    short: 'Low E, tuned',
     name: 'Low E at 82.41 Hz',
     mu: LOW_MU,
     tension: tensionForSpeed(LOW_MU, 2 * SCALE * LOW_PITCH),
@@ -60,46 +63,70 @@ function fields(state) {
   return { v, f, T, t, y, length: state.length };
 }
 
-/** Nut and bridge, in scene units. The vibrating length is the string between them. */
-const NUT = -4.35;
+const clock = loopClock({ key: 'cycles', end: () => 2, watch: 5 });
+
+/** The bridge, the middle of the neck, and the space between two strings. The fifth of a scale is one fret's worth. */
 const BRIDGE = 2.55;
-const UPPER = { x: 0.85, y: 0, r: 1.05 };
-const LOWER = { x: 2.55, y: 0, r: 1.28 };
+const NECK = 2.2;
+const GAP = 0.13;
+const NUT = -3.35;
+const N = 120;
+const UPPER = { x: 0.95, r: 1.0 };
+const LOWER = { x: 2.55, r: 1.3 };
 
-function arc(cx, cy, r, a0, a1, n) {
-  const out = [];
-  for (let i = 0; i <= n; i += 1) {
-    const a = a0 + ((a1 - a0) * i) / n;
-    out.push(cx + r * Math.cos(a), cy + r * Math.sin(a), 0);
-  }
-  return out;
-}
-
-/** Two overlapping circles. The outline keeps the outer arc of each, a guitar waist. */
-function bodyOutline() {
+/** Two overlapping circles. The outline keeps the outer arc of each, so it has a waist. */
+function outline() {
   const d = LOWER.x - UPPER.x;
-  const angleU = Math.acos((UPPER.r ** 2 + d ** 2 - LOWER.r ** 2) / (2 * UPPER.r * d));
-  const angleL = Math.acos((LOWER.r ** 2 + d ** 2 - UPPER.r ** 2) / (2 * LOWER.r * d));
-  const upper = arc(UPPER.x, UPPER.y, UPPER.r, angleU, 2 * Math.PI - angleU, 48);
-  const lower = arc(LOWER.x, LOWER.y, LOWER.r, Math.PI + angleL, 2 * Math.PI + (Math.PI - angleL), 56);
-  return upper.concat(lower, upper.slice(0, 3));
+  const u = acos((UPPER.r ** 2 + d ** 2 - LOWER.r ** 2) / (2 * UPPER.r * d));
+  const l = acos((LOWER.r ** 2 + d ** 2 - UPPER.r ** 2) / (2 * LOWER.r * d));
+  return [...arc(UPPER.x, NECK, UPPER.r, 2 * PI - u, u, 40), ...arc(LOWER.x, NECK, LOWER.r, PI - l, l - PI, 60)];
 }
 
-function ring(cx, cy, r, n) {
-  return arc(cx, cy, r, 0, 2 * Math.PI, n);
+function build(ctx) {
+  const stage = createStage(ctx);
+  const shape = outline();
+  const wood = createFace(stage, { color: 0xb07a45, opacity: 0.5, n: shape.length, answer: false });
+  const neck = createFace(stage, { color: 0x5b4030, opacity: 0.95, answer: false });
+  const head = createFace(stage, { color: 0x6b4a34, opacity: 0.95, answer: false });
+  const hole = createFace(stage, { color: 0x140d08, opacity: 0.95, n: 40, answer: false });
+  const line = (color, o = {}) => createLines(stage, { color, width: 3.4, opacity: 1, answer: true, most: N, ...o });
+  wood.draw(shape.map(([x, y]) => [x, y, -0.3]));
+  hole.draw(arc(1.45, NECK, 0.42, 0, 2 * PI, 39).map(([x, y]) => [x, y, -0.25]));
+  const finger = stage.bead(0.13, M.gold, false);
+  return {
+    stage, shape, wood, neck, head, hole, finger, hold: grip(finger, 0.45),
+    rim: createLines(stage, { width: 2, opacity: 0.6, most: 130 }), frets: createLines(stage, { width: 1.5, opacity: 0.55, most: 30 }), others: createLines(stage, { width: 1.3, opacity: 0.5, most: 10 }), saddle: createLines(stage, { width: 5, opacity: 0.8, most: 2 }),
+    string: createLines(stage, { color: M.yellow, width: 4, opacity: 1, most: N }), blur: line(M.yellow, { width: 1.5, opacity: 0.4 }), dims: createLines(stage, { width: 1.4, opacity: 0.55, most: 8 }),
+    win: createWindow(stage, { x: { name: 'length that shakes', unit: 'cm', times: 100, at: [-2.9, 3.4], n: 7 }, y: { name: 'pitch', unit: 'Hz', at: [-3.35, -0.75], n: 4, secret: true } }),
+    curve: line(M.yellow), drop: createLines(stage, { width: 1.3, opacity: 0.45, most: 6, answer: true }), dot: stage.bead(0.11, M.yellow),
+    tags: {
+      which: stage.tag('', { cls: 'part', rank: 6 }), L: stage.tag('', { cls: 'part', rank: 8, answer: true }), f: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }), fret: stage.tag('', { cls: 'part', color: CSS.gold, rank: 7, answer: true }), hint: stage.tag('Slide the finger along the neck', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
 }
 
-export default defineLab({
-  id: 'guitar-string',
-  exam: 'u12',
-  title: 'Guitar string',
-  app: true,
-  hint: 'The high E and the low E are the same length. A heavier string needs more tension to keep the same wave speed, and the pitch follows the square root of that tension.',
-  orbit: false,
-  keys: { ' ': 'sweep', r: 'reset', R: 'reset' },
-  fit: { w: 12.2, h: 9.6 },
-  camera: { pos: new THREE.Vector3(0.15, 0.15, 18), target: new THREE.Vector3(0.15, 0.15, 0) },
-  scenarios: SCENARIOS,
+export default defineScene({
+  id: 'guitar-string', exam: 'u12', title: 'Guitar string', app: true, scenarios,
+  hint: 'The pitch is v/(2L), and v is √(F/μ). Shorter, tighter and lighter all raise it.',
+  note: 'The string is slowed down, and its swing is drawn larger than it is.',
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'x', key: 'length' }],
+      down: (s, h) => { h.offered = false; h.held = true; },
+      move(s, h, x) { s.length = min(SCALE, max(0.2, round(((BRIDGE - x) / h.fit) * 500) / 500)); },
+      up(s, h) { h.held = false; },
+    },
+  },
+  get: (s, key) => (key === 'length' ? s.length * 100 : key === 'mu' || key === 'tension' ? Math.log10(s[key]) : s[key]),
+  sliders: [
+    ['length', 'Length that shakes (cm)', [20, 130, 0.1]],
+    ['tension', 'Tension (N)', [0.7, 3.3, 0.005], CSS.gold, [10, 1]],
+    ['mu', 'Mass per length (g/m)', [-4, -1.7, 0.005], '', [10, 1e-3]],
+  ],
+  set(s, key, x) { s[key] = key === 'length' ? x / 100 : 10 ** x; },
+  ...clock,
   predictions: [
     {
       id: 'guitar-tension',
@@ -124,78 +151,11 @@ export default defineLab({
       why: 'f = v/(2L). Twice the length halves the frequency. A finger does the opposite: it shortens the vibrating length and the pitch rises.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('high', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id, anim: { playing: true }, cycles: 0 });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block"><button type="button" class="btn" id="gu-play">Play</button>${logSliderRow('gu-F', 'Tension (N)', 56.4, 5, 2000)}${logSliderRow('gu-mu', 'Mass per length (kg/m)', HIGH_MU, 1e-4, 0.02)}${sliderRow('gu-L', 'Vibrating length (m)', SCALE, 0.25, 1.2, 0.01)}${sliderRow('gu-c', 'Cycles', 0, 0, 2, 0.01)}</div>`;
-  },
-  bind(api) {
-    document.getElementById('gu-play').addEventListener('click', () => api.toggleSweep());
-    bindLogSlider(api, 'gu-F', (s, v) => { s.tension = v; });
-    bindLogSlider(api, 'gu-mu', (s, v) => { s.mu = v; });
-    bindSlider(api, 'gu-L', (s, v) => { s.length = v; });
-    bindSlider(api, 'gu-c', (s, v) => { s.cycles = v; });
-  },
-  syncControls(state) {
-    const play = document.getElementById('gu-play');
-    if (play) play.textContent = state.anim?.playing ? 'Pause' : 'Play';
-    putLogSlider('gu-F', state.tension);
-    putLogSlider('gu-mu', state.mu);
-    putSlider('gu-L', state.length, 3);
-    putSlider('gu-c', state.cycles, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const body = fatLine(bodyOutline(), { color: M.grey, width: 3 });
-    const hole = fatLine(ring(UPPER.x + 0.12, 0, 0.34, 28), { color: M.greyDark, width: 2 });
-    const rosette = fatLine(ring(UPPER.x + 0.12, 0, 0.42, 28), { color: M.greyDark, width: 1.2 });
-    const neck = fatLine([-4.55, 0.2, 0, 0.15, 0.2, 0, 0.15, -0.2, 0, -4.55, -0.2, 0, -4.55, 0.2, 0], { color: M.grey, width: 2.5 });
-    const head = fatLine([-5.2, 0.42, 0, -4.55, 0.26, 0, -4.55, -0.26, 0, -5.2, -0.42, 0, -5.2, 0.42, 0], { color: M.greyDark, width: 2.5 });
-    const pegs = [-0.24, 0, 0.24].map((y) => fatLine([-5.28, y, 0.02, -4.95, y, 0.02], { color: M.grey, width: 2.2 }));
-    const frets = Array.from({ length: 8 }, (_, i) => {
-      const x = -4.15 + i * 0.5;
-      return fatLine([x, -0.16, 0.02, x, 0.16, 0.02], { color: M.greyDark, width: 1.3 });
-    });
-    const bridge = fatLine([BRIDGE, -0.28, 0.03, BRIDGE, 0.28, 0.03], { color: M.greyDark, width: 3 });
-    const idle = [-0.18, -0.09, 0.09, 0.18].map((y) => fatLine(
-      [NUT, y, 0.02, BRIDGE, y, 0.02],
-      { color: M.greyDark, width: 1.1 },
-    ));
-    const string = fatLine(new Array(N * 3).fill(0), { color: M.gold, width: 2.6 });
-    const which = label('high E', -2.5, 0.62, 0, 'graph-axis');
-    const graph = createGraph(group, {
-      x: -4.7, y: -4.15, w: 8.2, h: 1.9, color: QUANTITY_COLORS.x, samples: 121,
-      name: 'midpoint (m)', xName: 'time (s)',
-    });
-    group.add(body, hole, rosette, neck, head, bridge, string, which, ...pegs, ...frets, ...idle);
-    group.visible = false;
-    return { group, string, which, graph };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.tension = Math.max(state.tension, 0.1);
     state.mu = Math.max(state.mu, 1e-6);
     state.length = Math.max(state.length, 0.05);
     Object.assign(computed, fields(state));
-  },
-  tick(dt, state) {
-    if (!state.anim?.playing) return false;
-    state.cycles = (state.cycles + dt) % 2;
-    return true;
   },
   second(state) {
     const v = waveSpeed(state.tension, state.mu);
@@ -207,34 +167,56 @@ export default defineLab({
     const row = fields(state);
     return { v: row.v, f: row.f, y: row.y };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.string) return;
-    ctx.grid.visible = false;
-    const x0 = NUT;
-    const x1 = BRIDGE;
-    const heavy = state.mu > 0.001;
-    h.string.material.color.set(heavy ? M.blue : M.gold);
-    h.which.element.textContent = heavy ? 'low E' : 'high E';
-    const amp = 0.55;
-    const pts = new Array(N * 3);
-    for (let i = 0; i < N; i += 1) {
-      const s = i / (N - 1);
-      const y = amp * Math.sin(Math.PI * s) * Math.cos(2 * Math.PI * state.cycles);
-      pts[i * 3] = x0 + s * (x1 - x0);
-      pts[i * 3 + 1] = y;
-      pts[i * 3 + 2] = 0.04;
-    }
-    updateFatLine(h.string, pts);
-    const t1 = computed.T;
-    h.graph.set({
-      t0: 0,
-      t1,
-      lo: -0.0025,
-      hi: 0.0025,
-      f: (time) => 0.002 * Math.cos(2 * Math.PI * computed.f * time),
-    });
-    h.graph.mark(computed.t % t1, computed.y);
+    const { stage, tags, win } = h;
+    const long = max(SCALE, s.length);
+    if (!h.held) h.fit = (BRIDGE - NUT) / long;
+    const K = h.fit;
+    const nut = BRIDGE - K * long;
+    const half = 3.4 * GAP;
+    h.neck.draw([[nut, NECK - half, -0.2], [UPPER.x, NECK - half, -0.2], [UPPER.x, NECK + half, -0.2], [nut, NECK + half, -0.2]]);
+    h.head.draw([[nut, NECK - half, -0.2], [nut, NECK + half, -0.2], [nut - 0.5, NECK + half + 0.15, -0.2], [nut - 0.5, NECK - half - 0.15, -0.2]]);
+    h.rim.draw(h.shape.map(([x, y]) => [x, y, -0.28]));
+    h.frets.draw(...Array.from({ length: 20 }, (_, i) => BRIDGE - K * long * 2 ** (-i / 12)).map((x) => [[x, NECK - half, -0.1], [x, NECK + half, -0.1]]));
+    h.saddle.draw([[BRIDGE, NECK - half - 0.08, 0], [BRIDGE, NECK + half + 0.08, 0]]);
+    // The high string is at the bottom of the drawing, as it is on a guitar held to play.
+    const heavy = s.mu > 0.001;
+    const mine = heavy ? 2.5 : -2.5;
+    h.others.draw(...[-2.5, -1.5, -0.5, 0.5, 1.5, 2.5].filter((q) => q !== mine).map((q) => [[nut, NECK + q * GAP, 0], [BRIDGE, NECK + q * GAP, 0]]));
+    const y = NECK + mine * GAP;
+    const end = BRIDGE - K * s.length;
+    const shake = (e) => Array.from({ length: N + 1 }, (_, i) => [end + ((BRIDGE - end) * i) / N, y + 0.26 * sin((PI * i) / N) * e, 0.1]);
+    h.string.draw([[nut, y, 0.1], ...shake(ctx.blind ? 0 : cos(2 * PI * s.cycles))]);
+    h.blur.draw(shake(1), shake(-1));
+    h.finger.position.set(end, y, 0.3);
+    h.finger.visible = h.hold.visible = !ctx.blind;
+    stage.say(tags.which, heavy ? 'low E' : 'high E');
+    tags.which.position.set(nut - 0.25, y + (heavy ? 0.5 : -0.5), 0);
+    const yd = 0.62;
+    h.dims.draw([[end, yd], [BRIDGE, yd]], [[end, yd - 0.08], [end, yd + 0.08]], [[BRIDGE, yd - 0.08], [BRIDGE, yd + 0.08]]);
+    stage.say(tags.L, `${fmt(100 * s.length, 3)} cm shakes`);
+    tags.L.position.set((end + BRIDGE) / 2, yd - 0.22, 0);
+    const n = 12 * Math.log2(SCALE / s.length);
+    stage.show(tags.fret, n > 0.5);
+    stage.say(tags.fret, `near fret ${round(n)}`);
+    tags.fret.position.set(end, NECK + half + 0.3, 0);
+
+    const far = ladder(1.02 * long);
+    if (!h.held) win.fit({ x: [0, far], y: [0, ladder(1.02 * modeFrequency(1, c.v, 0.42 * SCALE))] });
+    win.face(ctx);
+    const top = win.range.y[1];
+    const from = max(0.02, c.v / (2 * top));
+    h.curve.draw(Array.from({ length: 101 }, (_, i) => { const L = from * (far / from) ** (i / 100); return [win.X(L), win.Y(modeFrequency(1, c.v, L)), 0.05]; }));
+    const at = [win.X(s.length), win.Y(min(top, c.f))];
+    h.dot.position.set(...at, 0.1);
+    h.drop.draw([[at[0], win.at.y[0]], at, [win.at.x[0], at[1]]]);
+    stage.say(tags.f, `f = ${fmt(c.f, 4)} Hz`);
+    tags.f.position.set(min(2.9, at[0] + 0.9), at[1] + 0.25, 0);
+    tags.hint.position.set(-1.0, 3.95, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -245,7 +227,7 @@ export default defineLab({
   readoutCells(state, computed) {
     return [
       ['Wave speed', `${fmt(computed.v)} m/s`],
-      ['Open frequency', `${fmt(computed.f)} Hz`],
+      ['Frequency', `${fmt(computed.f)} Hz`],
       ['Tension', `${fmt(state.tension)} N`],
       ['Mass per length', `${fmt(state.mu)} kg/m`],
       ['Vibrating length', `${fmt(state.length)} m`],
@@ -257,8 +239,8 @@ export default defineLab({
     return {
       title: heavy ? 'The heavier string' : 'The high E',
       body: [
-        String.raw`This string's wave speed is $${fmt(computed.v)}$ m/s, so an open length of $${fmt(state.length)}$ m sounds at $${fmt(computed.f)}$ Hz. The high E in the section is $3.09\times 10^{-4}\ \mathrm{kg/m}$ at $56.40\ \mathrm{N}$, and $427.23\ \mathrm{m/s}$. The same speed on the low E, about twenty times heavier, takes about $1055\ \mathrm{N}$.`,
-        '<b>What the model leaves out.</b> A real guitar does not put 1055 N on the low E. It tunes that string to 82.41 Hz, so the wave is slower and the tension stays ordinary. The picture vibrates once a second, not at the real pitch, and the swing is enlarged. The plot is a 2.00 mm pluck, an illustrative amplitude. Frets, the body, and stiffness of a real string are not in v = √(F/μ).',
+        String.raw`This string's wave speed is $${fmt(computed.v)}$ m/s, so a length of $${fmt(state.length)}$ m sounds at $${fmt(computed.f)}$ Hz. The high E in the section is $3.09\times 10^{-4}\ \mathrm{kg/m}$ at $56.40\ \mathrm{N}$, and $427.23\ \mathrm{m/s}$. The same speed on the low E, about twenty times heavier, takes about $1055\ \mathrm{N}$.`,
+        '<b>What the model leaves out.</b> A real guitar does not put 1055 N on the low E. It tunes that string to 82.41 Hz, so the wave is slower and the tension stays ordinary. The picture slows the string down and enlarges its swing. The midpoint reading is for a 2.00 mm pluck, an illustrative amplitude. The body and stiffness of a real string are not in v = √(F/μ).',
       ],
     };
   },

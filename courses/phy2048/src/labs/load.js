@@ -49,6 +49,7 @@ const loaders = {
   resonance: () => import('./resonance.js'),
   'skyscraper-damper': () => import('./skyscraper-damper.js'),
   'traveling-wave': () => import('./traveling-wave.js'),
+  superposition: () => import('./superposition.js'),
   'standing-wave': () => import('./standing-wave.js'),
   'guitar-string': () => import('./guitar-string.js'),
   intensity: () => import('./intensity.js'),

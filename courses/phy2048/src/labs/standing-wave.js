@@ -5,24 +5,25 @@
  * The closed form is the mode sum. The check is a finite-difference period, read
  * from an antinode's zero crossings.
  */
-import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
 import {
   modeFrequency, standingPeriodFromCrossings, wavePower, waveSpeed,
 } from '@flux/subjects/mechanics/waves.js';
-import {
-  M, QUANTITY_COLORS, createGraph, dot, fatLine, label, updateFatLine,
-} from '../scene/kit.js';
-import {
-  bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow,
-} from './define.js';
+import { arc, createLines } from '@flux/shells/scene/bodies.js';
+import { ladder, take } from '@flux/shells/scene/parts.js';
+import { CSS, M, THREE, createStage, grip, iron, steel } from '@flux/shells/scene/stage.js';
+import { createWindow } from '@flux/shells/scene/window.js';
+import { createBars } from '../scene/charts.js';
+import { defineScene, loopClock, shortUnit } from '../scene/lab.js';
+import { fmt } from './define.js';
 
-const N = 121;
-const base = { L: 2, mu: 0.006, m: 2, n: 1, A: 0.02, cycles: 0 };
-const SCENARIOS = [
-  { ...base, id: 'book', name: '2.00 m, a 2.00 kg hanger, the fundamental' },
-  { ...base, id: 'second', name: 'The second mode', n: 2 },
-  { ...base, id: 'third', name: 'The third mode', n: 3 },
+const { PI, cbrt, cos, max, min, round, sin } = Math;
+
+const base = { L: 2, mu: 0.006, m: 2, n: 1, A: 0.02, cycles: 0, show: 'sum' };
+const scenarios = [
+  { ...base, id: 'book', short: 'First mode', name: '2.00 m, a 2.00 kg hanger, the fundamental' },
+  { ...base, id: 'second', short: 'Second', name: 'The second mode', n: 2 },
+  { ...base, id: 'third', short: 'Third', name: 'The third mode', n: 3 },
 ];
 
 function fields(state) {
@@ -43,16 +44,63 @@ function fields(state) {
   };
 }
 
-export default defineLab({
-  id: 'standing-wave',
-  exam: 'u12',
-  title: 'Standing wave',
+const clock = loopClock({ key: 'cycles', end: () => 2, watch: 6 });
+const N = 200;
+const POST = -3.6;
+const LINE = 2.15;
+const RISE = 0.85;
+const WHEEL = 0.2;
+const FIVE = [1, 2, 3, 4, 5];
+
+function build(ctx) {
+  const stage = createStage(ctx);
+  const add = (g, m) => stage.add(new THREE.Mesh(g, m));
+  const post = add(new THREE.BoxGeometry(0.16, 1.7, 0.4), iron());
+  post.position.set(POST - 0.08, LINE, 0);
+  const wheel = add(new THREE.CylinderGeometry(WHEEL, WHEEL, 0.16, 40).rotateX(PI / 2), steel());
+  const mass = add(new THREE.BoxGeometry(1, 1, 1), steel());
+  const line = (color, o = {}) => createLines(stage, { color, width: 3.4, opacity: 1, answer: true, most: N, ...o });
+  return {
+    stage, post, wheel, mass, hold: grip(wheel, 0.45),
+    string: line(M.yellow, { width: 4.5, answer: false }), cord: createLines(stage, { color: 0xd9c08a, width: 2.6, opacity: 0.9, most: 14 }), edge: line(M.white, { width: 1.5, opacity: 0.35 }), ways: [line(M.blue, { width: 2.2, opacity: 0.85 }), line(M.gold, { width: 2.2, opacity: 0.85 })], rest: createLines(stage, { width: 1.2, opacity: 0.4, most: 40 }), dims: createLines(stage, { width: 1.4, opacity: 0.5, most: 8 }),
+    nodes: Array.from({ length: 6 }, () => stage.bead(0.08, M.white)),
+    win: createWindow(stage, { x: { name: 'time', unit: 's', at: [-2.9, 0.35], n: 4, secret: true }, y: { name: 'height of a loop', unit: 'cm', times: 100, at: [-3.35, -1.35], n: 4 } }),
+    past: line(M.yellow), ahead: line(M.yellow, { width: 1.8, opacity: 0.4 }), dot: stage.bead(0.1, M.yellow), high: stage.bead(0.1, M.yellow),
+    bars: createBars(stage, [...FIVE.map(() => ['', M.white, 'var(--dim)']), ['', M.yellow, CSS.yellow]], { w: 0.38 }), names: FIVE.map((n) => stage.tag(String(n), { cls: 'tick', rank: 5, answer: true })),
+    tags: {
+      L: stage.tag('', { cls: 'part', rank: 8, given: true }), m: stage.tag('', { cls: 'part', rank: 7, given: true }), node: stage.tag('node', { cls: 'part', rank: 5, answer: true }), one: stage.tag('to the right', { cls: 'part', color: CSS.blue, rank: 6, answer: true }), two: stage.tag('to the left', { cls: 'part', color: CSS.gold, rank: 6, answer: true }),
+      f: stage.tag('frequency of each mode (Hz)', { cls: 'part', rank: 5, answer: true }), hint: stage.tag('Drag the pulley', { cls: 'hint', rank: 10 }),
+    },
+    offered: true,
+  };
+}
+
+export default defineScene({
+  id: 'standing-wave', exam: 'u12', title: 'Standing wave', scenarios,
   hint: 'A string fixed at both ends holds only the shapes with a node at each end. The frequencies are whole multiples of the lowest one.',
-  orbit: false,
-  keys: { ' ': 'sweep', r: 'reset', R: 'reset' },
-  fit: { w: 11.6, h: 9.2 },
-  camera: { pos: new THREE.Vector3(0.1, 0.1, 18), target: new THREE.Vector3(0.1, 0.1, 0) },
-  scenarios: SCENARIOS,
+  note: 'The string is slowed down and drawn taller than it is.',
+  scene: {
+    views: { front: { label: 'Front', flat: true, dir: [0, 0, 1], at: [0, 0.05, 0], w: 4, h: 4.05 } },
+    hand: {
+      parts: (h) => [{ grip: h.hold, axis: 'x', key: 'L' }],
+      down: (s, h) => { h.offered = false; h.held = true; },
+      move(s, h, x) { s.L = min(4, max(0.5, round(((x - POST) / h.fit) * 20) / 20)); },
+      up(s, h) { h.held = false; },
+    },
+  },
+  choices: [
+    ['n', 'Mode', FIVE.map((n) => [n, ['First', 'Second', 'Third', 'Fourth', 'Fifth'][n - 1]])],
+    ['show', 'Draw', [['sum', 'The string'], ['ways', 'The two waves it is made of']]],
+  ],
+  get: (s, key) => (key === 'mu' ? s.mu * 1000 : key === 'A' ? s.A * 100 : s[key]),
+  sliders: [
+    ['L', 'Length (m)', [0.5, 4, 0.05]],
+    ['m', 'Hanging mass (kg)', [0.4, 8, 0.1]],
+    ['mu', 'Mass per length (g/m)', [1, 20, 0.5]],
+    ['A', 'Amplitude (cm)', [0.5, 8, 0.1], CSS.yellow],
+  ],
+  set(s, key, x) { s[key] = key === 'mu' ? x / 1000 : key === 'A' ? x / 100 : key === 'n' ? Number(x) : x; },
+  ...clock,
   predictions: [
     {
       id: 'stand-power',
@@ -77,73 +125,13 @@ export default defineLab({
       why: 'f₁ = v/(2L). Half the length doubles the fundamental. The speed did not change.',
     },
   ],
-  defaultState() {
-    const state = {};
-    this.applyScenario('book', state);
-    return state;
-  },
-  applyScenario(id, state) {
-    const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-    Object.assign(state, sc, { scenarioId: sc.id, anim: { playing: true } });
-    delete state.id;
-    delete state.name;
-  },
-  controls() {
-    return `<div class="lab-block"><button type="button" class="btn" id="sw-play">Play</button>${sliderRow('sw-L', 'Length (m)', 2, 0.5, 4, 0.1)}${sliderRow('sw-m', 'Hanging mass (kg)', 2, 0.4, 8, 0.1)}${sliderRow('sw-mu', 'Mass per length (g/m)', 6, 1, 20, 0.5)}${selectRow('sw-n', 'Mode', [['1', 'Fundamental'], ['2', 'Second'], ['3', 'Third']], '1')}${sliderRow('sw-A', 'Amplitude (cm)', 2, 0.5, 8, 0.1)}${sliderRow('sw-c', 'Cycles', 0, 0, 2, 0.01)}</div>`;
-  },
-  bind(api) {
-    document.getElementById('sw-play').addEventListener('click', () => api.toggleSweep());
-    bindSlider(api, 'sw-L', (s, v) => { s.L = v; });
-    bindSlider(api, 'sw-m', (s, v) => { s.m = v; });
-    bindSlider(api, 'sw-mu', (s, v) => { s.mu = v / 1000; });
-    bindSelect(api, 'sw-n', (s, v) => { s.n = Number(v); });
-    bindSlider(api, 'sw-A', (s, v) => { s.A = v / 100; });
-    bindSlider(api, 'sw-c', (s, v) => { s.cycles = v; });
-  },
-  syncControls(state) {
-    const play = document.getElementById('sw-play');
-    if (play) play.textContent = state.anim?.playing ? 'Pause' : 'Play';
-    putSlider('sw-L', state.L, 2);
-    putSlider('sw-m', state.m, 2);
-    putSlider('sw-mu', state.mu * 1000, 2);
-    putSelect('sw-n', String(state.n));
-    putSlider('sw-A', state.A * 100, 2);
-    putSlider('sw-c', state.cycles, 2);
-  },
-  init(ctx) {
-    const group = new THREE.Group();
-    ctx.scene.add(group);
-    const posts = fatLine([-4.4, -0.4, 0, -4.4, 1.7, 0, 3.6, 1.7, 0, 3.6, -0.4, 0], { color: M.grey, width: 2.5 });
-    const cord = fatLine([3.6, 1.7, 0, 3.6, 0.15, 0], { color: M.greyDark, width: 1.6 });
-    const mass = fatLine([3.35, -0.15, 0, 3.85, -0.15, 0, 3.85, -0.7, 0, 3.35, -0.7, 0, 3.35, -0.15, 0], { color: M.blue, width: 3 });
-    const rope = fatLine(new Array(N * 3).fill(0), { color: M.gold, width: 3.5 });
-    const nodes = [0, 1].map(() => dot(M.yellow, 0.08));
-    const massName = label('hanger', 4.15, -0.42, 0, 'graph-axis');
-    const graph = createGraph(group, {
-      x: -4.5, y: -3.7, w: 7.6, h: 2.05, color: QUANTITY_COLORS.x, samples: 121,
-      name: 'antinode (m)', xName: 'time (s)',
-    });
-    group.add(posts, cord, mass, rope, massName, ...nodes);
-    group.visible = false;
-    return { group, rope, nodes, graph };
-  },
-  enter(ctx, handle) { handle.group.visible = true; },
-  exit(ctx, handle) {
-    handle.group.visible = false;
-    if (ctx.grid) ctx.grid.visible = true;
-  },
   recompute(state, computed) {
     state.L = Math.max(state.L, 0.2);
     state.mu = Math.max(state.mu, 1e-4);
     state.m = Math.max(state.m, 0.05);
-    state.n = Math.min(3, Math.max(1, Math.round(state.n)));
+    state.n = Math.min(5, Math.max(1, Math.round(state.n)));
     state.A = Math.max(state.A, 1e-4);
     Object.assign(computed, fields(state));
-  },
-  tick(dt, state) {
-    if (!state.anim?.playing) return false;
-    state.cycles = (state.cycles + dt) % 2;
-    return true;
   },
   second(state) {
     const tension = state.m * G;
@@ -156,38 +144,60 @@ export default defineLab({
     const row = fields(state);
     return { v: row.v, f: row.f, f1: row.f1, lambda: row.lambda, P: row.P, y: row.y };
   },
-  syncViews(state, computed, ctx) {
+  init: build,
+  syncViews(s, c, ctx) {
     const h = ctx.handle;
-    if (!h?.rope) return;
-    ctx.grid.visible = false;
-    const gain = 1.05 / Math.max(state.A, 1e-3);
-    const x0 = -4.4;
-    const x1 = 3.6;
-    const pts = new Array(N * 3);
-    for (let i = 0; i < N; i += 1) {
-      const x = (i / (N - 1)) * state.L;
-      const y = state.A * Math.sin(computed.k * x) * Math.cos(computed.omega * computed.t);
-      pts[i * 3] = x0 + (i / (N - 1)) * (x1 - x0);
-      pts[i * 3 + 1] = 1.7 + y * gain;
-      pts[i * 3 + 2] = 0.02;
-    }
-    updateFatLine(h.rope, pts);
-    for (let i = 0; i < 2; i += 1) {
-      const show = i < state.n - 1;
-      h.nodes[i].visible = show;
-      if (!show) continue;
-      const frac = (i + 1) / state.n;
-      h.nodes[i].position.set(x0 + frac * (x1 - x0), 1.7, 0.06);
-    }
-    const t1 = computed.T;
-    h.graph.set({
-      t0: 0,
-      t1,
-      lo: -state.A * 1.25,
-      hi: state.A * 1.25,
-      f: (time) => state.A * Math.sin(computed.k * (state.L / (2 * state.n))) * Math.cos(computed.omega * time),
-    });
-    h.graph.mark(computed.t % t1, computed.y);
+    const { stage, tags, win } = h;
+    if (!h.held) h.fit = 6.3 / ladder(1.02 * s.L);
+    const end = POST + h.fit * s.L;
+    const gain = RISE / ladder(1.02 * s.A);
+    const X = (x) => POST + h.fit * x;
+    const path = (f) => Array.from({ length: N + 1 }, (_, i) => { const x = (s.L * i) / N; return [X(x), LINE + gain * f(x), 0.05]; });
+    const beat = cos(c.omega * c.t);
+    const still = ctx.blind;
+    h.string.draw(path((x) => (still ? 0 : s.A * sin(c.k * x) * beat)));
+    h.edge.draw(path((x) => s.A * sin(c.k * x)), path((x) => -s.A * sin(c.k * x)));
+    const two = s.show === 'ways';
+    h.ways[0].draw(two ? path((x) => 0.5 * s.A * sin(c.k * x - c.omega * c.t)) : []);
+    h.ways[1].draw(two ? path((x) => 0.5 * s.A * sin(c.k * x + c.omega * c.t)) : []);
+    stage.show(tags.one, two); stage.show(tags.two, two);
+    tags.one.position.set(-2.6, LINE + RISE + 0.25, 0); tags.two.position.set(-1.2, LINE + RISE + 0.25, 0);
+    h.nodes.forEach((o, i) => { o.visible = i <= s.n; o.position.set(X((s.L * i) / s.n), LINE, 0.12); });
+    h.high.position.set(X(s.L / (2 * s.n)), LINE + gain * c.y, 0.14);
+    tags.node.position.set(X(s.n > 1 ? s.L / s.n : 0) + (s.n > 1 ? 0 : 0.35), LINE - 0.25, 0);
+    h.wheel.position.set(end, LINE - WHEEL, 0);
+    const size = 0.5 * min(1.35, max(0.6, cbrt(s.m / 2)));
+    h.cord.draw([...arc(end, LINE - WHEEL, WHEEL, PI / 2, 0, 10).map((p) => [...p, 0.1]), [end + WHEEL, LINE - 0.95, 0.1]]);
+    h.mass.position.set(end + WHEEL, LINE - 0.95 - size / 2, 0);
+    h.mass.scale.setScalar(size);
+    stage.say(tags.m, `${fmt(s.m, 3)} kg`);
+    tags.m.position.set(end + WHEEL, LINE - 0.95 - size - 0.2, 0);
+    const yd = 0.95;
+    h.dims.draw([[POST, yd], [end, yd]], [[POST, yd - 0.08], [POST, yd + 0.08]], [[end, yd - 0.08], [end, yd + 0.08]]);
+    h.rest.draw([[POST, LINE], [end, LINE]]);
+    stage.say(tags.L, `${fmt(s.L, 3)} m`);
+    tags.L.position.set((POST + end) / 2, yd - 0.22, 0);
+
+    const reach = 1.25 * ladder(1.02 * s.A);
+    const last = 2 * c.T;
+    const { unit, times } = shortUnit(last, 's');
+    const cm = s.A >= 0.01;
+    win.label({ x: { unit, times }, y: { unit: cm ? 'cm' : 'mm', times: cm ? 100 : 1000 } });
+    win.fit({ x: [0, last], y: [-reach, reach] });
+    win.face(ctx);
+    const wave = (a, b) => Array.from({ length: 121 }, (_, i) => { const t = a + ((b - a) * i) / 120; return [win.X(t), win.Y(s.A * cos(c.omega * t)), 0.05]; });
+    h.ahead.draw(wave(0, last)); h.past.draw(c.t > 0 ? wave(0, min(last, c.t)) : []);
+    h.dot.position.set(win.X(min(last, c.t)), win.Y(c.y), 0.1);
+
+    const top = 5 * c.f1;
+    const at = (n) => 1.25 + (n - 1) * 0.58;
+    const cell = (n) => ({ x: at(n), from: 0, to: n * c.f1, text: fmt(n * c.f1, 3) });
+    h.bars.draw([...FIVE.map((n) => ({ ...cell(n), text: n === s.n ? '' : cell(n).text, off: n === s.n })), cell(s.n)], { y: -3.35, k: 1.7 / top, x: [0.95, 3.9] });
+    h.names.forEach((o, i) => o.position.set(at(i + 1), -3.62, 0));
+    tags.f.position.set(2.45, -1.2, 0);
+    tags.hint.position.set(0.3, 4.0, 0);
+    stage.show(tags.hint, h.offered && !ctx.blind);
+    return [];
   },
   law() {
     return [
@@ -208,7 +218,7 @@ export default defineLab({
   coach(state, computed) {
     return {
       title: state.n === 1 ? 'Half a wavelength fits' : `${state.n} half-wavelengths fit`,
-      body: String.raw`The hanger weighs $${fmt(computed.tension)}$ N, so the wave speed is $${fmt(computed.v)}$ m/s. Mode $${state.n}$ has wavelength $${fmt(computed.lambda)}$ m and frequency $${fmt(computed.f)}$ Hz. A node sits at each end, and at any interior mark. The picture is one cycle per second, slower than the real string, and the height is stretched. The plot is the true antinode. Doubling that height would multiply the power by four.`,
+      body: String.raw`The hanger weighs $${fmt(computed.tension)}$ N, so the wave speed is $${fmt(computed.v)}$ m/s. Mode $${state.n}$ has wavelength $${fmt(computed.lambda)}$ m and frequency $${fmt(computed.f)}$ Hz. A node sits at each end, and at any interior mark. The graph shows its true height and its true time. Doubling that height would multiply the power by four.`,
     };
   },
 });

@@ -415,3 +415,34 @@ export function pipePeriodFromCrossings({ speed, length, end = 'closed', harmoni
   if (downs.length < 2) return NaN;
   return downs[1] - downs[0];
 }
+
+/** Two equal waves that travel the same way, out of step by φ: the sum has amplitude 2A|cos(φ/2)|. */
+export function twoWaveAmplitude(A, phi) {
+  return 2 * A * Math.abs(Math.cos(phi / 2));
+}
+
+/** The amplitude of a pure sine, from the mean of its squares over one period. */
+export function amplitudeFromSamples(wave, period, samples = 720) {
+  let sum = 0;
+  for (let i = 0; i < samples; i += 1) sum += wave((period * i) / samples) ** 2;
+  return Math.sqrt((2 * sum) / samples);
+}
+
+/**
+ * The height of a string at (x, t), marched from its shape at t = 0 and one step later. Each step moves a wave by one
+ * cell, and at that step the finite-difference wave equation has no error of its own. `shape(x, t)` gives the start.
+ */
+export function stringMarch({ shape, v, x, t, steps = 200 }) {
+  if (t <= 0) return shape(x, 0);
+  const dt = t / steps;
+  const dx = v * dt;
+  let before = Array.from({ length: 2 * steps + 1 }, (_, i) => shape(x + (i - steps) * dx, 0));
+  let now = Array.from({ length: 2 * steps + 1 }, (_, i) => shape(x + (i - steps) * dx, dt));
+  for (let n = 1; n < steps; n += 1) {
+    const next = now.slice();
+    for (let i = n; i <= 2 * steps - n; i += 1) next[i] = now[i + 1] + now[i - 1] - before[i];
+    before = now;
+    now = next;
+  }
+  return now[steps];
+}

@@ -476,7 +476,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §16.5',
     title: 'Two waves on one string',
     topics: ['interference'],
-    lab: 'traveling-wave',
+    lab: 'superposition',
     vars: {
       A: range(0.05, 0.3, 0.01, 'm'),
       k: range(1, 6, 0.5, 'rad/m'),
@@ -504,16 +504,17 @@ export default [
       String.raw`$y = 2A\sin(kx)\cos(\omega t) = ${texNum($.y)}\ \mathrm{m}$`,
     ],
     sim: {
-      scenario: 'formula',
+      scenario: 'stand',
       setup: (s, $) => {
-        const v = $.omega / $.k;
-        s.mu = 0.2;
-        s.tension = 0.2 * v * v;
-        s.f = $.omega / (2 * Math.PI);
+        s.kind = 'opposite';
+        s.phi = 0;
         s.A = $.A;
-        s.probe = Math.min(8, $.x);
-        s.cycles = 0;
+        s.lambda = (2 * Math.PI) / $.k;
+        s.v = $.omega / $.k;
+        s.probe = $.x;
+        s.cycles = (($.omega * $.t) / (2 * Math.PI)) % 2;
       },
+      read: (c) => ({ y: c.y }),
     },
     cases: [
       kase('OpenStax University Physics Vol. 1 §16.5, "Interference of Waves on a String"', {
