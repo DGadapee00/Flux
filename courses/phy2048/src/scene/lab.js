@@ -7,11 +7,11 @@
  *   - `predictions` as in every lab.
  */
 import { createDefineScene } from '@flux/shells/scene/lab.js';
-import { cells } from '@flux/shells/physics/shared.js';
+import { cells, mathText } from '@flux/shells/physics/shared.js';
 import { defineLab } from '../labs/define.js';
 
 const TONE = { ok: 'var(--green)', warn: 'var(--gold)' };
-const row = ([k, v, css]) => `<div class="row"><span class="k">${k}</span><span class="v"${css ? ` style="color:${TONE[css] || css}"` : ''}>${v}</span></div>`;
+const row = ([k, v, css]) => `<div class="row"><span class="k">${mathText(k)}</span><span class="v"${css ? ` style="color:${TONE[css] || css}"` : ''}>${mathText(v)}</span></div>`;
 
 export const defineScene = createDefineScene((spec) => {
   const { readoutCells, ...rest } = spec;
@@ -24,9 +24,10 @@ export const defineScene = createDefineScene((spec) => {
 
 /**
  * Time for a lab whose state already names the moment of interest, such as `t0` or a fraction of the flight.
- * Opening a setup runs from 0 up to that moment and stops there. Play carries on to the end.
+ * Opening a setup runs from 0 up to that moment and stops there. Play carries on to the end. With `through` the opening
+ * run goes to the end as well, and the moment is only what a reader with motion turned off sees.
  */
-export const markClock = ({ key, end, watch = 6 }) => ({
+export const markClock = ({ key, end, watch = 6, through = false }) => ({
   markKey: key,
   end,
   pace(s) {
@@ -37,7 +38,7 @@ export const markClock = ({ key, end, watch = 6 }) => ({
     if (s.run.mark != null) s[key] = s.run.mark;
   },
   begin(s) {
-    s.run.goal = s.run.mark;
+    s.run.goal = through ? null : s.run.mark;
     s[key] = 0;
   },
   tick(dt, s) {

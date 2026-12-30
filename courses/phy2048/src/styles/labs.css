@@ -56,3 +56,8 @@
 
 /* A long unit name ends in an ellipsis, clear of the menu's arrow. */
 #exam-select { padding-right: 26px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+
+/* A scene lab's rows of live numbers: a long name wraps, and the number never leaves the panel. */
+body.scene-lab #eq-live .row { gap: 10px; }
+body.scene-lab #eq-live .k { white-space: normal; flex: 0 1 auto; min-width: 0; }
+body.scene-lab #eq-live .v { white-space: normal; flex: 0 1 auto; text-align: right; }
