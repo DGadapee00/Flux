@@ -719,6 +719,281 @@ const F = {
     c.dot([0, 0], 'gold', 8).dot([r1, 0], 'text', 5).dot([-r2, 0], 'text', 5).arrow([r1, 0], [r1, 0.55], 'green', '').text('boost 1', [1.6, 0.4], 'green', 0, 0, 'start').arrow([-r2, 0], [-r2, -0.5], 'green', '').text('boost 2', [-1.62, -0.35], 'green', 0, 0, 'end');
     return c.line([[0, 0], [r1, 0]], 'muted', 1, '4 4').text('*r*_1', [0.55, 0], 'muted', 0, 11).line([[0, 0], [-r2, 0]], 'muted', 1, '4 4').text('*r*_2', [-0.7, 0], 'muted', 0, 11).text('half the ellipse', [0, 0.5], 'yellow').done('A transfer between two circular orbits. Half an ellipse touches the inner circle at its near end and the outer circle at its far end, with a boost at each');
   },
+  // Unit 10
+  dampush() {
+    const c = draw(215, [1, 2], [225, 32]);
+    c.area([[-190, 0], [0, 0], [0, -80], [-190, -80]], 'blue', 0.14).line([[-190, 0], [0, 0]], 'blue', 1.6).area([[0, 6], [16, 6], [52, -80], [0, -80]], 'muted', 0.35).line([[-190, -80], [70, -80]], 'muted', 1.4);
+    for (const y of [10, 20, 30, 40, 50, 60, 70, 80]) c.arrow([-1.4 * y, -y], [0, -y], y === 40 ? 'yellow' : 'blue', '');
+    c.line([[0, 0], [-112, -80]], 'muted', 1, '4 4').text('392 kPa, the average', [-58, -40], 'yellow', -6, 0, 'end').text('785 kPa', [-114, -80], 'blue', -4, -6, 'end').text('0', [-6, 0], 'blue', 0, -10);
+    return c.text('80 m', [60, -40], 'muted', 8, 0, 'start').done('Water behind a dam 80 meters deep. The arrows on the wall grow in proportion to depth, from zero at the surface to 785 kilopascals at the bottom, and the average sits at half depth');
+  },
+  utube() {
+    const c = draw(210, [1, 640], [180, 150]);
+    c.area([[-95, 0.16], [-61, 0.16], [-61, -0.01], [61, -0.01], [61, 0], [95, 0], [95, -0.055], [-95, -0.055]], 'blue', 0.4).area([[61, 0.2], [95, 0.2], [95, 0], [61, 0]], 'gold', 0.45);
+    for (const s of [-1, 1]) c.line([[95 * s, 0.215], [95 * s, -0.055], [0, -0.055]], 'text', 1.8).line([[61 * s, 0.215], [61 * s, -0.01], [0, -0.01]], 'text', 1.8);
+    c.line([[-150, 0], [150, 0]], 'muted', 1.2, '5 4').text('same pressure', [0, 0], 'muted', 0, -9);
+    c.arrow([-115, 0], [-115, 0.16], 'blue', '0.160 m', -8, 0, 'end').arrow([115, 0], [115, 0.2], 'gold', '0.200 m', 8, 0, 'start');
+    return c.text('water', [-78, 0.05], 'text').text('oil', [78, 0.05], 'text').done('A U-tube with water on the left and a lighter liquid on the right. Measured from the interface, the water stands 0.160 meters high and the lighter liquid 0.200');
+  },
+  jack() {
+    const c = draw(205, 1, [180, 175]);
+    c.area([[-120, 0], [120, 0], [120, 62], [40, 62], [40, 22], [-80, 22], [-80, 62], [-120, 62]], 'blue', 0.3).line([[-120, 130], [-120, 0], [120, 0], [120, 130]], 'text', 2).line([[-80, 130], [-80, 22], [40, 22], [40, 130]], 'text', 2);
+    c.box([-100, 68], 38, 12).box([80, 68], 78, 12);
+    c.arrow([-100, 101], [-100, 76], 'red', '*F*', -10, 0).arrow([80, 76], [80, 174], 'green', '4*F*', 16, 0);
+    c.arrow([-145, 68], [-145, 28], 'yellow', '4*x*', -14, 0).arrow([142, 60], [142, 70], 'yellow', '*x*', 12, 0);
+    return c.text('*d*', [-100, 48], 'text').text('2*d*', [80, 48], 'text').text('one pressure', [-20, 10], 'blue').done('A hydraulic jack. The large piston has twice the diameter of the small one, so it feels four times the force and moves a quarter as far');
+  },
+  waterline() {
+    const c = draw(220, 1, [180, 60]);
+    c.area([[-170, 0], [170, 0], [170, -135], [-170, -135]], 'blue', 0.13).line([[-170, 0], [170, 0]], 'blue', 1.6);
+    c.box([-90, -12], 62, 70).box([85, -65], 62, 70);
+    for (const x of [-110, -90, -70]) c.arrow([x, -47 - 38], [x, -47], 'green', '');
+    for (const x of [65, 85, 105]) c.arrow([x, -100 - 34], [x, -100], 'green', '').arrow([x, -30 + 17], [x, -30], 'red', '');
+    c.text('floating', [-90, 36], 'text', 0, -8).text('sunk', [90, 36], 'text', 0, -8);
+    return c.text('draft *d*', [-130, -23], 'muted', -4, 0, 'end').text('*H*', [124, -65], 'muted', 6).done('A floating block, pushed up only on its bottom, and a sunk block, pushed up on the bottom harder than it is pushed down on the top');
+  },
+  pipeflow() {
+    const c = draw(190, 1, [180, 90]);
+    c.area([[-105, 40], [-75, 40], [-75, -40], [-105, -40]], 'yellow', 0.4).area([[30, 20], [150, 20], [150, -20], [30, -20]], 'yellow', 0.4);
+    for (const s of [-1, 1]) c.line([[-170, 40 * s], [-45, 40 * s], [5, 20 * s], [172, 20 * s]], 'text', 2.2);
+    c.arrow([-75, 0], [-45, 0], 'text', '*v*_1', 0, 14).arrow([30, 0], [150, 0], 'text', '*v*_2 = 4*v*_1', 0, 12);
+    return c.text('*A*_1', [-90, 52], 'yellow').text('*A*_2 = *A*_1/4', [90, 34], 'yellow').text('the same volume passes each place in one second', [0, -72], 'yellow').done('A pipe that narrows to a quarter of its area. In one second a short fat slug passes the wide part and a slug four times as long passes the narrow part');
+  },
+  pressbars() {
+    const c = draw(230, [1, 0.095], [40, 195]).line([[0, 0], [310, 0]], 'muted', 1.2);
+    const cols = [[40, 'in the hose', [['pressure', 1620, 'blue'], ['speed, ½*ρv*²', 77, 'text']]], [190, 'at the nozzle, 10 m up', [['speed, ½*ρv*²', 1601, 'text'], ['height, *ρgh*', 98, 'purple']]]];
+    for (const [x, name, parts] of cols) {
+      let y = 0;
+      for (const [label, v, hue] of parts) { c.area([[x, y], [x + 115, y], [x + 115, y + v], [x, y + v]], hue, 0.5); c.text(`${label}: ${v}`, [x + 57, v > 300 ? y + v / 2 : y + v], v > 300 ? 'text' : hue, 0, v > 300 ? 0 : -11); y += v; }
+      c.text(name, [x + 57, 0], 'muted', 0, 14);
+    }
+    return c.line([[0, 1697], [315, 1697]], 'muted', 1, '4 4').text('kPa', [0, 1697], 'muted', 0, -11).done('Two stacks of the same height, 1697 kilopascals. In the hose it is almost all pressure. At the nozzle it is almost all speed, with a little height');
+  },
+  profile() {
+    const c = draw(180, 1, [70, 90]).line([[-40, 60], [270, 60]], 'text', 2.4).line([[-40, -60], [270, -60]], 'text', 2.4).line([[-40, 0], [270, 0]], 'muted', 1, '6 5');
+    for (const y of [-50, -40, -30, -20, -10, 0, 10, 20, 30, 40, 50]) c.arrow([0, y], [170 * (1 - (y / 60) ** 2), y], y ? 'blue' : 'yellow', '');
+    c.line(range(-60, 60, 40).map((y) => [170 * (1 - (y / 60) ** 2), y]), 'blue', 1.8);
+    return c.text('fastest', [190, 0], 'yellow', 4, -12, 'start').text('at rest at the wall', [60, 60], 'blue', 30, -10).done('Laminar flow in a pipe. The speeds make a parabola, zero at the walls and largest on the center line');
+  },
+  // Unit 11
+  xva() {
+    const c = draw(270, [195, 1], [50, 48]);
+    const T = PI / 2;
+    [[0, 0.02, (t) => 0.02 * cos(4 * t), '*x* (m)', 'yellow'], [-85, 0.08, (t) => -0.08 * sin(4 * t), '*v* (m/s)', 'text'], [-170, 0.32, (t) => -0.32 * cos(4 * t), '*a* (m/s²)', 'red']].forEach(([y0, top, g, name, hue]) => {
+      c.line([[0, y0], [1.5, y0]], 'muted', 1).line([[0, y0 - 32], [0, y0 + 32]], 'muted', 1.2).line(range(0, 1.5, 90).map((t) => [t, y0 + (28 * g(t)) / top]), hue, 2.4);
+      c.text(String(top), [0, y0 + 28], 'muted', -6, 0, 'end').text(`−${top}`, [0, y0 - 28], 'muted', -6, 0, 'end').text(name, [0, y0 + 32], hue, 6, -6, 'start');
+    });
+    for (const [f, k] of [[T / 4, '¼*T*'], [T / 2, '½*T*'], [(3 * T) / 4, '¾*T*']]) c.line([[f, 34], [f, -204]], 'muted', 1, '3 5').text(k, [f, -204], 'muted', 0, 9);
+    return c.done('Position, velocity and acceleration of the block over one cycle. The speed is greatest where the position is zero, and the acceleration is opposite to the position');
+  },
+  shadow() {
+    const c = draw(230, 82, [150, 105]);
+    const p = pol(1, 50);
+    c.ring([0, 0], 1).line([[-1.25, 0], [1.25, 0]], 'muted', 1.2).line([[0, 0], p], 'text', 1.8).line([p, [p[0], -1.2]], 'muted', 1.2, '4 4').dot(p, 'text', 5).arc([0, 0], 0.28, 0, 50).text('*ωt*', pol(0.42, 24), 'text', 4);
+    c.line([[-1, -1.2], [1, -1.2]], 'muted', 1.2).dot([p[0], -1.2], 'yellow', 6).text('*x* = *A* cos *ωt*', [p[0], -1.2], 'yellow', 12, 14).text('−*A*', [-1, -1.2], 'muted', -10).text('*A*', [1, -1.2], 'muted', 10).text('*A*', [p[0] / 2, p[1] / 2], 'text', -8, -8);
+    return c.arrow(p, add(p, pol(0.55, 140)), 'green', '*Aω*', 0, -12).done('A point going around a circle at a steady rate. Its shadow on a line below moves back and forth as A cosine omega t');
+  },
+  springwell() {
+    const c = draw(220, [68, 21], [180, 178]);
+    const U = (x) => 1.6 * x * x;
+    c.line([[-2.3, 0], [2.4, 0]], 'muted', 1.2).line(range(-2.12, 2.12, 60).map((x) => [x, U(x)]), 'blue', 2.6).line([[-2, 6.4], [2, 6.4]], 'yellow', 2.2).dot([-2, 6.4], 'yellow', 5).dot([2, 6.4], 'yellow', 5);
+    c.line([[1, 0], [1, U(1)]], 'blue', 3).line([[1, U(1)], [1, 6.4]], 'text', 3).text('*U* = 1.6 mJ', [1, 0.8], 'blue', 6, 0, 'start').text('*K* = 4.8 mJ', [1, 4.3], 'text', -6, 0, 'end').text('*E* = 6.4 mJ', [0, 6.4], 'yellow', 0, -11);
+    for (const x of [-2, -1, 1, 2]) c.text(String(x).replace('-', '−'), [x, 0], 'muted', 0, 14);
+    return c.text('*x* (cm)', [2.45, 0], 'muted', 0, -10, 'end').done('The energy of the block and spring. The potential energy is a parabola. The total is a level line at 6.4 millijoules, and the gap between them is the kinetic energy');
+  },
+  bobforces() {
+    const c = draw(235, 1, [150, 22]);
+    const [L, th] = [150, 32];
+    const p = pol(L, th - 90);
+    const W = 62;
+    c.line([[-46, 0], [46, 0]], 'muted', 3).line([[0, 0], [0, -190]], 'muted', 1, '4 4').line([[0, 0], p], 'text', 1.8).arc([0, 0], 46, -90, th - 90).text('*θ*', pol(60, th / 2 - 90)).line(range(-90 - th, th - 90, 30).map((d) => pol(L, d)), 'muted', 1, '3 5');
+    const along = add(p, pol(W * sin(th * DEG), th - 180));
+    const out = add(p, pol(W * cos(th * DEG), th - 90));
+    c.arrow(p, add(p, [0, -W]), 'blue', '*mg*', 0, 40).arrow(p, add(p, pol(-W * cos(th * DEG) * 1.15, th - 90)), 'green', '*F_T*', 16, 4).arrow(p, along, 'yellow', '*mg* sin *θ*', -46, 14).line([along, add(p, [0, -W]), out], 'muted', 1, '3 4').line([p, out], 'blue', 1.4, '3 3');
+    return c.dot(p, 'text', 8).text('*L*', pol(L * 0.62, th - 90), 'text', 10, -4).done('A pendulum bob at an angle. The string cancels the part of the weight along it. The part across it, m g sine theta, pulls the bob back to the middle');
+  },
+  bigangle() {
+    const agm = (a, b) => { for (let i = 0; i < 30; i += 1) [a, b] = [(a + b) / 2, sqrt(a * b)]; return a; };
+    const T = (d) => 1 / agm(1, cos((d * DEG) / 2));
+    const c = draw(215, [1.9, 380], [48, 178 + 380]).axes([0, 155], [1, 1.4], '', '*T* / *T*_0', [], []);
+    c.line([[0, 1], [155, 1]], 'muted', 1.2);
+    for (const d of [30, 60, 90, 120]) c.text(`${d}°`, [d, 1], 'muted', 0, 15);
+    for (const v of [1, 1.1, 1.2, 1.3]) c.text(String(v), [0, v], 'muted', -6, 0, 'end');
+    c.line(range(0, 124, 80).map((d) => [d, T(d)]), 'yellow', 2.6).line(range(0, 144, 60).map((d) => [d, 1 + (d * DEG) ** 2 / 16]), 'red', 1.8, '5 4').dot([60, T(60)], 'yellow', 5).text('60°: 7% longer', [60, T(60)], 'yellow', -10, -8, 'end').text('exact', [118, T(118)], 'yellow', -14, -8, 'end').text('1 + *θ*²/16', [132, 1.25], 'red', 6, 8, 'start');
+    return c.text('starting angle', [155, 1], 'muted', 0, 28, 'end').done('The period of a pendulum against its starting angle. It is flat for small swings, 7 percent longer at 60 degrees, and the first correction falls behind past about 90');
+  },
+  ringing() {
+    const c = draw(230, [140, 18], [42, 105]).line([[0, 0], [2.1, 0]], 'muted', 1.2).line([[0, -5.2], [0, 5.4]], 'muted', 1.2);
+    const w = sqrt(99);
+    const [p, q] = [-30 + sqrt(800), -30 - sqrt(800)];
+    const t = range(0, 2.05, 150);
+    c.line(t.map((s) => [s, 5 * Math.exp(-s)]), 'muted', 1.2, '5 4').line(t.map((s) => [s, -5 * Math.exp(-s)]), 'muted', 1.2, '5 4').line(t.map((s) => [s, 5 * Math.exp(-s) * (cos(w * s) + sin(w * s) / w)]), 'yellow', 2.4);
+    c.line(t.map((s) => [s, 5 * (1 + 10 * s) * Math.exp(-10 * s)]), 'green', 2.4).line(t.map((s) => [s, (5 * (q * Math.exp(p * s) - p * Math.exp(q * s))) / (q - p)]), 'red', 2.4);
+    c.text('*b* = 2: rings', [1.1, 4.6], 'yellow', 0, 0, 'start').text('*b* = 20: back soonest', [1.1, 3.7], 'green', 0, 0, 'start').text('*b* = 60: creeps back', [1.1, 2.8], 'red', 0, 0, 'start').text('5', [0, 5], 'muted', -8).text('*x* (cm)', [0, 5.4], 'muted', 8, -4, 'start');
+    for (const s of [0.5, 1, 1.5]) c.text(String(s), [s, -5.2], 'muted', 0, 10);
+    return c.text('*t* (s)', [2.1, -5.2], 'muted', 6, 10, 'end').done('The same mass and spring let go with three amounts of damping. The lightest rings inside a falling envelope, the critical one returns fastest without crossing, and the heaviest creeps back');
+  },
+  peaks() {
+    const A = (w, b) => 200 / sqrt((100 - w * w) ** 2 + (b * w) ** 2);
+    const c = draw(220, [14.5, 3.9], [44, 182]).axes([0, 20], [0, 42], '*ω* (rad/s)', '*A* (cm)', [5, 10, 15], [10, 20, 30, 40]);
+    for (const [b, hue] of [[0.5, 'yellow'], [1, 'gold'], [2, 'red']]) c.line([...range(0, 9, 40), ...range(9.05, 11, 60), ...range(11.1, 20, 40)].map((w) => [w, A(w, b)]), hue, 2.2);
+    c.text('*b* = 0.5', [10, 40], 'yellow', 10, 4, 'start').text('*b* = 1', [10.35, 20], 'gold', 10, 0, 'start').text('*b* = 2', [11, 10], 'red', 8, 0, 'start').dot([0, 2], 'text', 4).text('*F*_0/*k* = 2', [0, 2], 'text', 10, -12, 'start');
+    return c.done('Steady amplitude against drive frequency for three amounts of damping. All three peak at the natural frequency, 10 radians a second, and halving the damping doubles the peak');
+  },
+  towersway() {
+    const c = draw(235, 1, [180, 212]);
+    const lean = (x, y) => [x + 0.0011 * y * y, y];
+    const wall = (x) => range(0, 178, 24).map((y) => lean(x, y));
+    c.line([[-120, 0], [120, 0]], 'muted', 2).line([[-26, 0], [-26, 178], [26, 178], [26, 0]], 'muted', 1, '4 4').area([...wall(-26), ...wall(26).reverse()], 'blue', 0.16).line(wall(-26), 'blue', 2).line(wall(26), 'blue', 2).line([lean(-26, 178), lean(26, 178)], 'blue', 2);
+    const top = lean(0, 168);
+    const end = add(top, pol(70, -122));
+    c.line([top, end], 'yellow', 8).dot(top, 'text', 5).arrow([64, 190], [112, 190], 'blue', 'the tower sways right', 0, -12).arrow(add(end, [-8, 0]), add(end, [-50, 4]), 'yellow', 'the beam swings left', -46, 18);
+    return c.text('the lean is drawn larger', [0, 0], 'muted', 0, 12).done('A tower leaning to the right while the beam hung inside its top swings to the left');
+  },
+  // Unit 12
+  snaps() {
+    const c = draw(190, [44, 44], [30, 92]);
+    const y = (x, t) => sin((2 * PI * x) / 3 - t);
+    c.line([[0, 0], [7.2, 0]], 'muted', 1).line(range(0, 7.2, 120).map((x) => [x, y(x, 0)]), 'muted', 2, '5 4').line(range(0, 7.2, 120).map((x) => [x, y(x, PI / 3)]), 'blue', 2.6);
+    c.arrow([0.75, 1], [1.25, 1], 'text', '*v* Δ*t*', 0, -12).dot([5, y(5, 0)], 'muted', 4).dot([5, y(5, PI / 3)], 'yellow', 5).arrow([5, y(5, 0)], [5, y(5, PI / 3) + 0.1], 'yellow', '');
+    c.arrow([5.25, -1.42], [2.25, -1.42], 'text', '').arrow([2.25, -1.42], [5.25, -1.42], 'text', '*λ*', 0, 12);
+    return c.text('this piece only moves up or down', [5, 1], 'yellow', 6, -14).done('Two snapshots of one wave, a sixth of a period apart. The crest has moved to the right. One marked piece of rope has moved only up or down');
+  },
+  twoviews() {
+    const c = draw(262, [1, 180], [46, 56]);
+    [[0, 100, '*x* (m)', '1.00 m', '*λ*', 'the whole rope at one time', [], 'blue'], [-0.76, 60, '*t* (s)', '4.00 s', '*T*', 'one place on the rope, over time', [2, 4], 'yellow']].forEach(([y0, kx, xn, , sym, title, ticks, hue], i) => {
+      const [k, end] = i ? [2 * PI / 4, 4.8] : [2 * PI, 2.85];
+      const s = i ? 60 : 100;
+      const g = (x) => 0.2 * sin(k * x) * (i ? -1 : 1);
+      c.line([[0, y0], [s * end, y0]], 'muted', 1.2).line([[0, y0 - 0.23], [0, y0 + 0.23]], 'muted', 1.2).line(range(0, end, 110).map((x) => [s * x, y0 + g(x)]), hue, 2.4);
+      for (const v of ticks) c.text(String(v), [s * v, y0], 'muted', 0, 14);
+      c.text(xn, [s * end, y0], 'muted', 0, -11, 'end').text('0.2', [0, y0 + 0.2], 'muted', -6, 0, 'end').text(title, [0, y0 + 0.23], hue, 8, -8, 'start');
+      const a = i ? 3 : 0.75;
+      const w = i ? 1.8 : 1;
+      if (i) c.arrow([0, y0 - 0.27], [s * 4, y0 - 0.27], 'text', '').arrow([s * 4, y0 - 0.27], [0, y0 - 0.27], 'text', `*T* = 4.00 s`, 0, 13); else c.arrow([s * a, y0 - 0.26], [s * (a + w), y0 - 0.26], 'text', '').arrow([s * (a + w), y0 - 0.26], [s * a, y0 - 0.26], 'text', `${sym} = 1.00 m`, 0, 13);
+    });
+    return c.done('The same wave drawn two ways. Against position, one cycle is the wavelength, 1.00 meter. Against time at one place, one cycle is the period, 4.00 seconds');
+  },
+  stringbit() {
+    const c = draw(175, 1, [180, 60]);
+    const y = (x) => -0.0035 * x * x;
+    c.line(range(-160, 160, 60).map((x) => [x, y(x)]), 'muted', 2).line(range(-62, 62, 30).map((x) => [x, y(x)]), 'yellow', 5);
+    for (const s of [-1, 1]) {
+      const p = [62 * s, y(62)];
+      const u = [1, -0.007 * 62];
+      const n = 74 / hypot(...u);
+      const q = [p[0] + s * n, p[1] + n * u[1]];
+      c.arrow(p, q, 'green', '*F*', 8 * s, -10).line([[p[0], p[1]], [p[0], q[1]], q], 'muted', 1, '3 4').arrow(p, [p[0], q[1]], 'red', '', 0, 0);
+    }
+    c.arrow([0, -4], [0, -66], 'red', 'net force', 32, 14);
+    return c.text('*μ* d*x*', [0, 0], 'yellow', 0, -14).text('the sideways parts cancel', [0, -96], 'muted').done('A short curved piece of string with a tension along the string at each end. The horizontal parts cancel and both ends pull down, toward the inside of the curve');
+  },
+  passpulses() {
+    const c = draw(265, [44, 13], [180, 52]);
+    const g = (x) => Math.exp(-((x / 0.55) ** 2));
+    [[-2, 'before'], [-0.35, 'add the heights'], [2, 'after']].forEach(([s, name], i) => {
+      const y0 = -6.6 * i;
+      const one = (x) => 3 * g(x - s);
+      const two = (x) => -2 * g(x + s);
+      const xs = range(-3.9, 3.9, 130);
+      if (i === 1) c.line(xs.map((x) => [x, y0 + one(x)]), 'blue', 1.6, '4 3').line(xs.map((x) => [x, y0 + two(x)]), 'gold', 1.6, '4 3').line(xs.map((x) => [x, y0 + one(x) + two(x)]), 'yellow', 3);
+      else c.line(xs.filter((x) => x * s >= 0).map((x) => [x, y0 + one(x)]), 'blue', 2.8).line(xs.filter((x) => x * s <= 0).map((x) => [x, y0 + two(x)]), 'gold', 2.8).arrow([s + 0.45, y0 + 1.7], [s + 1.15, y0 + 1.7], 'blue', '').arrow([-s - 0.45, y0 - 1.3], [-s - 1.15, y0 - 1.3], 'gold', '');
+      c.text(name, [-3.9, y0], i === 1 ? 'yellow' : 'muted', 0, 14, 'start');
+    });
+    return c.done('A tall upright pulse and a smaller upside-down pulse move toward each other, add as they cross, and leave with their own shapes');
+  },
+  addthree() {
+    const c = draw(290, [34, 17], [96, 48]);
+    [[0, 'in step', '2*A*'], [2 * PI / 3, '120° apart', '*A*'], [PI, 'half a cycle', '0']].forEach(([p, name, sum], i) => {
+      const y0 = -5.4 * i;
+      const xs = range(0, 7.4, 110);
+      const f = (x, q) => sin((2 * PI * x) / 3.4 + q);
+      c.line([[0, y0], [7.4, y0]], 'muted', 1).line(xs.map((x) => [x, y0 + f(x, 0) + (i ? 0 : 0.05)]), 'blue', 1.8).line(xs.map((x) => [x, y0 + f(x, p) - (i ? 0 : 0.05)]), 'gold', 1.8, i ? '' : '6 5').line(xs.map((x) => [x, y0 + f(x, 0) + f(x, p)]), 'yellow', 3);
+      c.text(name, [0, y0], 'text', -10, -8, 'end').text(`sum: ${sum}`, [0, y0], 'yellow', -10, 8, 'end');
+    });
+    return c.done('Two equal waves and their sum at three phases. In step the sum is twice as tall. A third of a cycle apart it is as tall as one wave. Half a cycle apart it is flat');
+  },
+  phasecurve() {
+    const c = draw(195, [0.8, 68], [44, 160]).axes([0, 370], [0, 2.1], '', '*A*_{sum} / *A*', [], [1, 2]);
+    for (const d of [90, 180, 270, 360]) c.text(`${d}°`, [d, 0], 'muted', 0, 14);
+    c.line([[0, 1], [370, 1]], 'muted', 1, '4 4').line(range(0, 360, 120).map((d) => [d, 2 * Math.abs(cos((d * DEG) / 2))]), 'yellow', 2.6);
+    for (const d of [120, 240]) c.dot([d, 1], 'text', 5);
+    return c.dot([180, 0], 'text', 5).text('one wave alone', [372, 1], 'muted', 0, 12, 'end').text('120°', [120, 1], 'text', 8, -10, 'start').text('phase difference', [370, 0], 'muted', 0, 28, 'end').done('The amplitude of the sum against the phase difference. It is 2A at zero, A at 120 degrees, zero at 180, and back to 2A at 360');
+  },
+  modes() {
+    const c = draw(252, [230, 26], [32, 38]);
+    [1, 2, 3].forEach((n, i) => {
+      const y0 = -2.9 * i;
+      for (const s of [1, -1]) c.line(range(0, 1, 80).map((x) => [x, y0 + s * sin(n * PI * x)]), 'yellow', s > 0 ? 2.6 : 1.4, s > 0 ? '' : '4 4');
+      for (let k = 0; k <= n; k += 1) c.dot([k / n, y0], 'text', 5);
+      c.text(`*λ* = ${['2*L*', '*L*', '2*L*/3'][i]}`, [1, y0], 'text', 18, -8, 'start').text(['*f*_1', '2*f*_1', '3*f*_1'][i], [1, y0], 'yellow', 18, 10, 'start');
+    });
+    return c.text('nodes are the white dots', [0.5, -7.2], 'muted', 0, 8).done('The first three standing waves on a string tied at both ends. One, two and three half wavelengths fit, with a node at each end');
+  },
+  // Unit 13
+  squeeze() {
+    const c = draw(222, [1, 1], [24, 52]);
+    const k = (2 * PI) / 130;
+    const s = (x) => 9 * sin(k * x);
+    for (let x = 0; x <= 312; x += 6.5) if (x + s(x) < 317) c.line([[x + s(x), 24], [x + s(x), -24]], 'text', 1.4);
+    c.line([[-6, 27], [318, 27]], 'muted', 2).line([[-6, -27], [318, -27]], 'muted', 2).line([[0, -110], [312, -110]], 'muted', 1.2).line(range(0, 312, 120).map((x) => [x, -110 - 34 * cos(k * x)]), 'blue', 2.6);
+    for (const x of [65, 195]) c.line([[x, -30], [x, -76]], 'muted', 1, '3 4');
+    return c.text('squeezed', [65, 27], 'blue', 0, -9).text('thinned', [130, 27], 'muted', 0, -9).text('pressure above the background', [130, -152], 'blue', 0, 8).arrow([238, 38], [298, 38], 'text', '*v*', 0, -10).done('Slices of air in a tube, crowded in some places and thinned in others. The pressure below is high where the slices crowd');
+  },
+  spread() {
+    const c = draw(205, 1, [40, 108]);
+    const face = (x, h) => [[x - h * 0.42, -h * 0.78], [x - h * 0.42, h * 1.22], [x + h * 0.42, h * 0.78], [x + h * 0.42, -h * 1.22]];
+    const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    const [one, four] = [face(120, 34), face(240, 68)];
+    for (const p of four) c.line([[0, 0], p], 'muted', 1, '4 4');
+    c.area(four, 'yellow', 0.2).line([...four, four[0]], 'yellow', 2).line([mix(four[0], four[1], 0.5), mix(four[3], four[2], 0.5)], 'yellow', 1.4).line([mix(four[1], four[2], 0.5), mix(four[0], four[3], 0.5)], 'yellow', 1.4).area(one, 'yellow', 0.5).line([...one, one[0]], 'yellow', 2);
+    return c.dot([0, 0], 'text', 7).text('source', [0, 0], 'text', 0, 18).text('*r*', [120, 0], 'text', 0, 60).text('one square: *I*', [105, 0], 'yellow', -22, -58).text('2*r*', [240, 0], 'text', 52, 74).text('four squares: *I*/4', [300, 90], 'yellow', 8, -6, 'end').done('Sound from a point fills one square at distance r and four such squares at twice the distance, so its intensity there is a quarter');
+  },
+  pipes() {
+    const c = draw(265, [120, 1], [28, 48]);
+    [[0, true, [1, 3, 5], 'one end closed'], [1.6, false, [1, 2, 3], 'both ends open']].forEach(([x0, shut, list, title]) => {
+      c.text(title, [x0 + 0.5, 34], 'text', 0, -4);
+      list.forEach((n, i) => {
+        const y0 = -76 * i;
+        c.line([[x0, y0 + 22], [x0 + 1, y0 + 22]], 'muted', 2).line([[x0, y0 - 22], [x0 + 1, y0 - 22]], 'muted', 2);
+        if (shut) c.line([[x0 + 1, y0 + 24], [x0 + 1, y0 - 24]], 'text', 5);
+        const k = (n * PI) / (shut ? 2 : 1);
+        for (const s of [1, -1]) c.line(range(0, 1, 60).map((u) => [x0 + u, y0 + 18 * s * cos(k * u)]), 'yellow', s > 0 ? 2.4 : 1.3, s > 0 ? '' : '4 4');
+        c.text(shut ? `${n === 1 ? '' : n}*f*_1 = ${n === 1 ? '' : n}*v*/4*L*` : `${n === 1 ? '' : n}*f*_1 = ${n === 1 ? '' : n}*v*/2*L*`, [x0 + 0.5, y0 - 22], 'yellow', 0, 13);
+      });
+    });
+    return c.done('The first three patterns in a pipe closed at one end, with 1, 3 and 5 quarter waves, and in a pipe open at both ends, with 1, 2 and 3 half waves. The curves show how far the air swings');
+  },
+  quiet() {
+    const c = draw(230, 40, [58, 96]);
+    const P = [6, 0];
+    c.line([[0, 0], P], 'muted', 1, '5 4').line([[0, 2.2], [0, -3.2]], 'muted', 1).line([[0, 2], P], 'blue', 2.2).line([[0, -3], P], 'gold', 2.2).box([0, 2], 14, 18).box([0, -3], 14, 18).dot(P, 'yellow', 6);
+    return c.text('2.00 m', [0, 1], 'muted', -10, 0, 'end').text('3.00 m', [0, -1.5], 'muted', -10, 0, 'end').text('6.325 m', [3, 1], 'blue', 6, -10).text('6.708 m', [3, -1.5], 'gold', 6, 14).text('first quiet point', P, 'yellow', -4, -30).text('6.00 m', [2.4, 0], 'muted', 0, 12).done('Two speakers and the first quiet point on the line between them. The two paths are 6.325 and 6.708 meters, half a wavelength apart');
+  },
+  beatsum() {
+    const c = draw(205, [300, 32], [36, 96]);
+    const [f1, f2] = [20, 24];
+    c.line([[0, 0], [1.03, 0]], 'muted', 1).line(range(0, 1, 420).map((t) => [t, sin(2 * PI * f1 * t) + sin(2 * PI * f2 * t)]), 'yellow', 1.5);
+    for (const s of [1, -1]) c.line(range(0, 1, 160).map((t) => [t, 2 * s * Math.abs(cos(PI * (f2 - f1) * t))]), 'text', 1.6, '5 3');
+    c.arrow([0.25, 2.35], [0.5, 2.35], 'blue', '').arrow([0.5, 2.35], [0.25, 2.35], 'blue', '1/|*f*_2 − *f*_1|', 0, -11);
+    for (const t of [0.25, 0.5, 0.75, 1]) c.text(String(t), [t, -2], 'muted', 0, 14);
+    return c.text('*t* (s)', [1.03, -2], 'muted', 0, 28, 'end').text('20 Hz and 24 Hz: four beats a second', [0, -2], 'text', 0, 28, 'start').done('The sum of a 20 hertz and a 24 hertz tone. It swells and fades four times a second inside its envelope');
+  },
+  crests() {
+    const c = draw(240, 20, [220, 106]);
+    for (let i = 1; i <= 5; i += 1) c.ring([-0.5 * i, 0], i, 'blue', 1.6).dot([-0.5 * i, 0], 'muted', 2.5);
+    c.arrow([0, 0], [1.4, 0], 'text', '').dot([0, 0], 'yellow', 6);
+    return c.text('far apart', [-7.5, 0], 'gold', -6, 0, 'end').text('close together', [2.5, 0], 'green', 6, 0, 'start').text('the source moves at half the speed of sound', [-2, 0], 'text', 0, 118).done('Crests sent out by a source that moves right at half the speed of sound. They crowd together ahead of it and spread apart behind it');
+  },
+  machcone() {
+    const c = draw(205, 22, [308, 102]);
+    const l = 8.6;
+    for (let i = 1; i <= 4; i += 1) c.ring([-2 * i, 0], i, 'blue', 1.5).dot([-2 * i, 0], 'muted', 2.5);
+    for (const s of [-1, 1]) c.line([[0, 0], pol(l, 180 + 30 * s)], 'red', 2.6);
+    const t = pol(2 * 3 * cos(30 * DEG), 150);
+    c.line([[-6, 0], [0, 0]], 'muted', 1.2, '4 4').line([[-6, 0], t], 'text', 2).arc([0, 0], 1.5, 150, 180).text('*θ*', pol(2, 165)).text('*vt*', [(-6 + t[0]) / 2, t[1] / 2], 'text', -12, 0).text('*v_s t*', [-3.1, 0], 'text', 0, 13);
+    return c.arrow([0, 0], [1.5, 0], 'text', '').dot([0, 0], 'yellow', 6).done('A source at twice the speed of sound. It is ahead of all its crests, which touch a cone with a half-angle of 30 degrees');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);

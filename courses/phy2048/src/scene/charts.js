@@ -10,7 +10,7 @@ import { createFace } from './bodies.js';
 export function createBars(stage, list, { w = 0.72, beside = false, rank = 6 } = {}) {
   const rows = list.map(([name, color, css]) => ({
     face: createFace(stage, { color, opacity: 0.62 }),
-    name: stage.tag(name, { cls: 'part', color: css, rank: rank - 1 }),
+    name: stage.tag(name, { cls: 'part', color: css, rank: rank - 1, given: true }),
     value: stage.tag('', { cls: 'part', color: css, rank, answer: true }),
   }));
   const ground = createLines(stage, { width: 1.6, opacity: 0.6, most: 4 });

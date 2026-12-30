@@ -68,7 +68,7 @@ function build(ctx) {
     past: line(M.yellow), ahead: line(M.yellow, { width: 1.8, opacity: 0.4 }), dot: stage.bead(0.1, M.yellow), high: stage.bead(0.1, M.yellow),
     bars: createBars(stage, [...FIVE.map((n) => [String(n), M.white, 'var(--dim)']), ['', M.yellow, CSS.yellow]], { w: 0.38 }), 
     tags: {
-      L: stage.tag('', { cls: 'part', rank: 8, given: true }), m: stage.tag('', { cls: 'part', rank: 7, given: true }), node: stage.tag('node', { cls: 'part', rank: 5, answer: true }), one: stage.tag('to the right', { cls: 'part', color: CSS.blue, rank: 6, answer: true }), two: stage.tag('to the left', { cls: 'part', color: CSS.gold, rank: 6, answer: true }),
+      L: stage.tag('', { cls: 'part', rank: 8, given: true }), m: stage.tag('', { cls: 'part', rank: 7, answer: true }), node: stage.tag('node', { cls: 'part', rank: 5, answer: true }), one: stage.tag('to the right', { cls: 'part', color: CSS.blue, rank: 6, answer: true }), two: stage.tag('to the left', { cls: 'part', color: CSS.gold, rank: 6, answer: true }),
       f: stage.tag('frequency of each mode (Hz)', { cls: 'part', rank: 5, answer: true }), hint: stage.tag('Drag the pulley', { cls: 'hint', rank: 10 }),
     },
     offered: true,

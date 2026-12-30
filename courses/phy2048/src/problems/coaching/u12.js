@@ -120,4 +120,44 @@ export default {
       ],
     },
   },
+  'ch16.sum': {
+    traps: {
+      peak: [
+        [($) => 2 * $.A, 'That is the sum for two waves in step. Out of step, multiply by cos(φ/2).'],
+        [($) => 2 * $.A * Math.abs(Math.cos($.phi)), 'Take half the phase before the cosine. The amplitude is 2A cos(φ/2).'],
+      ],
+      path: [
+        [($) => ($.phi * $.lambda) / Math.PI, 'A full cycle is 2π, not π. The shift is λφ/2π.'],
+        [($) => ($.phi * $.lambda) / (4 * Math.PI), 'The half angle belongs in the amplitude. The shift uses the whole phase, λφ/2π.'],
+      ],
+    },
+  },
+  'ch16.phase': {
+    traps: {
+      phi: [
+        [($) => Math.acos($.R / (2 * $.A)), 'That is half the phase. The formula has cos(φ/2), so double the angle you found.'],
+        [($) => ($.phi * 180) / Math.PI, 'That is the phase in degrees. The part asks for radians.'],
+      ],
+      lag: [
+        [($) => ($.lambda * $.phi) / (4 * Math.PI), 'That used half the phase. The distance is λφ/2π, with the whole φ.'],
+        [($) => ($.lambda * $.phi) / Math.PI, 'A full cycle is 2π, not π. The distance is λφ/2π.'],
+      ],
+    },
+  },
+  'ch16.tension': {
+    traps: {
+      lambda: [
+        [($) => $.L / $.n, 'That is the length of one loop. A loop is half a wavelength.'],
+        [($) => 2 * $.L, 'That is the wavelength of the first mode. With n loops, λ = 2L/n.'],
+      ],
+      v: [
+        [($) => 2 * $.L * $.f, 'That treats the drive frequency as the fundamental. The fundamental is f/n.'],
+        [($) => ($.L * $.f) / $.n, 'That used one loop as the wavelength. A loop is half a wavelength.'],
+      ],
+      F: [
+        [($) => $.mu * $.v, 'The speed has to be squared. F = μv².'],
+        [($) => 1000 * $.mu * $.v * $.v, 'That left the mass per length in grams. One gram per meter is 0.001 kg/m.'],
+      ],
+    },
+  },
 };

@@ -121,4 +121,51 @@ export default {
       ],
     },
   },
+  'ch15.addmass': {
+    traps: {
+      k: [
+        [($) => ($.m * 2 * Math.PI) / $.T1, 'The angular frequency has to be squared. k = m(2π/T)².'],
+      ],
+      added: [
+        [($) => $.m * ($.T2 / $.T1) ** 2, 'That is the total mass. The question asks how much to add to the block that is already there.'],
+        [($) => $.m * ($.T2 / $.T1 - 1), 'The period goes as the square root of the mass. Square the ratio of the periods.'],
+      ],
+    },
+  },
+  'ch15.clock': {
+    traps: {
+      K: [
+        [($) => $.k * $.A * $.A, 'That left out the one half. The energy is ½kA².'],
+        [($) => 0.5 * $.k * (2 * $.A) ** 2, 'The amplitude is measured from the rest point, not from the bottom to the top.'],
+      ],
+      vmax: [
+        [($) => Math.sqrt($.k / $.m), 'That is the angular frequency. The largest speed is Aω.'],
+        [($) => 2 * $.A * Math.sqrt($.k / $.m), 'The amplitude is measured from the rest point, not from the bottom to the top.'],
+      ],
+    },
+  },
+  'ch15.length': {
+    traps: {
+      L: [
+        [($) => (9.81 * $.T) / (4 * Math.PI ** 2), 'The period has to be squared. L = gT²/4π².'],
+        [($) => (9.81 * $.T * $.T) / (2 * Math.PI), 'The 2π is squared along with the period. L = gT²/4π².'],
+      ],
+      T2: [
+        [($) => ($.T * 9.81) / $.g2, 'The period follows the square root of g. Take the root of the ratio.'],
+        [($) => $.T * Math.sqrt($.g2 / 9.81), 'That ratio is upside down. A smaller g pulls the bob back more gently, so the swing is slower.'],
+      ],
+    },
+  },
+  'ch15.fade': {
+    traps: {
+      loss: [
+        [($) => 100 * $.p, 'That is the loss in amplitude. The energy goes as the amplitude squared, so it falls faster.'],
+        [($) => 100 * $.p * $.p, 'Square the fraction that is left, not the fraction that is lost.'],
+      ],
+      An: [
+        [($) => $.A0 * (1 - $.n * $.p), 'Each cycle takes a share of what is left then, not of the starting amplitude. Multiply by the same fraction each time.'],
+        [($) => $.A0 * (1 - $.p) ** (2 * $.n), 'That is how the energy falls. The amplitude is multiplied by the fraction once a cycle.'],
+      ],
+    },
+  },
 };

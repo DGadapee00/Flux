@@ -505,6 +505,191 @@ export default [
 
   problem({
     ...U,
+    id: 'ch15.addmass',
+    level: 2,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §15.1',
+    title: 'Slow the spring down',
+    topics: ['shm'],
+    vars: {
+      m: range(0.2, 1.5, 0.1, 'kg'),
+      T1: range(0.6, 1.5, 0.1, 's'),
+      T2: range(1.6, 2.6, 0.1, 's'),
+    },
+    derive: ($) => ({
+      k: $.m * ((2 * Math.PI) / $.T1) ** 2,
+      added: $.m * (($.T2 / $.T1) ** 2 - 1),
+    }),
+    second: ($) => {
+      const k = (4 * Math.PI ** 2 * $.m) / ($.T1 * $.T1);
+      return { k, added: (k * $.T2 * $.T2) / (4 * Math.PI ** 2) - $.m };
+    },
+    text: (T) => `A ${T.m} kg block hangs from a spring and bounces with a period of ${T.T1} s. Find the spring constant. Then find how much mass must be added to make the period ${T.T2} s.`,
+    parts: [
+      num('k', ($) => $.k, 'N/m', { label: 'spring constant' }),
+      num('added', ($) => $.added, 'kg', { label: 'mass to add' }),
+    ],
+    hints: [
+      String.raw`Solve $T = 2\pi\sqrt{m/k}$ for $k$.`,
+      'The period goes as the square root of the mass, so the mass goes as the period squared. The question asks for the extra mass, not the total.',
+    ],
+    steps: ($) => [
+      String.raw`$k = 4\pi^{2} m/T_1^{2} = ${texNum($.k)}\ \mathrm{N/m}$`,
+      String.raw`The total mass is $m(T_2/T_1)^{2} = ${texNum($.m + $.added)}\ \mathrm{kg}$, so add $${texNum($.added)}\ \mathrm{kg}$`,
+    ],
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §15.1, Problem 30', { m: 0.5, T1: 1.5, T2: 2 }, { k: 8.773, added: 0.3889 }, {
+        note: 'The section gives 0.500 kg, 1.50 s, and 2.00 s. It does not print an answer to this one. Both numbers here are computed.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch15.clock',
+    level: 2,
+    variety: ['configuration'],
+    src: 'OpenStax University Physics Vol. 1 §15.3',
+    title: 'The fastest moment',
+    topics: ['shm-energy'],
+    lab: 'spring-mass',
+    vars: {
+      m: range(10, 200, 10, 'g', 0.001),
+      k: range(0.5, 8, 0.25, 'N/m'),
+      A: range(1, 6, 0.5, 'cm', 0.01),
+    },
+    derive: ($) => {
+      const K = shmEnergy($.k, $.A);
+      return { K, vmax: Math.sqrt((2 * K) / $.m) };
+    },
+    second: ($) => {
+      const vmax = $.A * springOmega($.m, $.k);
+      return { K: 0.5 * $.m * vmax * vmax, vmax };
+    },
+    text: (T) => `A toy of mass ${T.m} g bounces on a spring of constant ${T.k} N/m. It goes ${T.A} cm above and below the place where it would rest. Find its largest kinetic energy and its largest speed.`,
+    parts: [
+      num('K', ($) => $.K, 'J', { abs: 1e-6, label: 'largest kinetic energy' }),
+      num('vmax', ($) => $.vmax, 'm/s', { abs: 1e-4, label: 'largest speed' }),
+    ],
+    hints: [
+      'Measure from the rest point. At the top of the bounce the energy is all potential, and at the rest point it is all kinetic.',
+      String.raw`$K_{\max} = \tfrac{1}{2}kA^{2}$, with $A$ in meters. Then $\tfrac{1}{2}mv^{2}$ gives the speed.`,
+    ],
+    steps: ($) => [
+      String.raw`$K_{\max} = \tfrac{1}{2}kA^{2} = ${texNum($.K)}\ \mathrm{J}$`,
+      String.raw`$v_{\max} = \sqrt{2K_{\max}/m} = ${texNum($.vmax)}\ \mathrm{m/s}$`,
+    ],
+    sim: {
+      scenario: 'book',
+      setup: (s, $) => { s.m = $.m; s.k = $.k; s.A = $.A; s.t = 0; s.hang = 'flat'; },
+      read: (c) => ({ K: c.E, vmax: c.vmax }),
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §15.3, Problem 39', { m: 10, k: 1.25, A: 3 }, { K: 5.61e-4, vmax: 0.335 }, {
+        note: 'The answer key prints 0.335 m/s and 5.61×10⁻⁴ J, from the rounded speed. Unrounded, the energy is 5.625×10⁻⁴ J. Both prints grade.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch15.length',
+    level: 2,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §15.4',
+    title: 'The same clock on another world',
+    topics: ['pendulum'],
+    lab: 'pendulum',
+    vars: {
+      T: range(0.5, 3, 0.1, 's'),
+      g2: choice([1.62, 'the Moon'], [3.71, 'Mars'], [8.87, 'Venus']),
+    },
+    derive: ($) => {
+      const L = (G * $.T * $.T) / (4 * Math.PI ** 2);
+      return { L, T2: pendulumPeriod(L, $.g2) };
+    },
+    second: ($) => {
+      const w = (2 * Math.PI) / $.T;
+      return { L: G / (w * w), T2: $.T * Math.sqrt(G / $.g2) };
+    },
+    text: (T, $) => `A small-angle pendulum on Earth, where g = 9.81 m/s², has a period of ${T.T} s. Find its length. Then find its period on ${T.g2}, where g = ${$.g2} m/s².`,
+    parts: [
+      num('L', ($) => $.L, 'm', { label: 'length' }),
+      num('T2', ($) => $.T2, 's', { label: 'period there' }),
+    ],
+    hints: [
+      String.raw`Square $T = 2\pi\sqrt{L/g}$ and solve for $L$.`,
+      'The length does not change on the trip. A smaller g makes a slower swing, by the square root of the ratio.',
+    ],
+    steps: ($) => [
+      String.raw`$L = gT^{2}/4\pi^{2} = ${texNum($.L)}\ \mathrm{m}$`,
+      String.raw`$T' = 2\pi\sqrt{L/g'} = ${texNum($.T2)}\ \mathrm{s}$`,
+    ],
+    sim: {
+      scenario: 'gravity',
+      setup: (s, $) => { s.kind = 'simple'; s.L = $.L; s.theta = 5 * DEG; s.Tmeas = $.T; },
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §15.4, Problem 43', { T: 1, g2: 1.62 }, { L: 0.248, T2: 2.461 }, {
+        note: 'The answer key prints 24.8 cm for a period of 1.00 s, with g = 9.80. This course gets 0.2485 m with g = 9.81, and the print grades. The period on the Moon is computed here.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch15.fade',
+    level: 2,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §15.5',
+    title: 'A swing that fades',
+    topics: ['damping'],
+    lab: 'resonance',
+    vars: {
+      p: range(1, 12, 0.5, '%', 0.01),
+      A0: range(4, 20, 1, 'cm', 0.01),
+      n: range(5, 30, 1),
+    },
+    derive: ($) => ({ loss: 100 * (1 - (1 - $.p) ** 2), An: $.A0 * (1 - $.p) ** $.n }),
+    second: ($) => {
+      let A = $.A0;
+      for (let i = 0; i < $.n; i += 1) A -= $.p * A;
+      return { loss: 100 * ($.p * (2 - $.p)), An: A };
+    },
+    text: (T) => `A lightly damped oscillator starts with amplitude ${T.A0} cm. The amplitude falls by ${T.p}% in each cycle. Find the percentage of the energy lost in each cycle, and the amplitude after ${T.n} cycles.`,
+    parts: [
+      num('loss', ($) => $.loss, '%', { label: 'energy lost each cycle' }),
+      num('An', ($) => $.An, 'm', { abs: 1e-5, label: 'amplitude after those cycles' }),
+    ],
+    hints: [
+      'The energy goes as the amplitude squared. Square the fraction of the amplitude that is left.',
+      'Each cycle leaves the same fraction of the amplitude it started with. Multiply by that fraction once for each cycle.',
+    ],
+    steps: ($) => [
+      String.raw`The energy left after a cycle is $(1 - p)^{2}$ of what it was, so the loss is $${texNum($.loss)}\%$`,
+      String.raw`$A = A_0(1 - p)^{n} = ${texNum($.An)}\ \mathrm{m}$`,
+    ],
+    sim: {
+      scenario: 'ring',
+      setup: (s, $) => {
+        // The damping that takes this share off the swing in one cycle.
+        const decay = -Math.log(1 - $.p) / (2 * Math.PI);
+        s.m = 1;
+        s.k = 100;
+        s.b = (2 * decay * Math.sqrt(s.m * s.k)) / Math.sqrt(1 + decay * decay);
+        s.A0 = $.A0;
+        s.t = 0;
+      },
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §15.5, Problem 51', { p: 3, A0: 10, n: 10 }, { loss: 5.91, An: 0.07374 }, {
+        note: 'The answer key prints 6%, which is 5.91% rounded. The starting amplitude and the ten cycles are ours.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
     kind: 'conceptual',
     id: 'ch15.concept-period',
     level: 1,

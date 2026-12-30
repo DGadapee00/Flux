@@ -65,7 +65,7 @@ function build(ctx) {
     win: createWindow(stage, { x: { name: '', unit: '', at: [-2.9, 3.4], n: 6 }, y: { name: '', unit: 'cm', times: 100, at: [-3.35, -2.1], n: 3, secret: true } }),
     curve: line(M.yellow), faint: [line(M.blue, { width: 1.6, opacity: 0.6 }), line(M.gold, { width: 1.6, opacity: 0.6 })], dot: stage.bead(0.1, M.yellow),
     tags: {
-      one: stage.tag('wave 1', { cls: 'part', color: CSS.blue, rank: 7 }), two: stage.tag('wave 2', { cls: 'part', color: CSS.gold, rank: 7 }), sum: stage.tag('what the string does', { cls: 'part', color: CSS.yellow, rank: 6, answer: true }), y: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
+      one: stage.tag('wave 1', { given: true, cls: 'part', color: CSS.blue, rank: 7 }), two: stage.tag('wave 2', { given: true, cls: 'part', color: CSS.gold, rank: 7 }), sum: stage.tag('what the string does', { cls: 'part', color: CSS.yellow, rank: 6, answer: true }), y: stage.tag('', { cls: 'live', color: CSS.yellow, rank: 9, answer: true }),
       hint: stage.tag('', { cls: 'hint', rank: 10 }),
     },
     offered: true,

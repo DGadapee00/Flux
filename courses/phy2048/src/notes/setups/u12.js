@@ -84,15 +84,6 @@ export default {
         vmax: [c.vmax, 0.2 * 1.57],
       }),
     },
-    {
-      tag: 'two waves',
-      lab: 'standing-wave',
-      scenario: 'book',
-      setup: (s) => { s.A = 0.4; s.n = 1; s.cycles = 0; },
-      read: (c) => ({
-        y: [c.y, 0.4],
-      }),
-    },
   ],
   s3: [
     {
@@ -135,6 +126,35 @@ export default {
     },
   ],
   s5: [
+    {
+      tag: 'a third of a cycle',
+      lab: 'superposition',
+      scenario: 'part',
+      read: (c) => ({ peak: [c.peak, 0.05] }),
+    },
+    {
+      tag: 'a longer path',
+      lab: 'superposition',
+      scenario: 'part',
+      setup: (s) => { s.phi = (2 * Math.PI * 1.5) / 2; },
+      read: (c) => ({ peak: [c.peak, 0.07071] }),
+    },
+    {
+      tag: 'two pulses',
+      lab: 'superposition',
+      scenario: 'pulses',
+      setup: (s) => { s.cycles = 1; },
+      read: (c) => ({ t: [c.t, 0.525], y: [c.y, 0] }),
+    },
+    {
+      tag: 'two waves',
+      lab: 'superposition',
+      scenario: 'stand',
+      setup: (s) => { s.A = 0.2; s.lambda = 2; s.v = 1; s.probe = 0.5; s.cycles = 0; },
+      read: (c) => ({ y: [c.y, 0.4] }),
+    },
+  ],
+  s6: [
     {
       tag: 'the hanger',
       lab: 'standing-wave',

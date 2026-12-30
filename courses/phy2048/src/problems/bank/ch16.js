@@ -1,8 +1,8 @@
 /** Ch 16 · Waves. OpenStax University Physics Vol. 1, §§16.1–16.6. */
 import { G } from '@flux/subjects/mechanics/constants.js';
 import {
-  lengthFromPitch, modeFrequency, tensionForSpeed, travelingWave, waveFromConstants, wavePower,
-  waveSpeed,
+  amplitudeFromSamples, lengthFromPitch, modeFrequency, tensionForSpeed, travelingWave, twoWaveAmplitude,
+  waveFromConstants, wavePower, waveSpeed,
 } from '@flux/subjects/mechanics/waves.js';
 import { choice, kase, mc, num, problem, range, texNum } from '../kit.js';
 
@@ -522,6 +522,195 @@ export default [
       }, { y: 0.4 }, {
         note: 'At x = 0.500 m and t = 0 the sum is 0.400 m. The section writes the sum and does not print this sample. Each wave still travels at ω/k.',
       }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch16.sum',
+    level: 2,
+    variety: ['configuration'],
+    src: 'OpenStax University Physics Vol. 1 §16.5',
+    title: 'Out of step',
+    topics: ['interference'],
+    lab: 'superposition',
+    vars: {
+      A: range(1, 8, 0.5, 'cm', 0.01),
+      lambda: range(0.8, 4, 0.1, 'm'),
+      phi: range(20, 160, 5, '°', Math.PI / 180),
+    },
+    derive: ($) => ({ peak: twoWaveAmplitude($.A, $.phi), path: ($.phi * $.lambda) / (2 * Math.PI) }),
+    second: ($) => ({
+      peak: amplitudeFromSamples((t) => $.A * Math.sin(2 * Math.PI * t) + $.A * Math.sin(2 * Math.PI * t + $.phi), 1),
+      path: $.lambda * ($.phi / (2 * Math.PI)),
+    }),
+    text: (T) => `Two waves travel the same way along a string. Each has amplitude ${T.A} cm and wavelength ${T.lambda} m. They are ${T.phi}° out of step. Find the amplitude of the sum. Then find how far one wave would have to shift along the string to bring the two into step.`,
+    parts: [
+      num('peak', ($) => $.peak, 'm', { abs: 1e-5, label: 'amplitude of the sum' }),
+      num('path', ($) => $.path, 'm', { label: 'shift' }),
+    ],
+    hints: [
+      String.raw`The sum has amplitude $2A\cos(\varphi/2)$. Take half the angle before the cosine.`,
+      'A full cycle, 360°, is one wavelength. The shift is the same fraction of a wavelength as the angle is of a cycle.',
+    ],
+    steps: ($) => [
+      String.raw`$A_{\mathrm{sum}} = 2A\cos(\varphi/2) = ${texNum($.peak)}\ \mathrm{m}$`,
+      String.raw`$\Delta r = \lambda\,\varphi/2\pi = ${texNum($.path)}\ \mathrm{m}$`,
+    ],
+    sim: {
+      scenario: 'part',
+      setup: (s, $) => { s.kind = 'same'; s.A = $.A; s.lambda = $.lambda; s.phi = $.phi; s.cycles = 0; },
+      read: (c) => ({ peak: c.peak }),
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §16.5, Problem 99', { A: 400, lambda: 2, phi: 60 }, { peak: 6.93, path: 0.3333 }, {
+        note: 'The answer key prints a sum of 6.93 m for two waves of 4.00 m, a phase of π/3, and a wavelength of 2.0 m. The shift is computed here.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch16.phase',
+    level: 3,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §16.5',
+    title: 'Find the phase from the sum',
+    topics: ['interference'],
+    lab: 'superposition',
+    vars: {
+      A: range(2, 8, 0.5, 'cm', 0.01),
+      R: range(2, 14, 0.5, 'cm', 0.01),
+      lambda: range(0.8, 6, 0.1, 'm'),
+    },
+    valid: ($) => $.R <= 1.9 * $.A && $.R >= 0.3 * $.A && Math.abs($.R - $.A) > 1e-6,
+    derive: ($) => {
+      const phi = 2 * Math.acos($.R / (2 * $.A));
+      return { phi, lag: (phi * $.lambda) / (2 * Math.PI) };
+    },
+    second: ($) => {
+      const phi = Math.acos(($.R * $.R) / (2 * $.A * $.A) - 1);
+      return { phi, lag: $.lambda * (phi / (2 * Math.PI)) };
+    },
+    text: (T) => `Two waves of amplitude ${T.A} cm and wavelength ${T.lambda} m travel the same way along a string. Their sum has amplitude ${T.R} cm. Find the phase difference in radians, taking the value between 0 and π. Then find how far one wave trails the other along the string.`,
+    parts: [
+      num('phi', ($) => $.phi, 'rad', { label: 'phase difference' }),
+      num('lag', ($) => $.lag, 'm', { label: 'distance behind' }),
+    ],
+    hints: [
+      String.raw`Set $2A\cos(\varphi/2)$ equal to the amplitude of the sum and solve for $\varphi/2$ first.`,
+      String.raw`Then $\Delta r/\lambda = \varphi/2\pi$.`,
+    ],
+    steps: ($) => [
+      String.raw`$\varphi = 2\cos^{-1}\!\left(A_{\mathrm{sum}}/2A\right) = ${texNum($.phi)}\ \mathrm{rad}$`,
+      String.raw`$\Delta r = \lambda\varphi/2\pi = ${texNum($.lag)}\ \mathrm{m}$`,
+    ],
+    sim: {
+      scenario: 'part',
+      setup: (s, $) => { s.kind = 'same'; s.A = $.A; s.lambda = $.lambda; s.phi = $.phi; s.cycles = 0; },
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §16.5, Problem 93', { A: 3, R: 5, lambda: 5.2 }, { phi: 1.17, lag: 0.9695 }, {
+        note: 'The answer key prints 1.17 rad. The distance is computed here.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    id: 'ch16.tension',
+    level: 3,
+    variety: ['unknown'],
+    src: 'OpenStax University Physics Vol. 1 §16.6',
+    title: 'Tune the tension',
+    topics: ['standing'],
+    lab: 'standing-wave',
+    vars: {
+      mu: range(2, 12, 0.5, 'g/m', 0.001),
+      L: range(1, 6, 0.5, 'm'),
+      n: range(2, 5, 1),
+      f: range(30, 120, 5, 'Hz'),
+    },
+    derive: ($) => {
+      const v = (2 * $.L * $.f) / $.n;
+      return { lambda: (2 * $.L) / $.n, v, F: tensionForSpeed($.mu, v) };
+    },
+    second: ($) => {
+      const f1 = $.f / $.n;
+      const lambda = (2 * $.L) / $.n;
+      return { lambda, v: 2 * $.L * f1, F: 4 * $.mu * $.L * $.L * f1 * f1 };
+    },
+    text: (T) => `A string of length ${T.L} m and mass per length ${T.mu} g/m is fixed at both ends. Driven at ${T.f} Hz, it holds a standing wave with ${T.n} loops. Find the wavelength, the wave speed, and the tension.`,
+    parts: [
+      num('lambda', ($) => $.lambda, 'm', { label: 'wavelength' }),
+      num('v', ($) => $.v, 'm/s', { label: 'wave speed' }),
+      num('F', ($) => $.F, 'N', { label: 'tension' }),
+    ],
+    hints: [
+      'Each loop is half a wavelength. Count how many halves fit in the length.',
+      String.raw`$v = f\lambda$. Then solve $v = \sqrt{F/\mu}$ for the tension, with $\mu$ in kg/m.`,
+    ],
+    steps: ($) => [
+      String.raw`$\lambda = 2L/n = ${texNum($.lambda)}\ \mathrm{m}$, so $v = f\lambda = ${texNum($.v)}\ \mathrm{m/s}$`,
+      String.raw`$F = \mu v^{2} = ${texNum($.F)}\ \mathrm{N}$`,
+    ],
+    sim: {
+      scenario: 'third',
+      setup: (s, $) => { s.L = $.L; s.mu = $.mu; s.m = $.F / G; s.n = $.n; s.A = 0.02; s.cycles = 0; },
+      read: (c) => ({ lambda: c.lambda, v: c.v, F: c.tension }),
+    },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §16.6, Problem 110', { mu: 7.5, L: 6, n: 4, f: 100 }, { lambda: 3, v: 300, F: 675 }, {
+        note: 'The section gives the string, the mode, and the frequency. It does not print an answer to this one. All three numbers here are computed.',
+      }),
+    ],
+  }),
+
+  problem({
+    ...U,
+    kind: 'conceptual',
+    id: 'ch16.concept-add',
+    level: 1,
+    variety: ['representation'],
+    src: 'OpenStax University Physics Vol. 1 §16.5',
+    title: 'When two waves meet',
+    topics: ['interference'],
+    lab: 'superposition',
+    vars: {
+      q: choice(
+        [1, 'Two pulses run toward each other on a string. After they meet, each pulse:'],
+        [2, 'Two equal waves travel the same way, half a cycle out of step. The string:'],
+        [3, 'Two equal waves travel the same way, in step. Compared with one wave alone, the sum has:'],
+      ),
+    },
+    derive: ($) => ({ ans: { 1: 'keeps', 2: 'flat', 3: 'twice' }[$.q] }),
+    second: ($) => {
+      if ($.q === 1) {
+        const pulse = (x) => Math.exp(-(x * x));
+        const y = (x, t) => pulse(x + 5 - t) - 0.5 * pulse(x - 5 + t);
+        return { ans: Math.abs(y(5, 10) - 1) < 1e-9 && Math.abs(y(-5, 10) + 0.5) < 1e-9 ? 'keeps' : 'bounces' };
+      }
+      const r = twoWaveAmplitude(1, $.q === 2 ? Math.PI : 0);
+      return { ans: r < 1e-9 ? 'flat' : Math.abs(r - 2) < 1e-9 ? 'twice' : 'bounces' };
+    },
+    text: (T) => T.q,
+    parts: [
+      mc('ans', [
+        ['keeps', 'goes on with the shape it had', 'The heights add while the pulses overlap. Neither pulse changes the other, so both leave as they came.'],
+        ['flat', 'is flat everywhere', 'Crest lies on trough at every place, so the heights cancel.'],
+        ['twice', 'twice the height and the same wavelength', 'Crest lies on crest. The heights add, and the crests stay as far apart as they were.'],
+        ['bounces', 'bounces back the way it came', 'Waves on one string pass through each other. A bounce needs an end or a change in the string.'],
+        ['short', 'the same height and half the wavelength', 'Adding two waves of one wavelength gives a wave of that same wavelength. The height is what changes.'],
+      ], ($) => $.ans),
+    ],
+    hints: [
+      'At each place, add the two heights, with their signs.',
+      'Adding does not change either wave. Picture each one going on alone.',
+    ],
+    steps: () => ['Heights add. In step, two equal waves make one twice as tall. Half a cycle out they cancel. Pulses pass through each other unchanged.'],
+    sim: { scenario: 'pulses', setup: (s) => { s.cycles = 0; } },
+    cases: [
+      kase('OpenStax University Physics Vol. 1 §16.5, waves pass through each other', { q: 1 }, { ans: 'keeps' }),
     ],
   }),
 
