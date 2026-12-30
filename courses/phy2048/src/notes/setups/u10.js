@@ -93,8 +93,8 @@ export default {
     },
     {
       tag: 'the fire hose',
-      lab: 'fire-hose',
-      scenario: 'book',
+      lab: 'bernoulli',
+      scenario: 'raised',
       read: (c) => ({
         v1: [c.v1, fv1],
         v2: [c.v2, fv2],

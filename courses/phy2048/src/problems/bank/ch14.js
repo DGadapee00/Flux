@@ -435,7 +435,7 @@ export default [
     src: 'OpenStax University Physics Vol. 1 §14.6',
     title: 'A nozzle up a ladder',
     topics: ['bernoulli', 'continuity'],
-    lab: 'fire-hose',
+    lab: 'bernoulli',
     vars: {
       Q: range(10, 60, 2, 'L/s', 0.001),
       d1: range(4, 8, 0.2, 'cm', 0.01),
@@ -443,7 +443,8 @@ export default [
       p1: range(0.8e6, 2.2e6, 0.02e6, 'Pa'),
       h: range(0, 20, 1, 'm'),
     },
-    valid: ($) => $.d1 > $.d2 * 1.3,
+    // The hose must be able to push that much through: no gauge pressure far below the air's.
+    valid: ($) => $.d1 > $.d2 * 1.3 && $.p2 > -5000,
     derive: ($) => {
       const v1 = flowSpeed($.Q, circleArea($.d1));
       const v2 = flowSpeed($.Q, circleArea($.d2));
@@ -471,8 +472,8 @@ export default [
       String.raw`$p_2 = ${texNum($.p2)}\ \mathrm{Pa}$`,
     ],
     sim: {
-      scenario: 'book',
-      setup: (s, $) => { s.Q = $.Q; s.d1 = $.d1; s.d2 = $.d2; s.p1 = $.p1; s.h = $.h; s.rho = 1000; },
+      scenario: 'raised',
+      setup: (s, $) => { s.Q = $.Q; s.d1 = $.d1; s.d2 = $.d2; s.p1 = $.p1; s.h1 = 0; s.h2 = $.h; s.rho = 1000; },
       read: (c) => ({ v1: c.v1, v2: c.v2, p2: c.p2 }),
     },
     cases: [

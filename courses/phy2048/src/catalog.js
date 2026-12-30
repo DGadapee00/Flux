@@ -93,7 +93,7 @@ export const UNITS = [
     title: 'Fluid mechanics',
     chapters: ['14'],
     date: null,
-    labs: ['pressure-depth', 'buoyancy', 'bernoulli', 'brake-hydraulics', 'fire-hose'],
+    labs: ['pressure-depth', 'buoyancy', 'bernoulli', 'brake-hydraulics'],
     coming: [],
   },
   {
@@ -158,7 +158,7 @@ export function unitById(id) {
 }
 
 /** Labs that were folded into another. A saved link to the old one opens the new one. */
-export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit' };
+export const MOVED = { skydiver: 'drag', 'iss-orbit': 'orbit', 'fire-hose': 'bernoulli' };
 
 /** The shell's names for these: a unit is what other courses call an exam. */
 export const EXAMS = UNITS;
@@ -208,7 +208,6 @@ export const LAB_META = {
   buoyancy: { id: 'buoyancy', exam: 'u10', title: 'Buoyancy' },
   bernoulli: { id: 'bernoulli', exam: 'u10', title: 'Bernoulli' },
   'brake-hydraulics': { id: 'brake-hydraulics', exam: 'u10', title: 'Brake hydraulics', app: true },
-  'fire-hose': { id: 'fire-hose', exam: 'u10', title: 'Fire hose', app: true },
   'spring-mass': { id: 'spring-mass', exam: 'u11', title: 'Spring and mass' },
   pendulum: { id: 'pendulum', exam: 'u11', title: 'Pendulum' },
   resonance: { id: 'resonance', exam: 'u11', title: 'Resonance' },

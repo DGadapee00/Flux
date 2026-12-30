@@ -50,3 +50,8 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/orbit.js` | A path and a dot. You now drag the launch, with its speed and energy beside it |
 | `labs/kepler.js` | Two outlined wedges. The body now sweeps equal areas, and you drag the ellipse |
 | `labs/iss-orbit.js` | Folded into `orbit` |
+| `labs/pressure-depth.js` | Four arrows and a box. A diver now goes down beside the dam. Its pistons stay in `brake-hydraulics` |
+| `labs/buoyancy.js` | An outline in an outline. You now push the body under and let go |
+| `labs/bernoulli.js` | An outline of a pipe. Drops now speed up in the neck, beside the energy bars |
+| `labs/fire-hose.js` | Folded into `bernoulli` |
+| `labs/brake-hydraulics.js` | Two rectangles. A pedal now moves two pistons and a disc |

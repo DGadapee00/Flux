@@ -3,6 +3,7 @@
  * nose points along +x, about one unit long. `side` bodies are seen from the side and stand on y = 0. `top`
  * bodies are seen from above. No sums: a lab gives every place and angle.
  */
+import { createLines } from '@flux/shells/scene/bodies.js';
 import { M, THREE, iron } from '@flux/shells/scene/stage.js';
 
 export const v3 = (...q) => new THREE.Vector3(...q);
@@ -205,6 +206,43 @@ export function createFace(stage, { n = 4, color = M.blue, opacity = 0.24, answe
         pos.set([x, y, z], i * 3);
       }
       g.attributes.position.needsUpdate = true;
+    },
+  };
+}
+
+/** A wound spring between any two points, redrawn as it stretches. */
+export function createSpring(stage, { coils = 9, radius = 0.17, color = 0xd8d2cc, width = 2.8, n = 260 } = {}) {
+  const line = createLines(stage, { color, width, opacity: 1, most: n });
+  return {
+    o: line.o,
+    draw([x0, y0], [x1, y1], z = 0.05) {
+      const L = Math.hypot(x1 - x0, y1 - y0) || 1e-6;
+      const [ex, ey] = [(x1 - x0) / L, (y1 - y0) / L];
+      const lead = Math.min(0.14, 0.12 * L);
+      line.draw(Array.from({ length: n }, (_, i) => {
+        const f = i / (n - 1);
+        const g = Math.min(1, Math.max(0, (f - 0.04) / 0.92));
+        const r = radius * Math.min(1, g / 0.05, (1 - g) / 0.05);
+        const a = f < 0.04 ? (f / 0.04) * lead : f > 0.96 ? L - ((1 - f) / 0.04) * lead : lead + g * (L - 2 * lead);
+        const side = r * Math.sin(2 * Math.PI * coils * g);
+        return [x0 + ex * a - ey * side, y0 + ey * a + ex * side, z + r * Math.cos(2 * Math.PI * coils * g)];
+      }));
+    },
+    hide() { line.draw(); },
+  };
+}
+
+/** Many small dots that move together, such as air or water. `draw` takes a list of places. */
+export function createDots(stage, { most = 200, color = M.white, r = 0.04, opacity = 0.85, answer = true } = {}) {
+  const o = stage.add(new THREE.InstancedMesh(new THREE.SphereGeometry(r, 10, 8), new THREE.MeshBasicMaterial({ color, transparent: true, opacity }), most), answer);
+  o.frustumCulled = false;
+  const m = new THREE.Matrix4();
+  return {
+    o,
+    draw(points = []) {
+      o.count = Math.min(most, points.length);
+      for (let i = 0; i < o.count; i++) o.setMatrixAt(i, m.makeTranslation(points[i][0], points[i][1], points[i][2] ?? 0));
+      o.instanceMatrix.needsUpdate = true;
     },
   };
 }

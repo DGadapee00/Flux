@@ -72,3 +72,36 @@ export function shortUnit(most, unit) {
   const [k, letter] = [[1e12, 'T'], [1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'µ']].find(([size]) => Math.abs(most) >= 1.5 * size) || [1, ''];
   return { unit: letter + unit, times: 1 / k };
 }
+
+/**
+ * Time for a motion that repeats. It runs from 0 to `end` and starts again, so `end` holds whole cycles. When the state
+ * names a moment, opening a setup runs to it and stops there.
+ */
+export const loopClock = ({ key, end, watch = 6 }) => ({
+  markKey: key,
+  end,
+  pace(s) {
+    s.run.speed = end(s) / (typeof watch === 'function' ? watch(s) : watch);
+    Object.assign(s.run, { key, mark: s[key] });
+  },
+  seek(s) {
+    if (s.run.mark != null) s[key] = s.run.mark;
+  },
+  begin(s) {
+    s.run.goal = s.run.mark > 0 ? s.run.mark : null;
+    s[key] = 0;
+  },
+  tick(dt, s) {
+    const { run } = s;
+    if (!run.playing) return false;
+    s[key] += dt * run.rate * run.speed;
+    if (run.goal != null && s[key] >= run.goal) {
+      s[key] = run.goal;
+      Object.assign(run, { playing: false, goal: null });
+    } else if (s[key] >= end(s)) s[key] %= end(s);
+    return true;
+  },
+  replay(s) {
+    s.run.goal = null;
+  },
+});
