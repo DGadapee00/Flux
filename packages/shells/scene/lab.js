@@ -8,9 +8,12 @@ import { advance, newRun, rebase } from './run.js';
 const id = (lab, key) => `${lab}-${key}`;
 
 /** Sliders as `[key, label, [min, max, step], css colour]`, where the range may be a function of the state, and buttons as `[key, label]`.
+ * `choices` are lists to pick from, as `[key, label, [[value, text], …]]`.
  * A fifth entry marks a slider that runs over log₁₀ of an SI value. It is the factor from SI to the unit in the label, which the number box shows. */
 function controls(spec) {
-  return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${spec.sliders
+  return `<div class="scene-chips" id="scene-chips" role="group" aria-label="Scenario"></div>${(spec.choices || [])
+    .map(([key, label, list]) => `<label class="field" id="${id(spec.id, key)}-field"><span>${label}</span><select id="${id(spec.id, key)}">${list.map(([v, text]) => `<option value="${v}">${text}</option>`).join('')}</select></label>`)
+    .join('')}${spec.sliders
     .map(([key, label, range, hue, log]) => [key, label, ...(typeof range === 'function' ? [0, 1, 0.01] : range), hue, log])
     .map(([key, label, lo, hi, step, hue, log]) => `<label class="field" id="${id(spec.id, key)}-field"${hue ? ` style="--hue:${hue}"` : ''}><span>${label}</span><div class="slider-row"><input type="range" id="${id(spec.id, key)}" min="${lo}" max="${hi}" step="${step}" value="${lo}"${log ? ` data-log="${log}"` : ''} /></div></label>`)
     .join('')}<div class="scene-row">${spec.moves === false ? '' : `<button type="button" class="btn" id="${id(spec.id, 'play')}">Pause</button><button type="button" class="btn" id="${id(spec.id, 'slow')}" aria-pressed="false">¼ speed</button>`}${(spec.switches || [])
@@ -49,6 +52,16 @@ export const createDefineScene = (defineLab) => function defineScene(spec) {
           api.bump(false);
         });
       }
+      for (const [key] of spec.choices || []) {
+        el(key).addEventListener('change', (e) => {
+          const s = api.slice();
+          if (spec.set) spec.set(s, key, e.target.value);
+          else s[key] = e.target.value;
+          s.run.stopAt = null;
+          s.run.touched = true;
+          api.bump(false);
+        });
+      }
       el('play')?.addEventListener('click', () => {
         api.toggleSweep();
       });
@@ -78,6 +91,10 @@ export const createDefineScene = (defineLab) => function defineScene(spec) {
         if (value < Number(input.min)) Object.assign(input, { min: String(value), step: 'any' });
         if (value > Number(input.max)) input.max = String(value);
         input.value = String(value);
+      }
+      for (const [key] of spec.choices || []) {
+        el(`${key}-field`).hidden = !!spec.hidden?.(s, key);
+        el(key).value = read(s, key);
       }
       if (el('play')) el('play').textContent = s.run.playing ? 'Pause' : 'Play';
       el('slow')?.setAttribute('aria-pressed', String(s.run.rate === 0.25));

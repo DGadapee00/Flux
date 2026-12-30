@@ -22,3 +22,19 @@ second check, the same predictions and the same scenario names, so saved progres
 | `labs/banked-curve.js` | A block on a tilted line. It is now a road seen along itself, with the safe speeds, and the whole curve in 3D |
 | `labs/elevator-scale.js` | A box in a shaft. It is now a trip in a cab beside what the scale reads |
 | `labs/drag.js`, `labs/skydiver.js` | Two graphs of the same idea. They are one lab, `drag`. A link to `skydiver` opens it |
+| `labs/work-energy.js` | Bars beside a box. The bars now step from the energy at the start to the energy at the end while a person pushes the crate |
+| `labs/work-path.js` | One path with a number. Three paths now race to a point you drag, and their work is graphed |
+| `labs/track.js` | A dot on a curve. It is now a cart with riders, and its energies are stacked along the track |
+| `labs/energy-diagram.js` | A curve with a dot. A body now moves on a wire under its own curve, and you drag the energy line |
+| `labs/automotive-power.js` | A graph with sliders. It is now a car on a hill you tilt, with each share of the power stacked |
+| `labs/impulse.js` | A graph above two arrows. It is now a ball or a person being stopped, and you drag the pulse |
+| `labs/collide.js` | Two boxes and four bars. The carts now run, hit and leave, with their momenta stacked |
+| `labs/collide-2d.js` | Two circles with arrows. The discs now glance, and their momenta close a triangle |
+| `labs/center-of-mass.js` | Dots. It is now a plank on a pivot, a hoop, and a shell that bursts in flight |
+| `labs/rocket.js` | A speed graph with two arrows. The rocket now burns its fuel as it goes |
+| `labs/crumple-zone.js` | A box under a graph. It is now a driver who stops over a distance you set |
+| `labs/crash-reconstruction.js` | Two boxes. It is now a crash that runs, and a skid you measure |
+| `labs/rotor.js` | A circle with arrows. It is now a wheel that turns beside its graphs |
+| `labs/inertia.js` | Outlines. It is now a set of solids you hold on an axis you move |
+| `labs/massive-pulley.js` | A circle and two boxes. The wheel now has mass you can see, beside the light one |
+| `labs/helicopter-rotor.js` | A line drawing. It is now a machine whose rotor spins up |
