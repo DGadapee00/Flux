@@ -188,7 +188,7 @@ export default defineLab({
       body: [
         String.raw`$L_z = ${fmt(computed.Lz)}$ kg·m²/s about this origin. The miss distance is ${fmt(computed.miss)} m.`,
         state.scenarioId === 'meteor'
-          ? 'The book prints 7.50×10⁸ kg·m²/s into the page, and a torque of 7.5×10⁵ N·m the same way. The 25 km position is where the observer looks, at that instant.'
+          ? 'Both the angular momentum and the torque point into the page, so the angular momentum grows. The 25 km position is where the observer looks, at that instant.'
           : 'Move the origin onto the particle’s line and the angular momentum drops to zero. The particle did not change. The reference point did.',
         Math.abs(state.ay) + Math.abs(state.ax) > 0
           ? 'A force changes L. The torque about this origin is the rate of that change.'

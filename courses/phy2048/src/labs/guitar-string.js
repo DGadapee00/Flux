@@ -258,7 +258,7 @@ export default defineLab({
       title: heavy ? 'The heavier string' : 'The high E',
       body: [
         String.raw`This string's wave speed is $${fmt(computed.v)}$ m/s, so an open length of $${fmt(state.length)}$ m sounds at $${fmt(computed.f)}$ Hz. The high E in the section is $3.09\times 10^{-4}\ \mathrm{kg/m}$ at $56.40\ \mathrm{N}$, and $427.23\ \mathrm{m/s}$. The same speed on the low E, about twenty times heavier, takes about $1055\ \mathrm{N}$.`,
-        '<b>What the course model leaves out.</b> A real guitar does not put 1055 N on the low E. It tunes that string to 82.41 Hz, so the wave is slower and the tension stays ordinary. The picture vibrates once a second, not at the real pitch, and the swing is enlarged. The plot is a 2.00 mm pluck, an illustrative amplitude. Frets, the body, and stiffness of a real string are not in v = √(F/μ).',
+        '<b>What the model leaves out.</b> A real guitar does not put 1055 N on the low E. It tunes that string to 82.41 Hz, so the wave is slower and the tension stays ordinary. The picture vibrates once a second, not at the real pitch, and the swing is enlarged. The plot is a 2.00 mm pluck, an illustrative amplitude. Frets, the body, and stiffness of a real string are not in v = √(F/μ).',
       ],
     };
   },

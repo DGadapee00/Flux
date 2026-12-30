@@ -16,7 +16,7 @@ export default {
       ],
       lambdaMin: [
         [($) => $.v / $.fLow, 'That is the longest wavelength. The shortest one uses the highest frequency.'],
-        [($) => $.lambdaMin * 100, 'That is the wavelength in centimetres typed as metres. Divide by 100.'],
+        [($) => $.lambdaMin * 100, 'That is the wavelength in centimeters typed as meters. Divide by 100.'],
       ],
     },
   },
@@ -92,11 +92,11 @@ export default {
     traps: {
       r1: [
         [($) => $.x + $.y1, 'That adds the two sides. The path is the hypotenuse.'],
-        [($) => $.x, 'That is only the distance along the centre line. The speaker is off that line.'],
+        [($) => $.x, 'That is only the distance along the center line. The speaker is off that line.'],
       ],
       r2: [
         [($) => $.x + $.y2, 'That adds the two sides. The path is the hypotenuse.'],
-        [($) => $.x, 'That is only the distance along the centre line. The speaker is off that line.'],
+        [($) => $.x, 'That is only the distance along the center line. The speaker is off that line.'],
       ],
       f: [
         [($) => $.speed / Math.abs($.r2 - $.r1), 'That left out the 2. The first minimum is half a wavelength, so λ = 2|r2 − r1|.'],

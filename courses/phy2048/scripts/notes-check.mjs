@@ -8,6 +8,7 @@
  * header.top with a legend and a toc, and sections grouped into parts (DECISIONS.md, D32).
  * No word count (D16), and no fixed box recipe (D32).
  */
+import { sourceTalk } from './source-talk.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,6 +56,10 @@ for (const [key, set] of Object.entries(NOTES)) {
   }
   const html = fs.readFileSync(file, 'utf8');
   if (html.includes('$')) fail(name, 'a dollar sign is not a math delimiter in the notes');
+  for (const line of html.split('\n')) {
+    const talk = !line.includes('Sources:') && sourceTalk(text(line));
+    if (talk) fail(name, `talks about its source ("${talk}"): ${text(line).slice(0, 120)}`);
+  }
 
   const found = [...html.matchAll(/<section class="topic" id="([^"]+)">\s*<h2[^>]*>([\s\S]*?)<\/h2>/g)].map((m) => ({
     id: m[1],

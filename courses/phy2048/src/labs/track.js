@@ -302,7 +302,7 @@ export default defineLab({
     h.zeroName.position.set(X0 + 10.4, Y0 + state.zero + 0.3, 0);
     const { i, u } = locate(state);
     const here = ps[i].p(u);
-    // The cart rides on top of the track: offset along the normal on the side away from the loop's centre.
+    // The cart rides on top of the track: offset along the normal on the side away from the loop's center.
     const d = ps[i].d(u);
     const dl = Math.hypot(d.x, d.y) || 1;
     const n = { x: -d.y / dl, y: d.x / dl };

@@ -144,7 +144,7 @@ export default {
       ],
       a: [
         [($) => $.ac + Math.abs($.aT), 'That adds the two parts as numbers. They are perpendicular, so add them as vectors: √(a_c² + a_T²).'],
-        [($) => Math.abs($.aT), 'That is only the part along the motion. On a circle the acceleration also has a part toward the centre.'],
+        [($) => Math.abs($.aT), 'That is only the part along the motion. On a circle the acceleration also has a part toward the center.'],
       ],
       ang: [
         [() => 90, 'The acceleration is perpendicular to the velocity only when the speed is steady. Here the speed changes.'],

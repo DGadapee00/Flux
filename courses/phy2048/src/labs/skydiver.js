@@ -177,7 +177,7 @@ export default defineLab({
       body: [
         String.raw`In free fall drag grows as $v^2$ until $\tfrac12\rho CAv^2 = mg$: at $v_t = ${fmt(computed.vt1, 4)}$ m/s the jumper stops speeding up. Most of that speed is reached in the first ten seconds.`,
         String.raw`The canopy raises the drag area $CA$ from $${fmt(state.C * state.A, 3)}$ to $${fmt(state.canopy, 3)}\ \mathrm{m^2}$. At the opening speed drag is now far more than the weight, so the net force points up and the jumper slows, until drag falls back to $mg$ at $${fmt(computed.vt2, 3)}$ m/s. The terminal speed fell by $\sqrt{${fmt(state.canopy / (state.C * state.A), 3)}} = ${fmt(computed.ratio, 3)}$. The yellow line marks it.`,
-        String.raw`<b>What the course model leaves out.</b> A real canopy opens over two or three seconds, not at once; the model's sudden opening overstates the jolt. The air is denser near the ground than at jump altitude, so terminal speed falls as the jumper descends. A ram-air canopy also glides forward, and the jumper steers it. The canopy's drag area here is an illustrative value, not a maker's figure.`,
+        String.raw`<b>What the model leaves out.</b> A real canopy opens over two or three seconds, not at once; the model's sudden opening overstates the jolt. The air is denser near the ground than at jump altitude, so terminal speed falls as the jumper descends. A ram-air canopy also glides forward, and the jumper steers it. The canopy's drag area here is an illustrative value, not a maker's figure.`,
       ],
     };
   },

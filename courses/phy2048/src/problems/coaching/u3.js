@@ -170,7 +170,7 @@ export default {
   'ch6.loop': {
     traps: {
       N: [
-        [($) => $.m * (($.vTop * $.vTop) / $.r + G), 'At the top the seat pushes down, the same way as gravity. Both point to the centre: N = m(v²/r − g).'],
+        [($) => $.m * (($.vTop * $.vTop) / $.r + G), 'At the top the seat pushes down, the same way as gravity. Both point to the center: N = m(v²/r − g).'],
         [($) => $.m * G, 'The seat force is not the weight. At the top the two together supply mv²/r.'],
       ],
       vMin: [

@@ -22,7 +22,7 @@ import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
 const BUILDING = 1e6;
 const SPAN = 8;
 const SAMPLES = 161;
-/** Drawing metres per real metre of sway, and the factor on the beam angle. Both are named in the coach. */
+/** Drawing meters per real meter of sway, and the factor on the beam angle. Both are named in the coach. */
 const SWAY = 28;
 const ANGLE = 8;
 const BX = -4.05;
@@ -65,7 +65,7 @@ function pose(state) {
   return { T: row.T, L: row.L, I: row.I, x: p.x, th: p.th, run: row.run };
 }
 
-/** A stepped tower, closed, in drawing coordinates. The sway is added at the centre. */
+/** A stepped tower, closed, in drawing coordinates. The sway is added at the center. */
 const TOWER = [
   [-1.15, -3.3], [1.15, -3.3], [1.15, -0.35], [0.78, -0.35], [0.78, 1.2],
   [0.48, 1.2], [0.48, 2.4], [0.2, 2.4], [0.2, 3.05], [0.055, 3.05],
@@ -250,7 +250,7 @@ export default defineLab({
       title: oppose ? 'The beam moves the other way' : 'Tune the length to the sway',
       body: [
         String.raw`A sway of $${fmt(state.f)}$ Hz has period $${fmt(computed.T)}$ s. A uniform beam about one end needs length $${fmt(computed.L)}$ m. The mass, $${fmt(state.m)}$ kg, cancels. At this instant the building is at $${fmt(computed.x)}$ m and the beam is at $${fmt(computed.th)}$ rad.`,
-        '<b>What the course model leaves out.</b> The picture stretches the sway about 28 times and the angle about 8 times, so a few centimetres and a few degrees can be seen. The plots beside the tower are the true values. The building mass, 1.00×10⁶ kg, is not in the section. A real tower is not a rigid block on one spring, and the damper is often a tuned mass or a water tank, not a uniform beam. The small-angle equations miss a large storm.',
+        '<b>What the model leaves out.</b> The picture stretches the sway about 28 times and the angle about 8 times, so a few centimetres and a few degrees can be seen. The plots beside the tower are the true values. The building mass, 1.00×10⁶ kg, is not in the section. A real tower is not a rigid block on one spring, and the damper is often a tuned mass or a water tank, not a uniform beam. The small-angle equations miss a large storm.',
       ],
     };
   },

@@ -21,9 +21,9 @@ const FORCE = QUANTITY_COLORS.a;
 
 const base = { rho: 1000, depth: 80, width: 500, F1: 500, d1: 0.005, d2: 0.025, x1: 0.02, rho1: 1000, rho2: 800, h2: 0.2 };
 const SCENARIOS = [
-  { ...base, id: 'dam', name: 'The book’s dam, 500 m by 80.0 m' },
+  { ...base, id: 'dam', name: 'A dam, 500 m by 80.0 m' },
   { ...base, id: 'wide', name: 'Same depth, twice the width', width: 1000 },
-  { ...base, id: 'brakes', name: 'The book’s wheel cylinder' },
+  { ...base, id: 'brakes', name: 'A brake’s two cylinders' },
   { ...base, id: 'utube', name: 'Two liquids in an open U-tube' },
 ];
 
@@ -51,7 +51,7 @@ export default defineLab({
   id: 'pressure-depth',
   exam: 'u10',
   title: 'Pressure and depth',
-  hint: 'Pressure is ρgh. A wider lake at the same depth pushes no harder per square metre. The pistons share one pressure, so the forces scale with the areas.',
+  hint: 'Pressure is ρgh. A wider lake at the same depth pushes no harder per square meter. The pistons share one pressure, so the forces scale with the areas.',
   orbit: false,
   fit: { w: 12.4, h: 8.2 },
   camera: { pos: new THREE.Vector3(0, 0.2, 22), target: new THREE.Vector3(0, 0.2, 0) },

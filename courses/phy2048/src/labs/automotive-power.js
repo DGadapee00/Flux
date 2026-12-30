@@ -9,8 +9,8 @@
  * Numbers: OpenStax University Physics Vol. 1 §7.4, "Automotive Power Driving Uphill": 1200 kg, a 15%
  * grade, 90 km/h, 25% of the power lost; the book prints 58 kW, about 78 hp, with g = 9.8 m/s². Drag
  * areas from §6.4's problems: a Toyota Camry 0.70 m², a Hummer H2 2.44 m²; air at 1.21 kg/m³ as in §6.4.
- * The rolling-resistance coefficient, 0.010, is an illustrative value for car tyres on asphalt, not a
- * measured one. The masses, 1500 kg for the sedan and 2900 kg for the SUV, are round illustrative figures. The check counts energy over one kilometre of road and divides by the time it takes.
+ * The rolling-resistance coefficient, 0.010, is an illustrative value for car tires on asphalt, not a
+ * measured one. The masses, 1500 kg for the sedan and 2900 kg for the SUV, are round illustrative figures. The check counts energy over one kilometer of road and divides by the time it takes.
  */
 import * as THREE from 'three';
 import { G } from '@flux/subjects/mechanics/constants.js';
@@ -25,7 +25,7 @@ const FORCE = QUANTITY_COLORS.a;
 const BASE = -3.6;
 
 const SCENARIOS = [
-  { id: 'book', name: 'The book’s car: 1200 kg up a 15% grade at 90 km/h, 25% lost', model: 'share', m: 1200, grade: 15, kmh: 90, share: 25, CA: 0.7, Crr: 0.01 },
+  { id: 'book', name: 'A 1200 kg car up a 15% grade at 90 km/h, 25% lost', model: 'share', m: 1200, grade: 15, kmh: 90, share: 25, CA: 0.7, Crr: 0.01 },
   { id: 'highway', name: 'A Camry on a level highway at 100 km/h', model: 'forces', m: 1500, grade: 0, kmh: 100, share: 25, CA: 0.7, Crr: 0.01 },
   { id: 'hummer', name: 'A Hummer H2 up a 6% grade at 100 km/h', model: 'forces', m: 2900, grade: 6, kmh: 100, share: 25, CA: 2.44, Crr: 0.01 },
 ];
@@ -59,7 +59,7 @@ export default defineLab({
     {
       id: 'ap-speed',
       scenario: 'book',
-      ask: String.raw`The book's car climbs the same hill at $180\ \mathrm{km/h}$ instead of $90$, still losing a quarter of its power. What happens to the power it needs?`,
+      ask: String.raw`The car climbs the same hill at $180\ \mathrm{km/h}$ instead of $90$, still losing a quarter of its power. What happens to the power it needs?`,
       apply(s) { s.kmh *= 2; },
       watch: [{ id: 'total', label: 'the power', get: (c) => c.total }],
       mode: 'factor',
@@ -153,7 +153,7 @@ export default defineLab({
     computed.hp = computed.total / W_PER_HP;
   },
   second(state) {
-    // Energy over one kilometre of road, divided by the time to drive it.
+    // Energy over one kilometer of road, divided by the time to drive it.
     const d = 1000;
     const v = state.kmh / 3.6;
     const rise = (d * (state.grade / 100)) / Math.sqrt(1 + (state.grade / 100) ** 2);
@@ -260,7 +260,7 @@ export default defineLab({
       body: [
         String.raw`The speed does not change, so the net work is zero and the drive force balances gravity's pull down the slope and the losses. Power is force times speed: climbing takes $mgv\sin\theta = ${fmt(computed.climb / 1000, 3)}$ kW of the $${fmt(computed.total / 1000, 3)}$ kW.`,
         state.model === 'share'
-          ? String.raw`The book lumps every loss into a quarter of the power, so $0.75P = mgv\sin\theta$. That is a fair figure for one hill at one speed. It cannot tell you what happens at another speed.`
+          ? String.raw`Every loss is lumped into a quarter of the power here, so $0.75P = mgv\sin\theta$. That is a fair figure for one hill at one speed. It cannot tell you what happens at another speed.`
           : String.raw`Drag needs $\tfrac12\rho CAv^2 \times v$: it grows as the cube of the speed. Rolling resistance needs $C_{rr}mg\cos\theta \times v$, which grows only in proportion. At highway speed drag is the bigger loss for most cars.`,
         String.raw`<b>What the model leaves out.</b> This is the power at the wheels. The engine burns about three times as much, because most of the fuel's energy leaves as heat through the radiator and the exhaust. Wind, and the drivetrain's own friction, are left out. The rolling-resistance coefficient and the two highway cars' masses are illustrative values.`,
       ],

@@ -51,7 +51,7 @@ export default defineLab({
       ],
       mode: 'dir',
       expect: { lost: 'bigger' },
-      why: String.raw`An elastic collision keeps the kinetic energy, so the loss is zero. Sticking throws away the motion relative to the centre of mass, which is the most this collision can lose. Momentum is conserved in both.`,
+      why: String.raw`An elastic collision keeps the kinetic energy, so the loss is zero. Sticking throws away the motion relative to the center of mass, which is the most this collision can lose. Momentum is conserved in both.`,
     },
     {
       id: 'collide-speed',

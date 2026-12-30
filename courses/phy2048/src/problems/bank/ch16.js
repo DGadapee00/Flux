@@ -102,7 +102,7 @@ export default [
     ],
     hints: [
       'The crest moves one wavelength in one period. The speed is that shift divided by the time.',
-      'Convert centimetres to metres before reporting the speed. Then T = λ/v and f = 1/T.',
+      'Convert centimetres to meters before reporting the speed. Then T = λ/v and f = 1/T.',
     ],
     steps: ($) => [
       String.raw`$v = ${texNum($.v)}\ \mathrm{m/s}$`,
@@ -149,7 +149,7 @@ export default [
       T: (2 * Math.PI) / $.omega,
       v: $.omega / $.k,
     }),
-    text: (T) => `A wave on a string is y = ${T.A} sin(${T.k} x − ${T.omega} t), with x and y in metres and t in seconds. Find the wavelength, the period, and the wave speed. Keep the calculator in radians.`,
+    text: (T) => `A wave on a string is y = ${T.A} sin(${T.k} x − ${T.omega} t), with x and y in meters and t in seconds. Find the wavelength, the period, and the wave speed. Keep the calculator in radians.`,
     parts: [
       num('lambda', ($) => $.lambda, 'm', { label: 'wavelength' }),
       num('T', ($) => $.T, 's', { label: 'period' }),
@@ -207,7 +207,7 @@ export default [
       vmax: $.A * $.omega,
       v: $.omega / $.k,
     }),
-    text: (T) => `The same wave is y = ${T.A} sin(${T.k} x − ${T.omega} t), in metres and seconds. Find the largest transverse speed of a point on the string, and the speed of the wave.`,
+    text: (T) => `The same wave is y = ${T.A} sin(${T.k} x − ${T.omega} t), in meters and seconds. Find the largest transverse speed of a point on the string, and the speed of the wave.`,
     parts: [
       num('vmax', ($) => $.vmax, 'm/s', { label: 'maximum particle speed' }),
       num('v', ($) => $.v, 'm/s', { label: 'wave speed' }),
@@ -492,7 +492,7 @@ export default [
       const left = travelingWave({ A: $.A, k: $.k, omega: -$.omega, x: $.x, t: $.t }).y;
       return { y: right + left };
     },
-    text: (T) => `Two waves of equal amplitude travel opposite ways on one string: y₁ = ${T.A} sin(${T.k} x − ${T.omega} t) and y₂ = ${T.A} sin(${T.k} x + ${T.omega} t), in metres and seconds. Find y at x = ${T.x} m and t = ${T.t} s.`,
+    text: (T) => `Two waves of equal amplitude travel opposite ways on one string: y₁ = ${T.A} sin(${T.k} x − ${T.omega} t) and y₂ = ${T.A} sin(${T.k} x + ${T.omega} t), in meters and seconds. Find y at x = ${T.x} m and t = ${T.t} s.`,
     parts: [
       num('y', ($) => $.y, 'm', { abs: 1e-4, label: 'resultant height' }),
     ],

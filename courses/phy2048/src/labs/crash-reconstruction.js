@@ -18,7 +18,7 @@ const VEL = QUANTITY_COLORS.v;
 const MODELS = [['stop', 'The car stops, the truck skids'], ['stick', 'They stick and skid as one']];
 
 const SCENARIOS = [
-  { id: 'book', name: 'The book’s crash: 1200 kg into a parked 3000 kg truck, 10 m, μ = 0.62', model: 'stop', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
+  { id: 'book', name: '1200 kg into a parked 3000 kg truck, 10 m, μ = 0.62', model: 'stop', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
   { id: 'stick', name: 'The same crash, if they had stuck', model: 'stick', mc: 1200, mt: 3000, d: 10, mu: 0.62 },
   { id: 'long', name: 'A longer skid, 20 m', model: 'stop', mc: 1200, mt: 3000, d: 20, mu: 0.62 },
 ];
@@ -201,14 +201,14 @@ export default defineLab({
   },
   coach(state, computed) {
     const reading = state.model === 'stick'
-      ? 'This reading locks the car to the truck. The skid speed is the shared speed, so the car was faster before the hit than in the book’s reading.'
-      : 'This is the book’s reading: the car stops, and the truck carries the whole momentum away into the skid.';
+      ? 'This reading locks the car to the truck. The skid speed is the shared speed, so the car was faster before the hit than if it had stopped dead.'
+      : 'In this reading the car stops dead, and the truck carries the whole momentum away into the skid.';
     return {
       title: 'A skid is a speed',
       body: [
         String.raw`Friction $\mu = ${fmt(state.mu, 2)}$ over $${fmt(state.d)}$ m means the truck was moving at $${fmt(computed.vT)}$ m/s just after the hit. The car’s speed before it was $${fmt(computed.vC)}$ m/s.`,
         reading,
-        String.raw`<b>What the course model leaves out.</b> A real skid is not one constant $\mu$, the vehicles can spin, and energy also goes into bending metal. The book rounds $\sqrt{2\mu g d}$ to 11.0 m/s and prints 27.5 m/s for the car. The unrounded truck speed is 11.03 m/s.`,
+        String.raw`<b>What the model leaves out.</b> A real skid is not one constant $\mu$, the vehicles can spin, and energy also goes into bending metal.`,
       ],
     };
   },

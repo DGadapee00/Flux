@@ -43,7 +43,7 @@ const SCENARIOS = [
   { id: 'swirl', name: 'A swirl of 5 N/m', field: 'swirl', path: 'straight', m: 2, k: 20, mu: 0.3, c: 5 },
 ];
 
-/** A path as legs: a line from a to b, or an arc about the centre from angle t0 to t1. */
+/** A path as legs: a line from a to b, or an arc about the center from angle t0 to t1. */
 function legs(path) {
   const line = (a, b) => ({ kind: 'line', a, b });
   const arc = { kind: 'arc', t0: TA, t1: TB + (TB < TA ? 2 * Math.PI : 0) };
@@ -292,7 +292,7 @@ export default defineLab({
     return {
       title: same ? 'Three paths, one answer' : 'The work depends on the path',
       body: [
-        String.raw`The work of a force along a path adds up $\vec F\cdot d\vec r$ over every small step. Only the part of the force along the step counts. The three grey paths all join A to B.`,
+        String.raw`The work of a force along a path adds up $\vec F\cdot d\vec r$ over every small step. Only the part of the force along the step counts. The three gray paths all join A to B.`,
         same
           ? String.raw`All three paths give $${fmt(computed.W, 4)}$ J. That is what makes a force conservative: its work depends only on the ends. So a potential energy can be defined, with $W_{A\to B} = U_A - U_B$.`
           : String.raw`The straight line gives $${fmt(computed.Wstraight, 4)}$ J and the half-circle $${fmt(computed.Warc, 4)}$ J. A force whose work depends on the path is not conservative, and has no potential energy.`,

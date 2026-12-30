@@ -23,10 +23,10 @@ const EARTH_R = 6.37e6;
 
 const base = { M: EARTH_M, R: EARTH_R, alt: 4e5, m: 4.2e5 };
 const SCENARIOS = [
-  { ...base, id: 'iss', name: '400 km, the book’s ISS altitude' },
+  { ...base, id: 'iss', name: '400 km up, where the ISS flies' },
   { ...base, id: 'surface', name: 'A circular orbit at the surface', alt: 0 },
   { ...base, id: 'higher', name: '2 000 km up', alt: 2e6 },
-  { ...base, id: 'gps', name: 'About 20 000 km, the book’s round GPS altitude', alt: 2.0e7 },
+  { ...base, id: 'gps', name: 'About 20 000 km, where GPS flies', alt: 2.0e7 },
 ];
 
 function radius(state) {
@@ -201,7 +201,7 @@ export default defineLab({
       body: [
         String.raw`At this altitude g is $${fmt(computed.g)}$ m/s², the speed is $${fmt(computed.v)}$ m/s, and the period is $${fmt(minutes, 4)}$ minutes. The station is falling the whole time. The ground curves away under it.`,
         'Doubling the mass leaves the speed and the period where they are. The drawing is to scale, so a 400 km shell sits close to the surface.',
-        '<b>What the course model leaves out.</b> The book’s example gives the 400 km altitude, Earth’s mass, and Earth’s radius. It does not give the station’s mass, and the speed does not need it. The 4.20×10⁵ kg is a round figure. A real station also drags on the upper atmosphere, so it reboosts. The orbit is not a perfect circle, and Earth is not a perfect sphere.',
+        '<b>What the model leaves out.</b> The speed does not need the station’s mass, about 4.20×10⁵ kg. A real station also drags on the upper atmosphere, so it reboosts. The orbit is not a perfect circle, and Earth is not a perfect sphere.',
       ],
     };
   },

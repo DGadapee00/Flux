@@ -17,7 +17,7 @@ import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow
 
 const base = { m: 2, k: 32, A: 0.02, t: 0, hang: 'flat' };
 const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s block, 2.00 kg' },
+  { ...base, id: 'book', name: 'A 2.00 kg block' },
   { ...base, id: 'heavy', name: 'Twice the mass', m: 4 },
   { ...base, id: 'hang', name: 'The same spring, hung', hang: 'hang', t: 0.2 },
 ];
@@ -221,7 +221,7 @@ export default defineLab({
         hung
           ? String.raw`Hung, the spring stretches $${fmt(computed.shift)}$ m and then oscillates about that point. The period is still $${fmt(computed.T)}$ s, the same $${fmt(computed.omega)}$ rad/s as on the table.`
           : String.raw`Released from rest at $${fmt(state.A)}$ m, the block has period $${fmt(computed.T)}$ s. The fastest it gets is $${fmt(computed.vmax)}$ m/s. Doubling the amplitude leaves that period alone.`,
-        'The picture stretches the swing so a 2 cm motion is visible. The readouts keep the metres.',
+        'The picture stretches the swing so a 2 cm motion is visible. The readouts keep the meters.',
       ],
     };
   },

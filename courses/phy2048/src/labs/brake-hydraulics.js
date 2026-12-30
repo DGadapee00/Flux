@@ -16,7 +16,7 @@ import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
 const FORCE = QUANTITY_COLORS.a;
 const base = { Fpedal: 100, lever: 5, d1: 0.005, d2: 0.025, x1: 0.02, wheels: 4 };
 const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s brake' },
+  { ...base, id: 'book', name: '100 N on the pedal, 500 N after the lever' },
   { ...base, id: 'harder', name: 'Twice the pedal force', Fpedal: 200 },
   { ...base, id: 'larger', name: 'A 5.00 cm wheel piston', d2: 0.05 },
 ];
@@ -159,7 +159,7 @@ export default defineLab({
       title: 'The lever, then the liquid',
       body: [
         String.raw`The pedal’s $${fmt(state.Fpedal, 4)}$ N becomes $${fmt(computed.F1, 4)}$ N on the master piston, a lever of $${fmt(state.lever, 2)}$. Each wheel then pushes with $${fmt(computed.F2)}$ N. The master moves $${fmt(state.x1 * 100, 3)}$ cm and one wheel moves $${fmt(computed.x2 * 100, 3)}$ cm. The works match.`,
-        '<b>What the course model leaves out.</b> The book’s 100 N is the driver’s push. The 500 N is already after the lever, and that is the force this picture multiplies. Air in the lines compresses before the pads move, which is why the lines are bled. A power brake adds a pump, so the driver is no longer the whole source of the work. Each of the four wheels gets the same force only while the pistons match.',
+        '<b>What the model leaves out.</b> The driver pushes with 100 N. The lever makes it 500 N, and that is the force the fluid multiplies. Air in the lines compresses before the pads move, which is why the lines are bled. A power brake adds a pump, so the driver is no longer the whole source of the work. Each of the four wheels gets the same force only while the pistons match.',
       ],
     };
   },

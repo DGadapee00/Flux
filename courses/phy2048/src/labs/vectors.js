@@ -3,7 +3,7 @@
  * right angle, largest when they are parallel), and that |a×b| is the area of the parallelogram
  * they span (zero when parallel, largest at a right angle).
  *
- * Both vectors lie in the xy plane, in metres: displacements. The components are the primary
+ * Both vectors lie in the xy plane, in meters: displacements. The components are the primary
  * computation (`dot`, `cross` and `add` from the mechanics library). The check is trigonometric:
  * the law of cosines for |a+b|, |a||b|cos φ and |a||b| sin φ with φ the signed angle from a to b,
  * and the shoelace area of the parallelogram.

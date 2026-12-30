@@ -177,7 +177,7 @@ export default defineLab({
         state.a > 0
           ? String.raw`Braking at $${fmt(state.a)}$ m/s² shifts $${fmt(computed.transfer)}$ N forward. The center of mass stays put. The axle forces move.`
           : 'The weight cancels when you solve for the center. Only the share and the wheelbase remain.',
-        '<b>What the course model leaves out.</b> The book’s car gives the 2.5 m wheelbase and the 52% front share. It does not give a height or a braking rate. The 0.55 m height and the braking scenarios are ours, so the load shift has a number. A real stop also pitches the body on its springs, and the two wheels on one axle are not a single force.',
+        '<b>What the model leaves out.</b> A real stop also pitches the body on its springs, and the two wheels on one axle are not a single force.',
       ],
     };
   },

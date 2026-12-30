@@ -18,7 +18,7 @@ const SHAPES = [['rect', 'Rectangle'], ['tri', 'Triangle'], ['sine', 'Half-sine'
 const SCENARIOS = [
   { id: 'stop', name: 'A steady push that stops a 2 kg mass', m: 2, v0: 4, peak: -16, T: 0.5, shape: 'rect' },
   { id: 'tent', name: 'The same change of momentum, as a triangle', m: 2, v0: 4, peak: -32, T: 0.5, shape: 'tri' },
-  { id: 'belt', name: 'The book’s driver: 860 N, 27 m/s, stopped in 2.5 s', m: 860 / G, v0: 27, peak: -(860 / G) * 27 / 2.5, T: 2.5, shape: 'rect' },
+  { id: 'belt', name: 'A driver in a seat belt: 860 N, 27 m/s, stopped in 2.5 s', m: 860 / G, v0: 27, peak: -(860 / G) * 27 / 2.5, T: 2.5, shape: 'rect' },
 ];
 
 function areaOf(state) {
@@ -180,7 +180,7 @@ export default defineLab({
           ? 'This pulse is a rectangle, so the average force is the peak.'
           : String.raw`The peak is $${fmt(state.peak)}$ N, but the average over the duration is only $${fmt(computed.Favg)}$ N. A triangle or a half-sine spends time below its peak.`,
         state.scenarioId === 'belt'
-          ? String.raw`These are the book’s numbers for a driver of weight 860 N stopped from 27 m/s in 2.5 s. The book divides by $g = 9.80$ and prints an average force of 948 N. Here $g = 9.81$.`
+          ? String.raw`The belt stops a driver of weight 860 N from 27 m/s in 2.5 s. The average force is a little more than the driver’s own weight.`
           : 'Stretch the pulse and the peak falls, if you keep the area fixed. Shorten it and the peak rises.',
       ],
     };

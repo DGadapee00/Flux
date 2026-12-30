@@ -20,7 +20,7 @@ const base = {
   d1: 0.018, d2: 0.005, Q: 5e-4, p1: 4.24e5, h1: 0, h2: 0, rho: 1000, hTank: 5, aHole: 0.001, aTank: 0.5,
 };
 const SCENARIOS = [
-  { ...base, id: 'nozzle', name: 'The book’s hose and nozzle' },
+  { ...base, id: 'nozzle', name: 'A hose and its nozzle' },
   { ...base, id: 'raised', name: 'A nozzle 10 m up', h2: 10, p1: 1.62e6, d1: 0.064, d2: 0.03, Q: 0.04 },
   { ...base, id: 'tank', name: 'A tank with a hole, 5.00 m down' },
 ];

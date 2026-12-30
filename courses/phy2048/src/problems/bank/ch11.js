@@ -366,8 +366,8 @@ export default [
       num('tau', ($) => $.tau, 'N·m', { label: 'torque during the spin-up' }),
     ],
     hints: [
-      String.raw`A rod about one end is $\frac13 mL^2$, not $\frac{1}{12}mL^2$. A point mass at the end is $mL^2$. The rock in the book is modeled as a point, not as a sphere.`,
-      String.raw`$L = I\omega$ at the final spin. The torque is $I\alpha$ for the empty arm, with $\alpha = \omega/t$ from rest. The two directions in the book are opposite. These parts ask for the magnitudes.`,
+      String.raw`A rod about one end is $\frac13 mL^2$, not $\frac{1}{12}mL^2$. A point mass at the end is $mL^2$. Take the rock as a point, not as a sphere.`,
+      String.raw`$L = I\omega$ at the final spin. The torque is $I\alpha$ for the empty arm, with $\alpha = \omega/t$ from rest. These parts ask for the magnitudes.`,
     ],
     steps: ($) => [
       String.raw`$L = I\omega = ${texNum($.Lempty)}\ \mathrm{kg\cdot m^2/s}$ without the second mass`,
@@ -486,7 +486,7 @@ export default [
       num('revs', ($) => $.revs, 'rev', { label: 'revolutions' }),
     ],
     hints: [
-      String.raw`The book uses $I = mL^2/12$, a rod about its center, not about the bar. No outside torque about the center means $I_0\omega_0 = I\omega$.`,
+      String.raw`Use $I = mL^2/12$, a rod about its center, not about the bar. No outside torque about the center means $I_0\omega_0 = I\omega$.`,
       String.raw`A horizontal exit drops like a free particle: $h = \frac12 gt^2$. Revolutions are the tucked spin times that time. Keep the spin in rev/s and you do not need radians.`,
     ],
     steps: ($) => [
@@ -780,7 +780,7 @@ export default [
         ],
         2: [
           ['Ldown', 'L is conserved and K falls', 'The friction torques are inside the pair, so they cancel in the total L. They do negative work, and K falls.'],
-          ['both', 'L and K are both conserved', 'An inelastic matching of two spins removes energy. The book’s flywheels lose three quarters of K.'],
+          ['both', 'L and K are both conserved', 'An inelastic matching of two spins removes energy. Two equal flywheels, one at rest, lose half of K.'],
           ['Lfalls', 'L falls and K is conserved', 'That swaps the two laws. The shaft is frictionless, so nothing outside removes L.'],
         ],
         3: [

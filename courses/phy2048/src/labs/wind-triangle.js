@@ -29,7 +29,7 @@ const RESULT = M.gold;
 const kn = (x) => Number(((x * MPS_PER_KNOT) / MPS_PER_KMH).toFixed(1));
 
 const SCENARIOS = [
-  { id: 'book', name: 'The book’s plane: 300 km/h, wind from the northeast', air: 300, wind: 90, from: 45, track: 0, leg: 300 },
+  { id: 'book', name: 'A plane at 300 km/h, wind from the northeast', air: 300, wind: 90, from: 45, track: 0, leg: 300 },
   { id: 'cessna', name: 'A Cessna 172 in a 20 kn crosswind', air: kn(120), wind: kn(20), from: 270, track: 0, leg: 150 },
   { id: 'airliner', name: 'An airliner into a 150 kn jet stream', air: kn(450), wind: kn(150), from: 270, track: 270, leg: 1000 },
 ];
@@ -226,7 +226,7 @@ export default defineLab({
       body: [
         String.raw`The plane's velocity over the ground is its velocity through the air plus the wind's: $\vec v_{PG} = \vec v_{PA} + \vec v_{AG}$. The wind is given; the pilot chooses only where the nose points. To stay on the course, the airspeed must cancel the wind's part across it: $v_{PA}\sin(\text{WCA}) = w_\perp$. Here that is $${fmt(Math.abs(computed.crosswind), 3)}$ km/h, so the nose turns $${fmt(Math.abs(computed.correction), 3)}^\circ$ into the wind.`,
         String.raw`What is left of the airspeed points along the course, $v_{PA}\cos(\text{WCA})$, and the wind's other part adds or subtracts: a ground speed of $${fmt(computed.ground, 4)}$ km/h. Flight planners compute this triangle for every leg, because the ground speed sets the fuel.`,
-        String.raw`<b>What the course model leaves out.</b> The wind here is one steady vector. A real wind changes with height and along the route, so pilots take a forecast for each leg and correct in flight. Airspeed is the true airspeed; the instrument reads less at altitude, where the air is thin. Compass headings need the local magnetic variation added. Over long legs the shortest route on the curved Earth is a great circle whose course changes as the plane flies. Climb and descent are left out.`,
+        String.raw`<b>What the model leaves out.</b> The wind here is one steady vector. A real wind changes with height and along the route, so pilots take a forecast for each leg and correct in flight. Airspeed is the true airspeed; the instrument reads less at altitude, where the air is thin. Compass headings need the local magnetic variation added. Over long legs the shortest route on the curved Earth is a great circle whose course changes as the plane flies. Climb and descent are left out.`,
       ],
     };
   },

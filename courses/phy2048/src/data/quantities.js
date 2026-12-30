@@ -5,7 +5,7 @@
 import { parseUnit } from '@flux/subjects/mechanics/units.js';
 
 export const QUANTITIES = {
-  x: { sym: 'x', name: 'Position', unit: 'm', unitName: 'metre', from: 'x = x_0 + v_0 t + \\tfrac12 a t^2' },
+  x: { sym: 'x', name: 'Position', unit: 'm', unitName: 'meter', from: 'x = x_0 + v_0 t + \\tfrac12 a t^2' },
   v: { sym: 'v', name: 'Speed or velocity', unit: 'm/s', unitName: '', from: 'v = \\dfrac{dx}{dt}' },
   a: { sym: 'a', name: 'Acceleration', unit: 'm/s^2', unitName: '', from: 'a = \\dfrac{dv}{dt}' },
   t: { sym: 't', name: 'Time', unit: 's', unitName: 'second', from: '' },
@@ -15,7 +15,7 @@ export const QUANTITIES = {
   N: { sym: 'N', name: 'Normal force', unit: 'N', unitName: 'newton', equals: '', from: 'N = mg\\cos\\theta' },
   mu: { sym: '\\mu', name: 'Coefficient of friction', unit: '', unitName: '', from: 'f = \\mu N' },
   theta: { sym: '\\theta', name: 'Angle', unit: 'rad', unitName: 'radian', from: '' },
-  R: { sym: 'R', name: 'Range', unit: 'm', unitName: 'metre', from: 'R = \\dfrac{v_0^2 \\sin 2\\theta}{g}' },
+  R: { sym: 'R', name: 'Range', unit: 'm', unitName: 'meter', from: 'R = \\dfrac{v_0^2 \\sin 2\\theta}{g}' },
   U: { sym: 'U', name: 'Potential energy', unit: 'J', unitName: 'joule', equals: 'N·m', from: 'U = mgh' },
   K: { sym: 'K', name: 'Kinetic energy', unit: 'J', unitName: 'joule', equals: 'N·m', from: 'K = \\tfrac12 m v^2' },
   p: { sym: 'p', name: 'Momentum', unit: 'kg*m/s', unitName: '', equals: 'N·s', from: '\\vec p = m\\vec v' },
@@ -24,7 +24,7 @@ export const QUANTITIES = {
   tau: { sym: '\\tau', name: 'Torque', unit: 'N*m', unitName: '', from: '\\tau = rF\\sin\\phi' },
   I: { sym: 'I', name: 'Moment of inertia', unit: 'kg*m^2', unitName: '', from: 'I = \\sum m_i r_i^2' },
   alpha: { sym: '\\alpha', name: 'Angular acceleration', unit: 'rad/s^2', unitName: '', from: '\\alpha = \\dfrac{\\tau}{I}' },
-  r: { sym: 'r', name: 'Radius', unit: 'm', unitName: 'metre', from: '' },
+  r: { sym: 'r', name: 'Radius', unit: 'm', unitName: 'meter', from: '' },
   omega: { sym: '\\omega', name: 'Angular speed', unit: 'rad/s', unitName: '', from: '\\omega = \\dfrac{v}{r} = \\dfrac{2\\pi}{T}' },
   T: { sym: 'T', name: 'Period, one lap', unit: 's', unitName: 'second', from: 'T = \\dfrac{2\\pi r}{v}' },
   ac: { sym: 'a_c', name: 'Centripetal acceleration', unit: 'm/s^2', unitName: '', from: 'a_c = \\dfrac{v^2}{r} = \\omega^2 r' },
@@ -46,12 +46,12 @@ export const QUANTITIES = {
   Y: { sym: 'Y', name: "Young's modulus", unit: 'Pa', unitName: 'pascal', equals: 'N/m²', from: '\\sigma = Y\\varepsilon' },
   rhoL: { sym: '\\rho', name: 'Fluid density', unit: 'kg/m^3', unitName: '', from: 'p = \\rho g h' },
   press: { sym: 'p', name: 'Pressure', unit: 'Pa', unitName: 'pascal', equals: 'N/m²', from: 'p = F/A' },
-  depth: { sym: 'h', name: 'Depth', unit: 'm', unitName: 'metre', from: 'p = \\rho g h' },
+  depth: { sym: 'h', name: 'Depth', unit: 'm', unitName: 'meter', from: 'p = \\rho g h' },
   Qflow: { sym: 'Q', name: 'Volume flow', unit: 'm^3/s', unitName: '', from: 'Q = A v' },
   freq: { sym: 'f', name: 'Frequency', unit: 'Hz', unitName: 'hertz', from: 'f = 1/T' },
-  amp: { sym: 'A', name: 'Amplitude', unit: 'm', unitName: 'metre', from: 'x = A\\cos(\\omega t)' },
+  amp: { sym: 'A', name: 'Amplitude', unit: 'm', unitName: 'meter', from: 'x = A\\cos(\\omega t)' },
   muS: { sym: '\\mu', name: 'Mass per length', unit: 'kg/m', unitName: '', from: 'v = \\sqrt{F/\\mu}' },
-  len: { sym: 'L', name: 'Length', unit: 'm', unitName: 'metre', from: 'f = v/(2L)' },
+  len: { sym: 'L', name: 'Length', unit: 'm', unitName: 'meter', from: 'f = v/(2L)' },
   intens: { sym: 'I', name: 'Intensity', unit: 'W/m^2', unitName: '', from: 'I = P/(4\\pi r^{2})' },
   beta: { sym: '\\beta', name: 'Sound level', unit: '', unitName: 'decibel', from: '\\beta = 10\\log_{10}(I/I_0)' },
 };

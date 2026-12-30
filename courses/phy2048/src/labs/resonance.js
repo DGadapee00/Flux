@@ -205,8 +205,8 @@ export default defineLab({
     return {
       title: 'The peak sits near the natural frequency',
       body: [
-        String.raw`Driving at $${fmt(state.omega)}$ rad/s gives a steady amplitude $${fmt(computed.A)}$ m and a lag of $${fmt(computed.lag)}$ rad. At $$\omega_0$$ the book’s amplitude is $${fmt(computed.Amax)}$ m. The true peak of this formula is at $${fmt(computed.peak)}$ rad/s, a little under $$\omega_0$$ when the damping is not tiny.`,
-        String.raw`Left alone, an amplitude $${fmt(state.A0)}$ m has shrunk to $${fmt(computed.envelope)}$ m by $${fmt(state.t)}$ s, and the oscillation is at $${fmt(computed.omegaD)}$ rad/s rather than $$\omega_0$$.`,
+        String.raw`Driving at $${fmt(state.omega)}$ rad/s gives a steady amplitude $${fmt(computed.A)}$ m and a lag of $${fmt(computed.lag)}$ rad. At $\omega_0$ the amplitude would be $${fmt(computed.Amax)}$ m. The true peak of this formula is at $${fmt(computed.peak)}$ rad/s, a little under $\omega_0$ when the damping is not tiny.`,
+        String.raw`Left alone, an amplitude $${fmt(state.A0)}$ m has shrunk to $${fmt(computed.envelope)}$ m by $${fmt(state.t)}$ s, and the oscillation is at $${fmt(computed.omegaD)}$ rad/s rather than $\omega_0$.`,
       ],
     };
   },

@@ -351,7 +351,7 @@ export default defineLab({
     hd.vName.visible = hd.vel.visible;
     hd.gName.position.set(bx + 0.3, by - 1.0, 0);
 
-    // Ticks in metres along the floor and up the left side.
+    // Ticks in meters along the floor and up the left side.
     // Ticks no closer than about a label's width (x) and height (y) on screen.
     const stepX = niceStep(xHi - xLo, Math.max(2, Math.min(5, Math.floor(BOX.w / 1.6))));
     let n = 0;

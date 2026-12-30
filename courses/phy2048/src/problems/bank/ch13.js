@@ -91,7 +91,7 @@ export default [
       const F = (GRAV * m * m) / (sep * sep);
       return { F, accel: F / m };
     },
-    text: (T) => `Two galaxies have equal mass. Each is ${T.n} billion solar masses, and a solar mass is ${T.mSun} kg. Their centers are ${T.ly} million light-years apart. Take a light-year as ${LY.toExponential(2)} m and ${GTEX}. Find the force on one galaxy and its acceleration.`,
+    text: (T) => `Two galaxies have equal mass. Each is ${T.n} billion solar masses, and a solar mass is ${T.mSun} kg. Their centers are ${T.ly} million light-years apart. Take a light-year as $${texNum(LY)}$ m and ${GTEX}. Find the force on one galaxy and its acceleration.`,
     parts: [
       num('F', ($) => $.F, 'N', { label: 'force' }),
       num('accel', ($) => $.accel, 'm/s²', { abs: 1e-16, label: 'acceleration' }),

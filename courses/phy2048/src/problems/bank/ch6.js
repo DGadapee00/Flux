@@ -472,7 +472,7 @@ export default [
       const vMax = Math.sqrt($.mu * G * $.r);
       return { speed, muNeed, vMax, ans: $.q === 'mu' ? muNeed : ($.unit === 'kmh' ? vMax / MPS_PER_KMH : vMax) };
     },
-    // Drawn versions stay with road speeds and real tyres: up to about 130 km/h and μ ≤ 1.
+    // Drawn versions stay with road speeds and real tires: up to about 130 km/h and μ ≤ 1.
     sampleValid: ($) => ($.q === 'mu' ? $.muNeed <= 1 : $.vMax <= 36),
     // From the banked-curve solver at 0°: the friction it needs over N, or the top of its band.
     second: ($) => {
@@ -488,13 +488,13 @@ export default [
       const sp = $.unit === 'kmh' ? `${T.vkmh} km/h` : `${T.vms} m/s`;
       return $.q === 'mu'
         ? `A car takes a flat, unbanked curve of radius ${T.r} m at ${sp}. Take g = ${G} m/s². What is the least coefficient of static friction that keeps it from sliding?`
-        : `A car rounds a flat, unbanked curve of radius ${T.r} m. The coefficient of static friction between tyres and road is ${T.mu}. Take g = ${G} m/s². What is the highest speed at which it can take the curve, in ${$.unit === 'kmh' ? 'km/h' : 'm/s'}?`;
+        : `A car rounds a flat, unbanked curve of radius ${T.r} m. The coefficient of static friction between tires and road is ${T.mu}. Take g = ${G} m/s². What is the highest speed at which it can take the curve, in ${$.unit === 'kmh' ? 'km/h' : 'm/s'}?`;
     },
     parts: [
       num('ans', ($) => $.ans, ($) => ($.q === 'mu' ? '' : ($.unit === 'kmh' ? 'km/h' : 'm/s')), { label: 'the answer', abs: 0.002 }),
     ],
     hints: [
-      String.raw`The car moves on a circle, so the net force on it is $mv^2/r$ toward the centre. On a flat road only friction points that way.`,
+      String.raw`The car moves on a circle, so the net force on it is $mv^2/r$ toward the center. On a flat road only friction points that way.`,
       String.raw`Static friction can give at most $\mu_s N = \mu_s mg$. Set $mv^2/r = \mu_s mg$: the mass cancels.`,
     ],
     steps: ($) => [
@@ -564,7 +564,7 @@ export default [
       num('ans', ($) => $.ans, ($) => ({ speed: 'm/s', angle: '°', radius: 'm' }[$.q]), { label: 'the answer', abs: 0.02 }),
     ],
     hints: [
-      String.raw`With no friction only the normal force and the weight act. The normal force must lean toward the centre: its horizontal part gives $mv^2/r$, its vertical part holds up $mg$.`,
+      String.raw`With no friction only the normal force and the weight act. The normal force must lean toward the center: its horizontal part gives $mv^2/r$, its vertical part holds up $mg$.`,
       String.raw`Divide the two equations: $\tan\theta = v^2/(rg)$. The mass cancels.`,
     ],
     steps: ($) => [
@@ -638,7 +638,7 @@ export default [
     ],
     hints: [
       String.raw`Find the design speed from $\tan\theta = v^2/(rg)$. Off that speed, friction makes up the difference along the road.`,
-      String.raw`Take $x$ horizontal toward the centre and $y$ up. With friction $f$ down the bank: $N\sin\theta + f\cos\theta = mv^2/r$ and $N\cos\theta - f\sin\theta = mg$. Solve for $N$ and $f$; a negative $f$ points up the bank.`,
+      String.raw`Take $x$ horizontal toward the center and $y$ up. With friction $f$ down the bank: $N\sin\theta + f\cos\theta = mv^2/r$ and $N\cos\theta - f\sin\theta = mg$. Solve for $N$ and $f$; a negative $f$ points up the bank.`,
       String.raw`The least coefficient is $|f|/N$.`,
     ],
     steps: ($) => [
@@ -677,7 +677,7 @@ export default [
       vTop: range(8, 20, 0.5, 'm/s'),
     },
     derive: ($) => {
-      // At the top both the seat's push and the weight point down, toward the centre: N + mg = mv²/r.
+      // At the top both the seat's push and the weight point down, toward the center: N + mg = mv²/r.
       const N = $.m * (($.vTop * $.vTop) / $.r - G);
       return { N, vMin: Math.sqrt(G * $.r) };
     },
@@ -694,7 +694,7 @@ export default [
       num('vMin', ($) => $.vMin, 'm/s', { label: 'least speed at the top' }),
     ],
     hints: [
-      'At the top the centre of the loop is below her. Both forces on her, her weight and the seat’s push, point down, toward the centre.',
+      'At the top the center of the loop is below her. Both forces on her, her weight and the seat’s push, point down, toward the center.',
       String.raw`So $N + mg = mv^2/r$. She stays in the seat while $N \ge 0$: the least speed has $N = 0$.`,
     ],
     steps: ($) => [
@@ -1047,8 +1047,8 @@ export default [
     variety: ['configuration'],
     vars: {
       q: choice(
-        [1, 'A car turns on a flat road at a steady speed. What supplies the force toward the centre?'],
-        [2, 'A car takes a banked curve at exactly its design speed. What supplies the force toward the centre?'],
+        [1, 'A car turns on a flat road at a steady speed. What supplies the force toward the center?'],
+        [2, 'A car takes a banked curve at exactly its design speed. What supplies the force toward the center?'],
         [3, 'On a flat curve a passenger feels pressed against the outer door. Seen from the ground, what is happening?'],
       ),
     },
@@ -1065,14 +1065,14 @@ export default [
     parts: [
       mc('ans', ($) => ({
         1: [
-          ['friction', 'Static friction from the road on the tyres', 'Right: it is the only horizontal force on the car, so it supplies all of mv²/r.'],
-          ['centrifugal', 'A centrifugal force, balanced by friction', 'In the ground’s frame there is no outward force. The car is not in balance sideways: it accelerates toward the centre.'],
+          ['friction', 'Static friction from the road on the tires', 'Right: it is the only horizontal force on the car, so it supplies all of mv²/r.'],
+          ['centrifugal', 'A centrifugal force, balanced by friction', 'In the ground’s frame there is no outward force. The car is not in balance sideways: it accelerates toward the center.'],
           ['engine', 'The engine', 'The engine drives the wheels forward. Turning needs a sideways force, and only the road can supply it.'],
         ],
         2: [
           ['friction', 'Friction, as on a flat curve', 'At the design speed friction is zero. The banked road does the job by tilting the normal force.'],
-          ['normal', 'The horizontal part of the normal force', 'Right: the normal force leans toward the centre on a bank. At the design speed its horizontal part is exactly mv²/r.'],
-          ['weight', 'The weight', 'The weight points straight down. It has no part toward the centre of a horizontal circle.'],
+          ['normal', 'The horizontal part of the normal force', 'Right: the normal force leans toward the center on a bank. At the design speed its horizontal part is exactly mv²/r.'],
+          ['weight', 'The weight', 'The weight points straight down. It has no part toward the center of a horizontal circle.'],
         ],
         3: [
           ['outward', 'A force pushes the passenger outward', 'Nothing pushes outward. The passenger tends to go straight, and the car turns under him.'],
@@ -1082,7 +1082,7 @@ export default [
       }[$.q]), ($) => $.ans, { label: 'the answer' }),
     ],
     hints: [
-      'A body on a circle needs a net force toward the centre, mv²/r. Ask which real force, from something touching the car or from gravity, points that way.',
+      'A body on a circle needs a net force toward the center, mv²/r. Ask which real force, from something touching the car or from gravity, points that way.',
       'In the ground’s frame every force has a source. There is no source for a force pushing outward.',
     ],
     steps: ($) => [{ 1: 'Friction from the road, inward.', 2: 'The normal force, tilted inward by the bank.', 3: 'Inertia carries him straight; the door pushes him inward.' }[$.q]],

@@ -225,7 +225,7 @@ export default defineLab({
         String.raw`This axis gives $I = ${fmt(computed.I)}$ kg·m².`,
         'Each bit of mass contributes mr². Moving it farther from the axis costs the square of that distance. A ring beats a disk, and a disk beats a solid sphere, at the same mass and outer radius.',
         state.shape === 'pair'
-          ? 'The rod is taken about one end. The sphere is a center moment plus m times the square of the distance from the sphere’s center to the axis. The book prints 0.673 kg·m² and 0.223 kg·m².'
+          ? 'The rod is taken about one end. The sphere is a center moment plus m times the square of the distance from the sphere’s center to the axis.'
           : 'The parallel-axis theorem adds md² when the axis moves a distance d from the center. It does not subtract.',
       ],
     };

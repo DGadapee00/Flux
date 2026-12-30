@@ -83,7 +83,7 @@ export default {
   ],
   s8: [
     {
-      tag: 'a rope pulled through one metre',
+      tag: 'a rope pulled through one meter',
       lab: 'rotor',
       scenario: 'disk',
       setup: (s) => { Object.assign(s, { shape: 'disk', m: 0.5, R: 0.1, F: 50, phi: 90, w0: 0, t: 0.1, rider: 0, riderAt: 0 }); },

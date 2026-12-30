@@ -254,7 +254,7 @@ export default defineLab({
       return {
         title: 'A pressure amplitude',
         body: [
-          String.raw`The intensity is $I = (\Delta p)^{2}/(2\rho v) = ${fmt(computed.I)}\ \mathrm{W/m^{2}}$, so the level is ${fmt(computed.beta)} dB. Section 17.3 prints $5.04\times 10^{-4}\ \mathrm{W/m^{2}}$ and 87 dB. The air is at $0^{\circ}\mathrm{C}$: $\rho = 1.29\ \mathrm{kg/m^{3}}$ and $v = 331\ \mathrm{m/s}$.`,
+          String.raw`The intensity is $I = (\Delta p)^{2}/(2\rho v) = ${fmt(computed.I)}\ \mathrm{W/m^{2}}$, so the level is ${fmt(computed.beta)} dB. The air is at $0^{\circ}\mathrm{C}$: $\rho = 1.29\ \mathrm{kg/m^{3}}$ and $v = 331\ \mathrm{m/s}$.`,
           'This is a plane wave. Distance is not in the formula. The picture still draws a speaker so the wave has a home. The plot is the pressure, not a level.',
         ],
       };

@@ -176,7 +176,7 @@ export default defineLab({
       body: [
         String.raw`Stopping from $${fmt(state.v)}$ m/s changes the momentum by $${fmt(computed.J)}$ N·s. Over $${fmt(state.T)}$ s the average force is $${fmt(computed.F)}$ N, about $${fmt(weights, 3)}$ times the weight.`,
         String.raw`The car travels $${fmt(computed.d)}$ m while it stops. The force times that distance equals the kinetic energy, $${fmt(computed.K)}$ J.`,
-        String.raw`<b>What the course model leaves out.</b> A real stop is not one constant force. The belt, the airbag and the crumple zone share it, and the body is not a single mass. The book divides the 860 N weight by $g = 9.80$ and prints 948 N and $1.185\times 10^{4}$ N. Here $g = 9.81$.`,
+        String.raw`<b>What the model leaves out.</b> A real stop is not one constant force. The belt, the airbag and the crumple zone share it, and the body is not a single mass.`,
       ],
     };
   },

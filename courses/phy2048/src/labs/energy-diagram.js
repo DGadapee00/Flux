@@ -24,7 +24,7 @@ const SCENARIOS = [
   { id: 'well', name: 'In the right-hand well, E = −0.25 J', curve: 'well', E: -0.25, x0: 0.5, m: 1, k: 2 },
   { id: 'over', name: 'Above the barrier, E = +0.25 J', curve: 'well', E: 0.25, x0: 0.5, m: 1, k: 2 },
   { id: 'spring', name: 'A spring of 2 N/m, E = 1 J', curve: 'spring', E: 1, x0: 0, m: 1, k: 2 },
-  { id: 'quartic', name: 'The book’s quartic, c = 8 N/m³, E = 2 J', curve: 'quartic', E: 2, x0: 0, m: 1, k: 8 },
+  { id: 'quartic', name: 'A quartic well, c = 8 N/m³, E = 2 J', curve: 'quartic', E: 2, x0: 0, m: 1, k: 8 },
 ];
 
 /** The search range for turning points: wider than the drawn one, so none is missed. */

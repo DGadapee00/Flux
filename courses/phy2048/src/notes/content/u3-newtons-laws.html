@@ -73,7 +73,7 @@ a_x = \frac{10.0\cos30^\circ - 5.0}{4.0} = 0.915\ \text{m/s}^2, \qquad a_y = \fr
 <p>The size is \(\sqrt{0.915^2 + 8.25^2} = 8.30\ \text{m/s}^2\), at \(276^\circ\) from \(+x\): almost straight down, a little to the right.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The book prints this acceleration's size as \(8.4\ \text{m/s}^2\). Its own components, 0.92 and \(-8.25\), give 8.30. Rounding \(a_y\) to \(-8.3\) and then squaring gives 8.35, which rounds to 8.4. Keep the extra digits until the end.</p>
+<p>Rounding \(a_y\) to \(-8.3\) before squaring gives 8.35, which rounds to 8.4. Keep the extra digits until the end.</p>
 <p>Forces do not add as numbers. Adding the four sizes, 57 N, and dividing by 4.0 kg gives \(14\ \text{m/s}^2\), far too big, because most of the forces point in different directions.</p>
 </div>
 </section>
@@ -93,7 +93,7 @@ F - w = ma \quad\Rightarrow\quad F = 180 + 18.35(1.5) = 207.5\ \text{N}.
 <p>If he pulls with 230.0 N instead, \(a = (230.0 - 180)/18.35 = 2.72\ \text{m/s}^2\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The book's answer to that last question is \(2.78\ \text{m/s}^2\). It rounds the mass to 18 kg first: \(50/18 = 2.78\). With \(m = 18.35\ \text{kg}\) the acceleration is \(2.72\ \text{m/s}^2\), 2% less.</p>
+<p>Rounding the mass to 18 kg first gives \(50/18 = 2.78\ \text{m/s}^2\), which is 2% too large.</p>
 <p>A weight in newtons is not a mass. Putting 180 in \(F = ma\) as the mass gives a force about ten times too big.</p>
 </div>
 </section>
@@ -104,7 +104,7 @@ F - w = ma \quad\Rightarrow\quad F = 180 + 18.35(1.5) = 207.5\ \text{N}.
 \[
 \vec F_{AB} = -\vec F_{BA}.
 \]
-<p>The two forces of a pair act on <i>different</i> bodies, so they never cancel each other in one body's equation. A swimmer pushes the wall backward; the wall pushes her forward, and that push is what moves her. A car's tyres push the road backward; the road pushes the car forward.</p>
+<p>The two forces of a pair act on <i>different</i> bodies, so they never cancel each other in one body's equation. A swimmer pushes the wall backward; the wall pushes her forward, and that push is what moves her. A car's tires push the road backward; the road pushes the car forward.</p>
 <p>Which forces enter \(\sum\vec F = m\vec a\) depends on the system you choose. A force between two parts of the system is internal: its pair is inside the system too, and the two cancel. Only <b>external</b> forces count.</p>
 <div class="box ex"><span class="tag">Worked example · a professor and a cart</span>
 <p>A 65.0 kg professor pushes a 12.0 kg cart carrying 7.0 kg of equipment. She pushes back on the floor with 150 N, so the floor pushes her forward with 150 N. Friction on the cart totals 24.0 N. Take all three as the system: the forces between her and the cart are internal.</p>
@@ -189,7 +189,7 @@ a = \frac{(m_2 - m_1)g}{m_1 + m_2} = \frac{2.00(9.81)}{6.00} = 3.27\ \text{m/s}^
 </div>
 <div class="box ex"><span class="tag">Worked example · a tractor pulling carts</span>
 <p>A 650.0 kg baggage tractor pulls carts of 250.0 kg and 150.0 kg from rest. The ground pushes it forward with \(F = 820.0t\) N. For the whole train, \(a = 820.0t/1050 = 0.7810t\ \text{m/s}^2\). The acceleration grows, so integrate: \(v = 0.3905t^2\), and after 3.00 s it is moving at 3.51 m/s.</p>
-<p>The cable to the first cart pulls both carts, so at 3.00 s its tension is \(T = (250.0 + 150.0)(0.7810)(3.00) = 937\ \text{N}\). The book prints 938 N, because it uses \(a = 0.7805t\) in that step: \(820/1050\) is 0.7810.</p>
+<p>The cable to the first cart pulls both carts, so at 3.00 s its tension is \(T = (250.0 + 150.0)(0.7810)(3.00) = 937\ \text{N}\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>The tension is not the hanging weight while the system accelerates. Setting \(T = m_2g\) leaves the hanging block no net force, so it could not speed up. The tension equals the weight only when nothing accelerates.</p>
@@ -258,20 +258,20 @@ N - mg = ma \quad\Rightarrow\quad N = m(g + a).
 
 <section class="topic" id="s10">
 <h2><span class="n">10</span>Centripetal force</h2>
-<p>Unit 2 showed that motion on a circle at speed \(v\) has an acceleration \(v^2/r\) toward the centre. The second law then says a net force must point there:</p>
+<p>Unit 2 showed that motion on a circle at speed \(v\) has an acceleration \(v^2/r\) toward the center. The second law then says a net force must point there:</p>
 \[
 F_c = \frac{mv^2}{r} = m\omega^2r.
 \]
 <p>This <b>centripetal force</b> is not a new kind of force. It is the net of the real forces: friction, a normal force, tension or gravity.</p>
 <div class="box ex"><span class="tag">Worked example · a car on a flat curve</span>
-<p>A 900.0 kg car takes a flat 500.0 m curve at 25.00 m/s. It needs \(F_c = 900.0(25.00)^2/500.0 = 1125\ \text{N}\) toward the centre. On a flat road only friction points that way. Static friction can give at most \(\mu_smg\), so</p>
+<p>A 900.0 kg car takes a flat 500.0 m curve at 25.00 m/s. It needs \(F_c = 900.0(25.00)^2/500.0 = 1125\ \text{N}\) toward the center. On a flat road only friction points that way. Static friction can give at most \(\mu_smg\), so</p>
 \[
 \mu_s \ge \frac{v^2}{rg} = \frac{625}{500.0(9.81)} = 0.127.
 \]
 <p>The mass cancels. At twice the speed the car needs four times the friction: \(\mu_s \ge 0.51\).</p>
 </div>
 <div class="box why"><span class="tag">Derivation</span>
-<p>On a road banked at \(\theta\), the normal force leans toward the centre. With no friction, its horizontal part must give \(mv^2/r\) and its vertical part must hold up \(mg\):</p>
+<p>On a road banked at \(\theta\), the normal force leans toward the center. With no friction, its horizontal part must give \(mv^2/r\) and its vertical part must hold up \(mg\):</p>
 \[
 N\sin\theta = \frac{mv^2}{r}, \qquad N\cos\theta = mg \quad\Rightarrow\quad \tan\theta = \frac{v^2}{rg}.
 \]
@@ -281,14 +281,14 @@ N\sin\theta = \frac{mv^2}{r}, \qquad N\cos\theta = mg \quad\Rightarrow\quad \tan
 <p>A 100.0 m curve is banked at \(31.0^\circ\). Its design speed is \(v = \sqrt{rg\tan\theta} = \sqrt{100.0(9.81)(0.6009)} = 24.3\ \text{m/s}\), about 87 km/h. At that speed a car holds the curve even on ice.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the top of a loop</span>
-<p>A 40.0 kg rider passes upside down over the top of a 7.00 m loop at 10.0 m/s. At the top the centre is below her, so the seat's push \(N\) and her weight both point to it: \(N + mg = mv^2/r\). So \(N = 40.0(100/7.00 - 9.81) = 179\ \text{N}\). She leaves the seat when \(N\) would drop below zero, at \(v = \sqrt{gr} = 8.29\ \text{m/s}\).</p>
+<p>A 40.0 kg rider passes upside down over the top of a 7.00 m loop at 10.0 m/s. At the top the center is below her, so the seat's push \(N\) and her weight both point to it: \(N + mg = mv^2/r\). So \(N = 40.0(100/7.00 - 9.81) = 179\ \text{N}\). She leaves the seat when \(N\) would drop below zero, at \(v = \sqrt{gr} = 8.29\ \text{m/s}\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>The book writes \(\tan31.0^\circ = 0.6009\) and then puts 0.609 into the next line. Its answer, 24.3 m/s, comes from 0.6009. With 0.609 the speed would be 24.4 m/s.</p>
+<p>The mass of the car is not in the answer.</p>
 <p>There is no outward centrifugal force in the ground's frame. A passenger pressed against the outer door is being pushed inward by the door. His inertia carries him straight while the car turns.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The car is a point. A real car shifts its load to the outer wheels and can tip before it slides, and its tyres grip with a slip angle that this model ignores.</p>
+<p>The car is a point. A real car shifts its load to the outer wheels and can tip before it slides, and its tires grip with a slip angle that this model ignores.</p>
 </div>
 </section>
 

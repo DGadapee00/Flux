@@ -81,7 +81,7 @@ export default [
         avg: Math.hypot(mid(x), mid(y), mid(z)),
       };
     },
-    text: (T, $) => String.raw`A particle's position is $\vec r(t) = ${T.A}t^{${$.p}}\,\hat\imath + (${T.B} + ${T.C}t)\,\hat\jmath + ${T.D}t\,\hat k$, in metres with $t$ in seconds. Find its speed and the size of its acceleration at $t = ${T.t1}$ s, and the size of its average velocity from $t = ${$.t1 - 1}$ s to $t = ${$.t1 + 1}$ s.`,
+    text: (T, $) => String.raw`A particle's position is $\vec r(t) = ${T.A}t^{${$.p}}\,\hat\imath + (${T.B} + ${T.C}t)\,\hat\jmath + ${T.D}t\,\hat k$, in meters with $t$ in seconds. Find its speed and the size of its acceleration at $t = ${T.t1}$ s, and the size of its average velocity from $t = ${$.t1 - 1}$ s to $t = ${$.t1 + 1}$ s.`,
     parts: [
       num('speed', ($) => $.speed, 'm/s', { label: 'speed' }),
       num('acc', ($) => $.acc, 'm/s²', { label: 'size of the acceleration' }),
@@ -470,13 +470,13 @@ export default [
     },
     text: (T, $) => ($.rep === 'rpm'
       ? `A point sits ${T.r} m from the axis of a fan that turns at a steady ${T.rpm} rev/min. Find its speed and its acceleration.`
-      : `A point sits ${T.r} m from the centre of a wheel that turns once every ${T.T} s at a steady rate. Find its speed and its acceleration.`),
+      : `A point sits ${T.r} m from the center of a wheel that turns once every ${T.T} s at a steady rate. Find its speed and its acceleration.`),
     parts: [
       num('v', ($) => $.v, 'm/s', { label: 'speed' }),
       num('a', ($) => $.a, 'm/s²', { label: 'acceleration' }),
     ],
     hints: [
-      String.raw`The speed is steady but the direction turns, so the acceleration points at the centre: $a_c = v^2/r = \omega^2 r$.`,
+      String.raw`The speed is steady but the direction turns, so the acceleration points at the center: $a_c = v^2/r = \omega^2 r$.`,
       String.raw`$\omega$ must be in radians per second: one revolution is $2\pi$ rad, and a minute is 60 s.`,
     ],
     steps: ($) => [
@@ -600,7 +600,7 @@ export default [
       num('ang', ($) => $.ang, '°', { label: 'angle between a and v', abs: 0.05 }),
     ],
     hints: [
-      String.raw`The acceleration has two perpendicular parts: $a_c = v^2/r$ toward the centre, from the turning, and $a_T = dv/dt$ along the motion, from the change of speed.`,
+      String.raw`The acceleration has two perpendicular parts: $a_c = v^2/r$ toward the center, from the turning, and $a_T = dv/dt$ along the motion, from the change of speed.`,
       String.raw`Add them as perpendicular vectors: $|\vec a| = \sqrt{a_c^2 + a_T^2}$. The angle from $\vec v$ is $\tan^{-1}(a_c/a_T)$, more than $90^\circ$ when the particle slows.`,
     ],
     steps: ($) => [
@@ -828,19 +828,19 @@ export default [
       mc('ans', ($) => {
         const ball = $.q === 4;
         return [
-          ['along', 'Along the velocity', ball ? 'On the way up the velocity points up and the ball is slowing. An acceleration along the velocity would speed it up.' : 'Only the part that changes the speed lies along the velocity. Turning needs a part toward the centre, so the acceleration is never along the velocity on a curve.'],
-          ['centre', 'Straight at the centre of the curve', $.q === 1 ? 'Right: the speed is steady, so the only change in the velocity is its turning, and that change points at the centre.' : ($.q === 4 ? 'A thrown ball is not held on a circle. The only force is gravity, so the acceleration is g downward.' : 'The turning gives a part toward the centre, but the speed is also changing, which adds a part along the tangent. The total is not straight at the centre.')],
-          ['ahead', 'Between the centre and straight ahead', $.q === 2 ? 'Right: a_c points at the centre and a_T points forward, so the total lies between them.' : 'That needs a part forward along the motion, which only a car gaining speed has.'],
-          ['behind', 'Between the centre and straight behind', $.q === 3 ? 'Right: braking adds a part backward along the motion to the part toward the centre.' : 'That needs a part backward along the motion, which only a car losing speed has.'],
+          ['along', 'Along the velocity', ball ? 'On the way up the velocity points up and the ball is slowing. An acceleration along the velocity would speed it up.' : 'Only the part that changes the speed lies along the velocity. Turning needs a part toward the center, so the acceleration is never along the velocity on a curve.'],
+          ['centre', 'Straight at the center of the curve', $.q === 1 ? 'Right: the speed is steady, so the only change in the velocity is its turning, and that change points at the center.' : ($.q === 4 ? 'A thrown ball is not held on a circle. The only force is gravity, so the acceleration is g downward.' : 'The turning gives a part toward the center, but the speed is also changing, which adds a part along the tangent. The total is not straight at the center.')],
+          ['ahead', 'Between the center and straight ahead', $.q === 2 ? 'Right: a_c points at the center and a_T points forward, so the total lies between them.' : 'That needs a part forward along the motion, which only a car gaining speed has.'],
+          ['behind', 'Between the center and straight behind', $.q === 3 ? 'Right: braking adds a part backward along the motion to the part toward the center.' : 'That needs a part backward along the motion, which only a car losing speed has.'],
           ['down', 'Straight down', $.q === 4 ? 'Right: in flight only gravity acts, so the acceleration is g downward, on the way up, at the top and on the way down.' : 'A car on a level road is held up by the road. Its acceleration lies in the horizontal plane of the curve.'],
         ];
       }, ($) => $.ans, { label: 'the direction' }),
     ],
     hints: [
       'The acceleration is the rate of change of the velocity. Ask what is changing: the direction, the speed, or both.',
-      'Turning gives a part toward the centre. Speeding up adds a part forward; slowing adds a part backward.',
+      'Turning gives a part toward the center. Speeding up adds a part forward; slowing adds a part backward.',
     ],
-    steps: ($) => [{ 1: 'Steady speed: only the direction changes, so a points at the centre.', 2: 'a_c toward the centre plus a_T forward: the total lies between them.', 3: 'a_c toward the centre plus a_T backward: the total lies between them.', 4: 'Only gravity acts in flight: a = g, straight down.' }[$.q]],
+    steps: ($) => [{ 1: 'Steady speed: only the direction changes, so a points at the center.', 2: 'a_c toward the center plus a_T forward: the total lies between them.', 3: 'a_c toward the center plus a_T backward: the total lies between them.', 4: 'Only gravity acts in flight: a = g, straight down.' }[$.q]],
     sim: {
       scenario: 'roundabout',
       setup: (s, $) => {
@@ -848,7 +848,7 @@ export default [
       },
     },
     cases: [
-      kase('OpenStax University Physics Vol. 1 §4.4: in uniform circular motion the acceleration points toward the centre of the circle', { q: 1 }, { ans: 'centre' }),
+      kase('OpenStax University Physics Vol. 1 §4.4: in uniform circular motion the acceleration points toward the center of the circle', { q: 1 }, { ans: 'centre' }),
       kase('OpenStax University Physics Vol. 1 §4.4, "Total Acceleration during Circular Motion": the total acceleration lies between the centripetal and tangential parts', { q: 2 }, { ans: 'ahead' }),
     ],
   }),
@@ -997,8 +997,8 @@ export default [
       mc('ans', ($) => ({
         1: [
           ['no', 'No, its speed does not change', 'Acceleration is the change of velocity, and velocity has a direction. The direction turns all the way round the curve.'],
-          ['yes', 'Yes, toward the centre of the curve', 'Right: the velocity turns, so it changes. That change points at the centre: a_c = v²/r.'],
-          ['out', 'Yes, outward, away from the centre', 'The outward push a passenger feels is the passenger’s own tendency to go straight. The car’s acceleration points inward.'],
+          ['yes', 'Yes, toward the center of the curve', 'Right: the velocity turns, so it changes. That change points at the center: a_c = v²/r.'],
+          ['out', 'Yes, outward, away from the center', 'The outward push a passenger feels is the passenger’s own tendency to go straight. The car’s acceleration points inward.'],
         ],
         2: [
           ['two', '×2', 'The speed enters twice: twice as much velocity is turned, twice as fast. a_c = v²/r grows four times.'],
@@ -1016,7 +1016,7 @@ export default [
       'Velocity is a vector. A change in its direction is a change in the velocity.',
       String.raw`The size of the centripetal acceleration is $a_c = v^2/r = \omega^2 r$, with $\omega$ in radians per second.`,
     ],
-    steps: ($) => [{ 1: 'The velocity turns, so the car accelerates toward the centre.', 2: 'a_c ∝ v², so ×4.', 3: 'Radians per second.' }[$.q]],
+    steps: ($) => [{ 1: 'The velocity turns, so the car accelerates toward the center.', 2: 'a_c ∝ v², so ×4.', 3: 'Radians per second.' }[$.q]],
     sim: {
       scenario: 'roundabout',
       setup: (s, $) => {
@@ -1025,7 +1025,7 @@ export default [
       },
     },
     cases: [
-      kase('OpenStax University Physics Vol. 1 §4.4: even if the speed is constant, a particle on a circle has an acceleration, toward the centre', { q: 1 }, { ans: 'yes' }),
+      kase('OpenStax University Physics Vol. 1 §4.4: even if the speed is constant, a particle on a circle has an acceleration, toward the center', { q: 1 }, { ans: 'yes' }),
       kase('OpenStax University Physics Vol. 1 §4.4: the angular frequency has units of radians per second', { q: 3 }, { ans: 'rad' }),
     ],
   }),

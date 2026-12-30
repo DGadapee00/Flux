@@ -250,7 +250,7 @@ export default defineLab({
       return {
         title: 'A shock cone',
         body: [
-          String.raw`The source is at Mach ${fmt(computed.M)}. The half-angle satisfies $\sin\theta = 1/M$, so $\theta = ${fmt(computed.theta * DEG)}^{\circ}$. Section 17.8 gives 3529.60 km/h and Mach 2.85. It does not print the angle. The angle is $\sin^{-1}(1/2.85)$.`,
+          String.raw`The source is at Mach ${fmt(computed.M)}. The half-angle satisfies $\sin\theta = 1/M$, so $\theta = ${fmt(computed.theta * DEG)}^{\circ}$.`,
           'The picture holds the jet still and draws the cone around it. A boom is this cone sweeping over a listener, not the moment the jet first passes Mach 1.',
         ],
       };
@@ -259,7 +259,7 @@ export default defineLab({
     return {
       title: other ? 'The listener moves' : 'The horn moves',
       body: [
-        String.raw`The observed pitch is ${fmt(computed.fObs)} Hz, a shift of ${fmt(computed.shift)} Hz from ${fmt(state.f)} Hz. Section 17.7 prints 167 Hz as the horn approaches and 136 Hz as it recedes. The rises are not equal: 17 Hz on the way in, 14 Hz on the way out.`,
+        String.raw`The observed pitch is ${fmt(computed.fObs)} Hz, a shift of ${fmt(computed.shift)} Hz from ${fmt(state.f)} Hz. A 150 Hz horn is heard at 167 Hz as it comes and 136 Hz as it goes. The rises are not equal: 17 Hz on the way in, 14 Hz on the way out.`,
         other
           ? 'Walking toward a still horn uses the numerator, v + vo. That is less of a rise than the horn coming at you, which shrinks the denominator.'
           : 'A positive source speed points toward the listener and shrinks the denominator. The crests in the picture are spaced for the eye. The plot is the true pitch.',

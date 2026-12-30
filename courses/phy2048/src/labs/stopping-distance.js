@@ -202,7 +202,7 @@ export default defineLab({
       body: [
         String.raw`For the first $${fmt(state.tr, 3)}$ s the driver has not yet touched the brake, so the car keeps its speed and covers $v t_r = ${fmt(computed.reaction, 3)}$ m. Then the brakes slow it at a steady $a$. Setting the final speed to zero in $v^2 = v_0^2 - 2 a d$ gives the braking distance $v_0^2/(2a) = ${fmt(computed.braking, 3)}$ m. The area under the velocity graph is the whole stop, ${fmt(computed.area, 3)} m.`,
         String.raw`Speed enters the two parts differently. The reaction part grows with the speed. The braking part grows with its square, so a car at twice the speed needs four times the braking distance. That is why the speed limit near a school is low.`,
-        String.raw`<b>What the course model leaves out.</b> The deceleration here is a constant, taken from the book's example. On a real road it is set by the friction between tyre and road, so it changes with the tyres, the surface and the slope, and it fades if the brakes overheat. Air drag helps a little at highway speed. Driver reaction time is not one number: it is about half a second for an alert driver and longer for a tired or distracted one. The 7.00 and 5.00 m/s² are the book's dry and wet values.`,
+        String.raw`<b>What the model leaves out.</b> The deceleration here is a constant. On a real road it is set by the friction between tire and road, so it changes with the tires, the surface and the slope, and it fades if the brakes overheat. Air drag helps a little at highway speed. Driver reaction time is not one number: it is about half a second for an alert driver and longer for a tired or distracted one.`,
       ],
     };
   },

@@ -115,10 +115,10 @@ export default defineLab({
     const group = new THREE.Group();
     ctx.scene.add(group);
     const orbit = fatLine(new Array(49 * 3).fill(0), { color: M.grey, width: 1.5 });
-    const disk = fatLine(new Array(33 * 3).fill(0), { color: M.blue, width: 2.5 });
+    const disk = fatLine(new Array(6).fill(0), { color: M.blue, width: 7 });
     const shaft = fatLine(new Array(6).fill(0), { color: M.blue, width: 2 });
     const pivot = dot(QUANTITY_COLORS.mark, 0.12);
-    const name = label('pivot', 0, 0, 0, 'graph-axis');
+    const name = label('pivot, seen from above', 0, 0, 0, 'graph-axis');
     group.add(orbit, shaft, disk, pivot, name);
     group.visible = false;
     return { group, orbit, shaft, disk, pivot, name };
@@ -149,12 +149,9 @@ export default defineLab({
     const x = R * Math.cos(ang);
     const y = R * Math.sin(ang);
     updateFatLine(h.shaft, [0, 0, 0.02, x, y, 0.02]);
-    const disk = [];
-    for (let i = 0; i <= 32; i += 1) {
-      const a = (i / 32) * Math.PI * 2;
-      disk.push(x + 0.45 * Math.cos(a), y + 0.45 * Math.sin(a), 0.03);
-    }
-    updateFatLine(h.disk, disk);
+    // Seen from above, the wheel stands on its edge across the shaft.
+    const [tx, ty] = [0.55 * Math.sin(ang), -0.55 * Math.cos(ang)];
+    updateFatLine(h.disk, [x - tx, y - ty, 0.03, x + tx, y + ty, 0.03]);
     h.pivot.position.set(0, 0, 0.04);
     h.name.position.set(0.35, -0.4, 0);
     void computed;
@@ -174,7 +171,7 @@ export default defineLab({
       body: [
         String.raw`$\Omega = ${fmt(computed.omegaP)}$ rad/s, so one turn of the precession takes ${fmt(computed.period)} s.`,
         state.scenarioId === 'book'
-          ? 'The book prints 3.12 rad/s and a period of 2.0 s, using g = 9.8 m/s² and ω = 125.66 rad/s.'
+          ? 'The spin is 20 turns a second, which is 40π rad/s. The slow turn is about 40 times slower.'
           : 'The torque is the weight times the distance from the pivot to the center. The pivot force itself has no torque about the pivot.',
       ],
     };

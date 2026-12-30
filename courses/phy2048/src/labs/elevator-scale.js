@@ -219,7 +219,7 @@ export default defineLab({
       body: [
         String.raw`Two forces act on the rider: his weight $mg$ down and the scale's push $N$ up. The scale shows $N$. Newton's second law, with up positive, gives $N = m(g + a) = ${fmt(computed.N, 4)}$ N. That is more than the weight while $a$ points up and less while it points down.`,
         String.raw`The direction of travel does not enter. Speeding up on the way up and slowing on the way down both have $a$ up, and both read high. At a steady speed, in either direction, the scale reads ${fmt(computed.W, 4)} N, the weight. The yellow line on the graph is that weight.`,
-        String.raw`<b>What the course model leaves out.</b> A real elevator does not switch its acceleration on and off. Its controller ramps it smoothly to keep the jerk, the rate of change of acceleration, comfortable, so the reading slides between values instead of jumping. A spring scale also bounces for a moment after each change. The 1.20 m/s² is the book's figure. The rider is a point who does not flex his knees.`,
+        String.raw`<b>What the model leaves out.</b> A real elevator does not switch its acceleration on and off. Its controller ramps it smoothly to keep the jerk, the rate of change of acceleration, comfortable, so the reading slides between values instead of jumping. A spring scale also bounces for a moment after each change. The rider is a point who does not flex his knees.`,
       ],
     };
   },

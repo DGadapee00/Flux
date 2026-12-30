@@ -238,7 +238,7 @@ export default [
       q: choice(
         [1, 'a book resting on a table: the weight of the book, the pull of Earth on the book'],
         [2, 'a swimmer pushing off a wall: the push of her feet on the wall'],
-        [3, 'a car accelerating forward: the push of the tyres backward on the road'],
+        [3, 'a car accelerating forward: the push of the tires backward on the road'],
       ),
     },
     derive: ($) => ({ ans: { 1: 'book-earth', 2: 'wall-feet', 3: 'road-tyres' }[$.q] }),
@@ -257,9 +257,9 @@ export default [
           ['none', 'Nothing: the wall does not move', 'The wall does push back. It does not move because it is fixed to the pool, which is fixed to Earth.'],
         ],
         3: [
-          ['road-tyres', 'The road pushing the tyres forward', 'Right: the tyres push the road back, so the road pushes the tyres forward. That forward push accelerates the car.'],
+          ['road-tyres', 'The road pushing the tires forward', 'Right: the tires push the road back, so the road pushes the tires forward. That forward push accelerates the car.'],
           ['engine', 'The engine pushing the car forward', 'The engine is part of the car, so its forces are internal. The only external forward force on the car comes from the road.'],
-          ['friction', 'Friction pushing the car backward', 'The pair to a backward push on the road is a forward push on the tyres. Friction here points forward on the car.'],
+          ['friction', 'Friction pushing the car backward', 'The pair to a backward push on the road is a forward push on the tires. Friction here points forward on the car.'],
         ],
       }[$.q]), ($) => $.ans, { label: 'the reaction' }),
     ],
@@ -267,7 +267,7 @@ export default [
       'The two forces of a third-law pair act on two different bodies, are the same kind of force, and are equal in size and opposite in direction.',
       'Swap the names: if A pushes B, the reaction is B pushing A.',
     ],
-    steps: ($) => [{ 1: 'Earth pulls the book; the book pulls Earth.', 2: 'Her feet push the wall; the wall pushes her feet.', 3: 'The tyres push the road back; the road pushes the tyres forward.' }[$.q]],
+    steps: ($) => [{ 1: 'Earth pulls the book; the book pulls Earth.', 2: 'Her feet push the wall; the wall pushes her feet.', 3: 'The tires push the road back; the road pushes the tires forward.' }[$.q]],
     cases: [
       kase('OpenStax University Physics Vol. 1 §5.5, "Forces on a Stationary Object": the weight and the scale\'s push on a package are not a third-law pair', { q: 1 }, { ans: 'book-earth' }),
       kase('OpenStax University Physics Vol. 1 §5.5: a swimmer pushes on the wall, and the wall pushes back on her', { q: 2 }, { ans: 'wall-feet' }),
@@ -350,9 +350,9 @@ export default [
           ['none', 'No forces: it is moving freely', 'Gravity still acts, which is why the path curves down.'],
         ],
         2: [
-          ['friction-in', 'Weight down, the normal force up, and friction toward the centre of the curve', 'Right: friction from the road supplies the centripetal force. Nothing pushes outward in the ground’s frame.'],
+          ['friction-in', 'Weight down, the normal force up, and friction toward the center of the curve', 'Right: friction from the road supplies the centripetal force. Nothing pushes outward in the ground’s frame.'],
           ['centrifugal', 'Weight, the normal force, and a centrifugal force pushing outward', 'There is no outward force in the ground’s frame. The car needs a net inward force, and friction supplies it. The outward push you feel is inertia seen from inside the car.'],
-          ['forward', 'Weight, the normal force, and a forward driving force only', 'A force along the motion cannot turn the car. Turning needs a force toward the centre.'],
+          ['forward', 'Weight, the normal force, and a forward driving force only', 'A force along the motion cannot turn the car. Turning needs a force toward the center.'],
         ],
         3: [
           ['two', 'Two normal forces and two friction forces: from the ramp and from block A', 'Right: B touches two surfaces, the ramp and block A, and each contact gives a normal force and a friction force.'],

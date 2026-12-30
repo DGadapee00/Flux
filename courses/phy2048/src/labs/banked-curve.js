@@ -99,12 +99,12 @@ export default defineLab({
     for (const key of ['W', 'N', 'f']) arrows[key] = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE);
     arrows.net = new Arrow(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 1, FORCE, undefined, undefined, 0.016);
     const centre = new Arrow(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(-0.2, 4.2, 0), 1.4, M.grey, undefined, undefined, 0.014);
-    const centreName = label('toward the centre of the curve', 3.1, 4.2, 0, 'graph-axis');
+    const centreName = label('toward the center of the curve', 3.1, 4.2, 0, 'graph-axis');
     const names = {};
     for (const [key, html] of [['W', '<i>mg</i>'], ['N', '<i>N</i>'], ['f', '<i>f</i>'], ['net', 'net: <i>mv</i>²/<i>r</i>'], ['theta', 'θ']]) {
       names[key] = label(html, 0, 0, 0, key === 'net' ? 'graph-axis' : 'graph-title');
     }
-    group.add(level, road, car, centre, centreName, ...Object.values(arrows), ...Object.values(names));
+    group.add(level, road, car, center, centreName, ...Object.values(arrows), ...Object.values(names));
     group.visible = false;
     return { group, road, level, car, arrows, names };
   },
@@ -127,8 +127,8 @@ export default defineLab({
     computed.regime = b.regime;
   },
   second(state) {
-    // x toward the centre, y up. N = N(sin θ, cos θ), friction down the bank f(cos θ, −sin θ) is toward
-    // the centre and down. ΣFx = m v²/r and ΣFy = 0: two equations in N and f.
+    // x toward the center, y up. N = N(sin θ, cos θ), friction down the bank f(cos θ, −sin θ) is toward
+    // the center and down. ΣFx = m v²/r and ΣFy = 0: two equations in N and f.
     const th = state.theta * DEG;
     const s = Math.sin(th);
     const c = Math.cos(th);
@@ -147,7 +147,7 @@ export default defineLab({
     if (!h) return;
     ctx.grid.visible = false;
     const th = state.theta * DEG;
-    // The road rises to the right, away from the centre, through the contact point.
+    // The road rises to the right, away from the center, through the contact point.
     const p = { x: 0.6, y: -1.9 };
     const u = { x: Math.cos(th), y: Math.sin(th) };
     const n = { x: -Math.sin(th), y: Math.cos(th) };
@@ -161,7 +161,7 @@ export default defineLab({
     const k = 2.4 / Math.max(state.m * G, computed.N, Math.abs(computed.f), computed.Fc, 1e-9);
     placeArrow(h.arrows.W, c.x, c.y, c.x, c.y - state.m * G * k, 0.05);
     placeArrow(h.arrows.N, c.x, c.y, c.x + n.x * computed.N * k, c.y + n.y * computed.N * k, 0.05);
-    // f > 0 points down the bank, toward the centre.
+    // f > 0 points down the bank, toward the center.
     placeArrow(h.arrows.f, p.x, p.y, p.x - u.x * computed.f * k, p.y - u.y * computed.f * k, 0.05);
     placeArrow(h.arrows.net, c.x, c.y + 2.9, c.x - computed.Fc * k, c.y + 2.9, 0.05);
     h.names.W.position.set(c.x + 0.4, c.y - state.m * G * k * 0.75, 0);
@@ -190,12 +190,12 @@ export default defineLab({
   },
   coach(state, computed) {
     const body = [
-      String.raw`The car goes round a horizontal circle, so it needs a net force $mv^2/r = ${fmt(computed.Fc, 4)}$ N toward the centre, and none up or down. The road supplies it. On a bank the normal force leans toward the centre and does part of the job.`,
+      String.raw`The car goes round a horizontal circle, so it needs a net force $mv^2/r = ${fmt(computed.Fc, 4)}$ N toward the center, and none up or down. The road supplies it. On a bank the normal force leans toward the center and does part of the job.`,
       Math.abs(computed.f) < 1e-6 * state.m
         ? String.raw`This is the design speed: the normal force alone does it, and friction is zero.`
         : String.raw`Here friction makes up the rest, ${computed.f > 0 ? 'pointing down the bank because the car is faster than the design speed' : 'pointing up the bank because the car is slower than the design speed'}. It needs $\mu \ge ${fmt(computed.muNeeded, 3)}$.`,
-      String.raw`<b>What the model leaves out.</b> No force pushes the car outward in the road's frame of the ground: there is no centrifugal force on this diagram. The car is a point, so tipping, load transfer between the wheels and tyre slip angles are left out.`,
+      String.raw`<b>What the model leaves out.</b> No force pushes the car outward in the road's frame of the ground: there is no centrifugal force on this diagram. The car is a point, so tipping, load transfer between the wheels and tire slip angles are left out.`,
     ];
-    return { title: 'Turning needs a force toward the centre', body };
+    return { title: 'Turning needs a force toward the center', body };
   },
 });

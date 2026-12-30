@@ -13,6 +13,7 @@ import { createTex, mathPieces } from '@flux/core';
 import { UNITS } from '../src/catalog.js';
 import { loadLab } from '../src/labs/load.js';
 import { choices, outcomes, run } from '../src/labs/predict.js';
+import { sourceTalk } from './source-talk.mjs';
 
 const { mathProse, tex } = createTex();
 const errors = [];
@@ -30,6 +31,17 @@ function typeset(id, text) {
   if (/undefined|NaN/.test(s)) err(id, `text contains undefined/NaN: ${s.slice(0, 160)}`);
   if (mathPieces(s).some((piece) => piece.unclosed)) err(id, `unclosed math: ${s.slice(0, 160)}`);
   if (mathProse(s).includes('katex-error')) err(id, `KaTeX cannot parse this: ${s.slice(0, 160)}`);
+}
+
+/** Text a student reads has no computer notation, no TeX left bare, and no note about what a source prints. */
+function reads(id, text) {
+  const s = String(text ?? '');
+  const bare = s.replace(/\$[^$]+\$/g, ' ').replace(/<[^>]*>/g, ' ');
+  const say = (what) => err(id, `${what}: ${s.replace(/\s+/g, ' ').slice(0, 140)}`);
+  if (/\d[eE][+-]?\d/.test(s.replace(/<[^>]*>/g, ' '))) say('computer notation');
+  if (/\\[a-zA-Z]+/.test(bare)) say('TeX outside a formula');
+  if (s.includes('$$')) say('display maths inside a sentence');
+  if (sourceTalk(s)) say('talks about its source');
 }
 
 const listed = [];
@@ -53,6 +65,9 @@ for (const { id, unit } of listed) {
   const scenarios = lab.scenarios || [];
   if (scenarios.length < 2) err(id, 'needs at least two scenarios');
   typeset(id, lab.hint);
+  reads(id, lab.hint);
+  reads(id, lab.controls(lab.defaultState()));
+  for (const sc of scenarios) reads(id, sc.name);
 
   for (const sc of scenarios) {
     const state = lab.defaultState();
@@ -77,6 +92,7 @@ for (const { id, unit } of listed) {
     for (const [label, value] of lab.readoutCells(state, computed)) {
       typeset(id, label);
       typeset(id, value);
+      reads(id, value);
     }
     for (const line of lab.law(state, computed)) {
       if (!line || /undefined|NaN/.test(line)) err(id, `law line is empty or has undefined: ${line}`);
@@ -85,6 +101,7 @@ for (const { id, unit } of listed) {
     const coach = lab.coach(state, computed);
     typeset(id, coach.title);
     const body = Array.isArray(coach.body) ? coach.body : [coach.body];
+    for (const block of [coach.title, ...body]) reads(id, block);
     for (const block of body) typeset(id, block);
   }
 
@@ -121,6 +138,8 @@ for (const { id, unit } of listed) {
       err(pid, e.message);
     }
     typeset(pid, prompt.ask);
+    reads(pid, prompt.ask);
+    reads(pid, prompt.why);
     typeset(pid, prompt.why);
     for (const w of prompt.watch) typeset(pid, w.label);
   }

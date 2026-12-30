@@ -17,9 +17,9 @@ const FORCE = QUANTITY_COLORS.a;
 const GRAV = [['0', 'Coast, no gravity'], ['1', 'Gravity on']];
 
 const SCENARIOS = [
-  { id: 'coast', name: 'The book’s thruster, coasting: ve 250 m/s, 200 kg/s, 20 000 kg down to 14 000 kg', m0: 20000, mf: 14000, ve: 250, mdot: 200, gOn: 0, v0: 0 },
+  { id: 'coast', name: 'Far from any planet: ve 250 m/s, 200 kg/s, 20 000 kg down to 14 000 kg', m0: 20000, mf: 14000, ve: 250, mdot: 200, gOn: 0, v0: 0 },
   { id: 'gravity', name: 'The same thruster, fired upward against gravity', m0: 20000, mf: 14000, ve: 250, mdot: 200, gOn: 1, v0: 0 },
-  { id: 'lifter', name: 'An illustrative lifter: ve 2800 m/s, not a book number', m0: 20000, mf: 8000, ve: 2800, mdot: 200, gOn: 1, v0: 0 },
+  { id: 'lifter', name: 'A lifter: ve 2800 m/s', m0: 20000, mf: 8000, ve: 2800, mdot: 200, gOn: 1, v0: 0 },
 ];
 
 function ready(state) {
@@ -223,8 +223,8 @@ export default defineLab({
       body: [
         String.raw`The mass ratio is $${fmt(computed.ratio, 3)}$, so a coast would gain $${fmt(state.ve * Math.log(computed.ratio))}$ m/s. Gravity over the burn subtracts $${fmt((state.gOn ? G : 0) * computed.tb)}$ m/s.`,
         lifts
-          ? 'The thrust arrow is longer than the weight. This lifter’s exhaust speed is an illustrative 2800 m/s, not the book’s thruster. Drag and a nozzle that spreads the exhaust speed are left out.'
-          : 'The book’s thruster pushes with 5.00 × 10⁴ N. The rocket weighs about 1.96 × 10⁵ N, so a vertical burn loses speed. The book’s acceleration is the thrust divided by the mass, with gravity left out of that figure.',
+          ? 'The thrust arrow is longer than the weight. Drag and a nozzle that spreads the exhaust speed are left out.'
+          : 'This thruster pushes with 5.00 × 10⁴ N. The rocket weighs about 1.96 × 10⁵ N, so it cannot lift itself. It is made for space, where the thrust is the whole force.',
         'Doubling the propellant does not double Δv. The gain is a logarithm of the mass ratio.',
       ],
     };

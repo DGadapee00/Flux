@@ -1,6 +1,6 @@
 /**
  * Shows that a particle going round a circle at a steady speed is accelerating, that its
- * acceleration points at the centre and not along the motion, that it grows as v²/r, and that a
+ * acceleration points at the center and not along the motion, that it grows as v²/r, and that a
  * change of speed adds a part along the tangent and tips the acceleration off the radius.
  *
  * The particle moves counterclockwise. The closed form is `circularMotion`: a_c = v²/r = ω²r and
@@ -45,7 +45,7 @@ export default defineLab({
       ask: String.raw`The car goes round the same $20\ \mathrm{m}$ roundabout twice as fast, $20\ \mathrm{m/s}$. What happens to its acceleration and to the time for one lap?`,
       apply(s) { s.v *= 2; },
       watch: [
-        { id: 'ac', label: 'the acceleration toward the centre', get: (c) => c.ac, mode: 'factor' },
+        { id: 'ac', label: 'the acceleration toward the center', get: (c) => c.ac, mode: 'factor' },
         { id: 'period', label: 'the time for one lap', get: (c) => c.period, mode: 'factor' },
       ],
       expect: { ac: 4, period: 0.5 },
@@ -56,17 +56,17 @@ export default defineLab({
       scenario: 'roundabout',
       ask: String.raw`Take a roundabout twice as big, $40\ \mathrm{m}$, at the same $10\ \mathrm{m/s}$. What happens to the acceleration?`,
       apply(s) { s.r *= 2; },
-      watch: [{ id: 'ac', label: 'the acceleration toward the centre', get: (c) => c.ac, mode: 'factor' }],
+      watch: [{ id: 'ac', label: 'the acceleration toward the center', get: (c) => c.ac, mode: 'factor' }],
       expect: { ac: 0.5 },
-      why: String.raw`On a wider circle the velocity turns more slowly: $\omega = v/r$ halves. The acceleration is $v\omega$, so it halves too. A gentle curve is easy on the tyres for this reason.`,
+      why: String.raw`On a wider circle the velocity turns more slowly: $\omega = v/r$ halves. The acceleration is $v\omega$, so it halves too. A gentle curve is easy on the tires for this reason.`,
     },
     {
       id: 'cm-speedup',
       scenario: 'roundabout',
-      ask: String.raw`At the moment shown the car still has $10\ \mathrm{m/s}$, but the driver presses the pedal and the speed now grows at $3\ \mathrm{m/s^2}$. What happens to the part of the acceleration that points at the centre, and to the angle between $\vec a$ and $\vec v$?`,
+      ask: String.raw`At the moment shown the car still has $10\ \mathrm{m/s}$, but the driver presses the pedal and the speed now grows at $3\ \mathrm{m/s^2}$. What happens to the part of the acceleration that points at the center, and to the angle between $\vec a$ and $\vec v$?`,
       apply(s) { s.aT = 3; },
       watch: [
-        { id: 'ac', label: 'the part pointing at the centre', get: (c) => c.ac },
+        { id: 'ac', label: 'the part pointing at the center', get: (c) => c.ac },
         { id: 'angle', label: 'the angle between a and v', get: (c) => c.angleFromV },
       ],
       mode: 'dir',
@@ -123,7 +123,7 @@ export default defineLab({
     const atName = label('<i>a</i><sub>T</sub>', 0, 0, 0, 'graph-axis');
     const rName = label('', 0, 0, 0, 'graph-axis');
     const spin = label('counterclockwise', 0, CY - RS - 0.55, 0, 'graph-axis');
-    group.add(circle, centre, radius, ac, at, acc, vel, particle, vName, aName, acName, atName, rName, spin);
+    group.add(circle, center, radius, ac, at, acc, vel, particle, vName, aName, acName, atName, rName, spin);
     group.visible = false;
     return { group, radius, particle, vel, acc, ac, at, vName, aName, acName, atName, rName };
   },
@@ -184,7 +184,7 @@ export default defineLab({
     updateFatLine(h.radius, [0, CY, 0, px, py, 0]);
     h.particle.position.set(px, py, 0.06);
     h.rName.element.innerHTML = `<i>r</i> = ${fmt(state.r, 4)} m`;
-    // Beside the radius, near the centre, on the side the velocity points to; the label for a sits on the other.
+    // Beside the radius, near the center, on the side the velocity points to; the label for a sits on the other.
     h.rName.position.set(0.3 * px - 0.75 * s, CY + 0.3 * (py - CY) + 0.75 * c, 0);
     // The velocity is tangent, counterclockwise, drawn at a fixed length: its direction is the point.
     const tx = -s;
@@ -226,7 +226,7 @@ export default defineLab({
   ],
   readoutCells(state, computed) {
     return [
-      [String.raw`Toward the centre, $a_c$`, `${fmt(computed.ac)} m/s²`],
+      [String.raw`Toward the center, $a_c$`, `${fmt(computed.ac)} m/s²`],
       [String.raw`Total, $|\vec a|$`, `${fmt(computed.a)} m/s²`],
       ['In units of g', `${fmt(computed.gs, 3)} g`],
       [String.raw`Along the motion, $a_T$`, `${fmt(computed.aT)} m/s²`, computed.aT < 0 ? 'warn' : ''],
@@ -238,11 +238,11 @@ export default defineLab({
   coach(state, computed) {
     const steady = Math.abs(state.aT) < 1e-9;
     const body = [
-      String.raw`The speed is $${fmt(state.v, 4)}$ m/s, but the direction of $\vec v$ turns at $\omega = v/r = ${fmt(computed.omega, 4)}$ rad/s. A turning velocity is a changing velocity, so there is an acceleration: $a_c = v\omega = v^2/r = ${fmt(computed.ac, 4)}\ \mathrm{m/s^2}$, toward the centre.`,
+      String.raw`The speed is $${fmt(state.v, 4)}$ m/s, but the direction of $\vec v$ turns at $\omega = v/r = ${fmt(computed.omega, 4)}$ rad/s. A turning velocity is a changing velocity, so there is an acceleration: $a_c = v\omega = v^2/r = ${fmt(computed.ac, 4)}\ \mathrm{m/s^2}$, toward the center.`,
       steady
         ? String.raw`The speed is steady, so that is all of it. The acceleration is at $90^\circ$ to the velocity, so it turns the motion and never speeds it up.`
         : String.raw`The speed is ${state.aT > 0 ? 'growing' : 'falling'} at $${fmt(Math.abs(state.aT), 3)}\ \mathrm{m/s^2}$, which adds a part along the tangent. The total, $\sqrt{a_c^2 + a_T^2} = ${fmt(computed.a, 4)}\ \mathrm{m/s^2}$, sits $${fmt(computed.angleFromV, 3)}^\circ$ from $\vec v$.`,
-      String.raw`<b>What the model leaves out.</b> The particle is a point, and the circle is perfect. A real car on a roundabout follows a path whose radius changes, and the tyres have to supply the force for $a_c$. That force is the next unit's work.`,
+      String.raw`<b>What the model leaves out.</b> The particle is a point, and the circle is perfect. A real car on a roundabout follows a path whose radius changes, and the tires have to supply the force for $a_c$. That force is the next unit's work.`,
     ];
     return { title: 'Turning is accelerating', body };
   },

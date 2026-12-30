@@ -367,7 +367,7 @@ export default [
     ],
     hints: [
       String.raw`Energy from the start to the top of the loop, $2R$ above the bottom: $mgh = \tfrac12mv^2 + mg(2R)$.`,
-      String.raw`At the top the track and gravity both push down, toward the centre: $N + mg = mv^2/R$. It stays on while $N \ge 0$, so it needs $v^2 \ge gR$.`,
+      String.raw`At the top the track and gravity both push down, toward the center: $N + mg = mv^2/R$. It stays on while $N \ge 0$, so it needs $v^2 \ge gR$.`,
     ],
     steps: ($) => [
       $.q === 'min'
@@ -521,7 +521,7 @@ export default [
       return { x, F: forceFrom(Ux, x, 1e-6), v: run.vMax };
     },
     text: (T, $) => ($.curve === 'well'
-      ? `A particle moves along the x-axis with potential energy U(x) = 2(x⁴ − x²), U in joules and x in metres. No non-conservative force acts, and its energy is E = ${T.E} J. It is in the well on the positive side, and its mass is ${T.m} kg. Find its outer turning point, the force on it there, and its greatest speed.`
+      ? `A particle moves along the x-axis with potential energy U(x) = 2(x⁴ − x²), U in joules and x in meters. No non-conservative force acts, and its energy is E = ${T.E} J. It is in the well on the positive side, and its mass is ${T.m} kg. Find its outer turning point, the force on it there, and its greatest speed.`
       : `A particle moves along the x-axis with potential energy U(x) = ¼cx⁴, where c = ${T.c} N/m³. No non-conservative force acts, its mass is ${T.m} kg, and its energy is ${T.Eq} J. Find the turning point on the positive side, the force on it there, and its greatest speed.`),
     parts: [
       num('x', ($) => $.x, 'm', { label: 'turning point' }),

@@ -230,18 +230,18 @@ export default defineLab({
     return rows;
   },
   coach(state, computed) {
-    const book = state.scenarioId === 'fly'
-      ? 'The book prints 150 rev/min, which is 15.7 rad/s, and says three quarters of the kinetic energy is lost in the friction that brings the two wheels to one spin.'
+    const story = state.scenarioId === 'fly'
+      ? 'The friction that brings the two wheels to one spin takes three quarters of the kinetic energy. The angular momentum is all still there.'
       : state.scenarioId === 'tuck'
-        ? 'The book prints 4.0 rev/s in the tuck. The moment is that of a rod about its center, mL²/12, not about the bar.'
+        ? 'The tuck shortens the body, so its moment falls and the spin rises. The moment is that of a rod about its center, mL²/12, not about the bar.'
         : state.scenarioId === 'arm'
-          ? 'The book prints 0.17π kg·m²/s for the arm and forceps. Ours is (5/3)(0.1π) = π/6.'
+          ? 'The moment is 5/3 kg·m² and the spin is 0.1π rad/s, so the angular momentum is π/6 kg·m²/s.'
           : 'Pulling the masses in does work. That work is the rise in kinetic energy. Angular momentum did not supply it.';
     return {
       title: 'Spin up, and the energy rises',
       body: [
         String.raw`$\omega = ${fmt(computed.omega)}$ rad/s and $K = ${fmt(computed.K)}$ J.`,
-        book,
+        story,
       ],
     };
   },

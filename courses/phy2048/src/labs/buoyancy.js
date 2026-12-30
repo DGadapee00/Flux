@@ -18,7 +18,7 @@ const FORCE = QUANTITY_COLORS.a;
 
 const base = { rhoObj: 970, rhoF: 1000, mass: 60, height: 0.5 };
 const SCENARIOS = [
-  { ...base, id: 'woman', name: 'The book’s floating woman' },
+  { ...base, id: 'woman', name: 'A woman floating' },
   { ...base, id: 'wood', name: 'A light block', rhoObj: 400, mass: 8, height: 0.3 },
   { ...base, id: 'sink', name: 'A block that sinks', rhoObj: 2700, mass: 2.7, height: 0.2 },
 ];

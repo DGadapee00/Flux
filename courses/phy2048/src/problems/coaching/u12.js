@@ -23,11 +23,11 @@ export default {
   'ch16.snapshot': {
     traps: {
       v: [
-        [($) => ($.shift / $.dt) * 100, 'That is the speed in cm/s typed as if it were m/s. A centimetre is 0.01 m, so 2.00 cm/s is 0.0200 m/s.'],
-        [($) => $.shift * $.dt, 'That multiplies the shift by the time. The speed is the shift divided by the time, in metres per second.'],
+        [($) => ($.shift / $.dt) * 100, 'That is the speed in cm/s typed as if it were m/s. A centimeter is 0.01 m, so 2.00 cm/s is 0.0200 m/s.'],
+        [($) => $.shift * $.dt, 'That multiplies the shift by the time. The speed is the shift divided by the time, in meters per second.'],
       ],
       T: [
-        [($) => $.lambda, 'That is the wavelength in metres, not the period. The period is λ/v.'],
+        [($) => $.lambda, 'That is the wavelength in meters, not the period. The period is λ/v.'],
         [($) => (2 * $.lambda) / $.v, 'That is two periods. One cycle is λ/v.'],
       ],
       f: [
@@ -56,7 +56,7 @@ export default {
     traps: {
       vmax: [
         [($) => $.A * $.omega / (2 * Math.PI), 'That is A times the frequency in hertz. The transverse speed has amplitude Aω.'],
-        [($) => $.A, 'That is the amplitude, in metres. The maximum transverse speed is Aω.'],
+        [($) => $.A, 'That is the amplitude, in meters. The maximum transverse speed is Aω.'],
       ],
       v: [
         [($) => $.omega * $.k, 'That multiplies k and ω. The wave speed is ω/k.'],

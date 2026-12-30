@@ -90,11 +90,11 @@ export default {
     traps: {
       v1: [
         [($) => flowSpeed($.Q, Math.PI * $.d1 * $.d1), 'That treats the diameter as a radius. The area is π(d/2)², so this area is four times too big and the speed is four times too small.'],
-        [($) => flowSpeed($.Q * 1000, circleArea($.d1)), 'That uses the litre-per-second figure as cubic metres per second. Divide by 1000 first.'],
+        [($) => flowSpeed($.Q * 1000, circleArea($.d1)), 'That uses the litre-per-second figure as cubic meters per second. Divide by 1000 first.'],
       ],
       v2: [
         [($) => flowSpeed($.Q, Math.PI * $.d2 * $.d2), 'That treats the nozzle diameter as a radius. The area is π(d/2)².'],
-        [($) => flowSpeed($.Q * 1000, circleArea($.d2)), 'That leaves the flow in litres per second. The area is in square metres, so the flow has to be in cubic metres per second.'],
+        [($) => flowSpeed($.Q * 1000, circleArea($.d2)), 'That leaves the flow in litres per second. The area is in square meters, so the flow has to be in cubic meters per second.'],
       ],
     },
   },
@@ -110,7 +110,7 @@ export default {
     traps: {
       v1: [
         [($) => flowSpeed($.Q, Math.PI * $.d1 * $.d1), 'That uses the diameter as a radius, so the area is four times too large.'],
-        [($) => flowSpeed($.Q * 1000, circleArea($.d1)), 'That treats litres per second as cubic metres per second. The flow in the formula is a thousand times smaller.'],
+        [($) => flowSpeed($.Q * 1000, circleArea($.d1)), 'That treats litres per second as cubic meters per second. The flow in the formula is a thousand times smaller.'],
       ],
       v2: [
         [($) => flowSpeed($.Q, Math.PI * $.d2 * $.d2), 'That uses the nozzle diameter as a radius. Halve it before you square.'],

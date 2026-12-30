@@ -45,7 +45,7 @@
 \[
 v = (331\ \mathrm{m/s})\sqrt{\frac{\theta + 273}{273}}.
 \]
-<p>The \(273\) in the denominator is the section's offset, not \(273.15\). At \(0^{\circ}\mathrm{C}\) the speed is \(331\ \mathrm{m/s}\) exactly. At \(20^{\circ}\mathrm{C}\) it is \(342.9\ \mathrm{m/s}\). A stated \(343\ \mathrm{m/s}\), or \(340\ \mathrm{m/s}\), is a given for that example. It is not this formula.</p>
+<p>The \(273\) in the denominator is \(273.15\) rounded. At \(0^{\circ}\mathrm{C}\) the speed is \(331\ \mathrm{m/s}\) exactly. At \(20^{\circ}\mathrm{C}\) it is \(342.9\ \mathrm{m/s}\). A stated \(343\ \mathrm{m/s}\), or \(340\ \mathrm{m/s}\), is a given for that example. It is not this formula.</p>
 </div>
 <div class="box key"><span class="tag">Key idea</span>
 <p>The source sets the frequency. The air sets the speed, through the square root of the kelvin temperature. Then \(\lambda = v/f\).</p>
@@ -58,7 +58,7 @@ v = 331\sqrt{\frac{303}{273}} = 348.7\ \mathrm{m/s}.
 \[
 \lambda_{\max} = \frac{348.7}{20.0} = 17.44\ \mathrm{m}, \qquad \lambda_{\min} = \frac{348.7}{20000} = 0.01744\ \mathrm{m}.
 \]
-<p>Section 17.2 prints \(348.7\ \mathrm{m/s}\), \(17\ \mathrm{m}\), and \(0.017\ \mathrm{m}\). The speed grades. The \(17\ \mathrm{m}\) print has two figures, and it does not grade against \(v/20\). The case wants the unrounded wavelengths, \(17.436\ \mathrm{m}\) and \(0.017436\ \mathrm{m}\). The same air at a higher frequency does not travel faster. It only shortens \(\lambda\).</p>
+<p>The same air at a higher frequency does not travel faster. It only shortens \(\lambda\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Using \(331\ \mathrm{m/s}\) at a temperature that is not \(0^{\circ}\mathrm{C}\). Using Celsius in the square root instead of \(\theta + 273\). Reporting the two-figure \(17\ \mathrm{m}\) as if it were the computed wavelength. Thinking a higher frequency makes sound travel faster, or that the frequency changes when the wave enters colder air.</p>
@@ -99,21 +99,21 @@ I = \frac{(0.656)^{2}}{2(1.29)(331)} = 5.04 \times 10^{-4}\ \mathrm{W/m^{2}}.
 \[
 \beta = 10\log_{10}\frac{5.04 \times 10^{-4}}{10^{-12}} = 87.02\ \mathrm{dB}.
 \]
-<p>Section 17.3 prints \(5.04 \times 10^{-4}\ \mathrm{W/m^{2}}\) and \(87\ \mathrm{dB}\). Both grade. \(10\log_{10} 5 = 6.99\), so \(87\ \mathrm{dB}\) is about five times the intensity of an \(80\ \mathrm{dB}\) sound. The picture draws a speaker so the wave has a home. The plot is the pressure.</p>
+<p>\(10\log_{10} 5 = 6.99\), so \(87\ \mathrm{dB}\) is about five times the intensity of an \(80\ \mathrm{dB}\) sound. The picture draws a speaker so the wave has a home. The plot is the pressure.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · two speakers</span>
 <p>Each of two incoherent speakers produces \(60\ \mathrm{dB}\) at the same listener. Intensities add, so the pair has twice the intensity of one.</p>
 \[
 \beta = 60 + 10\log_{10} 2 = 63.01\ \mathrm{dB}.
 \]
-<p>The section prints \(3.01\ \mathrm{dB}\) for a doubled intensity. It does not print \(63\). Adding the readings would give \(120\ \mathrm{dB}\), which is a factor of a million in intensity, not a factor of two. The lab places that pair at \(2.00\ \mathrm{m}\).</p>
+<p>Adding the readings would give \(120\ \mathrm{dB}\), which is a factor of a million in intensity, not a factor of two. The lab places that pair at \(2.00\ \mathrm{m}\).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · twice as far</span>
 <p>The \(0.656\ \mathrm{Pa}\) wave has intensity \(5.04 \times 10^{-4}\ \mathrm{W/m^{2}}\). Put that intensity on a sphere at \(2.00\ \mathrm{m}\), and walk out to \(4.00\ \mathrm{m}\). The intensity falls by four.</p>
 \[
 \Delta\beta = 10\log_{10}\frac{1}{4} = -6.02\ \mathrm{dB}.
 \]
-<p>The level goes from \(87.02\ \mathrm{dB}\) to \(81.00\ \mathrm{dB}\). The section says the level falls by about \(6\ \mathrm{dB}\). The change is \(-6.02\ \mathrm{dB}\), and \(-6\ \mathrm{dB}\) grades. A drop counted as \(1/r\) instead of \(1/r^{2}\) is only \(3.01\ \mathrm{dB}\).</p>
+<p>The level goes from \(87.02\ \mathrm{dB}\) to \(81.00\ \mathrm{dB}\). Doubling the distance costs about \(6\ \mathrm{dB}\). A drop counted as \(1/r\) instead of \(1/r^{2}\) is only \(3.01\ \mathrm{dB}\).</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Adding decibel readings. Two \(60\ \mathrm{dB}\) sources together are \(63\ \mathrm{dB}\), not \(120\ \mathrm{dB}\). Using \(20\log\) for an intensity. Forgetting that \(I_0\) is \(10^{-12}\ \mathrm{W/m^{2}}\). Taking intensity proportional to \(1/r\) rather than \(1/r^{2}\), so a doubled distance is counted as \(-3\ \mathrm{dB}\) instead of \(-6\ \mathrm{dB}\).</p>
@@ -158,24 +158,24 @@ f_n = \frac{nv}{2L}, \qquad n = 1, 2, 3, \ldots
 \[
 v = 331\sqrt{\frac{295}{273}} = 344.1\ \mathrm{m/s}.
 \]
-<p>The length, before that speed is rounded, is \(0.6720\ \mathrm{m}\). Section 17.5 prints \(344\ \mathrm{m/s}\) and \(0.672\ \mathrm{m}\). Both grade.</p>
+<p>The length, before that speed is rounded, is \(0.6720\ \mathrm{m}\).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the fourth overtone</span>
 <p>On that stopped pipe the series is \(128\ \mathrm{Hz}\), \(384\ \mathrm{Hz}\), \(640\ \mathrm{Hz}\), \(896\ \mathrm{Hz}\), and then</p>
 \[
 f_9 = 9 \times 128 = 1152\ \mathrm{Hz}.
 \]
-<p>The section prints this fourth overtone as \(1.15\ \mathrm{kHz}\). That print grades against \(1152\ \mathrm{Hz}\). Counting the fourth overtone as \(4 \times 128 = 512\ \mathrm{Hz}\) uses the even series this pipe does not have.</p>
+<p>Counting the fourth overtone as \(4 \times 128 = 512\ \mathrm{Hz}\) uses the even series this pipe does not have.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the open pipe</span>
 <p>Open both ends and keep \(L = 0.672\ \mathrm{m}\) at \(22.0^{\circ}\mathrm{C}\).</p>
 \[
 f_1 = \frac{v}{2L} = 256\ \mathrm{Hz}.
 \]
-<p>The section prints the stopped length and does not print \(256\ \mathrm{Hz}\). It is \(v/(2L)\) on those figures. The same length, stopped, was \(128\ \mathrm{Hz}\). Opening the cap doubles the fundamental.</p>
+<p>It is \(v/(2L)\). The same length, stopped, was \(128\ \mathrm{Hz}\). Opening the cap doubles the fundamental.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the first quiet point</span>
-<p>Two speakers in phase sit \(2.00\ \mathrm{m}\) and \(3.00\ \mathrm{m}\) off a center line. The first quiet point on that line is \(6.00\ \mathrm{m}\) from the pair. The sound speed is the section's \(343\ \mathrm{m/s}\).</p>
+<p>Two speakers in phase sit \(2.00\ \mathrm{m}\) and \(3.00\ \mathrm{m}\) off a center line. The first quiet point on that line is \(6.00\ \mathrm{m}\) from the pair. The sound speed is \(343\ \mathrm{m/s}\).</p>
 \[
 r_1 = \sqrt{40} = 6.3246\ \mathrm{m}, \qquad r_2 = \sqrt{45} = 6.7082\ \mathrm{m}.
 \]
@@ -183,10 +183,10 @@ r_1 = \sqrt{40} = 6.3246\ \mathrm{m}, \qquad r_2 = \sqrt{45} = 6.7082\ \mathrm{m
 \[
 \lambda = 0.7673\ \mathrm{m}, \qquad f = \frac{343}{0.7673} = 447.0\ \mathrm{Hz}.
 \]
-<p>Section 17.4 rounds the paths to \(6.32\ \mathrm{m}\) and \(6.71\ \mathrm{m}\) and prints \(439.74\ \mathrm{Hz}\). That print does not grade. The case accepts \(6.325\ \mathrm{m}\), \(6.708\ \mathrm{m}\), and \(447\ \mathrm{Hz}\).</p>
+<p>The two paths differ by only \(0.38\ \mathrm{m}\), so rounding them first moves the answer by several hertz.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Giving a stopped pipe the even harmonics. Using \(v/(2L)\) for a stopped pipe, or \(v/(4L)\) for an open one. Swapping the displacement node and the antinode. A closed end is a displacement node. The pressure there is an antinode. Using the section's rounded path lengths and expecting the unrounded frequency.</p>
+<p>Giving a stopped pipe the even harmonics. Using \(v/(2L)\) for a stopped pipe, or \(v/(4L)\) for an open one. Swapping the displacement node and the antinode. A closed end is a displacement node. The pressure there is an antinode. Rounding the two path lengths before taking their difference.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
 <p>A real open end sits a fraction of a radius past the pipe. That end correction is outside \(f = nv/(4L)\) and \(f = nv/(2L)\). The bore is assumed much smaller than the wavelength, and the walls do not flex. The picture is one cycle per second, and the swing is enlarged. The plot is that swing against true time.</p>
@@ -213,7 +213,7 @@ f_{\mathrm{beat}} = |f_2 - f_1|.
 \[
 f_{\mathrm{beat}} = |512 - 256| = 256\ \mathrm{Hz}.
 \]
-<p>Section 17.6 prints \(256\ \mathrm{Hz}\). The forks are an octave apart, so the beat equals the lower fork. It is not the slow pulse of two notes a few hertz apart. The same formula gives that pulse when the forks are close. The picture moves the forks once a second. The plot is the true sum, over two beat periods.</p>
+<p>The forks are an octave apart, so the beat equals the lower fork. It is not the slow pulse of two notes a few hertz apart. The same formula gives that pulse when the forks are close. The picture moves the forks once a second. The plot is the true sum, over two beat periods.</p>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
 <p>Taking the beat frequency as the sum, or as the average. Reporting a negative frequency. Treating \(256\ \mathrm{Hz}\) against \(512\ \mathrm{Hz}\) as a slow beat. It is an octave, and the beat equals the lower fork.</p>
@@ -253,28 +253,28 @@ f_{\mathrm{in}} = \frac{fv}{v - v_s}, \qquad f_{\mathrm{out}} = \frac{fv}{v + v_
 \[
 f' = 150 \times \frac{340}{340 - 35} = 167.2\ \mathrm{Hz}.
 \]
-<p>The rise is \(17.2\ \mathrm{Hz}\). Section 17.7 prints \(167\ \mathrm{Hz}\) and a rise of \(17.0\ \mathrm{Hz}\). The print grades. The quotient is \(167.2\ \mathrm{Hz}\). The picture takes two seconds to pass, and the locomotive is enlarged. The plot is the true pitch against the radial speed.</p>
+<p>The rise is \(17.2\ \mathrm{Hz}\). The picture takes two seconds to pass, and the locomotive is enlarged. The plot is the true pitch against the radial speed.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · receding</span>
 <p>The same horn, now going away:</p>
 \[
 f' = 150 \times \frac{340}{340 + 35} = 136\ \mathrm{Hz}.
 \]
-<p>The drop is \(14.0\ \mathrm{Hz}\). The section prints \(136\ \mathrm{Hz}\) and \(14\ \mathrm{Hz}\). Both are exact, and both grade. The rise of \(17.2\ \mathrm{Hz}\) and the drop of \(14.0\ \mathrm{Hz}\) are not equal. A listener who walks toward a still horn at \(35.0\ \mathrm{m/s}\) hears</p>
+<p>The drop is \(14.0\ \mathrm{Hz}\). The rise of \(17.2\ \mathrm{Hz}\) and the drop of \(14.0\ \mathrm{Hz}\) are not equal. A listener who walks toward a still horn at \(35.0\ \mathrm{m/s}\) hears</p>
 \[
 f' = 150 \times \frac{340 + 35}{340} = 165.4\ \mathrm{Hz}.
 \]
-<p>The section states the method and does not print \(165.4\ \mathrm{Hz}\). The approaching horn, at \(167.2\ \mathrm{Hz}\), is higher. While the train passes, only the component of its velocity along the line to the listener counts. A \(12\ \mathrm{m}\) miss, used only in that passing picture, is not in the section. Far up the track the limits are the head-on pair, \(167.2\ \mathrm{Hz}\) and \(136\ \mathrm{Hz}\).</p>
+<p>The approaching horn, at \(167.2\ \mathrm{Hz}\), is higher. While the train passes, only the component of its velocity along the line to the listener counts. Far up the track the limits are the head-on pair, \(167.2\ \mathrm{Hz}\) and \(136\ \mathrm{Hz}\).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the cone</span>
-<p>An SR-71 flies at \(3529.60\ \mathrm{km/h}\), which the section calls Mach \(2.85\).</p>
+<p>An SR-71 flies at \(3529.60\ \mathrm{km/h}\), about Mach \(2.85\).</p>
 \[
 v_s = \frac{3529.60 \times 1000}{3600} = 980.4\ \mathrm{m/s}, \qquad v = \frac{980.4}{2.85} = 344.0\ \mathrm{m/s}.
 \]
 \[
 \theta = \sin^{-1}\frac{1}{2.85} = 20.54^{\circ}.
 \]
-<p>The section prints the speed and the Mach number. It does not print the sound speed or the angle. Those are \(v_s/M\) and \(\sin^{-1}(1/M)\). Mach 2 is exactly \(30^{\circ}\). This jet is faster, so the cone is narrower.</p>
+<p>Mach 2 is exactly \(30^{\circ}\). This jet is faster, so the cone is narrower.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · the rider</span>
 <p>The engineer rides with the horn. The horn is ahead of the engineer, and both move at \(35.0\ \mathrm{m/s}\). In the ground frame the horn moves away from the engineer, and the engineer moves toward the horn.</p>
@@ -287,7 +287,7 @@ f' = 150 \times \frac{340 + 35}{340 - (-35)} = 150\ \mathrm{Hz}.
 <p>Swapping the Doppler signs, or treating a moving source and a moving listener at one speed as the same shift. Quoting the rise and the drop as equal. Reporting the cone angle as \(1/M\) in degrees without the inverse sine. Hearing the boom at the instant the jet passes Mach 1.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The horn is a point, the ground does not reflect, and there is no wind. A real horn has a length, and the ground sends a second path. The \(12\ \mathrm{m}\) miss is only the passing picture. The head-on prints assume the motion is along the line to the listener. The boom in this model is the cone arriving. A real boom also depends on the atmosphere the cone has crossed.</p>
+<p>The horn is a point, the ground does not reflect, and there is no wind. A real horn has a length, and the ground sends a second path. The head-on numbers assume the motion is along the line to the listener. The boom in this model is the cone arriving. A real boom also depends on the atmosphere the cone has crossed.</p>
 </div>
 </section>
 
@@ -305,7 +305,7 @@ I = \frac{P}{4\pi r^{2}}, \qquad I = \frac{(\Delta p)^{2}}{2\rho v}, \qquad \bet
 \[
 f_{\mathrm{beat}} = |f_2 - f_1|, \qquad f' = f\frac{v + v_o}{v - v_s}, \qquad \sin\theta = \frac{1}{M}
 \]
-<p>Speeds in the Doppler formula are positive toward the other. The \(273\) in the sound-speed formula is the section's offset. At \(20^{\circ}\mathrm{C}\) that formula gives \(342.9\ \mathrm{m/s}\). Examples that state \(340\ \mathrm{m/s}\) or \(343\ \mathrm{m/s}\) are using those givens. The \(17\ \mathrm{m}\) wavelength print and the \(439.74\ \mathrm{Hz}\) interference print do not grade. The stopped-pipe prints \(344\ \mathrm{m/s}\) and \(0.672\ \mathrm{m}\) do. The fourth overtone is \(1152\ \mathrm{Hz}\). The section prints \(1.15\ \mathrm{kHz}\), which grades. End correction is outside the pipe formulas.</p>
+<p>Speeds in the Doppler formula are positive toward the other. The \(273\) in the sound-speed formula is \(273.15\) rounded. At \(20^{\circ}\mathrm{C}\) that formula gives \(342.9\ \mathrm{m/s}\). Examples that state \(340\ \mathrm{m/s}\) or \(343\ \mathrm{m/s}\) are using those givens. End correction is outside the pipe formulas.</p>
 </section>
 
 </main>

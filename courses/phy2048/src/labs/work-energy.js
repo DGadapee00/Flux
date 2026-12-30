@@ -64,7 +64,7 @@ export default defineLab({
         { id: 'D', label: 'how far it slides', get: (c) => c.D, mode: 'factor' },
       ],
       expect: { K0: 4, D: 4 },
-      why: String.raw`$K = \tfrac12mv^2$, so twice the speed is four times the energy. Gravity and friction take it away at a fixed rate per metre, so it takes four times the distance to remove it.`,
+      why: String.raw`$K = \tfrac12mv^2$, so twice the speed is four times the energy. Gravity and friction take it away at a fixed rate per meter, so it takes four times the distance to remove it.`,
     },
     {
       id: 'we-normal',

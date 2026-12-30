@@ -655,7 +655,7 @@ export default [
     parts: [
       mc('ans', ($) => ({
         1: [
-          ['same', 'Stays the same', 'Every legal pivot gives the same center. The book solves the car about the center and again about the front axle, and both give 1.3 m.'],
+          ['same', 'Stays the same', 'Every legal pivot gives the same center. Try the car about its center and again about the front axle. Both give 1.3 m.'],
           ['moves', 'Changes, because the lever arms changed', 'The lever arms change. The unknown you are solving for does not. It is a place on the car.'],
           ['zero', 'Becomes zero, because the front axle is now the pivot', 'A pivot at the front axle makes the front force drop out of the moment equation. The center is still between the axles.'],
         ],
@@ -665,7 +665,7 @@ export default [
           ['half', 'Are each half the weight, whatever the pivot', 'Half and half is only true when the load is symmetric. The pivot does not create that symmetry.'],
         ],
         3: [
-          ['known', 'Can still be found. The length cancels', 'Every lever arm contains the length, once. It divides out. The book’s ladder result does not depend on the 5.0 m.'],
+          ['known', 'Can still be found. The length cancels', 'Every lever arm contains the length, once. It divides out. A ladder twice as long needs the same friction coefficient.'],
           ['lost', 'Cannot be found until the length is measured', 'The length would matter if one force had a lever arm that did not scale with it. Here both do.'],
           ['zero', 'Is zero, because a longer ladder is heavier', 'The weight is given separately. Making the ladder longer at the same weight does not change μ.'],
         ],
@@ -761,7 +761,7 @@ export default [
     parts: [
       mc('ans', ($) => ({
         1: [
-          ['short', 'There are more unknowns than equations', 'Each hinge can push horizontally and vertically. That is four unknowns. A planar body gives three equations. The book states that the hinges share the weight, and that fourth fact closes it.'],
+          ['short', 'There are more unknowns than equations', 'Each hinge can push horizontally and vertically. That is four unknowns. A planar body gives three equations. If you are told that the hinges share the weight, that fourth fact closes it.'],
           ['closes', 'The three equilibrium equations are enough', 'Three equations close a hinge plus a roller. Two hinges are one unknown too many, until you say how the weight is shared.'],
           ['zero', 'Both hinges carry zero horizontal force', 'The weight is vertical, but the door’s center is not on the hinge line. The hinges push sideways as a couple. Those forces are not zero.'],
         ],
@@ -828,7 +828,7 @@ export default [
           ['double', 'Doubles', 'More area is more steel in the way, not a longer path for the stretch.'],
         ],
         3: [
-          ['base', 'At the base', 'Every slice carries the sculpture plus the stone above that slice. The base carries the whole pillar. The book’s column makes this point.'],
+          ['base', 'At the base', 'Every slice carries the sculpture plus the stone above that slice. The base carries the whole pillar. '],
           ['top', 'Just under the sculpture', 'The top carries only the sculpture. Every lower cut adds the stone in between.'],
           ['mid', 'Halfway up, where the moment is largest', 'This pillar is in compression, not bending. There is no midspan moment. The stress grows toward the base.'],
         ],

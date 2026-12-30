@@ -304,7 +304,7 @@ export default defineLab({
         title: 'The pillar weighs something too',
         body: [
           String.raw`The stress $${fmt(computed.pilStress)}$ Pa includes the sculpture and the granite above this cut. The strain is $${fmt(computed.pilStrain)}$.`,
-          'A uniform pillar is most stressed at the base, where the whole column stands on the cut. The modulus is the book’s value for granite, 4.5×10¹⁰ Pa.',
+          'A uniform pillar is most stressed at the base, where the whole column stands on the cut. The modulus of granite is about 4.5×10¹⁰ Pa.',
         ],
       };
     }
@@ -324,7 +324,7 @@ export default defineLab({
           state.unloaded
             ? String.raw`Unloaded, the permanent strain is $${fmt(computed.permanent)}$. The stress went to zero along Young’s modulus, from a point past the yield.`
             : String.raw`At this strain the stress is $${fmt(computed.yStress)}$ Pa. The straight line would have been steeper. The shallow part is past the yield.`,
-          'The yield stress and the tangent modulus are givens for this wire. The book’s section describes the shape of this curve and does not print this particular wire.',
+          'The yield stress and the tangent modulus are givens for this wire. Another wire has other values and a curve of the same shape.',
         ],
       };
     }
@@ -332,7 +332,7 @@ export default defineLab({
       title: 'Force per area, not the force',
       body: [
         String.raw`The stress is $${fmt(computed.rodStress)}$ Pa. The rod grows by $${fmt(computed.rodDelta)}$ m. Double the area and the stress is cut in half. Double the force and the stretch doubles.`,
-        'This rod is still on the straight part of the curve. The book’s steel modulus is 2.0×10¹¹ Pa, and the book uses g = 9.8 m/s² for the platform’s weight.',
+        'This rod is still on the straight part of the curve. The modulus of steel is about 2.0×10¹¹ Pa.',
       ],
     };
   },

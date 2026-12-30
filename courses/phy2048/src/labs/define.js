@@ -66,14 +66,21 @@ export function putSlider(id, value, digits = 2) {
   el.value = String(Number(value.toFixed(digits)));
 }
 
-/** A number for a readout. Finite values only; the check rejects anything else. */
+const RAISED = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+/** Smaller than any quantity in the course: the rounding error left where a sum should be zero. */
+const NOTHING = 1e-13;
+
+/**
+ * A number for a readout, to `n` significant figures: 14.71, −3.5, 1.797×10⁸. The characters are ones
+ * KaTeX reads too, so the same text goes inside a formula. The check rejects a value that is not finite.
+ */
 export function fmt(x, n = 4) {
   if (!Number.isFinite(x)) return '—';
-  if (x === 0) return '0';
   const a = Math.abs(x);
-  if (a >= 0.01 && a < 1e5) return String(Number(x.toPrecision(n)));
+  if (a < NOTHING) return '0';
+  if (a >= 0.01 && a < 1e5) return String(Number(x.toPrecision(n))).replace('-', '−');
   const [m, e] = x.toExponential(n - 1).split('e');
-  return `${Number(m)}e${Number(e)}`;
+  return `${Number(m)}×10${[...String(Number(e))].map((c) => RAISED[c]).join('')}`.replace('-', '−');
 }
 
 /**

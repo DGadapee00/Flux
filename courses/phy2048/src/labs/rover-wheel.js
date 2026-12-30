@@ -13,7 +13,7 @@ import { inertiaDisk, inertiaHoop, inertiaSphere, rollingSpeed } from '@flux/sub
 import { M, QUANTITY_COLORS, fatLine, label, updateFatLine } from '../scene/kit.js';
 import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
 
-const SHAPES = [['hoop', 'Thin hoop, the book model'], ['disk', 'Solid disk'], ['sphere', 'Solid sphere'], ['slide', 'Slides, no friction']];
+const SHAPES = [['hoop', 'Thin hoop'], ['disk', 'Solid disk'], ['sphere', 'Solid sphere'], ['slide', 'Slides, no friction']];
 const base = { shape: 'hoop', m: 5, R: 0.25, h: 25, g: 3.71, theta: 20 };
 const SCENARIOS = [
   { ...base, id: 'mars', name: 'Curiosity’s wheel, a hoop, 25 m down on Mars' },
@@ -194,9 +194,9 @@ export default defineLab({
       body: [
         String.raw`The wheel arrives at $${fmt(computed.v)}$ m/s. Translation holds $${fmt(computed.Ktrans)}$ J and rotation $${fmt(computed.Krot)}$ J.`,
         state.scenarioId === 'mars'
-          ? 'The book prints 9.63 m/s. The wheel is a thin hoop, so k = 1 and v = √(gh) on Mars, where the book uses g = 3.71 m/s². The 5 kg cancels.'
+          ? 'The wheel is a thin hoop, so k = 1 and v = √(gh). On Mars g = 3.71 m/s². The 5 kg cancels.'
           : 'A steeper slope changes the time, not this speed. Without slipping, the drop and the shape are the whole story.',
-        String.raw`<b>What the course model leaves out.</b> A real rover wheel is not a thin hoop, and the basin is not a straight ramp. The tire sinks, and the sand drags. The book’s 25 cm, 5 kg, 25 m, and 3.71 m/s² are the figures for this example. The no-friction slide is a comparison, not a second reading of the book.`,
+        String.raw`<b>What the model leaves out.</b> A real rover wheel is not a thin hoop, and the basin is not a straight ramp. The tire sinks, and the sand drags. The no-friction slide is there to compare with.`,
       ],
     };
   },

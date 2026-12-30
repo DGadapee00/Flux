@@ -15,7 +15,7 @@ import { bindSlider, defineLab, fmt, putSlider, sliderRow } from './define.js';
 
 const base = { n: 4, mBlade: 50, L: 4, rpm: 300, mHeli: 1000, v: 20 };
 const SCENARIOS = [
-  { ...base, id: 'book', name: 'The book’s rescue helicopter: 300 rpm, flying at 20 m/s' },
+  { ...base, id: 'book', name: 'A rescue helicopter: 300 rpm, flying at 20 m/s' },
   { ...base, id: 'fast', name: 'The same helicopter, blades at 600 rpm', rpm: 600 },
   { ...base, id: 'hover', name: 'Hovering: the same spin, no flight speed', v: 0 },
 ];
@@ -169,13 +169,13 @@ export default defineLab({
   },
   coach(state, computed) {
     return {
-      title: 'Most of the kinetic energy is in the blades',
+      title: computed.Krot > computed.Ktrans ? 'Most of the kinetic energy is in the blades' : 'Most of the kinetic energy is in the flight',
       body: [
-        String.raw`Four blades at this spin hold $${fmt(computed.Krot)}$ J. The flight holds $${fmt(computed.Ktrans)}$ J. The ratio of flight to spin is $${fmt(computed.ratio)}$.`,
+        String.raw`At this spin the ${Math.round(state.n)} blades hold $${fmt(computed.Krot)}$ J. The flight holds $${fmt(computed.Ktrans)}$ J. The ratio of flight to spin is $${fmt(computed.ratio)}$.`,
         state.scenarioId === 'book'
-          ? 'The book prints 5.26×10⁵ J in the blades, 2.00×10⁵ J in the flight, and a ratio of 0.380. Here g is not involved. The angular speed is 300 rpm, which is 10π rad/s.'
+          ? 'A turn is 2π radians and a minute is 60 s, so 300 rpm is 10π rad/s. The formula needs rad/s.'
           : 'The translational energy uses the whole helicopter mass. The rotational energy uses only the blades, each as a thin rod about one end.',
-        String.raw`<b>What the course model leaves out.</b> A blade is not a rigid rod, and the hub and the hinges have mass of their own. The 1000 kg already includes the blades, so their translational share is inside the flight energy and is not added again. Air loads the rotor, and the engine replaces the energy the air takes. The 4.00 m, 50.0 kg, 300 rpm, and 20.0 m/s are the book's figures.`,
+        String.raw`<b>What the model leaves out.</b> A blade is not a rigid rod, and the hub and the hinges have mass of their own. The 1000 kg already includes the blades, so their translational share is inside the flight energy and is not added again. Air loads the rotor, and the engine replaces the energy the air takes.`,
       ],
     };
   },

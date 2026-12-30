@@ -175,7 +175,7 @@ export default defineLab({
   coach(state, computed) {
     const gap = computed.T2 - computed.T1;
     return {
-      title: 'The two tensions are not equal',
+      title: Math.abs(gap) < 1e-6 ? 'A light pulley: one tension' : 'The two tensions are not equal',
       body: [
         String.raw`Mass 2 descends at $${fmt(computed.a)}$ m/s². The tensions are $${fmt(computed.T1)}$ N and $${fmt(computed.T2)}$ N.`,
         Math.abs(gap) < 1e-6

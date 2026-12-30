@@ -14,6 +14,8 @@ import { Arrow, M, QUANTITY_COLORS, fatLine, label, placeArrow, updateFatLine } 
 import { bindSelect, bindSlider, defineLab, fmt, putSelect, putSlider, selectRow, sliderRow } from './define.js';
 
 const DEG = Math.PI / 180;
+/** A sum that should cancel leaves roundoff, and that is zero beside the momentum that went in. */
+const left = (p, s) => fmt(Math.abs(p) < 1e-9 * (Math.abs(s.m1 * s.u1) + Math.abs(s.m2 * s.u2)) ? 0 : p);
 const VEL = QUANTITY_COLORS.v;
 const N = 40;
 
@@ -22,7 +24,7 @@ const MODES = [['disc', 'Smooth discs'], ['wreck', 'Wreck: they move as one']];
 const SCENARIOS = [
   { id: 'equal', name: 'Equal discs, one at rest, elastic', mode: 'disc', m1: 0.5, m2: 0.5, u1: 2, u2: 0, theta: 40, e: 1 },
   { id: 'heavy', name: 'A light disc into a heavy one', mode: 'disc', m1: 0.2, m2: 0.8, u1: 3, u2: 0, theta: 30, e: 1 },
-  { id: 'traffic', name: 'The book’s wreck: 1200 kg at 16.67 m/s and 3000 kg at 11.1 m/s, at 90°', mode: 'wreck', m1: 1200, m2: 3000, u1: 16.67, u2: 11.1, theta: 90, e: 0 },
+  { id: 'traffic', name: 'A wreck at a crossing: 1200 kg at 16.67 m/s and 3000 kg at 11.1 m/s, at 90°', mode: 'wreck', m1: 1200, m2: 3000, u1: 16.67, u2: 11.1, theta: 90, e: 0 },
 ];
 
 function circle(color) {
@@ -333,8 +335,8 @@ export default defineLab({
       ['Speed of disc 1', `${fmt(computed.speed1)} m/s`],
       ['Speed of disc 2', `${fmt(computed.speed2)} m/s`],
       ['Angle between them', `${fmt(computed.angle, 3)}°`],
-      ['Δpₓ', `${fmt(computed.px)} kg·m/s`],
-      ['Δp_y', `${fmt(computed.py)} kg·m/s`],
+      ['Change in p, east', `${left(computed.px, state)} kg·m/s`],
+      ['Change in p, north', `${left(computed.py, state)} kg·m/s`],
       ['Kinetic energy before', `${fmt(computed.K0)} J`],
       ['Kinetic energy after', `${fmt(computed.K)} J`],
       ['Kinetic energy lost', `${fmt(computed.lost)} J`],

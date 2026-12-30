@@ -1,5 +1,5 @@
 /**
- * Shows that the centre of mass is the mass-weighted average, and that a burst in flight does not
+ * Shows that the center of mass is the mass-weighted average, and that a burst in flight does not
  * move it off the parabola the body was already on.
  *
  * Point masses use the weighted sum. A rod and a hoop are checked by summing x dm. The burst is
@@ -66,7 +66,7 @@ function burstClosed(state) {
 }
 
 /**
- * Three equal fragments. Their velocities relative to the centre of mass are (u, 0),
+ * Three equal fragments. Their velocities relative to the center of mass are (u, 0),
  * (−u/2, u/2) and (−u/2, −u/2), which add to nothing.
  */
 function fragments(state) {
@@ -107,7 +107,7 @@ export default defineLab({
   id: 'center-of-mass',
   exam: 'u5',
   title: 'Center of mass',
-  hint: 'The centre of mass is the mass-weighted average. A burst does not push it off the path.',
+  hint: 'The center of mass is the mass-weighted average. A burst does not push it off the path.',
   orbit: false,
   fit: { w: 12.4, h: 8.2 },
   camera: { pos: new THREE.Vector3(0, 0, 24), target: new THREE.Vector3(0, 0, 0) },
@@ -116,19 +116,19 @@ export default defineLab({
     {
       id: 'cm-mass',
       scenario: 'unequal',
-      ask: 'Double the heavier mass. It sits to the right. What happens to the horizontal position of the centre of mass?',
+      ask: 'Double the heavier mass. It sits to the right. What happens to the horizontal position of the center of mass?',
       apply(s) { s.m2 *= 2; },
       watch: [{ id: 'x', label: 'the horizontal position', get: (c) => c.x }],
       mode: 'dir',
       expect: { x: 'bigger' },
-      why: 'The centre of mass is pulled toward the heavier mass. Doubling that mass moves the average closer to it.',
+      why: 'The center of mass is pulled toward the heavier mass. Doubling that mass moves the average closer to it.',
     },
     {
       id: 'cm-end',
       scenario: 'rod',
-      ask: 'Double the mass fixed at the end of the rod. What happens to the centre of mass?',
+      ask: 'Double the mass fixed at the end of the rod. What happens to the center of mass?',
       apply(s) { s.mend *= 2; },
-      watch: [{ id: 'x', label: 'the centre of mass along the rod', get: (c) => c.x }],
+      watch: [{ id: 'x', label: 'the center of mass along the rod', get: (c) => c.x }],
       mode: 'dir',
       expect: { x: 'bigger' },
       why: 'A uniform rod on its own balances at its midpoint. Mass at the end pulls the balance toward that end.',
@@ -136,7 +136,7 @@ export default defineLab({
     {
       id: 'cm-burst',
       scenario: 'burst',
-      ask: 'Double the speed of the fragments relative to the centre of mass. What happens to where the centre of mass is?',
+      ask: 'Double the speed of the fragments relative to the center of mass. What happens to where the center of mass is?',
       apply(s) { s.u *= 2; },
       watch: [
         { id: 'x', label: 'its horizontal position', get: (c) => c.x },
@@ -144,12 +144,12 @@ export default defineLab({
       ],
       mode: 'dir',
       expect: { x: 'same', y: 'same' },
-      why: 'The fragments push each other, not the outside world. Their extra momenta cancel, so the centre of mass stays on the parabola.',
+      why: 'The fragments push each other, not the outside world. Their extra momenta cancel, so the center of mass stays on the parabola.',
     },
     {
       id: 'cm-launch',
       scenario: 'burst',
-      ask: 'Double the launch speed of the shell. What happens to the horizontal position of the centre of mass?',
+      ask: 'Double the launch speed of the shell. What happens to the horizontal position of the center of mass?',
       apply(s) { s.speed *= 2; },
       watch: [{ id: 'x', label: 'its horizontal position', get: (c) => c.x, mode: 'factor' }],
       expect: { x: 2 },
@@ -321,8 +321,8 @@ export default defineLab({
   },
   readoutCells(state, computed) {
     return [
-      ['x of the centre of mass', `${fmt(computed.x)} m`],
-      ['y of the centre of mass', `${fmt(computed.y)} m`],
+      ['x of the center of mass', `${fmt(computed.x)} m`],
+      ['y of the center of mass', `${fmt(computed.y)} m`],
     ];
   },
   coach(state, computed) {
@@ -330,16 +330,16 @@ export default defineLab({
       return {
         title: 'Internal forces cancel',
         body: [
-          String.raw`The centre of mass is at $(${fmt(computed.x)},\ ${fmt(computed.y)})$ m. That is the parabola of the shell before it burst.`,
-          'The fragments fly apart. Their momenta relative to the centre of mass add to zero, so they cannot shift it.',
+          String.raw`The center of mass is at $(${fmt(computed.x)},\ ${fmt(computed.y)})$ m. That is the parabola of the shell before it burst.`,
+          'The fragments fly apart. Their momenta relative to the center of mass add to zero, so they cannot shift it.',
         ],
       };
     }
     if (state.kind === 'hoop') {
       return {
-        title: 'The centre, not the rim',
+        title: 'The center, not the rim',
         body: [
-          'Every bit of a uniform hoop has a match opposite it. The centre of mass stays at the centre, where there is no material.',
+          'Every bit of a uniform hoop has a match opposite it. The center of mass stays at the center, where there is no material.',
         ],
       };
     }
@@ -347,14 +347,14 @@ export default defineLab({
       return {
         title: 'Not the midpoint, once the end is loaded',
         body: [
-          String.raw`A uniform rod balances at $L/2$. The end mass pulls the centre of mass out to $${fmt(computed.x)}$ m.`,
+          String.raw`A uniform rod balances at $L/2$. The end mass pulls the center of mass out to $${fmt(computed.x)}$ m.`,
         ],
       };
     }
     return {
       title: 'Weight the positions',
       body: [
-        String.raw`The centre of mass is at $(${fmt(computed.x)},\ ${fmt(computed.y)})$ m. It sits closer to the heavier mass.`,
+        String.raw`The center of mass is at $(${fmt(computed.x)},\ ${fmt(computed.y)})$ m. It sits closer to the heavier mass.`,
         'It is not halfway unless the masses are equal.',
       ],
     };

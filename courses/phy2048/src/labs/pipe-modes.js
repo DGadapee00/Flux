@@ -203,7 +203,8 @@ export default defineLab({
     } else {
       h.nodes.forEach((node) => { node.visible = false; });
     }
-    const period = computed.beats ? 2 / computed.f : 1 / computed.f;
+    // Two cycles, as the picture runs two before it starts again, so the dot stays on its curve.
+    const period = 2 / computed.f;
     h.graph.set({
       t0: 0,
       t1: period,
@@ -217,7 +218,7 @@ export default defineLab({
     const now = (state.cycles / 2) * period;
     const yNow = computed.beats
       ? Math.sin(2 * Math.PI * state.f1 * now) + Math.sin(2 * Math.PI * state.f2 * now)
-      : Math.cos(2 * Math.PI * state.cycles);
+      : Math.cos(2 * Math.PI * computed.f * now);
     h.graph.mark(now, yNow);
   },
   law() {
@@ -251,7 +252,7 @@ export default defineLab({
       return {
         title: 'Two forks',
         body: [
-          String.raw`The beat frequency is $|f_2 - f_1| = ${fmt(computed.f)}$ Hz. Section 17.6 strikes 256 Hz and 512 Hz together and prints 256 Hz. The picture moves the forks once a second. The plot is the true sum, over two beat periods.`,
+          String.raw`The beat frequency is $|f_2 - f_1| = ${fmt(computed.f)}$ Hz. The picture moves the forks once a second. The plot is the true sum, over two beat periods.`,
           'A beat this fast is an octave, not the slow throb of two close notes. The same formula gives that throb when the forks are a few hertz apart.',
         ],
       };
@@ -260,7 +261,7 @@ export default defineLab({
     return {
       title: stopped ? 'Stopped pipe' : 'Open pipe',
       body: [
-        String.raw`At ${fmt(state.temp)} °C the sound speed is ${fmt(computed.v)} m/s. Mode ${computed.n} of a ${fmt(state.length)} m pipe sounds at ${fmt(computed.f)} Hz. Section 17.5 prints 344 m/s and 0.672 m for a 128 Hz stopped pipe in 22.0 °C air, and 1.15 kHz for the fourth overtone.`,
+        String.raw`At ${fmt(state.temp)} °C the sound speed is ${fmt(computed.v)} m/s. Mode ${computed.n} of a ${fmt(state.length)} m pipe sounds at ${fmt(computed.f)} Hz.`,
         stopped
           ? 'A stopped end is a displacement node. An open end is an antinode. Only odd n fits. The picture is one cycle per second, and the swing is enlarged. The plot is that swing against true time.'
           : 'Both ends open, so half a wavelength fits and every whole n is allowed. The same length as the 128 Hz stopped pipe sounds at 256 Hz. End correction, a fraction of the radius, is not in f = nv/(2L).',
