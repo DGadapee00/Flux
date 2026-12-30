@@ -112,7 +112,7 @@ export default defineLab({
     delete state.name;
   },
   controls() {
-    return `<div class="lab-block">${sliderRow('iss-alt', 'Altitude (km)', 400, 0, 20000, 10)}${logSliderRow('iss-m', 'Station mass (kg)', base.m, 100, 1e7)}${logSliderRow('iss-M', 'Planet mass (kg)', EARTH_M, 1e22, 1e26)}${logSliderRow('iss-R', 'Planet radius (m)', EARTH_R, 1e6, 1e8)}</div>`;
+    return `<div class="lab-block">${sliderRow('iss-alt', 'Altitude (km)', 400, 0, 20000, 10)}${logSliderRow('iss-m', 'Station mass (metric tons)', base.m, 100, 1e7, 1e3)}${logSliderRow('iss-M', 'Planet mass (10²⁴ kg)', EARTH_M, 1e22, 1e26, 1e24)}${logSliderRow('iss-R', 'Planet radius (km)', EARTH_R, 1e6, 1e8, 1e3)}</div>`;
   },
   bind(api) {
     bindSlider(api, 'iss-alt', (s, v) => { s.alt = v * 1000; });

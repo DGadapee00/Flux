@@ -87,8 +87,9 @@ export function fmt(x, n = 4) {
  * A slider over a quantity that spans decades (a radius from 1 m to 2 km). It holds log10 of the
  * value; the shell's box shows the value itself (`data-log`).
  */
-export function logSliderRow(id, label, value, min, max) {
-  return `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="${id}" min="${Math.log10(min)}" max="${Math.log10(max)}" step="0.001" value="${Math.log10(value)}" data-log="10" /></div></label>`;
+/** `unit` is the size of one box unit in SI, such as 1e3 when the label says km. */
+export function logSliderRow(id, label, value, min, max, unit = 1) {
+  return `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="${id}" min="${Math.log10(min)}" max="${Math.log10(max)}" step="any" value="${Math.log10(value)}" data-log="10"${unit === 1 ? '' : ` data-box-scale="${unit}"`} /></div></label>`;
 }
 
 /** Bind a log slider: the state gets the value, to three significant figures. */
@@ -97,7 +98,7 @@ export function bindLogSlider(api, id, set) {
 }
 
 export function putLogSlider(id, value) {
-  if (value > 0) putSlider(id, Math.log10(value), 4);
+  if (value > 0) putSlider(id, Math.log10(value), 9);
 }
 
 /** A choice among a few named options: [[value, label], ...]. */

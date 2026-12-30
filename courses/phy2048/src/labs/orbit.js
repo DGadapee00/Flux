@@ -157,7 +157,7 @@ export default defineLab({
     delete state.name;
   },
   controls() {
-    return `<div class="lab-block">${logSliderRow('orb-r', 'Radius from the center (m)', base.r, 5, 2e11)}${sliderRow('orb-f', 'Launch speed, in circular speeds', 1, 0.55, 1.45, 0.01)}${logSliderRow('orb-m', 'Craft mass (kg)', 9000, 1, 1e6)}${logSliderRow('orb-M', 'Central mass (kg)', EARTH_M, 1e3, 3e30)}</div>`;
+    return `<div class="lab-block">${logSliderRow('orb-r', 'Radius from the center (km)', base.r, 5, 2e11, 1e3)}${sliderRow('orb-f', 'Launch speed, in circular speeds', 1, 0.55, 1.45, 0.01)}${logSliderRow('orb-m', 'Craft mass (kg)', 9000, 1, 1e6)}${logSliderRow('orb-M', 'Central mass (10²⁴ kg)', EARTH_M, 1e3, 3e30, 1e24)}</div>`;
   },
   bind(api) {
     bindLogSlider(api, 'orb-r', (s, v) => { s.r = v; });

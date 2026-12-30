@@ -102,7 +102,7 @@ export default [
     ],
     hints: [
       'The crest moves one wavelength in one period. The speed is that shift divided by the time.',
-      'Convert centimetres to meters before reporting the speed. Then T = λ/v and f = 1/T.',
+      'Convert centimeters to meters before reporting the speed. Then T = λ/v and f = 1/T.',
     ],
     steps: ($) => [
       String.raw`$v = ${texNum($.v)}\ \mathrm{m/s}$`,

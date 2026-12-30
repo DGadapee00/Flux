@@ -126,7 +126,7 @@ export default defineLab({
     delete state.name;
   },
   controls() {
-    return `<div class="lab-block">${logSliderRow('kp-a', 'Semi-major axis (m)', AU, 1e7, 5e12)}${sliderRow('kp-e', 'Eccentricity', 0.6, 0, 0.9, 0.01)}${sliderRow('kp-nu', 'Wedge starts at (degrees from perihelion)', 180, 0, 180, 1)}${sliderRow('kp-f', 'Wedge, as a fraction of the period', 0.08, 0.02, 0.2, 0.01)}${logSliderRow('kp-M', 'Central mass (kg)', SUN, 1e23, 3e30)}</div>`;
+    return `<div class="lab-block">${logSliderRow('kp-a', 'Semi-major axis (AU)', AU, 1e7, 5e12, AU)}${sliderRow('kp-e', 'Eccentricity', 0.6, 0, 0.9, 0.01)}${sliderRow('kp-nu', 'Wedge starts at (degrees from perihelion)', 180, 0, 180, 1)}${sliderRow('kp-f', 'Wedge, as a fraction of the period', 0.08, 0.02, 0.2, 0.01)}${logSliderRow('kp-M', 'Central mass (in Suns)', SUN, 1e23, 3e30, SUN)}</div>`;
   },
   bind(api) {
     bindLogSlider(api, 'kp-a', (s, v) => { s.a = v; });
