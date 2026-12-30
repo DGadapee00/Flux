@@ -739,7 +739,7 @@ const F = {
     const c = draw(205, 1, [180, 175]);
     c.area([[-120, 0], [120, 0], [120, 62], [40, 62], [40, 22], [-80, 22], [-80, 62], [-120, 62]], 'blue', 0.3).line([[-120, 130], [-120, 0], [120, 0], [120, 130]], 'text', 2).line([[-80, 130], [-80, 22], [40, 22], [40, 130]], 'text', 2);
     c.box([-100, 68], 38, 12).box([80, 68], 78, 12);
-    c.arrow([-100, 101], [-100, 76], 'red', '*F*', -10, 0).arrow([80, 76], [80, 174], 'green', '4*F*', 16, 0);
+    c.arrow([-100, 101], [-100, 76], 'red', '*F*', 11, 0).arrow([80, 76], [80, 174], 'green', '4*F*', 16, 0);
     c.arrow([-145, 68], [-145, 28], 'yellow', '4*x*', -14, 0).arrow([142, 60], [142, 70], 'yellow', '*x*', 12, 0);
     return c.text('*d*', [-100, 48], 'text').text('2*d*', [80, 48], 'text').text('one pressure', [-20, 10], 'blue').done('A hydraulic jack. The large piston has twice the diameter of the small one, so it feels four times the force and moves a quarter as far');
   },
@@ -791,7 +791,7 @@ const F = {
     const p = pol(1, 50);
     c.ring([0, 0], 1).line([[-1.25, 0], [1.25, 0]], 'muted', 1.2).line([[0, 0], p], 'text', 1.8).line([p, [p[0], -1.2]], 'muted', 1.2, '4 4').dot(p, 'text', 5).arc([0, 0], 0.28, 0, 50).text('*ωt*', pol(0.42, 24), 'text', 4);
     c.line([[-1, -1.2], [1, -1.2]], 'muted', 1.2).dot([p[0], -1.2], 'yellow', 6).text('*x* = *A* cos *ωt*', [p[0], -1.2], 'yellow', 12, 14).text('−*A*', [-1, -1.2], 'muted', -10).text('*A*', [1, -1.2], 'muted', 10).text('*A*', [p[0] / 2, p[1] / 2], 'text', -8, -8);
-    return c.arrow(p, add(p, pol(0.55, 140)), 'green', '*Aω*', 0, -12).done('A point going around a circle at a steady rate. Its shadow on a line below moves back and forth as A cosine omega t');
+    return c.arrow(p, add(p, pol(0.55, 140)), 'green', '*Aω*', 26, -2).done('A point going around a circle at a steady rate. Its shadow on a line below moves back and forth as A cosine omega t');
   },
   springwell() {
     const c = draw(220, [68, 21], [180, 178]);
@@ -799,7 +799,7 @@ const F = {
     c.line([[-2.3, 0], [2.4, 0]], 'muted', 1.2).line(range(-2.12, 2.12, 60).map((x) => [x, U(x)]), 'blue', 2.6).line([[-2, 6.4], [2, 6.4]], 'yellow', 2.2).dot([-2, 6.4], 'yellow', 5).dot([2, 6.4], 'yellow', 5);
     c.line([[1, 0], [1, U(1)]], 'blue', 3).line([[1, U(1)], [1, 6.4]], 'text', 3).text('*U* = 1.6 mJ', [1, 0.8], 'blue', 6, 0, 'start').text('*K* = 4.8 mJ', [1, 4.3], 'text', -6, 0, 'end').text('*E* = 6.4 mJ', [0, 6.4], 'yellow', 0, -11);
     for (const x of [-2, -1, 1, 2]) c.text(String(x).replace('-', '−'), [x, 0], 'muted', 0, 14);
-    return c.text('*x* (cm)', [2.45, 0], 'muted', 0, -10, 'end').done('The energy of the block and spring. The potential energy is a parabola. The total is a level line at 6.4 millijoules, and the gap between them is the kinetic energy');
+    return c.text('*x* (cm)', [0, 0], 'muted', 0, 14).done('The energy of the block and spring. The potential energy is a parabola. The total is a level line at 6.4 millijoules, and the gap between them is the kinetic energy');
   },
   bobforces() {
     const c = draw(235, 1, [150, 22]);
@@ -809,7 +809,7 @@ const F = {
     c.line([[-46, 0], [46, 0]], 'muted', 3).line([[0, 0], [0, -190]], 'muted', 1, '4 4').line([[0, 0], p], 'text', 1.8).arc([0, 0], 46, -90, th - 90).text('*θ*', pol(60, th / 2 - 90)).line(range(-90 - th, th - 90, 30).map((d) => pol(L, d)), 'muted', 1, '3 5');
     const along = add(p, pol(W * sin(th * DEG), th - 180));
     const out = add(p, pol(W * cos(th * DEG), th - 90));
-    c.arrow(p, add(p, [0, -W]), 'blue', '*mg*', 0, 40).arrow(p, add(p, pol(-W * cos(th * DEG) * 1.15, th - 90)), 'green', '*F_T*', 16, 4).arrow(p, along, 'yellow', '*mg* sin *θ*', -46, 14).line([along, add(p, [0, -W]), out], 'muted', 1, '3 4').line([p, out], 'blue', 1.4, '3 3');
+    c.arrow(p, add(p, [0, -W]), 'blue', '*mg*', 0, 40).arrow(p, add(p, pol(-W * cos(th * DEG) * 1.15, th - 90)), 'green', '*F_T*', 16, 4).arrow(p, along, 'yellow', '*mg* sin *θ*', -48, -12).line([along, add(p, [0, -W]), out], 'muted', 1, '3 4').line([p, out], 'blue', 1.4, '3 3');
     return c.dot(p, 'text', 8).text('*L*', pol(L * 0.62, th - 90), 'text', 10, -4).done('A pendulum bob at an angle. The string cancels the part of the weight along it. The part across it, m g sine theta, pulls the bob back to the middle');
   },
   bigangle() {
@@ -847,7 +847,7 @@ const F = {
     c.line([[-120, 0], [120, 0]], 'muted', 2).line([[-26, 0], [-26, 178], [26, 178], [26, 0]], 'muted', 1, '4 4').area([...wall(-26), ...wall(26).reverse()], 'blue', 0.16).line(wall(-26), 'blue', 2).line(wall(26), 'blue', 2).line([lean(-26, 178), lean(26, 178)], 'blue', 2);
     const top = lean(0, 168);
     const end = add(top, pol(70, -122));
-    c.line([top, end], 'yellow', 8).dot(top, 'text', 5).arrow([64, 190], [112, 190], 'blue', 'the tower sways right', 0, -12).arrow(add(end, [-8, 0]), add(end, [-50, 4]), 'yellow', 'the beam swings left', -46, 18);
+    c.line([top, end], 'yellow', 8).dot(top, 'text', 5).arrow([64, 190], [112, 190], 'blue', 'the tower sways right', 0, -12).arrow(add(end, [-8, 0]), add(end, [-50, 4]), 'yellow', 'the beam swings left', -74, 18);
     return c.text('the lean is drawn larger', [0, 0], 'muted', 0, 12).done('A tower leaning to the right while the beam hung inside its top swings to the left');
   },
   // Unit 12
@@ -968,7 +968,7 @@ const F = {
     const c = draw(230, 40, [58, 96]);
     const P = [6, 0];
     c.line([[0, 0], P], 'muted', 1, '5 4').line([[0, 2.2], [0, -3.2]], 'muted', 1).line([[0, 2], P], 'blue', 2.2).line([[0, -3], P], 'gold', 2.2).box([0, 2], 14, 18).box([0, -3], 14, 18).dot(P, 'yellow', 6);
-    return c.text('2.00 m', [0, 1], 'muted', -10, 0, 'end').text('3.00 m', [0, -1.5], 'muted', -10, 0, 'end').text('6.325 m', [3, 1], 'blue', 6, -10).text('6.708 m', [3, -1.5], 'gold', 6, 14).text('first quiet point', P, 'yellow', -4, -30).text('6.00 m', [2.4, 0], 'muted', 0, 12).done('Two speakers and the first quiet point on the line between them. The two paths are 6.325 and 6.708 meters, half a wavelength apart');
+    return c.text('2.00 m', [0, 1], 'muted', -10, 0, 'end').text('3.00 m', [0, -1.5], 'muted', -10, 0, 'end').text('6.325 m', [2.4, 1.2], 'blue', 20, -16).text('6.708 m', [3, -1.5], 'gold', 32, 14).text('first quiet point', P, 'yellow', -4, -30).text('6.00 m', [2.4, 0], 'muted', 0, 12).done('Two speakers and the first quiet point on the line between them. The two paths are 6.325 and 6.708 meters, half a wavelength apart');
   },
   beatsum() {
     const c = draw(205, [300, 32], [36, 96]);
@@ -986,12 +986,12 @@ const F = {
     return c.text('far apart', [-7.5, 0], 'gold', -6, 0, 'end').text('close together', [2.5, 0], 'green', 6, 0, 'start').text('the source moves at half the speed of sound', [-2, 0], 'text', 0, 118).done('Crests sent out by a source that moves right at half the speed of sound. They crowd together ahead of it and spread apart behind it');
   },
   machcone() {
-    const c = draw(205, 22, [308, 102]);
+    const c = draw(246, 22, [308, 102]);
     const l = 8.6;
     for (let i = 1; i <= 4; i += 1) c.ring([-2 * i, 0], i, 'blue', 1.5).dot([-2 * i, 0], 'muted', 2.5);
     for (const s of [-1, 1]) c.line([[0, 0], pol(l, 180 + 30 * s)], 'red', 2.6);
     const t = pol(2 * 3 * cos(30 * DEG), 150);
-    c.line([[-6, 0], [0, 0]], 'muted', 1.2, '4 4').line([[-6, 0], t], 'text', 2).arc([0, 0], 1.5, 150, 180).text('*θ*', pol(2, 165)).text('*vt*', [(-6 + t[0]) / 2, t[1] / 2], 'text', -12, 0).text('*v_s t*', [-3.1, 0], 'text', 0, 13);
+    c.line([[-6, 0], [0, 0]], 'muted', 1.2, '4 4').line([[-6, 0], t], 'text', 2).arc([0, 0], 1.5, 150, 180).text('*θ*', pol(2, 165)).text('*vt*', [(-6 + t[0]) / 2, t[1] / 2], 'text', -12, 0).arrow([-3, -5.1], [-6, -5.1], 'text', '').arrow([-3, -5.1], [0, -5.1], 'text', '').text('*v_s t*', [-3, -5.1], 'text', 0, 15);
     return c.arrow([0, 0], [1.5, 0], 'text', '').dot([0, 0], 'yellow', 6).done('A source at twice the speed of sound. It is ahead of all its crests, which touch a cone with a half-angle of 30 degrees');
   },
 };
