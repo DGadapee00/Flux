@@ -34,6 +34,7 @@ import * as modern from '../../courses/modern/src/data/catalog.js';
 import * as quantum from '../../courses/quantum/src/data/catalog.js';
 
 import * as nuclear from '../../courses/nuclear/src/data/catalog.js';
+import * as ast3204 from '../../courses/ast3204/src/data/catalog.js';
 
 /** @param {Record<string, { exam: string, title?: string }>} meta */
 function fromMeta(meta) {
@@ -75,6 +76,7 @@ export const LAB_CATALOGS = {
   modern: fromMeta(modern.LAB_META),
   quantum: fromMeta(quantum.LAB_META),
   nuclear: fromMeta(nuclear.LAB_META),
+  ast3204: fromMeta(ast3204.LAB_META),
   egn3321: fromMeta(egn3321.LAB_META),
   egn3331: fromMeta(egn3331.LAB_META),
   eml3100: fromMeta(eml3100.LAB_META),

@@ -18,6 +18,7 @@ const out = path.resolve(import.meta.dirname, '../public/plates');
 /** The square to keep, in the capture's pixels (1200×900 at 1.5). It may reach past the edge. */
 const CROP = {
   physics: [275, 0, 1350],
+  astronomy: [275, -150, 1340],
   math: [373, 94, 1182],
   mechanics: [133, -308, 1718],
   thermal: [410, 205, 1022],
@@ -73,7 +74,7 @@ await Promise.all(Object.entries(PLATES).filter(([id]) => !only.length || only.i
   await page.waitForTimeout(5000);
   await page.evaluate(() => document.querySelector('#btn-explore')?.click());
   await page.waitForTimeout(1500);
-  if (!stats) await page.addStyleTag({ content: '.hud, .hud *, #notes-grip { visibility: hidden !important; } .label-layer, .label-layer * { visibility: visible !important; }' });
+  if (!stats) await page.addStyleTag({ content: '.hud, .hud *, #notes-grip { visibility: hidden !important; transition: none !important; } .label-layer, .label-layer * { visibility: visible !important; }' });
   if (joint) {
     await page.addStyleTag({ content: '.hero canvas { position: fixed; z-index: 9; inset: 0; width: 667px !important; height: 667px !important; background: #0b0c0e; } .tags { display: none; }' });
     await page.locator('#apart').fill('0.55');
@@ -82,7 +83,7 @@ await Promise.all(Object.entries(PLATES).filter(([id]) => !only.length || only.i
   const area = stats ? await page.locator('main svg, main canvas').first().boundingBox() : null;
   const png = `data:image/png;base64,${(await page.screenshot(area ? { clip: area } : {})).toString('base64')}`;
   const box = area ? [-0.06 * area.width * 1.5, (area.height - area.width) * 0.75 - 0.06 * area.width * 1.5, area.width * 1.5 * 1.12] : CROP[id];
-  const jpg = await page.evaluate(frame, { png, box, size: SIZE, tint: stats || id === 'circuits' ? 34 : 0, floor: FLOOR[id] });
+  const jpg = await page.evaluate(frame, { png, box, size: SIZE, tint: stats || id === 'circuits' || id === 'astronomy' ? 34 : 0, floor: FLOOR[id] });
   fs.writeFileSync(path.join(out, `${id}.jpg`), Buffer.from(jpg.split(',')[1], 'base64'));
   console.log(id, page.url());
   await page.close();

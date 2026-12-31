@@ -25,6 +25,7 @@ const PLATFORM_HREF = {
   modern: 'modern/',
   quantum: 'quantum/',
   nuclear: 'nuclear/',
+  ast3204: 'ast3204/',
 
   eml3101: 'eml3101/',
   design: 'design/',
@@ -41,14 +42,14 @@ const DIST = path.resolve(import.meta.dirname, '../../site/dist');
 /** Tracks whose first course is not built yet. The hub lists the courses without links. */
 const UNBUILT_TRACKS = [];
 
-test('seven tracks in order, each with a built course unless it is still to come', () => {
+test('eight tracks in order, each with a built course unless it is still to come', () => {
   assert.deepEqual(
     TRACKS.map((track) => track.id),
-    ['physics', 'math', 'mechanics', 'stats', 'thermal', 'circuits', 'projects'],
+    ['physics', 'math', 'mechanics', 'astronomy', 'stats', 'thermal', 'circuits', 'projects'],
   );
   assert.deepEqual(
     visibleTracks().map((track) => track.id),
-    ['physics', 'math', 'mechanics', 'stats', 'thermal', 'circuits', 'projects'],
+    ['physics', 'math', 'mechanics', 'astronomy', 'stats', 'thermal', 'circuits', 'projects'],
   );
   for (const track of TRACKS) {
     const built = track.courses.filter((course) => course.href);
@@ -73,7 +74,7 @@ test('seven tracks in order, each with a built course unless it is still to come
 test('the built courses, in hub order', () => {
   assert.deepEqual(
     builtCourses().map((course) => course.id),
-    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
+    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'ast3204', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
   );
 });
 
@@ -87,7 +88,7 @@ test('the hub lists the rocket page in place of the two courses it leads to', ()
 test('Phase 8: Dynamics, Mechanics of Materials and Thermodynamics are built', () => {
   const card = (id) => TRACKS.flatMap((track) => track.courses.map((course) => ({ track: track.id, ...course }))).find((course) => course.id === id);
   assert.deepEqual(
-    TRACKS[2].courses.map((course) => course.code),
+    TRACKS.find((track) => track.id === 'mechanics').courses.map((course) => course.code),
     ['EGN 3311', 'EGN 3321', 'EMA 3010', 'EGN 3331'],
   );
   const dynamics = card('egn3321');
