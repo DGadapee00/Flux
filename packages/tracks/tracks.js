@@ -28,11 +28,6 @@ export const TRACKS = [
     ],
   },
   {
-    id: 'astronomy',
-    name: 'Astronomy',
-    courses: [{ id: 'ast3204', code: 'AST 3204', title: 'Stellar Astronomy', term: null, href: 'ast3204/' }],
-  },
-  {
     id: 'math',
     name: 'Math',
     courses: [
@@ -63,6 +58,11 @@ export const TRACKS = [
       { id: 'ema3010', code: 'EMA 3010', title: 'Materials Science', term: null, href: 'ema3010/' },
       { id: 'egn3331', code: 'EGN 3331', title: 'Mechanics of Materials', term: null, href: 'egn3331/' },
     ],
+  },
+  {
+    id: 'astronomy',
+    name: 'Astronomy',
+    courses: [{ id: 'ast3204', code: 'AST 3204', title: 'Stellar Astronomy', term: null, href: 'ast3204/' }],
   },
   {
     id: 'stats',

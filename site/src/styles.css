@@ -312,12 +312,12 @@ h1 {
     position: relative;
     order: -1;
     flex: none;
-    height: 248px;
+    height: 216px;
   }
 
   .plate img {
     inset: 36px 0 auto;
-    height: 168px;
+    height: 136px;
     object-fit: contain;
   }
 

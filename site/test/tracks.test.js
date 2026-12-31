@@ -45,11 +45,11 @@ const UNBUILT_TRACKS = [];
 test('eight tracks in order, each with a built course unless it is still to come', () => {
   assert.deepEqual(
     TRACKS.map((track) => track.id),
-    ['physics', 'astronomy', 'math', 'mechanics', 'stats', 'thermal', 'circuits', 'projects'],
+    ['physics', 'math', 'mechanics', 'astronomy', 'stats', 'thermal', 'circuits', 'projects'],
   );
   assert.deepEqual(
     visibleTracks().map((track) => track.id),
-    ['physics', 'astronomy', 'math', 'mechanics', 'stats', 'thermal', 'circuits', 'projects'],
+    ['physics', 'math', 'mechanics', 'astronomy', 'stats', 'thermal', 'circuits', 'projects'],
   );
   for (const track of TRACKS) {
     const built = track.courses.filter((course) => course.href);
@@ -74,7 +74,7 @@ test('eight tracks in order, each with a built course unless it is still to come
 test('the built courses, in hub order', () => {
   assert.deepEqual(
     builtCourses().map((course) => course.id),
-    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'ast3204', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
+    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'ast3204', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
   );
 });
 
