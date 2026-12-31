@@ -11,3 +11,12 @@ included. The course number and title are from UNF's 2026–2027 catalog, as sho
   test compares them with the black-body locus fit on
   https://en.wikipedia.org/wiki/Planckian_locus.
 - The spectra, the star discs and the H–R diagram are drawn from the lab models.
+
+## Units 2 to 4
+
+- Facts from OpenStax Astronomy 2e, sections 16.2, 16.3, 17.1, 17.3, 17.4, 18.2, 19.2, 22.1, 22.3, 23.1,
+  23.2, 23.4, 24.5 and 24.6. Each section was opened and read, and the notes link the ones they use.
+- Cygnus X-1 (period, tilt, speed and masses), 40 Eridani B (mass and radius), the Chandrasekhar limit,
+  the Saha equation and the ionization energies of calcium: their Wikipedia pages.
+- Lines, orbits, white dwarfs and escape speeds are computed from the physics. The fusion and light
+  rules in Unit 3 are simple power laws set to match the Sun.

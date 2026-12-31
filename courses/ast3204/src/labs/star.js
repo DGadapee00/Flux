@@ -1,4 +1,4 @@
-import { T_SUN } from '@flux/subjects/physics/starlight.js';
+import { T_SUN, eye, screenColor } from '@flux/subjects/physics/starlight.js';
 
 export const T_RANGE = [2400, 25000];
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -47,4 +47,38 @@ export function words(ctx, text, x, y, { color, align = 'center', bold = false, 
   }
   ctx.fillText(text, x, y);
   ctx.restore();
+}
+
+/** The screen color of one wavelength. Past 660 nm every wavelength looks the same red, and the fit in `eye` is poor. */
+export const hue = (nm) => screenColor(eye(Math.min(nm, 660)));
+
+/** A straight arrow in pixels. */
+export function shaft(ctx, x0, y0, x1, y1, color, width = 2.5) {
+  const L = Math.hypot(x1 - x0, y1 - y0);
+  if (L < 4) return;
+  const [ux, uy] = [(x1 - x0) / L, (y1 - y0) / L];
+  const h = Math.min(9, L * 0.6);
+  ctx.save();
+  ctx.strokeStyle = ctx.fillStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * h * 0.8, y1 - uy * h * 0.8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * h - uy * h * 0.5, y1 - uy * h + ux * h * 0.5); ctx.lineTo(x1 - ux * h + uy * h * 0.5, y1 - uy * h - ux * h * 0.5); ctx.fill();
+  ctx.restore();
+}
+
+export function ring(ctx, x, y, r, color, dash = [4, 4], width = 1.5) {
+  ctx.save();
+  ctx.setLineDash(dash);
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.stroke();
+  ctx.restore();
+}
+
+/** Two boxes: side by side, whatever the shape, or one above the other when the space is tall and roomy. */
+export function halves(free, share) {
+  const [w, h] = [free.x1 - free.x0, free.y1 - free.y0];
+  if (h > 1.05 * w && h > 440) { const y = free.y0 + share * h; return [{ ...free, y1: y }, { ...free, y0: y }]; }
+  const x = free.x0 + share * w;
+  return [{ ...free, x1: x }, { ...free, x0: x }];
 }

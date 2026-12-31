@@ -8,6 +8,21 @@ export const SETUPS = {
       { tag: 'A white dwarf', lab: 'size', scenario: 'dwarf', read: (c) => ({ R: [c.R, 0.01395], km: [c.km, 9700] }) },
     ],
   },
+  u2: {
+    s1: [{ tag: 'The Sun’s strange calcium', lab: 'lines', scenario: 'sun', read: (c) => ({ hydrogen: [c.hydrogen, 4.98], calcium: [c.calcium, 2170] }) }],
+    s2: [{ tag: 'Two Suns', lab: 'orbit', scenario: 'twins', read: (c) => ({ v: [c.seen, 62.3], shift: [(656.3 * c.seen) / 299792.458, 0.1364] }) }],
+    s3: [{ tag: 'Cygnus X-1', lab: 'orbit', scenario: 'cygnus', read: (c) => ({ a: [c.a, 0.24], a1: [c.a1, 0.0798], v: [c.speed, 155], seen: [c.seen, 74.7] }) }],
+  },
+  u3: {
+    s1: [{ tag: 'A young Sun', lab: 'balance', scenario: 'young', read: (c) => ({ core: [c.core, 7.5], made: [c.made, 0.00773] }) }],
+    s3: [{ tag: 'The cluster M41', lab: 'cluster', scenario: 'm41', read: (c) => ({ M: [c.M, 6.43] }) }],
+  },
+  u4: {
+    s1: [{ tag: '40 Eridani B again', lab: 'dwarf', scenario: 'eridani', read: (c) => ({ km: [c.km, 9210], earths: [c.earths, 1.446], spoon: [c.spoon, 1700] }) }],
+    s2: [{ tag: 'Near the limit', lab: 'dwarf', scenario: 'edge', read: (c) => ({ km: [c.km, 1990], spoon: [c.spoon, 424000] }) }],
+    s3: [{ tag: 'A neutron star', lab: 'squeeze', scenario: 'neutron', read: (c) => ({ rs: [c.rs, 4.43], v: [c.v, 0.666] }) }],
+    s4: [{ tag: 'The dark mass in Cygnus X-1', lab: 'squeeze', scenario: 'hole', read: (c) => ({ rs: [c.rs, 57.6] }) }],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
