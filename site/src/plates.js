@@ -6,6 +6,7 @@
  */
 export const PLATES = {
   physics: { src: 'plates/physics.jpg', course: 'phy2049', route: 'e3/potential', caption: 'Electric potential around a charge' },
+  astronomy: { src: 'plates/astronomy.jpg', course: 'ast3204', route: 'u1/color', caption: 'A star’s color and its spectrum', whole: true },
   math: { src: 'plates/math.jpg', course: 'map2302', route: 'u2/oscillator', caption: 'A mass on a spring, losing energy', whole: true },
   mechanics: { src: 'plates/mechanics.jpg', course: 'statics', route: 'u1/vectors', caption: 'Two forces and their resultant' },
   stats: { src: 'plates/stats.jpg', course: 'sta3032', route: 'final/explore/power', caption: 'Two kinds of wrong decision', whole: true },

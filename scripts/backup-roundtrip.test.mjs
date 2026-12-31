@@ -24,6 +24,7 @@ import { courseStore as circuitsStore } from '@flux/eel3111/src/storage.js';
 import { courseStore as modernStore } from '@flux/modern/src/storage.js';
 import { courseStore as quantumStore } from '@flux/quantum/src/storage.js';
 import { courseStore as nuclearStore } from '@flux/nuclear/src/storage.js';
+import { courseStore as stellarStore } from '@flux/ast3204/src/storage.js';
 import { courseStore as domeStore } from '@flux/dome/src/storage.js';
 import { courseStore as satelliteStore } from '@flux/satellite/src/storage.js';
 import { courseStore as thermo2Store } from '@flux/eml3101/src/storage.js';
@@ -53,6 +54,7 @@ const COURSES = [
   ['modern', modernStore],
   ['quantum', quantumStore],
   ['nuclear', nuclearStore],
+  ['ast3204', stellarStore],
 
   ['eml3101', thermo2Store],
 ];
@@ -79,7 +81,7 @@ test('each course export restores that course and rejects another course id', ()
 test('one hub file round-trips every course', () => {
   const saved = parts(true);
   const blob = exportBundle(saved);
-  assert.deepEqual(Object.keys(blob.courses), ['phy2049', 'mac2311', 'mac2312', 'mac2313', 'statics', 'sta3032', 'egn3321', 'eml3100', 'egn3331', 'phy2048', 'map2302', 'eml3015', 'design', 'egn3203', 'ema3010', 'eml4140', 'eel3111', 'satellite', 'dome', 'modern', 'quantum', 'nuclear', 'eml3101']);
+  assert.deepEqual(Object.keys(blob.courses), ['phy2049', 'mac2311', 'mac2312', 'mac2313', 'statics', 'sta3032', 'egn3321', 'eml3100', 'egn3331', 'phy2048', 'map2302', 'eml3015', 'design', 'egn3203', 'ema3010', 'eml4140', 'eel3111', 'satellite', 'dome', 'modern', 'quantum', 'nuclear', 'ast3204', 'eml3101']);
   const fresh = parts(false);
   importBundle(blob, fresh);
   for (let i = 0; i < fresh.length; i++) assert.equal(fresh[i].store.readJSON('problems').n, i);

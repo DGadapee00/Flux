@@ -28,6 +28,11 @@ export const TRACKS = [
     ],
   },
   {
+    id: 'astronomy',
+    name: 'Astronomy',
+    courses: [{ id: 'ast3204', code: 'AST 3204', title: 'Stellar Astronomy', term: null, href: 'ast3204/' }],
+  },
+  {
     id: 'math',
     name: 'Math',
     courses: [

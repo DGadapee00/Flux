@@ -24,9 +24,10 @@ import { course as thermo2 } from '../../courses/eml3101/src/manifest.js';
 import { course as modern } from '../../courses/modern/src/manifest.js';
 import { course as quantum } from '../../courses/quantum/src/manifest.js';
 import { course as nuclear } from '../../courses/nuclear/src/manifest.js';
+import { course as stellar } from '../../courses/ast3204/src/manifest.js';
 import { TRACKS } from '../../site/src/tracks.js';
 
-const courses = [phy, calc1, calc2, mac, mech, dynamics, materials, sta, thermo, ode, fluids, design, computation, matsci, heat, circuits, satellite, thermo2, modern, quantum, nuclear];
+const courses = [phy, calc1, calc2, mac, mech, dynamics, materials, sta, thermo, ode, fluids, design, computation, matsci, heat, circuits, satellite, thermo2, modern, quantum, nuclear, stellar];
 const known = new Map();
 for (const track of TRACKS) {
   for (const card of track.courses) known.set(card.id, card);
