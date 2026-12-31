@@ -6,6 +6,7 @@ import { cells, kv } from '../ui/shared.js';
 import { defineLab } from './define2d.js';
 import { C, alpha, begin, dot, line, plotIn, split } from './diagram.js';
 import { SUN, T_RANGE, amount, clamp, css, disc, kelvin, roomy, words } from './star.js';
+import { hrAxes } from './hr.js';
 import { bindSliders, sliders, syncSliders } from './widgets.js';
 
 const { log10, max, min, round } = Math;
@@ -26,7 +27,6 @@ const SCENARIOS = [
 ];
 /** Ordinary stars, from the table of main-sequence stars in section 18.4. */
 const MAIN = [[10000, 55], [7500, 5], [6000, 1.4], [5000, 0.35], [3500, 0.05]];
-const SUPER = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶'];
 const SUN_RGB = starColor(T_SUN);
 let P = null;
 
@@ -68,27 +68,6 @@ function pair(ctx, box, c) {
     disc(ctx, ...at[i], max(0.8, wide / 1.2), rgb);
     words(ctx, name, at[i][0], at[i][1] + max(5, wide) + 9, { color: C.muted });
   });
-}
-
-/** The H–R axes: hot on the left, as astronomers draw it. */
-function hrAxes({ ctx, box, X, Y }) {
-  ctx.save();
-  ctx.lineWidth = 1;
-  for (const T of [25000, 10000, 5000, 2500]) {
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath(); ctx.moveTo(X(T), box.y0); ctx.lineTo(X(T), box.y1); ctx.stroke();
-    words(ctx, T.toLocaleString('en-US'), X(T), box.y1 + 12, { color: C.dim });
-  }
-  for (const e of [-4, -2, 0, 2, 4, 6]) {
-    ctx.strokeStyle = C.grid;
-    ctx.beginPath(); ctx.moveTo(box.x0, Y(10 ** e)); ctx.lineTo(box.x1, Y(10 ** e)); ctx.stroke();
-    words(ctx, e === 0 ? '1' : `10${e < 0 ? '⁻' : ''}${SUPER[Math.abs(e)]}`, box.x0 - 6, Y(10 ** e), { color: C.dim, align: 'right' });
-  }
-  ctx.strokeStyle = C.axis;
-  ctx.beginPath(); ctx.moveTo(box.x0, box.y0); ctx.lineTo(box.x0, box.y1); ctx.lineTo(box.x1, box.y1); ctx.stroke();
-  ctx.restore();
-  words(ctx, '← hotter   Temperature, K', box.x1, box.y1 + 30, { color: C.muted, align: 'right' });
-  words(ctx, 'Total light (Sun = 1)', box.x0 - 34, box.y0 - 14, { color: C.muted, align: 'left' });
 }
 
 export default defineLab({

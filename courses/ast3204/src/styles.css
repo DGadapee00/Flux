@@ -35,10 +35,9 @@ body.plot-lab #hint-plane {
 }
 .nt-doc td:first-child { width: 30%; }
 
-/* One unit and one course so far, so on a phone the two pickers give their rows to the picture. Remove this with the second unit. */
+/* One course in the group so far, so on a phone the course picker gives its row to the picture. */
 @media (max-width: 720px) {
-  #track-row,
-  #exam-select {
+  #track-row {
     display: none;
   }
 }

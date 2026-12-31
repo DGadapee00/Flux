@@ -13,19 +13,32 @@ import { PROBLEMS } from '../src/problems/index.js';
 
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b)), `${what}: ${a} against ${b}`);
 const labs = Object.keys(LAB_META);
-const html = fs.readFileSync(new URL(`../src/notes/content/${NOTES.u1.file}`, import.meta.url), 'utf8');
+const read = (set) => fs.readFileSync(new URL(`../src/notes/content/${set.file}`, import.meta.url), 'utf8');
+/** Every slider at its lowest, middle and highest value, one at a time and all together. */
+const SWEEPS = { color: { T: [2400, 25000] }, size: { T: [2400, 25000] }, lines: { T: [3000, 30000] }, orbit: { logM1: [-0.5, 1.7], logM2: [-3.1, 1.5], logP: [0, 4], tilt: [5, 90] }, balance: { logM: [-0.52, 1.3], logR: [-0.4, 1.3] }, cluster: { logAge: [0.1, 4.7] }, dwarf: { M: [0.2, 1.43] }, squeeze: { logM: [-0.3, 1.5], logR: [0, 6.2] } };
+/** Problems whose answer is a value on a slider of a lab, by the slider. */
+const GIVEN = { color: ['T'], size: ['T', 'L'], orbit: ['m1', 'm2'], cluster: ['t'], dwarf: ['M'] };
 
 test('each lab has a route and agrees with its second method on every scenario and slider', async () => {
-  assert.deepEqual(EXAMS[0].labs, labs);
+  assert.deepEqual(EXAMS.flatMap((e) => e.labs), labs);
   for (const id of labs) {
-    assert.equal(parseRoute(courseHash('u1', id)).labId, id);
+    assert.equal(parseRoute(courseHash(LAB_META[id].exam, id)).labId, id);
     const lab = await loadLab(id);
     for (const sc of lab.scenarios) {
       const s = lab.defaultState();
       lab.applyScenario(sc.id, s);
       assert.ok(lab.compute(s).gap < lab.gapLimit, `${id}/${sc.id}`);
     }
-    for (let T = 2400; T <= 25000; T += 1130) assert.ok(lab.compute({ ...lab.defaultState(), T }).gap < lab.gapLimit, `${id} at ${T}`);
+    for (let i = 0; i <= 20; i++) {
+      const at = Object.fromEntries(Object.entries(SWEEPS[id]).map(([key, [lo, hi]]) => [key, lo + ((hi - lo) * i) / 20]));
+      for (const set of [at, ...Object.entries(at).map(([key, v]) => ({ [key]: v }))]) {
+        const s = { ...lab.defaultState(), ...set };
+        const c = lab.compute(s);
+        assert.ok(c.gap < lab.gapLimit, `${id} at ${JSON.stringify(set)}: ${c.gap}`);
+        assert.doesNotMatch(lab.readout(s, c) + lab.liveRows(s, c), /undefined|NaN|Infinity/, `${id} at ${JSON.stringify(set)}`);
+        assert.ok(lab.coach(s, c).body);
+      }
+    }
   }
 });
 
@@ -43,10 +56,12 @@ test('every prediction comes out as the lab says', async () => {
 });
 
 test('the notes hold every section, their TeX parses, and their examples match the labs', async () => {
-  for (const section of NOTES.u1.sections) assert.ok(html.includes(`id="${section.id}"`), section.id);
-  for (const m of html.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g)) assert.doesNotThrow(() => katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'ignore' }));
-  for (const list of Object.values(SETUPS.u1)) {
-    for (const ex of list) {
+  for (const { id: unit } of EXAMS) {
+    const html = read(NOTES[unit]);
+    assert.doesNotMatch(html, /—/, `${unit} has an em dash`);
+    for (const section of NOTES[unit].sections) assert.ok(html.includes(`id="${section.id}"`), section.id);
+    for (const m of html.matchAll(/\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)/g)) assert.doesNotThrow(() => katex.renderToString(m[1] ?? m[2], { throwOnError: true, strict: 'ignore' }));
+    for (const ex of Object.values(SETUPS[unit]).flat()) {
       assert.ok(html.includes(`Worked example · ${ex.tag}</span>`), ex.tag);
       const lab = await loadLab(ex.lab);
       const s = lab.defaultState();
@@ -64,6 +79,9 @@ test('each answer is found a second way, and right and wrong answers are told ap
     for (let seed = 0; seed < 30; seed++) {
       const inst = instance(p, seed);
       const text = JSON.stringify(render(inst));
+      const said = JSON.stringify(render(inst).text ?? text);
+      assert.doesNotMatch([said, ...p.steps(inst.$)].join(' ').replace(/\$[^$]+\$/g, ''), /\\times|\^\{|\\frac|\$/, `${p.id} has TeX outside dollars`);
+      for (const [key, v] of Object.entries(p.vars)) if (v.type === 'range' && v.unit) assert.match(said, new RegExp(`\\d ${v.unit}`), `${p.id} leaves out the unit of ${key}`);
       assert.doesNotMatch(text, /undefined|NaN|\[object/, p.id);
       for (const tex of p.steps(inst.$).join(' ').matchAll(/\$([^$]+)\$/g)) assert.doesNotThrow(() => katex.renderToString(tex[1], { throwOnError: true }), tex[1]);
       const other = p.second?.(inst.$);
@@ -93,5 +111,5 @@ test('each answer is found a second way, and right and wrong answers are told ap
 });
 
 test('a problem that asks for what a lab shows on a slider opens no lab', () => {
-  for (const p of PROBLEMS) if (p.parts.some((x) => ['T', 'L'].includes(x.id))) assert.equal(p.lab, undefined, p.id);
+  for (const p of PROBLEMS) if (p.lab) assert.ok(!p.parts.some((x) => GIVEN[p.lab]?.includes(x.id)), p.id);
 });

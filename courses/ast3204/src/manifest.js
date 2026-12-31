@@ -1,5 +1,5 @@
 import { defineCourse } from '@flux/core';
-import { EXAMS } from './data/catalog.js';
+import { CHAPTER_TITLES, EXAMS } from './data/catalog.js';
 
 export const course = defineCourse({
   id: 'ast3204',
@@ -9,8 +9,8 @@ export const course = defineCourse({
   track: 'astronomy',
   order: 1,
   term: '',
-  text: 'Original Flux material. One unit so far. There is no syllabus yet.',
-  units: EXAMS.map((e) => ({ id: e.id, title: e.title, chapters: ['1.1', '1.2', '1.3'], date: e.date, labs: e.labs })),
+  text: 'Original Flux material. Four units, in our own order. There is no syllabus yet.',
+  units: EXAMS.map((e) => ({ id: e.id, title: e.title, chapters: Object.keys(CHAPTER_TITLES).filter((c) => c.startsWith(`${e.n}.`)), date: e.date, labs: e.labs })),
   chapters: {},
   standard: false,
   labs: () => import('./labs/load.js'),
