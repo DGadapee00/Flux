@@ -17,11 +17,11 @@ const SLIDERS = [
   { key: 'T', label: 'Surface temperature', min: T_RANGE[0], max: T_RANGE[1], step: 1 },
   { key: 'logL', label: 'Total light (Sun = 1)', min: L_RANGE[0], max: L_RANGE[1], step: 0.01, log: true },
 ];
-/** Temperature and luminosity from OpenStax Astronomy 2e, sections 18.4 and 22.1. */
+/** Temperature and luminosity from OpenStax Astronomy 2e, sections 18.4 and 22.1. 40 Eridani B is from Wikipedia, 40 Eridani. */
 const SCENARIOS = [
   { id: 'sun', name: 'The Sun', T: SUN, L: 1 },
   { id: 'giant', name: 'Betelgeuse, a red supergiant', T: 3600, L: 46000 },
-  { id: 'dwarf', name: '40 Eridani B, a white dwarf', T: 12000, L: 1 / 275 },
+  { id: 'dwarf', name: '40 Eridani B, a white dwarf', T: 17200, L: 0.01349 },
   { id: 'red', name: 'A red dwarf (type M0)', T: 3500, L: 0.05 },
   { id: 'white', name: 'A white star (type A0)', T: 10000, L: 55 },
 ];

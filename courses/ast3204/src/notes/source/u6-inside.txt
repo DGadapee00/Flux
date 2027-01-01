@@ -1,0 +1,172 @@
+= 5 | Inside a star
+> Nobody has seen the inside of a star. We know it anyway, because only one arrangement of the gas can hold itself up, carry its own light and not change. This unit works down through it.
+## Holding up the weight
+? You stand on the floor of the sea. All the water above you presses down. Now do it with a star.
+Cut a thin slab of gas out of a star and ask what holds it up. Gravity pulls it in. The gas above pushes it down, and the gas below pushes it up. A star stays the same size for billions of years. So the three must cancel.
+[why The one equation every star obeys]
+The slab has an area $A$, a thickness $dr$ and a density $\rho$, so its mass is $\rho A\,dr$. Only the mass $m$ below it pulls it in. Its weight is
+$$
+\frac{Gm}{r^2}\,\rho A\,dr .
+$$
+The push from below minus the push from above must equal that. So going up by $dr$ the pressure changes by
+$$
+\frac{dP}{dr} = -\frac{G m\rho}{r^2} .
+$$
+The minus sign says that pressure falls on the way out.
+[/]
+[key Balance at every depth]
+Pressure grows inward by exactly the weight of each layer. Roughly, the pressure in the middle is density × gravity × depth:
+$$
+P_{\text{middle}} \propto \frac{M}{R^3}\cdot\frac{M}{R^2}\cdot R = \frac{M^2}{R^4}
+$$
+[/]
+[ex What if the pressure stopped?]
+Take the Sun’s pressure away. How long before it falls to the middle?
+1. *The fall.* A ball of gas with nothing to hold it up falls in after $\tfrac{\pi}{2}\sqrt{R^3/2GM}$.
+1. *Put the Sun in.* $\tfrac{\pi}{2}\sqrt{(6.96\times10^{8})^3/(2\times1.33\times10^{20})} = 1770$ s.
+Under half an hour. The Sun has held still for 4.6 billion years. So its pressure and its weight match at every depth, to a very fine degree.
+[/]
+The equation needs one more fact: how the gas is packed. In the lab a number $n$ says so. A star that is stirred all through has $n=1.5$. A star like the Sun is close to $n=3$, which is packed much harder toward the middle.
+[ex The Sun, a third of the way out]
+Set the lab to the Sun and the ring to 0.3 of the radius.
+1. *Mass inside.* 54.5% of the Sun is in there, in 2.7% of its volume.
+1. *Pressure.* $1.27\times10^{15}$ Pa, over ten billion times the air’s.
+1. *Temperature.* 6.8 million K.
+1. *The middle.* $1.24\times10^{16}$ Pa, 76,000 kg/m³ and 12 million K.
+Full models of the Sun, which follow its core as it fills with helium, give 150,000 kg/m³ and 15.7 million K for the middle. A model with one number gets within a factor of two.
+[/]
+[ex Halfway out in a red dwarf]
+A red dwarf of 0.2 Suns is 0.23 Suns in radius. It is stirred all through.
+1. *Its middle.* 6.6 million K, and 139,000 kg/m³, denser than the lab’s Sun.
+1. *Halfway out.* 3.7 million K, with 46% of the mass inside.
+It is cooler than the Sun inside and packed tighter. Small stars are dense stars.
+[/]
+[mistake Gravity is not strongest in the middle]
+Pressure is greatest in the middle, and gravity there is zero. The star pulls equally from every side. Gravity is strongest part of the way in, where most of the mass is below you and close.
+[/]
+## How hot is it down there?
+? You cannot put a thermometer in the Sun. But you know what it must hold up.
+The push of a gas comes from its particles, and each one pushes in step with its heat. So if you know the pressure and the density, you know the temperature:
+$$
+T = \frac{\mu\,m_H P}{\rho k} .
+$$
+Here $k$ is Boltzmann’s constant, $m_H$ is the mass of a hydrogen atom, and $\mu$ is the average mass of a particle in units of $m_H$.
+[key Count the particles]
+Inside a star every electron is loose, and it counts as a particle.
+$$
+\frac1\mu = 2X+\tfrac34Y+\tfrac12Z
+$$
+$X$, $Y$ and $Z$ are the shares of hydrogen, helium and everything else, by mass.
+[/]
+A hydrogen atom gives 2 particles for 1 unit of mass. A helium atom gives 3 for 4 units.
+[ex The heat in the middle of the Sun]
+Models put the middle at $2.3\times10^{16}$ Pa and $1.5\times10^{5}$ kg/m³, with 34% hydrogen and 64% helium left.
+1. *Count.* $2(0.34)+\tfrac34(0.64)+\tfrac12(0.02) = 1.17$, so $\mu = 0.855$.
+1. *Temperature.* $0.855\times1.674\times10^{-27}\times2.3\times10^{16}$ over $1.5\times10^{5}\times1.381\times10^{-23}$ gives $1.59\times10^{7}$ K.
+About 16 million K, from nothing but weight.
+[/]
+### Why the Sun grows brighter
+Fusion turns 4 hydrogen nuclei and their 4 electrons into 1 helium nucleus and 2 electrons. Eight particles become three. The weight above is the same, so the core is squeezed until each particle carries more heat. A hotter core fuses faster. So the Sun brightens as it ages, by about 40% since it formed.
+## Two ways to make helium
+? The Sun’s core is not hot enough for two protons to touch. It shines anyway. How?
+Two protons push each other away. To bring them within reach of the force that joins nuclei takes about a million electron-volts. At 15 million K a typical particle has 1300.
+[ex Short by a factor of 660]
+1. *To touch.* $1.44\ \text{MeV}/1.7 = 0.85$ MeV, for a distance of $1.7\times10^{-15}$ m.
+1. *What they have.* $kT = 8.617\times10^{-5}\times1.5\times10^{7} = 1290$ eV.
+1. *Compare.* $850{,}000/1290 = 660$ times too little.
+[/]
+Particles also behave as waves, and a wave does not stop dead at a wall. Now and then one is found on the far side. This is *tunnelling*. It is rare, and it gets less rare fast as the heat goes up. That is why fusion climbs so steeply.
+### Protons alone
+In the Sun almost all the energy comes from the *proton–proton chain*.
+1. Two protons join, and one turns into a neutron. Out come a positron and a neutrino.
+1. A third proton joins. This is helium-3.
+1. Two helium-3 nuclei meet. They make helium-4 and give two protons back.
+The first step is the slow one. A proton in the core waits billions of years for it. That wait is what makes the Sun last.
+### With carbon’s help
+A carbon nucleus can take in four protons, one after another. At the end it splits off a helium nucleus and is carbon again. This is the *CNO cycle*. Carbon has six charges, so the barrier is much higher.
+[key Heat decides]
+$$
+\varepsilon_{\text{pp}}\propto T^{4} \qquad \varepsilon_{\text{CNO}}\propto T^{17}
+$$
+Near 19 million K the two are equal. Cooler cores use protons alone. Hotter ones use carbon.
+[/]
+@fig chains | Power from a kilogram of gas, both ways. The lines cross near 19 million K.
+[ex The Sun’s very middle]
+Set the lab to the Sun’s core, 15.7 million K and 34% hydrogen.
+1. *Protons alone.* $6.4\times10^{-4}$ W from each kilogram, at the lab’s density of 100,000 kg/m³.
+1. *With carbon.* $8.2\times10^{-5}$ W. That is 11%.
+This is the hottest point. Farther out it is cooler, and carbon fades fast. Over the whole Sun it makes about 1%. In 2020 a detector under a mountain in Italy caught neutrinos from it.
+[/]
+[ex The core of a star of 10 Suns]
+Now 31 million K, with half the hydrogen left.
+1. *Protons alone.* 0.014 W/kg.
+1. *With carbon.* 17.5 W/kg, over a thousand times more.
+Twice the Sun’s heat gives 24,000 times the power. So a heavy star needs only a little more heat to pay for thousands of times the light.
+[/]
+[ex A star with no carbon]
+The first stars had only hydrogen and helium. Take 25 million K and almost no carbon, a share of 0.0001.
+1. *Protons alone.* 0.014 W/kg.
+1. *With carbon.* 0.0086 W/kg, not even half of the total.
+A heavy star could not pay its bill this way. It had to shrink until it was hot enough to make carbon of its own, near 100 million K. The first heavy stars were smaller, hotter and bluer than heavy stars today.
+[/]
+[mistake A star is not a fierce fire]
+Each kilogram of the Sun gives 0.0002 W on average. Your body gives over 1 W for each kilogram. A compost heap beats the Sun’s core. The Sun is bright because there is so much of it.
+[/]
+## How the heat gets out
+? Put a pan of water on a low flame, and it gets hot and stays still. Turn the flame up, and it boils. A star does both.
+Light carries energy out by the slow walk of Unit 3. For light to flow, each layer must be hotter than the one above. The thicker the gas and the more light there is to carry, the steeper that fall in temperature must be.
+[key How steep is steep?]
+Say how fast $T$ falls as $P$ falls: if $P$ drops by 1%, $T$ drops by $\nabla$ percent. Light alone needs
+$$
+\nabla = \frac{3\,\kappa L P}{64\pi\sigma G m T^4} .
+$$
+If this is above 0.4, the layer boils.
+[/]
+[why Where 0.4 comes from]
+Lift a blob of gas a little. The pressure around it is lower, so it swells. Swelling does work, and the blob pays with its heat. For loose particles that swap no heat with the outside,
+$$
+T \propto P^{2/5} .
+$$
+So the blob cools by 0.4% for each 1% the pressure drops. If the gas around it cools faster than that, the blob ends up warmer than its surroundings. Warmer gas at the same pressure is lighter. It keeps going up. Cool gas sinks in its place, and the layer turns over.
+[/]
+@fig boil | A lifted blob cools along the dashed line. If its surroundings cool faster, it stays warmer than they are, and rises.
+[ex Halfway out in the Sun]
+There $T=3.9$ million K, $P=6.9\times10^{13}$ Pa, $\kappa=0.8$ m²/kg, and 94% of the mass is below.
+1. *Steepness.* The formula gives $\nabla = 0.193$.
+1. *Lift a blob* until the pressure has fallen by a factor of $e^{-0.4}$, to 67%. It cools to 3.32 million K.
+1. *Its surroundings* are at 3.61 million K. The blob is cooler and heavier, and sinks back.
+Calm. Light does all the work here.
+[/]
+[ex The Sun’s outer layers]
+Higher up the gas is at 1 million K. Atoms hold on to some electrons, and the opacity is ten times larger.
+1. *Steepness.* Light alone would need $\nabla = 4.99$.
+1. *The same test.* The blob comes out far warmer than the gas around it.
+It boils. From 0.71 of the radius up to the surface, the Sun turns over like soup. The bright grains you see on its face are the tops of rising gas, each about a thousand kilometres wide. They last about ten minutes.
+[/]
+[ex The heart of a star of 10 Suns]
+Here the gas is clear, with $\kappa=0.035$ m²/kg. But 5000 Suns of light must get out of a core of 1 Sun.
+1. *Steepness.* $\nabla = 0.518$.
+It boils as well, for the other reason. The carbon way makes its energy in such a small space that light cannot carry it off.
+[/]
+So the two kinds of star are inside out. The Sun is calm in the middle and stirred outside. A star of 10 Suns is stirred in the middle and calm outside. Below about 0.35 Suns a star is stirred all through. Fresh hydrogen keeps reaching its core, so it can use nearly all of it. The smallest last for trillions of years.
+[mistake Rising gas does not need a pump]
+Nothing pushes the gas around. Lighter gas floats, as a cork does. All it takes is a fall in temperature steeper than 0.4.
+[/]
+## What the model leaves out
+- *One number for the packing.* The layers lab uses the same $n$ at every depth. The Sun is closer to 1.5 in its outer part and 3 deeper in.
+- *Helium.* The lab’s gas has the same mix everywhere, so its middle is cooler and thinner than the real Sun’s.
+- *Crowding.* Nearby electrons shield a nucleus a little and make fusion easier. The chains lab leaves that out, and the side branches of the proton chain. It also holds the gas at 100,000 kg/m³. So the real middle of the Sun gives two to three times the lab’s power.
+- *Where the two ways cross.* The lab uses recent measurements, which make the carbon way slower than people once thought. Older numbers put the crossing near 17 million K, and many books still say so.
+- *Light’s own push.* In heavy stars the pressure of light helps hold up the gas. The layers lab leaves it out.
+- *How steep a boiling layer ends up.* Once it boils, the temperature falls only a little faster than 0.4. The boil lab shows what light alone would need.
+- *Round values.* The heat, pressure and opacity in the boil lab are close to those of full models. They are not from one table.
+Next is Unit 6: where stars come from.
+### Sources
+All read on 1 January 2027. The words, pictures and problems here are our own.
+- [OpenStax Astronomy 2e, 16.3](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory): balance, and how energy moves inside the Sun.
+- [OpenStax Astronomy 2e, 16.4](https://openstax.org/books/astronomy-2e/pages/16-4-the-solar-interior-observations): the neutrinos of the carbon way.
+- [Wikipedia, Solar core](https://en.wikipedia.org/wiki/Solar_core): its density, heat and power.
+- [Wikipedia, Standard solar model](https://en.wikipedia.org/wiki/Standard_solar_model): how models of the Sun are made.
+- [Wikipedia, Proton–proton chain](https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain): the steps, and their share of the Sun’s power.
+- [Wikipedia, CNO cycle](https://en.wikipedia.org/wiki/CNO_cycle): the carbon way, where it takes over, and its neutrinos.
+- [Wikipedia, Convection zone](https://en.wikipedia.org/wiki/Convection_zone): which stars are stirred, and where.

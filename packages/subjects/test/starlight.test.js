@@ -18,7 +18,7 @@ test('both labs agree with their second method over the whole range', () => {
 });
 
 test('radii match the ones OpenStax lists for the same temperature and luminosity', () => {
-  for (const [name, T, L, R] of [['A0', 10000, 55, 2.5], ['F0', 7500, 5, 1.4], ['G0', 6000, 1.4, 1.1], ['K0', 5000, 0.35, 0.8], ['M0', 3500, 0.05, 0.6], ['40 Eri B', 12000, 1 / 275, 0.014]]) {
+  for (const [name, T, L, R] of [['A0', 10000, 55, 2.5], ['F0', 7500, 5, 1.4], ['G0', 6000, 1.4, 1.1], ['K0', 5000, 0.35, 0.8], ['M0', 3500, 0.05, 0.6], ['40 Eri B', 17200, 0.01349, 0.01308]]) {
     near(radius(T, L), R, 0.08, name);
   }
 });

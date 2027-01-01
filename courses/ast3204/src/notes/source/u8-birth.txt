@@ -1,0 +1,178 @@
+= 6 | Star birth
+> You know why a star shines and how it is built. But where does one come from? This unit starts with a dark patch in the sky, colder than any place on Earth, and ends with a cluster of new stars.
+## When a cloud falls in
+? The space between the stars is not empty. Here and there it holds clouds of gas thousands of times heavier than the Sun. Why have they not all fallen together long ago?
+In a cloud two things pull against each other. Gravity draws the gas in. The motion of the particles pushes it out. Where gravity wins, a star can form.
+The best places are cold and thick. Inside the largest clouds the gas is at 10 to 20 K, and the atoms have joined into molecules. In the densest cores there are ten thousand particles or more in each cubic centimetre. That is thick for space. The air you breathe has over two million billion times as many.
+[why How much gas is enough?]
+Take a round, even cloud of mass $M$, radius $R$ and temperature $T$, made of particles of mass $m$.
+Each particle has $\tfrac32kT$ of energy of motion. In all that is
+$$
+E_{\text{heat}} = \frac{3}{2}\,\frac{M}{m}\,kT .
+$$
+To pull the cloud apart against its own gravity would take
+$$
+E_{\text{pull}} = \frac{3}{5}\,\frac{GM^2}{R} .
+$$
+A ball of gas is in balance when the pull is twice the heat. If the pull is more, it falls in:
+$$
+\frac{3GM^2}{5R} \gt \frac{3MkT}{m} .
+$$
+Now put $R=(3M/4\pi\rho)^{1/3}$ and solve for $M$.
+[/]
+[key The least mass that falls in]
+$$
+M_J = \left(\frac{5kT}{Gm}\right)^{3/2}\left(\frac{3}{4\pi\rho}\right)^{1/2}
+$$
+This is the *Jeans mass*. Cold gas needs less of it, and so does dense gas.
+[/]
+@fig jeans | The least mass that falls in, for gas at 10 K and at 80 K. Above the line gravity wins.
+[ex A Bok globule]
+These are small black clouds, seen against bright gas. A typical one has 10 Suns of gas in a ball one light-year across, at 10 K.
+1. *How thick?* About 11,500 particles in each cubic centimetre, or $4.5\times10^{-17}$ kg/m³.
+1. *What does it need?* The rule gives 5.0 Suns.
+1. *What has it?* 10 Suns.
+It can fall in. If nothing pushed back, that would take 315,000 years. For a star this is a moment.
+[/]
+[ex The dark cloud Barnard 68]
+This one has about 2 Suns in half a light-year.
+1. *How thick?* 20,000 particles in each cubic centimetre.
+1. *What does it need?* 3.8 Suns.
+It holds, for now. It would have to cool, or be squeezed from outside.
+[/]
+[ex Warm, thin gas between the stars]
+Most gas is not in dark clouds. Take 30 particles in each cubic centimetre at 80 K.
+1. *What does it need?* About 2,200 Suns.
+Only an enormous amount of this gas could fall in. So stars do not form just anywhere.
+[/]
+### Why stars come in groups
+As a cloud falls in, it gets denser. At first light carries off the heat, so the gas stays cold. Then the mass that is needed gets smaller as the fall goes on. Pieces of the cloud begin to fall by themselves, and then pieces of those. One big cloud makes hundreds or thousands of stars.
+It ends when a piece gets so thick that its own light cannot leave. Then it heats up, and the push comes back.
+### Why there is a disc
+Every cloud turns a little. As gas comes in, its distance times its sideways speed stays the same. So it turns faster and faster, as a skater does who pulls in the arms.
+[ex From a slow turn to a disc]
+A bit of gas is 10,000 AU out and drifts sideways at 40 m/s.
+1. *What stays the same?* $10{,}000\times0.040 = 400$ AU·km/s.
+1. *Where can it orbit?* An orbit round 1 Sun needs $29.8/\sqrt r$ km/s at $r$ AU. So $400/r = 29.8/\sqrt r$.
+1. *Solve.* $\sqrt r = 13.4$, and $r = 180$ AU.
+The gas stops there and goes round. Nothing stops it from falling along the axis, so the gas settles in a flat disc.
+[/]
+Much of the star’s mass comes in through this disc. In ours, the leftovers became the planets. Young stars also throw two thin jets out along the axis, at hundreds of kilometres a second.
+[mistake A cloud does not need a push to fall]
+If it has enough mass, its own weight does it. A push from a nearby blast can tip a cloud that is a little too light.
+[/]
+## Seeing through the dust
+? Stars are born inside the darkest places in the sky. So how do we watch?
+One part in a hundred of the gas’s mass is *dust*: grains of rock, carbon and ice, about as fine as smoke. A cloud of it is black to our eyes. Early astronomers thought these were holes in the sky.
+The grains stop short waves better than long ones. Dimming is counted in magnitudes, and each divides the light by 2.512. For most dust it goes roughly as
+$$
+A_\lambda \approx A_V\left(\frac{550\ \text{nm}}{\lambda}\right)^{1.25} .
+$$
+$A_V$ is the dimming in green light.
+[key Long waves get through]
+Magnitudes add, and shares multiply. A cloud that lets through one part in a hundred million of green light can let through several percent of the infrared.
+[/]
+@fig dustcurve | The share of light that gets through 20 magnitudes of dust. Each line down is a hundred times less.
+[ex A dark cloud]
+Say it dims green light by 20 magnitudes.
+1. *Green.* $10^{-0.4\times20} = 10^{-8}$. One part in a hundred million.
+1. *Infrared, 2200 nm.* $A = 20\times(550/2200)^{1.25} = 3.5$ magnitudes.
+1. *What gets through?* $10^{-0.4\times3.5} = 3.9\%$.
+Drag the lab’s bead to 2200 nm and watch the stars come out.
+[/]
+[ex A thin veil of dust]
+Now 2 magnitudes in green.
+1. *Green.* 16% gets through.
+1. *Red, 700 nm.* $2\times(550/700)^{1.25} = 1.48$ magnitudes, so 26%.
+More red than green gets through. The star looks redder than it is.
+[/]
+The blue light does not vanish. The grains throw it aside. So a cloud *beside* a bright star glows blue, as the sky does by day.
+Dust glows as well. Starlight warms it to some tens of kelvins, and by the rule of Unit 1 it is brightest near 100 µm. Black clouds are among the brightest things in the sky at those waves.
+[mistake A dark patch is not a gap]
+There are as many stars behind it as beside it. Their light is stopped on the way.
+[/]
+## Shrinking to a star
+? The gas has fallen together, and the ball glows. It is not hot enough for fusion yet. So what is it living on?
+It lives on its own fall. It gives off light, loses heat, and is squeezed by its own weight. The squeezing heats it more.
+[why Lose heat, get hotter]
+For a ball of gas in balance the energy of its pull is twice its heat. Let it shrink until the pull has grown by 2 units. The heat must then have grown by 1. The other unit left as light. So it gets hotter *because* it loses energy. Half pays for the light and half stays.
+[/]
+### Down, then across
+At first the young star is large, cool and stirred all through. Its surface can hardly be cooler than about 4,000 K, since colder gas is too clear to hold the heat in. So while it shrinks its heat stays the same and its light fades. On the H–R diagram it goes straight down. This is the *Hayashi track*.
+[key How old is it?]
+A star stirred all through has sent out $\tfrac37GM^2/R$ of light by the time it has shrunk to $R$. At a steady surface heat $T$ that takes
+$$
+t = \frac{GM^2}{28\pi\sigma T^4R^3} .
+$$
+[/]
+Then the inside gets hot and clear enough for light to walk through. From there the light stays nearly steady while the star goes on shrinking. So its surface gets hotter, and it moves across the diagram to the left.
+@fig tracks | The roads of three young stars. The dashed line is the main sequence.
+[ex The young Sun]
+Take the Sun at 100,000 years.
+1. *Surface.* 4,000 K.
+1. *Radius.* The rule gives 5.79 Suns.
+1. *Light.* $5.79^2\times(4000/5772)^4 = 7.7$ Suns.
+It was nearly eight times as bright as now, and redder. By two million years it has faded to today’s light. Then it turns and warms.
+[/]
+[ex A young star of 3 Suns]
+At 50,000 years it has 13 solar radii and 61 Suns of light.
+1. *The turn.* It comes at 75,000 years, at 47 Suns of light.
+1. *The end of the road.* It is on the main sequence after 1.4 million years. The Sun needs ten times as long in this model.
+[/]
+[ex A young star of half a Sun]
+At a million years it has a radius of 1.86 Suns and gives 0.60 Suns of light.
+1. *Later.* On the main sequence it will give 0.09 Suns.
+1. *How long?* 41 million years in this model.
+Small stars take their time from the start.
+[/]
+At about 12 million K hydrogen fuses fast enough to pay for all the light. Nothing is missing any more, so the star stops shrinking. It has reached the main sequence.
+[mistake Fusion does not light the star]
+The star shines long before. Fusion *stops the shrinking*. Without it the star would go on getting smaller and hotter.
+[/]
+Young stars of this kind are easy to find. They flicker, they still have discs, and they lie in and near the clouds they came from. They are called T Tauri stars, after the first one.
+## Many small, few large
+? Of a thousand new stars, how many are like the Sun?
+Not many, and hardly any are much heavier. The number of stars near a mass $m$ goes as $m^{-2.35}$ for stars above about half a Sun. Edwin Salpeter found this in 1955, and it is nearly the same wherever we can count.
+[key The census]
+The number of stars *heavier* than $m$ goes as
+$$
+N(\gt m) \propto m^{-1.35} .
+$$
+[/]
+[ex Count a cluster]
+A cluster has 1,000 stars heavier than the Sun.
+1. *Above 10 Suns.* $10^{-1.35} = 0.045$, so 45 stars.
+1. *Above 20 Suns.* $20^{-1.35} = 0.0175$, so 17.
+[/]
+[ex Who gives the light?]
+Put one star of 20 Suns beside 300 stars of half a Sun.
+1. *Mass.* 20 against 150. The heavy star has 12% of the whole.
+1. *Light.* $20^{3.5} = 35{,}800$ against $300\times0.088 = 27$ Suns.
+The one star gives 99.9% of the light. What you see of a young cluster is not where its mass is.
+[/]
+### The two ends
+Below about 0.075 Suns the shrinking gas turns stiff before its core can fuse hydrogen. It glows for a while and fades. This is a *brown dwarf*.
+At the top end light itself is the limit. It pushes on the gas. Unit 3 found where the push beats the pull: at about 38,000 Suns of light for each Sun of mass.
+[ex The heaviest star]
+1. *Light for each Sun of mass.* By our rule it is $M^{3.5}/M = M^{2.5}$.
+1. *At the limit.* $M^{2.5} = 38{,}000$, so $M = 68$ Suns.
+Real stars near the top are a little less bright than this rule, so a few pass 100 Suns. They blow their own gas away.
+[/]
+## What the model leaves out
+- *Magnets and storms.* Real clouds are stirred by fast currents and threaded by magnetic fields. Both hold the gas up. So clouds turn only a few percent of their gas into stars in the time of one fall.
+- *Gas that keeps coming.* Our young star has all its mass from the start. Real ones gain mass from a disc as they shrink, and that changes their first hundred thousand years.
+- *The road.* Two straight lines stand in for a curve. Full models give the Sun a few times longer to reach the main sequence than our 15 million years.
+- *All dust alike.* The rule for dimming is an average, and it fits visible light best. Real dust lets even more of the infrared through. At 2200 nm it dims by about a ninth of the green value, where the rule says a sixth. So nearer 12% of that light would leave the dark cloud, not 4%.
+- *One kind of particle.* The cloud lab counts molecules everywhere. Warm, thin gas is made of single atoms, which are lighter. It needs about three times the mass the lab says.
+- *Small stars.* Below half a Sun the census climbs less steeply than Salpeter’s rule.
+Next is Unit 7: what happens when the middle of a star runs out of hydrogen.
+### Sources
+All read on 1 January 2027. The words, pictures and problems here are our own.
+- [OpenStax Astronomy 2e, 21.1](https://openstax.org/books/astronomy-2e/pages/21-1-star-formation): clouds, cores, discs and jets.
+- [OpenStax Astronomy 2e, 21.2](https://openstax.org/books/astronomy-2e/pages/21-2-the-h-r-diagram-and-the-study-of-stellar-evolution): young stars on the H–R diagram.
+- [OpenStax Astronomy 2e, 20.3](https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust): dust, reddening and infrared.
+- [Wikipedia, Jeans instability](https://en.wikipedia.org/wiki/Jeans_instability): the mass that falls in.
+- [Wikipedia, Bok globule](https://en.wikipedia.org/wiki/Bok_globule): small dark clouds, and Barnard 68.
+- [Wikipedia, Hayashi track](https://en.wikipedia.org/wiki/Hayashi_track) and [T Tauri star](https://en.wikipedia.org/wiki/T_Tauri_star): young stars that shrink.
+- [Wikipedia, Initial mass function](https://en.wikipedia.org/wiki/Initial_mass_function): the count of stars by mass.
+- [Wikipedia, Eddington luminosity](https://en.wikipedia.org/wiki/Eddington_luminosity): the limit on a star’s light.

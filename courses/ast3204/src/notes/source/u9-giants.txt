@@ -1,0 +1,163 @@
+= 7 | After the main sequence
+> The Sun has five billion quiet years ahead. Then it will swell until it swallows Mercury and Venus. This unit follows a star from its last quiet day to the glowing shell it leaves behind.
+## Why a dying star swells
+? The fuel in the middle runs out. So why does the star get *brighter*?
+When the core has turned to helium, its fire goes out. It still loses heat. With nothing to replace that heat, gravity squeezes it, and squeezing makes it hotter.
+Just outside the core there is fresh hydrogen. The shrinking core heats that layer, and it begins to fuse, faster than the core ever did. So the star has a dead core and a fierce *shell* around it. The light climbs to hundreds and then thousands of Suns. The outer gas swells until it can let all that light go.
+[key Cool, bright and huge]
+A cool surface gives little light for each square metre. A giant gives a great deal in all. So it must have an enormous surface:
+$$
+\frac{R}{R_\odot} = \sqrt{\frac{L}{L_\odot}}\left(\frac{5772\ \text{K}}{T}\right)^2 .
+$$
+[/]
+[ex The Sun as a giant]
+At the top of its first climb the Sun will give about 2300 times today’s light, from a surface at 3,100 K.
+1. *Light.* $\sqrt{2300} = 48.0$.
+1. *Heat.* $(5772/3100)^2 = 3.47$.
+1. *Radius.* $48.0\times3.47 = 166$ Suns, or 0.77 AU.
+Mercury is at 83 solar radii and Venus at 156. Both are inside. Earth is at 215.
+[/]
+@fig giants | The Sun at four stages, to one scale, with Earth’s orbit. Today’s Sun is the dot on the left.
+### Will Earth be swallowed?
+It depends on how much the Sun loses first. At the surface of a giant gravity is weak, and gas drifts away. A lighter Sun holds its planets less tightly.
+[why An orbit grows as the star gets lighter]
+If the mass goes slowly, nothing twists the planet’s orbit, so $a v$ stays the same. For a round orbit $v=\sqrt{GM/a}$. So $\sqrt{GMa}$ stays the same, and
+$$
+a \propto \frac1M .
+$$
+[/]
+[ex A giant for the second time]
+At the end the Sun gives about 5200 Suns of light at 3,100 K. Say it has lost 30% of its mass.
+1. *Radius.* $\sqrt{5200}\times3.47 = 250$ solar radii.
+1. *Earth’s orbit.* $215/0.7 = 307$ solar radii.
+1. *Earth’s surface.* With no air, 1,800 K. Rock melts.
+Earth is outside, and ruined. Had the Sun kept its mass, the orbit would still be at 215, inside the star. Models do not agree on how this ends.
+[/]
+[mistake A giant is not a heavy star]
+The word means large, not massive. The Sun as a giant weighs less than today. Its average density is a four-thousandth of the air’s.
+[/]
+[mistake Red does not mean weak]
+Each square metre of a red giant is dimmer than the Sun’s. There are nearly 28,000 times as many square metres.
+[/]
+## Helium lights
+? Helium will not fuse in the Sun today. What changes?
+The core shrinks and heats for a billion years. At about 100 million K two helium nuclei can join. They make beryllium-8, which falls apart almost at once. Now and then a third helium arrives in time, and the three hold together as carbon. This is the *triple-alpha process*.
+[ex What helium is worth]
+1. *Before.* Three helium atoms: $3\times4.002602 = 12.007806$ mass units.
+1. *After.* One carbon: 12 exactly.
+1. *Missing.* 0.007806 units, worth 7.27 MeV.
+1. *For each kilogram.* $0.007806/12.0078$ of a kilogram, times $c^2$, is $5.8\times10^{13}$ J.
+Hydrogen gives $6.4\times10^{14}$ J. So helium is a poor fuel, with a tenth of the yield.
+[/]
+### The flash
+In a star below about two Suns, the helium core is packed so tightly that its pressure hardly depends on its heat. Unit 8 is about stars held up by this kind of pressure. When helium lights, the core cannot swell and cool. So nothing slows the fusion. For a few minutes it makes energy like a whole galaxy. Almost all of it goes into loosening the core. From outside nothing shows.
+Then the star settles. It is smaller, hotter and steadier.
+[ex The Sun burning helium]
+Now 50 Suns of light from a surface at 4,800 K.
+1. *Radius.* $\sqrt{50}\times(5772/4800)^2 = 10.2$ Suns.
+1. *How long?* Burn 0.45 Suns of helium at 50 Suns of light: $0.45\times1.99\times10^{30}\times5.8\times10^{13}\ \text{J}$ over $50\times3.83\times10^{26}$ W. That is $2.7\times10^{15}$ s, or 86 million years.
+Models give about 100 million. The main sequence lasted 11 billion.
+[/]
+### The same thing again
+The core fills with carbon and oxygen, and its fire goes out once more. Helium goes on burning in a shell, with a hydrogen shell outside it. The star swells a second time, larger than before. A star like the Sun gets no further. Its core never grows hot enough to burn carbon.
+Stars above about eight Suns do go on, through carbon, neon, oxygen and silicon, up to iron. Unit 8 tells what happens then.
+[key Count the stars, and you read the clock]
+A snapshot of many stars catches each stage as often as it is long. A star like the Sun spends 89% of its shining life on the main sequence and 10% as a first giant. So most stars you see are on the main sequence. It is not a special place. It is where stars spend their time.
+[/]
+## Stars that beat
+? One lamp in a dark field. Is it small and near, or large and far? Now suppose it blinks, and the bigger lamps blink slower.
+Some giants swell and shrink, over and over, like a chest breathing. The brightest of the regular ones are *Cepheids*. They are stars of several Suns that have left the main sequence. A beat takes from about one day to some fifty days.
+### What drives the beat
+Deep in the outer part of the star is a layer of helium on the edge of losing its second electron.
+1. The star is squeezed small. The layer heats, the helium loses the electron, and the gas turns murky.
+1. Light dams up behind it and pushes the star outward.
+1. The layer cools as it swells. Helium takes the electron back, and the gas turns clear.
+1. The light escapes, the push fades, and gravity pulls the star back in.
+In most gas hot means clear. This layer is the other way round, so it works as a valve.
+[why Bright stars beat slowly]
+A star swings in and out in about the time a push takes to cross it. That goes as one over the root of its density:
+$$
+P \approx \frac{0.04\ \text{days}}{\sqrt{\rho/\rho_\odot}} .
+$$
+Brighter Cepheids are larger and looser, so they beat more slowly. Delta Cephei has about 5 Suns in a radius of 43. Its density is $5/43^3 = 6.3\times10^{-5}$ of the Sun’s, and $0.04/\sqrt{6.3\times10^{-5}} = 5.0$ days. The measured beat is 5.4.
+[/]
+Henrietta Leavitt found this in 1908, from Cepheids in the Small Magellanic Cloud. They are all about equally far away, so the ones that look brighter are brighter.
+[key The beat tells the light]
+$$
+M = -2.43(\log_{10}P - 1) - 4.05
+$$
+$$
+d = 10^{(m-A-M)/5+1}\ \text{parsecs}
+$$
+$P$ is the beat in days and $M$ the true magnitude. $m$ is how bright the star looks, and $A$ is how much dust has dimmed it, also in magnitudes.
+[/]
+@fig beatlight | The true light of a Cepheid against its beat. Time the beat, and read off the light.
+[ex Delta Cephei]
+It beats every 5.37 days and looks 3.95 magnitudes bright on average. Dust takes away about 0.2.
+1. *True magnitude.* $M = -2.43(0.730-1)-4.05 = -3.39$.
+1. *Distance.* $(3.95-0.2+3.39)/5+1 = 2.43$, and $10^{2.43} = 268$ parsecs.
+Measured another way it is 273 parsecs.
+[/]
+[ex A Cepheid in a nearby galaxy]
+A faint star of magnitude 19.4 beats every 31.6 days. Dust takes 0.3.
+1. *True magnitude.* $M = -2.43(1.5-1)-4.05 = -5.27$. That is 10,900 Suns.
+1. *Distance.* $(19.4-0.3+5.27)/5+1 = 5.87$, and $10^{5.87} = 750{,}000$ parsecs.
+That is 2.4 million light-years. Our galaxy is about 100,000 across. In 1924 a star like this one showed Edwin Hubble that the Andromeda Nebula is a galaxy of its own.
+[/]
+[mistake The beat is not a spin]
+The star does not turn a bright side toward us. It grows and shrinks, and its surface warms and cools. Its lines shift to and fro as the surface comes toward us and goes away.
+[/]
+## A shell of glowing gas
+? The Ring Nebula looks like a smoke ring. Why would a star blow a ring that faces us so neatly?
+A giant at the end of its life sheds its outer layers in a slow wind. The wind grows, up to a hundred-thousandth of a Sun each year. In the end the hot core is almost bare. Its ultraviolet light strips electrons from the gas around it, and the gas glows as it takes them back. This is a *planetary nebula*. Planets have nothing to do with it. Through a small telescope it looks round, as a planet does.
+Many of these look like rings, and few of them are. The simplest are shells.
+[key Look along the wall]
+Clear gas that glows evenly looks as bright as the length of it you look through. For a shell of outer radius 1, hollow out to $q$, a line of sight at distance $b$ from the middle crosses
+$$
+\ell = 2\left(\sqrt{1-b^2}-\sqrt{q^2-b^2}\right) ,
+$$
+where the second root counts only inside the hollow. It is longest at $b=q$.
+[/]
+[why How much brighter is the ring?]
+Through the middle, $b=0$ and the line crosses two walls: $2(1-q)$. Along the edge of the hollow it crosses $2\sqrt{1-q^2}$. Divide:
+$$
+\frac{\text{ring}}{\text{middle}} = \frac{\sqrt{(1-q)(1+q)}}{1-q} = \sqrt{\frac{1+q}{1-q}} .
+$$
+[/]
+[ex A thin bubble of gas]
+Let the hollow reach 88% of the radius.
+1. *Middle.* $2(1-0.88) = 0.24$ radii of gas.
+1. *Edge of the hollow.* $2\sqrt{1-0.88^2} = 0.95$.
+1. *Compare.* Four times as bright.
+Your eye sees a ring with a faint middle.
+[/]
+[ex A full ball of gas]
+Now fill the hollow.
+1. *Middle.* 2 radii, the longest line there is.
+1. *Halfway out.* $2\sqrt{1-0.5^2} = 1.73$.
+It is brightest in the middle and fades to the edge. So a ring tells you that the middle is empty.
+[/]
+[ex How old is the shell?]
+A shell is 60 arcseconds across and 800 parsecs away. Its gas moves outward at 25 km/s.
+1. *Radius.* $\tfrac12\times\tfrac{60}{206265}\times800 = 0.116$ parsecs.
+1. *In kilometres.* $0.116\times3.09\times10^{13} = 3.6\times10^{12}$.
+1. *Time.* Divide by 25 km/s: $1.4\times10^{11}$ s, or 4,500 years.
+People were already building cities when this star threw off its gas.
+[/]
+After ten thousand years or so the shell is too thin to see. Its gas, with new carbon in it, drifts off among the stars. The core stays. It is small, very hot, and has no fuel. Unit 8 begins with it.
+## What the model leaves out
+- *The road of the Sun.* The giant lab joins five points with straight lines. Real tracks curve, and models differ at the top by tens of percent in size. Some give the last giant a radius of 180 Suns, not 250.
+- *Drag.* A planet skimming a giant’s outer gas would be slowed and fall in. The lab leaves that out, and tides too.
+- *One line for all Cepheids.* Real ones scatter about the line, and stars with fewer heavy atoms lie a little off it.
+- *Real shells.* Only about one in five is round. Others are ovals or have two lobes, and the gas is clumpy. The shell lab takes an even, round one.
+- *Steady growth.* The age of a shell takes its speed as constant. Gas can speed up or slow down.
+Next is Unit 8: what is left when nothing burns.
+### Sources
+All read on 1 January 2027. The words, pictures and problems here are our own.
+- [OpenStax Astronomy 2e, 22.4](https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars): the stages of a star like the Sun, with their light, heat and length.
+- [OpenStax Astronomy 2e, 19.3](https://openstax.org/books/astronomy-2e/pages/19-3-variable-stars-one-key-to-cosmic-distances): Cepheids and how they give distances.
+- [Wikipedia, Classical Cepheid variable](https://en.wikipedia.org/wiki/Classical_Cepheid_variable): the line between beat and light, and Hubble’s use of it.
+- [Wikipedia, Cepheid variable](https://en.wikipedia.org/wiki/Cepheid_variable): the helium layer that drives the beat.
+- [Wikipedia, Delta Cephei](https://en.wikipedia.org/wiki/Delta_Cephei): its beat, size and distance.
+- [Wikipedia, Helium flash](https://en.wikipedia.org/wiki/Helium_flash) and [Triple-alpha process](https://en.wikipedia.org/wiki/Triple-alpha_process): how helium lights.
+- [Wikipedia, Planetary nebula](https://en.wikipedia.org/wiki/Planetary_nebula) and [Ring Nebula](https://en.wikipedia.org/wiki/Ring_Nebula): shells, their light and their life.

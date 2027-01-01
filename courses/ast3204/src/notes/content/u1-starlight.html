@@ -48,6 +48,17 @@
 <div class="box mistake"><span class="tag">Common mistake · The color of the peak is not the color you see</span>
 <p>The Sun’s light peaks near 502 nm, which is green. The Sun is not green. Its light is almost as strong in blue and in red, and your eye mixes them all to white. No temperature makes a green star.</p>
 </div>
+<div class="box ex"><span class="tag">Worked example · Spica</span>
+<p>Spica is a blue star. Its surface is at 25,000 K. Where does its light peak, and can you see it?</p>
+<ol>
+<li><b>Wien’s law.</b> \(2.898\times10^{6}/25{,}000 = 116\) nm.</li>
+<li><b>Where is that?</b> Far in the ultraviolet. Your eye stops near 380 nm.</li>
+<li><b>What you see.</b> Only 8% of its light is visible. In that part blue is stronger than red, so the star looks blue-white.</li>
+</ol>
+</div>
+<h3>A thermometer made of two pictures</h3>
+<p>You do not need the whole spectrum. Take one picture through a blue glass and one through a red glass. A hot star is strong in the blue one. A cool star is strong in the red one. The ratio of the two gives the temperature.</p>
+<p>Distance dims both pictures by the same factor, and so does a smaller star. So neither changes the ratio. Astronomers measure the color of millions of stars this way, and call the result the <b>color index</b>.</p>
 <p>In the lab, drag the peak across the visible band and watch the star. It goes from orange through white to blue-white. It never turns green.</p>
 </section>
 
@@ -63,12 +74,20 @@ F = \sigma T^4, \qquad \sigma = 5.670\times10^{-8}\ \frac{\text{W}}{\text{m}^2\,
 </div>
 <p>Most of the time you compare a star with the Sun. Then \(\sigma\) cancels, and only a ratio is left. The Sun’s surface is at 5772 K.</p>
 <div class="box ex"><span class="tag">Worked example · A white dwarf’s surface</span>
-<p>The star 40 Eridani B has a surface at 12,000 K. How does one square metre of it compare with one square metre of the Sun?</p>
+<p>The star 40 Eridani B has a surface at 17,200 K. How does one square metre of it compare with one square metre of the Sun?</p>
 <ol>
-<li><b>Take the ratio of temperatures.</b> \(12{,}000/5772 = 2.079\).</li>
-<li><b>Raise it to the fourth power.</b> \(2.079^4 = 18.7\).</li>
+<li><b>Take the ratio of temperatures.</b> \(17{,}200/5772 = 2.980\).</li>
+<li><b>Raise it to the fourth power.</b> \(2.980^4 = 78.9\).</li>
 </ol>
-<p>Each square metre is 18.7 times brighter. Remember this number. The whole star gives only 1/275 of the Sun’s light.</p>
+<p>Each square metre is 79 times brighter. Remember this number. The whole star gives only 0.0135 of the Sun’s light.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A sunspot</span>
+<p>A spot on the Sun is at 3800 K, and the surface around it is at 5772 K. How dark is it?</p>
+<ol>
+<li><b>The ratio of temperatures.</b> \(3800/5772 = 0.658\).</li>
+<li><b>To the fourth power.</b> \(0.658^4 = 0.188\).</li>
+<li><b>What it means.</b> Each square metre of the spot gives 19% of the light of its surroundings. Alone in the sky it would glow orange-red, and it would still be too bright to look at.</li>
+</ol>
 </div>
 <div class="box mistake"><span class="tag">Common mistake · Using degrees Celsius</span>
 <p>Both laws need kelvins. A ratio of two Celsius temperatures means nothing here.</p>
@@ -104,13 +123,22 @@ L = 4\pi R^2\,\sigma T^4 .
 <p>The source lists a radius of about 500 million km, larger than this. The radius goes as \(1/T^2\), so a small error in \(T\) counts twice. The edge of such a thin star is also hard to define.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · A white dwarf</span>
-<p>40 Eridani B has a surface at 12,000 K and gives 1/275 of the Sun’s light.</p>
+<p>40 Eridani B has a surface at 17,200 K and gives 0.0135 of the Sun’s light.</p>
 <ol>
-<li><b>The light.</b> \(\sqrt{1/275} = 0.0603\).</li>
-<li><b>The temperature.</b> \((5772/12{,}000)^2 = 0.231\).</li>
-<li><b>Multiply.</b> \(R = 0.0603 \times 0.231 = 0.0140\) Suns, or 9700 km.</li>
+<li><b>The light.</b> \(\sqrt{0.0135} = 0.116\).</li>
+<li><b>The temperature.</b> \((5772/17{,}200)^2 = 0.113\).</li>
+<li><b>Multiply.</b> \(R = 0.116 \times 0.113 = 0.0131\) Suns, or 9100 km.</li>
 </ol>
 <p>Earth’s radius is 6370 km. This is a star about the size of a planet.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A red dwarf</span>
+<p>Most stars are like this one. Its surface is at 3500 K, and it gives 0.05 of the Sun’s light.</p>
+<ol>
+<li><b>Light per square metre.</b> \((3500/5772)^4 = 0.135\) of the Sun’s.</li>
+<li><b>Area.</b> \(0.05/0.135 = 0.37\) of the Sun’s.</li>
+<li><b>Radius.</b> \(\sqrt{0.37} = 0.61\) Suns.</li>
+</ol>
+<p>It is dim for two reasons. It is small, and each square metre of it is faint.</p>
 </div>
 <h3>Where the total light comes from</h3>
 <p>You do not measure \(L\) directly. You measure the <b>brightness</b> \(b\), the power that lands on one square metre here. The star’s light has spread over a sphere as wide as its distance \(d\), so</p>
@@ -118,6 +146,16 @@ L = 4\pi R^2\,\sigma T^4 .
 L = 4\pi d^2\, b .
 \]
 <p>Try it on the Sun. Sunlight brings \(b = 1361\) W/m² to Earth, at \(d = 1.496\times10^{11}\) m. That gives \(L = 3.83\times10^{26}\) W.</p>
+<figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="The same light covers one square, then four, then nine"><polyline points="20,95 300,24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><polyline points="20,95 300,166" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><polygon points="80.1,69.5 99.9,76.5 99.9,120.5 80.1,113.5" fill="var(--gold)" fill-opacity="0.9" stroke="var(--text-muted)" stroke-width="1"/><polygon points="160.2,44.1 180,51 180,95 160.2,88.1" fill="var(--gold)" fill-opacity="0.4" stroke="var(--text-muted)" stroke-width="1"/><polygon points="160.2,88.1 180,95 180,139 160.2,132.1" fill="var(--gold)" fill-opacity="0.4" stroke="var(--text-muted)" stroke-width="1"/><polygon points="180,51 199.8,57.9 199.8,101.9 180,95" fill="var(--gold)" fill-opacity="0.4" stroke="var(--text-muted)" stroke-width="1"/><polygon points="180,95 199.8,101.9 199.8,145.9 180,139" fill="var(--gold)" fill-opacity="0.4" stroke="var(--text-muted)" stroke-width="1"/><polygon points="240.3,18.6 260.1,25.5 260.1,69.5 240.3,62.6" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="240.3,62.6 260.1,69.5 260.1,113.5 240.3,106.6" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="240.3,106.6 260.1,113.5 260.1,157.5 240.3,150.6" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="260.1,25.5 279.9,32.5 279.9,76.5 260.1,69.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="260.1,69.5 279.9,76.5 279.9,120.5 260.1,113.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="260.1,113.5 279.9,120.5 279.9,164.5 260.1,157.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="279.9,32.5 299.7,39.4 299.7,83.4 279.9,76.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="279.9,76.5 299.7,83.4 299.7,127.4 279.9,120.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><polygon points="279.9,120.5 299.7,127.4 299.7,171.4 279.9,164.5" fill="var(--gold)" fill-opacity="0.2" stroke="var(--text-muted)" stroke-width="1"/><circle cx="20" cy="95" r="8" fill="var(--gold)" stroke="none" stroke-width="1.5"/><text x="90" y="190" fill="var(--text-muted)" text-anchor="middle" font-size="12">d: 1 square</text><text x="180" y="190" fill="var(--text-muted)" text-anchor="middle" font-size="12">2d: 4</text><text x="270" y="190" fill="var(--text-muted)" text-anchor="middle" font-size="12">3d: 9</text></svg><figcaption>At twice the distance the same light covers four times the area. At three times, nine.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Sunlight at Neptune</span>
+<p>Neptune is 30.1 times as far from the Sun as Earth is. How bright is its day?</p>
+<ol>
+<li><b>The sphere is larger.</b> \(30.1^2 = 906\) times the area.</li>
+<li><b>So each square metre gets less.</b> \(1361/906 = 1.5\) W/m².</li>
+<li><b>Compare.</b> That is still hundreds of times brighter than a full Moon night on Earth. You could read by it.</li>
+</ol>
+</div>
+
 <p>So the whole chain is: color gives \(T\). Brightness and distance give \(L\). The two together give \(R\).</p>
 <div class="box mistake"><span class="tag">Common mistake · Bright does not mean big</span>
 <p>A star can look bright because it is near, because it is hot, or because it is large. You need the distance and the temperature before you can say anything about its size.</p>
@@ -155,8 +193,13 @@ L = 4\pi d^2\, b .
 <li><a href="https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum" target="_blank" rel="noopener">OpenStax Astronomy 2e, 5.2</a>: the two radiation laws.</li>
 <li><a href="https://openstax.org/books/astronomy-2e/pages/17-2-colors-of-stars" target="_blank" rel="noopener">OpenStax Astronomy 2e, 17.2</a>: star colors and their temperatures, including Vega and Spica.</li>
 <li><a href="https://openstax.org/books/astronomy-2e/pages/18-3-diameters-of-stars" target="_blank" rel="noopener">OpenStax Astronomy 2e, 18.3</a>: other ways to measure a star’s width.</li>
-<li><a href="https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" target="_blank" rel="noopener">OpenStax Astronomy 2e, 18.4</a>: the main-sequence stars in the lab, and 40 Eridani B.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" target="_blank" rel="noopener">OpenStax Astronomy 2e, 18.4</a>: the main-sequence stars in the lab.</li>
+<li><a href="https://en.wikipedia.org/wiki/40_Eridani" target="_blank" rel="noopener">Wikipedia, 40 Eridani</a>: the measured temperature, light and size of the white dwarf 40 Eridani B.</li>
 <li><a href="https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" target="_blank" rel="noopener">OpenStax Astronomy 2e, 22.1</a>: Betelgeuse compared with the Sun.</li>
+</ul>
+<p>Read on 1 January 2027:</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/15-2-the-solar-cycle" target="_blank" rel="noopener">OpenStax Astronomy 2e, 15.2</a>: the temperature of sunspots.</li>
 </ul>
 </section>
 
