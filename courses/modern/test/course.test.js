@@ -148,6 +148,14 @@ test('each unit has enough practice of each kind', () => {
   }
 });
 
+test('the right option has no usual place', () => {
+  const at = [];
+  for (const p of PROBLEMS) for (const x of p.parts) if (x.kind === 'choice') for (let seed = 0; seed < 4; seed++) at.push(x.options.findIndex((o) => o.value === x.correct(instance(p, seed).$)) / (x.options.length - 1));
+  const first = at.filter((v) => v === 0).length / at.length;
+  const last = at.filter((v) => v === 1).length / at.length;
+  assert.ok(first < 0.42 && last < 0.42, `first ${first}, last ${last}`);
+});
+
 test('each answer is found a second way, and right and wrong answers are told apart', async () => {
   for (const p of PROBLEMS) {
     assert.ok(sectionForProblem(p)?.section, p.id);

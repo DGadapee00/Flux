@@ -1,7 +1,7 @@
 /** A moving lamp. Its wave crests are crowded ahead and spread behind, and its color changes. */
 import { doppler, gammaOf } from '@flux/subjects/physics/modern-relativity.js';
 import { lab } from './kit.js';
-import { C, alpha, amount, bead, clamp, curve, graph, hue, lightName, mark, max, min, path, ring, rows, shaft, snap, words } from './paint.js';
+import { C, alpha, amount, bead, clamp, curve, graph, halves, hue, lightName, mark, max, min, path, ring, shaft, snap, words } from './paint.js';
 
 const LO = 200; const HI = 2000;
 export default lab({
@@ -22,12 +22,12 @@ export default lab({
   compute: doppler,
   gap: 1e-9,
   predictions: [
-    { id: 'doppler-0', scenario: 'away', ask: 'The lamp goes away at 0.2. Raise that to 0.6. By what factor does the wavelength you see change, compared with what the lamp sends?', apply(s) { s.beta = 0.6; }, prep(s) { s.beta = 0; }, watch: [{ id: 'seen', label: 'The wavelength you see', get: (c) => c.seen }], mode: 'factor', factors: [4, 2, 1.6, 1], expect: { seen: 2 }, why: 'The factor is √(1.6/0.4), which is 2. The crests are spread by the motion, and the lamp’s clock runs slow as well.' },
+    { id: 'doppler-0', scenario: 'away', ask: 'The lamp is at rest. Now it moves away from you at 0.6. By what factor does the wavelength you see change?', apply(s) { s.beta = 0.6; }, prep(s) { s.beta = 0; }, watch: [{ id: 'seen', label: 'The wavelength you see', get: (c) => c.seen }], mode: 'factor', factors: [4, 2, 1.6, 1], expect: { seen: 2 }, why: 'The factor is √(1.6/0.4), which is 2. The crests are spread by the motion, and the lamp’s clock runs slow as well.' },
     { id: 'doppler-1', scenario: 'near', ask: 'The lamp comes toward you at 0.2. Turn it round, so that it leaves at 0.2. What happens to the wavelength you see?', apply(s) { s.beta = 0.2; }, watch: [{ id: 'seen', label: 'The wavelength you see', get: (c) => c.seen }], expect: { seen: 'bigger' }, why: 'Ahead of the lamp the crests are crowded. Behind it they are spread.' },
   ],
   draw({ B, ctx, free, s, c, blind, hold, t }) {
-    const [top, low] = rows(free, 0.56);
-    const scene = { ...top, y1: top.y1 - 44 };
+    const [top, low] = halves(free, 0.56);
+    const scene = { ...top, y1: top.y1 - 62 };
     const cy = (scene.y0 + scene.y1) / 2;
     const cx = scene.x0 + (scene.x1 - scene.x0) * 0.46;
     const eye = scene.x1 - 18;
@@ -62,11 +62,11 @@ export default lab({
     if (blind) return;
     curve(P, (x) => 1 + x, { color: alpha(C.muted, 0.7), dash: [5, 5], width: 1.5 });
     curve(P, (x) => Math.sqrt((1 + x) / (1 - x)), { color: C.pink, width: 2.5 });
-    words(ctx, '1 + v/c', P.X(0.86), P.Y(1.45), { align: 'right', edge: true });
+    words(ctx, '1 + v/c', P.X(0.9), P.Y(0.75), { align: 'right', edge: true });
     mark(P, s.beta, min(4.5, c.ratio));
     hold('graph', P.X(s.beta), P.Y(min(4.5, c.ratio)), (st, x) => { st.beta = snap(clamp(P.X.invert(x), -0.9, 0.9), 0.01); });
   },
-  law: () => [String.raw`\frac{\lambda_{\text{seen}}}{\lambda_{\text{sent}}}=\sqrt{\frac{1+v/c}{1-v/c}}`],
+  law: () => [String.raw`\lambda_{\text{seen}}=\lambda_{\text{sent}}\sqrt{\frac{1+v/c}{1-v/c}}`],
   rows: (s, c) => [['Sent', `${amount(s.nm, 4)} nm, ${lightName(s.nm)}`], ['Seen', `${amount(c.seen, 4)} nm, ${lightName(c.seen)}`], ['Wavelength factor', amount(c.ratio)], ['Clocks there seem to run at', `${amount(100 * c.freq)}%`], ['Without γ', `${amount(c.slow, 4)} nm`]],
   cells: (s, c) => [['Sent', `${amount(s.nm)} nm`], ['Seen', `${amount(c.seen)} nm`], ['Factor', amount(c.ratio)], ['Looks', lightName(c.seen)]],
   coach(s) {

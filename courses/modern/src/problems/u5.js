@@ -188,15 +188,15 @@ q('13', '2.3', 'energy', 2, {
 q('14', '2.4', 'massenergy', 1, {
   title: 'The mass a power plant loses', varies: 'the source of power',
   vars: { what: choice(['nuc', 'A nuclear reactor makes heat'], ['coal', 'The fire in a coal plant makes heat'], ['dam', 'The water behind a dam gives up energy']), P: range(0.5, 4, 0.1, 'GW', 1e9), d: range(10, 300, 10, 'days') },
-  text: (T) => `${T.what} at a rate of ${T.P} GW for ${T.d} days. How much energy is that? By how many grams is the mass of the system lower afterward?`,
+  text: (T) => `${T.what} at a rate of ${T.P} GW for ${T.d} days. How much energy is that? By how many grams is the mass of the system lower afterward? Use c = 2.998 × 10⁸ m/s.`,
   parts: [
     val('E', 'energy', 'J', ($) => $.P * $.d * 86400, [[($) => $.P * $.d * 3600, 'A day has 86,400 seconds.'], [($) => $.P * $.d, 'Turn days into seconds.']]),
-    val('m', 'mass lost', 'g', ($) => ($.P * $.d * 86400) / c ** 2, [[($) => ($.P * $.d * 86400) / c, 'Divide by c squared.']], { scale: 1e-3 }),
+    val('m', 'mass lost', 'g', ($) => (1000 * $.P * $.d * 86400) / c ** 2, [[($) => ($.P * $.d * 86400) / c ** 2, 'That is in kilograms.']]),
   ],
   hints: ['Energy is power times time.', 'm = E/c².'],
-  steps: ($) => [String.raw`$E = ${n3($.P)}\times${$.d}\times86{,}400 = ${n3($.P * $.d * 86400)}$ J`, String.raw`$m = \frac{${n3($.P * $.d * 86400)}}{(2.998\times10^8)^2} = ${n3(($.P * $.d * 86400) / c ** 2)}$ kg`, 'The rule is the same for coal and for uranium. Coal loses as much mass for each joule. But it takes far more coal, so nobody can weigh the loss.'],
-  second: ($) => { const mev = ($.P * $.d * 86400) / 1.602176634e-13; return { E: $.P * $.d * 24 * 3600, m: (mev / 931.49410242) * 1.6605390666e-27 }; },
-  cases: [['1 GW for 100 days', { what: 'nuc', P: 1, d: 100 }, { E: 8.64e15, m: 0.09613 }]],
+  steps: ($) => [String.raw`$E = ${n3($.P)}\times${$.d}\times86{,}400 = ${n3($.P * $.d * 86400)}$ J`, String.raw`$m = \frac{${n3($.P * $.d * 86400)}}{(2.998\times10^8)^2} = ${n3(($.P * $.d * 86400) / c ** 2)}$ kg, or $${n3((1000 * $.P * $.d * 86400) / c ** 2)}$ g`, 'The rule is the same for coal and for uranium. Coal loses as much mass for each joule. But it takes far more coal, so nobody can weigh the loss.'],
+  second: ($) => { const mev = ($.P * $.d * 86400) / 1.602176634e-13; return { E: $.P * $.d * 24 * 3600, m: (mev / 931.49410242) * 1.6605390666e-24 }; },
+  cases: [['1 GW for 100 days', { what: 'nuc', P: 1, d: 100 }, { E: 8.64e15, m: 96.13 }]],
 });
 q('15', '2.4', 'massenergy', 1, {
   title: 'Which one weighs more?', kind: 'conceptual', varies: 'the pair',

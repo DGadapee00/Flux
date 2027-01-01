@@ -1,7 +1,7 @@
 /** A ship fires something ahead. The learner sets both speeds and watches the sum bend away from light speed. */
 import { addSpeeds } from '@flux/subjects/physics/modern-relativity.js';
 import { lab } from './kit.js';
-import { C, alpha, amount, ball, bead, clamp, curve, graph, mark, max, path, rows, snap, words } from './paint.js';
+import { C, alpha, amount, ball, bead, clamp, curve, graph, halves, mark, max, path, snap, words } from './paint.js';
 
 const at = (v, u) => ({ v, u });
 export default lab({
@@ -27,7 +27,7 @@ export default lab({
     { id: 'add-1', scenario: 'both', ask: 'Ship and shot are both at 0.9, so the plain sum is 1.8. Is the real speed below 1?', apply() {}, watch: [{ id: 'low', label: 'Slower than light', get: (c) => c.w < 1 }], mode: 'bool', expect: { low: true }, why: '1.8 is divided by 1 + 0.81. That gives 0.994. No pair of speeds below c can add up to c.' },
   ],
   draw({ B, ctx, free, s, c, blind, hold, t }) {
-    const [top, low] = rows(free, free.y1 - free.y0 > 440 ? 0.42 : 0.52);
+    const [top, low] = halves(free, free.y1 - free.y0 > 440 ? 0.42 : 0.5);
     const x0 = top.x0 + 26;
     const x1 = top.x1 - 26;
     const X = (b) => x0 + b * (x1 - x0);
@@ -62,7 +62,7 @@ export default lab({
   cells: (s, c) => [['Ship', `${amount(s.v)}c`], ['Shot from ship', `${amount(s.u)}c`], ['Plain sum', `${amount(c.plain)}c`], ['Shot for us', `${amount(c.w, 4)}c`]],
   coach(s, c) {
     if (Math.abs(s.u) === 1) return { title: 'Light is light', body: 'Whatever the ship does, its beam goes at c for us. The second postulate is built into the rule.' };
-    if (Math.abs(c.plain - c.w) < 0.002) return { title: 'Why PHY 2048 worked', body: 'At everyday speeds uv/c² is next to nothing, and the plain sum is as good as you can measure.' };
+    if (s.v < 0.1 && Math.abs(s.u) < 0.1) return { title: 'Why PHY 2048 worked', body: 'At everyday speeds uv/c² is next to nothing, and the plain sum is as good as you can measure.' };
     return { title: 'The bottom line does the work', body: 'The shot’s speed for us is a distance over a time, and both are changed by the ship’s motion. The factor 1 + uv/c² carries that.' };
   },
 });

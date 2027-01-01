@@ -1,7 +1,7 @@
 /** A light clock at rest and one that moves past. The learner drags the moving clock along. */
 import { lightClock } from '@flux/subjects/physics/modern-relativity.js';
 import { lab } from './kit.js';
-import { C, alpha, amount, ball, bead, clamp, curve, graph, mark, path, ring, rows, sqrt, small, snap, words } from './paint.js';
+import { C, alpha, amount, ball, bead, clamp, curve, graph, halves, mark, path, ring, rows, sqrt, small, snap, words } from './paint.js';
 
 const at = (beta, tau, length) => ({ beta, tau, length });
 export default lab({
@@ -27,7 +27,9 @@ export default lab({
     { id: 'relativity-1', scenario: 'base', ask: 'Now raise the speed from 0.6 to 0.8 and watch the moving rod. By what factor does its length change?', apply(s) { s.beta = 0.8; }, watch: [{ id: 'contracted', label: 'Length of the moving rod', get: (c) => c.contracted }], mode: 'factor', factors: [1.33, 1, 0.75, 0.5], expect: { contracted: 0.75 }, why: 'The length is L₀ times √(1 − β²). That root goes from 0.8 to 0.6, which is a factor of 0.75.' },
   ],
   draw({ B, ctx, free, s, c, blind, hold, t }) {
-    const [top, low] = rows(free, free.y1 - free.y0 > 440 ? 0.34 : 0.5);
+    const phone = free.y1 - free.y0 < 440;
+    const [side, graphSide] = halves(free, phone ? 0.56 : 1);
+    const [top, low] = rows(phone ? side : free, phone ? 0.6 : 0.34);
     const beta = blind ? 0 : s.beta;
     const g = lightClock({ beta, tau: 1, length: 1 });
     // One unit is the height of the clock.
@@ -57,12 +59,12 @@ export default lab({
       bead(ctx, X, yb + 13);
       hold('clock', X, yb + 13, (st, x) => { const bg = Math.max(0, (x - xm) / (2 * k)); st.beta = snap(clamp(bg / sqrt(1 + bg * bg), 0, 0.95), 0.005); });
       words(ctx, 'moving', xm + D * phase, yt - 13, { color: C.pink });
-      words(ctx, `ours reads ${amount(c.time)} µs when this clock reads ${amount(s.tau)} µs`, top.x0 + 6, Math.min(yb + 36, top.y1 - 4), { color: C.text, align: 'left', size: small(free) ? 11 : 13 });
+      words(ctx, phone ? `ours ${amount(c.time)} µs, its own ${amount(s.tau)} µs` : `ours reads ${amount(c.time)} µs when this clock reads ${amount(s.tau)} µs`, top.x0 + 6, Math.min(yb + 36, top.y1 - 4), { color: C.text, align: 'left', size: small(free) ? 11 : 13 });
     } else {
       clock(xm + k, w, C.pink);
       words(ctx, `moving at ${amount(s.beta)}c`, xm + k, yt - 13, { color: C.pink });
     }
-    const [left, right] = [{ ...low, x1: low.x0 + (low.x1 - low.x0) * 0.56 }, { ...low, x0: low.x0 + (low.x1 - low.x0) * 0.56 }];
+    const [left, right] = phone ? [graphSide, low] : [{ ...low, x1: low.x0 + (low.x1 - low.x0) * 0.56 }, { ...low, x0: low.x0 + (low.x1 - low.x0) * 0.56 }];
     const P = graph(B, left, [0, 1], [0, 5], { xl: 'speed ÷ light speed', yl: 'γ' });
     if (!blind) {
       curve(P, (b) => lightClock({ beta: Math.min(b, 0.985), tau: 1, length: 1 }).gamma, { hi: 0.985, color: C.pink });

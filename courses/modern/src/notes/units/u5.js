@@ -1,6 +1,6 @@
 export default {
   exam: 'u5',
-  title: "Motion and energy near light speed",
+  title: "Momentum and energy",
   chapters: '2.1–2.4',
   file: 'u5-momentum-and-energy.html',
   load: () => import('../content/u5-momentum-and-energy.html?raw').then((m) => m.default),

@@ -2,7 +2,7 @@
 const unit = (id, n, title, chapters, labs) => ({ id, n, title, chapters, date: `Unit ${n}`, labs, coming: [] });
 export const EXAMS = [
   unit('u1', 1, 'Space and time', '1.1–1.4', ['relativity', 'spacetime', 'twins']),
-  unit('u5', 2, 'Motion and energy near light speed', '2.1–2.4', ['add-speeds', 'doppler', 'push', 'collide']),
+  unit('u5', 2, 'Momentum and energy', '2.1–2.4', ['add-speeds', 'doppler', 'push', 'collide']),
 ];
 const TITLES = {
   relativity: 'Light clock', spacetime: 'Spacetime diagram', twins: 'Two paths, two ages',
