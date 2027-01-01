@@ -27,6 +27,7 @@ import { courseStore as quantumStore } from '@flux/quantum/src/storage.js';
 
 import { courseStore as nuclearStore } from '@flux/nuclear/src/storage.js';
 import { courseStore as stellarStore } from '@flux/ast3204/src/storage.js';
+import { courseStore as cosmologyStore } from '@flux/ast3414/src/storage.js';
 
 /**
  * The hub's Build tab once kept satellite records under this key. The tab is gone (archived in
@@ -79,6 +80,7 @@ export function backupParts() {
     { courseId: 'quantum', store: quantumStore() },
     { courseId: 'nuclear', store: nuclearStore() },
     { courseId: 'ast3204', store: stellarStore() },
+    { courseId: 'ast3414', store: cosmologyStore() },
     { courseId: 'eml3101', store: thermo2Store() },
     { courseId: 'applications', store: applicationStore() },
   ];
@@ -89,7 +91,7 @@ export function backupParts() {
  * are missing from older files. Keep this browser's current data for those, and restore the rest.
  * A section for a course the hub does not know still fails.
  */
-const ADDED_LATER = ['applications', 'eml3015', 'design', 'egn3203', 'ema3010', 'eml4140', 'eel3111', 'satellite', 'eml3101', 'dome', 'modern', 'quantum', 'nuclear', 'ast3204'];
+const ADDED_LATER = ['applications', 'eml3015', 'design', 'egn3203', 'ema3010', 'eml4140', 'eel3111', 'satellite', 'eml3101', 'dome', 'modern', 'quantum', 'nuclear', 'ast3204', 'ast3414'];
 export function restoreHubBackup(blob, parts) {
   const courses = blob?.courses;
   if (blob?.v === 1 && courses && typeof courses === 'object' && !Array.isArray(courses)) {

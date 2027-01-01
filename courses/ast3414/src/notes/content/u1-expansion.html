@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The expanding universe</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 1</div>
+  <h1>The expanding universe</h1>
+  <p class="lede">In 1912 nobody knew that there were other galaxies. Twenty years later everyone who followed the news knew that the galaxies were rushing apart. This unit shows how one shift in the color of light led there, and why it does not put us at the center of anything.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Lines in the wrong place</a>
+    <a href="#s2"><span>2</span>Hubble's law</a>
+    <a href="#s3"><span>3</span>No center, and an age</a>
+    <a href="#s4"><span>4</span>Why the night is dark</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Lines in the wrong place</h2>
+<p class="lead-in">You know a song by heart, and someone plays it in a lower key. You still know the song. How do you know a pattern of light that has been moved?</p>
+<p>Atoms take in and give out light at fixed wavelengths. Hydrogen has lines at 656.3, 486.1 and 434.0 nm. Calcium has a strong pair in violet, at 393.4 and 396.8 nm. The pattern is the song.</p>
+<p>Starting in 1912 Vesto Slipher took spectra of faint spiral "nebulae" at Lowell Observatory. Each one took several nights. The patterns were there, but in almost every one the lines sat too far toward red. The whole pattern had been moved, and every wavelength was longer by the same <b>share</b>.</p>
+<div class="box key"><span class="tag">Key idea · Redshift</span>
+\[
+z = \frac{\lambda_{\text{seen}}-\lambda_{\text{sent}}}{\lambda_{\text{sent}}}, \qquad 1+z = \frac{\lambda_{\text{seen}}}{\lambda_{\text{sent}}}
+\]
+<p>For small \(z\), read as a speed away from us: \(v \approx cz\), with \(c = 299{,}792\) km/s.</p>
+</div>
+<p>The quantity \(1+z\) is the one to remember. It says how many times longer the wave has become. When \(z = 1\), every wave is twice as long.</p>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Three dark lines in a laboratory spectrum, and the same three lines moved toward red in a galaxy's spectrum"><defs><linearGradient id="u1rain"><stop offset="0" stop-color="#6a4bd0"/><stop offset=".25" stop-color="#3f8ed0"/><stop offset=".45" stop-color="#4fae6b"/><stop offset=".65" stop-color="#d8c04a"/><stop offset=".82" stop-color="#d9803e"/><stop offset="1" stop-color="#b8402f"/></linearGradient></defs><text x="20" y="16" fill="var(--text-muted)">In the laboratory</text><rect x="20" y="24" width="320" height="34" fill="url(#u1rain)"/><g stroke="#0b0c0f" stroke-width="3"><path d="M60 24v34M118 24v34M256 24v34"/></g><text x="20" y="144" fill="var(--text-muted)">In a far galaxy</text><rect x="20" y="92" width="320" height="34" fill="url(#u1rain)"/><g stroke="#0b0c0f" stroke-width="3"><path d="M76 92v34M141 92v34M295 92v34"/></g><g stroke="var(--text)" stroke-width="1.2" stroke-dasharray="3 3"><path d="M60 60L76 90M118 60L141 90M256 60L295 90"/></g><text x="340" y="144" fill="var(--text-muted)" text-anchor="end">longer waves →</text></svg><figcaption>The same pattern, with every wavelength longer by the same share. The long ones move farthest.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The bright point in Virgo</span>
+<p>In 1963 the object 3C 273 looked like a star with lines nobody could name. Maarten Schmidt saw that they were hydrogen's, far out of place. Its 486.1 nm line sits at 563.1 nm. How fast does that look?</p>
+<ol>
+<li><b>The move.</b> \(563.1 - 486.1 = 77.0\) nm.</li>
+<li><b>As a share.</b> \(z = 77.0/486.1 = 0.1584\).</li>
+<li><b>As a speed.</b> \(v \approx 0.1584\times299{,}792 = 47{,}500\) km/s, about a sixth of light's speed.</li>
+</ol>
+<p>A star in our galaxy could not move like that and stay. 3C 273 is a quasar, more than two billion light-years off.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Red light is not redshift</span>
+<p>A cool star looks red and a far galaxy may look blue. Redshift is not a color. It is a pattern of lines that has moved. Without the lines you could not tell a shifted blue object from an unshifted red one.</p>
+</div>
+<p>One big neighbor goes the other way. The lines of the Andromeda galaxy are shifted to blue: it comes toward the Sun at about 300 km/s. Gravity between it and us has won over the expansion. Galaxies also fall toward clusters and circle inside them, at hundreds of km/s, and sometimes more than 1000. Those are <b>private motions</b>. The usual name is <b>peculiar velocity</b>. They matter for near galaxies and hardly at all for far ones.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Hubble's law</h2>
+<p class="lead-in">Slipher had the speeds. What was missing was how far away the galaxies are. What happens when you put the two together?</p>
+<p>Edwin Hubble found distances from pulsing stars in the nearer galaxies, and Milton Humason took spectra of fainter and fainter ones. In 1929 Hubble plotted speed against distance and drew a straight line through the dots. Georges Lemaître had found the same law in 1927, from the equations of Unit 3.</p>
+<div class="box key"><span class="tag">Key idea · Hubble's law</span>
+\[
+v = H_0\,d
+\]
+<p>\(d\) is the distance now and \(H_0\) the <b>Hubble constant</b>, the rate of expansion now. We use \(H_0 = 67.7\) km/s for each megaparsec (Mpc). One Mpc is 3.26 million light-years.</p>
+</div>
+<p>Read the unit aloud: a galaxy one megaparsec farther away leaves 67.7 km/s faster. For each million light-years that is \(67.7/3.26 = 20.8\) km/s. Measurements lie between about 67 and 74, and the gap between them is one of the real puzzles of today. Unit 4 takes it up.</p>
+<div class="box ex"><span class="tag">Worked example · The Hercules Cluster</span>
+<p>The lines of this cluster of galaxies are shifted by \(z = 0.0366\). How far away is it?</p>
+<ol>
+<li><b>Speed.</b> \(v = 0.0366\times299{,}792 = 10{,}970\) km/s.</li>
+<li><b>Distance.</b> \(d = v/H_0 = 10{,}970/67.7 = 162\) Mpc.</li>
+<li><b>In light-years.</b> \(162\times3.26 = 528\) million light-years.</li>
+<li><b>How sure?</b> A member may move at 1000 km/s inside the cluster. That is \(1000/10{,}970\), so one galaxy's distance could be off by 9%. The average over the cluster is better.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A galaxy too near for the law</span>
+<p>Andromeda is 0.752 Mpc away. What does Hubble's law say, and what is seen?</p>
+<ol>
+<li><b>The law.</b> \(67.7\times0.752 = 51\) km/s, away.</li>
+<li><b>Seen.</b> About 300 km/s, toward the Sun. Part of that is the Sun's own circling in our galaxy.</li>
+<li><b>The lesson.</b> Its private motion is several times larger than the expansion speed. Hubble's law is for galaxies far enough that \(H_0 d\) is much more than a few hundred km/s, beyond some tens of Mpc.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The Hubble constant is not a speed</span>
+<p>It is a speed <b>for each</b> megaparsec. "The universe expands at 67.7 km/s" has no meaning. Ask "between which two points?" first. Two points 1 Mpc apart separate at 67.7 km/s and two points 1000 Mpc apart at 67,700 km/s.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>No center, and an age</h2>
+<p class="lead-in">Every far galaxy is moving away from us, and the far ones are fastest. Are we where it began?</p>
+<p>Put three galaxies on a line, at 0, 100 and 300 Mpc, with us in the first. We see the second leave at 6770 km/s and the third at 20,310. Now go and live in the second.</p>
+<div class="box ex"><span class="tag">Worked example · The view from the second galaxy</span>
+<p>What does someone there see?</p>
+<ol>
+<li><b>Us.</b> We are 100 Mpc off, and the gap opens at 6770 km/s. To them, we are leaving.</li>
+<li><b>The third galaxy.</b> Its speed past them is the difference, \(20{,}310 - 6770 = 13{,}540\) km/s.</li>
+<li><b>Their law.</b> The third is 200 Mpc from them, and \(13{,}540/200 = 67.7\) km/s per Mpc. It is the same law with the same constant.</li>
+</ol>
+</div>
+<div class="box why"><span class="tag">Derivation · Any galaxy finds the same law</span>
+<p>Call the positions seen from home \(\vec r_1\) and \(\vec r_2\). Hubble's law says \(\vec v_1 = H_0\vec r_1\) and \(\vec v_2 = H_0\vec r_2\). Someone in galaxy 1 sees galaxy 2 move at</p>
+\[
+\vec v_2 - \vec v_1 = H_0(\vec r_2 - \vec r_1).
+\]
+<p>The bracket is the distance between them. No galaxy is special in that line. A law of any other shape, such as \(v\propto d^2\), would fail this test, so only a straight line lets everyone agree.</p>
+</div>
+<p>Think of raisin bread as it rises. Each raisin sees every other move off, and the far ones go fastest because there is more dough between. The bread is a fair picture with two flaws: the loaf has an edge and a middle, and the universe, as far as anyone can tell, has neither.</p>
+<h3>Running the film back</h3>
+<p>If the gaps are opening now, they were smaller before. Two galaxies \(d\) apart separate at \(H_0 d\). At that speed the gap took \(d/(H_0 d) = 1/H_0\) to open. The distance cancels, so <b>every</b> pair gives the same time.</p>
+<div class="box key"><span class="tag">Key idea · The Hubble time</span>
+\[
+t_H = \frac{1}{H_0} = \frac{978}{H_0}\ \text{billion years}
+\]
+<p>with \(H_0\) in km/s per Mpc. It would be the age if nothing had sped up or slowed down.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · An age from the faster rate</span>
+<p>Teams that measure with stars and supernovae find about \(H_0 = 73.5\). What Hubble time is that?</p>
+<ol>
+<li><b>Turn Mpc into km.</b> 1 Mpc is \(3.086\times10^{19}\) km.</li>
+<li><b>Divide.</b> \(3.086\times10^{19}/73.5 = 4.20\times10^{17}\) s.</li>
+<li><b>In years.</b> \(4.20\times10^{17}/3.156\times10^{7} = 13.3\) billion years.</li>
+</ol>
+<p>With 67.7 it is 14.4 billion. The full answer is 13.8, and that it lies close to both is partly luck. Unit 3 shows why.</p>
+</div>
+<p>The oldest stars that have been dated are about 12 to 13 billion years old. They fit inside the age, as they must.</p>
+<div class="box mistake"><span class="tag">Common mistake · The galaxies are not flying through space from an explosion</span>
+<p>An explosion happens somewhere, and things fly out into room that was empty. Here there is no outside and no middle. The space between galaxies grows, everywhere at once. Things held together by stronger forces, such as you, the Earth and the galaxy itself, do not grow.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Why the night is dark</h2>
+<p class="lead-in">You stand in a wide forest. Whichever way you look, your eye meets a trunk. Why is the night sky not like that, with a star at the end of every line?</p>
+<p>Suppose the universe were endless, filled evenly with stars, and always there. Then every line of sight would hit a star at last. The whole sky would be as bright as the Sun's face. It is not. Kepler worried about this in 1610, and it is now called <b>Olbers' paradox</b>.</p>
+<div class="box why"><span class="tag">Derivation · How much of the view is blocked</span>
+<p>Work in the flat forest. There are \(n\) trees on each square metre, each of width \(w\). Let \(s\) be the share of your view still open at distance \(r\). The next ring, \(dr\) thick, blocks a share \(n w\,dr\) of it, whatever \(r\) is: far trees look thin, but the ring holds more of them.</p>
+\[
+\frac{ds}{dr} = -n w\, s \quad\Rightarrow\quad s = e^{-nwR}
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · The typical distance to a tree</span>
+\[
+\text{blocked} = 1-e^{-R/\ell}, \qquad \ell = \frac{1}{nw}
+\]
+<p>In space, trees become stars and the width becomes the star's disc, \(\pi R_\star^2\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The small wood</span>
+<p>There are 2 trees in each 100 m², with trunks 0.5 m wide, and the wood ends 30 m from you. How much of the view is trunk?</p>
+<ol>
+<li><b>Typical distance.</b> \(\ell = 1/(0.02\times0.5) = 100\) m.</li>
+<li><b>Blocked.</b> \(1 - e^{-30/100} = 0.26\).</li>
+</ol>
+<p>Three quarters of the view is open field behind the trees.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The deep forest</span>
+<p>Now 3 trees in each 100 m², 0.6 m wide, and you can see 180 m.</p>
+<ol>
+<li><b>Typical distance.</b> \(\ell = 1/(0.03\times0.6) = 55.6\) m.</li>
+<li><b>Blocked.</b> \(1 - e^{-180/55.6} = 0.961\). Only one direction in 26 is open.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The real sky</span>
+<p>Stars hold about half a percent of the critical density, or \(4\times10^{-29}\) kg in each cubic metre on average. Treat them all as Suns. How far is a typical star along a line of sight?</p>
+<ol>
+<li><b>Stars in each cubic metre.</b> \(4.3\times10^{-29}/2.0\times10^{30} = 2.2\times10^{-59}\).</li>
+<li><b>A star's disc.</b> \(\pi(6.96\times10^{8})^2 = 1.5\times10^{18}\) m².</li>
+<li><b>Typical distance.</b> \(\ell = 1/(2.2\times10^{-59}\times1.5\times10^{18}) = 3.0\times10^{40}\) m, which is \(3.2\times10^{24}\) light-years.</li>
+<li><b>Compare.</b> Light has had 13.8 billion years. That covers \(1.38\times10^{10}/(3.2\times10^{24}) = 4\times10^{-15}\) of the sky.</li>
+</ol>
+<p>We see a few trees at the edge of a forest. The light from the rest has not had time to arrive, and the stars have not been lit for long enough to fill the gaps.</p>
+</div>
+<p>The expansion helps a little more: it stretches and weakens far light. In fact one glow does reach us from every direction. It left when the whole universe was as hot as a star's surface, and it has been stretched a thousandfold, to microwaves. Your eye sees dark. Unit 5 is about what a radio dish sees.</p>
+<div class="box mistake"><span class="tag">Common mistake · Dust does not save the endless universe</span>
+<p>You might say that clouds of dust hide the far stars. But in an endless time the dust would soak up starlight until it glowed as brightly as the stars.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>Private motions.</b> The lab's galaxies follow the law exactly. Real ones scatter around the line by hundreds of km/s.</li>
+<li><b>Large redshifts.</b> \(v = cz\) and \(v = H_0 d\) with one constant hold for small \(z\), below about 0.1. Beyond that you must say when, and Unit 2 begins with that.</li>
+<li><b>A changing rate.</b> The Hubble "constant" is the same everywhere but not at all times. The lab's button holds it still.</li>
+<li><b>A made-up field.</b> The galaxies in the lab are placed by hand, and so are the trees.</li>
+</ul>
+<p>Next is Unit 2: what it means for space to grow, and for it to be curved.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/26-5-the-expanding-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 26.5</a>: Slipher, Hubble, Humason and the law.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.1</a>: the Hubble time and the ages of old stars.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-5-what-is-the-universe-really-made-of" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.5</a>: how little of the universe is stars.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hubble%27s_law" target="_blank" rel="noopener">Wikipedia, Hubble's law</a>: Lemaître's part, and the measured values of the constant.</li>
+<li><a href="https://en.wikipedia.org/wiki/Olbers%27s_paradox" target="_blank" rel="noopener">Wikipedia, Olbers's paradox</a>: its history.</li>
+<li><a href="https://en.wikipedia.org/wiki/3C_273" target="_blank" rel="noopener">Wikipedia, 3C 273</a>: its redshift and discovery.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hercules_Cluster" target="_blank" rel="noopener">Wikipedia, Hercules Cluster</a>: its redshift.</li>
+<li><a href="https://en.wikipedia.org/wiki/Andromeda_Galaxy" target="_blank" rel="noopener">Wikipedia, Andromeda Galaxy</a>: its blueshift and distance.</li>
+<li><a href="https://en.wikipedia.org/wiki/Peculiar_velocity" target="_blank" rel="noopener">Wikipedia, Peculiar velocity</a>: the size of private motions.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

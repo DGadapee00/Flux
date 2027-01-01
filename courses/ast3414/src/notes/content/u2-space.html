@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Growing and curved space</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 2</div>
+  <h1>Growing and curved space</h1>
+  <p class="lede">Unit 1 spoke of galaxies that move away. This unit says it better: the galaxies stay where they are, and the space between them grows. That one change explains the redshift, makes "how far?" a harder question than it sounds, and lets us ask what shape space has.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>One number for the size of everything</a>
+    <a href="#s2"><span>2</span>How far is it, really?</a>
+    <a href="#s3"><span>3</span>What curved space means</a>
+    <a href="#s4"><span>4</span>One rule for every distance</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>One number for the size of everything</h2>
+<p class="lead-in">Draw a town on a sheet of rubber and stretch the sheet evenly. Every distance in the town changes. What has not changed?</p>
+<p>The map has not. The church is still three squares east of the school. Only the length of a square is different. Cosmologists describe the universe the same way. Each galaxy has a fixed place on a grid. One number, the same everywhere at a given time, says how long a grid square is.</p>
+<div class="box key"><span class="tag">Key idea · The scale factor</span>
+\[
+d(t) = a(t)\,\chi
+\]
+<p>\(a(t)\) is the <b>scale factor</b>. We set \(a = 1\) today. \(\chi\) (chi) is the <b>comoving distance</b>, the distance on the grid, and it does not change. It equals the distance today.</p>
+</div>
+<p>When \(a\) was \(0.5\), every pair of far galaxies was half as far apart as now.</p>
+<div class="box why"><span class="tag">Derivation · Hubble's law comes free</span>
+<p>Take the rate of change of \(d = a\chi\). The grid distance is fixed, so only \(a\) changes:</p>
+\[
+v = \dot a\,\chi = \frac{\dot a}{a}\,(a\chi) = \frac{\dot a}{a}\,d .
+\]
+<p>That is Hubble's law, with</p>
+\[
+H(t) = \frac{\dot a}{a}.
+\]
+<p>The Hubble constant is the value today. At other times the rate was different, so \(H\) is a better name for a quantity that changes.</p>
+</div>
+<h3>Redshift, seen properly</h3>
+<p>Follow two crests of a wave, one behind the other. Both cross the same grid squares, one right after the other. So on the grid they stay the same distance apart. In real length that distance grows with \(a\):</p>
+<div class="box key"><span class="tag">Key idea · The stretch of light</span>
+\[
+1+z = \frac{\lambda_{\text{seen}}}{\lambda_{\text{sent}}} = \frac{1}{a_{\text{sent}}}
+\]
+<p>A redshift tells you directly how small the universe was when the light set out.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Light from 3C 273</span>
+<p>The quasar of Unit 1 has \(z = 0.158\). How much smaller was the universe when that light left?</p>
+<ol>
+<li><b>Scale factor.</b> \(a = 1/1.158 = 0.864\). All far distances were 86% of today's.</li>
+<li><b>A wave.</b> Green light sent at 500 nm arrives at \(500\times1.158 = 579\) nm, which looks yellow.</li>
+<li><b>When?</b> The equations of Unit 3 turn \(a\) into time. The light left 2.04 billion years ago.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The galaxy record</span>
+<p>The galaxy MoM-z14 has \(z = 14.44\). It was the farthest galaxy with a sure redshift when this was written. Hydrogen's strongest line was sent in the ultraviolet, at 121.6 nm.</p>
+<ol>
+<li><b>Scale factor.</b> \(a = 1/15.44 = 0.0648\).</li>
+<li><b>The line arrives at</b> \(121.6\times15.44 = 1878\) nm, in the infrared. No eye can see it, and the air blocks much of it. That is one reason the Webb telescope works in the infrared, and in space.</li>
+<li><b>When?</b> The universe was only 0.28 billion years old, 2% of its present age.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · z is not the stretch</span>
+<p>The stretch is \(1+z\). Light from \(z=1\) is stretched 2 times, and light from \(z=3\) is stretched 4 times, not 3. Nearly every slip with redshift is a lost 1.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>How far is it, really?</h2>
+<p class="lead-in">The light from a galaxy has flown for 7.9 billion years to reach you. So the galaxy is 7.9 billion light-years away. Is it?</p>
+<p>Not quite, and "is" is the trouble. While the light flew, the road got longer. There are three honest answers.</p>
+<ul>
+<li><b>Distance then:</b> how far away the galaxy was when the light left.</li>
+<li><b>Distance now:</b> how far it is today. This is the comoving distance.</li>
+<li><b>Flight distance:</b> the time of flight times \(c\). News reports often give this one. Its usual name is light-travel distance. It lies between the other two.</li>
+</ul>
+<div class="box key"><span class="tag">Key idea · Then and now</span>
+\[
+d_{\text{then}} = a_{\text{sent}}\,d_{\text{now}} = \frac{d_{\text{now}}}{1+z}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · How far light gets</span>
+<p>In a short time \(dt\) light covers \(c\,dt\). At a moment when the scale factor is \(a\), that is \(c\,dt/a\) on the grid. Add the steps:</p>
+\[
+\chi = \int_{t_{\text{sent}}}^{t_{\text{now}}} \frac{c\,dt}{a(t)} .
+\]
+<p>The early steps count for more grid squares, because squares were small then. To do the sum you need \(a(t)\). That is the business of Unit 3. The lab uses the answer.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three distances at z = 1</span>
+<p>In the standard model light from \(z=1\) took 7.94 billion years. The sum above gives 11.1 billion light-years for the distance now.</p>
+<ol>
+<li><b>Now.</b> 11.1 billion light-years.</li>
+<li><b>Then.</b> \(11.1/(1+1) = 5.54\) billion light-years.</li>
+<li><b>Flight.</b> 7.94 billion light-years, between the two.</li>
+</ol>
+<p>Ask the lab for \(z=14.44\) and the numbers are 33.9, 2.19 and 13.5.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Faster than light?</span>
+<p>The record galaxy is 33.9 billion light-years away now. How fast does that distance grow?</p>
+<ol>
+<li><b>The Hubble distance.</b> At \(c/H_0 = 14.4\) billion light-years Hubble's law gives the speed of light.</li>
+<li><b>This galaxy.</b> \(33.9/14.4 = 2.35\) times the speed of light.</li>
+<li><b>Is that allowed?</b> Yes. Nothing races past anything. Light in that galaxy still beats everything near it. The rule is that nothing overtakes light <b>where it is</b>. It says nothing about how fast the gap between two far places may grow.</li>
+</ol>
+<p>We still see the galaxy, because its light set out when it was 2.19 billion light-years away, and has crossed the growing space since.</p>
+</div>
+<p>In the lab the path of that light bulges away from us before it turns. For the first four billion years space grew faster than the light could cross it.</p>
+<h3>The edge of what we can see</h3>
+<p>No light can have come from farther than the sum taken from the beginning of time. In the standard model it gives about 46 billion light-years. That is the <b>particle horizon</b>, the edge of the observable universe. It is not an edge of the universe. Someone living there sees a horizon of their own, with us at the edge.</p>
+<div class="box mistake"><span class="tag">Common mistake · "13.8 billion years, so 13.8 billion light-years"</span>
+<p>That would be right if space stood still. The farthest things whose light reaches us are now about 46 billion light-years away.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>What curved space means</h2>
+<p class="lead-in">You are an ant on a huge ball and have never heard of balls. Could you find out, without leaving the surface?</p>
+<p>Yes, with a large triangle. Walk straight ahead from the north pole down to the equator. Turn left by a right angle, walk a quarter of the way round, turn left again and walk straight home. Your triangle has three right angles. On a flat sheet that cannot be done.</p>
+<div class="box key"><span class="tag">Key idea · Angles measure curvature</span>
+\[
+\alpha+\beta+\gamma = \pi + K\,A
+\]
+<p>\(A\) is the area of the triangle and \(K\) the <b>curvature</b>. For a ball of radius \(R\), \(K = 1/R^2\). Angles are in radians.</p>
+</div>
+<p>There are three cases. With \(K &gt; 0\) space is like a ball, and the sum is more than 180°. With \(K = 0\) it is <b>flat</b>. With \(K &lt; 0\) it is like a saddle, and the sum is less.</p>
+<figure class="fig"><svg viewBox="0 0 360 140" role="img" aria-label="Three triangles: a fat one on a ball, a plain one on a flat sheet, a thin one on a saddle surface"><g fill="none" stroke="var(--text-muted)" stroke-width="1.2"><circle cx="62" cy="58" r="48"/><path d="M140 100L160 20L240 20L220 100Z"/><path d="M260 100Q301 80 342 100M260 100Q274 54 266 18M342 100Q328 54 336 18M266 18Q301 42 336 18"/></g><g fill="var(--field-soft)" stroke="var(--field)" stroke-width="2.2"><path d="M62 20Q98 46 92 82Q62 98 32 82Q26 46 62 20Z"/><path d="M190 32L220 84L160 84Z"/><path d="M301 36Q304 64 322 80Q301 70 280 80Q298 64 301 36Z"/></g><g fill="var(--text)" text-anchor="middle"><text x="62" y="130">more than 180°</text><text x="190" y="130">180°</text><text x="302" y="130">less than 180°</text></g></svg><figcaption>You can tell which surface you live on from inside it.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · An eighth of a ball</span>
+<p>Check the ant's walk with the formula. Take a ball of radius 1.</p>
+<ol>
+<li><b>Area.</b> The triangle is one eighth of the surface: \(4\pi/8 = 1.571\).</li>
+<li><b>Sum.</b> \(\pi + 1\times1.571 = 4.712\) rad.</li>
+<li><b>In degrees.</b> 270°, three right angles.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three cities</span>
+<p>Three cities lie 1274 km from each other. The Earth's radius is 6371 km. How far from 180° is the sum?</p>
+<ol>
+<li><b>Area.</b> So small a triangle is almost flat: \(\frac{\sqrt3}{4}\times1274^2 = 7.03\times10^{5}\) km².</li>
+<li><b>Curvature times area.</b> \(7.03\times10^{5}/6371^2 = 0.0173\) rad.</li>
+<li><b>In degrees.</b> 0.99°. A good surveyor sees it. Someone with a ruler in a garden does not.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A thin triangle</span>
+<p>On a saddle surface with \(K=-1\) each side of a triangle is 1.5. Its area is 0.763. What are its angles?</p>
+<ol>
+<li><b>Sum.</b> \(\pi - 0.763 = 2.379\) rad, which is 136°.</li>
+<li><b>Each.</b> 45.4° instead of 60°.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Curved space does not need to curve into something</span>
+<p>The ball in the picture sits in ordinary space because that is how we draw it. The ant needs none of that, and neither do we. Curvature is about angles and distances <b>inside</b> the space.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>One rule for every distance</h2>
+<p class="lead-in">A street map and a globe both tell you how far apart two places are. What would a map of the whole universe have to say?</p>
+<p>It must be a rule that turns positions on the grid into distances. Such a rule is called a <b>metric</b>. Two facts make it short. On large scales the universe looks the same in every direction, and as far as we can tell it is the same in every place. Together these are the <b>cosmological principle</b>. They leave room for only one growing number, \(a(t)\), and one curvature.</p>
+<div class="box key"><span class="tag">Key idea · The rule in words</span>
+<p>Two near points differ by \(d\chi\) in comoving distance from us and by an angle \(d\theta\) on the sky. The distance between them at time \(t\) is</p>
+\[
+d\ell^2 = a(t)^2\left[\,d\chi^2 + S(\chi)^2\,d\theta^2\,\right].
+\]
+<p>It is Pythagoras: one side toward us, one side across. Everything scales with \(a\).</p>
+</div>
+<p>The function \(S(\chi)\) holds the shape. It answers: how long is an arc of angle \(d\theta\) at distance \(\chi\)?</p>
+<table><tr><th>Space</th><th>\(S(\chi)\)</th><th>A circle's way round</th></tr><tr><td>Like a ball</td><td>\(R\sin(\chi/R)\)</td><td>less than \(2\pi\chi\)</td></tr><tr><td>Flat</td><td>\(\chi\)</td><td>\(2\pi\chi\)</td></tr><tr><td>Like a saddle</td><td>\(R\sinh(\chi/R)\)</td><td>more than \(2\pi\chi\)</td></tr></table>
+<div class="box ex"><span class="tag">Worked example · Once round a circle</span>
+<p>Draw a circle of radius 1 in each kind of space, with \(R = 1\). How long is the way round?</p>
+<ol>
+<li><b>Flat.</b> \(2\pi\times1 = 6.28\).</li>
+<li><b>Like a ball.</b> \(2\pi\sin 1 = 5.29\).</li>
+<li><b>Like a saddle.</b> \(2\pi\sinh 1 = 7.38\).</li>
+</ol>
+<p>So far things look larger than you expect in ball-like space and smaller in saddle space. Unit 5 uses this to measure our own.</p>
+</div>
+<h3>What has been measured</h3>
+<p>The triangle used has a spot on the microwave sky for its short side and 45 billion light-years for its long ones. To within about 0.4% space comes out flat.</p>
+<div class="box ex"><span class="tag">Worked example · How big would the ball be?</span>
+<p>Curvature is often given as a share of the energy budget, \(\Omega_k\). The radius is \(R = (c/H_0)/\sqrt{|\Omega_k|}\). If \(|\Omega_k|\) is at most 0.004, how large is \(R\) at least?</p>
+<ol>
+<li><b>The Hubble distance.</b> 14.4 billion light-years.</li>
+<li><b>Divide.</b> \(14.4/\sqrt{0.004} = 14.4/0.0632 = 228\) billion light-years.</li>
+</ol>
+<p>Space may be exactly flat, or curved so gently that our patch is like a garden on the Earth. Nobody knows which.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Flat does not mean thin, and it does not mean endless</span>
+<p>Flat space has all three directions. It means that the school rules for triangles hold. Whether it goes on for ever is a separate question, and we have no measurement that settles it.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>Lumps.</b> The rule is for a smooth universe. Near a galaxy space is bent more, and light is turned aside. Unit 7 uses that.</li>
+<li><b>Bound things.</b> Atoms, people, planets and galaxies do not stretch. The forces that hold them are far stronger than the effect of expansion.</li>
+<li><b>Overall shape.</b> Curvature is a local matter. A flat space could still close on itself, like the screen of an old video game. People have looked for repeated patterns in the sky and found none.</li>
+<li><b>The history of \(a\).</b> The lab takes \(a(t)\) from the standard model. Where that comes from is the next unit.</li>
+</ul>
+<p>Next is Unit 3: what decides how \(a\) changes.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-2-a-model-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.2</a>: space that stretches, and redshift as a measure of it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Scale_factor_(cosmology)" target="_blank" rel="noopener">Wikipedia, Scale factor</a>: the definition, and its link with redshift.</li>
+<li><a href="https://en.wikipedia.org/wiki/Comoving_and_proper_distances" target="_blank" rel="noopener">Wikipedia, Comoving and proper distances</a>: the two kinds of distance and the integral for light.</li>
+<li><a href="https://en.wikipedia.org/wiki/Shape_of_the_universe" target="_blank" rel="noopener">Wikipedia, Shape of the universe</a>: the 0.4% limit, and local against overall shape.</li>
+<li><a href="https://en.wikipedia.org/wiki/Friedmann%E2%80%93Lema%C3%AEtre%E2%80%93Robertson%E2%80%93Walker_metric" target="_blank" rel="noopener">Wikipedia, the metric of an expanding universe</a>: the three cases of S.</li>
+<li><a href="https://en.wikipedia.org/wiki/Redshift" target="_blank" rel="noopener">Wikipedia, Redshift</a>: the record galaxies.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
