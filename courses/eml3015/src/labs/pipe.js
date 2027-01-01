@@ -1,8 +1,8 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, arrow, axes, begin, dot, label, line, plotIn, poly, sceneIn } from './diagram.js';
-import { defineLab } from './legacy-define.js';
-import { bindSlider, slider } from './legacy-widgets.js';
+import { defineLab } from './define2d.js';
+import { bindSlider, slider } from './widgets.js';
 import { FLUIDS } from '@flux/subjects/mechanics/couette.js';
 import { poiseuille, poiseuilleNumeric, reynolds } from '@flux/subjects/mechanics/poiseuille.js';
 

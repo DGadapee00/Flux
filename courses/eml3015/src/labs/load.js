@@ -4,9 +4,6 @@ import { PREDICTIONS } from './predictions.js';
 /** One entry per lab. Add each new lab here and in src/data/catalog.js (LAB_META). */
 const loaders = {
   viscosity: () => import('./viscosity.js'),
-  viscometer: () => import('./viscometer.js'),
-  manometer: () => import('./manometer.js'),
-  'round-wall': () => import('./round-wall.js'),
   gate: () => import('./gate.js'),
   'rigid-tank': () => import('./rigid-tank.js'),
   nozzle: () => import('./nozzle.js'),

@@ -23,17 +23,6 @@ export const SETUPS = {
     s3: [{ tag: 'A neutron star', lab: 'squeeze', scenario: 'neutron', read: (c) => ({ rs: [c.rs, 4.43], v: [c.v, 0.666] }) }],
     s4: [{ tag: 'The dark mass in Cygnus X-1', lab: 'squeeze', scenario: 'hole', read: (c) => ({ rs: [c.rs, 57.6] }) }],
   },
-  u5: {
-    s1: [
-      { tag: 'The Sun’s visible surface', lab: 'fog', scenario: 'sun', read: (c) => ({ l: [c.free, 1.667e5], t: [c.tau, 1.8], left: [c.left, 0.165] }) },
-      { tag: 'Fog on a road', lab: 'fog', scenario: 'road', read: (c) => ({ l: [c.free, 66.7], t: [c.tau, 3], left: [c.left, 0.0498] }) },
-    ],
-    s2: [{ tag: 'Hotter and clearer', lab: 'fog', scenario: 'deep', setup(s) { s.logK = -1.0537; }, read: (c) => ({ k: [c.kappa / 0.07, 0.0884], l: [c.free, 0.1146] }) }],
-    s3: [{ tag: 'Ten steps to the edge', lab: 'walk', scenario: 'ten', setup(s) { s.t = Infinity; }, read: (c) => ({ rule: [c.rule, 100], mean: [c.mean, 103], one: [c.took, 73] }) }],
-    s4: [
-      { tag: 'A weak line with a little more iron', lab: 'growth', scenario: 'weak', setup(s) { s.logTau = -1; }, read: (c) => ({ W: [c.W, 0.171] }) },
-      { tag: 'A very strong line', lab: 'growth', scenario: 'spread', setup(s) { s.logTau = Math.log10(20000); }, read: (c) => ({ W: [c.W, 37.8] }) }],
-  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
@@ -61,7 +50,6 @@ export function applyExample(lab, slice, ex) {
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   const id = ex.scenario ?? list[0]?.id;
   if (id != null && lab.applyScenario) lab.applyScenario(id, slice);
-  if (slice.anim) slice.anim = false;
   ex.setup?.(slice);
   slice.dirty = true;
 }

@@ -1,8 +1,8 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, plotIn, poly, sceneIn, seg, split } from './diagram.js';
-import { defineLab } from './legacy-define.js';
-import { bindSlider, slider } from './legacy-widgets.js';
+import { defineLab } from './define2d.js';
+import { bindSlider, slider } from './widgets.js';
 import { FLUIDS } from '@flux/subjects/mechanics/couette.js';
 import { modelTest } from '@flux/subjects/mechanics/similitude.js';
 

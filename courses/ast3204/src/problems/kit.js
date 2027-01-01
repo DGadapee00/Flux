@@ -65,16 +65,3 @@ export function problem(spec) {
 }
 
 export const kase = (src, v, want, o = {}) => ({ src, v, want, note: o.note ?? null });
-
-/** A numeric part. `traps` are [wrong answer, what went wrong]. */
-export const ask = (id, label, unit, get, traps = [], tol = 0.03) => num(id, get, unit, { label, tol, traps });
-/** A quantity in metres, or any number, as people write it in a sentence: 1.2 million, 0.05, 3 × 10⁸. */
-const UP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-export const say = (x, n = 3) => {
-  const a = Math.abs(x);
-  if (a >= 1e15 || (a < 1e-3 && a > 0)) { const e = Math.floor(Math.log10(a) + 1e-9); return `${Number((x / 10 ** e).toPrecision(n))} × 10${e < 0 ? '⁻' : ''}${[...String(Math.abs(e))].map((d) => UP[d]).join('')}`; }
-  if (a >= 1e12) return `${Number((x / 1e12).toPrecision(n))} trillion`;
-  if (a >= 1e9) return `${Number((x / 1e9).toPrecision(n))} billion`;
-  if (a >= 1e6) return `${Number((x / 1e6).toPrecision(n))} million`;
-  return Number(x.toPrecision(n)).toLocaleString('en-US');
-};

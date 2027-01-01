@@ -37,7 +37,6 @@ export function createPractice(api) {
     examById,
     LAB_META,
     homeId,
-    practiceLabel: (exam) => `Unit ${exam.n}`,
     PRINCIPLES,
     fading: true,
     sectionForProblem,

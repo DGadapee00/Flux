@@ -1,8 +1,13 @@
 /* The 2D labs have no camera, so the 3D buttons and hints step aside. */
+body.plot-lab #btn-work-first,
 body.plot-lab #btn-reset-cam,
 body.plot-lab #hint-orbit,
 body.plot-lab #hint-plane {
   display: none !important;
+}
+
+body.plot-lab #toggles:not(:has(#toggle-host :is(button, label))) {
+  display: none;
 }
 
 /* Unit references use the course palette and remain readable in the narrow notes panel. */
@@ -26,7 +31,7 @@ body.plot-lab #hint-plane {
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .nt-doc th {
   font-family: var(--font);
@@ -34,38 +39,3 @@ body.plot-lab #hint-plane {
   font-size: .85em;
 }
 .nt-doc td:first-child { width: 30%; }
-
-/* On a phone the course picker gives its row to the picture. The hub lists every course. */
-@media (max-width: 720px) {
-  #track-row {
-    display: none;
-  }
-}
-#lab-controls .slider-num {
-  flex: 0 0 84px;
-  width: 84px;
-}
-.nuc-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
-}
-.nt-doc .fig {
-  margin: 18px 0;
-  text-align: center;
-}
-.nt-doc .fig svg {
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  margin: 0 auto;
-  font-family: var(--font);
-}
-.nt-doc .fig figcaption {
-  margin-top: 6px;
-  color: var(--text-muted);
-  font-family: var(--font);
-  font-size: 13px;
-}

@@ -1,21 +1,5 @@
-import { CHAPTER_TITLES, EXAMS } from '../data/catalog.js';
-
-/** Each unit's file, and the lab each of its sections opens. There is one section for a chapter, then the limits. */
-const FILES = {
-  u1: { file: 'u1-nucleus.html', load: () => import('./content/u1-nucleus.html?raw'), labs: ['probe', null, 'binding', 'pull'] },
-};
-const first = (labs, i) => labs[i] && labs.indexOf(labs[i]) === i;
-
-export const NOTES = Object.fromEntries(EXAMS.filter((e) => FILES[e.id]).map((e) => {
-  const { file, load, labs } = FILES[e.id];
-  const chapters = Object.keys(CHAPTER_TITLES).filter((c) => c.startsWith(`${e.n}.`));
-  const sections = chapters.map((ch, i) => ({ id: `s${i + 1}`, n: i + 1, title: CHAPTER_TITLES[ch], lab: labs[i], ch: [ch], topics: [], ...(first(labs, i) ? { home: true } : {}) }));
-  sections.push({ id: `s${chapters.length + 1}`, n: chapters.length + 1, title: 'What the model leaves out', lab: null, ch: [] });
-  return [e.id, { exam: e.id, title: e.title, chapters: e.chapters, file, load: () => load().then((m) => m.default), sections }];
-}));
-export const notesForExam = (id) => NOTES[id] || null;
-export const allNotes = () => Object.values(NOTES);
-export function sectionForProblem(tpl) {
-  const set = NOTES[tpl.exam];
-  return set ? { set, section: set.sections.find((s) => s.ch.includes(tpl.ch)) } : null;
-}
+import u1 from './units/u1.js';
+import u2 from './units/u2.js';
+import u3 from './units/u3.js';
+import u4 from './units/u4.js';
+export const NOTES={u1,u2,u3,u4};export const notesForExam=id=>NOTES[id]||null;export const allNotes=()=>Object.values(NOTES);export function sectionForProblem(tpl){const set=NOTES[tpl.exam];return set?{set,section:set.sections.find(s=>s.id==='s1')}:null;}

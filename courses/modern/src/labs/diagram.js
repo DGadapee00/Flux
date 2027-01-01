@@ -249,7 +249,7 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
   const { ctx, box, X, Y } = P;
   ctx.font = FONT;
   ctx.lineWidth = 1;
-  for (const v of tickValues(Y, Math.max(2, Math.min(5, Math.floor((box.y1 - box.y0) / 26))))) {
+  for (const v of tickValues(Y, 5)) {
     const py = Y(v);
     ctx.strokeStyle = C.grid;
     ctx.beginPath();

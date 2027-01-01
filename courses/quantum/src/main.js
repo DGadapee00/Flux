@@ -10,7 +10,7 @@ import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import * as THREE from 'three';
 import { examById, examForLab } from './data/catalog.js';
 import { sceneScale, setFrame, workPlane } from './engine/frame.js';
-import { createPlotPointer } from './engine/pointer.js';
+import { createChargePointer } from './engine/pointer.js';
 import { neighborExam, parseHash, problemQuery, writeHash } from './engine/router.js';
 import { createViewPool } from './engine/views.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
@@ -137,7 +137,6 @@ function applyBlind() {
   if (practiceBlind || workFirst) camera.layers.disable(ANSWER_LAYER);
   else camera.layers.enable(ANSWER_LAYER);
   document.body.classList.toggle('work-first', workFirst);
-  app.dirty = true;
   const b = document.getElementById('btn-work-first');
   if (b) {
     b.setAttribute('aria-pressed', String(workFirst));
@@ -327,12 +326,18 @@ const hud = createHUD({
   },
 });
 
-const pointer = createPlotPointer({
-  plot: stage.plot,
+const pointer = createChargePointer({
+  camera,
+  controls,
+  canvas,
+  getState: publicState,
+  getPool: () => pool,
+  getHandle: () => app.handles[app.labId],
   getLab: () => app.lab,
-  slice,
-  blind: () => practiceBlind || workFirst,
-  bump,
+  bump: () => {
+    app.dirty = true;
+    practice?.noteEdit();
+  },
 });
 
 practice = createPractice({
@@ -442,7 +447,7 @@ function drawStage(changed) {
   }
   const relayout = layoutChanged(performance.now());
   if (changed || relayout || stageKind !== lab.id) {
-    stage.show(lab, slice(), undefined, { blind: practiceBlind || workFirst });
+    stage.show(lab, slice());
     stageKind = lab.id;
   }
 }
@@ -455,7 +460,7 @@ function frame() {
 
   const lab = app.lab;
   const s = slice();
-  if (lab?.tick && s.anim && !practiceBlind && !workFirst) {
+  if (lab?.tick && s.anim) {
     if (lab.tick(dt, s, computed, ctx)) app.dirty = true;
   }
 

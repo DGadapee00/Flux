@@ -45,24 +45,3 @@ body.plot-lab #hint-plane {
   flex: 0 0 84px;
   width: 84px;
 }
-
-/* A drawing in the notes, never wider than the text. */
-.nt-doc .fig {
-  margin: 18px 0;
-}
-.nt-doc .fig svg {
-  display: block;
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-  font-family: var(--font);
-}
-.nt-doc .fig figcaption {
-  max-width: 520px;
-  margin: 8px auto 0;
-  font-size: var(--fs-ui);
-  color: var(--text-muted);
-}
-.nt-doc :is(p, li) a {
-  color: var(--teal);
-}

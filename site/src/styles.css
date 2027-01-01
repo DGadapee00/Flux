@@ -371,6 +371,22 @@ h1 {
   }
 }
 
+/* A short laptop window still shows every course at once. */
+@media (min-width: 861px) and (max-height: 860px) {
+  #tracks {
+    padding-top: 12px;
+  }
+
+  .subject {
+    padding-bottom: 13px;
+  }
+
+  .course-link,
+  .unbuilt {
+    min-height: 29px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

@@ -13,8 +13,4 @@ export const PRINCIPLES = {
   degenerate: { name: 'Packed electrons hold a star up', statement: 'More mass means a smaller star, up to 1.4 Suns.', cue: 'A white dwarf.', family: 'Endings' },
   spin: { name: 'Spin is kept', statement: 'When a body shrinks, its period goes as the radius squared.', cue: 'A core that collapses, or a pulsar.', family: 'Endings' },
   escape: { name: 'Escape speed', statement: 'v = √(2GM/R). At R = 2GM/c² it is the speed of light.', cue: 'A mass inside a small radius.', family: 'Endings' },
-  depth: { name: 'Count mean free paths', statement: 'Light fades as e to the minus τ, and τ = κρL.', cue: 'Light going through gas, and how much is left.', family: 'Light in gas' },
-  opacity: { name: 'What blocks the light', statement: 'Opacity depends on the density and the heat of the gas. Free electrons set a floor of 0.02(1 + X) m²/kg.', cue: 'A hotter or thicker gas, or light that pushes.', family: 'Light in gas' },
-  walk: { name: 'The random walk', statement: 'N steps of length ℓ get you √N ℓ away.', cue: 'A photon that is absorbed and sent off again, many times.', family: 'Light in gas' },
-  growth: { name: 'The curve of growth', statement: 'A weak line grows as the number of atoms. A very strong one grows as its square root.', cue: 'The width of a line, and how many atoms made it.', family: 'Light in gas' },
 };

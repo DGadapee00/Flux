@@ -7,19 +7,6 @@ import { C, alpha, setup } from '@flux/core/plot2d/plot.js';
 
 export { C, alpha };
 
-/** Every label drawn since the picture was last cleared, as boxes. The layout check reads them. */
-export const TEXTS = [];
-/** Draws text, kept inside the canvas from side to side, and records where it went. */
-export function say(ctx, text, x, y) {
-  const m = ctx.measureText(text);
-  const at = ctx.textAlign === 'right' || ctx.textAlign === 'end' ? 1 : ctx.textAlign === 'center' ? 0.5 : 0;
-  const wide = ctx.canvas.clientWidth || 360;
-  const left = Math.min(Math.max(x - at * m.width, 3), Math.max(3, wide - m.width - 3));
-  ctx.fillText(text, left + at * m.width, y);
-  const top = ctx.textBaseline === 'top' ? y : ctx.textBaseline === 'middle' ? y - 5 : y - 10;
-  TEXTS.push([text, Math.round(left), Math.round(top), Math.round(left + m.width), Math.round(top + 10)]);
-}
-
 const FONT = "11px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const FONT_AXIS = "italic 12px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
@@ -94,8 +81,6 @@ function axisMap(lo, hi, p0, p1, log) {
 export function begin(canvas) {
   const { ctx, w, h } = setup(canvas);
   const free = freeRect(w, h);
-  TEXTS.length = 0;
-  if (typeof window !== 'undefined') window.__texts = TEXTS;
   ctx.save();
   ctx.fillStyle = alpha(C.bg, 0.55);
   ctx.fillRect(free.x0, free.y0, free.x1 - free.x0, free.y1 - free.y0);
@@ -221,7 +206,7 @@ export function label(P, text, at, { color = C.muted, dx = 0, dy = 0, align = 'c
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.textBaseline = base;
-  say(ctx, text, X(at[0]) + dx, Y(at[1]) + dy);
+  ctx.fillText(text, X(at[0]) + dx, Y(at[1]) + dy);
   ctx.restore();
 }
 
@@ -260,11 +245,11 @@ export function fmtTick(v) {
 }
 
 /** Grid, axes and tick labels. */
-export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTick, yTicks = true, xTicks = true } = {}) {
+export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTick } = {}) {
   const { ctx, box, X, Y } = P;
   ctx.font = FONT;
   ctx.lineWidth = 1;
-  for (const v of yTicks === false ? [] : tickValues(Y, Math.max(2, Math.min(5, Math.floor((box.y1 - box.y0) / 34))))) {
+  for (const v of tickValues(Y, 5)) {
     const py = Y(v);
     ctx.strokeStyle = C.grid;
     ctx.beginPath();
@@ -274,9 +259,9 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
     ctx.fillStyle = C.dim;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    say(ctx, yFmt(v), box.x0 - 5, py);
+    ctx.fillText(yFmt(v), box.x0 - 5, py);
   }
-  const xt = xTicks === false ? [] : tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
+  const xt = tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
   for (const v of xt) {
     const px = X(v);
     ctx.strokeStyle = C.grid;
@@ -287,7 +272,7 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
     ctx.fillStyle = C.dim;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    say(ctx, xFmt(v), px, box.y1 + 6);
+    ctx.fillText(xFmt(v), px, box.y1 + 6);
   }
   ctx.strokeStyle = C.axis;
   ctx.beginPath();
@@ -299,10 +284,10 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
   ctx.fillStyle = C.muted;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'top';
-  say(ctx, xLabel, box.x1, box.y1 + 22);
+  ctx.fillText(xLabel, box.x1, box.y1 + 22);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
-  say(ctx, yLabel, box.x0 - 40, box.y0 - 8);
+  ctx.fillText(yLabel, box.x0 - 40, box.y0 - 8);
 }
 
 /** A polyline through [x, y] points; null breaks it. Points outside the box are clipped. */
@@ -379,5 +364,5 @@ export function note(P, text, x, y, { color = C.muted, dx = 6, dy = -6, align = 
   if (align === 'left') px = Math.min(px, box.x1 - wText - 2);
   if (align === 'right') px = Math.max(px, box.x0 + wText + 2);
   const py = Math.min(Math.max(Y(y) + dy, box.y0 + 10), box.y1 - 4);
-  say(ctx, text, px, py);
+  ctx.fillText(text, px, py);
 }
