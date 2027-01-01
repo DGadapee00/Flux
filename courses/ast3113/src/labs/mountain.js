@@ -8,7 +8,7 @@ import { amount, bead, chart, clamp, halves, mix, ring, rgba, trace, words, with
 const { log10, max, exp } = Math;
 const SPANS = [12, 30, 60, 120, 300, 600];
 const TALL = [1, 250];
-const REAL = [['Everest', 9.81, 8.85], ['Olympus Mons', 3.71, 21.9], ['Io', 1.796, 17.7], ['Moon', 1.62, 5.5]];
+const REAL = [['Everest', 9.81, 8.85], ['Olympus Mons', 3.71, 21.9], ['Io', 1.796, 17.7], ['Moon', 1.62, 7]];
 
 export default flatLab({
   id: 'mountain',

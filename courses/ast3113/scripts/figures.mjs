@@ -58,6 +58,17 @@ export const FIGURES = {
     const row = (rise, color, r = 4) => [0.12, 0.4, 0.7, 1].map((u) => dot(x0 + u * w, y0 - 26 - u * rise, r, color)).join('');
     return svg(360, 186, 'Two lines on a graph of strontium against rubidium: flat when the rock is new, tilted when it is old', arrow(x0, y0, x0 + w + 30, y0, MUTED, 1.4) + arrow(x0, y0, x0, 14, MUTED, 1.4) + line([[x0, y0 - 26], [x0 + w + 12, y0 - 26]], BLUE, 1.6, '4 4') + line([[x0, y0 - 26], [x0 + w + 12, y0 - 26 - 78 * (1 + 12 / w)]], GOLD, 2) + row(0, BLUE) + row(78, GOLD) + [0.4, 0.7, 1].map((u) => arrow(x0 + u * w, y0 - 32, x0 + u * w, y0 - 26 - u * 78 + 7, PINK, 1.4)).join('') + text(x0 + w / 2, y0 + 22, 'rubidium-87 ÷ strontium-86', MUTED) + text(x0 + 96, 24, 'strontium-87 ÷ strontium-86', MUTED) + text(322, y0 - 24, 'new', BLUE) + text(322, y0 - 106, 'old', GOLD), 'Each mineral gains strontium-87 in step with its rubidium. So the flat line of the new rock tilts, and stays straight.');
   },
+  shadow() {
+    const [cx, cy, R, Rc] = [172, 118, 92, 50];
+    const at = (deg, r = R) => [cx + r * Math.sin((deg * Math.PI) / 180), cy - r * Math.cos((deg * Math.PI) / 180)];
+    const curve = (deg, dip, color, dash = '') => [1, -1].map((s) => { const [x, y] = at(s * deg); const [a, b] = at((s * deg) / 2, dip); return `<path d="M ${cx} ${cy - R} Q ${a} ${b} ${x} ${y}" fill="none" stroke="${color}" stroke-width="1.7" stroke-dasharray="${dash}"/>`; }).join('');
+    const arc2 = (a, b) => { const [x0, y0] = at(a, R + 5); const [x1, y1] = at(b, R + 5); return `<path d="M ${x0} ${y0} A ${R + 5} ${R + 5} 0 0 ${b > a ? 1 : 0} ${x1} ${y1}" fill="none" stroke="${RED}" stroke-width="5"/>`; };
+    return svg(360, 236, 'A globe with waves spreading from a quake at the top; rays that miss the core reach 104 degrees, rays through the core land beyond 140 degrees, and a shadow lies between', `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#3a332e"/><circle cx="${cx}" cy="${cy}" r="${Rc}" fill="#a8592c"/>` + curve(60, 66, BLUE) + curve(104, 36, BLUE) + [1, -1].map((s) => line([at(0), at(s * 24, Rc), at(s * 152, Rc), at(s * 168)], BLUE, 1.7)).join('') + arc2(104, 140) + arc2(-104, -140) + dot(cx, cy - R, 5, GOLD) + text(cx, 14, 'quake', GOLD) + text(cx, cy + 6, 'liquid core', T) + text(316, cy + 72, 'shadow', RED) + text(308, cy - 52, 'P waves', BLUE), 'P waves from a quake, drawn by hand. They bend at the core, so no direct ones land between 104° and 140°.');
+  },
+  lid() {
+    const ball = (x, r, hot) => dot(x, 84, r, '#5a4a44') + (hot ? dot(x, 84, hot, '#e8722f') : '');
+    return svg(360, 176, 'Three balls of the same age: a small one cold all through, a middle one with a small hot centre, and a large one hot under a thin lid', ball(40, 14, 0) + ball(128, 38, 15) + ball(270, 70, 56) + text(40, 118, 'asteroid', MUTED) + text(128, 142, 'Moon', MUTED) + text(270, 170, 'Earth', MUTED), 'All three are equally old. The lid is about as thick in each, so the small one is all lid. Not to scale.');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);

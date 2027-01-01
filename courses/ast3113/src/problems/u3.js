@@ -10,7 +10,7 @@ const text0 = (x) => x.toLocaleString('en-US');
 const PLAIN = { iris: ['a smooth lava plain', 60, 1], bay: ['a dark bay', 150, 1], patch: ['the floor of a large crater', 90, 1] };
 /** Parent, daughter, half-life in billion years. */
 const PAIR = { u238: ['uranium-238', 'lead-206', 4.47], u235: ['uranium-235', 'lead-207', 0.71], k40: ['potassium-40, counting only the share that turns to argon-40', 'argon-40', 1.25] };
-const ROCK = { lava: ['A lava from the Moon', 0.02, 0.27, 3.6], gneiss: ['A very old gneiss', 0.15, 2.4, 3.7], stone: ['A stony meteorite', 0.1, 1.3, 4.55], granite: ['A granite', 0.8, 14, 0.42] };
+const ROCK = { lava: ['A lava from the Moon', 0.02, 0.27, 3.6], gneiss: ['An old gneiss', 0.15, 2.4, 3.7], stone: ['A stony meteorite', 0.1, 1.3, 4.55], granite: ['A granite', 0.8, 14, 0.42] };
 const slope = ($) => expm1(LAMBDA * ROCK[$.r][3]);
 const Y1 = { lava: 0.7004, gneiss: 0.7094, stone: 0.7057, granite: 0.7129 };
 const y2 = ($) => Number((Y1[$.r] + slope($) * (ROCK[$.r][2] - ROCK[$.r][1])).toFixed(4));
@@ -197,7 +197,7 @@ export const U3 = [
   }),
   base('14', '3.3', 'strength', {
     title: 'Why Mars has the tallest volcano', kind: 'conceptual', lab: 'mountain',
-    vars: { q: choice(['g', 'Why can a mountain on Mars stand higher than one on Earth?'], ['moon', 'The Moon’s gravity is less than half of Mars’s. Its highest peaks are only about 5 km high. Why are they not higher than those of Mars?']) },
+    vars: { q: choice(['g', 'Why can a mountain on Mars stand higher than one on Earth?'], ['moon', 'The Moon’s gravity is less than half of Mars’s. Its highest peaks are only about 7 km from foot to top. Why are they not higher than those of Mars?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the reason', [
       ['weight', 'The same rock weighs less, so the base can carry more of it', 'The limit is Y/(ρg). Gravity on Mars is 0.38 of Earth’s.'],

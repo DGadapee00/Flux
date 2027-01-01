@@ -10,6 +10,8 @@ const loader = createLabLoader({
   craters: () => import('./craters.js'),
   isochron: () => import('./isochron.js'),
   mountain: () => import('./mountain.js'),
+  core: () => import('./core.js'),
+  warm: () => import('./warm.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

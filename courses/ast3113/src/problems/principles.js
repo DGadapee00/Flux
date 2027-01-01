@@ -16,4 +16,9 @@ export const PRINCIPLES = {
   isochron: { name: 'The slope of an isochron', statement: 'Minerals of one rock lie on a line of slope e^(λt) − 1. The intercept is the start.', cue: 'Several minerals, or an unknown starting mix.', family: 'Reading a surface' },
   strength: { name: 'Rock strength against weight', statement: 'The base gives way when ρgh passes the strength Y.', cue: 'A height and a gravity.', family: 'Reading a surface' },
   renewal: { name: 'A young face has a busy inside', statement: 'Few craters mean that something wipes them out: lava, ice, moving plates, wind or water.', cue: 'A world with too few craters.', family: 'Reading a surface' },
+  spin: { name: 'Weight and spin together', statement: 'Mean density says what a world is made of. The spin factor C/(MR²) says how far in the heavy part sits.', cue: 'A mean density, or a factor below 0.4.', family: 'Inside a world' },
+  waves: { name: 'Waves from quakes', statement: 'P waves pass through liquid. S waves do not. Both bend where the speed changes.', cue: 'Arrival times, or places that hear nothing.', family: 'Inside a world' },
+  cooling: { name: 'Cooling time grows as the square', statement: 'Heat needs R²/(π²κ) to leak out of a ball.', cue: 'Two sizes, or a question of who is still warm.', family: 'Inside a world' },
+  heating: { name: 'Rock makes its own heat', statement: 'Power is mass times H, and H falls as the atoms decay.', cue: 'Watts per kilogram, or a heat flow.', family: 'Inside a world' },
+  dynamo: { name: 'A field needs a moving liquid', statement: 'A conducting liquid that is stirred and turning can keep up a magnetic field.', cue: 'A world with a field, or one without.', family: 'Inside a world' },
 };
