@@ -4,6 +4,10 @@ const loader = createLabLoader({
   chance: () => import('./chance.js'),
   packet: () => import('./packet.js'),
   spread: () => import('./spread.js'),
+  well: () => import('./well.js'),
+  finite: () => import('./finite.js'),
+  oscillator: () => import('./oscillator.js'),
+  double: () => import('./double.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

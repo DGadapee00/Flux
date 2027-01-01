@@ -3,6 +3,8 @@ const unit = (n, title, labs, chapters) => ({ id: `u${n}`, n, title, labs, title
 const UNITS = [
   unit(1, 'The wave function', { chance: 'Catch the electron', packet: 'A wave packet', spread: 'A packet that spreads' },
     ['Probability', 'Averages and spreads', 'Momentum as an operator', 'The uncertainty principle', 'Packets that move and spread']),
+  unit(2, 'Bound states', { well: 'Electron in a box', finite: 'Hunt the energy', oscillator: 'A quantum spring', double: 'Two wells, one electron' },
+    ['The infinite well', 'The finite well', 'The delta well', 'The harmonic oscillator', 'Two states at once', 'The double well']),
 ];
 
 export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));
