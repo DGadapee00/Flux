@@ -7,8 +7,8 @@ const GLY = LY_PER_PC / 1000;
 const { sqrt, sin, sinh, acos, cos, PI, log, round } = Math;
 const DEG = 180 / PI;
 /** Redshift, flight time (billion years) and distance now (billion light-years) in the standard model. */
-const SEEN = { half: [0.5, 5.2, 6.35], one: [1, 7.94, 11.1], two: [2, 10.5, 17.3], six: [6, 12.9, 27.5], rec: [14.32, 13.5, 33.8] };
-const seen = choice(['half', 'A galaxy at z = 0.5'], ['one', 'A galaxy at z = 1'], ['two', 'A quasar at z = 2'], ['six', 'A quasar at z = 6'], ['rec', 'A galaxy at z = 14.32']);
+const SEEN = { half: [0.5, 5.2, 6.35], one: [1, 7.94, 11.1], two: [2, 10.5, 17.3], six: [6, 12.9, 27.5], rec: [14.44, 13.5, 33.9] };
+const seen = choice(['half', 'A galaxy at z = 0.5'], ['one', 'A galaxy at z = 1'], ['two', 'A quasar at z = 2'], ['six', 'A quasar at z = 6'], ['rec', 'A galaxy at z = 14.44']);
 const LINES = { lya: ['hydrogen’s ultraviolet line', 121.6], ha: ['hydrogen’s red line', 656.3], o3: ['oxygen’s green line', 500.7] };
 const line = choice(['lya', LINES.lya[0]], ['ha', LINES.ha[0]], ['o3', LINES.o3[0]]);
 
@@ -124,15 +124,15 @@ export const U2 = [
   }),
   base('9', '2.2', 'light-path', {
     title: 'Two galaxies, one old light', kind: 'conceptual', level: 2,
-    vars: { far: choice(['six', 'z = 6'], ['rec', 'z = 14.32']) },
+    vars: { far: choice(['six', 'z = 6'], ['rec', 'z = 14.44']) },
     text: (T) => `Galaxy P has z = 1. Galaxy Q has ${T.far}. In the standard model, which of them was nearer to us when it sent the light that we see now?`,
     parts: [pick('a', 'the nearer one then', [
       ['Q', 'Q. Space was so small then that everything was close, and its light has been crossing growing space ever since', 'Yes. Divide each distance now by its 1 + z and compare.'],
       ['P', 'P, because its redshift is smaller', 'P is nearer now. Then is a different matter.'],
       ['same', 'They were equally near', 'Work out distance now ÷ (1 + z) for both.'],
     ], 'Q')],
-    hints: ['Distance then = distance now ÷ (1 + z).', 'At z = 1 the distance now is 11.1 billion light-years. At z = 6 it is 27.5, and at 14.32 it is 33.8.'],
-    steps: ($) => [String.raw`P: $11.1/2 = 5.5$ billion light-years.`, $.far === 'six' ? String.raw`Q: $27.5/7 = 3.9$ billion light-years.` : String.raw`Q: $33.8/15.32 = 2.2$ billion light-years.`, 'The one that looks farthest back was closer when it sent its light.'],
+    hints: ['Distance then = distance now ÷ (1 + z).', 'At z = 1 the distance now is 11.1 billion light-years. At z = 6 it is 27.5, and at 14.44 it is 33.9.'],
+    steps: ($) => [String.raw`P: $11.1/2 = 5.5$ billion light-years.`, $.far === 'six' ? String.raw`Q: $27.5/7 = 3.9$ billion light-years.` : String.raw`Q: $33.9/15.44 = 2.2$ billion light-years.`, 'The one that looks farthest back was closer when it sent its light.'],
     cases: known({ far: 'six' }, { a: 'Q' }),
   }),
   base('10', '2.3', 'curvature', {
@@ -201,13 +201,13 @@ export const U2 = [
     title: 'The smallest allowed ball', level: 2,
     vars: { ok: range(0.001, 0.02, 0.001), side: choice(['closed', 'like a ball'], ['open', 'like a saddle']) },
     derive: ($) => ({ R: hubbleTime(67.7) / sqrt($.ok) }),
-    text: (T, $) => `A survey finds that the curvature share |Ω_k| is no more than ${$.ok}. If space is curved ${T.side}, what is its radius of curvature at least, in billions of light-years? The Hubble distance c/H₀ is 14.4 billion light-years. How many times farther is that than the observable edge, 46 billion light-years away?`.replace('|Ω_k|', '$|\\Omega_k|$'),
+    text: (T, $) => `A survey finds that the curvature share |Ω_k| is no more than ${$.ok}. If space is curved ${T.side}, what is its radius of curvature at least, in billions of light-years? The Hubble distance c/H₀ is 14.44 billion light-years. How many times farther is that than the observable edge, 46 billion light-years away?`.replace('|Ω_k|', '$|\\Omega_k|$'),
     parts: [
       num('R', ($) => $.R, 'billion light-years', { label: 'radius of curvature', traps: [[($) => 14.44 * sqrt($.ok), 'A smaller share means a larger radius. Divide by the root.'], [($) => 14.44 / $.ok, 'Take the square root of the share.']] }),
       num('k', ($) => $.R / 46, 'times', { label: 'compared with the observable edge' }),
     ],
     hints: ['R = (c/H₀)/√|Ω_k|.'.replace('|Ω_k|', 'share'), 'Then divide by 46.'],
-    steps: ($) => [String.raw`$R = 14.4/\sqrt{${$.ok}} = ${n3($.R)}$ billion light-years`, String.raw`$${n3($.R)}/46 = ${n3($.R / 46)}$`],
+    steps: ($) => [String.raw`$R = 14.44/\sqrt{${$.ok}} = ${n3($.R)}$ billion light-years`, String.raw`$${n3($.R)}/46 = ${n3($.R / 46)}$`],
     second: ($) => { const K = $.ok * (67.7 / C_KMS) ** 2; const R = (1 / sqrt(K)) * GLY; return { R, k: R / 46 }; },
     cases: known({ ok: 0.004, side: 'closed' }, { R: 228.4, k: 4.965 }),
   }),

@@ -86,7 +86,7 @@ export const U5 = [
     title: 'How much does light weigh?', level: 3,
     vars: { H: choice([67.7, '67.7'], [73.5, '73.5'], [70, '70']) },
     derive: ($) => ({ rc: Number(criticalDensity($.H).toPrecision(4)) }),
-    text: (T, $) => `The background light holds 4.175 × $10^{-14}$ J in a cubic metre. With H₀ = ${T.H} km/s per Mpc the critical density is ${r3($.rc * 1e27)} × $10^{-27}$ kg/m³. What mass density does the light amount to, by E = mc²? What percentage of the critical density is that? Neutrinos add 68% to the light. What is the percentage with them?`,
+    text: (T, $) => `The background light holds 4.175 × $10^{-14}$ J in a cubic metre. With H₀ = ${T.H} km/s per Mpc the critical density is ${Number(($.rc * 1e27).toPrecision(4))} × $10^{-27}$ kg/m³. What mass density does the light amount to, by E = mc²? What percentage of the critical density is that? Neutrinos add 68% to the light. What is the percentage with them?`,
     parts: [
       num('rho', () => 4.175e-14 / 8.98755e16, 'kg/m³', { abs: 1e-36, label: 'as a mass density', traps: [[() => 4.175e-14 / 2.998e8, 'Divide by c squared.']] }),
       num('p', ($) => (100 * 4.175e-14) / 8.98755e16 / $.rc, '%', { label: 'light', traps: [[($) => 4.175e-14 / 8.98755e16 / $.rc, 'That is a share. Multiply by 100 for a percentage.']] }),
@@ -120,7 +120,7 @@ export const U5 = [
     parts: [pick('a', 'the cause', [
       ['tail', 'There were over a billion photons for each atom, and the few strong ones were enough', 'Yes. Together with the many states open to a free electron, that kept atoms apart down to about 3700 K.'],
       ['speed', 'Space grew so fast that electrons and protons never met', 'They met often. Space grew slowly compared with the time between meetings.'],
-      ['two', 'Two weak photons always work together', 'Possible steps through higher states exist. They do not explain the balance at this heat.'],
+      ['two', 'Two weak photons always work together', 'Possible steps through higher states exist. They do not explain the balance at this temperature.'],
       ['dark', 'Dark matter kept them apart', 'Dark matter does not act on electrons, as far as anyone can tell.'],
     ], 'tail')],
     hints: ['A black body has a tail of strong photons. How thin may the tail be and still be enough?', 'Count photons for each atom.'],
@@ -269,7 +269,7 @@ export const U5 = [
     title: 'What does the spot size rest on?', kind: 'conceptual',
     text: () => 'Why do we know the true size of the strongest spots, although nobody has been there with a ruler?',
     parts: [pick('a', 'the reason', [
-      ['sound', 'It is the distance sound could run before the fog cleared, and that can be computed', 'Yes. The heat and the density then are known from the light and from the matter in it.'],
+      ['sound', 'It is the distance sound could run before the fog cleared, and that can be computed', 'Yes. The temperature and the density then are known from the light and from the matter in it.'],
       ['gal', 'We compare them with galaxies, which have the same size', 'Galaxies did not exist yet. The spots are far larger than any galaxy.'],
       ['moon', 'They are as large as the Moon', 'That is an angle. The size in light-years is another matter.'],
       ['near', 'We measured it on spots nearby', 'There are none nearby. All the light comes from the same distance.'],

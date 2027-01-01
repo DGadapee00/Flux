@@ -18,7 +18,7 @@ const SCENARIOS = [
   { id: 'one', name: 'A galaxy at z = 1', z: 1 },
   { id: 'quasar', name: '3C 273, z = 0.158', z: 0.158 },
   { id: 'three', name: 'A galaxy at z = 3', z: 3 },
-  { id: 'far', name: 'Among the farthest known, z = 14.32', z: 14.32 },
+  { id: 'far', name: 'Among the farthest known, z = 14.44', z: 14.44 },
 ];
 /** The history of the standard universe: size, time in Gyr, and how far light comes from in comoving Gly, on even steps of √size. */
 const ROAD = (() => {
@@ -77,7 +77,7 @@ export default defineLab({
   },
   predictions: [
     { id: 'stretch-four', scenario: 'one', ask: 'Light from z = 1 arrives with its waves twice as long. What about light from z = 3, compared with that?', apply(s) { s.logS = log10(4); }, watch: [{ id: 'k', label: 'length of the wave on arrival', get: (c) => c.stretch }], mode: 'factor', factors: [3, 2, 1.5, 1], expect: { k: 2 }, why: 'The stretch is 1 + z, not z. It goes from 2 to 4, so the waves arrive twice as long again.' },
-    { id: 'stretch-near', scenario: 'one', ask: 'Go from a galaxy at z = 1 to one at z = 14.32. How far from us was the galaxy when its light set out?', apply(s) { s.logS = log10(15.32); }, watch: [{ id: 'd', label: 'distance when the light left', get: (c) => c.then }], expect: { d: 'smaller' }, why: 'It was closer. Space was fifteen times smaller then, and everything we can see was packed near. Its light needed 13.5 billion years because the space in front of it kept growing.' },
+    { id: 'stretch-near', scenario: 'one', ask: 'Go from a galaxy at z = 1 to one at z = 14.44. How far from us was the galaxy when its light set out?', apply(s) { s.logS = log10(15.44); }, watch: [{ id: 'd', label: 'distance when the light left', get: (c) => c.then }], expect: { d: 'smaller' }, why: 'It was closer. Space was fifteen times smaller then, and everything we can see was packed near. Its light needed 13.5 billion years because the space in front of it kept growing.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {
     const B = begin(canvas);

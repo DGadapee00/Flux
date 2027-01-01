@@ -60,7 +60,7 @@ export const U4 = [
   }),
   base('4', '4.1', 'brightness', {
     title: 'From magnitudes to light',
-    vars: { dm: range(0.2, 4, 0.2, 'magnitudes'), stuff: choice(['supernovae of the same type', 'supernovae of the same type'], ['Cepheids of the same period', 'Cepheids of the same period'], ['red giants of the same power', 'red giants of the same power']) },
+    vars: { dm: range(0.3, 3.9, 0.2, 'magnitudes'), stuff: choice(['supernovae of the same type', 'supernovae of the same type'], ['Cepheids of the same period', 'Cepheids of the same period'], ['red giants of the same power', 'red giants of the same power']) },
     text: (T, $) => `Two ${T.stuff} are ${$.dm} magnitudes apart on the sky. How many times more light do we get from the brighter one? How many times farther is the fainter one, by brightness?`,
     parts: [
       num('F', ($) => 10 ** ($.dm / 2.5), 'times', { label: 'more light', traps: [[($) => 10 ** $.dm, 'Five magnitudes are a factor of 100, so divide by 2.5 in the power.']] }),
@@ -69,7 +69,7 @@ export const U4 = [
     hints: ['Light ratio = 10^(Δm/2.5).', 'Light falls as distance squared.'],
     steps: ($) => [String.raw`$10^{${$.dm}/2.5} = ${n3(10 ** ($.dm / 2.5))}$`, String.raw`$\sqrt{${n3(10 ** ($.dm / 2.5))}} = ${n3(10 ** ($.dm / 5))}$`],
     second: ($) => { const F = 100 ** ($.dm / 5); return { F, D: sqrt(F) }; },
-    cases: known({ dm: 2, stuff: 'supernovae of the same type' }, { F: 6.31, D: 2.512 }),
+    cases: known({ dm: 2.5, stuff: 'supernovae of the same type' }, { F: 10, D: 3.1623 }),
   }),
   base('5', '4.1', 'brightness', {
     title: 'Put the distances in order', kind: 'conceptual',
@@ -130,7 +130,7 @@ export const U4 = [
   }),
   base('9', '4.2', 'supernova', {
     title: 'Dust or dark energy?', kind: 'conceptual', level: 2,
-    vars: { test: choice(['color', 'the color of far supernovae'], ['far', 'supernovae far beyond z = 1']) },
+    vars: { test: choice(['color', 'the color of far supernovae'], ['far', 'how bright supernovae far beyond z = 1 look, and nothing else about them']) },
     text: (T) => `A critic says: “Far supernovae are faint because of dust, and there is no dark energy.” You study ${T.test}. What would prove the critic wrong?`,
     parts: [pick('a', 'the evidence', [
       ['notred', 'They are not redder than near ones', 'Right for the color. Ordinary dust takes more blue than red.'],
@@ -266,7 +266,7 @@ export const U4 = [
       ['center', 'We might not be at the center', 'No method assumes that we are.'],
     ], ($) => ($.side === 'early' ? 'model' : 'rung'))],
     hints: ['Which of them measures the rate of today directly?', 'Which of them needs a theory for 13.8 billion years?'],
-    steps: ($) => [$.side === 'early' ? 'The spots were made 380,000 years after the start. To get today’s rate from them you must know all that fills the universe.' : 'Each step sets the scale of the next. An error in an early rung shifts every distance by the same share.', 'That is why both teams hunt for errors on their own side, and why a third way would help.'],
+    steps: ($) => [$.side === 'early' ? 'The spots were made 370,000 years after the start. To get today’s rate from them you must know all that fills the universe.' : 'Each step sets the scale of the next. An error in an early rung shifts every distance by the same share.', 'That is why both teams hunt for errors on their own side, and why a third way would help.'],
     cases: known({ side: 'early' }, { a: 'model' }),
   }),
   base('19', '4.4', 'tension', {

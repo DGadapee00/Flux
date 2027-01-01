@@ -15,11 +15,11 @@ export const SETUPS = {
   u2: {
     s1: [
       { tag: 'Light from 3C 273', lab: 'stretch', scenario: 'quasar', read: (c) => ({ a: [c.sent, 0.864], t: [c.travel, 2.04] }) },
-      { tag: 'The galaxy record', lab: 'stretch', scenario: 'far', read: (c) => ({ a: [c.sent, 0.0653], t: [c.age, 0.287] }) },
+      { tag: 'The galaxy record', lab: 'stretch', scenario: 'far', read: (c) => ({ a: [c.sent, 0.0648], t: [c.age, 0.283] }) },
     ],
     s2: [
       { tag: 'Three distances at z = 1', lab: 'stretch', scenario: 'one', read: (c) => ({ now: [c.now, 11.1], then: [c.then, 5.54], t: [c.travel, 7.94] }) },
-      { tag: 'Faster than light?', lab: 'stretch', scenario: 'far', read: (c) => ({ v: [c.speedNow, 2.34], then: [c.then, 2.21] }) },
+      { tag: 'Faster than light?', lab: 'stretch', scenario: 'far', read: (c) => ({ v: [c.speedNow, 2.35], then: [c.then, 2.19] }) },
     ],
     s3: [
       { tag: 'An eighth of a ball', lab: 'triangle', scenario: 'eighth', read: (c) => ({ sum: [c.sum, 270], A: [c.area, 1.571] }) },

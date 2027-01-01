@@ -34,7 +34,7 @@ export default defineLab({
   defaultState: () => ({ T: 4200, logEta: log10(ETA), scenarioId: 'hot' }),
   scenarios: SCENARIOS.map(({ id, name }) => ({ id, name })),
   applyScenario(id, s) { const { T, eta } = SCENARIOS.find((x) => x.id === id); Object.assign(s, { T, logEta: log10(eta), scenarioId: id }); },
-  controls: () => `${sliders(SLIDERS, { T: 4200, logEta: log10(ETA) })}<p class="tiny">Hydrogen only, always in balance. In truth the last few electrons missed their partners, so about one in some thousands stayed free.</p>`,
+  controls: () => `${sliders(SLIDERS, { T: 4200, logEta: log10(ETA) })}<p class="tiny">Hydrogen only, always in balance. The real gas lagged behind: near 3000 K about a tenth of its electrons were still free.</p>`,
   bind: (api) => bindSliders(SLIDERS, api),
   syncControls: (s) => syncSliders(SLIDERS, s),
   compute(s) {
@@ -47,7 +47,7 @@ export default defineLab({
     move(s, x) { s.T = clamp(Math.round(P.X.invert(x)), 2600, 4600); },
   },
   predictions: [
-    { id: 'fog-cool', scenario: 'half', ask: 'Half of the electrons are bound. Cool the gas by another 10%. How far does light get before it hits a free electron?', apply(s) { s.T *= 0.9; }, watch: [{ id: 'l', label: 'free path of light', get: (c) => c.path }], expect: { l: 'bigger' }, why: 'Few photons are left that can knock an electron out, so nearly all electrons settle. Ten percent less heat lets light go about ten times farther.' },
+    { id: 'fog-cool', scenario: 'half', ask: 'Half of the electrons are bound. Cool the gas by another 10%. How far does light get before it hits a free electron?', apply(s) { s.T *= 0.9; }, watch: [{ id: 'l', label: 'free path of light', get: (c) => c.path }], expect: { l: 'bigger' }, why: 'Few photons are left that can knock an electron out, so nearly all electrons settle. A temperature 10% lower lets light go about ten times farther.' },
     { id: 'fog-rich', scenario: 'half', ask: 'Put ten times more atoms into the same light. At what temperature is half of the gas bound now?', apply(s) { s.logEta += 1; }, watch: [{ id: 'h', label: 'temperature of half and half', get: (c) => c.half }], expect: { h: 'bigger' }, why: 'With fewer photons for each atom the gas need not cool as far. But ten times more atoms shift it by only 6%.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {

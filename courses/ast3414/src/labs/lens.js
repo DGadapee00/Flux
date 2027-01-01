@@ -11,7 +11,7 @@ import { bindSliders, sliders, syncSliders } from './widgets.js';
 
 const { log10, hypot, min, max, exp, ceil, PI } = Math;
 const SLIDERS = [
-  { key: 'logM', label: 'Mass inside the ring, Suns', min: 11, max: 15.3, step: 0.01, log: true },
+  { key: 'logM', label: 'Mass inside the ring, billions of Suns', min: 11, max: 15.3, step: 0.01, log: true, unit: 1e-9 },
   { key: 'b', label: 'Far galaxy off the line, arcseconds', min: 0, max: 60, step: 0.01 },
 ];
 const SCENARIOS = [

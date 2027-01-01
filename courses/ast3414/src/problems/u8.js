@@ -38,7 +38,7 @@ export const U8 = [
   base('3', '8.1', 'even', {
     title: 'The reach of light while light rules', level: 3,
     vars: { t: choice([100, '100 seconds'], [1e6, 'a million seconds'], [1e4, '10,000 seconds']) },
-    text: (T) => `While light rules, a grows as √t. Then light that set out at the start is 2ct away at time t. How many kilometres is that ${T.t} after the start? Take c = 300,000 km/s. The radiation then had a = 2.0 × $10^{-10}$ × √t, with t in seconds. How many light-years wide is this reach today? One light-year is 9.46 × $10^{12}$ km.`,
+    text: (T) => `While light rules, a grows as √t. Then light that set out at the start is 2ct away at time t. How many kilometres is that ${T.t} after the start? Take c = 300,000 km/s. The radiation then had a = 2.0 × $10^{-10}$ × √t, with t in seconds. How many light-years long is this reach today? One light-year is 9.46 × $10^{12}$ km.`,
     parts: [
       num('d', ($) => 2 * 3e5 * $.t, 'km', { label: 'reach then', traps: [[($) => 3e5 * $.t, 'Space grew behind the light as well. That doubles it here.']] }),
       num('now', ($) => (2 * 3e5 * $.t) / (2e-10 * sqrt($.t)) / 9.46e12, 'light-years', { label: 'the same reach today', traps: [[($) => (3e5 * $.t) / (2e-10 * sqrt($.t)) / 9.46e12, 'Use the reach 2ct.'], [($) => (2 * 3e5 * $.t) / 2e-10 / 9.46e12, 'The size then depends on t. Multiply by √t.']] }),
@@ -126,7 +126,7 @@ export const U8 = [
       num('N', ($) => log((13890 * sin(($.angle * RAD) / 2)) / 4.20e-23), 'e-folds', { label: 'e-folds', tol: 0.005, traps: [[($) => log10((13890 * sin(($.angle * RAD) / 2)) / 4.20e-23), 'Use the natural logarithm.']] }),
     ],
     hints: ['Half the distance between them is 13,890 × sin(angle/2).', 'Solve 4.20 × 10⁻²³ × e^N = reach for N.'],
-    steps: ($) => { const r = 13890 * sin(($.angle * RAD) / 2); return [String.raw`$13890\times\sin ${$.angle / 2}^\circ = ${n3(r)}$ Mpc`, String.raw`$e^N = ${n3(r)}/(4.20\times10^{-23}) = ${n3(r / 4.20e-23)}$`, String.raw`$N = ${n3(log(r / 4.20e-23))}$`, 'The whole sky needs hardly more than a part of it. Sixty or so is enough for everything we see.']; },
+    steps: ($) => { const r = 13890 * sin(($.angle * RAD) / 2); return [String.raw`$13890\times\sin ${$.angle / 2}^\circ = ${n3(r)}$ Mpc`, String.raw`$e^N = ${n3(r)}/(4.20\times10^{-23}) = ${n3(r / 4.20e-23)}$`, String.raw`$N = ${n3(log(r / 4.20e-23))}$`, 'Even opposite ends of the sky need hardly more. Sixty or so is enough for everything we see.']; },
     second: ($) => { const m = meeting({ angle: $.angle, N: 0 }); return { r: m.apart / 2, N: m.need }; },
     loose: { N: 0.003 },
     sim: { scenario: 'apart', setup(s, $) { s.angle = $.angle; }, read: (c) => ({ r: c.half }) },
@@ -174,7 +174,7 @@ export const U8 = [
       num('m', ($) => (1e-29 * exp($.N) * 1.1e28) / 3.086e22, 'Mpc', { abs: 1e-8, label: 'today', tol: 0.03 }),
     ],
     hints: ['Multiply by e^N.', 'Then by the growth since.'],
-    steps: ($) => { const e = 1e-29 * exp($.N); return [String.raw`$10^{-29}\times e^{${$.N}} = ${n3(e)}$ m`, String.raw`$${n3(e)}\times1.1\times10^{28} = ${n3(e * 1.1e28)}$ m $= ${n3((e * 1.1e28) / 3.086e22)}$ Mpc`, 'A galaxy gathers its matter from a few megaparsecs. The seeds of galaxies and clusters were smaller than any particle we can probe.']; },
+    steps: ($) => { const e = 1e-29 * exp($.N); return [String.raw`$10^{-29}\times e^{${$.N}} = ${n3(e)}$ m`, String.raw`$${n3(e)}\times1.1\times10^{28} = ${n3(e * 1.1e28)}$ m $= ${n3((e * 1.1e28) / 3.086e22)}$ Mpc`, 'A galaxy gathers its matter from a few megaparsecs. The seeds of galaxies and clusters were smaller than any length we can probe.']; },
     second: ($) => { const lg = -29 + $.N * log10(Math.E); return { e: 10 ** lg, m: 10 ** (lg + log10(1.1e28) - log10(3.086e22)) }; },
     cases: known({ N: 56 }, { e: 2.0917e-5, m: 7.456 }),
   }),
@@ -183,7 +183,7 @@ export const U8 = [
     text: () => 'Which finding would be the strongest new support for inflation?',
     parts: [pick('a', 'the finding', [
       ['waves', 'The pattern of very old waves of gravity in the microwave sky', 'Yes. Many versions predict it, and little else would make it. It has not been found yet.'],
-      ['same', 'That the microwave sky has the same heat on both sides', 'Inflation was made to explain this. A test needs something that was not put in.'],
+      ['same', 'That the microwave sky has the same temperature on both sides', 'Inflation was made to explain this. A test needs something that was not put in.'],
       ['gal', 'More galaxies at high redshift', 'That tests how galaxies form.'],
       ['hel', 'A quarter of helium in old gas', 'That tests the first minutes, which came much later.'],
     ], 'waves')],
@@ -194,7 +194,7 @@ export const U8 = [
   base('14', '8.4', 'open', {
     title: 'The one left over',
     vars: { k: choice([1e9, 'one billion'], [5e8, '500 million'], [3e9, '3 billion'], [1e8, '100 million']) },
-    text: (T) => `Suppose that for every ${T.k} pairs of a particle and its opposite there was one particle left over. Each pair became two photons. How many photons are there for each particle that is left? There are 4.11 × $10^{8}$ photons in a cubic metre today. How many particles would be in a cubic metre?`,
+    text: (T) => `Suppose that for every ${T.k} pairs of a particle and its antiparticle there was one particle left over. Each pair became two photons. How many photons are there for each particle that is left? There are 4.11 × $10^{8}$ photons in a cubic metre today. How many particles would be in a cubic metre?`,
     parts: [
       num('p', ($) => 2 * $.k, 'photons', { label: 'photons for each particle', traps: [[($) => $.k, 'Each pair gives two photons.']] }),
       num('n', ($) => 4.11e8 / (2 * $.k), 'in 1 m³', { label: 'particles', traps: [[($) => 4.11e8 / $.k, 'Count two photons for each pair.']] }),
@@ -229,20 +229,20 @@ export const U8 = [
       ['open', 'Not known', 'Right for the nature of dark matter and for what came before. There are ideas, and no test has settled them.'],
     ], ($) => ({ heat: 'seen', lines: 'seen', helium: 'model', dm: 'open', before: 'open' })[$.k])],
     hints: ['Could you point an instrument at it?', 'If not, has anything that follows from it been checked?'],
-    steps: ($) => [{ heat: 'A satellite measured the spectrum.', lines: 'A spectrograph shows it. That space grows is the explanation.', helium: 'Known physics at known heat gives a quarter of helium, and that is found.', dm: 'Its pull is measured. What it is made of is open.', before: 'There is no test of this so far.' }[$.k]],
+    steps: ($) => [{ heat: 'A satellite measured the spectrum.', lines: 'A spectrograph shows it. That space grows is the explanation.', helium: 'Known physics at known temperatures gives a quarter of helium, and that is found.', dm: 'Its pull is measured. What it is made of is open.', before: 'There is no test of this so far.' }[$.k]],
     cases: known({ k: 'helium' }, { a: 'model' }),
   }),
   base('17', '8.4', 'open', {
     title: 'What a surplus needs', kind: 'conceptual', level: 2,
-    text: () => 'Suppose nature treated matter and its opposite exactly alike, and the universe began with equal amounts. What would be here today?',
+    text: () => 'Suppose nature treated matter and antimatter exactly alike, and the universe began with equal amounts. What would be here today?',
     parts: [pick('a', 'today there would be', [
-      ['light', 'Light and hardly anything else', 'Yes. Nearly every particle would have met its opposite.'],
-      ['half', 'Half the galaxies of matter and half of its opposite', 'At the borders we would see a glow of gamma rays. None is seen. And the two were mixed in the hot bath.'],
+      ['light', 'Light and hardly anything else', 'Yes. Nearly every particle would have met its antiparticle.'],
+      ['half', 'Half the galaxies of matter and half of antimatter', 'At the borders we would see a glow of gamma rays. None is seen. And the two were mixed in the hot bath.'],
       ['same', 'The same as now', 'Then where would the surplus have come from?'],
       ['dark', 'Only dark energy from the start', 'There would be much light, as now, though dark energy would win in the end too.'],
     ], 'light')],
-    hints: ['What happens when a particle meets its opposite?', 'In a hot dense bath, how likely is it to meet one?'],
-    steps: () => ['One particle in a billion was left. Without a difference between matter and its opposite, not even that.'],
+    hints: ['What happens when a particle meets its antiparticle?', 'In a hot dense bath, how likely is it to meet one?'],
+    steps: () => ['One particle in a billion was left. Without a difference between matter and antimatter, not even that.'],
     cases: known({}, { a: 'light' }),
   }),
   base('18', '8.4', 'open', {

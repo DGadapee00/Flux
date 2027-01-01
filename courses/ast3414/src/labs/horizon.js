@@ -47,7 +47,7 @@ export default defineLab({
     },
   },
   predictions: [
-    { id: 'horizon-met', scenario: 'close', ask: 'Move the patches from 2 to 10 degrees apart, with no inflation. Could they have met before the light set out?', apply(s) { s.angle = 10; }, watch: [{ id: 'm', label: 'they could have met', mode: 'bool', get: (c) => c.met }], expect: { m: false }, why: 'By then light had crossed about 281 Mpc of today’s space. Patches over 2.3 degrees apart are farther than twice that. Yet they have the same heat.' },
+    { id: 'horizon-met', scenario: 'close', ask: 'Move the patches from 2 to 10 degrees apart, with no inflation. Could they have met before the light set out?', apply(s) { s.angle = 10; }, watch: [{ id: 'm', label: 'they could have met', mode: 'bool', get: (c) => c.met }], expect: { m: false }, why: 'By then light had crossed about 281 Mpc of today’s space. Patches over 2.3 degrees apart are farther than twice that. Yet they have the same temperature.' },
     { id: 'horizon-more', scenario: 'inflated', ask: 'Add 2.3 e-folds. By how much does the reach of each patch grow?', apply(s) { s.N += Math.LN10; }, watch: [{ id: 'r', label: 'reach of a patch', get: (c) => c.reach }], mode: 'factor', factors: [1, 2.3, 10, 100], expect: { r: 10 }, why: 'Each e-fold makes it 2.72 times longer, and 2.3 of them make ten times. That is what growing by steady doubling means.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {
@@ -88,8 +88,8 @@ export default defineLab({
   liveRows: (s, c) => kv('Patches apart', `${amount(c.apart)} Mpc`) + kv('Reach of each', `${amount(c.reach)} Mpc`) + kv('Without inflation', `${amount(c.early)} Mpc`) + kv('To us', `${amount(c.since)} Mpc`) + kv('E-folds needed', c.need ? amount(c.need) : 'none'),
   readout: (s, c) => cells([['Apart', `${amount(c.apart)} Mpc`], ['Two reaches', `${amount(2 * c.reach)} Mpc`], ['E-folds needed', c.need ? amount(c.need) : 'none']]),
   coach(s, c) {
-    if (!c.met) return { title: 'Strangers with the same heat', body: 'Nothing could have gone from one patch to the other before their light set out. They agree to 1 part in 100,000. That asks for a reason.' };
-    if (s.N < 1) return { title: 'Close neighbors', body: 'These two could have shared their heat before the fog cleared. This needs no explanation.' };
-    return { title: 'Once next to each other', body: 'Before inflation the two patches were part of one tiny spot with one heat. Inflation pulled them out of each other’s sight.' };
+    if (!c.met) return { title: 'Strangers with one temperature', body: 'Nothing could have gone from one patch to the other before their light set out. They agree to a few parts in 100,000. That asks for a reason.' };
+    if (s.N < 1) return { title: 'Close neighbors', body: 'Heat could have gone from one of these to the other before the fog cleared. This needs no explanation.' };
+    return { title: 'Once next to each other', body: 'Before inflation the two patches were part of one tiny spot with one temperature. Inflation pulled them out of each other’s sight.' };
   },
 });

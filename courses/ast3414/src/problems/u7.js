@@ -52,7 +52,7 @@ export const U7 = [
   }),
   base('4', '7.1', 'weight', {
     title: 'Would it fly apart?', level: 3,
-    vars: { f: range(4, 25, 3, 'times') },
+    vars: { f: range(5, 10, 1, 'times') },
     text: (T, $) => `A cluster’s galaxies move at 1000 km/s across a radius of 1.5 Mpc. Its real mass is ${$.f} times that of its stars and gas. Suppose there were only stars and gas. The galaxies could then be held only if they were slower. What would their speed have to be, in km/s? At 1000 km/s, how many billion years does a galaxy take for 1.5 Mpc? Take 1 Mpc = 3.086 × $10^{19}$ km and 1 billion years = 3.156 × $10^{16}$ s.`,
     parts: [
       num('v', ($) => 1000 / sqrt($.f), 'km/s', { label: 'speed that could be held', traps: [[($) => 1000 / $.f, 'The mass goes as the square of the speed.']] }),
@@ -61,7 +61,7 @@ export const U7 = [
     hints: ['M goes as σ² for the same radius.', 'Time = distance ÷ speed.'],
     steps: ($) => [String.raw`$1000/\sqrt{${$.f}} = ${n3(1000 / sqrt($.f))}$ km/s`, String.raw`$1.5\times3.086\times10^{19}/1000 = 4.629\times10^{16}$ s $= 1.467$ billion years`, 'Without dark matter the cluster would have come apart long ago. Clusters are several times older than that, so something holds them.'],
     second: ($) => { const M = (5 * 1e6 * 1.5) / G; return { v: sqrt((M / $.f) * (G / (5 * 1.5))), t: (1.5 * MPC) / 1e6 / 3.15576e16 }; },
-    cases: known({ f: 16 }, { v: 250, t: 1.467 }),
+    cases: known({ f: 8 }, { v: 353.6, t: 1.467 }),
   }),
   base('5', '7.2', 'bend', {
     title: 'The bend of a light ray',
@@ -109,8 +109,8 @@ export const U7 = [
     vars: { b: range(0.4, 2.4, 0.2, 'arcsec'), stuff: choice(['galaxy', 'galaxy'], ['quasar', 'quasar'], ['supernova', 'supernova']) },
     text: (T, $) => `A lens could make a ring with a radius of 1.28 arcseconds. The far ${T.stuff} is ${$.b.toFixed(1)} arcseconds off the line. The pictures solve β = θ − θ_E²/θ. How far from the lens is the outer picture, and how far on the other side the inner one?`,
     parts: [
-      num('o', ($) => ($.b + sqrt($.b ** 2 + 4 * 1.28 ** 2)) / 2, 'arcsec', { label: 'outer picture', traps: [[($) => $.b + 1.28, 'The angles do not add like this. Solve the square equation.']] }),
-      num('i', ($) => (sqrt($.b ** 2 + 4 * 1.28 ** 2) - $.b) / 2, 'arcsec', { label: 'inner picture', traps: [[($) => Math.abs(1.28 - $.b), 'The angles do not subtract like this. Solve the square equation.']] }),
+      num('o', ($) => ($.b + sqrt($.b ** 2 + 4 * 1.28 ** 2)) / 2, 'arcsec', { label: 'outer picture', traps: [[($) => $.b + 1.28, 'The angles do not add like this. Solve the quadratic equation.']] }),
+      num('i', ($) => (sqrt($.b ** 2 + 4 * 1.28 ** 2) - $.b) / 2, 'arcsec', { label: 'inner picture', traps: [[($) => Math.abs(1.28 - $.b), 'The angles do not subtract like this. Solve the quadratic equation.']] }),
     ],
     hints: ['Multiply by θ: θ² − βθ − θ_E² = 0.', 'One root is positive and one negative. The sign tells the side.'],
     steps: ($) => { const r = sqrt($.b ** 2 + 4 * 1.28 ** 2); return [String.raw`$\theta = \left(${$.b.toFixed(1)} \pm \sqrt{${n3($.b ** 2)} + 4\times1.638}\right)/2$`, String.raw`$\theta = (${$.b.toFixed(1)} \pm ${n3(r)})/2$`, String.raw`Outer: $${n3(($.b + r) / 2)}$. Inner: $${n3((r - $.b) / 2)}$.`, 'Their product is always the square of the ring. That is a quick check.']; },
@@ -161,16 +161,16 @@ export const U7 = [
   base('12', '7.3', 'ripples', {
     title: 'The first to fall', level: 3,
     vars: { d: choice([0.02, '0.020'], [0.03, '0.030'], [0.015, '0.015'], [0.01, '0.010']), stuff: choice(['the seed of a small galaxy', 'the seed of a small galaxy'], ['the seed of a swarm of stars', 'the seed of a swarm of stars'], ['later the middle of a great cluster', 'later the middle of a great cluster']) },
-    text: (T) => `A small patch, ${T.stuff}, had a surplus of ${T.d} when the fog cleared at a = 1/1090. It falls together when the surplus, grown in step with a, would be 1.69. At what a is that? At what redshift? How old was the universe, from t = 17.2 billion years × $a^{3/2}$? Give it in millions of years.`,
+    text: (T) => `A small patch, ${T.stuff}, had a surplus of ${T.d} when the fog cleared at a = 1/1090. It falls together when the surplus, grown in step with a, would be 1.69. At what a is that? At what redshift? How old was the universe, from t = 17.3 billion years × $a^{3/2}$? Give it in millions of years.`,
     parts: [
       num('a', ($) => 1.69 / $.d / 1090, '', { label: 'a', traps: [[($) => 1.69 / $.d, 'That is the growth. Multiply by 1/1090.']] }),
       num('z', ($) => (1090 * $.d) / 1.69 - 1, '', { label: 'redshift', traps: [[($) => (1090 * $.d) / 1.69, 'That is 1 + z.']] }),
-      num('t', ($) => 17200 * (1.69 / $.d / 1090) ** 1.5, 'million years', { label: 'age', traps: [[($) => 17200 * (1.69 / $.d / 1090), 'The age goes as a to the power 3/2.']] }),
+      num('t', ($) => 17300 * (1.69 / $.d / 1090) ** 1.5, 'million years', { label: 'age', traps: [[($) => 17300 * (1.69 / $.d / 1090), 'The age goes as a to the power 3/2.']] }),
     ],
     hints: ['Growth needed = 1.69 ÷ surplus.', 'Then 1 + z = 1/a.'],
-    steps: ($) => { const a = 1.69 / $.d / 1090; return [String.raw`Growth: $1.69/${$.d} = ${n3(1.69 / $.d)}$`, String.raw`$a = ${n3(1.69 / $.d)}/1090 = ${n3(a)}$, so $z = ${n3(1 / a - 1)}$`, String.raw`$t = 17200\times${n3(a)}^{3/2} = ${n3(17200 * a ** 1.5)}$ million years`]; },
-    second: ($) => { const a = exp(bisect((x) => $.d * 1090 * exp(x) - 1.69, log(1e-4), log(2))); return { a, z: 1 / a - 1, t: 17200 * a * sqrt(a) }; },
-    cases: known({ d: 0.02, stuff: 'the seed of a small galaxy' }, { a: 0.07752, z: 11.9, t: 371.3 }),
+    steps: ($) => { const a = 1.69 / $.d / 1090; return [String.raw`Growth: $1.69/${$.d} = ${n3(1.69 / $.d)}$`, String.raw`$a = ${n3(1.69 / $.d)}/1090 = ${n3(a)}$, so $z = ${n3(1 / a - 1)}$`, String.raw`$t = 17300\times${n3(a)}^{3/2} = ${n3(17300 * a ** 1.5)}$ million years`]; },
+    second: ($) => { const a = exp(bisect((x) => $.d * 1090 * exp(x) - 1.69, log(1e-4), log(2))); return { a, z: 1 / a - 1, t: 17300 * a * sqrt(a) }; },
+    cases: known({ d: 0.02, stuff: 'the seed of a small galaxy' }, { a: 0.07752, z: 11.9, t: 373.4 }),
   }),
   base('13', '7.3', 'ripples', {
     title: 'Without dark matter', kind: 'conceptual',
@@ -219,8 +219,8 @@ export const U7 = [
   }),
   base('16', '7.4', 'falls', {
     title: 'Does this cloud fall?', level: 2,
-    vars: { T: choice([10, '10 K', 0.19], [20, '20 K', 0.27], [100, '100 K', 0.94]), n: choice([1e9, '1.0 × 10⁹'], [1e10, '1.0 × 10¹⁰'], [4e8, '4.0 × 10⁸']), stuff: choice(['A dark cloud in the Milky Way', 'A dark cloud in the Milky Way'], ['A cloud in a small galaxy nearby', 'A cloud in a small galaxy nearby'], ['A cloud in a far spiral galaxy', 'A cloud in a far spiral galaxy']) },
-    derive: ($) => ({ cs: { 10: 0.19, 20: 0.27, 100: 0.94 }[$.T] }),
+    vars: { T: choice([10, '10 K', 0.19], [20, '20 K', 0.27], [15, '15 K', 0.23]), n: choice([1e9, '1.0 × 10⁹'], [1e10, '1.0 × 10¹⁰'], [4e8, '4.0 × 10⁸']), stuff: choice(['A dark cloud in the Milky Way', 'A dark cloud in the Milky Way'], ['A cloud in a small galaxy nearby', 'A cloud in a small galaxy nearby'], ['A cloud in a far spiral galaxy', 'A cloud in a far spiral galaxy']) },
+    derive: ($) => ({ cs: { 10: 0.19, 15: 0.23, 20: 0.27 }[$.T] }),
     text: (T, $) => `${T.stuff} at ${T.T} holds ${T.n} hydrogen masses in a cubic metre. Sound travels at ${$.cs} km/s in it. What is its density in kg/m³, with 1.67 × $10^{-27}$ kg for each? What is the smallest width that falls together, in light-years? Use λ = c_s √(π/(Gρ)), G = 6.67 × $10^{-11}$ N m²/kg² and 1 light-year = 9.46 × $10^{15}$ m.`,
     parts: [
       num('rho', ($) => $.n * 1.67e-27, 'kg/m³', { abs: 1e-24, label: 'density' }),

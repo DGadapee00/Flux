@@ -80,7 +80,7 @@ export default defineLab({
     [['#6a3df0', 0], ['#2f7bff', 0.25], ['#27c26a', 0.5], ['#f2d13c', 0.65], ['#ee4b32', 1]].forEach(([k, at]) => rainbow.addColorStop(at, k));
     ctx.save(); ctx.globalAlpha = 0.3; ctx.fillStyle = rainbow; ctx.fillRect(v0, box.y0, v1 - v0, box.y1 - box.y0); ctx.restore();
     axes(P, { xLabel: 'wavelength, mm', yLabel: 'brightness (today’s peak = 1)', xFmt: decade, yFmt: (v) => (Math.round(log10(v)) % 3 ? '' : decade(v)) });
-    words(ctx, 'visible', v1 + 4, box.y0 + 24, { color: C.muted, align: 'left', edge: C.bg });
+    words(ctx, 'visible', v1 + 4, box.y1 - 12, { color: C.muted, align: 'left', edge: C.bg });
     const curve = (T) => Array.from({ length: 121 }, (_, i) => { const mm = 2e-4 * 10 ** ((i * 5) / 120); return [mm, raw(mm, T) / UNIT]; }).filter(([, y]) => y > 1e-3);
     line(P, curve(T_NOW), { color: alpha(C.text, 0.5), width: 1.3, dash: [5, 4] });
     words(ctx, 'dashed: now', box.x1, box.y0 + 8, { color: C.dim, align: 'right' });
@@ -98,6 +98,8 @@ export default defineLab({
     if (c.T > 700) return { title: 'A dull red sky', body: 'The peak is in the infrared, but the tail reaches the eye. The gas is already clear and no star has lit up yet.' };
     if (c.T > 200) return { title: 'Warm in every direction', body: 'For a time all of space was as warm as a room. It was about 14 million years old and held no stars.' };
     if (c.T < 2) return { title: 'Colder still', body: 'The light goes on stretching. In the far future it will be too faint and too long to detect.' };
+    if (c.z > 0.05) return { title: 'Warmer than now', body: 'The light was denser and its waves were shorter. Gas clouds seen at high redshift feel this warmer light, and it has been measured there.' };
+    if (c.z < -0.02) return { title: 'A little colder', body: 'The same photons are spread over more space, and each wave is longer.' };
     return { title: 'Microwaves from everywhere', body: 'About 411 photons of this light are in every cubic centimetre, in front of your eyes too. They come from every direction alike.' };
   },
 });
