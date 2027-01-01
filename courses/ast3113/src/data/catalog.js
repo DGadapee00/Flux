@@ -2,15 +2,18 @@ const unit = (n, title, chapters, labs) => ({ id: `u${n}`, n, title, chapters, d
 export const EXAMS = [
   unit(1, 'Where the planets go', '1.1–1.3', ['mars', 'ellipse', 'trip']),
   unit(2, 'Gravity pulls things apart', '2.1–2.4', ['tide', 'leash', 'meet']),
+  unit(3, 'Reading a surface', '3.1–3.4', ['craters', 'isochron', 'mountain']),
 ];
 const meta = (exam, labs) => Object.entries(labs).map(([id, title]) => [id, { id, exam, title }]);
 export const LAB_META = Object.fromEntries([
   ...meta('u1', { mars: 'Finding Mars', ellipse: 'Round an ellipse', trip: 'Trip to a planet' }),
   ...meta('u2', { tide: 'Pulled apart', leash: 'Whose moon is it?', meet: 'Meetings with Jupiter' }),
+  ...meta('u3', { craters: 'Craters as a clock', isochron: 'The age of a rock', mountain: 'How high can it stand?' }),
 ]);
 export const CHAPTER_TITLES = {
   1.1: 'Finding an orbit', 1.2: 'Speed on an ellipse', 1.3: 'Trips',
   2.1: 'Tides', 2.2: 'The Roche limit', 2.3: 'Keeping a moon', 2.4: 'Resonance',
+  3.1: 'Craters', 3.2: 'Dating rocks', 3.3: 'Mountains', 3.4: 'New faces',
 };
 export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
 export const examForLab = (id) => examById(LAB_META[id]?.exam);

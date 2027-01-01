@@ -1,8 +1,9 @@
 /** Worked examples the labs can show. `tag` matches the text after "Worked example · ". `read` pairs a lab value with the number in the notes. */
 import { U1 } from './setups/u1.js';
 import { U2 } from './setups/u2.js';
+import { U3 } from './setups/u3.js';
 
-export const SETUPS = { u1: U1, u2: U2 };
+export const SETUPS = { u1: U1, u2: U2, u3: U3 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {

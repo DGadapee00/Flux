@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MARS_YEAR, days, mars, miss, path, transfer } from '../src/physics/planets/orbits.js';
+import { clock, craters, isochron, lumpy, mountain, plain } from '../src/physics/planets/surface.js';
 import { LIQUID, MU_MOST, STIFF, balancePoint, hillRadius, leash, meetings, resonance, tide } from '../src/physics/planets/tides.js';
 
 const near = (got, want, tol, what) => assert.ok(Math.abs(got - want) <= tol * Math.abs(want), `${what}: ${got}, expected ${want}`);
@@ -39,4 +40,15 @@ test('leash: the kept quantity is kept, and a tighter step gives the same fate',
 test('meetings: simple ratios give fixed places', () => {
   for (const [p, q] of [[3, 1], [2, 1], [5, 2], [3, 2]]) near(meetings({ a: resonance(p, q) }).widest, 360 / (p - q), 1e-6);
   near(resonance(3, 1), 2.502, 1e-3);
+});
+
+test('surfaces: craters, isochrons and mountains agree by two routes', () => {
+  for (const T of [0.5, 2, 3.6, 4.1]) { const c = plain({ T, D: 2 }); assert.ok(c.gap < 1e-4); assert.ok(Math.abs(c.seen - c.count) < 2 + Math.sqrt(c.count), `${T}`); }
+  near(1e4 * craters(1), 8.38, 1e-3);
+  assert.ok(isochron({ T: 4.55, start: 0.699, rich: 1.5 }).gap < 1e-9);
+  near(mountain({ h: 8.85, g: 9.81, strength: 250, rho: 2700 }).most, 9.439, 1e-3);
+  near(clock(1, 4.47), 4.47, 1e-9);
+  // A ball of the lumpy radius holds a mountain as high as itself.
+  const R = lumpy(250, 3000);
+  near(mountain({ h: 1, g: (4 / 3) * Math.PI * 6.674e-11 * 3000 * R * 1000, strength: 250, rho: 3000 }).most, R, 1e-9);
 });

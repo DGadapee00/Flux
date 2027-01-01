@@ -48,6 +48,16 @@ export const FIGURES = {
     const cy = 78;
     return svg(360, 160, 'A planet with its Hill sphere, a safe orbit at a quarter of it, and the balance points toward and away from the Sun', dot(-4, cy, 30, GOLD) + text(20, cy + 52, 'Sun', MUTED) + ring(214, cy, 60, BLUE, '4 4', 1.6) + ring(214, cy, 30, MUTED, '2 4') + ring(214, cy, 15.4, GREEN, '', 1.6) + dot(214, cy, 6, '#58a0dd') + dot(229.4, cy, 3, T) + dot(154, cy, 3, RED) + dot(274, cy, 3, RED) + text(124, cy - 10, 'balance', RED) + text(304, cy - 10, 'balance', RED) + text(214, cy - 66, 'Hill radius, 1.5 million km', BLUE) + text(314, cy + 66, 'Moon’s orbit', GREEN) + line([[278, cy + 58], [227, cy + 10]], GREEN, 1), 'Earth’s Hill sphere, to scale with the Moon’s orbit. The thin dotted circle is half the Hill radius, about where orbits stop being safe. The Sun is not to scale.');
   },
+  layers() {
+    const y = 92;
+    const bowl = (x, r, h = y) => `<path d="M ${x - r - 5} ${h - 1} Q ${x - r} ${h - 7} ${x - r + 2} ${h} Q ${x} ${h + r * 0.9} ${x + r - 2} ${h} Q ${x + r} ${h - 7} ${x + r + 5} ${h - 1}" fill="#0e0f12" stroke="${MUTED}" stroke-width="1.6"/>`;
+    return svg(360, 168, 'A cut through the ground: old hills with many craters on the left, and a lava plain with one crater that has buried older craters on the right', `<rect x="6" y="${y}" width="170" height="52" fill="#4d4842"/><rect x="176" y="${y + 22}" width="178" height="30" fill="#4d4842"/><rect x="176" y="${y}" width="178" height="24" fill="#8c4a35"/>` + [[28, 11], [62, 15], [96, 8], [122, 12], [156, 9]].map(([x, r]) => bowl(x, r)).join('') + [[206, 11], [250, 13], [322, 10]].map(([x, r]) => `<path d="M ${x - r} ${y + 23} Q ${x} ${y + 23 + r * 1.5} ${x + r} ${y + 23}" fill="#8c4a35"/>`).join('') + bowl(284, 9) + text(90, y - 28, 'old hills', T) + text(266, y - 28, 'lava plain', T) + text(266, y + 70, 'older craters, buried', MUTED) + line([[250, y + 58], [250, y + 38]], MUTED, 1), 'Lava covers the craters that were there before. The new floor starts again from none.');
+  },
+  isochron() {
+    const [x0, y0, w] = [64, 142, 220];
+    const row = (rise, color, r = 4) => [0.12, 0.4, 0.7, 1].map((u) => dot(x0 + u * w, y0 - 26 - u * rise, r, color)).join('');
+    return svg(360, 186, 'Two lines on a graph of strontium against rubidium: flat when the rock is new, tilted when it is old', arrow(x0, y0, x0 + w + 30, y0, MUTED, 1.4) + arrow(x0, y0, x0, 14, MUTED, 1.4) + line([[x0, y0 - 26], [x0 + w + 12, y0 - 26]], BLUE, 1.6, '4 4') + line([[x0, y0 - 26], [x0 + w + 12, y0 - 26 - 78 * (1 + 12 / w)]], GOLD, 2) + row(0, BLUE) + row(78, GOLD) + [0.4, 0.7, 1].map((u) => arrow(x0 + u * w, y0 - 32, x0 + u * w, y0 - 26 - u * 78 + 7, PINK, 1.4)).join('') + text(x0 + w / 2, y0 + 22, 'rubidium-87 ÷ strontium-86', MUTED) + text(x0 + 96, 24, 'strontium-87 ÷ strontium-86', MUTED) + text(322, y0 - 24, 'new', BLUE) + text(322, y0 - 106, 'old', GOLD), 'Each mineral gains strontium-87 in step with its rubidium. So the flat line of the new rock tilts, and stays straight.');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);

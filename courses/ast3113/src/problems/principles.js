@@ -11,4 +11,9 @@ export const PRINCIPLES = {
   roche: { name: 'The Roche limit', statement: 'Closer than 2.44 R(ρ_p/ρ_m)^(1/3), a body held only by gravity comes apart.', cue: 'A moon, comet or ring close to a planet.', family: 'Gravity on a body' },
   hill: { name: 'The Hill sphere', statement: 'r_H = a(m/3M)^(1/3). Moons are safe out to about half of it.', cue: 'Two bodies that both want the same moon.', family: 'Gravity on a body' },
   resonance: { name: 'Small pushes in time add up', statement: 'When two years make a simple ratio, meetings fall at the same places.', cue: 'A ratio of periods, a gap or an edge.', family: 'Gravity on a body' },
+  craters: { name: 'Craters count time', statement: 'A surface collects craters from the day it is made. More craters, more age.', cue: 'A count on an area, or two surfaces side by side.', family: 'Reading a surface' },
+  decay: { name: 'Decay keeps time', statement: 't = t½ log₂(1 + D/P), for a daughter that was not there at the start.', cue: 'A half-life and a ratio of atoms.', family: 'Reading a surface' },
+  isochron: { name: 'The slope of an isochron', statement: 'Minerals of one rock lie on a line of slope e^(λt) − 1. The intercept is the start.', cue: 'Several minerals, or an unknown starting mix.', family: 'Reading a surface' },
+  strength: { name: 'Rock strength against weight', statement: 'The base gives way when ρgh passes the strength Y.', cue: 'A height and a gravity.', family: 'Reading a surface' },
+  renewal: { name: 'A young face has a busy inside', statement: 'Few craters mean that something wipes them out: lava, ice, moving plates, wind or water.', cue: 'A world with too few craters.', family: 'Reading a surface' },
 };

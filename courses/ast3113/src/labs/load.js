@@ -7,6 +7,9 @@ const loader = createLabLoader({
   tide: () => import('./tide.js'),
   leash: () => import('./leash.js'),
   meet: () => import('./meet.js'),
+  craters: () => import('./craters.js'),
+  isochron: () => import('./isochron.js'),
+  mountain: () => import('./mountain.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

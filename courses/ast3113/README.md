@@ -1,19 +1,18 @@
 # AST 3113 Planetary Astronomy
 
-Four units, each with two labs, one set of notes and 10 or 11 problems. There is no syllabus yet, so
-the units follow our own order.
+How planets move, what they are made of, how they got their faces and their air, and how we find
+them round other stars. There is no syllabus yet, so the units follow our own order.
 
 | Unit | Labs | Numbers |
 |---|---|---|
-| 1 Starlight | A star's color, Size from light | `starlight.js` |
-| 2 Reading the spectrum | Lines and heat, Weigh a star | `spectra.js` |
-| 3 Why a star shines | Heat against gravity, Age of a cluster | `stellar.js` |
-| 4 How stars end | Earth-sized star, Down to a black hole | `remnants.js` |
+| 1 Where the planets go | Finding Mars, Round an ellipse, Trip to a planet | `orbits.js` |
+| 2 Gravity pulls things apart | Pulled apart, Whose moon is it?, Meetings with Jupiter | `tides.js` |
+| 3 Reading a surface | Craters as a clock, The age of a rock, How high can it stand? | `surface.js` |
 
-- The number files are in `packages/subjects/src/physics/`. `npm test -w @flux/ast3113` checks every lab
-  and every problem by a second method.
-- The labs are flat drawings. Drag the yellow bead or the star, or use the sliders.
+- The number files are in `packages/subjects/src/physics/planets/`. Each result is found by two
+  routes there. `npm test -w @flux/ast3113` checks every lab on every scenario, every problem, the
+  worked examples in the notes, and that no label overlaps or leaves the picture on a phone.
+- The labs are flat drawings. Drag the thing itself or the yellow bead, or use the sliders.
 - While a problem is open or "Work it first" is on, the labs draw only what the student is told.
-- In the cluster lab the giants and white dwarfs are placed by hand. The rest is computed.
-- Design: `docs/superpowers/specs/2026-12-31-starlight-unit-design.md` and
-  `docs/superpowers/specs/2026-12-31-stellar-units-design.md`.
+- `node scripts/figures.mjs` draws the figures into the notes. Run it after changing one.
+- Design: `docs/superpowers/specs/2027-01-01-ast3113-design.md`.
