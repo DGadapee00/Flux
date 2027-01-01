@@ -4,6 +4,9 @@ const loader = createLabLoader({
   reach: () => import('./reach.js'),
   center: () => import('./center.js'),
   motion: () => import('./motion.js'),
+  dust: () => import('./dust.js'),
+  bubble: () => import('./bubble.js'),
+  collapse: () => import('./collapse.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

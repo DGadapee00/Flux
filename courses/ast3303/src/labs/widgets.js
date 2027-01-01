@@ -27,8 +27,8 @@ export function bindPlay(api) {
   const el = document.getElementById('sky-play');
   el?.addEventListener('click', () => { const s = api.slice(); s.anim = !s.anim; api.bump(false); });
 }
-export function syncPlay(s) {
+export function syncPlay(s, label = 'Play') {
   const el = document.getElementById('sky-play');
-  const text = s.anim ? 'Pause' : 'Play';
+  const text = s.anim ? 'Pause' : label;
   if (el && el.textContent !== text) el.textContent = text;
 }

@@ -42,7 +42,7 @@ test('each lab has a route and agrees with its second method on every scenario a
     for (const [name, s] of states(lab)) {
       const c = lab.compute(s);
       assert.ok(c.gap < lab.gapLimit, `${id} at ${name}: ${c.gap}`);
-      assert.doesNotMatch(lab.readout(s, c) + lab.liveRows(s, c), /undefined|NaN|Infinity|\b1 Suns/, `${id} at ${name}`);
+      assert.doesNotMatch(lab.readout(s, c) + lab.liveRows(s, c), /undefined|NaN|Infinity|(?<![\d.,])1 Suns/, `${id} at ${name}`);
       assert.ok(lab.coach(s, c).body);
     }
   }
@@ -56,7 +56,7 @@ test('labels keep apart, and with the answers hidden no number shows and nothing
         const p = paint(lab, s, { size });
         assert.deepEqual(clashes(p), [], `${id} at ${name}, ${size}`);
         const words = p.said.map((x) => x.text).join(' | ');
-        assert.doesNotMatch(words, /undefined|NaN|Infinity|\b1 Suns/, `${id} at ${name}`);
+        assert.doesNotMatch(words, /undefined|NaN|Infinity|(?<![\d.,])1 Suns/, `${id} at ${name}`);
         // The hand finds something, and moving it changes the lab.
         const spots = [];
         for (let x = 4; x < p.w; x += 12) for (let y = 4; y < p.h; y += 12) if (lab.hand.near(s, x, y)) spots.push([x, y]);
@@ -152,7 +152,7 @@ test('each answer is found a second way, and right and wrong answers are told ap
       const text = JSON.stringify(view);
       const said = [view.text, ...p.hints, ...p.steps(inst.$), ...p.parts.flatMap((x) => (x.options || []).map((o) => `${o.label} ${o.why}`))].join(' ');
       assert.doesNotMatch(said.replace(/\$[^$]+\$/g, ''), /\\times|\\text|\^\{|\\frac|\$/, `${p.id} has TeX outside dollars`);
-      assert.doesNotMatch(said, /—|\b1 (Suns|times|stars|days|years)\b/, `${p.id}: ${said}`);
+      assert.doesNotMatch(said, /—|(?<![\d.,])1 (Suns|times|stars|days|years)\b/, `${p.id}: ${said}`);
       assert.doesNotMatch(text + said, /undefined|NaN|\[object|Infinity/, p.id);
       for (const [key, v] of Object.entries(p.vars)) if (v.type === 'range' && v.unit) assert.match(view.text, new RegExp(`\\d ${v.unit}`), `${p.id} leaves out the unit of ${key}`);
       for (const tex of said.matchAll(/\$([^$]+)\$/g)) assert.doesNotThrow(() => katex.renderToString(tex[1], { throwOnError: true }), tex[1]);
