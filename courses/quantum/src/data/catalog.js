@@ -1,8 +1,15 @@
-import {LESSONS} from './lessons.js';
-export const EXAMS=LESSONS.map((s,i)=>({id:s.exam,n:i+1,title:s.title,chapters:s.chapter,date:`Unit ${i+1}`,labs:[s.id],coming:[]}));
-export const LAB_META=Object.fromEntries(LESSONS.map(s=>[s.id,{id:s.id,exam:s.exam,title:s.labTitle}]));
-export const CHAPTER_TITLES=Object.fromEntries(LESSONS.map(s=>[s.chapter,s.title]));
-export const examById=id=>EXAMS.find(e=>e.id===id)||EXAMS[0];
-export const examForLab=id=>examById(LAB_META[id]?.exam);
-export const examIndex=id=>Math.max(0,EXAMS.findIndex(e=>e.id===id));
-export const examLabel=e=>e?`Unit ${e.n}`:'Unit';
+/** Units, chapters and labs. Unit, lab and problem ids never change: saved progress uses them. */
+const unit = (n, title, labs, chapters) => ({ id: `u${n}`, n, title, labs, titles: chapters.map((t, i) => [`${n}.${i + 1}`, t]) });
+const UNITS = [
+  unit(1, 'The wave function', { chance: 'Catch the electron', packet: 'A wave packet', spread: 'A packet that spreads' },
+    ['Probability', 'Averages and spreads', 'Momentum as an operator', 'The uncertainty principle', 'Packets that move and spread']),
+];
+
+export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));
+export const LAB_META = Object.fromEntries(UNITS.flatMap((u) => Object.entries(u.labs).map(([id, title]) => [id, { id, exam: u.id, title }])));
+export const CHAPTER_TITLES = Object.fromEntries(UNITS.flatMap((u) => u.titles));
+export const CHAPTER_ORDER = UNITS.flatMap((u) => u.titles.map(([ch]) => ch));
+export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
+export const examForLab = (id) => examById(LAB_META[id]?.exam);
+export const examIndex = (id) => Math.max(0, EXAMS.findIndex((e) => e.id === id));
+export const examLabel = (e) => (e ? `Unit ${e.n}` : 'Unit');

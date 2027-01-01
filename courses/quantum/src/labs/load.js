@@ -1,4 +1,11 @@
-import {createLabLoader} from '@flux/core';
-import {LESSONS} from '../data/lessons.js';
-const loader=createLabLoader(Object.fromEntries(LESSONS.map(s=>[s.id,()=>import('./labs.js').then(m=>({default:m.LABS[s.id]}))])));
-export const hasLab=loader.hasLab,loadLab=loader.loadLab,loadExamLabs=loader.loadExamLabs,registerLabLoader=loader.registerLabLoader;
+import { createLabLoader } from '@flux/core';
+
+const loader = createLabLoader({
+  chance: () => import('./chance.js'),
+  packet: () => import('./packet.js'),
+  spread: () => import('./spread.js'),
+});
+export const hasLab = loader.hasLab;
+export const loadLab = loader.loadLab;
+export const loadExamLabs = loader.loadExamLabs;
+export const registerLabLoader = loader.registerLabLoader;
