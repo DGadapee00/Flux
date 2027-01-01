@@ -92,3 +92,18 @@ test('center: a star is torn where the tide matches its gravity', async () => {
   for (const s of [[5, -1], [6.6, 0], [9, 1]]) assert.ok(g.torn({ logM: s[0], logm: s[1], x: 1 }).gap < 2e-3);
   near(g.torn({ logM: 6, logm: 0, x: 1 }).limit, g.largest(1), 1e-6);
 });
+
+test('kinds: the light inside a ring by a series and by adding rings', async () => {
+  const g = await import('../src/physics/galaxy-kinds.js');
+  for (const n of [0.6, 1, 2.5, 4, 6]) for (const r of [0.2, 5, 30]) assert.ok(g.light({ n, Re: 5, r }).gap < 1e-3, `${n} ${r}`);
+  near(g.shareIn(1, 2), 1 - (1 + 2 * g.bOf(1)) * Math.exp(-2 * g.bOf(1)), 1e-7);
+  near(g.bOf(4), 7.669, 1e-3);
+});
+
+test('kinds: a line width and a beat lead back to the distance', async () => {
+  const g = await import('../src/physics/galaxy-kinds.js');
+  for (const i of [10, 60, 90]) assert.ok(g.width({ V: 180, i, logD: 1.5 }).gap < 1e-4);
+  const c = g.cepheid({ logP: 1, m: 21, A: 0 });
+  near(c.d, 1e6, 1e-9);
+  assert.ok(c.gap < 1e-9);
+});

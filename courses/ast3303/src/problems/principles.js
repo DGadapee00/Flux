@@ -21,4 +21,10 @@ export const PRINCIPLES = {
   horizon: { name: 'The size of a black hole', statement: 'r_s = 2GM/c², which is 2.95 km for each Sun.', cue: 'A mass with no light, or a limit on size.', family: 'The center' },
   shadow: { name: 'Light caught by the hole', statement: 'The shadow is 2.6 times as wide as the horizon. Its angle is width over distance.', cue: 'A dark patch, a bright ring, or microarcseconds.', family: 'The center' },
   tide: { name: 'Near side against far side', statement: 'A star is torn at r = R(2M/m)^(1/3).', cue: 'A small body close to a massive one.', family: 'The center' },
+  // Unit 5
+  sort: { name: 'Shape, color and gas go together', statement: 'Gas makes stars, and young stars are blue. En has n = 10(1 − b/a).', cue: 'A picture, a color or a type.', family: 'Kinds' },
+  profile: { name: 'Share of the light', statement: 'Half the light lies inside the half-light radius. A disc holds f = 1 − (1 + x)e^(−x) inside x scale lengths.', cue: 'A size, or light inside a ring.', family: 'Kinds' },
+  tully: { name: 'Fast galaxies are powerful', statement: 'W = 2V sin i, and L = 2 × 10¹⁰ (V/200)⁴ Suns.', cue: 'A line width, a tilt, or a spread of speeds.', family: 'Kinds' },
+  cepheid: { name: 'A beat gives a power', statement: 'M = −4.0 − 2.4(log P − 1), then m − M = 5 log d − 5 + A.', cue: 'A period and a magnitude.', family: 'Distance' },
+  ladder: { name: 'Each step rests on the last', statement: 'Equal brightness: distances differ by 10^(ΔM/5). An error low down moves all above it.', cue: 'Two methods compared, or a standard candle.', family: 'Distance' },
 };

@@ -61,6 +61,18 @@ export const SETUPS = {
       { tag: 'The Sun at a giant', lab: 'torn', scenario: 'giant', read: (c) => ({ au: [c.au, 5.86], rs: [c.rsau, 19.7] }) },
     ],
   },
+  u5: {
+    s2: [
+      { tag: 'Twice the half-light radius', lab: 'light', scenario: 'wide', read: (c) => ({ share: [c.share, 0.848], C: [c.C, 2.8] }) },
+      { tag: 'The same circle on an elliptical', lab: 'light', scenario: 'halo', read: (c) => ({ share: [c.share, 0.69], dim: [c.dim, 0.403], C: [c.C, 5.27] }) },
+    ],
+    s3: [{ tag: 'From a line to a distance', lab: 'width', scenario: 'spiral', read: (c) => ({ W: [c.W, 381], L: [c.L / 1e10, 2.93], M: [c.M, -21.4], m: [c.m, 10.1] }) }],
+    s4: [
+      { tag: 'A star in Andromeda', lab: 'cepheid', scenario: 'm31', read: (c) => ({ M: [c.M, -5.19], d: [c.d / 1e5, 7.56] }) },
+      { tag: 'The galaxy M100', lab: 'cepheid', scenario: 'm100', read: (c) => ({ M: [c.M, -5.15], mpc: [c.mpc, 16.9] }) },
+      { tag: 'Now there is dust', lab: 'cepheid', scenario: 'dusty', read: (c) => ({ mpc: [c.mpc, 10.7] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

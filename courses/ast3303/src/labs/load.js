@@ -13,6 +13,9 @@ const loader = createLabLoader({
   s2: () => import('./s2.js'),
   shadow: () => import('./shadow.js'),
   torn: () => import('./torn.js'),
+  light: () => import('./light.js'),
+  width: () => import('./width.js'),
+  cepheid: () => import('./cepheid.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kinds of galaxies</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3303 · Galactic Astronomy · Unit 5</div>
+  <h1>Kinds of galaxies</h1>
+  <p class="lede">A hundred years ago nobody knew whether there was anything beyond the Milky Way. One beating star settled it. This unit sorts the galaxies, shows how their light is spread, reads their power from their motion, and builds the ladder that gives their distances.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Sorting galaxies</a>
+    <a href="#s2"><span>2</span>How the light is spread</a>
+    <a href="#s3"><span>3</span>Power from speed</a>
+    <a href="#s4"><span>4</span>Cepheids</a>
+    <a href="#s5"><span>5</span>The distance ladder</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Sorting galaxies</h2>
+<p class="lead-in">Galaxies come as smooth balls, flat spirals and ragged scraps. What do their shapes tell you?</p>
+<p>Edwin Hubble sorted galaxies by how they look. His scheme is still in use.</p>
+<ul>
+<li><b>Ellipticals</b> are smooth and round or oval. They go from E0, a circle on the sky, to about E7, a long oval.</li>
+<li><b>Spirals</b> have a disc, a bulge and arms. In Sa the bulge is large and the arms are tight. In Sc the bulge is small and the arms are open. Two in three have a bar, and they are written SBa to SBc.</li>
+<li><b>Lenticulars</b>, S0, have a disc and a bulge and no arms.</li>
+<li><b>Irregulars</b> have no clear shape. The Magellanic Clouds are of this kind.</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="Hubble's fork. Ellipticals on the left lead to S0. From there one branch holds spirals and the other holds barred spirals.">
+<g fill="var(--gold)" opacity="0.9"><circle cx="40" cy="100" r="17"/><ellipse cx="102" cy="100" rx="20" ry="13"/><ellipse cx="172" cy="100" rx="8" ry="6"/></g><ellipse cx="172" cy="100" rx="26" ry="9" fill="var(--gold)" opacity="0.4"/>
+<path d="M60 100h18M126 100h16M200 92L232 62M200 108L232 138" stroke="var(--text-muted)" stroke-width="1.5"/>
+<g fill="none" stroke="var(--blue)" stroke-width="2.5"><path d="M262 50c10 -12 26 2 14 16M262 50c-10 12 -26 -2 -14 -16"/><path d="M338 50c20 -8 24 18 6 24M338 50c-20 8 -24 -18 -6 -24"/><path d="M276 150c4 14 -14 20 -24 12M248 150c-4 -14 14 -20 24 -12"/><path d="M354 150c8 18 -12 28 -26 20M322 150c-8 -18 12 -28 26 -20"/></g>
+<path d="M248 150h28M322 150h32" stroke="var(--gold)" stroke-width="4"/><g fill="var(--gold)"><circle cx="262" cy="50" r="8"/><circle cx="338" cy="50" r="4"/><circle cx="262" cy="150" r="6"/><circle cx="338" cy="150" r="4"/></g>
+<g fill="var(--text)" font-size="13" text-anchor="middle"><text x="40" y="140">E0</text><text x="102" y="140">E4</text><text x="172" y="140">S0</text><text x="262" y="96">Sa</text><text x="338" y="96">Sc</text><text x="262" y="194">SBa</text><text x="338" y="194">SBc</text></g>
+</svg><figcaption>Hubble’s fork. It is a way to sort, not a family tree.</figcaption></figure>
+<table>
+<thead><tr><th>Property</th><th>Ellipticals</th><th>Spirals</th></tr></thead>
+<tbody>
+<tr><td>Color</td><td>Yellow to red</td><td>Blue arms, yellow bulge</td></tr>
+<tr><td>Gas and dust</td><td>Little</td><td>Plenty</td></tr>
+<tr><td>New stars</td><td>Few</td><td>Many</td></tr>
+<tr><td>Motion of stars</td><td>Every which way</td><td>Round and round in a disc</td></tr>
+<tr><td>Found</td><td>Mostly in crowds</td><td>Mostly away from crowds</td></tr>
+</tbody>
+</table>
+<p>The rows hang together. Gas makes new stars. New stars are blue and hot, and the blue ones die young. So a galaxy without gas turns red as its blue stars die.</p>
+<div class="box ex"><span class="tag">Worked example · Naming an oval</span>
+<p>An elliptical measures 120″ by 84″ on the sky. What is its type?</p>
+<ol>
+<li><b>Short over long.</b> \(84/120 = 0.70\).</li>
+<li><b>The number.</b> \(10\times(1-0.70) = 3\).</li>
+</ol>
+<p>It is an E3. That says how it looks from here. A flat galaxy seen from above would look round.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Ellipticals grow into spirals</span>
+<p>Hubble drew them on one fork, and some read it as a path in time. It is not. Spirals hold old stars too. When two spirals merge, the result is often an elliptical, so if anything the change goes the other way.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>How the light is spread</h2>
+<p class="lead-in">A galaxy fades away at its edge and never stops. How do you say how big it is?</p>
+<p>You pick the circle that holds half of its light. That is the <b>half-light radius</b>, \(R_e\). It needs no edge.</p>
+<div class="box why"><span class="tag">Derivation · One curve for most galaxies</span>
+<p>José Sérsic found one formula that fits most galaxies. Let \(I\) be the brightness at radius \(R\):</p>
+\[
+I(R) = I_e\,e^{-b\left[(R/R_e)^{1/n}-1\right]}
+\]
+<p>\(n\) says how gathered the light is. \(b\) is chosen so that half of the light falls inside \(R_e\). For a disc, \(n = 1\) and \(b = 1.68\). The formula becomes \(e^{-R/h}\) with \(h = R_e/1.68\): the brightness falls by the same factor in every step outward. For a large elliptical \(n\) is near 4.</p>
+<p>For a disc, add up the light in rings out to \(R = xh\). The share inside is</p>
+\[
+f = 1-(1+x)\,e^{-x}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Twice the half-light radius</span>
+<p>How much of a disc’s light is inside \(2R_e\)?</p>
+<ol>
+<li><b>In steps of \(h\).</b> \(x = 2\times1.68 = 3.36\).</li>
+<li><b>The share.</b> \(1-4.36\times e^{-3.36} = 0.85\).</li>
+</ol>
+<p>Four times the area, and 15% is still missing.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same circle on an elliptical</span>
+<p>For \(n = 4\) the lab gives 69% inside \(2R_e\). How much fainter does the galaxy look if you count only that?</p>
+<ol>
+<li><b>The share.</b> 0.69.</li>
+<li><b>In magnitudes.</b> \(-2.5\log_{10}0.69 = 0.40\).</li>
+</ol>
+<p>You would call it 0.4 magnitudes too faint. Measuring how bright a galaxy is always comes down to how far out you went.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · A number that sorts</span>
+<p>Find the radii that hold 20% and 80% of the light. The <b>concentration</b> is \(C = 5\log_{10}(R_{80}/R_{20})\). A disc gives 2.8 and a large elliptical about 5.3. Surveys of millions of galaxies are sorted by numbers of this kind.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A gathered galaxy has little light far out</span>
+<p>It is the other way round. With \(n = 4\) the middle is sharp and the skirts are wide. Both hold more light than in a disc.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Power from speed</h2>
+<p class="lead-in">A radio dish can see how fast a galaxy spins. Why does that tell you how powerful it is?</p>
+<p>The 21 cm line from a turning disc is wide. One side comes toward us and the other goes away. With tilt \(i\), counted from face on,</p>
+\[
+W = 2V\sin i
+\]
+<p>The tilt comes from the shape. A round disc looks like an oval with \(\cos i = b/a\), short side over long side.</p>
+<p>In 1977 Brent Tully and Richard Fisher found that fast discs are powerful ones. In round numbers,</p>
+\[
+L = 2\times10^{10}\left(\frac{V}{200}\right)^4
+\]
+<p>with \(L\) in Suns and \(V\) in km/s.</p>
+<div class="box why"><span class="tag">Derivation · Where a fourth power can come from</span>
+<p>Gravity gives \(M\propto V^2R\). Suppose each Sun of mass goes with the same light, so \(L\propto M\). Suppose too that all discs are about equally bright for each square parsec, so \(L\propto R^2\). Then \(R\propto L^{1/2}\), and</p>
+\[
+L\propto V^2L^{1/2}\quad\Rightarrow\quad L\propto V^4
+\]
+<p>Neither guess is exact. The rule works well all the same, which means that light and dark matter go together in discs.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · From a line to a distance</span>
+<p>A spiral looks half as tall as it is wide. Its 21 cm line is 381 km/s wide. It shines at magnitude 10.1. How far is it?</p>
+<ol>
+<li><b>The tilt.</b> \(\cos i = 0.5\), so \(i = 60°\).</li>
+<li><b>The speed.</b> \(V = 381/(2\sin60°) = 220\) km/s.</li>
+<li><b>The power.</b> \(2\times10^{10}\times1.1^4 = 2.9\times10^{10}\) Suns.</li>
+<li><b>At 10 pc.</b> The Sun would have magnitude 4.8, so \(M = 4.8-2.5\log_{10}(2.9\times10^{10}) = -21.4\).</li>
+<li><b>The distance.</b> \(d = 10^{(m-M+5)/5} = 10^{7.3}\) pc, or 20 Mpc.</li>
+</ol>
+<p>The speed does not depend on the distance. That is what makes the rule useful.</p>
+</div>
+<p>Ellipticals have no disc to turn. Their stars swarm every which way, and the lines in the galaxy’s light are blurred by the spread of speeds, \(\sigma\). Sandra Faber and Robert Jackson found in 1976 that their light also goes as about the fourth power: \(L\approx2\times10^{10}(\sigma/200)^4\).</p>
+<div class="box ex"><span class="tag">Worked example · Two ellipticals</span>
+<p>The stars of one elliptical have a spread of 150 km/s. In another it is 300 km/s. How do they compare?</p>
+<ol>
+<li><b>The ratio of speeds.</b> 2.</li>
+<li><b>The ratio of light.</b> \(2^4 = 16\).</li>
+</ol>
+<p>The second gives about 16 times the light.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A narrow line means a slow galaxy</span>
+<p>It may be fast and nearly face on. Look at the shape first.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Cepheids</h2>
+<p class="lead-in">How did one star show that there are other galaxies?</p>
+<p>Some giant stars swell and shrink, again and again. They brighten fast and fade slowly. We call them <b>Cepheids</b>. In 1908 Henrietta Leavitt studied them in the Small Magellanic Cloud. All of its stars are about equally far from us, so the brighter-looking ones truly are brighter. She found that those beat more slowly.</p>
+<p>Once a few nearby Cepheids had been measured, the rule had numbers. In round ones,</p>
+\[
+M = -4.0-2.4\,(\log_{10}P-1)
+\]
+<p>with \(P\) in days. Read the beat, and you know the power. Compare that with how bright the star looks, and you know the distance.</p>
+<div class="box why"><span class="tag">Derivation · From magnitudes to parsecs</span>
+<p>Light spreads over a sphere, so brightness falls as \(1/d^2\). Five magnitudes are a factor of 100 in light, and so a factor of 10 in distance. With \(M\) the magnitude at 10 pc and \(A\) magnitudes of dust in the way,</p>
+\[
+m-M = 5\log_{10}d-5+A
+\]
+\[
+d = 10^{(m-M-A+5)/5}\ \text{pc}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · A star in Andromeda</span>
+<p>In 1923 Hubble found a Cepheid in the Andromeda nebula. It beats once in about 31.4 days. Its average magnitude is about 19.2. How far is it?</p>
+<ol>
+<li><b>Its power.</b> \(M = -4.0-2.4\times(1.497-1) = -5.19\).</li>
+<li><b>The difference.</b> \(m-M = 24.4\).</li>
+<li><b>The distance.</b> \(d = 10^{29.4/5} = 7.6\times10^5\) pc.</li>
+</ol>
+<p>The Milky Way’s disc is some 27,000 pc across. So Andromeda lies far outside. It is a galaxy of its own. Hubble’s own figure was smaller, because the rule had not been set well yet.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The galaxy M100</span>
+<p>The Hubble Space Telescope can see single Cepheids in M100. One with a beat of 30 days averages magnitude 26.0.</p>
+<ol>
+<li><b>Its power.</b> \(M = -4.0-2.4\times0.477 = -5.15\).</li>
+<li><b>The distance.</b> \(10^{(26.0+5.15+5)/5} = 1.7\times10^7\) pc, or 17 Mpc.</li>
+</ol>
+<p>The light set out 55 million years ago.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Now there is dust</span>
+<p>Suppose 1.0 magnitude of dust lies in front of that star. What is the distance?</p>
+<ol>
+<li><b>Take it off.</b> \(m-A = 25.0\).</li>
+<li><b>The distance.</b> \(10^{(25.0+5.15+5)/5} = 1.07\times10^7\) pc, or 10.7 Mpc.</li>
+</ol>
+<p>One magnitude of dust, left out, puts the star 58% too far. That is why Cepheids are now measured in the infrared.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Forgetting dust makes things look closer</span>
+<p>Dust makes a star look fainter. You take that for distance. So you put it too far away.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>The distance ladder</h2>
+<p class="lead-in">No single method reaches from here to the far galaxies. How do you measure them at all?</p>
+<p>You use a chain. Each method is checked where it overlaps with the one before.</p>
+<table>
+<thead><tr><th>Step</th><th>Works out to about</th><th>It rests on</th></tr></thead>
+<tbody>
+<tr><td>Parallax</td><td>A few kpc</td><td>The size of Earth’s orbit</td></tr>
+<tr><td>Cepheids</td><td>30 Mpc</td><td>Parallax</td></tr>
+<tr><td>Line widths</td><td>100 Mpc and more</td><td>Cepheids</td></tr>
+<tr><td>Type Ia supernovae</td><td>Thousands of Mpc</td><td>Cepheids</td></tr>
+</tbody>
+</table>
+<p>A <b>type Ia supernova</b> is a white dwarf that explodes. At its peak it reaches about \(M = -19.3\). They are not all alike: the brighter ones fade more slowly. Once that is allowed for, they agree closely.</p>
+<div class="box ex"><span class="tag">Worked example · How much farther?</span>
+<p>A Cepheid with \(M = -5.9\) and a supernova with \(M = -19.3\) look equally bright. How many times as far is the supernova?</p>
+<ol>
+<li><b>The difference.</b> \(-5.9-(-19.3) = 13.4\) magnitudes.</li>
+<li><b>In distance.</b> \(10^{13.4/5} = 480\) times.</li>
+</ol>
+<p>That is why the exploding stars reach across the universe.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · An error climbs the ladder</span>
+<p>Someone finds that Cepheids are 0.1 magnitudes more powerful than we thought. What happens to the distances of far supernovae?</p>
+<ol>
+<li><b>The Cepheids.</b> Each is farther by \(10^{0.1/5} = 1.047\).</li>
+<li><b>The supernovae.</b> They are set by galaxies that also have Cepheids. Those move out by 4.7%, so the supernovae must be more powerful too.</li>
+<li><b>All of them.</b> Every distance above that step grows by 4.7%.</li>
+</ol>
+</div>
+<div class="box key"><span class="tag">Key idea · The low steps matter most</span>
+<p>An error in a low step moves everything above it by the same share.</p>
+</div>
+<p>What these distances say about the whole universe, and how it grows, is a story for the course on cosmology.</p>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Round rules.</b> Our fits for Cepheids and for line widths are rounded. The real ones depend on the color of light and a little on the makeup of the stars.</li>
+<li><b>Scatter.</b> Single galaxies lie off the line-width rule by some tens of percent. Use many and take the average.</li>
+<li><b>Thick discs.</b> A real disc is not paper thin, so \(\cos i = b/a\) makes edge-on galaxies look a little less tilted than they are.</li>
+<li><b>Mixed galaxies.</b> A spiral is a disc and a bulge together. One value of \(n\) does not fit both.</li>
+<li><b>Galaxies change.</b> They take in gas and smaller galaxies, and they run out of gas. The next unit is about that.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own. The round fits are ours, close to the ones on these pages.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Hubble_sequence" target="_blank" rel="noopener">Wikipedia, Hubble sequence</a>: the types and how they are told apart.</li>
+<li><a href="https://en.wikipedia.org/wiki/Elliptical_galaxy" target="_blank" rel="noopener">Wikipedia, Elliptical galaxy</a>: their stars, their gas and how they form.</li>
+<li><a href="https://en.wikipedia.org/wiki/S%C3%A9rsic_profile" target="_blank" rel="noopener">Wikipedia, Sérsic profile</a>: the formula for the light.</li>
+<li><a href="https://en.wikipedia.org/wiki/Tully%E2%80%93Fisher_relation" target="_blank" rel="noopener">Wikipedia, Tully–Fisher relation</a>: line width and power.</li>
+<li><a href="https://en.wikipedia.org/wiki/Faber%E2%80%93Jackson_relation" target="_blank" rel="noopener">Wikipedia, Faber–Jackson relation</a>: the rule for ellipticals.</li>
+<li><a href="https://en.wikipedia.org/wiki/Period-luminosity_relation" target="_blank" rel="noopener">Wikipedia, Period-luminosity relation</a>: Leavitt’s work and today’s fit.</li>
+<li><a href="https://en.wikipedia.org/wiki/Andromeda_Galaxy" target="_blank" rel="noopener">Wikipedia, Andromeda Galaxy</a> and <a href="https://en.wikipedia.org/wiki/Messier_100" target="_blank" rel="noopener">Messier 100</a>: their distances.</li>
+<li><a href="https://en.wikipedia.org/wiki/Type_Ia_supernova" target="_blank" rel="noopener">Wikipedia, Type Ia supernova</a>: the peak and its spread.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
