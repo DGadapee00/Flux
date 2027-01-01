@@ -8,7 +8,7 @@ import { amount, bead, chart, clamp, halves, mix, ring, rgba, trace, words, with
 const { PI, cos, sin, log10, max, min, atan2, sqrt } = Math;
 const TOP = 70;
 const size = (L) => (L >= 1000 ? `${amount(L / 1000)} km` : `${amount(L)} m`);
-const bang = (mt) => (mt < 1e-3 ? `${amount(mt * 1e6)} tons` : mt < 1 ? `${amount(mt * 1000)} kilotons` : mt < 1e4 ? `${amount(mt)} megatons` : `${amount(mt)} megatons`);
+const bang = (mt) => (mt < 1e-3 ? `${amount(mt * 1e6)} tons` : mt < 1 ? `${amount(mt * 1000)} kilotons` : `${amount(mt)} megatons`);
 
 export default flatLab({
   id: 'impact',
@@ -76,7 +76,7 @@ export default flatLab({
   coach(s, c) {
     if (c.L > 2000) return { title: 'The air does not matter', body: 'A rock of this size is as tall as the lower sky is deep. It strikes as if there were no air. One like it ended the age of the great dinosaurs.' };
     if (c.lands) return { title: 'It gets through', body: 'The rock outweighs the air in its way, and there is no time for the pieces to spread. What is left of its energy digs a hole.' };
-    if (c.L < 3) return { title: 'A shooting star', body: 'It is gone high in the sky. Small ones like this come every few days, and most fall over sea.' };
+    if (c.L < 3) return { title: 'A shooting star', body: 'It is gone high in the sky. Small ones like this come every week or two, and most fall over sea.' };
     return { title: 'It bursts in the air', body: 'Once it breaks, the pieces spread and meet more air. So they slow faster and break more. Nearly all the energy goes in a few km of height, and that is a blast.' };
   },
 });

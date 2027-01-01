@@ -7,6 +7,9 @@
   Most are Wikipedia pages, with some from NASA. Units 1 and 2 also cite OpenStax Astronomy 2e.
 - Unit 3 uses the published crater curve of Neukum and others for the Moon. We have the formula at
   second hand and did not read the paper.
-- Some values rest on general knowledge, with no page opened: the vapor pressure of ice, the stiffness
-  and friction of moons, the Hayashi disc, and how common each kind of planet is. An instructor should
-  check them.
+- The vapor pressure of ice agrees within about 1% with the Goff-Gratch formula from 160 to 210 K.
+- Io's stiffness and friction are set to fit its measured heat. The values for Europa and Enceladus
+  are guesses.
+- The Hayashi disc values are at second hand. They agree roughly with spreading the Earth's rock over
+  its own ring.
+- An instructor should check the crater curve, the moons and the disc.

@@ -73,7 +73,7 @@ export default flatLab({
     const places = max(0, Math.ceil(-log10(hi - lo)) + 1);
     const P = chart(B, right, { lo: SEE[0], hi: SEE[1], ticks: [1, 2, 3, 4, 5], label: slim ? 'µm' : 'Wavelength, µm' }, { lo, hi: hi + pad, ticks: [lo + (hi - lo) * 0.1, lo + (hi - lo) * 0.9].map((v) => [v, v.toFixed(places)]), label: slim ? 'Dip, %' : 'Depth of the dip, %' });
     line(P, all, { color: C.teal, width: 2 });
-    if (!s.cloud) { const mark = (l, t, color2, align = 'center') => Math.abs(l - s.lam) > 0.45 && words(ctx, t, P.X(l), P.Y(look(s, { lam: l }).depth * 100) - 9, { color: color2, align }); mark(1.9, slim ? 'H₂O' : 'water', C.blue); mark(4.3, slim ? 'CO₂' : 'carbon dioxide', C.gold); }
+    if (!s.cloud) { const mark = (l, t, color2, align = 'center') => Math.abs(l - s.lam) > 0.45 && words(ctx, t, P.X(l), P.Y(look(s, { lam: l }).depth * 100) - 17, { color: color2, align }); mark(1.9, slim ? 'H₂O' : 'water', C.blue); mark(4.3, slim ? 'CO₂' : 'carbon dioxide', C.gold); }
     bead(ctx, P.X(s.lam), P.Y(c.depth * 100));
     hold(P.X(s.lam), P.Y(c.depth * 100), (st, x) => { st.lam = clamp(P.X.invert(x), ...SEE); });
   },
@@ -82,7 +82,7 @@ export default flatLab({
   readout: (s, c) => cells([['Scale height', `${amount(c.H)} km`], ['Dip', `${amount(100 * c.depth, 4)}%`], ['Extra, here', ppm(c.extra)], ['For each H', ppm(c.one)]]),
   coach(s, c) {
     if (s.cloud > 0) return { title: 'Nearly a flat line', body: 'High clouds block all colors alike. Only the strongest bands stand out above them, and with higher clouds the line would be flat. A flat line can also mean heavy air, or none. It does not say which.' };
-    if (c.one < 5e-5) return { title: 'A whisper', body: 'The signal is some tens of parts in a million at most. It needs a small star, a large telescope, and many dips added together.' };
+    if (c.one < 5e-5) return { title: 'A whisper', body: 'Each scale height adds less than 50 parts in a million to the dip. It needs a small star, a large telescope, and many dips added together.' };
     return { title: 'A planet with two sizes', body: 'Where a gas blocks the light, the planet looks larger, and the dip is deeper. So the list of depths, color by color, tells which gases are there.' };
   },
 });
