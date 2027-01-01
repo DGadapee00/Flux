@@ -107,3 +107,16 @@ test('kinds: a line width and a beat lead back to the distance', async () => {
   near(c.d, 1e6, 1e-9);
   assert.ok(c.gap < 1e-9);
 });
+
+test('groups: light bent past a mass lands where the lens rule says, and is as bright', async () => {
+  const g = await import('../src/physics/galaxy-groups.js');
+  for (const [logM, u] of [[11, 0], [12, 0.1], [14.6, 0.5], [15.5, 1.8]]) assert.ok(g.lens({ logM, u, DL: 700, DS: 2500 }).gap < 1e-5);
+  near(g.ringOf(10 ** 11.09, 1000, 1e12), 1, 3e-3); // a source at endless distance
+});
+
+test('groups: the small galaxy’s grip is where the pulls balance, and the fall is the drag added up', async () => {
+  const g = await import('../src/physics/galaxy-groups.js');
+  for (const [logm, R] of [[7, 10], [8.6, 20], [10.5, 100]]) assert.ok(g.strip({ logm, R, a: 2 }).gap < 1e-3);
+  near(g.grip(4e8, g.safe(4e8, 2.5)), 2.5, 1e-9);
+  for (const [logm, r, t] of [[10.3, 50, 1], [9, 20, 8], [8, 100, 14]]) assert.ok(g.sink({ logm, r, t }).gap < 1e-3);
+});

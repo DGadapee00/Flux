@@ -27,4 +27,9 @@ export const PRINCIPLES = {
   tully: { name: 'Fast galaxies are powerful', statement: 'W = 2V sin i, and L = 2 × 10¹⁰ (V/200)⁴ Suns.', cue: 'A line width, a tilt, or a spread of speeds.', family: 'Kinds' },
   cepheid: { name: 'A beat gives a power', statement: 'M = −4.0 − 2.4(log P − 1), then m − M = 5 log d − 5 + A.', cue: 'A period and a magnitude.', family: 'Distance' },
   ladder: { name: 'Each step rests on the last', statement: 'Equal brightness: distances differ by 10^(ΔM/5). An error low down moves all above it.', cue: 'Two methods compared, or a standard candle.', family: 'Distance' },
+  // Unit 6
+  crossing: { name: 'How often galaxies meet', statement: 'Time = distance ÷ speed. One kpc at 1 km/s takes 978 million years.', cue: 'Two galaxies, or a cluster’s width and speed.', family: 'Together' },
+  virial: { name: 'A swarm’s speed weighs it', statement: 'M = 5σ²R/G for an even ball that has settled.', cue: 'A spread of speeds and a radius.', family: 'Together' },
+  lens: { name: 'Mass bends light', statement: 'θ_E² = (4GM/c²)(D_S − D_L)/(D_L D_S).', cue: 'Arcs, rings or double images.', family: 'Together' },
+  friction: { name: 'The wake holds it back', statement: 'T = 1.17 r²V/(ln Λ Gm).', cue: 'A satellite in a dark halo, or a merger.', family: 'Together' },
 };

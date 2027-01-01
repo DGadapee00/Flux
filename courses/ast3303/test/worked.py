@@ -139,4 +139,25 @@ W['u5.17'] = dict(d=dist(22, -4.0) / 1e6, M=7 - 5 * log10(dist(22, -4.0) / 10))
 W['u5.18'] = dict(d=dist(16, -19.3) / 1e6, t=dist(16, -19.3) * 3.2616 / 1e6)
 W['u5.20'] = dict(x=100 * (sqrt(10 ** (.2 / 2.5)) - 1), d=200 * sqrt(10 ** (.2 / 2.5)))
 
+# Unit 6
+GYR = 1e9 * YR
+W['u6.2'] = dict(t=2000 * KPC / 1.2e6 / GYR, n=13 * GYR / (2000 * KPC / 1.2e6))
+W['u6.3'] = dict(t=400 * KPC / 1e5 / GYR)
+Mcl = 5 * (7e5) ** 2 * 800 * KPC / G / MS
+W['u6.4'] = dict(M=Mcl, x=Mcl / (300 * 5e10))
+W['u6.5'] = dict(s=6e12, g=5.4e13, n=6e12 / 6e10)
+W['u6.7'] = dict(T=1.0e-27 * (8e5) ** 2 / kB / 1e6)
+def ein(M, DL, DS): return sqrt(4 * G * M * MS / c ** 2 * (DS - DL) / (DL * DS) / (1e9 * PC)) * 206264.806
+W['u6.9'] = dict(E=ein(1e14, 1, 3))
+W['u6.10'] = dict(M=(25 / ein(1, .8, 2.4)) ** 2)
+W['u6.11'] = dict(E=sqrt(5.2 * 1.3), b=5.2 - 1.3)
+W['u6.13'] = dict(m=2.5 * log10(15), d=sqrt(15))
+Mh = mass(230, 30)
+W['u6.14'] = dict(M=Mh, r=30 * (1e9 / (2 * Mh)) ** (1 / 3))
+fall = lambda m, r: 1.168 * (r * KPC) ** 2 * 2.3e5 / (3 * G * m * MS) / GYR
+W['u6.17'] = dict(T=fall(5e9, 40), )
+W['u6.18'] = dict(m=fall(1, 60) / 8)
+Rsun = 6.957e8 / PC
+W['u6.20'] = dict(p=1e12 * pi * (2 * Rsun) ** 2 * 200, n=1e10 * pi * (2 * Rsun) ** 2 * 200)
+
 print(json.dumps({k: {a: float(f'{b:.6g}') for a, b in v.items()} for k, v in W.items()}, indent=1))

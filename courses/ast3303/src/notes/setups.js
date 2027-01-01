@@ -73,6 +73,20 @@ export const SETUPS = {
       { tag: 'Now there is dust', lab: 'cepheid', scenario: 'dusty', read: (c) => ({ mpc: [c.mpc, 10.7] }) },
     ],
   },
+  u6: {
+    s3: [
+      { tag: 'The ring of a cluster', lab: 'lens', scenario: 'ring', setup: (s) => { s.logM = Math.log10(4e14); }, read: (c) => ({ E: [c.E, 40.3] }) },
+      { tag: 'Two images of a quasar', lab: 'lens', scenario: 'galaxy', read: (c) => ({ E: [c.E, 2.02], far: [c.far, 2.58], near: [c.near, -1.58] }) },
+    ],
+    s4: [
+      { tag: 'The dwarf in Sagittarius', lab: 'strip', scenario: 'dwarf', read: (c) => ({ r: [c.r, 1.87], host: [c.host / 1e11, 2.46] }) },
+      { tag: 'The Large Magellanic Cloud', lab: 'strip', scenario: 'cloud', read: (c) => ({ r: [c.r, 12.7], host: [c.host / 1e11, 6.15] }) },
+    ],
+    s5: [
+      { tag: 'A large satellite', lab: 'sink', scenario: 'cloud', read: (c) => ({ T: [c.T, 2.55] }) },
+      { tag: 'A light one', lab: 'sink', scenario: 'small', read: (c) => ({ T: [c.T, 50.9] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
