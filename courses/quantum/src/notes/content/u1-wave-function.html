@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The wave function</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 1</div>
+  <h1>The wave function</h1>
+  <p class="lede">In Modern Physics, light came in lumps and electrons made ripples. This course takes the ripples seriously. One function, \(\psi(x,t)\), holds all there is to know about a particle. This unit says how to read it.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Where is the electron?</a>
+    <a href="#s2"><span>2</span>Averages and spreads</a>
+    <a href="#s3"><span>3</span>Momentum is a slope</a>
+    <a href="#s4"><span>4</span>The uncertainty principle</a>
+    <a href="#s5"><span>5</span>How a packet moves and spreads</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Where is the electron?</h2>
+<p class="lead-in">Prepare an electron the same way a thousand times, and look for it each time. It turns up in a different place on each run. So what stays the same?</p>
+<p>The list of places does. Run the experiment again and the marks pile up in the same pattern. Quantum mechanics predicts the pattern, and nothing finer.</p>
+<div class="box key"><span class="tag">Key idea · Probability is an area</span>
+\[
+P(a,b)=\int_a^b |\psi(x)|^2\,dx
+\]
+<p>\(|\psi|^2\) is the <b>probability density</b>: a chance per unit length. The particle is somewhere, so the area under the whole curve is 1:</p>
+\[
+\int_{-\infty}^{\infty}|\psi(x)|^2\,dx = 1 .
+\]
+<p>A wave function that obeys this is <b>normalized</b>.</p>
+</div>
+<p>\(\psi\) itself may be negative, or complex. If \(\psi=a+ib\), then \(|\psi|^2=\psi^*\psi=a^2+b^2\), which is never negative. Since \(|\psi|^2\) times a length is a plain number, \(\psi\) has the odd unit nm<sup>−1/2</sup>.</p>
+<figure class="fig"><!-- fig:window --><svg viewBox="0 0 360 222" role="img" aria-label="A wave with one hump up and one down, and below it its square with two humps. A strip of the square is shaded."><path d="M20,60L340,60" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M20,60L22.7,57.8L25.3,55.6L28,53.4L30.7,51.2L33.3,49L36,46.9L38.7,44.8L41.3,42.7L44,40.7L46.7,38.8L49.3,36.9L52,35.1L54.7,33.3L57.3,31.6L60,30L62.7,28.5L65.3,27L68,25.7L70.7,24.4L73.3,23.3L76,22.2L78.7,21.2L81.3,20.4L84,19.7L86.7,19L89.3,18.5L92,18.1L94.7,17.8L97.3,17.6L100,17.6L102.7,17.6L105.3,17.8L108,18.1L110.7,18.5L113.3,19L116,19.7L118.7,20.4L121.3,21.2L124,22.2L126.7,23.3L129.3,24.4L132,25.7L134.7,27L137.3,28.5L140,30L142.7,31.6L145.3,33.3L148,35.1L150.7,36.9L153.3,38.8L156,40.7L158.7,42.7L161.3,44.8L164,46.9L166.7,49L169.3,51.2L172,53.4L174.7,55.6L177.3,57.8L180,60L182.7,62.2L185.3,64.4L188,66.6L190.7,68.8L193.3,71L196,73.1L198.7,75.2L201.3,77.3L204,79.3L206.7,81.2L209.3,83.1L212,84.9L214.7,86.7L217.3,88.4L220,90L222.7,91.5L225.3,93L228,94.3L230.7,95.6L233.3,96.7L236,97.8L238.7,98.8L241.3,99.6L244,100.3L246.7,101L249.3,101.5L252,101.9L254.7,102.2L257.3,102.4L260,102.4L262.7,102.4L265.3,102.2L268,101.9L270.7,101.5L273.3,101L276,100.3L278.7,99.6L281.3,98.8L284,97.8L286.7,96.7L289.3,95.6L292,94.3L294.7,93L297.3,91.5L300,90L302.7,88.4L305.3,86.7L308,84.9L310.7,83.1L313.3,81.2L316,79.3L318.7,77.3L321.3,75.2L324,73.1L326.7,71L329.3,68.8L332,66.6L334.7,64.4L337.3,62.2L340,60" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="24" y="24" fill="var(--blue)" text-anchor="start">ψ</text><path d="M20,185L340,185" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M68,185L68,137.9L69.6,135.7L71.2,133.7L72.8,131.7L74.4,129.7L76,127.8L77.6,126.1L79.2,124.4L80.8,122.8L82.4,121.3L84,119.9L85.6,118.6L87.2,117.5L88.8,116.4L90.4,115.5L92,114.8L93.6,114.1L95.2,113.6L96.8,113.3L98.4,113.1L100,113L101.6,113.1L103.2,113.3L104.8,113.6L106.4,114.1L108,114.8L109.6,115.5L111.2,116.4L112.8,117.5L114.4,118.6L116,119.9L117.6,121.3L119.2,122.8L120.8,124.4L122.4,126.1L124,127.8L125.6,129.7L127.2,131.7L128.8,133.7L130.4,135.7L132,137.9L132,185Z" fill="var(--green)" opacity="0.45"/><path d="M20,185L22.7,184.8L25.3,184.2L28,183.2L30.7,181.9L33.3,180.2L36,178.1L38.7,175.8L41.3,173.1L44,170.2L46.7,167L49.3,163.6L52,160.1L54.7,156.5L57.3,152.8L60,149L62.7,145.2L65.3,141.5L68,137.9L70.7,134.4L73.3,131L76,127.8L78.7,124.9L81.3,122.2L84,119.9L86.7,117.8L89.3,116.1L92,114.8L94.7,113.8L97.3,113.2L100,113L102.7,113.2L105.3,113.8L108,114.8L110.7,116.1L113.3,117.8L116,119.9L118.7,122.2L121.3,124.9L124,127.8L126.7,131L129.3,134.4L132,137.9L134.7,141.5L137.3,145.2L140,149L142.7,152.8L145.3,156.5L148,160.1L150.7,163.6L153.3,167L156,170.2L158.7,173.1L161.3,175.8L164,178.1L166.7,180.2L169.3,181.9L172,183.2L174.7,184.2L177.3,184.8L180,185L182.7,184.8L185.3,184.2L188,183.2L190.7,181.9L193.3,180.2L196,178.1L198.7,175.8L201.3,173.1L204,170.2L206.7,167L209.3,163.6L212,160.1L214.7,156.5L217.3,152.8L220,149L222.7,145.2L225.3,141.5L228,137.9L230.7,134.4L233.3,131L236,127.8L238.7,124.9L241.3,122.2L244,119.9L246.7,117.8L249.3,116.1L252,114.8L254.7,113.8L257.3,113.2L260,113L262.7,113.2L265.3,113.8L268,114.8L270.7,116.1L273.3,117.8L276,119.9L278.7,122.2L281.3,124.9L284,127.8L286.7,131L289.3,134.4L292,137.9L294.7,141.5L297.3,145.2L300,149L302.7,152.8L305.3,156.5L308,160.1L310.7,163.6L313.3,167L316,170.2L318.7,173.1L321.3,175.8L324,178.1L326.7,180.2L329.3,181.9L332,183.2L334.7,184.2L337.3,184.8L340,185" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="24" y="112" fill="var(--green)" text-anchor="start">|ψ|²</text><text x="100" y="214" fill="var(--text)" text-anchor="middle">this area is a chance</text><path d="M100,200L100,176" stroke="var(--text)" stroke-width="1" fill="none" stroke-linejoin="round"/></svg><!-- /fig --><figcaption>A wave function and its density. The shaded area is the chance of finding the electron in that strip.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · A window in the box</span>
+<p>An electron between 0 and 1 nm has \(\psi=A\sin(\pi x)\), with \(x\) in nm. What is the chance of finding it between 0.25 and 0.5 nm?</p>
+<ol>
+<li><b>Normalize.</b> The average of \(\sin^2\) over half a wave is 1/2. So \(A^2\times\tfrac12\times1=1\), and \(A=\sqrt2\).</li>
+<li><b>Integrate the density.</b> With \(2\sin^2u=1-\cos2u\), the chance to the left of \(x\) is \(x-\dfrac{\sin 2\pi x}{2\pi}\).</li>
+<li><b>Subtract.</b> At 0.5 nm this is 0.5. At 0.25 nm it is \(0.25-0.159=0.091\). So \(P=0.409\).</li>
+</ol>
+<p>The strip is a quarter of the box but holds 41% of the chance, since the electron prefers the middle. In 100 runs expect about 41 finds there, give or take 5.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The dead spot</span>
+<p>The same box, in the state \(\sqrt2\sin(2\pi x)\). What is the chance of finding the electron within 0.1 nm of the middle?</p>
+<ol>
+<li><b>Chance to the left of \(x\).</b> Now it is \(x-\dfrac{\sin4\pi x}{4\pi}\).</li>
+<li><b>At the two fences.</b> At 0.6 nm it is \(0.6-0.0757=0.524\). At 0.4 nm it is \(0.4+0.0757=0.476\).</li>
+<li><b>Subtract.</b> \(P=0.0486\).</li>
+</ol>
+<p>A fifth of the box holds 5% of the chance. \(\psi\) passes through zero in the middle, and next to a zero its square stays tiny.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The height is not a chance</span>
+<p>At 0.5 nm the one-hump state has \(|\psi|^2=2\). A chance cannot be 2. It is 2 <i>per nanometre</i>. Within 0.01 nm of that point, the chance is about \(2\times0.02=0.04\).</p>
+</div>
+<h3>What ψ is not</h3>
+<p>\(\psi\) is not a smear of charge. Each run finds one whole electron. And \(\psi\) is not fixed by \(|\psi|^2\): multiply it by \(e^{i\theta}\) with the same \(\theta\) everywhere and no measurement can tell. But a phase that <i>changes</i> from place to place matters. Section 3 shows that it is the momentum.</p>
+<p>Two rules keep \(\psi\) sensible. It must be continuous, since a jump would cost infinite kinetic energy. And its density must have a finite area, so it must die away at large distances.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Averages and spreads</h2>
+<p class="lead-in">You have a thousand positions in a list. Which two numbers sum it up?</p>
+<p>The first is the average. Group the results by place: each place \(x\) comes up a fraction \(|\psi|^2dx\) of the time. So the average is a weighted sum.</p>
+<div class="box key"><span class="tag">Key idea · Average and spread</span>
+\[
+\langle x\rangle=\int x\,|\psi|^2\,dx,\qquad
+\langle x^2\rangle=\int x^2\,|\psi|^2\,dx
+\]
+\[
+\Delta x=\sqrt{\langle x^2\rangle-\langle x\rangle^2}
+\]
+<p>\(\langle x\rangle\) is called the <b>expectation value</b>. \(\Delta x\) is the standard deviation of the list.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where the spread formula comes from</span>
+<p>The spread squared is the average of the squared distance from the mean, \(\langle(x-\langle x\rangle)^2\rangle\). Multiply out the square. \(\langle x\rangle\) is a number, so it comes out of each average:</p>
+\[
+\langle x^2\rangle-2\langle x\rangle\langle x\rangle+\langle x\rangle^2=\langle x^2\rangle-\langle x\rangle^2 .
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · A state that leans</span>
+<p>An electron between 0 and 1 nm has \(\psi=A\,x^2(1-x)\). Where is it on average, and how wide is the spread?</p>
+<ol>
+<li><b>One integral does all the work.</b> \(\int_0^1x^m(1-x)^2dx=\dfrac{2}{(m+1)(m+2)(m+3)}\).</li>
+<li><b>Normalize.</b> \(|\psi|^2\) has \(m=4\): \(A^2\times\dfrac{2}{5\cdot6\cdot7}=1\), so \(A^2=105\).</li>
+<li><b>Average.</b> Now \(m=5\): \(\langle x\rangle=105\times\dfrac{2}{6\cdot7\cdot8}=0.625\) nm.</li>
+<li><b>Average of the square.</b> \(m=6\): \(105\times\dfrac{2}{7\cdot8\cdot9}=0.4167\) nm².</li>
+<li><b>Spread.</b> \(\Delta x=\sqrt{0.4167-0.3906}=0.161\) nm.</li>
+</ol>
+<p>The peak of the density is at 2/3 nm. The average sits a little to its left, pulled by the long tail on that side.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The average is not the likely place</span>
+<p>The two-hump state has \(\langle x\rangle=0.5\) nm, where its density is zero. An expectation value is what the list averages to. It is not what you should expect from one run.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Many runs, not one electron many times</span>
+<p>Find the electron once and its state changes: right after, \(\psi\) is a spike at that place. A second look at the same electron finds it there again. An average needs many electrons, each prepared afresh.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Momentum is a slope</h2>
+<p class="lead-in">A photograph of a wave tells you where it is. How can one picture of \(\psi\), at one instant, also say how the electron is moving?</p>
+<p>De Broglie gave the clue: a wave of wavelength \(\lambda\) carries momentum \(p=h/\lambda\). In terms of the <b>wave number</b> \(k=2\pi/\lambda\), that is \(p=\hbar k\), with \(\hbar=h/2\pi\). The wave is \(e^{ikx}\), and its slope knows \(k\):</p>
+\[
+-i\hbar\,\frac{d}{dx}e^{ikx}=\hbar k\,e^{ikx}.
+\]
+<div class="box key"><span class="tag">Key idea · Operators</span>
+\[
+\hat p=-i\hbar\frac{d}{dx},\qquad
+\hat K=\frac{\hat p^2}{2m}=-\frac{\hbar^2}{2m}\frac{d^2}{dx^2}
+\]
+\[
+\langle p\rangle=\int\psi^*\,\hat p\,\psi\,dx
+\]
+<p>An <b>operator</b> turns one function into another. If \(\hat p\psi\) is \(\psi\) times a number, \(\psi\) has that one sharp momentum.</p>
+</div>
+<p>So the momentum sits in the winding of the phase. A real \(\psi\) does not wind. Its average momentum is zero. Put a factor \(e^{ik_0x}\) on it, and every momentum in it goes up by \(\hbar k_0\), while \(|\psi|^2\) does not change at all.</p>
+<figure class="fig"><!-- fig:phase --><svg viewBox="0 0 360 162" role="img" aria-label="Two packets with the same density. Left: slow ripples. Right: fast ripples."><path d="M10,75L172,75" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M10,75L10,75L11.3,75L12.7,75L14.1,75L15.4,75L16.8,75L18.1,74.9L19.4,74.9L20.8,74.9L22.1,74.9L23.5,74.8L24.9,74.8L26.2,74.8L27.6,74.7L28.9,74.6L30.3,74.5L31.6,74.4L33,74.3L34.3,74.2L35.6,74L37,73.8L38.3,73.6L39.7,73.3L41,73L42.4,72.7L43.8,72.3L45.1,71.8L46.5,71.3L47.8,70.8L49.1,70.1L50.5,69.4L51.9,68.6L53.2,67.8L54.6,66.8L55.9,65.8L57.3,64.7L58.6,63.5L60,62.3L61.3,60.9L62.6,59.5L64,58.1L65.3,56.5L66.7,54.9L68,53.3L69.4,51.7L70.8,50L72.1,48.3L73.5,46.7L74.8,45.1L76.2,43.5L77.5,42L78.8,40.6L80.2,39.2L81.5,38L82.9,36.9L84.3,36L85.6,35.2L87,34.6L88.3,34.1L89.6,33.9L91,33.8L92.3,33.9L93.7,34.1L95,34.6L96.4,35.2L97.8,36L99.1,36.9L100.5,38L101.8,39.2L103.1,40.6L104.5,42L105.8,43.5L107.2,45.1L108.5,46.7L109.9,48.3L111.3,50L112.6,51.7L114,53.3L115.3,54.9L116.7,56.5L118,58.1L119.4,59.5L120.7,60.9L122,62.3L123.4,63.5L124.8,64.7L126.1,65.8L127.5,66.8L128.8,67.8L130.2,68.6L131.5,69.4L132.8,70.1L134.2,70.8L135.6,71.3L136.9,71.8L138.3,72.3L139.6,72.7L140.9,73L142.3,73.3L143.7,73.6L145,73.8L146.3,74L147.7,74.2L149,74.3L150.4,74.4L151.8,74.5L153.1,74.6L154.5,74.7L155.8,74.8L157.2,74.8L158.5,74.8L159.8,74.9L161.2,74.9L162.6,74.9L163.9,74.9L165.3,75L166.6,75L167.9,75L169.3,75L170.7,75L172,75L172,75Z" fill="var(--green)" opacity="0.3"/><path d="M10,75.9L10.7,76L11.3,76.1L12,76.1L12.7,76.2L13.4,76.3L14.1,76.3L14.7,76.4L15.4,76.4L16.1,76.4L16.8,76.4L17.4,76.4L18.1,76.4L18.8,76.4L19.4,76.3L20.1,76.2L20.8,76.1L21.5,76L22.1,75.8L22.8,75.7L23.5,75.5L24.2,75.2L24.9,75L25.5,74.7L26.2,74.3L26.9,74L27.6,73.6L28.2,73.2L28.9,72.7L29.6,72.2L30.3,71.8L30.9,71.2L31.6,70.7L32.3,70.2L33,69.6L33.6,69.1L34.3,68.5L35,68L35.6,67.5L36.3,67L37,66.5L37.7,66.1L38.3,65.7L39,65.3L39.7,65L40.4,64.8L41,64.7L41.7,64.6L42.4,64.6L43.1,64.7L43.8,64.9L44.4,65.3L45.1,65.7L45.8,66.2L46.5,66.9L47.1,67.7L47.8,68.6L48.5,69.6L49.1,70.7L49.8,72L50.5,73.4L51.2,74.9L51.9,76.4L52.5,78.1L53.2,79.9L53.9,81.7L54.6,83.6L55.2,85.5L55.9,87.5L56.6,89.5L57.3,91.5L57.9,93.5L58.6,95.4L59.3,97.3L60,99.1L60.6,100.8L61.3,102.4L62,103.9L62.6,105.2L63.3,106.4L64,107.4L64.7,108.1L65.3,108.7L66,109L66.7,109.1L67.4,108.9L68,108.5L68.7,107.8L69.4,106.8L70.1,105.5L70.8,104L71.4,102.3L72.1,100.2L72.8,97.9L73.5,95.4L74.1,92.7L74.8,89.7L75.5,86.6L76.2,83.3L76.8,79.9L77.5,76.3L78.2,72.7L78.8,69L79.5,65.2L80.2,61.5L80.9,57.8L81.5,54.1L82.2,50.6L82.9,47.1L83.6,43.9L84.3,40.7L84.9,37.8L85.6,35.2L86.3,32.7L87,30.6L87.6,28.8L88.3,27.2L89,26L89.6,25.1L90.3,24.6L91,24.4L91.7,24.6L92.3,25.1L93,26L93.7,27.2L94.4,28.8L95,30.6L95.7,32.7L96.4,35.2L97.1,37.8L97.8,40.7L98.4,43.9L99.1,47.1L99.8,50.6L100.5,54.1L101.1,57.8L101.8,61.5L102.5,65.2L103.1,69L103.8,72.7L104.5,76.3L105.2,79.9L105.8,83.3L106.5,86.6L107.2,89.7L107.9,92.7L108.5,95.4L109.2,97.9L109.9,100.2L110.6,102.3L111.3,104L111.9,105.5L112.6,106.8L113.3,107.8L114,108.5L114.6,108.9L115.3,109.1L116,109L116.7,108.7L117.3,108.1L118,107.4L118.7,106.4L119.4,105.2L120,103.9L120.7,102.4L121.4,100.8L122,99.1L122.7,97.3L123.4,95.4L124.1,93.5L124.8,91.5L125.4,89.5L126.1,87.5L126.8,85.5L127.5,83.6L128.1,81.7L128.8,79.9L129.5,78.1L130.2,76.4L130.8,74.9L131.5,73.4L132.2,72L132.8,70.7L133.5,69.6L134.2,68.6L134.9,67.7L135.6,66.9L136.2,66.2L136.9,65.7L137.6,65.3L138.3,64.9L138.9,64.7L139.6,64.6L140.3,64.6L140.9,64.7L141.6,64.8L142.3,65L143,65.3L143.7,65.7L144.3,66.1L145,66.5L145.7,67L146.3,67.5L147,68L147.7,68.5L148.4,69.1L149,69.6L149.7,70.2L150.4,70.7L151.1,71.2L151.8,71.8L152.4,72.2L153.1,72.7L153.8,73.2L154.5,73.6L155.1,74L155.8,74.3L156.5,74.7L157.2,75L157.8,75.2L158.5,75.5L159.2,75.7L159.8,75.8L160.5,76L161.2,76.1L161.9,76.2L162.6,76.3L163.2,76.4L163.9,76.4L164.6,76.4L165.3,76.4L165.9,76.4L166.6,76.4L167.3,76.4L167.9,76.3L168.6,76.3L169.3,76.2L170,76.1L170.7,76.1L171.3,76L172,75.9" stroke="var(--blue)" stroke-width="1.8" fill="none" stroke-linejoin="round"/><text x="91" y="152" fill="var(--text)" text-anchor="middle">small momentum</text><path d="M188,75L350,75" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M188,75L188,75L189.3,75L190.7,75L192.1,75L193.4,75L194.8,75L196.1,74.9L197.4,74.9L198.8,74.9L200.2,74.9L201.5,74.8L202.8,74.8L204.2,74.8L205.6,74.7L206.9,74.6L208.3,74.5L209.6,74.4L210.9,74.3L212.3,74.2L213.7,74L215,73.8L216.3,73.6L217.7,73.3L219.1,73L220.4,72.7L221.8,72.3L223.1,71.8L224.4,71.3L225.8,70.8L227.2,70.1L228.5,69.4L229.8,68.6L231.2,67.8L232.6,66.8L233.9,65.8L235.3,64.7L236.6,63.5L237.9,62.3L239.3,60.9L240.7,59.5L242,58.1L243.3,56.5L244.7,54.9L246.1,53.3L247.4,51.7L248.8,50L250.1,48.3L251.4,46.7L252.8,45.1L254.2,43.5L255.5,42L256.9,40.6L258.2,39.2L259.6,38L260.9,36.9L262.3,36L263.6,35.2L264.9,34.6L266.3,34.1L267.6,33.9L269,33.8L270.4,33.9L271.7,34.1L273.1,34.6L274.4,35.2L275.8,36L277.1,36.9L278.4,38L279.8,39.2L281.1,40.6L282.5,42L283.9,43.5L285.2,45.1L286.6,46.7L287.9,48.3L289.3,50L290.6,51.7L291.9,53.3L293.3,54.9L294.6,56.5L296,58.1L297.4,59.5L298.7,60.9L300.1,62.3L301.4,63.5L302.8,64.7L304.1,65.8L305.4,66.8L306.8,67.8L308.1,68.6L309.5,69.4L310.9,70.1L312.2,70.8L313.6,71.3L314.9,71.8L316.3,72.3L317.6,72.7L318.9,73L320.3,73.3L321.6,73.6L323,73.8L324.4,74L325.7,74.2L327,74.3L328.4,74.4L329.8,74.5L331.1,74.6L332.5,74.7L333.8,74.8L335.1,74.8L336.5,74.8L337.9,74.9L339.2,74.9L340.6,74.9L341.9,74.9L343.3,75L344.6,75L345.9,75L347.3,75L348.6,75L350,75L350,75Z" fill="var(--green)" opacity="0.3"/><path d="M188,75.5L188.7,75.3L189.3,75.1L190,74.7L190.7,74.4L191.4,74.1L192.1,73.8L192.7,73.6L193.4,73.5L194.1,73.4L194.8,73.6L195.4,73.8L196.1,74.2L196.8,74.8L197.4,75.4L198.1,76L198.8,76.7L199.5,77.2L200.2,77.7L200.8,78L201.5,78L202.2,77.8L202.8,77.4L203.5,76.6L204.2,75.7L204.9,74.6L205.6,73.4L206.2,72.2L206.9,71.1L207.6,70.2L208.3,69.7L208.9,69.5L209.6,69.8L210.3,70.6L210.9,71.8L211.6,73.4L212.3,75.3L213,77.4L213.7,79.4L214.3,81.3L215,82.8L215.7,83.9L216.3,84.2L217,83.8L217.7,82.7L218.4,80.8L219.1,78.3L219.7,75.2L220.4,71.9L221.1,68.6L221.8,65.5L222.4,63L223.1,61.3L223.8,60.5L224.4,60.9L225.1,62.5L225.8,65.3L226.5,69.1L227.2,73.6L227.8,78.6L228.5,83.6L229.2,88.2L229.8,92.1L230.5,94.9L231.2,96.1L231.9,95.8L232.6,93.7L233.2,90L233.9,84.8L234.6,78.5L235.3,71.5L235.9,64.5L236.6,57.9L237.3,52.3L237.9,48.3L238.6,46.2L239.3,46.4L240,48.8L240.7,53.6L241.3,60.2L242,68.4L242.7,77.5L243.3,86.8L244,95.5L244.7,103L245.4,108.5L246.1,111.5L246.7,111.7L247.4,109L248.1,103.5L248.8,95.4L249.4,85.5L250.1,74.4L250.8,63L251.4,52.2L252.1,43L252.8,36L253.5,31.9L254.2,31.1L254.8,33.9L255.5,39.9L256.2,48.9L256.9,60.1L257.5,72.8L258.2,85.8L258.9,98.3L259.6,109.1L260.2,117.4L260.9,122.4L261.6,123.8L262.3,121.3L262.9,115.2L263.6,105.8L264.3,93.9L264.9,80.5L265.6,66.5L266.3,53.1L267,41.3L267.6,32.2L268.3,26.4L269,24.4L269.7,26.4L270.4,32.2L271,41.3L271.7,53.1L272.4,66.5L273.1,80.5L273.7,93.9L274.4,105.8L275.1,115.2L275.8,121.3L276.4,123.8L277.1,122.4L277.8,117.4L278.4,109.1L279.1,98.3L279.8,85.8L280.5,72.8L281.1,60.1L281.8,48.9L282.5,39.9L283.2,33.9L283.9,31.1L284.5,31.9L285.2,36L285.9,43L286.6,52.2L287.2,63L287.9,74.4L288.6,85.5L289.3,95.4L289.9,103.5L290.6,109L291.3,111.7L291.9,111.5L292.6,108.5L293.3,103L294,95.5L294.6,86.8L295.3,77.5L296,68.4L296.7,60.2L297.4,53.6L298,48.8L298.7,46.4L299.4,46.2L300.1,48.3L300.7,52.3L301.4,57.9L302.1,64.5L302.8,71.5L303.4,78.5L304.1,84.8L304.8,90L305.4,93.7L306.1,95.8L306.8,96.1L307.5,94.9L308.1,92.1L308.8,88.2L309.5,83.6L310.2,78.6L310.9,73.6L311.5,69.1L312.2,65.3L312.9,62.5L313.6,60.9L314.2,60.5L314.9,61.3L315.6,63L316.3,65.5L316.9,68.6L317.6,71.9L318.3,75.2L318.9,78.3L319.6,80.8L320.3,82.7L321,83.8L321.6,84.2L322.3,83.9L323,82.8L323.7,81.3L324.4,79.4L325,77.4L325.7,75.3L326.4,73.4L327,71.8L327.7,70.6L328.4,69.8L329.1,69.5L329.8,69.7L330.4,70.2L331.1,71.1L331.8,72.2L332.5,73.4L333.1,74.6L333.8,75.7L334.5,76.6L335.1,77.4L335.8,77.8L336.5,78L337.2,78L337.9,77.7L338.5,77.2L339.2,76.7L339.9,76L340.6,75.4L341.2,74.8L341.9,74.2L342.6,73.8L343.3,73.6L343.9,73.4L344.6,73.5L345.3,73.6L345.9,73.8L346.6,74.1L347.3,74.4L348,74.7L348.6,75.1L349.3,75.3L350,75.5" stroke="var(--blue)" stroke-width="1.8" fill="none" stroke-linejoin="round"/><text x="269" y="152" fill="var(--text)" text-anchor="middle">large momentum</text></svg><!-- /fig --><figcaption>The same density with a slow winding and a fast one. The ripples carry the momentum.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Speed and energy of a packet</span>
+<p>An electron is in a Gaussian packet with \(k_0=5\) nm⁻¹ and \(\Delta x=0.5\) nm. Find its mean momentum, its speed and its mean kinetic energy.</p>
+<ol>
+<li><b>Momentum.</b> \(\hbar k_0=1.055\times10^{-34}\times5\times10^{9}=5.27\times10^{-25}\) kg·m/s.</li>
+<li><b>Speed.</b> Divide by \(9.11\times10^{-31}\) kg: 579 km/s, or 0.58 nm each femtosecond.</li>
+<li><b>Energy.</b> The average of \(k^2\) is \(k_0^2+(\Delta k)^2=25+1=26\) nm⁻². Here \(\Delta k=1/(2\Delta x)\), which the next section explains.</li>
+<li><b>In electron volts.</b> \(\hbar^2/2m=0.0381\) eV·nm², so \(K=0.0381\times26=0.991\) eV.</li>
+</ol>
+<p>The spread adds energy too. A packet at rest on average still has kinetic energy.</p>
+</div>
+<h3>The order matters</h3>
+<p>Multiply by \(x\) and then take the slope, or the other way round. The answers differ.</p>
+<div class="box why"><span class="tag">Derivation · The basic commutator</span>
+<p>Let both orders act on any \(\psi\).</p>
+\[
+\hat x\hat p\,\psi=-i\hbar x\psi'
+\]
+\[
+\hat p\hat x\,\psi=-i\hbar(x\psi)'=-i\hbar\psi-i\hbar x\psi'
+\]
+<p>Subtract. The terms with \(\psi'\) cancel:</p>
+\[
+[\hat x,\hat p]=\hat x\hat p-\hat p\hat x=i\hbar .
+\]
+<p>The bracket is called a <b>commutator</b>. When it is not zero, the two quantities cannot both be sharp. That is the next section.</p>
+</div>
+<table>
+<tr><th>Quantity</th><th>Operator</th><th>Sharp in</th></tr>
+<tr><td>Position</td><td>multiply by \(x\)</td><td>a spike at one place</td></tr>
+<tr><td>Momentum</td><td>\(-i\hbar\,d/dx\)</td><td>\(e^{ikx}\)</td></tr>
+<tr><td>Kinetic energy</td><td>\(-(\hbar^2/2m)\,d^2/dx^2\)</td><td>\(e^{\pm ikx}\) and any mix of the two</td></tr>
+<tr><td>Energy</td><td>\(\hat H=\hat K+V(x)\)</td><td>the stationary states of Unit 2</td></tr>
+</table>
+<div class="box mistake"><span class="tag">Common mistake · Squaring the average</span>
+<p>\(\langle p^2\rangle\) is not \(\langle p\rangle^2\). A standing wave has \(\langle p\rangle=0\), and it still has kinetic energy. The gap between the two is \((\Delta p)^2\).</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The uncertainty principle</h2>
+<p class="lead-in">Can you build a wave that is short, and yet has one definite wavelength?</p>
+<p>No. To say what the wavelength is, you need many ripples in a row. A short burst holds only a few. To make one, add waves with many values of \(k\), timed so that they agree in one place and cancel elsewhere. The shorter the burst, the more values of \(k\) it takes.</p>
+<figure class="fig"><!-- fig:trade --><svg viewBox="0 0 360 236" role="img" aria-label="Three packets on the left from narrow to wide, and their wave numbers on the right from wide to narrow."><text x="90" y="16" fill="var(--text-muted)" text-anchor="middle">position</text><text x="270" y="16" fill="var(--text-muted)" text-anchor="middle">wave number</text><path d="M10,84L170,84" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M190,84L350,84" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M10,84L10,84L11.3,84L12.7,84L14,84L15.3,84L16.7,84L18,84L19.3,84L20.7,84L22,84L23.3,84L24.7,84L26,84L27.3,84L28.7,84L30,84L31.3,84L32.7,84L34,84L35.3,84L36.7,84L38,84L39.3,84L40.7,84L42,84L43.3,84L44.7,84L46,84L47.3,84L48.7,84L50,84L51.3,84L52.7,84L54,84L55.3,84L56.7,84L58,84L59.3,84L60.7,84L62,84L63.3,84L64.7,84L66,84L67.3,84L68.7,83.9L70,83.9L71.3,83.7L72.7,83.4L74,82.9L75.3,82L76.7,80.4L78,78.1L79.3,74.6L80.7,70L82,64.2L83.3,57.4L84.7,50.1L86,43.1L87.3,37.3L88.7,33.4L90,32L91.3,33.4L92.7,37.3L94,43.1L95.3,50.1L96.7,57.4L98,64.2L99.3,70L100.7,74.6L102,78.1L103.3,80.4L104.7,82L106,82.9L107.3,83.4L108.7,83.7L110,83.9L111.3,83.9L112.7,84L114,84L115.3,84L116.7,84L118,84L119.3,84L120.7,84L122,84L123.3,84L124.7,84L126,84L127.3,84L128.7,84L130,84L131.3,84L132.7,84L134,84L135.3,84L136.7,84L138,84L139.3,84L140.7,84L142,84L143.3,84L144.7,84L146,84L147.3,84L148.7,84L150,84L151.3,84L152.7,84L154,84L155.3,84L156.7,84L158,84L159.3,84L160.7,84L162,84L163.3,84L164.7,84L166,84L167.3,84L168.7,84L170,84L170,84Z" fill="var(--green)" opacity="0.45"/><path d="M190,84L190,83.7L191.3,83.6L192.7,83.6L194,83.5L195.3,83.5L196.7,83.4L198,83.3L199.3,83.2L200.7,83.1L202,83L203.3,82.9L204.7,82.7L206,82.6L207.3,82.4L208.7,82.3L210,82.1L211.3,81.9L212.7,81.6L214,81.4L215.3,81.1L216.7,80.8L218,80.5L219.3,80.2L220.7,79.9L222,79.5L223.3,79.1L224.7,78.7L226,78.3L227.3,77.9L228.7,77.4L230,76.9L231.3,76.4L232.7,75.9L234,75.4L235.3,74.8L236.7,74.3L238,73.7L239.3,73.1L240.7,72.5L242,72L243.3,71.4L244.7,70.8L246,70.2L247.3,69.7L248.7,69.1L250,68.6L251.3,68L252.7,67.5L254,67.1L255.3,66.6L256.7,66.2L258,65.8L259.3,65.4L260.7,65.1L262,64.8L263.3,64.6L264.7,64.4L266,64.2L267.3,64.1L268.7,64L270,64L271.3,64L272.7,64.1L274,64.2L275.3,64.4L276.7,64.6L278,64.8L279.3,65.1L280.7,65.4L282,65.8L283.3,66.2L284.7,66.6L286,67.1L287.3,67.5L288.7,68L290,68.6L291.3,69.1L292.7,69.7L294,70.2L295.3,70.8L296.7,71.4L298,72L299.3,72.5L300.7,73.1L302,73.7L303.3,74.3L304.7,74.8L306,75.4L307.3,75.9L308.7,76.4L310,76.9L311.3,77.4L312.7,77.9L314,78.3L315.3,78.7L316.7,79.1L318,79.5L319.3,79.9L320.7,80.2L322,80.5L323.3,80.8L324.7,81.1L326,81.4L327.3,81.6L328.7,81.9L330,82.1L331.3,82.3L332.7,82.4L334,82.6L335.3,82.7L336.7,82.9L338,83L339.3,83.1L340.7,83.2L342,83.3L343.3,83.4L344.7,83.5L346,83.5L347.3,83.6L348.7,83.6L350,83.7L350,84Z" fill="var(--pink, #d147bd)" opacity="0.45"/><path d="M10,152L170,152" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M190,152L350,152" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M10,152L10,152L11.3,152L12.7,152L14,152L15.3,152L16.7,152L18,152L19.3,152L20.7,152L22,152L23.3,152L24.7,152L26,152L27.3,152L28.7,152L30,152L31.3,152L32.7,152L34,152L35.3,152L36.7,152L38,152L39.3,152L40.7,152L42,152L43.3,152L44.7,151.9L46,151.9L47.3,151.9L48.7,151.8L50,151.7L51.3,151.6L52.7,151.5L54,151.3L55.3,151.1L56.7,150.8L58,150.4L59.3,149.9L60.7,149.3L62,148.6L63.3,147.8L64.7,146.8L66,145.6L67.3,144.3L68.7,142.8L70,141.1L71.3,139.2L72.7,137.2L74,135.1L75.3,132.8L76.7,130.5L78,128.2L79.3,125.9L80.7,123.6L82,121.6L83.3,119.7L84.7,118.1L86,116.8L87.3,115.8L88.7,115.2L90,115L91.3,115.2L92.7,115.8L94,116.8L95.3,118.1L96.7,119.7L98,121.6L99.3,123.6L100.7,125.9L102,128.2L103.3,130.5L104.7,132.8L106,135.1L107.3,137.2L108.7,139.2L110,141.1L111.3,142.8L112.7,144.3L114,145.6L115.3,146.8L116.7,147.8L118,148.6L119.3,149.3L120.7,149.9L122,150.4L123.3,150.8L124.7,151.1L126,151.3L127.3,151.5L128.7,151.6L130,151.7L131.3,151.8L132.7,151.9L134,151.9L135.3,151.9L136.7,152L138,152L139.3,152L140.7,152L142,152L143.3,152L144.7,152L146,152L147.3,152L148.7,152L150,152L151.3,152L152.7,152L154,152L155.3,152L156.7,152L158,152L159.3,152L160.7,152L162,152L163.3,152L164.7,152L166,152L167.3,152L168.7,152L170,152L170,152Z" fill="var(--green)" opacity="0.45"/><path d="M190,152L190,152L191.3,152L192.7,152L194,152L195.3,152L196.7,152L198,152L199.3,152L200.7,152L202,152L203.3,152L204.7,152L206,152L207.3,152L208.7,152L210,152L211.3,152L212.7,152L214,152L215.3,152L216.7,152L218,152L219.3,152L220.7,152L222,152L223.3,152L224.7,152L226,151.9L227.3,151.9L228.7,151.9L230,151.8L231.3,151.7L232.7,151.6L234,151.5L235.3,151.3L236.7,151L238,150.7L239.3,150.3L240.7,149.8L242,149.2L243.3,148.5L244.7,147.6L246,146.6L247.3,145.4L248.7,144.1L250,142.5L251.3,140.9L252.7,139L254,137L255.3,134.9L256.7,132.8L258,130.6L259.3,128.4L260.7,126.3L262,124.3L263.3,122.5L264.7,121L266,119.7L267.3,118.8L268.7,118.2L270,118L271.3,118.2L272.7,118.8L274,119.7L275.3,121L276.7,122.5L278,124.3L279.3,126.3L280.7,128.4L282,130.6L283.3,132.8L284.7,134.9L286,137L287.3,139L288.7,140.9L290,142.5L291.3,144.1L292.7,145.4L294,146.6L295.3,147.6L296.7,148.5L298,149.2L299.3,149.8L300.7,150.3L302,150.7L303.3,151L304.7,151.3L306,151.5L307.3,151.6L308.7,151.7L310,151.8L311.3,151.9L312.7,151.9L314,151.9L315.3,152L316.7,152L318,152L319.3,152L320.7,152L322,152L323.3,152L324.7,152L326,152L327.3,152L328.7,152L330,152L331.3,152L332.7,152L334,152L335.3,152L336.7,152L338,152L339.3,152L340.7,152L342,152L343.3,152L344.7,152L346,152L347.3,152L348.7,152L350,152L350,152Z" fill="var(--pink, #d147bd)" opacity="0.45"/><path d="M10,220L170,220" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M190,220L350,220" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M10,220L10,219.5L11.3,219.5L12.7,219.4L14,219.3L15.3,219.2L16.7,219.1L18,219L19.3,218.9L20.7,218.8L22,218.6L23.3,218.5L24.7,218.3L26,218.1L27.3,217.9L28.7,217.7L30,217.5L31.3,217.2L32.7,217L34,216.7L35.3,216.4L36.7,216L38,215.7L39.3,215.3L40.7,214.9L42,214.5L43.3,214.1L44.7,213.6L46,213.2L47.3,212.7L48.7,212.1L50,211.6L51.3,211.1L52.7,210.5L54,209.9L55.3,209.3L56.7,208.7L58,208.1L59.3,207.5L60.7,206.9L62,206.3L63.3,205.7L64.7,205.1L66,204.5L67.3,203.9L68.7,203.3L70,202.7L71.3,202.2L72.7,201.6L74,201.1L75.3,200.7L76.7,200.2L78,199.8L79.3,199.5L80.7,199.1L82,198.8L83.3,198.6L84.7,198.4L86,198.2L87.3,198.1L88.7,198L90,198L91.3,198L92.7,198.1L94,198.2L95.3,198.4L96.7,198.6L98,198.8L99.3,199.1L100.7,199.5L102,199.8L103.3,200.2L104.7,200.7L106,201.1L107.3,201.6L108.7,202.2L110,202.7L111.3,203.3L112.7,203.9L114,204.5L115.3,205.1L116.7,205.7L118,206.3L119.3,206.9L120.7,207.5L122,208.1L123.3,208.7L124.7,209.3L126,209.9L127.3,210.5L128.7,211.1L130,211.6L131.3,212.1L132.7,212.7L134,213.2L135.3,213.6L136.7,214.1L138,214.5L139.3,214.9L140.7,215.3L142,215.7L143.3,216L144.7,216.4L146,216.7L147.3,217L148.7,217.2L150,217.5L151.3,217.7L152.7,217.9L154,218.1L155.3,218.3L156.7,218.5L158,218.6L159.3,218.8L160.7,218.9L162,219L163.3,219.1L164.7,219.2L166,219.3L167.3,219.4L168.7,219.5L170,219.5L170,220Z" fill="var(--green)" opacity="0.45"/><path d="M190,220L190,220L191.3,220L192.7,220L194,220L195.3,220L196.7,220L198,220L199.3,220L200.7,220L202,220L203.3,220L204.7,220L206,220L207.3,220L208.7,220L210,220L211.3,220L212.7,220L214,220L215.3,220L216.7,220L218,220L219.3,220L220.7,220L222,220L223.3,220L224.7,220L226,220L227.3,220L228.7,220L230,220L231.3,220L232.7,220L234,220L235.3,220L236.7,220L238,220L239.3,220L240.7,220L242,220L243.3,220L244.7,220L246,220L247.3,220L248.7,220L250,219.9L251.3,219.8L252.7,219.6L254,219.3L255.3,218.6L256.7,217.4L258,215.5L259.3,212.7L260.7,208.8L262,203.7L263.3,197.6L264.7,191L266,184.5L267.3,179L268.7,175.3L270,174L271.3,175.3L272.7,179L274,184.5L275.3,191L276.7,197.6L278,203.7L279.3,208.8L280.7,212.7L282,215.5L283.3,217.4L284.7,218.6L286,219.3L287.3,219.6L288.7,219.8L290,219.9L291.3,220L292.7,220L294,220L295.3,220L296.7,220L298,220L299.3,220L300.7,220L302,220L303.3,220L304.7,220L306,220L307.3,220L308.7,220L310,220L311.3,220L312.7,220L314,220L315.3,220L316.7,220L318,220L319.3,220L320.7,220L322,220L323.3,220L324.7,220L326,220L327.3,220L328.7,220L330,220L331.3,220L332.7,220L334,220L335.3,220L336.7,220L338,220L339.3,220L340.7,220L342,220L343.3,220L344.7,220L346,220L347.3,220L348.7,220L350,220L350,220Z" fill="var(--pink, #d147bd)" opacity="0.45"/></svg><!-- /fig --><figcaption>Three packets and their wave numbers. Narrow on the left is wide on the right.</figcaption></figure>
+<div class="box key"><span class="tag">Key idea · Position against momentum</span>
+\[
+\Delta x\,\Delta p\ge\frac{\hbar}{2}
+\]
+<p>A Gaussian packet reaches the limit: \(\Delta x\,\Delta k=\tfrac12\). Every other shape has a larger product.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · A square is never negative</span>
+<p>Put the averages at zero by moving the origin and adding a phase. For any real number \(s\), this area cannot be negative:</p>
+\[
+\int\left|x\psi+s\hbar\frac{d\psi}{dx}\right|^2dx\ \ge 0 .
+\]
+<p>Multiply out. The first and last terms are \((\Delta x)^2\) and \(s^2(\Delta p)^2\). The middle one is \(s\hbar\int x\,\frac{d}{dx}|\psi|^2dx\). Integrate it by parts, and it is \(-s\hbar\). So</p>
+\[
+(\Delta x)^2-s\hbar+s^2(\Delta p)^2\ge0
+\]
+<p>for every \(s\). A parabola in \(s\) that never goes below zero has \(\hbar^2\le4(\Delta x)^2(\Delta p)^2\). That is the principle.</p>
+<p>Equality needs the square itself to vanish: \(\psi'=-x\psi/(s\hbar)\). Its solution is the Gaussian.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Squeezing an electron</span>
+<p>Squeeze the packet of section 3 from 0.5 nm to 0.15 nm, and keep \(k_0=5\) nm⁻¹. What changes?</p>
+<ol>
+<li><b>Spread in wave number.</b> \(\Delta k=1/(2\times0.15)=3.33\) nm⁻¹. It was 1.</li>
+<li><b>Spread in speed.</b> \(3.33\times0.1158=0.386\) nm/fs, or 386 km/s. That is two thirds of the mean speed.</li>
+<li><b>Mean energy.</b> \(0.0381\times(25+11.1)=1.376\) eV. It was 0.991 eV.</li>
+</ol>
+<p>The mean momentum did not change. The squeeze cost 0.385 eV. Someone had to supply it.</p>
+</div>
+<h3>Why atoms have a size</h3>
+<p>Hold an electron within \(\Delta x\) and it has at least \((\hbar/2\Delta x)^2/2m\) of kinetic energy. At 0.05 nm that is 3.8 eV. At a tenth of the distance it is a hundred times more. The pull of the nucleus cannot pay for that. So the electron settles where the two bargain: about 0.05 nm. Unit 5 does the sum.</p>
+<div class="box mistake"><span class="tag">Common mistake · Blaming the tools</span>
+<p>The principle does not say that measuring is clumsy. \(\Delta x\) and \(\Delta p\) describe the <i>state</i>. Prepare a thousand electrons alike. Measure \(x\) on half of them and \(p\) on the others, with perfect tools. The two lists still have spreads whose product is at least \(\hbar/2\).</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>How a packet moves and spreads</h2>
+<p class="lead-in">Let the electron go. Where is it ten femtoseconds later?</p>
+<p>For that you need to know how \(\psi\) changes in time. A wave \(e^{i(kx-\omega t)}\) has momentum \(\hbar k\) and energy \(\hbar\omega\). For a free particle \(E=p^2/2m\). So we want an equation in which one time slope matches two space slopes.</p>
+<div class="box key"><span class="tag">Key idea · The Schrödinger equation</span>
+\[
+i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\,\psi
+\]
+<p>The right side is the energy operator \(\hat H\) acting on \(\psi\). Give it \(\psi\) at one moment and it gives \(\psi\) at every later one.</p>
+</div>
+<p>This is a law of nature. The argument above makes it reasonable. Experiments make it trusted. It keeps the total probability at 1, which a law for \(\psi\) must do.</p>
+<h3>Two speeds</h3>
+<p>Put \(e^{i(kx-\omega t)}\) in the free equation and you get \(\omega=\hbar k^2/2m\). One crest moves at \(\omega/k=\hbar k/2m\). That is <i>half</i> of \(p/m\). Did something go wrong?</p>
+<div class="box why"><span class="tag">Derivation · The packet’s own speed</span>
+<p>Add two waves close in \(k\), with frequencies to match. Their sum is a fast ripple inside a slow envelope. The envelope peaks where the two phases agree:</p>
+\[
+\Delta k\,x-\Delta\omega\,t=0 .
+\]
+<p>So the envelope moves at \(\Delta\omega/\Delta k\), which becomes the slope</p>
+\[
+v=\frac{d\omega}{dk}=\frac{\hbar k}{m}=\frac pm .
+\]
+<p>This is the <b>group velocity</b>. The electron is found where the envelope is, so this is the speed you would time. The crest speed \(\omega/k\) is the <b>phase velocity</b>. Nothing measurable moves with it.</p>
+</div>
+<h3>Why it grows</h3>
+<p>The packet holds a spread of momenta, \(\Delta p=\hbar/2\sigma\), so a spread of speeds \(\Delta v=\hbar/2m\sigma\). The fast parts get ahead and the slow ones fall behind. After a time \(t\) that alone would give a width \(\Delta v\,t\). It adds to the starting width \(\sigma\) like two independent errors, as squares:</p>
+\[
+\Delta x(t)=\sigma\sqrt{1+\left(\frac t\tau\right)^2},\qquad \tau=\frac{2m\sigma^2}{\hbar}.
+\]
+<p>Solving the Schrödinger equation for a Gaussian gives exactly this.</p>
+<div class="box ex"><span class="tag">Worked example · Ten femtoseconds of freedom</span>
+<p>An electron packet starts with \(\sigma=0.5\) nm and \(k_0=4\) nm⁻¹. Where is it after 10 fs, and how wide? For an electron \(\hbar/m=0.1158\) nm²/fs.</p>
+<ol>
+<li><b>Distance.</b> \(v=0.1158\times4=0.463\) nm/fs, so it has gone 4.63 nm.</li>
+<li><b>Spreading time.</b> \(\tau=2\times0.25/0.1158=4.32\) fs.</li>
+<li><b>Width.</b> \(0.5\sqrt{1+(10/4.32)^2}=0.5\times2.52=1.26\) nm.</li>
+</ol>
+<p>A femtosecond is a millionth of a billionth of a second. Loose electrons spread out fast.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same start with more mass</span>
+<p>Give the particle four times the mass and the same \(\sigma\), and wait the same 10 fs.</p>
+<ol>
+<li><b>Spreading time.</b> It goes as the mass: \(4\times4.32=17.3\) fs.</li>
+<li><b>Width.</b> \(0.5\sqrt{1+(10/17.3)^2}=0.578\) nm.</li>
+</ol>
+<p>Now take a grain of dust of \(10^{-15}\) kg, known to within 1 µm. Its \(\tau\) is \(2\times10^{-15}\times10^{-12}/10^{-34}\), or about \(2\times10^{7}\) s. That is more than half a year to grow by 40%. Dust has edges. Electrons do not.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · It does not fall apart</span>
+<p>A wide packet is not a broken electron. Look, and you find one whole electron at one place. What spreads is the range of places where that might be.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Two more dimensions.</b> The line is a teaching tool. In space \(\psi\) depends on \(x\), \(y\) and \(z\), and \(|\psi|^2\) is a chance per volume. Unit 5 goes there.</li>
+<li><b>Forces.</b> Every packet here was free. Units 2 and 3 add a potential.</li>
+<li><b>Spin.</b> An electron also carries a spin, which no function of \(x\) can hold. Unit 4 starts from it.</li>
+<li><b>High speed.</b> \(E=p^2/2m\) fails near the speed of light. At 1 eV an electron moves at 0.2% of it, so here the error is tiny.</li>
+<li><b>What a measurement is.</b> We used the rule “\(\psi\) becomes a spike where you found it”. The rule works. Why it holds is still argued about.</li>
+</ul>
+<p>Next is Unit 2: shut the electron in, and only some energies fit.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-1-wave-functions" target="_blank" rel="noopener">OpenStax University Physics 3, 7.1</a>: the density, normalization and expectation values.</li>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-2-the-heisenberg-uncertainty-principle" target="_blank" rel="noopener">OpenStax University Physics 3, 7.2</a>: the principle, and that the Gaussian has the least product.</li>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/7-3-the-schrodinger-equation" target="_blank" rel="noopener">OpenStax University Physics 3, 7.3</a>: the time-dependent equation and its plane waves.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
