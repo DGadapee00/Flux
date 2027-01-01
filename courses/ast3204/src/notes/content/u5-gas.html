@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light through a star’s gas</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3204 · Stellar Astronomy · Unit 3</div>
+  <h1>Light through a star’s gas</h1>
+  <p class="lede">Starlight does not come from a surface. It comes out of a depth of gas that stops it, sends it off again and stops it again. This unit asks how far light gets, why the trip out takes so long, and how a dark line can be used to count atoms.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>How far can you see?</a>
+    <a href="#s2"><span>2</span>What does the blocking?</a>
+    <a href="#s3"><span>3</span>The long walk out</a>
+    <a href="#s4"><span>4</span>How many atoms made this line?</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>How far can you see?</h2>
+<p class="lead-in">Stand in fog and look at a street lamp. Walk away from it. The lamp does not go out at some fixed distance. It fades. What sets how fast?</p>
+<p>Each bit of gas in the way takes the same share of the light that reaches it. Call the blocking area of one kilogram of gas its <b>opacity</b> \(\kappa\), in m²/kg. Call the density \(\rho\). Then a metre of gas takes out the share \(\kappa\rho\).</p>
+<div class="box why"><span class="tag">Derivation · Why light fades as e to a power</span>
+<p>A thin slice of thickness \(dx\) takes the share \(\kappa\rho\,dx\) of the light \(I\) that reaches it:</p>
+\[
+dI = -\kappa\rho\,I\,dx .
+\]
+<p>Divide by \(I\) and add up all the slices from 0 to \(L\):</p>
+\[
+\ln\frac{I}{I_0} = -\kappa\rho L .
+\]
+<p>So the light falls as \(I=I_0e^{-\kappa\rho L}\). Equal steps take equal shares, never equal amounts.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Optical depth</span>
+\[
+I = I_0\,e^{-\tau}, \qquad \tau = \kappa\rho L = \frac{L}{\ell}, \qquad \ell = \frac{1}{\kappa\rho}
+\]
+<p>\(\ell\) is the <b>mean free path</b>: how far light goes, on average, before the gas stops it. \(\tau\) is the <b>optical depth</b>: how many mean free paths are in the way.</p>
+</div>
+<p>An optical depth of 1 leaves 37% of the light. At 3 it is 5%. At 10 it is 1 part in 22,000.</p>
+<div class="box ex"><span class="tag">Worked example · The Sun’s visible surface</span>
+<p>In the layer we see, the density is about \(2\times10^{-4}\) kg/m³, a few thousand times thinner than air. The opacity is about 0.03 m²/kg. How much light crosses 300 km of it?</p>
+<ol>
+<li><b>Mean free path.</b> \(\ell = 1/(0.03\times2\times10^{-4}) = 1.67\times10^{5}\) m, or 167 km.</li>
+<li><b>Optical depth.</b> \(300/167 = 1.8\).</li>
+<li><b>Light left.</b> \(e^{-1.8} = 0.165\), so 16.5%.</li>
+</ol>
+<p>So you can see a few hundred kilometres into the Sun and no farther. Its radius is 696,000 km. A layer that thin looks like a sharp edge.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="Light from deep in the gas is stopped. Light from one optical depth down gets out"><rect x="10" y="40" width="340" height="34" fill="rgba(240,172,95,.10)"/><rect x="10" y="74" width="340" height="34" fill="rgba(240,172,95,.22)"/><rect x="10" y="108" width="340" height="34" fill="rgba(240,172,95,.40)"/><rect x="10" y="142" width="340" height="34" fill="rgba(240,172,95,.62)"/><polyline points="10,108 350,108" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/><text x="346" y="102" fill="var(--green)" text-anchor="end" font-size="12">one optical depth down</text><polyline points="90,106 90,20" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round"/><polygon points="90,12 94,20 86,20" fill="var(--text)"/><text x="98" y="24" fill="var(--text-muted)" text-anchor="start" font-size="12">gets out</text><polyline points="50,168 62,150 44,140 66,128" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><circle cx="66" cy="128" r="4" fill="var(--red)" stroke="none" stroke-width="1.5"/><text x="76" y="150" fill="var(--text)" text-anchor="start" font-size="12">stopped on the way</text><text x="14" y="192" fill="var(--text-muted)" text-anchor="start" font-size="12">deeper, hotter, thicker</text><text x="346" y="56" fill="var(--text-muted)" text-anchor="end" font-size="12">high, cool, thin</text></svg><figcaption>You see down to an optical depth of about 1. Light from deeper is stopped before it gets out.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Fog on a road</span>
+<p>Fog holds about 0.05 grams of water in each cubic metre, in drops 10 micrometres wide. Such drops block about 300 m²/kg. How far off can you see a lamp?</p>
+<ol>
+<li><b>Mean free path.</b> \(\ell = 1/(300\times5\times10^{-5}) = 67\) m.</li>
+<li><b>At 200 m.</b> \(\tau = 200/67 = 3\), and \(e^{-3} = 0.05\).</li>
+<li><b>What you see.</b> Only a twentieth of the lamp’s direct light is left. The rest is scattered into a glow with no shape.</li>
+</ol>
+<p>A star’s visible surface is like that: the distance into a fog at which shapes are lost.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The surface is not where the gas ends</span>
+<p>The gas goes on above the layer you see, and far below it. Look at a wavelength that the gas blocks more strongly and your “surface” is higher up. There is one for each wavelength.</p>
+</div>
+<p>That last point explains the dark lines of Unit 2. At the wavelength of a line the gas blocks more, so you see down only to a higher layer. Higher layers of a star like the Sun are cooler and give less light. So the line is dark.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>What does the blocking?</h2>
+<p class="lead-in">A flame is clear enough to see through. The gas of a star at the same heat is not. What in it gets in the way?</p>
+<p>Three things matter in turn as the gas gets hotter.</p>
+<ul>
+<li><b>Loosely held electrons.</b> Near 6000 K some hydrogen atoms pick up a second electron. It is held so weakly that visible light can knock it off. These ions are rare, and they still do most of the blocking at the Sun’s surface.</li>
+<li><b>Heavy atoms.</b> At a few million kelvins hydrogen and helium have lost all their electrons. Iron and other heavy atoms still hold some, and light is used up knocking them out. This blocking falls steeply with heat.</li>
+<li><b>Free electrons.</b> In very hot, thin gas almost nothing is left but loose electrons. They scatter light the same way at any temperature.</li>
+</ul>
+<div class="box key"><span class="tag">Key idea · Two rules for opacity</span>
+\[
+\kappa_{\text{atoms}} \propto \rho\,T^{-3.5}
+\]
+\[
+\kappa_{\text{electrons}} = 0.02\,(1+X)\ \frac{\text{m}^2}{\text{kg}}
+\]
+<p>The first is <b>Kramers’ rule</b>. In the second, \(X\) is the share of hydrogen by mass: 0.7 for fresh gas. It is a floor. Hot gas does not get clearer than this.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Hotter and clearer</span>
+<p>One layer inside a star is at 4 million K. Another, at the same density, is at 8 million K. How do their opacities compare, by Kramers’ rule?</p>
+<ol>
+<li><b>Ratio of temperatures.</b> \(8/4=2\).</li>
+<li><b>Raise it to the power.</b> \(2^{-3.5} = 0.088\).</li>
+<li><b>See it in the lab.</b> Where light went 1 cm before, it now goes 11 cm.</li>
+</ol>
+<p>The hotter layer blocks less than a tenth as much. This is why light leaves a heavy star so easily: its inside is hotter.</p>
+</div>
+<h3>How bright can a star be?</h3>
+<p>Light carries momentum. When an electron scatters it, the electron gets a push. Turn up the light far enough and the push beats gravity.</p>
+<div class="box why"><span class="tag">Derivation · The Eddington limit</span>
+<p>At a distance \(r\) from the middle, each square metre gets a power \(L/4\pi r^2\). Light carries momentum equal to its energy over \(c\). A kilogram of gas blocks \(\kappa\) square metres, so it is pushed with a force</p>
+\[
+F_{\text{light}} = \frac{\kappa L}{4\pi r^2 c}.
+\]
+<p>Gravity pulls the same kilogram with \(GM/r^2\). Set them equal. The \(r^2\) cancels, so the answer is the same at any distance:</p>
+\[
+L_{\text{max}} = \frac{4\pi GMc}{\kappa}.
+\]
+<p>With \(\kappa = 0.034\) m²/kg this is about 38,000 Suns of light for each Sun of mass.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The Sun’s safety margin</span>
+<p>How close is the Sun to blowing itself apart with light?</p>
+<ol>
+<li><b>Its limit.</b> \(4\pi\times6.67\times10^{-11}\times1.99\times10^{30}\times3.00\times10^{8}/0.034 = 1.47\times10^{31}\) W.</li>
+<li><b>Its light.</b> \(3.83\times10^{26}\) W.</li>
+<li><b>Compare.</b> The Sun gives one part in 38,000 of its limit.</li>
+</ol>
+<p>A star of 50 Suns gives nearly a million Suns of light, and its limit is under two million. Such stars shed gas all their lives. This is why no star is a thousand times the Sun’s mass.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The long walk out</h2>
+<p class="lead-in">Light crosses the radius of the Sun in 2.3 seconds if nothing is in the way. So why does the Sun’s energy take so long to get out?</p>
+<p>Inside the Sun light goes about a centimetre before it is absorbed. The gas then sends it off again, in any direction at all. The next step has nothing to do with the last one. This is a <b>random walk</b>.</p>
+<div class="box why"><span class="tag">Derivation · Steps add like the sides of a right triangle</span>
+<p>After \(N\) steps the distance from the start is \(\vec d = \vec s_1 + \vec s_2 + \dots + \vec s_N\). Square it. You get each step squared, plus cross terms like \(2\,\vec s_1\cdot\vec s_2\):</p>
+\[
+d^2 = N\ell^2 + \text{cross terms}.
+\]
+<p>Each cross term is as likely to be positive as negative. Averaged over many walks they add to nothing. So</p>
+\[
+d = \sqrt{N}\,\ell .
+\]
+<p>To leave a ball of radius \(R\) the walk needs \(d=R\), and so \(N = (R/\ell)^2\) steps.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="A random walk of many short steps from the middle of a ball to its edge"><circle cx="180" cy="95" r="78" fill="rgba(240,172,95,.12)" stroke="var(--gold)" stroke-width="1.5"/><polyline points="180,95 184.3,96.7 180,102.3 173,97.2 178.6,103.8 183.8,99.6 183.4,105.4 190.9,101.8 185.6,100.5 185.9,94.7 182.8,92.7 177.7,85.9 171,88.7 169.4,84.9 162,86.9 168.2,84.5 163.1,90.8 170.4,86.6 166.6,78.9 174.6,75.6 178.9,80.8 175.2,83.4 167.3,86.6 168.7,78.9 170.6,72.2 177.5,75.7 173,82.4 165.4,80 171.4,75 162.9,73.6 154.3,73.9 161.5,70.9 159.6,64.8 153.8,69.4 160,75 161.3,76.1 169.7,74 170.5,67.2 169.1,65.6 166.4,73.2 163.3,77.7 169,81.3 175.9,85.1 175.3,76.6 170.8,70.1 166.7,77.6 159.2,81.5 157.7,88.9 154.6,90.9 148.1,87 155.8,87.1 155.5,81.8 164.2,81.6 170.7,85 171.1,93.3 162.5,94 167.9,96.2 174.8,101.4 173.4,98.9 174.3,106.6 180.7,108.6 179,114.8 185.3,110.5 181.6,110.3 183.1,113 183.5,104.7 184.8,111.1 192.3,115.3 188,122.7 194.6,118.1 197.3,116.7 205.5,119.6 208,119.5 201.3,119.4 203.1,127 195.9,130.9 188.6,130.9 191,137.8 189.5,130 197,127.9 196.5,131.1 194,134.3 189.7,129.4 190.2,125.7 182.1,128.4 177.3,124.2 185.8,126 181.1,124.3 177.7,128.6 180,135.8 172.6,140.1 174.3,139.9 176.1,131.7 173.2,138.4 165.6,139.8 158.3,136 157.7,142.8 159.6,134.4 161.1,130.5 167.8,128.8 168.4,123.8 163.3,129 171.6,130 167.8,133.1 173.9,127.2 181.5,123.3 177.1,129.7 178,126.6 184.8,121.4 186.7,115.6 182.1,122.6 175.9,124.4 167.9,122.5 170.2,114.2 169.3,120.2 165,122 165.5,119.5 171.9,117.6 172,114.8 166.1,121.1 174.1,121 166.1,118.1 158.1,118.4 163.7,118.8 164.9,120.9 172.3,121.4 173.9,115.2 166.9,113.1 164.3,119.8 156.7,118 156,109.5 156.5,113.5 151.4,118 155.8,120 161.8,126.2 162,133.6 164.8,129.3 156.2,128.7 153.3,132 160.7,133.3 163.7,128.6 166.8,126.5 158.3,125.7 154.4,123.1 152.8,129.6 148,122.6 154,118.9 146.3,114.9 150.1,118.8 154.5,113.5 152.7,106 152.3,99.5 150.8,97.7 149.2,101.7 141.8,97.2 147.2,103.9 140.6,103.9 132.1,102.4 135.8,108.8 133.5,110.5 137.4,105.3 139.2,99.6 138.2,104.5 131.1,99.6 138.2,95.8 135,103.9 134.8,109.7 131.2,102.2 132.9,103.4 124.6,103.7 130.7,97.9 133.6,106.1 132.3,99.5 140,95.6 145.7,89.6 154,89.5 159,86.1 163.4,89.8 165.8,85.3 165.5,87 173,86.1 167.3,89.2 165,83.6 171.9,80.1 170.2,88.3 167.4,91.7 169.8,83.4 173.8,76.1 178,73.2 179.5,71.7 185.8,65.7 179.1,61.3 175.1,55.8 178.4,53.5 169.8,53.2 163.9,57.7 155.7,59.5 149.2,64 146.5,70.5 142.5,78.1 145.5,77.8 137.1,79.4 128.9,77 127.9,71.9 126.9,64.8 118.5,62.9 122.7,68 119.2,73.5 127.4,74.2 122.6,70.6 125.7,78.7 118,80.1 109.6,79 105.8,71.6" fill="none" stroke="var(--text)" stroke-width="1.2" stroke-linejoin="round"/><circle cx="180" cy="95" r="3.5" fill="var(--text)" stroke="none" stroke-width="1.5"/><circle cx="105.8" cy="71.6" r="4.5" fill="var(--red)" stroke="none" stroke-width="1.5"/><text x="270" y="40" fill="var(--red)" text-anchor="start" font-size="12">213 steps</text><text x="270" y="56" fill="var(--red)" text-anchor="start" font-size="12">to go 9</text></svg><figcaption>One walk from the middle of a ball nine steps in radius. The rule gives about 81 steps. Single walks vary a lot.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Ten steps to the edge</span>
+<p>A ball is 10 steps in radius. How long does the walk out take?</p>
+<ol>
+<li><b>By the rule.</b> \(10^2=100\) steps, not 10.</li>
+<li><b>Check it by walking.</b> The lab sends 500 photons out and counts. The average is 103.</li>
+<li><b>One photon.</b> Any single walk may take 40 steps or 300. The first in the lab takes 73.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The Sun</span>
+<p>Take \(R = 6.96\times10^{8}\) m and an average step of 1 cm.</p>
+<ol>
+<li><b>Steps.</b> \((6.96\times10^{8}/0.01)^2 = 4.8\times10^{21}\).</li>
+<li><b>Length of the path.</b> \(4.8\times10^{21}\times0.01 = 4.8\times10^{19}\) m, about 5000 light-years.</li>
+<li><b>Time.</b> So 5000 years, in place of 2.3 seconds.</li>
+</ol>
+</div>
+<p>Careful estimates are longer, 100,000 years or more. Steps are far shorter than a centimetre near the middle, where the gas is densest. And the energy spends most of its time stored in the heat of the gas, not in flight.</p>
+<div class="box mistake"><span class="tag">Common mistake · It is not one photon that gets out</span>
+<p>A photon that is absorbed is gone. New ones are sent off in its place. One photon of X-rays made in the core comes out at last as a few thousand photons of visible light. What walks out is the energy.</p>
+</div>
+<p>Neutrinos do not walk. They cross the Sun in a straight line, because almost nothing stops them. So they bring news from the core that is 8 minutes old. Unit 6 follows them.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>How many atoms made this line?</h2>
+<p class="lead-in">In Unit 2 a dark line told you which atoms are there. Can it also tell you how many?</p>
+<p>Measure how much light is missing. Draw a completely black line that takes the same amount, and give its width. That is the <b>equivalent width</b> \(W\). It does not depend on how sharp your spectrograph is.</p>
+<div class="box ex"><span class="tag">Worked example · A line in a spectrum</span>
+<p>A line is a triangle in shape. It is 0.06 nm wide at the top, and at its deepest 80% of the light is missing.</p>
+<ol>
+<li><b>Area of the gap.</b> \(\tfrac12\times0.80\times0.06 = 0.024\) nm.</li>
+<li><b>Say it as a width.</b> A black line 0.024 nm wide, or 24 picometres, would take the same light.</li>
+</ol>
+</div>
+<p>Now add atoms. The width grows in three stages.</p>
+<ol>
+<li><b>Weak.</b> No atom stands in another’s shadow. Twice the atoms take twice the light.</li>
+<li><b>Full.</b> The middle of the line is black. New atoms there have no light left to take. The line widens only a little.</li>
+<li><b>Spreading.</b> There are so many atoms that even those far from the right wavelength take some. The line grows wide <b>wings</b>.</li>
+</ol>
+<div class="box key"><span class="tag">Key idea · The curve of growth</span>
+\[
+\text{weak: } W\propto N \qquad \text{spreading: } W\propto\sqrt{N}
+\]
+<p>In between, \(W\) hardly changes. To count atoms, first find where on the curve your line sits.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 214" role="img" aria-label="The width of a line against the number of atoms: steep, then flat, then a slope of one half"><polyline points="46,24 46,176 346,176" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-linejoin="round"/><polyline points="70,176 70,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="70" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">0.1</text><polyline points="162,176 162,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="162" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">10</text><polyline points="254,176 254,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="254" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">1000</text><polyline points="42,158.6 46,158.6" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="162.6" fill="var(--text-muted)" text-anchor="end" font-size="12">0.1</text><polyline points="42,114.9 46,114.9" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="118.9" fill="var(--text-muted)" text-anchor="end" font-size="12">1</text><polyline points="42,71.2 46,71.2" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="75.2" fill="var(--text-muted)" text-anchor="end" font-size="12">10</text><polyline points="42,27.5 46,27.5" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="31.5" fill="var(--text-muted)" text-anchor="end" font-size="12">100</text><text x="346" y="208" fill="var(--text-muted)" text-anchor="end" font-size="12">atoms in the way</text><text x="6" y="14" fill="var(--text-muted)" text-anchor="start" font-size="12">width of the line</text><polyline points="47.1,169.8 52,165.1 57,160.5 62,155.8 67,151.2 72,146.6 76.9,142.1 81.9,137.6 86.9,133.2 91.9,128.9 96.9,124.7 101.9,120.6 106.8,116.7 111.8,113 116.8,109.5 121.8,106.3 126.8,103.5 131.8,100.9 136.7,98.7 141.7,96.9 146.7,95.3 151.7,93.9 156.7,92.8 161.6,91.7 166.6,90.8 171.6,89.9 176.6,89.1 181.6,88.2 186.6,87.5 191.5,86.7 196.5,85.9 201.5,85.1 206.5,84.3 211.5,83.4 216.5,82.5 221.4,81.5 226.4,80.4 231.4,79.2 236.4,77.9 241.4,76.5 246.4,75 251.3,73.3 256.3,71.6 261.3,69.7 266.3,67.6 271.3,65.5 276.2,63.4 281.2,61.1 286.2,58.9 291.2,56.6 296.2,54.2 301.2,51.9 306.1,49.6 311.1,47.2 316.1,44.9 321.1,42.5 326.1,40.2 331.1,37.8 336,35.4 341,33.1 346,30.7" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><text x="118" y="140" fill="var(--text)" text-anchor="start" font-size="12">weak: W ∝ N</text><text x="190" y="66" fill="var(--text)" text-anchor="middle" font-size="12">full: hardly grows</text><text x="346" y="92" fill="var(--text)" text-anchor="end" font-size="12">wings: W ∝ √N</text></svg><figcaption>The curve of growth. Both axes are logarithmic.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · A weak line with a little more iron</span>
+<p>In the lab, the weak line has an optical depth of 0.05 at its middle. Give it twice the atoms.</p>
+<ol>
+<li><b>Before.</b> The width is 0.0873 Doppler widths.</li>
+<li><b>After.</b> At 0.1 it is 0.171.</li>
+<li><b>Compare.</b> \(0.171/0.0873 = 1.96\). Nearly twice, so the width counts atoms.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A very strong line</span>
+<p>Now the strong line, with an optical depth of 10,000 at its middle. Its width is 26.8. Give it twice the atoms.</p>
+<ol>
+<li><b>After.</b> At 20,000 the width is 37.8.</li>
+<li><b>Compare.</b> \(37.8/26.8=1.41\), or \(\sqrt2\). Most of the new atoms are wasted in the shadow of the old ones.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Dark does not mean plentiful</span>
+<p>Two lines can be equally black in the middle while one has a hundred times the atoms. Once the middle is black, its darkness says nothing. Look at the width.</p>
+</div>
+<p>This is how the recipe of a star is worked out. Astronomers use many weak lines of each element, and the heat and pressure of the gas to say what share of its atoms is ready. Unit 2 showed why that second part matters: the Sun has far more hydrogen than its lines suggest.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>One opacity.</b> The opacity here is the same at every wavelength. In a real star it is not, and each color shows you a slightly different depth.</li>
+<li><b>Gas that glows.</b> The beam lab counts only the light that was there at the start. In a star the gas also gives off its own. What you see is the sum, and Unit 6 uses it to explain the Sun’s dark rim.</li>
+<li><b>Equal steps.</b> The walking photon takes equal steps. Real steps vary, and they are longer where the gas is thin.</li>
+<li><b>One layer for a line.</b> The curve of growth treats the gas as one slab in front of a bright wall. A real line forms over a range of depths.</li>
+<li><b>Density and opacity by hand.</b> The values for the Sun’s surface, its inside and the fog are round numbers chosen to be typical.</li>
+</ul>
+<p>Next is Unit 4: what makes the energy that walks out, and why the star stays steady while it does.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory" target="_blank" rel="noopener">OpenStax Astronomy 2e, 16.3</a>: how far light goes inside the Sun, and how slowly it gets out.</li>
+<li><a href="https://en.wikipedia.org/wiki/Kramers%27_opacity_law" target="_blank" rel="noopener">Wikipedia, Kramers’ opacity law</a>: the two rules for opacity.</li>
+<li><a href="https://en.wikipedia.org/wiki/Radiation_zone" target="_blank" rel="noopener">Wikipedia, Radiation zone</a>: an estimate of 170,000 years for the trip.</li>
+<li><a href="https://en.wikipedia.org/wiki/Eddington_luminosity" target="_blank" rel="noopener">Wikipedia, Eddington luminosity</a>: the limit on a star’s light.</li>
+<li><a href="https://en.wikipedia.org/wiki/Curve_of_growth" target="_blank" rel="noopener">Wikipedia, Curve of growth</a>: the three stages of a line.</li>
+<li><a href="https://en.wikipedia.org/wiki/Equivalent_width" target="_blank" rel="noopener">Wikipedia, Equivalent width</a>: what the width of a line means.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

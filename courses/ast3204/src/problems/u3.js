@@ -10,7 +10,7 @@ const SUN_LIFE = 10.5;
 const core = ($) => (15 * $.M) / $.R;
 
 export const U3 = [
-  base('1', '3.1', 'thermostat', {
+  base('1', '4.1', 'thermostat', {
     title: 'Squeeze it', kind: 'conceptual',
     vars: { how: choice(['in', 'squeezed a little smaller'], ['out', 'stretched a little larger']) },
     text: (T) => `The Sun is ${T.how} and then let go. What happens next?`,
@@ -22,7 +22,7 @@ export const U3 = [
     hints: ['What happens to the core’s temperature?', 'Then does fusion make more than the Sun loses, or less?'],
     steps: ($) => [$.how === 'in' ? 'Smaller means a hotter core. Fusion jumps, the star swells, the core cools, and it stops at the old size.' : 'Larger means a cooler core. Fusion fades, the star sinks, the core heats, and it stops at the old size.'],
   }),
-  base('2', '3.1', 'thermostat', {
+  base('2', '4.1', 'thermostat', {
     title: 'How hot is the middle?', lab: 'balance',
     vars: { M: range(0.5, 12, 0.5, 'Suns'), R: range(0.6, 6, 0.2, 'Suns') },
     valid: ($) => $.M / $.R > 0.4 && $.M / $.R < 3 && $.M !== 1 && $.R !== 1,
@@ -33,7 +33,7 @@ export const U3 = [
     sim: { scenario: 'sun', setup(s, $) { Object.assign(s, { logM: Math.log10($.M), logR: Math.log10($.R) }); }, read: (c) => ({ t: c.core }) },
     second: ($) => ({ t: (15 * coreByStructure($.M, $.R, 0.01)) / coreByStructure(1, 1, 0.01) }),
   }),
-  base('3', '3.1', 'thermostat', {
+  base('3', '4.1', 'thermostat', {
     title: 'Losing heat, getting hotter', kind: 'conceptual', level: 2,
     text: () => 'A young star has no fusion yet. It gives off light, so it is losing energy. What happens to its core?',
     parts: [pick('a', 'the core', [
@@ -44,7 +44,7 @@ export const U3 = [
     hints: ['With less heat, can the gas still hold up its own weight?', 'The star shrinks. Core temperature goes as M/R.'],
     steps: () => ['The star pays for its light by shrinking. M/R grows, so the core heats up. This goes on until fusion can pay instead. That is how a star switches on.'],
   }),
-  base('4', '3.2', 'fuel', {
+  base('4', '4.2', 'fuel', {
     title: 'What the Sun burns in a second', level: 2,
     vars: { L: choice([1, 'the same light as the Sun'], [2, '2 times the Sun’s light'], [5, '5 times the Sun’s light'], [25, '25 times the Sun’s light'], [100, '100 times the Sun’s light']) },
     text: (T) => `A star gives ${T.L}. The Sun gives 3.83 × $10^{26}$ W. Of the hydrogen that fuses, 0.71% of the mass turns into energy. How many kilograms of hydrogen does the star fuse each second?`,
@@ -54,7 +54,7 @@ export const U3 = [
     // Count reactions: each makes one helium nucleus from four hydrogens.
     second: ($) => { const u = 1.66053907e-27; const each = (4 * 1.007825 - 4.00268) * u * C ** 2; return { m: (($.L * L_SUN) / each) * 4 * 1.007825 * u }; },
   }),
-  base('5', '3.2', 'fuel', {
+  base('5', '4.2', 'fuel', {
     title: 'If the Sun burned like coal', level: 2,
     vars: { e: choice([30, '30'], [24, '24'], [120, '120']) },
     text: (T) => `The Sun gives 3.83 × $10^{26}$ W and has a mass of 1.99 × $10^{30}$ kg. Suppose it were all fuel that gives ${T.e} million joules for each kilogram, as burning does. How many years would it last?`,
@@ -63,7 +63,7 @@ export const U3 = [
     steps: ($) => [String.raw`$E = ${$.e}\times10^{6}\times1.99\times10^{30} = ${n3($.e * 1e6 * 1.98841e30)}$ J`, String.raw`$t = E/L = ${n3(($.e * 1e6 * 1.98841e30) / L_SUN)}$ s, or ${n3(($.e * 1e6 * 1.98841e30) / L_SUN / YEAR)} years. Earth is 4.5 billion years old, so the Sun does not burn.`],
     second: ($) => { let [left, t] = [1.98841e30, 0]; const each = 1.98841e27; while (left > each / 2) { t += (each * $.e * 1e6) / L_SUN; left -= each; } return { t: t / YEAR }; },
   }),
-  base('6', '3.3', 'lifetime', {
+  base('6', '4.3', 'lifetime', {
     title: 'How long will it last?',
     vars: { M: choice([0.5, '0.5'], [0.8, '0.8'], [1.5, '1.5'], [2, '2'], [3, '3'], [5, '5'], [10, '10'], [20, '20']) },
     text: (T) => `The Sun’s time on the main sequence is about ${SUN_LIFE} billion years. Light grows as mass to the power 3.5. How long does a star of ${T.M} Suns last, in billions of years?`,
@@ -72,7 +72,7 @@ export const U3 = [
     steps: ($) => [String.raw`Fuel: $${$.M}$ times the Sun’s. Spending: $${$.M}^{3.5} = ${n3($.M ** 3.5)}$ times.`, String.raw`$t = 10.5\times\frac{${$.M}}{${n3($.M ** 3.5)}} = ${n3(SUN_LIFE * $.M ** -2.5)}$ billion years`],
     second: ($) => ({ t: (SUN_LIFE * lifetimeByCount($.M)) / lifetimeByCount(1) }),
   }),
-  base('7', '3.3', 'lifetime', {
+  base('7', '4.3', 'lifetime', {
     title: 'More fuel, shorter life', kind: 'conceptual',
     text: () => 'A star of 10 Suns has ten times the Sun’s fuel. Why does it die first?',
     parts: [pick('a', 'the reason', [
@@ -84,7 +84,7 @@ export const U3 = [
     hints: ['How long money lasts depends on more than how much you have.', 'How does light grow with mass?'],
     steps: () => [String.raw`$10^{3.5} = 3160$, and $10/3160$ is about $1/300$ of the Sun’s life. That is some 30 million years.`],
   }),
-  base('8', '3.3', 'lifetime', {
+  base('8', '4.3', 'lifetime', {
     title: 'Date a cluster', level: 2,
     vars: { M: choice([1.1, '1.1'], [1.5, '1.5'], [2, '2'], [3, '3'], [4, '4'], [6, '6'], [9, '9']) },
     text: (T) => `In a cluster, the largest star still on the main sequence has a mass of ${T.M} Suns. Take the Sun’s life as ${SUN_LIFE} billion years, and life as mass to the power −2.5. How old is the cluster, in millions of years?`,
@@ -93,7 +93,7 @@ export const U3 = [
     steps: ($) => [String.raw`$t = 10{,}500\times${$.M}^{-2.5} = ${n3(1000 * SUN_LIFE * $.M ** -2.5)}$ million years`],
     second: ($) => ({ t: (1000 * SUN_LIFE * lifetimeByCount($.M)) / lifetimeByCount(1) }),
   }),
-  base('9', '3.3', 'lifetime', {
+  base('9', '4.3', 'lifetime', {
     title: 'Who is left?', level: 2, lab: 'cluster',
     vars: { t: choice([20, '20 million'], [100, '100 million'], [625, '625 million'], [2000, '2 billion'], [5000, '5 billion']) },
     text: (T) => `A cluster is ${T.t} years old. Take the Sun’s life as ${SUN_LIFE} billion years, and life as mass to the power −2.5. What is the largest mass still on the main sequence, in Suns?`,
@@ -103,7 +103,7 @@ export const U3 = [
     sim: { scenario: 'm41', setup(s, $) { s.logAge = Math.log10($.t); }, read: (c) => ({ M: c.M }) },
     second: ($) => { let [lo, hi] = [0.1, 100]; for (let i = 0; i < 40; i++) { const m = Math.sqrt(lo * hi); if ((1000 * SUN_LIFE * leak(1) * m) / leak(m) > $.t) lo = m; else hi = m; } return { M: Math.sqrt(lo * hi) }; },
   }),
-  base('10', '3.3', 'lifetime', {
+  base('10', '4.3', 'lifetime', {
     title: 'A cluster with no blue stars', kind: 'conceptual', level: 2,
     text: () => 'Two clusters each hold thousands of stars. One has bright blue stars. The other has red giants and no blue main-sequence stars. Which is older?',
     parts: [pick('a', 'the older one', [
