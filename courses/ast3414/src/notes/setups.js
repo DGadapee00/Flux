@@ -48,6 +48,22 @@ export const SETUPS = {
       { tag: 'Twice the critical density', lab: 'fate', scenario: 'crunch', read: (c) => ({ t: [c.age, 8.24], top: [c.turn, 2] }) },
     ],
   },
+  u4: {
+    s1: [
+      { tag: 'A supernova near by', lab: 'candle', scenario: 'near', read: (c) => ({ m: [c.seen, 17.43], D: [c.D, 222], now: [c.now, 211.6] }) },
+      { tag: 'A supernova at z = 0.5', lab: 'candle', scenario: 'ours', read: (c) => ({ D: [c.D, 2823], m: [c.seen, 22.95], now: [c.now, 1882] }) },
+    ],
+    s2: [
+      { tag: 'Brightness against matter only', lab: 'candle', scenario: 'ours', read: (c) => ({ share: [c.share, 0.697], plain: [c.plain, 2358] }) },
+      { tag: 'Is low density enough?', lab: 'candle', scenario: 'thin', read: (c) => ({ share: [c.share, 0.845], D: [c.D, 2565] }) },
+    ],
+    s3: [
+      { tag: 'A galaxy like ours at z = 0.1', lab: 'ruler', scenario: 'near', read: (c) => ({ a: [c.angle, 16.1], then: [c.thenGly, 1.28] }) },
+      { tag: 'The same galaxy at z = 6', lab: 'ruler', scenario: 'far', read: (c) => ({ a: [c.angle, 5.25], then: [c.thenGly, 3.93] }) },
+      { tag: 'The ruler in the sky', lab: 'ruler', scenario: 'sound', read: (c) => ({ a: [c.angle / 3600, 4.42] }) },
+    ],
+    s4: [{ tag: 'The rate from a near supernova', lab: 'candle', scenario: 'near', read: (c, s) => ({ H: [(299792 * s.z) / c.now, 70.8] }) }],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Measuring it</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 4</div>
+  <h1>Measuring it</h1>
+  <p class="lede">The last unit gave you a choice of universes. Which one is ours? Two kinds of evidence decide it: lamps whose power we know, and rulers whose length we know. They agree on dark energy. They do not yet agree on how fast the universe grows today.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A lamp of known power</a>
+    <a href="#s2"><span>2</span>The surprise of 1998</a>
+    <a href="#s3"><span>3</span>A ruler of known length</a>
+    <a href="#s4"><span>4</span>Two answers for one number</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A lamp of known power</h2>
+<p class="lead-in">You see a headlight far off on a dark road. If you know how strong the lamp is, its brightness tells you how far away it is. Does that still work when the road grows?</p>
+<p>It does, with two corrections. First you need a lamp. A <b>Type Ia supernova</b> is a white dwarf that explodes. At its brightest it is as bright as billions of Suns, and nearly all of them reach about the same power. The small differences can be corrected: the ones that fade slowly are the brighter ones.</p>
+<div class="box why"><span class="tag">Derivation · How faint a far lamp looks</span>
+<p>In still space the light of a lamp with power \(L\) spreads over a sphere: \(F = L/(4\pi d^2)\). In growing space three things happen.</p>
+<ol>
+<li>The sphere has the radius \(d_{\text{now}}\) when the light arrives (in flat space).</li>
+<li>Each photon is stretched, so it brings \(1+z\) times less energy.</li>
+<li>Photons sent one second apart arrive \(1+z\) seconds apart.</li>
+</ol>
+<p>Together:</p>
+\[
+F = \frac{L}{4\pi\,d_{\text{now}}^2\,(1+z)^2} .
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Distance by brightness</span>
+\[
+F = \frac{L}{4\pi D_L^2}, \qquad D_L = (1+z)\,d_{\text{now}}
+\]
+<p>\(D_L\) is the <b>luminosity distance</b>: how far the lamp would be in still space to look as faint as it does.</p>
+</div>
+<p>Astronomers state brightness in <b>magnitudes</b>. Five magnitudes more means 100 times fainter. Then</p>
+\[
+m - M = 5\log_{10}\frac{D_L}{10\ \text{pc}},
+\]
+<p>where \(m\) is the magnitude seen and \(M\) the one at 10 parsecs. For a Type Ia supernova \(M\) is about −19.3.</p>
+<div class="box ex"><span class="tag">Worked example · A supernova near by</span>
+<p>At its peak a supernova has \(m = 17.43\). Its galaxy has \(z = 0.05\). How far is it?</p>
+<ol>
+<li><b>Difference.</b> \(17.43 - (-19.3) = 36.73\).</li>
+<li><b>Distance.</b> \(D_L = 10\ \text{pc}\times10^{36.73/5} = 2.22\times10^{8}\) pc, or 222 Mpc.</li>
+<li><b>Distance now.</b> \(222/1.05 = 211\) Mpc.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A supernova at z = 0.5</span>
+<p>In the standard model with \(H_0 = 70\), a galaxy at \(z = 0.5\) is 1882 Mpc away now. How faint is a supernova in it?</p>
+<ol>
+<li><b>By brightness.</b> \(D_L = 1.5\times1882 = 2823\) Mpc.</li>
+<li><b>Difference.</b> \(5\log_{10}(2.823\times10^{9}/10) = 42.25\).</li>
+<li><b>Magnitude.</b> \(42.25 - 19.3 = 22.95\). That is about 6 million times too faint for the naked eye.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The three distances are not one</span>
+<p>At \(z = 0.5\) the galaxy was 1255 Mpc away when the light left and is 1882 Mpc away now. It looks as faint as if it were 2823 Mpc away in still space. Always say which distance you mean.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The surprise of 1998</h2>
+<p class="lead-in">Everybody knew that gravity slows the expansion. Two teams set out to measure how strongly. What should they see if it slows a lot?</p>
+<p>Strong slowing means that the universe grew fast in the past. It needed less time to grow from two thirds of its size to today's. So the light flew for less time and the supernova is nearer and <b>brighter</b> than in an even expansion.</p>
+<p>What they saw was fainter.</p>
+<div class="box key"><span class="tag">Key idea · What faintness says</span>
+<p>A far supernova fainter than an even expansion gives had more distance put between us and it. The expansion has sped up.</p>
+</div>
+<p>The lab plots this as a difference from a flat universe of matter only. In the curves no measured points are drawn. The open question in 1998 was where the real supernovae fall. They fell near the curve for about 30% matter and 70% dark energy.</p>
+<div class="box ex"><span class="tag">Worked example · Brightness against matter only</span>
+<p>At \(z = 0.5\) compare the measured mix with a flat universe of matter.</p>
+<ol>
+<li><b>Distances by brightness.</b> 2823 Mpc against 2358 Mpc.</li>
+<li><b>Brightness.</b> \((2358/2823)^2 = 0.697\). The supernova has 70% of the light.</li>
+<li><b>In magnitudes.</b> \(5\log_{10}(2823/2358) = 0.39\).</li>
+</ol>
+</div>
+<p>One supernova differs from the next by more than 0.1 magnitude even after correction. So it takes many of them to see a shift of a few tenths. Between them the teams had some tens of far ones.</p>
+<div class="box ex"><span class="tag">Worked example · Is low density enough?</span>
+<p>Perhaps there is little matter and no dark energy. Take \(\Omega_m = 0.3\) and \(\Omega_\Lambda = 0\).</p>
+<ol>
+<li><b>Distance by brightness</b> at \(z = 0.5\): 2565 Mpc.</li>
+<li><b>Against matter only:</b> \((2358/2565)^2 = 0.845\).</li>
+<li><b>Compare.</b> It is fainter than in a full universe, but the measured ones are at 0.70. Even an empty universe gives only 0.776.</li>
+</ol>
+<p>Nothing that only pulls can make them that faint.</p>
+</div>
+<h3>Could it be something else?</h3>
+<p>The teams asked that first. Dust on the way would make far supernovae fainter, and redder too. They were not redder. And at higher redshift, where the expansion was still slowing, dark energy and dust make opposite promises: dust makes things fainter and fainter, while the gap of the dark energy curve closes toward an even expansion. Later supernovae beyond \(z = 1\) followed dark energy. The rulers of the next section agree, and use no lamps at all.</p>
+<div class="box mistake"><span class="tag">Common mistake · Fainter means slower</span>
+<p>It is tempting to read "far, hence faint, hence old, hence slow". Look at distance and time together. At a given redshift the universe had a given size. Fainter means it took <b>longer</b> to grow from that size to ours, so it was growing slower <b>then</b> than an even expansion would.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>A ruler of known length</h2>
+<p class="lead-in">A man walking away looks smaller and smaller. Can something in the sky look larger the farther it is?</p>
+<p>Yes. The angle was fixed when the light set out. What counts is the distance <b>then</b>.</p>
+<div class="box key"><span class="tag">Key idea · Angle and distance</span>
+\[
+\theta = \frac{\text{size}}{d_{\text{then}}}, \qquad d_{\text{then}} = \frac{d_{\text{now}}}{1+z}
+\]
+<p>The angle is in radians. One radian is 206,265 arcseconds.</p>
+</div>
+<p>A galaxy at large \(z\) is far away now, but the light we see left when everything was close together.</p>
+<div class="box why"><span class="tag">Derivation · Where things look smallest</span>
+<p>How did \(d_{\text{then}}\) change along the path of one light ray? Light coming toward us gains \(c\,dt\). Growing space loses it \(H d\,dt\):</p>
+\[
+\frac{d}{dt}\,d_{\text{then}} = H\,d_{\text{then}} - c .
+\]
+<p>The ray was farthest from us when this is zero, at \(d_{\text{then}} = c/H\). Before that moment space carried the ray away, although it was running toward us. In the standard model that was at \(z = 1.6\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A galaxy like ours at z = 0.1</span>
+<p>A disc of stars 100 thousand light-years wide is at \(z = 0.1\), which is 1.41 billion light-years away now.</p>
+<ol>
+<li><b>Then.</b> \(1.41/1.1 = 1.28\) billion light-years.</li>
+<li><b>Angle.</b> \(10^5/1.28\times10^9 = 7.8\times10^{-5}\) rad.</li>
+<li><b>In arcseconds.</b> 16.1. The Moon is 1800.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same galaxy at z = 6</span>
+<p>It is 27.5 billion light-years away now.</p>
+<ol>
+<li><b>Then.</b> \(27.5/7 = 3.93\) billion light-years.</li>
+<li><b>Angle.</b> 5.25 arcseconds.</li>
+<li><b>Compare.</b> At \(z = 1.6\) the same disc shows only 3.53. Farther out it looks larger.</li>
+</ol>
+<p>Real galaxies at \(z = 6\) look small because they <b>are</b> small. They had not grown up yet.</p>
+</div>
+<h3>The ruler in the galaxy map</h3>
+<p>Galaxies do change, so they make poor rulers. There is a better one. Sound ran through the hot gas of the early universe until the fog cleared. It left a slight preference in the distances between galaxies: pairs 490 million light-years apart, in today's size, are a little more common than pairs a bit nearer or farther. That is about 150 Mpc. The Sloan survey found this bump in 2005. The name is <b>baryon acoustic oscillations</b>.</p>
+<p>This ruler is a spacing, so it grows with space. Its size over the distance, both as they are now, gives the angle.</p>
+<div class="box ex"><span class="tag">Worked example · The ruler in the sky</span>
+<p>At \(z = 0.5\), 6.35 billion light-years away now, what angle does the spacing have?</p>
+<ol>
+<li><b>Both now.</b> \(0.490/6.35 = 0.0772\) rad.</li>
+<li><b>In degrees.</b> 4.42°, about nine Moons side by side.</li>
+</ol>
+</div>
+<p>A survey turns it round. It measures the angle and gets the distance. It can also measure the ruler along the line of sight, where it shows as a small step in redshift, \(\Delta z = H(z)\times150\ \text{Mpc}/c\). That gives the rate of expansion at that time directly.</p>
+<div class="box mistake"><span class="tag">Common mistake · Use then with then, now with now</span>
+<p>A galaxy keeps its size, so divide by the distance then. A spacing that grows with space is quoted as it is now, so divide by the distance now. Mixing them is wrong by a factor of \(1+z\).</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Two answers for one number</h2>
+<p class="lead-in">Two good clocks should show the same time. Two good ways to measure \(H_0\) do not give the same number. Which of them is wrong?</p>
+<p>Nobody knows yet. Here are both.</p>
+<ul>
+<li><b>The ladder.</b> Parallax gives the distances of near stars. They set the scale for Cepheids, stars whose period tells their power. Cepheids in near galaxies set the scale for the Type Ia supernovae there. Supernovae then reach to where the expansion rules. Result: \(73.5\pm0.8\) km/s per Mpc.</li>
+<li><b>The early universe.</b> The spots on the microwave sky have a true size that can be computed. Their angle gives the distance. The standard model then says what the rate must be today. Result: \(67.4\pm0.5\).</li>
+</ul>
+<div class="box key"><span class="tag">Key idea · The Hubble tension</span>
+<p>The two values differ by 9%. Each claims an error of about 1%. This is called the <b>Hubble tension</b>.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The rate from a near supernova</span>
+<p>Use the supernova of section 1: \(z = 0.05\) and 211 Mpc away now.</p>
+<ol>
+<li><b>Speed.</b> \(v = cz = 0.05\times299{,}792 = 14{,}990\) km/s.</li>
+<li><b>Rate.</b> \(14{,}990/211.6 = 70.8\) km/s per Mpc.</li>
+<li><b>A correction.</b> Even here \(v = cz\) is a little off, because the rate changed while the light flew. With that taken in, the result is 70, the value put into the lab.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · How badly do they disagree?</span>
+<p>Compare \(73.5\pm0.8\) with \(67.4\pm0.5\).</p>
+<ol>
+<li><b>Difference.</b> \(73.5 - 67.4 = 6.1\).</li>
+<li><b>Error of a difference.</b> \(\sqrt{0.8^2+0.5^2} = 0.94\).</li>
+<li><b>Ratio.</b> \(6.1/0.94 = 6.5\) standard errors.</li>
+</ol>
+<p>Chance alone would do that less than once in a billion tries. So either an error is hidden somewhere, or the model lacks something.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · How large a slip would explain it?</span>
+<p>Suppose the lamps are misjudged. By how much would all supernovae have to be off to turn 73.5 into 67.4?</p>
+<ol>
+<li><b>Distances</b> would be larger by \(73.5/67.4 = 1.0905\).</li>
+<li><b>In magnitudes.</b> \(5\log_{10}1.0905 = 0.19\).</li>
+</ol>
+<p>The teams quote errors several times smaller than that. They have looked hard, with the Webb telescope too, and no such slip has been agreed on.</p>
+</div>
+<p>Other methods fall between or on either side. Red giant stars in place of Cepheids gave \(69.8\pm1.9\). This is open science. Be careful with anyone who tells you it is settled.</p>
+<div class="box mistake"><span class="tag">Common mistake · "So we know nothing"</span>
+<p>The two sides agree within 9% about the rate. Sixty years ago the argument was about 50 against 100. They also agree that the universe speeds up, is flat or nearly so, and is between about 12.5 and 14 billion years old.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The lamps.</b> How a white dwarf comes to explode is not fully understood. Long ago stars had fewer heavy elements. Whether that changes the power is studied with care.</li>
+<li><b>Lumps on the way.</b> The gravity of galaxies near the path makes some supernovae brighter and some fainter. It averages out over many.</li>
+<li><b>Private motions.</b> Near by they add a few hundred km/s. So the ladder uses galaxies far enough away for that to be a small part.</li>
+<li><b>The lab's universes.</b> They contain matter and a constant dark energy. A dark energy that changes with time would bend the curve a little. Surveys look for that now.</li>
+</ul>
+<p>Next is Unit 5: the light that carries the picture of the early universe.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.1</a>: the faint supernovae of 1998.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/26-4-the-extragalactic-distance-scale" target="_blank" rel="noopener">OpenStax Astronomy 2e, 26.4</a>: the rungs of the distance ladder.</li>
+<li><a href="https://en.wikipedia.org/wiki/Type_Ia_supernova" target="_blank" rel="noopener">Wikipedia, Type Ia supernova</a>: the peak magnitude of −19.3 and the correction for how fast they fade.</li>
+<li><a href="https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe" target="_blank" rel="noopener">Wikipedia, Accelerating expansion</a>: lamps, rulers, and other explanations that were tried.</li>
+<li><a href="https://en.wikipedia.org/wiki/Distance_measure" target="_blank" rel="noopener">Wikipedia, Distance measure</a>: how the distances relate.</li>
+<li><a href="https://en.wikipedia.org/wiki/Angular_diameter_distance" target="_blank" rel="noopener">Wikipedia, Angular diameter distance</a>: the redshift where things look smallest.</li>
+<li><a href="https://en.wikipedia.org/wiki/Baryon_acoustic_oscillations" target="_blank" rel="noopener">Wikipedia, Baryon acoustic oscillations</a>: the ruler of 490 million light-years and its discovery.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hubble%27s_law" target="_blank" rel="noopener">Wikipedia, Hubble's law</a>: the measured rates, and the tension between them.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

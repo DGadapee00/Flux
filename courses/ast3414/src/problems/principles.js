@@ -13,4 +13,8 @@ export const PRINCIPLES = {
   dilution: { name: 'How each part thins out', statement: 'Matter as 1/a³, light as 1/a⁴, dark energy not at all.', cue: 'A density or a share at another time.', family: 'What drives it' },
   friedmann: { name: 'The Friedmann equation', statement: '(H/H₀)² = Ωr/a⁴ + Ωm/a³ + Ωk/a² + ΩΛ.', cue: 'A rate at another time, or an age.', family: 'What drives it' },
   push: { name: 'Pull against push', statement: 'It speeds up when ΩΛ > Ωm/(2a³).', cue: 'Is it slowing or speeding up, and how does it end?', family: 'What drives it' },
+  brightness: { name: 'Distance by brightness', statement: 'D_L = (1 + z) × distance now, and m − M = 5 log₁₀(D_L/10 pc).', cue: 'A lamp of known power, or a magnitude.', family: 'Measuring it' },
+  supernova: { name: 'What a faint supernova says', statement: 'Fainter than an even expansion gives: the expansion sped up.', cue: 'Brightness compared between two universes.', family: 'Measuring it' },
+  rulers: { name: 'Angle and distance', statement: 'Angle = size ÷ distance then, or a growing spacing ÷ distance now.', cue: 'A known length and an angle on the sky.', family: 'Measuring it' },
+  tension: { name: 'The Hubble tension', statement: 'The ladder gives 73.5 ± 0.8 and the early universe 67.4 ± 0.5.', cue: 'Two values of H₀ and their errors.', family: 'Measuring it' },
 };

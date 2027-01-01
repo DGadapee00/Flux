@@ -8,6 +8,8 @@ const loader = createLabLoader({
   throw: () => import('./throw.js'),
   mix: () => import('./mix.js'),
   fate: () => import('./fate.js'),
+  candle: () => import('./candle.js'),
+  ruler: () => import('./ruler.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

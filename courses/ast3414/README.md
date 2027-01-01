@@ -8,7 +8,8 @@ own order.
 |---|---|---|
 | 1 The expanding universe | No center, Why the night is dark | `cosmos.js` |
 | 2 Growing and curved space | Light on growing space, Triangles in curved space | `cosmos.js` |
-| 3 What drives it | A ball of galaxies, What fills it, Choose a universe | `cosmos.js` |
+| 3 What drives it | Ball of galaxies, What fills it, Choose a universe | `cosmos.js` |
+| 4 Measuring it | One lamp, far away, Rulers in the sky | `cosmos.js` |
 
 - The number files are in `packages/subjects/src/physics/`. `npm test -w @flux/ast3414` checks every lab
   and every problem by a second method.

@@ -31,7 +31,7 @@ const sizeAt = (pts, t) => { if (t <= pts[0][0]) return null; for (let i = 1; i 
 export default defineLab({
   id: 'throw',
   exam: 'u3',
-  title: 'A ball of galaxies',
+  title: 'Ball of galaxies',
   app: false,
   hint: 'Drag the tip of the red arrow: how fast the edge flies. Drag the bead through time.',
   gapLimit: 1e-4,
