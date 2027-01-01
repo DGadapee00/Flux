@@ -1,19 +1,34 @@
-import { T_SUN, eye, screenColor } from '@flux/subjects/physics/starlight.js';
+/** Small drawing and number helpers the labs share. */
+import { C, alpha, dot } from './diagram.js';
 
-export const T_RANGE = [2400, 25000];
+const SUPER = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+/** A power of ten as people write it. */
+export const power = (e) => (e === 0 ? '1' : `10${e < 0 ? '⁻' : ''}${String(Math.abs(e)).split('').map((d) => SUPER[d]).join('')}`);
+/** Tick text on a logarithmic axis. */
+export const decade = (v) => power(Math.round(Math.log10(v)));
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const kelvin = (T) => `${Math.round(T).toLocaleString('en-US')} K`;
 /** A phone leaves a short, narrow space. There the star and the graph share it another way. */
 export const roomy = ({ x0, x1, y0, y1 }) => x1 - x0 > 560 || y1 - y0 > 440;
 export const css = ([r, g, b], a = 1) => `rgba(${r}, ${g}, ${b}, ${a})`;
-export const SUN = Math.round(T_SUN);
 
-/** Three figures, in words above a million. */
+/** Three figures, in words above a million and as a power of ten far outside the usual range. */
 export function amount(x) {
-  if (x >= 1e6) return `${Number((x / 1e6).toPrecision(3))} million`;
-  if (x >= 1000) return Number(x.toPrecision(3)).toLocaleString('en-US');
-  return String(Number(x.toPrecision(x < 0.01 ? 2 : 3)));
+  const a = Math.abs(x);
+  if (!Number.isFinite(x)) return 'endless';
+  if (a === 0) return '0';
+  const s = x < 0 ? '−' : '';
+  if (a >= 1e12 || a < 1e-3) { const e = Math.floor(Math.log10(a) + 1e-9); return `${s}${(a / 10 ** e).toFixed(2)} × ${power(e)}`; }
+  if (a >= 1e9) return `${s}${Number((a / 1e9).toPrecision(3))} billion`;
+  if (a >= 1e6) return `${s}${Number((a / 1e6).toPrecision(3))} million`;
+  if (a >= 1000) return s + Number(a.toPrecision(3)).toLocaleString('en-US');
+  return s + String(Number(a.toPrecision(3)));
 }
+/** A time given in billions of years, in the unit a person would pick. */
+export const ago = (gyr) => (gyr >= 1 ? `${amount(gyr)} billion years` : gyr >= 1e-3 ? `${amount(gyr * 1e3)} million years` : gyr >= 1e-8 ? `${amount(gyr * 1e9)} years` : gyr * 3.15576e16 >= 120 ? `${amount((gyr * 3.15576e16) / 60)} minutes` : `${amount(gyr * 3.15576e16)} s`);
+/** The yellow bead: the thing to drag. */
+export const bead = (P, x, y) => dot(P, x, y, { color: C.yellow, r: 7, ring: alpha(C.yellow, 0.45) });
+export const calm = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** A glowing disc, in pixels. */
 export function disc(ctx, x, y, r, rgb) {
@@ -48,9 +63,6 @@ export function words(ctx, text, x, y, { color, align = 'center', bold = false, 
   ctx.fillText(text, x, y);
   ctx.restore();
 }
-
-/** The screen color of one wavelength. Past 660 nm every wavelength looks the same red, and the fit in `eye` is poor. */
-export const hue = (nm) => screenColor(eye(Math.min(nm, 660)));
 
 /** A straight arrow in pixels. */
 export function shaft(ctx, x0, y0, x1, y1, color, width = 2.5) {
