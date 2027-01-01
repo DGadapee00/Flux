@@ -12,8 +12,8 @@ Four units with one small lab each, 16 problems and about 25 KB of notes. It is 
 | u1 The wave function | chance, packet, spread | Born rule, averages, momentum operator, uncertainty, packets that spread |
 | u2 Bound states | well, finite, oscillator, double | Box, finite well, delta well, ladder operators, sloshing |
 | u3 Barriers and scattering | tunnel, hit, stm | Current, steps, barriers, resonance, thick barriers, packets |
-| u4 Spin and the formalism | spin, bloch, rabi | Kets, operators, measurement, precession, driving |
-| u5 Three dimensions | box, angular, orbital | Degeneracy, angular momentum, hydrogen |
+| u4 Spin and the rules | spin, bloch, rabi | Kets, operators, measurement, precession, driving |
+| u5 Three dimensions | box3, angular, orbital | Degeneracy, angular momentum, hydrogen |
 | u6 Many particles | exchange, filling, bell | Exchange, Pauli filling, helium, Bell |
 | u7 Approximation | helium, nudge, alpha | Variation, perturbation, WKB, fine structure |
 

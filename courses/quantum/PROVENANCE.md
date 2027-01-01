@@ -1,21 +1,17 @@
 # Quantum Physics: provenance
 
-This is original introductory Flux material, written on 10 November 2026. Its short navigation
-label is not an institutional course number. There is no instructor course pack or syllabus.
-No textbook text, figures, tables or exercise statements are reproduced.
+Original Flux material. The first version was written on 10 November 2026 and rebuilt on
+1 January 2027. There is no instructor course pack or syllabus. No textbook text, figures,
+tables or exercise statements are reproduced.
 
-The unit notes link external references, record reading dates and describe the model limits:
+Each unit's notes end with its sources. Each is a link with our own line on what it gave, and each
+was opened and read on the date given there. They give facts and measured values. The words,
+derivations, figures and problems are ours.
 
-- Unit 1: `States, probability and uncertainty`. References are linked in `src/notes/content/u1-notes.html`.
-- Unit 2: `Schrödinger equation and bound states`. References are linked in `src/notes/content/u2-notes.html`.
-- Unit 3: `Barriers and quantum transmission`. References are linked in `src/notes/content/u3-notes.html`.
-- Unit 4: `Spin, states and measurement`. References are linked in `src/notes/content/u4-notes.html`.
+Constants are rounded CODATA 2022 values from https://physics.nist.gov/cuu/Constants/. The NIST page
+could not be opened during the rebuild, so the values still need one check against it. They are in
+`packages/subjects/src/physics/qm-core.js`. The figures are drawn by `scripts/figures/` from the same
+models that run the labs.
 
-The diagrams are generated from the lab models. The numeric and conceptual exercises are
-written for Flux. Constants use rounded CODATA 2022 values from
-https://physics.nist.gov/cuu/Constants/. Numerical models live in
-`packages/subjects/src/physics/foundations.js` and include independent checks.
-
-These four units provide an introductory sequence, not a complete upper-level syllabus.
-Advanced topics without labs are identified as further study in the notes. No raw course
-materials are included or shipped.
+Half-lives in Unit 7 are compared with measured values. The energies there come from differences of
+listed atomic masses.

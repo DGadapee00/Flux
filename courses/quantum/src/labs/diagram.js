@@ -128,62 +128,6 @@ export function plotIn(B, rect, x, y, pad = { left: 52, right: 14, top: 26, bott
   return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y };
 }
 
-/**
- * A drawing inside `rect`, one scale for both axes so shapes keep their proportions.
- * `bounds` is { x0, x1, y0, y1 } in model units, y up.
- */
-export function sceneIn(B, rect, bounds, pad = 18) {
-  const box = { x0: rect.x0 + pad, x1: rect.x1 - pad, y0: rect.y0 + pad, y1: rect.y1 - pad };
-  const k = Math.min((box.x1 - box.x0) / (bounds.x1 - bounds.x0), (box.y1 - box.y0) / (bounds.y1 - bounds.y0));
-  const cx = (box.x0 + box.x1) / 2;
-  const cy = (box.y0 + box.y1) / 2;
-  const mx = (bounds.x0 + bounds.x1) / 2;
-  const my = (bounds.y0 + bounds.y1) / 2;
-  const X = (v) => cx + (v - mx) * k;
-  const Y = (v) => cy - (v - my) * k;
-  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, k };
-}
-
-/** Size the canvas and lay out one chart in the whole free rectangle. */
-export function layout(canvas, x, y, pad) {
-  const B = begin(canvas);
-  return plotIn(B, B.free, x, y, pad);
-}
-
-/** A filled and stroked polygon through model points. */
-export function poly(P, pts, { fill = null, stroke = C.text, width = 1.5, dash = null } = {}) {
-  const { ctx, X, Y } = P;
-  ctx.save();
-  ctx.beginPath();
-  pts.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
-  ctx.closePath();
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.setLineDash(dash || []);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-/** A straight segment between two model points, in pixels' width. */
-export function seg(P, a, b, { color = C.text, width = 2, dash = null } = {}) {
-  const { ctx, X, Y } = P;
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.setLineDash(dash || []);
-  ctx.beginPath();
-  ctx.moveTo(X(a[0]), Y(a[1]));
-  ctx.lineTo(X(b[0]), Y(b[1]));
-  ctx.stroke();
-  ctx.restore();
-}
-
 /** An arrow of `len` pixels from a model point, along the angle `ang` (radians, y up). */
 export function arrow(P, at, ang, len, { color = C.pink, width = 2.5, head = 9, tail = false } = {}) {
   const { ctx, X, Y } = P;

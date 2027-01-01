@@ -131,9 +131,10 @@ async function checkProblem(p) {
   assert.ok(PRINCIPLES[p.principles[0]], `${p.id} principle`);
   assert.ok(p.hints.length >= 2, p.id);
   for (const part of numeric(p)) assert.ok(part.traps?.length >= 2 || numeric(p).reduce((n, x) => n + (x.traps?.length || 0), 0) >= 2, `${p.id} ${part.id} traps`);
-  if (numeric(p).length) assert.ok(p.cases.length, `${p.id} has no case worked by hand`);
+  assert.ok(p.cases.length, `${p.id} has no case worked by hand`);
   for (const k of p.cases) {
     const inst = build(p, k.v);
+    for (const part of choices(p)) if (!numeric(p).length) assert.deepEqual([part.correct(inst.$)].flat().map(String).sort(), [k.want[part.id]].flat().map(String).sort(), `${p.id} against the key, ${JSON.stringify(k.v)}`);
     for (const part of numeric(p)) { assert.ok(Number.isFinite(k.want[part.id]), `${p.id} case ${part.id}`); near(part.get(inst.$), k.want[part.id], 0.01, `${p.id} by hand, ${part.id}`); }
   }
   const missed = {};
