@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nuclei and particles</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 8</div>
+  <h1>Nuclei and particles</h1>
+  <p class="lede">Go down one more step. In the middle of the atom is a nucleus. In the nucleus are protons and neutrons, and in them are quarks. This unit is a tour. The Nuclear Physics course goes back to each stop.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>What holds a nucleus</a>
+    <a href="#s2"><span>2</span>The decay clock</a>
+    <a href="#s3"><span>3</span>Splitting and joining</a>
+    <a href="#s4"><span>4</span>Quarks and the rest</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>What holds a nucleus</h2>
+<p class="lead-in">Pack 26 protons into a ball a few femtometres wide. They push each other apart with a huge force. Why does iron not explode?</p>
+<p>A nucleus is written by its <b>nucleons</b>: \(Z\) protons and \(A-Z\) neutrons. Iron-56 has 26 and 30. Atoms with the same \(Z\) and different \(A\) are <b>isotopes</b> of one element.</p>
+<div class="box key"><span class="tag">Key idea · Size</span>
+\[
+R=1.2\ \text{fm}\times A^{1/3}
+\]
+<p>So the volume goes as \(A\). Every nucleus is about equally dense: \(2.3\times10^{17}\) kg/m³.</p>
+</div>
+<p>The <b>strong force</b> holds it. It is far stronger than the electric push at 1 or 2 fm, and gone a little farther out. It pulls protons and neutrons alike.</p>
+<p>How strong? Weigh it. A nucleus is <i>lighter</i> than its parts. By \(E=mc^2\) the missing mass is the energy that came out when it formed.</p>
+<div class="box key"><span class="tag">Key idea · Binding energy</span>
+\[
+B=\left(Z\,m_{\text H}+(A-Z)\,m_{\text n}-m_{\text{atom}}\right)c^2
+\]
+<p>Use 931.5 MeV for each atomic mass unit, u.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Weigh helium</span>
+<p>Four nucleons: two hydrogen atoms (1.007825 u each) and two neutrons (1.008665 u each). The helium atom has 4.002603 u.</p>
+<ol>
+<li><b>Parts.</b> \(2.015650+2.017330 = 4.032980\) u.</li>
+<li><b>Missing.</b> \(0.030377\) u.</li>
+<li><b>Energy.</b> \(0.030377\times931.5 = 28.3\) MeV, or 7.07 for each nucleon.</li>
+</ol>
+<p>An electron in hydrogen is bound by 13.6 eV. This is half a million times more.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · A formula from pictures</span>
+<p>Think of a drop of liquid.</p>
+<ul>
+<li>Each nucleon is held by its neighbors: \(+15.8A\).</li>
+<li>Those at the surface have fewer: \(-18.3A^{2/3}\).</li>
+<li>Protons push each other, all with all. The energy of a charged ball goes as \(Z^2/R\): \(-0.714Z^2/A^{1/3}\).</li>
+<li>By Pauli’s rule protons and neutrons fill their own levels. Uneven numbers cost energy: \(-23.2(A-2Z)^2/A\).</li>
+<li>Nucleons like to pair: \(\pm12/\sqrt A\).</li>
+</ul>
+<p>The numbers are in MeV. They were fitted to measured masses.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Iron by the formula</span>
+<p>Add up the five terms for A = 56 and Z = 26.</p>
+<ol>
+<li><b>Neighbors.</b> \(15.8\times56 = 885\).</li>
+<li><b>Surface.</b> \(-18.3\times14.64 = -268\).</li>
+<li><b>Electric.</b> \(-0.714\times676/3.826 = -126\).</li>
+<li><b>Uneven.</b> \(-23.2\times16/56 = -6.6\). <b>Pairs.</b> \(+1.6\).</li>
+<li><b>Sum.</b> 486 MeV, or 8.67 for each nucleon. From the measured mass it is 8.79.</li>
+</ol>
+</div>
+<p>The curve in the lab climbs steeply, is highest near iron and nickel, and falls slowly. That one curve tells where nuclear energy is to be had.</p>
+<div class="box fix"><span class="tag">Common mistake · “Binding energy is energy that the nucleus has”</span>
+<p>It is energy that the nucleus lacks. It was given away. You would have to pay it back to take the nucleus apart.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The decay clock</h2>
+<p class="lead-in">Some nuclei last for ever, and some for a minute. Nobody can say when one of them will go. How can they be a clock?</p>
+<p>There are three common ways to decay:</p>
+<table><thead><tr><th>Kind</th><th>What leaves</th><th>What changes</th></tr></thead><tbody><tr><td>alpha</td><td>2 protons and 2 neutrons</td><td>Z − 2, A − 4</td></tr><tr><td>beta</td><td>an electron and an antineutrino</td><td>a neutron turns into a proton</td></tr><tr><td>gamma</td><td>a photon</td><td>only the energy</td></tr></tbody></table>
+<p>Alpha particles <b>tunnel</b> out of large nuclei, as in Unit 6. Beta decay can also go the other way: a proton turns into a neutron, and a <b>positron</b> leaves.</p>
+<div class="box key"><span class="tag">Key idea · The law of decay</span>
+<p>In each second every nucleus has the same chance \(\lambda\) to go. So</p>
+\[
+\frac{dN}{dt}=-\lambda N\qquad N=N_0e^{-\lambda t}
+\]
+\[
+N=N_0\,2^{-t/t_{1/2}},\qquad \lambda=\frac{\ln2}{t_{1/2}}
+\]
+<p>\(t_{1/2}\) is the <b>half-life</b>.</p>
+</div>
+<p>Nitrogen in the high air turns into carbon-14 all the time. Living things take it in. After death no more comes, and it fades with a half-life of 5700 years.</p>
+<div class="box ex"><span class="tag">Worked example · Charcoal with an eighth left</span>
+<p>A piece of charcoal has 1/8 of the carbon-14 of living wood. How old is it?</p>
+<ol>
+<li><b>Halves.</b> \(1/8 = 2^{-3}\), so three half-lives.</li>
+<li><b>Age.</b> \(3\times5700 = 17{,}100\) years.</li>
+<li><b>The reach.</b> After about 50,000 years too little is left to measure.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A day after the scan</span>
+<p>Hospitals use technetium-99m. Its half-life is 6.01 hours.</p>
+<ol>
+<li><b>Half-lives in a day.</b> \(24/6.01 = 4.0\).</li>
+<li><b>Left.</b> \(2^{-4} = 6\%\).</li>
+</ol>
+<p>So it is long enough to take a picture, and short enough to be gone soon.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Clicks from one gram</span>
+<p>How many nuclei decay each second in a gram of carbon-14?</p>
+<ol>
+<li><b>Atoms.</b> \(6.02\times10^{23}/14 = 4.30\times10^{22}\).</li>
+<li><b>Half-life in seconds.</b> \(5700\times3.156\times10^7 = 1.80\times10^{11}\).</li>
+<li><b>Rate.</b> \(0.693\times4.30\times10^{22}/1.80\times10^{11} = 1.66\times10^{11}\) in a second.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “After two half-lives it is all gone”</span>
+<p>A quarter is left. Each half-life takes half of what is <i>there</i>.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Splitting and joining</h2>
+<p class="lead-in">One gram of uranium gives as much heat as tonnes of coal. Where is that energy before?</p>
+<p>Climb the binding curve from either side and energy comes out.</p>
+<div class="box key"><span class="tag">Key idea · Energy of a nuclear change</span>
+\[
+Q=(m_{\text{before}}-m_{\text{after}})\,c^2
+\]
+</div>
+<p><b>Fission.</b> A neutron enters uranium-235. The nucleus wobbles and splits into two middle-sized ones. Two or three neutrons fly off, and they can split more. A reactor keeps just one of them going on average.</p>
+<div class="box ex"><span class="tag">Worked example · Two halves of uranium</span>
+<p>Uranium-236 splits into two equal halves. What does the formula say?</p>
+<ol>
+<li><b>Before.</b> 7.57 MeV for each of the 236 nucleons.</li>
+<li><b>After.</b> Each half has A = 118 and Z = 46. The lab finds about 8.33 for each nucleon.</li>
+<li><b>Gain.</b> \(236\times0.76 = 179\) MeV. The pieces then decay and give some more. Measured: about 200 MeV in all.</li>
+</ol>
+<p>Burning one carbon atom gives about 4 eV. That is why a little uranium goes so far.</p>
+</div>
+<p><b>Fusion.</b> Small nuclei gain even more for each nucleon. But both are positive, and must come within a few fm. That needs huge speed, and so heat.</p>
+<div class="box ex"><span class="tag">Worked example · How the Sun shines</span>
+<p>Four hydrogen atoms (1.007825 u) end up as one helium atom (4.002603 u).</p>
+<ol>
+<li><b>Missing mass.</b> \(4.031300-4.002603 = 0.028697\) u.</li>
+<li><b>Energy.</b> \(26.7\) MeV for each helium atom.</li>
+<li><b>Share.</b> \(0.0287/4.031 = 0.7\%\) of the mass.</li>
+</ol>
+<p>It happens in several steps. In one of them a proton turns into a neutron. That step is slow, and so the Sun lasts for billions of years.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The push between two nuclei</span>
+<p>Deuterium and tritium must come within about 3.9 fm. That is a little more than their two radii together.</p>
+<ol>
+<li><b>Energy.</b> \(1.44/3.9 = 0.37\) MeV.</li>
+<li><b>As a temperature.</b> \(3kT/2\) is that large at 2.9 billion K.</li>
+<li><b>In practice</b> less will do. Some nuclei are much faster than average, and they tunnel. Fusion machines aim at 100 million K and more.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “Nuclear energy turns matter wholly into energy”</span>
+<p>In fission it is 0.1% of the mass, in fusion 0.7%. The nucleons are all still there. Only matter and antimatter give everything, as in Unit 3.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Quarks and the rest</h2>
+<p class="lead-in">By 1960 machines had made dozens of new particles. Was there any order in them?</p>
+<p>There was. In 1964 Murray Gell-Mann and George Zweig proposed that protons, neutrons and most of the others are built of a few smaller things: <b>quarks</b>.</p>
+<div class="box key"><span class="tag">Key idea · Building rules</span>
+<ul>
+<li>Up has charge \(+\tfrac23\). Down and strange have \(-\tfrac13\).</li>
+<li>Three quarks make a <b>baryon</b>, such as the proton (two up, one down).</li>
+<li>A quark and an antiquark make a <b>meson</b>, such as the pion.</li>
+<li>No quark has ever been seen alone.</li>
+</ul>
+</div>
+<div class="box ex"><span class="tag">Worked example · The proton and the neutron</span>
+<p>Find the charge of each.</p>
+<ol>
+<li><b>Proton</b>, two up and one down: \(\tfrac23+\tfrac23-\tfrac13 = 1\).</li>
+<li><b>Neutron</b>, one up and two down: \(\tfrac23-\tfrac13-\tfrac13 = 0\).</li>
+<li><b>Beta decay</b> turns a down quark into an up quark. The charge goes up by 1, and an electron carries \(-1\) away.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three strange quarks</span>
+<p>The pattern had an empty corner: charge \(-1\), strangeness \(-3\). Gell-Mann said what would fill it.</p>
+<ol>
+<li><b>Quarks.</b> Three strange: \(3\times(-\tfrac13) = -1\).</li>
+<li><b>Mass.</b> Each step down the pattern adds about 140 to 150 MeV. From 1232 MeV three steps lead to about 1680.</li>
+<li><b>Found</b> in 1964, at 1672 MeV: the \(\Omega^-\).</li>
+</ol>
+</div>
+<p>Here is the list as it stands today, the <b>Standard Model</b>:</p>
+<table><thead><tr><th>Matter</th><th>Light</th><th>Heavier</th><th>Heaviest</th></tr></thead><tbody><tr><td>quarks, +⅔</td><td>up</td><td>charm</td><td>top</td></tr><tr><td>quarks, −⅓</td><td>down</td><td>strange</td><td>bottom</td></tr><tr><td>charge −1</td><td>electron</td><td>muon</td><td>tau</td></tr><tr><td>charge 0</td><td colspan="3">a neutrino with each of the three</td></tr></tbody></table>
+<p>Forces are carried by bosons. The <b>photon</b> carries the electric force. <b>Gluons</b> carry the strong force between quarks. <b>W and Z</b> carry the weak force, which changes one kind of quark into another. The <b>Higgs boson</b>, found in 2012 with 125 GeV, belongs to the field that gives these particles their mass.</p>
+<div class="box key"><span class="tag">Key idea · What never changes</span>
+<p>In every reaction seen so far these stay the same: energy, momentum, charge, and the number of baryons minus antibaryons.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “A proton weighs what its quarks weigh”</span>
+<p>The masses of the three quarks are about 1% of it. The rest is their motion and the energy of the gluon field: \(m=E/c^2\), as in Unit 2. That holds for nearly all of your own weight.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Shells in the nucleus.</b> Nuclei with certain numbers of protons or neutrons are held harder than the formula says. They have shells, as atoms do.</li>
+<li><b>Other decays.</b> Some nuclei take in one of their own electrons, and some split without being hit.</li>
+<li><b>Heavy quarks.</b> The lab leaves out charm, bottom and top.</li>
+<li><b>Gravity.</b> The Standard Model does not include it. Nor does it say what dark matter is.</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>Read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Nuclear_binding_energy" target="_blank" rel="noopener">Wikipedia, Nuclear binding energy</a>: the curve, and iron-56 against nickel-62.</li>
+<li><a href="https://en.wikipedia.org/wiki/Semi-empirical_mass_formula" target="_blank" rel="noopener">Wikipedia, Semi-empirical mass formula</a>: the five numbers.</li>
+<li><a href="https://en.wikipedia.org/wiki/Carbon-14" target="_blank" rel="noopener">Wikipedia, Carbon-14</a>: 5700 years, and how it forms.</li>
+<li><a href="https://en.wikipedia.org/wiki/Nuclear_fission" target="_blank" rel="noopener">Wikipedia, Nuclear fission</a>: about 200 MeV and 2.5 neutrons.</li>
+<li><a href="https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain" target="_blank" rel="noopener">Wikipedia, Proton–proton chain</a>: 26.73 MeV.</li>
+<li><a href="https://en.wikipedia.org/wiki/Quark" target="_blank" rel="noopener">Wikipedia, Quark</a>: 1964, the charges, and the 9 MeV.</li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_baryons" target="_blank" rel="noopener">Wikipedia, List of baryons</a>: the masses in the lab.</li>
+<li><a href="https://en.wikipedia.org/wiki/Higgs_boson" target="_blank" rel="noopener">Wikipedia, Higgs boson</a>: 2012, and 125 GeV.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

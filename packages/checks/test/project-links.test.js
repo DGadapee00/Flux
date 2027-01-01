@@ -28,11 +28,18 @@ test('the project courses open the standard course app and their notes name exis
   assert.ok(satelliteNotes.u7.sections.every(s => !s.lab), 'integration is notes-only');
 });
 
-test('the new physics courses register all four labs and all notes sections', async () => {
-  const notes = await notesIndexes(['modern', 'quantum', 'nuclear']);
-  for (const course of ['modern', 'quantum', 'nuclear']) {
-    assert.equal(Object.keys(LAB_CATALOGS[course]).length, 4);
-    assert.deepEqual(Object.keys(notes[course]), ['u1', 'u2', 'u3', 'u4']);
-    for (const sections of Object.values(notes[course])) assert.deepEqual(sections, ['s1', 's2', 's3']);
+test('the physics courses register every lab and every notes section', async () => {
+  const ids = ['modern', 'quantum', 'nuclear'];
+  const notes = await notesIndexes(ids);
+  for (const course of ids) {
+    const { EXAMS } = await import(`../../../courses/${course}/src/data/catalog.js`);
+    assert.ok(EXAMS.length >= 4, `${course} has ${EXAMS.length} units`);
+    assert.deepEqual(Object.keys(LAB_CATALOGS[course]).sort(), EXAMS.flatMap((e) => e.labs).sort(), course);
+    assert.deepEqual(Object.keys(notes[course]).sort(), EXAMS.map((e) => e.id).sort(), course);
+    for (const e of EXAMS) assert.ok(e.labs.length >= 1, `${course}/${e.id} has no lab`);
+    for (const [unit, sections] of Object.entries(notes[course])) {
+      assert.ok(sections.length >= 3, `${course}/${unit}`);
+      assert.deepEqual(sections, sections.map((_, k) => `s${k + 1}`), `${course}/${unit}`);
+    }
   }
 });

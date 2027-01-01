@@ -14,6 +14,8 @@ class CDP{
  async eval(expression){const r=await this.send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;}
 }
 const courses={modern:['relativity','photoelectric','matter-wave','hydrogen'],quantum:['packet','well','tunnel','spin'],nuclear:['binding','decay','attenuation','counting']};
+const units={};
+for(const id of Object.keys(courses))units[id]=(await import(`../../courses/${id}/src/data/catalog.js`)).EXAMS.length;
 const server=await preview({root:new URL('..',import.meta.url).pathname,preview:{host:'127.0.0.1',port:5187,strictPort:true}});
 const port=9341;
 const chrome=spawn(process.env.CHROME||'chromium',['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader',`--remote-debugging-port=${port}`,`--user-data-dir=/tmp/flux-physics-courses-${process.pid}`,'about:blank'],{stdio:'ignore'});
@@ -29,7 +31,7 @@ try{
   for(const [course,labs]of Object.entries(courses))for(const [index,lab]of labs.entries()){
    await navigate(`${course}/#/${course}/u${index+1}/${lab}`);
    await wait(()=>page.eval(`window.__gauss?.courseId==='${course}' && window.__gauss.app.labId==='${lab}' && Number.isFinite(window.__gauss.computed.gap) && !document.querySelector('#plot').hidden`));
-   assert.equal(await page.eval('document.querySelectorAll("#exam-select option").length'),4);
+   assert.equal(await page.eval('document.querySelectorAll("#exam-select option").length'),units[course]);
    await page.eval(`document.documentElement.dataset.theme='${theme}'`);
    if(notesOnly){
     await click('#btn-notes');await wait(()=>page.eval('!!document.querySelector("#notes .topic table")'));

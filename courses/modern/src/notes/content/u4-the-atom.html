@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The atom</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 5</div>
+  <h1>The atom</h1>
+  <p class="lede">By 1909 few doubted that atoms exist, and nobody knew what one looks like inside. In five years the picture was drawn, and it broke every rule of the old physics. This unit follows the experiments.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>The nucleus</a>
+    <a href="#s2"><span>2</span>Bohr’s atom</a>
+    <a href="#s3"><span>3</span>Reading spectra</a>
+    <a href="#s4"><span>4</span>Levels without light</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>The nucleus</h2>
+<p class="lead-in">How do you look inside something far smaller than a wave of light? You throw things at it and watch where they go.</p>
+<p>The electron was found in 1897. It is light and negative. Atoms are heavy and neutral. So where is the positive charge? One idea was a soft ball of positive charge with electrons set in it.</p>
+<p>Alpha particles come out of radium with a few MeV. Each has twice the charge of a proton, with a plus sign, and 7300 times the mass of an electron. In Rutherford’s laboratory, Geiger and Marsden sent them at thin metal foils. Nearly all went through. But about 1 in 8000 came <i>back</i>.</p>
+<p>A soft ball cannot do that. Its charge is spread out, so its push is weak everywhere. Rutherford saw in 1911 what could: all the positive charge and nearly all the mass in one tiny point.</p>
+<div class="box key"><span class="tag">Key idea · How close a head-on alpha particle gets</span>
+<p>It stops where all its kinetic energy has become electric energy:</p>
+\[
+K=\frac{1}{4\pi\varepsilon_0}\frac{(2e)(Ze)}{r_0}
+\]
+\[
+r_0=\frac{2Z\,ke^2}{K},\qquad ke^2=1.44\ \text{MeV fm}
+\]
+<p>One that aims a distance \(b\) off center is turned by \(\theta\), with</p>
+\[
+\tan\frac{\theta}{2}=\frac{r_0}{2b}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · Where the angle comes from</span>
+<p>The push acts along the line from the nucleus. By symmetry the whole change of momentum points along the axis of the path. Its size is \(2p\sin(\theta/2)\), since the speed is the same before and after.</p>
+<p>Add up the push along that axis over time. Angular momentum \(pb = mr^2\,d\varphi/dt\) lets you trade time for angle, and \(r^2\) cancels with the \(1/r^2\) of the force:</p>
+\[
+2p\sin\frac\theta2=\frac{2Z\,ke^2\,m}{pb}\int\!\cos\varphi\,d\varphi
+\]
+<p>The angle runs over \(\pm(\pi-\theta)/2\), so the integral is \(2\cos(\theta/2)\). Divide, and use \(K=p^2/2m\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Straight at a gold nucleus</span>
+<p>An alpha particle of 5.5 MeV goes straight at a gold nucleus, with Z = 79.</p>
+<ol>
+<li><b>Closest distance.</b> \(2\times79\times1.44/5.5 = 41.4\) fm.</li>
+<li><b>Compare with the atom.</b> An atom is about 0.1 nm in radius, or 100,000 fm. The center is thousands of times smaller than that.</li>
+<li><b>Compare with the nucleus.</b> We now know its radius is near 7 fm. So this one never touched it.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Twenty femtometres off</span>
+<p>The same particle aims 20 fm to the side.</p>
+<ol>
+<li><b>Half angle.</b> \(\tan(\theta/2) = 41.37/40 = 1.034\), so \(\theta/2 = 46^\circ\).</li>
+<li><b>Turn.</b> 92°. It comes back a little.</li>
+<li><b>How many do that?</b> Each nucleus is a target disk of radius 20 fm. In the lab’s foil, half a µm of gold, such disks cover 1 part in 27,000.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “Most went through, so they missed the atoms”</span>
+<p>In a foil of half a µm each one goes through about two thousand atoms. They pass <i>inside</i> them. What they miss is the nucleus.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Bohr’s atom</h2>
+<p class="lead-in">An electron that circles a nucleus is a charge that turns. By the rules of PHY 2049 it must give off light, lose energy, and fall in, in far less than a blink. So why are you still here?</p>
+<p>In 1913 Niels Bohr made three rules. He could not say why they hold.</p>
+<ul>
+<li>An electron goes round only in certain orbits. In them it gives off <b>no</b> light.</li>
+<li>Those orbits have angular momentum in whole steps: \(mvr=n\hbar\), with \(n=1,2,3…\)</li>
+<li>Light comes with a jump. \(hf\) is the difference between the two energies.</li>
+</ul>
+<div class="box why"><span class="tag">Derivation · Radius and energy</span>
+<p>The electric pull keeps the electron on its circle:</p>
+\[
+\frac{Z\,ke^2}{r^2}=\frac{mv^2}{r}
+\]
+<p>Put in \(v=n\hbar/mr\) and solve for \(r\):</p>
+\[
+r_n=\frac{n^2}{Z}\,a_0,\qquad a_0=\frac{\hbar^2}{m\,ke^2}=0.0529\ \text{nm}
+\]
+<p>The pull also says \(mv^2=Z\,ke^2/r\). So the kinetic energy is half the size of the electric energy, and the sum is \(E=-Z\,ke^2/2r\).</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Levels of an atom with one electron</span>
+\[
+E_n=-13.6\ \text{eV}\;\frac{Z^2}{n^2}
+\]
+<p>Zero means “free”. \(n=1\) is the <b>ground level</b>. To free its electron, a hydrogen atom needs 13.6 eV.</p>
+</div>
+<p>De Broglie gave a reason ten years later. Bend the electron’s wave round the orbit. It must meet itself in step: \(2\pi r=n\lambda=nh/p\). That is \(pr=n\hbar\), Bohr’s rule.</p>
+<div class="box ex"><span class="tag">Worked example · The red line of hydrogen</span>
+<p>An electron falls from level 3 to level 2.</p>
+<ol>
+<li><b>The levels.</b> \(-13.6/9 = -1.51\) eV and \(-13.6/4 = -3.40\) eV.</li>
+<li><b>The photon.</b> \(3.40-1.51 = 1.89\) eV.</li>
+<li><b>Its wave.</b> \(1240/1.889 = 656\) nm. Red.</li>
+</ol>
+<p>This one line makes glowing clouds between the stars look pink. The lab gives the wavelength in a vacuum, 656.5 nm. In air it is 656.3.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The way down to the ground</span>
+<p>From level 2 to level 1:</p>
+<ol>
+<li><b>The photon.</b> \(13.6\,(1-\tfrac14) = 10.2\) eV.</li>
+<li><b>Its wave.</b> \(1240/10.2 = 121.6\) nm. This is ultraviolet, and air stops it. It is the strongest line of hydrogen in space.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Helium with one electron</span>
+<p>Helium that has lost one electron has Z = 2. Its electron falls from level 4 to level 3.</p>
+<ol>
+<li><b>Depths</b> are \(2^2=4\) times those of hydrogen: \(-54.4/n^2\).</li>
+<li><b>The photon.</b> \(54.4\,(1/9-1/16) = 2.64\) eV.</li>
+<li><b>Its wave.</b> \(1240/2.645 = 469\) nm, blue. Such lines puzzled people until Bohr showed that they are helium’s and not hydrogen’s.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · The sign and the square</span>
+<p>Levels are negative, and they go as \(1/n^2\). Level 2 is not halfway up. It is three quarters of the way to freedom.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Reading spectra</h2>
+<p class="lead-in">Light from a star holds dark lines at exact places. What made them, and how do we know what the star is made of?</p>
+<p>A thin hot gas gives <b>bright lines</b>: its atoms fall and give out photons. A cool gas in front of a bright source makes <b>dark lines</b> at the same places. Its atoms take just those photons and go up.</p>
+<div class="box key"><span class="tag">Key idea · One pattern for all of hydrogen’s lines</span>
+\[
+\frac1\lambda=R\left(\frac1{n_{\text{low}}^2}-\frac1{n_{\text{high}}^2}\right)
+\]
+\[
+R=\frac{13.6\ \text{eV}}{hc}=1.097\times10^7\ \text{m}^{-1}
+\]
+</div>
+<table><thead><tr><th>Ends in</th><th>Series</th><th>First line</th><th>Limit</th><th>Light</th></tr></thead><tbody><tr><td>1</td><td>Lyman</td><td>122 nm</td><td>91 nm</td><td>ultraviolet</td></tr><tr><td>2</td><td>Balmer</td><td>656 nm</td><td>365 nm</td><td>visible</td></tr><tr><td>3</td><td>Paschen</td><td>1875 nm</td><td>820 nm</td><td>infrared</td></tr></tbody></table>
+<p>Lines crowd toward a limit, since the levels crowd toward zero. Beyond the limit the electron is free and may have any energy.</p>
+<div class="box ex"><span class="tag">Worked example · Light that lifts</span>
+<p>What light takes hydrogen from level 1 to level 3, and what comes back?</p>
+<ol>
+<li><b>Needed.</b> \(13.6\,(1-\tfrac19) = 12.09\) eV, or 102.6 nm.</li>
+<li><b>Back in one step.</b> The same 102.6 nm.</li>
+<li><b>Or in two.</b> 656 nm and then 121.6 nm. The energies add up: \(1.89+10.20 = 12.09\).</li>
+</ol>
+<p>So ultraviolet light can go in, and red light can come out. That is how a fluorescent rock works.</p>
+</div>
+<p>Helium was first seen this way: as a yellow line in the Sun’s light that fitted nothing known on Earth.</p>
+<div class="box fix"><span class="tag">Common mistake · “Any photon with enough energy will do”</span>
+<p>To lift an electron to a level, the photon must match exactly. More is as bad as less. Only above the limit, where the electron goes free, will any energy do. What is left over becomes motion, as in the photoelectric effect.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Levels without light</h2>
+<p class="lead-in">Are levels real, or only a rule for light? Can you find them with a battery and a meter?</p>
+<p>In 1914 James Franck and Gustav Hertz sent electrons through mercury vapor. The voltage speeds them up toward a grid. Behind it a collector holds back any with too little energy left.</p>
+<p>Turn up the voltage, and the current rises. At 4.9 V it drops. It rises again and drops at 9.8 V, then at 14.7 V. An electron bounces off mercury atoms many times and loses nothing, until it has 4.9 eV. Then it can lift an atom by one level. It pays all of it and starts again from rest.</p>
+<div class="box key"><span class="tag">Key idea · What the dips say</span>
+<p>The voltage between two dips is the energy of the jump. When the atom falls back, it gives off light with</p>
+\[
+\lambda=\frac{hc}{E_2-E_1}=\frac{1240}{4.9}=253\ \text{nm}
+\]
+<p>They looked for this light and found it, at 254 nm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Mercury at 12 volts</span>
+<p>How many times does an electron pay, and where?</p>
+<ol>
+<li><b>Times.</b> \(12/4.9 = 2.4\). So twice.</li>
+<li><b>Left.</b> \(12-9.8 = 2.2\) eV. The collector asks for 1.5 eV, so it arrives.</li>
+<li><b>Where.</b> At \(4.9/12 = 41\%\) and \(82\%\) of the way.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Neon glows in bands</span>
+<p>Neon takes 18.7 eV. At 45 V:</p>
+<ol>
+<li><b>Times.</b> \(45/18.7 = 2.4\). Two bands.</li>
+<li><b>Color.</b> 18.7 eV would be far ultraviolet. But neon comes down in smaller steps, and one of them is orange. You can see the bands.</li>
+</ol>
+</div>
+<h3>Inner levels and X-rays</h3>
+<p>In a heavy atom the inner electrons see almost the full charge of the nucleus. Knock one out of level 1, and another falls in from level 2. One electron is still in level 1, and it hides about one charge. So use \(Z-1\) in Bohr’s rule:</p>
+<div class="box key"><span class="tag">Key idea · Moseley’s rule for the strongest X-ray line</span>
+\[
+E=13.6\,\left(1-\tfrac14\right)(Z-1)^2=10.2\ \text{eV}\,(Z-1)^2
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Copper’s X-ray line</span>
+<p>Copper has Z = 29. Where is its strongest line?</p>
+<ol>
+<li><b>Energy.</b> \(10.2\times28^2 = 8000\) eV.</li>
+<li><b>Wave.</b> \(1240/8.00 = 155\) pm. The measured one is 154 pm. It is the one most used to study crystals.</li>
+</ol>
+<p>Henry Moseley measured such lines in 1913. Until then the number of an element was only its place in a list. He showed that it can be measured.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · One pay for each atom hit</span>
+<p>An electron hits hundreds of atoms in the tube. Only the hits at 4.9 eV or more cost it anything. The number of dips counts jumps, not hits.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Tracks.</b> There are none. Bohr’s circles cannot be squared with the uncertainty principle. The energies are right for one electron. Unit 6 keeps them and replaces the circles with waves.</li>
+<li><b>More electrons.</b> For ordinary helium the model fails.</li>
+<li><b>Brightness.</b> It cannot say which lines are strong.</li>
+<li><b>Fine detail.</b> Seen closely, many lines are double. Spin and relativity are behind that.</li>
+<li><b>Touching.</b> Rutherford’s rule knows only the electric push. When the alpha particle reaches the nucleus, the strong force takes over.</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>Read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Rutherford_scattering_experiments" target="_blank" rel="noopener">Wikipedia, Rutherford scattering experiments</a>: Geiger, Marsden and the 1 in 8000.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bohr_model" target="_blank" rel="noopener">Wikipedia, Bohr model</a>: the rules, the radius, and Moseley’s X-ray lines.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hydrogen_spectral_series" target="_blank" rel="noopener">Wikipedia, Hydrogen spectral series</a>: the measured lines and the names of the series.</li>
+<li><a href="https://en.wikipedia.org/wiki/Franck%E2%80%93Hertz_experiment" target="_blank" rel="noopener">Wikipedia, Franck–Hertz experiment</a>: 4.9 V for mercury, 18.7 V for neon, and the glowing bands.</li>
+<li><a href="https://en.wikipedia.org/wiki/Moseley%27s_law" target="_blank" rel="noopener">Wikipedia, Moseley’s law</a>: what an atomic number meant before 1913, and after.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

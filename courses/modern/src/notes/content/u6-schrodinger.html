@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Schrödinger equation</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 6</div>
+  <h1>The Schrödinger equation</h1>
+  <p class="lede">Particles are waves, and the wave gives the chance. What law do the waves obey? Erwin Schrödinger wrote it down in 1926. You do not need to solve it in full here. You need to know what it asks of a wave.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A wave in a box</a>
+    <a href="#s2"><span>2</span>Soft walls</a>
+    <a href="#s3"><span>3</span>Through the wall</a>
+    <a href="#s4"><span>4</span>Hydrogen, for real</a>
+    <a href="#s5"><span>5</span>Shells and the table</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A wave in a box</h2>
+<p class="lead-in">Shut an electron in a tiny space. What energies can it have?</p>
+<p>Start with what you know. For a free particle \(K=p^2/2m\), and its wave has \(p=h/\lambda\). Put a hard wall at each end. The wave must be zero at both, like a guitar string. So only whole numbers of half waves fit.</p>
+<div class="box key"><span class="tag">Key idea · Levels in a box</span>
+\[
+L=n\,\frac{\lambda}{2}\qquad p=\frac{nh}{2L}
+\]
+\[
+E_n=\frac{n^2h^2}{8mL^2}=n^2E_1
+\]
+</div>
+<p>Three things are new. The energies come in <b>steps</b>. The lowest is <b>not zero</b>. And a smaller box means <b>larger</b> steps.</p>
+<div class="box why"><span class="tag">Derivation · Where the equation comes from</span>
+<p>We want an equation whose waves have \(K=p^2/2m\). Take \(\psi=\sin(kx)\) with \(k=2\pi/\lambda=p/\hbar\). Its curvature is</p>
+\[
+\frac{d^2\psi}{dx^2}=-k^2\psi=-\frac{2mK}{\hbar^2}\,\psi
+\]
+<p>Now let the particle also have potential energy \(U(x)\). Then \(K=E-U\). Put that in, and you have <b>Schrödinger’s equation</b> for a steady state:</p>
+\[
+-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+U\psi=E\psi
+\]
+<p>This is a reason to believe it and not a proof. The proof is that it gives the right answers, to many figures.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · An electron in one nanometre</span>
+<p>An electron is shut in a box of 1 nm. What is its lowest energy, and what light lifts it one level?</p>
+<ol>
+<li><b>The wave.</b> \(\lambda = 2L = 2\) nm.</li>
+<li><b>Momentum.</b> \(pc = 1240/2 = 620\) eV.</li>
+<li><b>Energy.</b> \(620^2/(2\times511{,}000) = 0.376\) eV.</li>
+<li><b>The next level</b> is four times as high. The step is \(3\times0.376 = 1.13\) eV.</li>
+<li><b>Light.</b> \(1240/1.13 = 1100\) nm, in the infrared.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Where is it?</span>
+<p>In level 3, what is the chance to find the electron in the first third?</p>
+<ol>
+<li><b>Look at the chance.</b> \(\psi^2\) has three equal humps.</li>
+<li><b>The first third holds one of them.</b> So the chance is 1/3.</li>
+<li><b>In level 1</b> it is not so. There the first quarter holds only 9%, since the one hump is in the middle.</li>
+</ol>
+</div>
+<p>Tiny crystals a few nanometres wide, called <b>quantum dots</b>, work like this. The smaller the dot, the larger the steps, and the bluer its light.</p>
+<div class="box fix"><span class="tag">Common mistake · Waves that are not photons</span>
+<p>For the electron, \(E=p^2/2m\). For light, \(E=pc\). Both have \(\lambda=h/p\). Use \(1240/\lambda\) for a photon’s energy only.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Soft walls</h2>
+<p class="lead-in">Real walls are not endlessly high. What happens at a wall the electron could not climb, but the wave can lean into?</p>
+<p>Inside the well \(E\gt U\), and the wave curves back toward zero: it swings. Outside \(E\lt U\), and it curves <i>away</i> from zero. Two kinds of wave do that: one fades and one grows.</p>
+<div class="box key"><span class="tag">Key idea · The rule that makes levels</span>
+<p>Outside, an allowed wave fades:</p>
+\[
+\psi\propto e^{-x/\delta},\qquad \delta=\frac{\hbar}{\sqrt{2m(U-E)}}
+\]
+<p>A wave that grows without end cannot give chances that add up to one. Only a few energies give a wave that fades on <b>both</b> sides.</p>
+</div>
+<p>Try this in the lab. Nothing in the equation mentions whole numbers. They come out.</p>
+<div class="box ex"><span class="tag">Worked example · The lowest level in a soft well</span>
+<p>A well is 5 eV deep and 1 nm wide. Compare it with the box.</p>
+<ol>
+<li><b>Box.</b> \(0.376\) eV.</li>
+<li><b>Well.</b> The lab finds \(0.272\) eV. The wave leaks out by about \(\delta\) on each side.</li>
+<li><b>Check.</b> \(\delta = 197.3/\sqrt{2\times511{,}000\times4.73} = 0.090\) nm. A box that is \(2\delta\) wider has \(0.376/1.18^2 = 0.27\) eV. That is close to what the lab finds.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A well with room for one</span>
+<p>Make the well 0.25 nm wide, about one atom.</p>
+<ol>
+<li><b>Second half wave?</b> In a hard box of this width level 2 would be at 24 eV. That is far above the rim at 5 eV.</li>
+<li><b>Result.</b> One level only.</li>
+<li><b>Outside.</b> Almost a fifth of the chance (18%) is now beyond the walls. This leaning out is what lets two atoms share an electron.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “It is outside, so it must have climbed”</span>
+<p>Its energy is still below the rim. It was not lifted. Its wave reaches there. If you look and find it outside, your looking has disturbed it.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Through the wall</h2>
+<p class="lead-in">If the wave leaks into a wall, what happens when the wall is thin?</p>
+<p>Then some of the wave is left at the far side. There it can swing again. So there is a chance to find the particle beyond a wall that it could not climb. This is <b>tunnelling</b>.</p>
+<div class="box key"><span class="tag">Key idea · Chance to tunnel</span>
+<p>For a wall that is \(\varphi\) above the particle’s energy and \(d\) thick, roughly</p>
+\[
+T\approx e^{-2\kappa d},\qquad \kappa=\frac{\sqrt{2m\varphi}}{\hbar}
+\]
+<p>Each slice of wall takes the same share. For electrons in metals a tenth of a nanometre costs nearly a factor of ten.</p>
+</div>
+<p>A <b>scanning tunnelling microscope</b> uses this. A sharp needle hangs less than a nanometre above a metal. Gerd Binnig and Heinrich Rohrer built one in 1981. The current tells the height so well that single atoms show.</p>
+<div class="box ex"><span class="tag">Worked example · One tenth of a nanometre</span>
+<p>The needle rises from 0.5 to 0.6 nm. The wall is 4.5 eV high.</p>
+<ol>
+<li><b>κ.</b> \(\sqrt{2\times511{,}000\times4.5}/197.3 = 10.9\) per nm.</li>
+<li><b>Factor.</b> \(e^{-2\times10.87\times0.1} = e^{-2.17} = 0.114\).</li>
+<li><b>So</b> the current falls to 11%. Most of it flows through the last atom of the needle. The next one is too far away.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Over an atom</span>
+<p>The needle is at 0.7 nm over the flat part. It slides over an atom that stands 0.2 nm high.</p>
+<ol>
+<li><b>Gap.</b> From 0.7 to 0.5 nm.</li>
+<li><b>Current.</b> \(e^{2\times10.87\times0.2} = 77\) times as large.</li>
+</ol>
+<p>Real microscopes often hold the current steady and move the needle. The needle then follows the atoms up and down.</p>
+</div>
+<p>Tunnelling also lets alpha particles out of heavy nuclei (Unit 8). It lets protons in the sun meet, though they repel each other.</p>
+<div class="box fix"><span class="tag">Common mistake · Tunnelling costs no energy</span>
+<p>The particle comes out with all the energy it had. What is small is the chance.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Hydrogen, for real</h2>
+<p class="lead-in">The pull of a nucleus is a well too, in three dimensions. What waves fit in it?</p>
+<p>The equation can be solved exactly for one electron. The energies come out as Bohr’s: \(-13.6\ \text{eV}/n^2\). The tracks are gone. In their place is a cloud of chance.</p>
+<svg viewBox="0 0 330 170" role="img" aria-label="Chance against distance from the nucleus for three waves of hydrogen" style="width:100%;max-width:440px;display:block;margin:0.8rem auto"><g fill="none" stroke="currentColor" stroke-opacity="0.45"><path d="M24 140H320M24 12V140"/></g><path fill="none" stroke="var(--pink,#ff4fd8)" stroke-width="2" d="M24 140.0 28 116.9 32 78.2 36 46.8 40 28.9 44 23.6 47 27.7 51 37.5 55 50.3 59 63.9 63 77.0 67 88.9 71 99.2 75 107.9 79 115.1 82 120.8 86 125.4 90 128.9 94 131.7 98 133.8 102 135.4 106 136.6 110 137.5 114 138.2 118 138.7 122 139.0 125 139.3 129 139.5 133 139.6 137 139.7 141 139.8 145 139.9 149 139.9 153 139.9 157 140.0 160 140.0 164 140.0 168 140.0 172 140.0 176 140.0 180 140.0 184 140.0 188 140.0 192 140.0 196 140.0 200 140.0 203 140.0 207 140.0 211 140.0 215 140.0 219 140.0 223 140.0 227 140.0 231 140.0 235 140.0 238 140.0 242 140.0 246 140.0 250 140.0 254 140.0 258 140.0 262 140.0 266 140.0 270 140.0 274 140.0 278 140.0 281 140.0 285 140.0 289 140.0 293 140.0 297 140.0 301 140.0 305 140.0 309 140.0 313 140.0 316 140.0"/><path fill="none" stroke="var(--blue,#54c7ec)" stroke-width="2" d="M24 140.0 28 137.1 32 132.6 36 129.6 40 128.9 44 130.1 47 132.5 51 135.3 55 137.8 59 139.4 63 140.0 67 139.4 71 137.8 75 135.1 79 131.8 82 128.0 86 123.8 90 119.7 94 115.6 98 111.9 102 108.5 106 105.6 110 103.2 114 101.4 118 100.0 122 99.3 125 98.9 129 99.1 133 99.6 137 100.5 141 101.6 145 103.0 149 104.6 153 106.3 157 108.1 160 110.0 164 111.9 168 113.8 172 115.6 176 117.5 180 119.2 184 120.9 188 122.5 192 124.1 196 125.5 200 126.8 203 128.1 207 129.2 211 130.3 215 131.3 219 132.2 223 133.0 227 133.8 231 134.4 235 135.0 238 135.6 242 136.1 246 136.5 250 136.9 254 137.3 258 137.6 262 137.9 266 138.2 270 138.4 274 138.6 278 138.8 281 138.9 285 139.0 289 139.2 293 139.3 297 139.4 301 139.5 305 139.5 309 139.6 313 139.6 316 139.7"/><path fill="none" stroke="var(--green,#7ed957)" stroke-width="2" d="M24 140.0 28 140.0 32 139.8 36 139.4 40 138.4 44 136.7 47 134.4 51 131.5 55 128.1 59 124.5 63 120.6 67 116.7 71 113.0 75 109.6 79 106.5 82 103.9 86 101.7 90 100.0 94 98.9 98 98.2 102 98.0 106 98.2 110 98.8 114 99.7 118 100.9 122 102.3 125 103.9 129 105.6 133 107.4 137 109.3 141 111.2 145 113.1 149 115.0 153 116.9 157 118.7 160 120.4 164 122.0 168 123.6 172 125.0 176 126.4 180 127.7 184 128.9 188 130.0 192 131.0 196 131.9 200 132.7 203 133.5 207 134.2 211 134.8 215 135.4 219 135.9 223 136.4 227 136.8 231 137.2 235 137.5 238 137.8 242 138.1 246 138.3 250 138.5 254 138.7 258 138.9 262 139.0 266 139.1 270 139.2 274 139.3 278 139.4 281 139.5 285 139.6 289 139.6 293 139.7 297 139.7 301 139.8 305 139.8 309 139.8 313 139.8 316 139.9"/><g fill="currentColor" font-size="12" font-family="inherit"><text x="52" y="30">1s</text><text x="112" y="82">2p</text><text x="160" y="86">2s</text><text x="44" y="155" text-anchor="middle">1</text><text x="122" y="155" text-anchor="middle">5</text><text x="219" y="155" text-anchor="middle">10</text><text x="310" y="155" text-anchor="middle">15</text><text x="318" y="168" text-anchor="end">distance, in Bohr radii</text><text x="30" y="12" font-style="italic"> </text></g></svg>
+<p>In the ground state, 1s, the most likely distance is the Bohr radius, 0.0529 nm. But it is found closer in, and farther out.</p>
+<div class="box key"><span class="tag">Key idea · The numbers of a wave in an atom</span>
+<ul><li>\(n=1,2,3…\) sets the energy in hydrogen.</li><li>\(l=0\) to \(n-1\) sets the angular momentum. We write s, p, d, f for 0, 1, 2, 3.</li><li>\(m=-l\) to \(l\) sets its direction.</li><li><b>Spin</b>: up or down.</li></ul>
+<p>So there are \(2n^2\) places for electrons with a given \(n\).</p>
+</div>
+<p><b>Spin</b> was a surprise. In 1922 Otto Stern and Walther Gerlach sent silver atoms through an uneven magnet. The beam split in two, where a smear was expected. An electron is a tiny magnet with two settings along any direction. It is not a turning ball. Its spin is there, like its charge.</p>
+<div class="box ex"><span class="tag">Worked example · Count the places in shell 3</span>
+<p>How many electrons can have n = 3?</p>
+<ol>
+<li><b>Kinds.</b> \(l=0,1,2\): s, p and d.</li>
+<li><b>Waves.</b> \(1+3+5 = 9\).</li>
+<li><b>Two spins each.</b> \(18 = 2\times3^2\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Inside the Bohr radius</span>
+<p>What is the chance to find the electron closer than \(a_0\)?</p>
+<ol>
+<li><b>Add up the cloud.</b> \(P = 1-e^{-2}(1+2+2)\).</li>
+<li><b>Value.</b> \(1-5\times0.1353 = 0.32\).</li>
+</ol>
+<p>So two times in three it is farther out than Bohr’s track.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “The cloud is the electron, smeared out”</span>
+<p>Every time you look, you find a whole electron in one place. The cloud tells how often it turns up where.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Shells and the table</h2>
+<p class="lead-in">Why is neon a lazy gas and sodium, with one more electron, a metal that burns in water?</p>
+<p>Put in the electrons one by one. Each takes the lowest place that is free. In 1925 Wolfgang Pauli found the rule that says when a place is taken.</p>
+<div class="box key"><span class="tag">Key idea · The exclusion principle</span>
+<p>No two electrons in an atom can have the same four numbers.</p>
+</div>
+<p>With many electrons the energy also depends on \(l\). An s wave dips close to the nucleus, and is held harder than p or d of the same shell. So places fill in this order:</p>
+\[
+1s\;\;2s\;\;2p\;\;3s\;\;3p\;\;4s\;\;3d\;\;4p
+\]
+<p>They hold 2, 2, 6, 2, 6, 2, 10 and 6. The rows of the periodic table are 2, 8, 8 and 18 long. That is this list.</p>
+<div class="box ex"><span class="tag">Worked example · Neon and sodium</span>
+<p>Neon takes 21.6 eV to lose an electron. Sodium takes 5.14 eV. Why?</p>
+<ol>
+<li><b>Places.</b> Neon fills \(1s^2\,2s^2\,2p^6\). Sodium’s eleventh electron must go to 3s.</li>
+<li><b>What it feels.</b> \(Z_{\text{eff}} = 3\sqrt{5.14/13.6} = 1.84\).</li>
+<li><b>Meaning.</b> The ten inner electrons hide about nine of the eleven charges.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Chlorine wants one</span>
+<p>Chlorine has seven electrons in its outer shell.</p>
+<ol>
+<li><b>What one feels.</b> \(3\sqrt{12.97/13.6} = 2.9\) charges. Electrons in the same shell hide each other badly.</li>
+<li><b>So</b> a free place in that shell is a good one. Chlorine takes an electron where it can.</li>
+<li><b>With sodium</b> that makes table salt.</li>
+</ol>
+</div>
+<p>Without Pauli’s rule all electrons would sit in 1s. Every atom would be small and much alike, and there would be no chemistry.</p>
+<div class="box fix"><span class="tag">Common mistake · “Shell 3 is full at argon”</span>
+<p>Argon ends a row, with 3s and 3p full. Shell 3 has ten more places, 3d. They fill later, after 4s, in the metals from scandium to zinc.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Change.</b> We looked at steady states only. The full equation tells how waves move and change.</li>
+<li><b>Three dimensions.</b> Our wells are along one line.</li>
+<li><b>Electrons that push each other.</b> “Charge felt” is a rough summary. Real atoms need long calculations.</li>
+<li><b>Relativity.</b> Schrödinger’s equation leaves it out. Spin had to be added by hand.</li>
+<li><b>The needle.</b> We took a wall of even height. Real ones are rounded, and the voltage tilts them.</li>
+</ul>
+<p>The Quantum Physics course takes all this up in earnest.</p>
+</div>
+<h3>Sources</h3>
+<p>Read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Schr%C3%B6dinger_equation" target="_blank" rel="noopener">Wikipedia, Schrödinger equation</a>: the equation and its date.</li>
+<li><a href="https://en.wikipedia.org/wiki/Finite_potential_well" target="_blank" rel="noopener">Wikipedia, Finite potential well</a>: the levels of a soft well.</li>
+<li><a href="https://en.wikipedia.org/wiki/Scanning_tunneling_microscope" target="_blank" rel="noopener">Wikipedia, Scanning tunneling microscope</a>: 1981, and a factor of ten per 0.1 nm.</li>
+<li><a href="https://en.wikipedia.org/wiki/Stern%E2%80%93Gerlach_experiment" target="_blank" rel="noopener">Wikipedia, Stern–Gerlach experiment</a>: silver atoms in 1922.</li>
+<li><a href="https://en.wikipedia.org/wiki/Pauli_exclusion_principle" target="_blank" rel="noopener">Wikipedia, Pauli exclusion principle</a>: 1925, and the four numbers.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_(data_page)" target="_blank" rel="noopener">Wikipedia, Ionization energies of the elements</a>: the measured energies in the lab.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
