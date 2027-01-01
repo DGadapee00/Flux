@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dark matter and structure</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 7</div>
+  <h1>Dark matter and structure</h1>
+  <p class="lede">Most of the matter in the universe gives no light, blocks no light and is not made of atoms. Nobody knows what it is. This unit shows how we know that it is there, and why there would be no galaxies without it.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>More matter than light</a>
+    <a href="#s2"><span>2</span>Bent light</a>
+    <a href="#s3"><span>3</span>Ripples that grow</a>
+    <a href="#s4"><span>4</span>Gas that falls</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>More matter than light</h2>
+<p class="lead-in">How do you find something that cannot be seen? You look at what it pulls.</p>
+<p>In 1933 Fritz Zwicky measured how fast the galaxies of the Coma cluster move. They were far too fast. The stars in sight could not hold them. He said there must be dark matter. His numbers were too high, but the idea has held.</p>
+<p>Any swarm held together by its own pull obeys a simple rule. The faster the members move, the more mass there must be.</p>
+<div class="box key"><span class="tag">Key idea · The mass of a swarm</span>
+\[
+M \approx \frac{5\,\sigma^2 R}{G}
+\]
+<p>Here \(\sigma\) is the spread of the speeds along our line of sight and \(R\) is the radius. The 5 depends on how the swarm is packed. With \(R\) in megaparsecs and \(\sigma\) in km/s, \(G = 4.30\times10^{-9}\) gives the mass in Suns.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A rich cluster</span>
+<p>The speeds of the galaxies spread by 1000 km/s. The radius is 1.5 Mpc.</p>
+<ol>
+<li><b>Top.</b> \(5\times1000^2\times1.5 = 7.5\times10^6\).</li>
+<li><b>Mass.</b> Divide by \(4.30\times10^{-9}\): \(1.7\times10^{15}\) Suns.</li>
+<li><b>Compare.</b> All its stars together may have \(3\times10^{13}\) Suns. That is under 2%.</li>
+</ol>
+</div>
+<p>Stars are not even the larger part of the ordinary matter there. Clusters are full of hot gas that shines in X-rays and outweighs the stars several times. Stars and gas together still make only about a sixth of the whole.</p>
+<p>Other scales weigh the same way. The outer stars and gas of spiral galaxies circle too fast. The spots of Unit 5 need about five times more dark matter than atoms. So does the deuterium of Unit 6.</p>
+<div class="box mistake"><span class="tag">Common mistake · Dark matter is not dark energy</span>
+<p>Dark matter pulls, gathers in lumps and thins out as space grows. Dark energy does none of the three. They share a word since we do not know what either is.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Bent light</h2>
+<p class="lead-in">Zwicky's way needs a swarm at rest. Is there a scale that asks for nothing of the kind?</p>
+<p>Mass bends light. Near the edge of the Sun the bend is 1.75 arcseconds. Einstein's theory says so, and the eclipse of 1919 supported it.</p>
+\[
+\alpha = \frac{4GM}{c^2 b}
+\]
+<p>Here \(b\) is the distance at which the light passes the mass.</p>
+<div class="box why"><span class="tag">Derivation · Why the light makes a ring</span>
+<p>Put a far galaxy exactly behind a mass. Light that passes on any side is bent toward us. We see it all round.</p>
+<ol>
+<li>Seen from us, the ring has an angle \(\theta\), so light passes at \(b = \theta D_L\).</li>
+<li>The bend closes the triangle: \(\theta D_S = \alpha D_{LS}\).</li>
+<li>Put in \(\alpha\) and solve for \(\theta\).</li>
+</ol>
+</div>
+<div class="box key"><span class="tag">Key idea · The ring's radius</span>
+\[
+\theta_E = \sqrt{\frac{4GM}{c^2}\,\frac{D_{LS}}{D_L D_S}}
+\]
+<p>\(D_L\) and \(D_S\) are the angular distances of Unit 4 to the lens and to the source. \(D_{LS}\) is the one between them. In curved or growing space it is not the difference of the two.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A galaxy as a lens</span>
+<p>A galaxy has \(3\times10^{11}\) Suns inside its ring. \(D_L = 948\), \(D_S = 1698\) and \(D_{LS} = 1082\) Mpc.</p>
+<ol>
+<li><b>The mass as a length.</b> \(4GM/c^2 = 1.77\times10^{15}\) m \(= 5.74\times10^{-8}\) Mpc.</li>
+<li><b>Distances.</b> \(1082/(948\times1698) = 6.72\times10^{-4}\) per Mpc.</li>
+<li><b>Root.</b> \(\sqrt{3.86\times10^{-11}} = 6.21\times10^{-6}\) radians.</li>
+<li><b>In arcseconds.</b> Times 206,265: 1.28.</li>
+</ol>
+</div>
+<p>When the source is a bit off the line, the ring breaks into two pictures.</p>
+<div class="box ex"><span class="tag">Worked example · Two pictures</span>
+<p>The same lens, with the far galaxy 0.5 arcseconds off. The pictures solve \(\beta = \theta - \theta_E^2/\theta\).</p>
+<ol>
+<li><b>Rewrite.</b> \(\theta^2 - 0.5\,\theta - 1.64 = 0\).</li>
+<li><b>Solve.</b> \(\theta = (0.5 \pm\sqrt{0.25+6.56})/2 = 1.56\) and \(-1.06\).</li>
+<li><b>Read it.</b> One picture is 1.56 arcseconds off on one side, the other 1.06 on the far side.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Weighing a cluster</span>
+<p>Arcs form a ring of 45.7 arcseconds round a cluster with \(z = 0.18\). Here \(D_L = 646\), \(D_S = 1791\) and \(D_{LS} = 1486\) Mpc.</p>
+<ol>
+<li><b>Ring in radians.</b> \(45.7/206265 = 2.22\times10^{-4}\).</li>
+<li><b>Mass.</b> \(M = \theta_E^2 c^2 D_L D_S/(4G D_{LS}) = 2\times10^{14}\) Suns.</li>
+<li><b>Where.</b> All this lies within 143 kpc of the middle, in our line of sight.</li>
+</ol>
+</div>
+<p>The mass from light agrees with the mass from motion and from hot gas. All three need far more than one sees.</p>
+<h3>Two clusters that ran through each other</h3>
+<p>In the <b>Bullet Cluster</b> two clusters passed through each other about 150 million years ago. Their gas collided and stayed behind in the middle. The galaxies went on, since they rarely hit one another. Lensing shows where the mass is. Most of it went on with the galaxies, away from the gas that holds most of the atoms.</p>
+<div class="box mistake"><span class="tag">Common mistake · "Perhaps gravity is different"</span>
+<p>People have tried this, and some versions describe spiral galaxies well. They have a hard time with clusters, with the Bullet Cluster and with the microwave sky. Most astronomers think dark matter is the better answer. The question stays open until somebody catches it.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Ripples that grow</h2>
+<p class="lead-in">The microwave sky is smooth to 1 part in 100,000. How did that turn into galaxies and empty spaces?</p>
+<p>Gravity makes the rich richer. A place with slightly more matter pulls in matter from around it. Call its surplus the <b>ripple</b>.</p>
+<div class="box key"><span class="tag">Key idea · How ripples grow</span>
+\[
+\delta = \frac{\rho-\bar\rho}{\bar\rho},\qquad \delta\propto a\ \text{ while matter rules}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · A small closed universe</span>
+<ol>
+<li>A round patch with a little too much matter behaves like a universe of its own (Unit 3), slightly closed.</li>
+<li>Curvature counts for more as it grows: against matter it goes as \(a^{-2}/a^{-3} = a\).</li>
+<li>So the patch falls behind its surroundings in proportion to \(a\).</li>
+</ol>
+</div>
+<p>At full strength the patch stops growing, turns round and falls together. This happens when our simple ripple would reach about 1.69. After that the rule does not hold, and only computers can follow.</p>
+<div class="box ex"><span class="tag">Worked example · Gas alone is not enough</span>
+<p>When the fog cleared the gas had ripples of roughly 1 in 10,000 or less. Since then ripples have grown 705 times.</p>
+<ol>
+<li><b>Today.</b> \(705\times10^{-4} = 0.07\).</li>
+<li><b>Needed:</b> about 1.69. It falls short by a factor of 24.</li>
+</ol>
+<p>There would be no galaxies, and nobody to ask.</p>
+</div>
+<h3>The head start</h3>
+<p>Before the fog cleared, light held the gas up. Dark matter feels no light. Its ripples had been growing since matter took the lead over light, at the age of 50,000 years. When the gas was set free it fell into hollows that were already there.</p>
+<div class="box ex"><span class="tag">Worked example · A strong dark ripple</span>
+<p>Take a dark ripple of 1 in 316 when the fog cleared.</p>
+<ol>
+<li><b>Today</b> it would be \(705\times0.00316 = 2.23\).</li>
+<li><b>It reaches 1.69</b> at \(a = 0.65\), or \(z = 0.54\).</li>
+<li><b>Age then:</b> 8.3 billion years. Something as large as a cluster forms this late.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The first lumps</span>
+<p>On small scales the ripples were stronger. Take 1 in 50.</p>
+<ol>
+<li><b>Growth needed.</b> \(1.69/0.02 = 84\) times.</li>
+<li><b>Size then.</b> While matter rules, ripples grow with \(a\). The lab gives \(a = 0.094\), \(z = 9.7\).</li>
+<li><b>Age then:</b> 493 million years.</li>
+</ol>
+</div>
+<p>So small things formed first and large ones later, by merging. That only works if the dark matter is <b>cold</b>, which means slow. Fast particles would have run out of small hollows and smoothed them. This is why ordinary neutrinos cannot be the dark matter, even though they have mass and are there in great numbers.</p>
+<div class="box mistake"><span class="tag">Common mistake · Galaxies are not grown-up hot spots</span>
+<p>The places we see on the microwave sky became galaxies for somebody else, far from here. Ours grew out of a patch that they see.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Gas that falls</h2>
+<p class="lead-in">Gravity pulls a cloud together. Why does not every cloud fall at once?</p>
+<p>Because of pressure. A cloud that is squeezed pushes back, and the push travels at the speed of sound. If sound can cross the cloud before it falls, the cloud rings like a bell. If the cloud is too large, gravity wins.</p>
+<div class="box key"><span class="tag">Key idea · The smallest cloud that falls</span>
+\[
+\lambda_J = c_s\sqrt{\frac{\pi}{G\rho}}
+\]
+<p>This is the <b>Jeans length</b>. Here \(c_s\) is the speed of sound. For a gas it goes as \(\sqrt T\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · When the fog cleared</span>
+<p>The gas had 2970 K, \(c_s = 5.8\) km/s, and \(5.5\times10^{-19}\) kg/m³.</p>
+<ol>
+<li><b>Under the root.</b> \(\pi/(6.67\times10^{-11}\times5.5\times10^{-19}) = 8.6\times10^{28}\) s².</li>
+<li><b>Root.</b> \(2.9\times10^{14}\) s, or 9.3 million years.</li>
+<li><b>Length.</b> \(5800\times2.9\times10^{14} = 1.7\times10^{18}\) m, or 180 light-years.</li>
+<li><b>Mass</b> in a ball of this width: about 700,000 Suns.</li>
+</ol>
+<p>That is the mass of a globular cluster of stars. Before the fog cleared, light pressed along with the gas and the limit was far higher.</p>
+</div>
+<p>Gas also has to cool, or its own pressure stops it. Dark matter cannot cool, since it gives no light. It stays spread out in a large round halo. The gas sinks to the middle, forms a disk, and makes stars. That is why galaxies shine in the center of dark halos.</p>
+<div class="box mistake"><span class="tag">Common mistake · Dark matter does not swallow the gas</span>
+<p>A halo is no black hole. Stars, planets and dark particles pass through each other all the time. Some are going through you now, if the usual idea is right.</p>
+</div>
+<p>Computers follow billions of particles through all this. They begin with the ripples of the microwave sky and end with a web of threads, knots and empty spaces. It looks like the web in maps of real galaxies. On the scale of small galaxies the match is still argued about.</p>
+<h3>What is it, then?</h3>
+<p>Nobody knows. It acts by gravity. It is cold, it is stable, and it is not made of protons and neutrons. Heavy particles that hardly touch anything have been the favorite for decades. Detectors deep under the ground have searched for them and found nothing that has held up. Light particles called axions are another idea, and small black holes from the first second a third.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The lens is a point.</b> Real galaxies and clusters are spread out. Their arcs are lopsided and some have four pictures or more. The ring still weighs what is inside it.</li>
+<li><b>The lensing numbers are examples.</b> The masses are typical ones, chosen by us, and not the measured values of one object.</li>
+<li><b>Ripples grow alone.</b> The simple rule treats all matter as one and holds only while ripples are weak. The gas was smoother than the dark matter at first and had to catch up.</li>
+<li><b>The limit 1.69</b> holds for a round patch in a universe of matter alone. Dark energy changes it slightly.</li>
+<li><b>The picture of matter in the lab</b> is invented, to show what a strength looks like.</li>
+</ul>
+<p>Next is Unit 8: why was the universe so even, and where did the ripples come from?</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/28-4-the-challenge-of-dark-matter" target="_blank" rel="noopener">OpenStax Astronomy 2e, 28.4</a>: the evidence from galaxies, clusters and lenses.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/28-5-the-formation-and-evolution-of-galaxies-and-structure-in-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 28.5</a>: small things first, large things later.</li>
+<li><a href="https://en.wikipedia.org/wiki/Einstein_radius" target="_blank" rel="noopener">Wikipedia, Einstein radius</a>: the formula for the ring.</li>
+<li><a href="https://en.wikipedia.org/wiki/Dark_matter" target="_blank" rel="noopener">Wikipedia, Dark matter</a>: the history, the evidence and the candidates.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bullet_Cluster" target="_blank" rel="noopener">Wikipedia, Bullet Cluster</a>: the two clusters that passed through each other.</li>
+<li><a href="https://en.wikipedia.org/wiki/Jeans_instability" target="_blank" rel="noopener">Wikipedia, Jeans instability</a>: pressure against gravity.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

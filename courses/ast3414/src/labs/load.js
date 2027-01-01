@@ -15,6 +15,8 @@ const loader = createLabLoader({
   patches: () => import('./patches.js'),
   neutrons: () => import('./neutrons.js'),
   helium: () => import('./helium.js'),
+  lens: () => import('./lens.js'),
+  growth: () => import('./growth.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

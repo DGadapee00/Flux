@@ -12,6 +12,7 @@ own order.
 | 4 Measuring it | One lamp, far away, Rulers in the sky | `cosmos.js` |
 | 5 The oldest light | Glow in all of space, Clearing the fog, Spots on the sky | `cosmos-hot.js` |
 | 6 The first minutes | Count the neutrons, Helium in the oven | `cosmos-hot.js` |
+| 7 Dark matter and structure | Gravity as a lens, From ripples to galaxies | `cosmos-growth.js` |
 
 - The number files are in `packages/subjects/src/physics/`. `npm test -w @flux/ast3414` checks every lab
   and every problem by a second method.

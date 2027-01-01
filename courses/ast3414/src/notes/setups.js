@@ -95,6 +95,18 @@ export const SETUPS = {
       { tag: 'Six times fewer atoms', lab: 'helium', scenario: 'thin', read: (c) => ({ Y: [c.Y, 0.24], t: [c.t, 256] }) },
     ],
   },
+  u7: {
+    s2: [
+      { tag: 'A galaxy as a lens', lab: 'lens', scenario: 'line', read: (c) => ({ E: [c.E, 1.28], DL: [c.Dl, 948], DS: [c.Ds, 1698], DLS: [c.Dls, 1082] }) },
+      { tag: 'Two pictures', lab: 'lens', scenario: 'galaxy', read: (c) => ({ far: [c.far, 1.56], near: [c.near, 1.06] }) },
+      { tag: 'Weighing a cluster', lab: 'lens', scenario: 'cluster', read: (c) => ({ E: [c.E, 45.7], M: [c.M, 2e14], R: [c.across, 143] }) },
+    ],
+    s3: [
+      { tag: 'Gas alone is not enough', lab: 'growth', scenario: 'gas', read: (c) => ({ times: [c.times, 705], now: [c.now, 0.0705] }) },
+      { tag: 'A strong dark ripple', lab: 'growth', scenario: 'dark', read: (c) => ({ now: [c.now, 2.23], a: [c.done, 0.65], age: [c.doneAge, 8.3] }) },
+      { tag: 'The first lumps', lab: 'growth', scenario: 'early', read: (c) => ({ a: [c.done, 0.0937], age: [c.doneAge, 0.493] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

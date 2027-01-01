@@ -25,4 +25,8 @@ export const PRINCIPLES = {
   neutrons: { name: 'Neutrons against protons', statement: 'n/p = e^(−Q/kT) in balance. Later the free neutrons decay as e^(−t/τ).', cue: 'A ratio of neutrons and protons.', family: 'The first minutes' },
   elements: { name: 'Helium from the neutrons left', statement: 'Y = 2(n/p)/(1 + n/p).', cue: 'How much helium, or why it waited.', family: 'The first minutes' },
   weigh: { name: 'Weighing the atoms', statement: 'Atoms = ratio × photons. It comes to about 5% of the critical density.', cue: 'Deuterium, or atoms for each photon.', family: 'The first minutes' },
+  weight: { name: 'Weighing by motion', statement: 'M ≈ 5σ²R/G for a swarm held by its own pull.', cue: 'Speeds of galaxies, and more mass than light.', family: 'Dark matter and structure' },
+  bend: { name: 'Weighing by bent light', statement: 'θ² = (4GM/c²)·D_LS/(D_L·D_S).', cue: 'A ring, an arc or two pictures of one galaxy.', family: 'Dark matter and structure' },
+  ripples: { name: 'Ripples grow with space', statement: 'δ goes as a while matter rules. At about 1.69 the patch falls together.', cue: 'A surplus of matter, then and later.', family: 'Dark matter and structure' },
+  falls: { name: 'Pressure against gravity', statement: 'λ = c_s·√(π/(Gρ)). Larger clouds fall, smaller ones ring.', cue: 'A cloud of gas: does it fall?', family: 'Dark matter and structure' },
 };

@@ -58,18 +58,17 @@ export function growCheck(a, M = STANDARD, n = 1600) {
   for (let i = 0; i < n; i++) y = rk4(f, i * h, y, h);
   return y[0];
 }
-/** A ripple that starts at `delta` when light and matter part. With dark matter it has grown since A_EVEN; gas alone starts at A_CLEAR. */
+/** A ripple counts as fallen together once this simple growth would have made it so strong. */
 export const CRITICAL = 1.686;
-export function ripple({ logD, dark = true, a = 1 }) {
+/** A ripple in all matter with the strength 10^logD when the fog cleared, grown to size a. `done` is the size at which it falls together. */
+export function ripple({ logD, a = 1 }) {
   const start = 10 ** logD;
   const since = grow(A_CLEAR);
-  const size = (x) => (start * grow(x)) / since;
-  // Light drags the gas until the fog clears. Ordinary matter alone has only its own smaller pull after that.
-  const own = (x) => (dark ? size(x) : x <= A_CLEAR ? start : start * (x / A_CLEAR));
-  const now = own(a);
+  const at = (x) => (start * grow(x)) / since;
+  const today = at(1);
   let done = null;
-  if (own(1) >= CRITICAL) { let [lo, hi] = [log(A_CLEAR), 0]; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (own(exp(m)) >= CRITICAL) hi = m; else lo = m; } done = exp(hi); }
-  return { start, now, today: own(1), done, own };
+  if (today >= CRITICAL) { let [lo, hi] = [log(A_CLEAR), 0]; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (at(exp(m)) >= CRITICAL) hi = m; else lo = m; } done = exp(hi); }
+  return { start, now: at(a), today, done, times: grow(a) / since, at };
 }
 
 /* ---- Pressure against gravity ---- */
@@ -153,4 +152,4 @@ export function driftCheck(dev, a0, a, n = 4000) {
   for (let i = 0; i < n; i++) y = rk4((u, [d]) => { const x = a0 * exp(u); const light = M.r / (M.r + M.m * x); return [(1 + light) * (1 + d) * d]; }, i * h, y, h);
   return y[0];
 }
-export { asinh, hubbleTime };
+export { hubbleTime, off };
