@@ -20,6 +20,9 @@ const loader = createLabLoader({
   exchange: () => import('./exchange.js'),
   filling: () => import('./filling.js'),
   bell: () => import('./bell.js'),
+  helium: () => import('./helium.js'),
+  nudge: () => import('./nudge.js'),
+  alpha: () => import('./alpha.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

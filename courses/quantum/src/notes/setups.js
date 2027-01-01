@@ -5,8 +5,9 @@ import u3 from './setups/u3.js';
 import u4 from './setups/u4.js';
 import u5 from './setups/u5.js';
 import u6 from './setups/u6.js';
+import u7 from './setups/u7.js';
 
-export const SETUPS = { u1, u2, u3, u4, u5, u6 };
+export const SETUPS = { u1, u2, u3, u4, u5, u6, u7 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {

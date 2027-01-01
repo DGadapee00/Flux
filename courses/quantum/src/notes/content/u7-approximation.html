@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approximation</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 7</div>
+  <h1>Approximation</h1>
+  <p class="lede">Almost no real problem can be solved exactly. Three methods do most of the work: guess a wave and improve it, start from a solved problem and nudge it, or cut a slow slope into thin slices.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>The best guess</a>
+    <a href="#s2"><span>2</span>A small change</a>
+    <a href="#s3"><span>3</span>Levels that share</a>
+    <a href="#s4"><span>4</span>Thin slices</a>
+    <a href="#s5"><span>5</span>Fine structure</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>The best guess</h2>
+<p class="lead-in">Helium has two electrons that push each other. No one can write down its exact wave. How do you find its energy to within two per cent on one page?</p>
+<p>Guess a wave, and work out its average energy. However bad the guess, it cannot come out below the true lowest level.</p>
+<div class="box key"><span class="tag">Key idea · A guess is never too low</span>
+<p>For any \(\psi\) that fits the walls,</p>
+\[
+\langle E\rangle=\frac{\int\psi^*\hat H\psi\,dx}{\int|\psi|^2\,dx}\ \ge\ E_1
+\]
+<p>So put a number into the guess that you can turn. The lowest result is the best.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Why it cannot be too low</span>
+<p>Write the guess as a sum of the true states, \(\psi=\sum c_n\psi_n\). We do not know the \(c_n\), but they exist. Then \(\langle E\rangle=\sum|c_n|^2E_n\) with \(\sum|c_n|^2=1\). An average of levels is never below the lowest of them.</p>
+</div>
+<p>A small error in the wave gives a much smaller error in the energy. If the guess is off by a part \(\epsilon\), the energy is off by something like \(\epsilon^2\).</p>
+<div class="box ex"><span class="tag">Worked example · A parabola in a box</span>
+<p>In a box of length \(L\) guess \(\psi=x(L-x)\). It is zero at both walls. How good is the energy?</p>
+<ol>
+<li><b>Norm.</b> \(\int_0^Lx^2(L-x)^2dx=L^5/30\).</li>
+<li><b>Energy.</b> \(\psi''=-2\), so \(\frac{\hbar^2}{2m}\int2x(L-x)\,dx=\frac{\hbar^2}{2m}\cdot\frac{L^3}3\).</li>
+<li><b>Divide.</b> \(\langle E\rangle=10\,\hbar^2/2mL^2\).</li>
+<li><b>Compare.</b> The true number is \(\pi^2=9.87\). The guess is 1.3% too high.</li>
+</ol>
+</div>
+<h3>Helium</h3>
+<p>Give each electron the lowest cloud of a nucleus with charge \(z\), and leave \(z\) free. Three averages make up the energy:</p>
+<table><thead><tr><th>Part</th><th>Average, in units of 13.6 eV</th></tr></thead><tbody><tr><td>Motion of both</td><td>\(2z^2\)</td></tr><tr><td>Pull of the nucleus \(Z\)</td><td>\(-4Zz\)</td></tr><tr><td>Push between them</td><td>\(+\tfrac54z\)</td></tr></tbody></table>
+<p>The first two come from one electron in hydrogen. The third adds up the push between two round clouds.</p>
+<figure class="fig"><!-- fig:valley --><svg viewBox="0 0 360 200" role="img" aria-label="A valley. The lowest point is at z = 1.69 and minus 77.5 electron volts. A dashed line below it marks the measured minus 79.0."><path d="M40,12L40,176L350,176" stroke="var(--text-muted)" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M52.5,96.6L55.6,100L58.7,103.3L61.7,106.5L64.8,109.6L67.9,112.6L71,115.5L74.1,118.3L77.2,121L80.2,123.5L83.3,126L86.4,128.3L89.5,130.6L92.6,132.7L95.6,134.7L98.7,136.7L101.8,138.5L104.9,140.2L108,141.8L111,143.3L114.1,144.7L117.2,145.9L120.3,147.1L123.4,148.2L126.5,149.1L129.5,150L132.6,150.7L135.7,151.4L138.8,151.9L141.9,152.3L144.9,152.6L148,152.8L151.1,152.9L154.2,152.9L157.3,152.8L160.3,152.6L163.4,152.2L166.5,151.8L169.6,151.3L172.7,150.6L175.8,149.8L178.8,149L181.9,148L185,146.9L188.1,145.7L191.2,144.4L194.2,143L197.3,141.5L200.4,139.9L203.5,138.2L206.6,136.3L209.6,134.4L212.7,132.4L215.8,130.2L218.9,127.9L222,125.6L225.1,123.1L228.1,120.5L231.2,117.8L234.3,115L237.4,112.1L240.5,109.1L243.5,106L246.6,102.8L249.7,99.4L252.8,96L255.9,92.4L258.9,88.8L262,85L265.1,81.1L268.2,77.2L271.3,73.1L274.4,68.9L277.4,64.6L280.5,60.2L283.6,55.7L286.7,51L289.8,46.3L292.8,41.5L295.9,36.5L299,31.5" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M40,162L350,162" stroke="var(--pink, #d147bd)" stroke-width="1.8" fill="none" stroke-dasharray="6 4" stroke-linejoin="round"/><circle cx="152.4" cy="152.9" r="5" fill="var(--yellow)"/><text x="152.4" y="139" fill="var(--text)" text-anchor="middle">−77.5 eV</text><text x="348" y="154" fill="var(--pink, #d147bd)" text-anchor="end">measured −79.0</text><circle cx="205.5" cy="137" r="4" fill="var(--text)"/><text x="215.5" y="149" fill="var(--text)" text-anchor="start">z = 2</text><text x="152.4" y="194" fill="var(--text)" text-anchor="middle">1.69</text><text x="346" y="194" fill="var(--text)" text-anchor="middle">z</text><path d="M152.4,172L152.4,180" stroke="var(--text)" stroke-width="1.4" fill="none" stroke-linejoin="round"/></svg><!-- /fig --><figcaption>The energy of the guess against z, for helium. The dashed line is the measured energy. The curve stays above it.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · No turning of the knob</span>
+<p>Take \(z=2\), the clouds that each electron would have alone. Find the energy of helium.</p>
+<ol>
+<li><b>Motion.</b> \(2\times4\times13.6=108.8\) eV.</li>
+<li><b>Pull.</b> \(-4\times2\times2\times13.6=-217.7\) eV.</li>
+<li><b>Push.</b> \(\tfrac54\times2\times13.6=34.0\) eV.</li>
+<li><b>Sum.</b> \(-74.8\) eV. Measured: \(-79.0\) eV. The miss is 4.2 eV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The best clouds</span>
+<p>Now choose \(z\).</p>
+<ol>
+<li><b>Slope zero.</b> \(4z-4Z+\tfrac54=0\), so \(z=Z-\tfrac5{16}=1.69\).</li>
+<li><b>Energy.</b> \(-2z^2\times13.6=-77.5\) eV. The miss is 1.5 eV, or 1.9%.</li>
+<li><b>Read it.</b> Each electron hides part of the nucleus from the other. It is as if the charge were 1.69.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · It bounds the lowest level</span>
+<p>The rule holds for the ground state. A guess for a higher level can come out too low, unless it is at right angles to every state below.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>A small change</h2>
+<p class="lead-in">You know the levels of a clean box. Now someone leaves a small bump in it. Must you start again?</p>
+<p>No. Keep the old waves and ask what the bump does to them. Write \(\hat H=\hat H_0+H'\), with \(H'\) small.</p>
+<div class="box key"><span class="tag">Key idea · First and second order</span>
+\[
+E_n^{(1)}=\langle n|H'|n\rangle=\int|\psi_n|^2H'\,dx
+\]
+\[
+E_n^{(2)}=\sum_{m\ne n}\frac{|\langle m|H'|n\rangle|^2}{E_n-E_m}
+\]
+<p>First order averages the change over the old density. Second order counts how the change mixes in other states.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · The first step</span>
+<p>Put \(\psi=\psi_n+\phi\) and \(E=E_n+\Delta\) into the equation, with \(\phi\) and \(\Delta\) small. Drop products of small things:</p>
+\[
+\hat H_0\phi+H'\psi_n=E_n\phi+\Delta\,\psi_n
+\]
+<p>Multiply by \(\psi_n^*\) and add over \(x\). \(\hat H_0\) is Hermitian, so the \(\phi\) terms cancel. What is left is \(\int|\psi_n|^2H'\,dx=\Delta\).</p>
+</div>
+<p>For the lowest level every \(E_n-E_m\) is negative. So second order always pulls it down. That fits the first section: the old wave is a guess, and its average energy is first order. The truth is lower.</p>
+<div class="box ex"><span class="tag">Worked example · A bump in the middle</span>
+<p>A box of 1 nm has a bump in the middle, 0.1 nm wide and 0.5 eV high. How far does the lowest level move?</p>
+<ol>
+<li><b>Chance of being there.</b> \(\int_{0.45}^{0.55}2\sin^2(\pi x)\,dx=0.198\).</li>
+<li><b>First order.</b> \(0.5\times0.198=0.0992\) eV.</li>
+<li><b>Second order.</b> The sum gives \(-0.0046\) eV. Together: \(0.0946\) eV.</li>
+<li><b>Exact.</b> \(0.0947\) eV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same bump, level 2</span>
+<p>Level 2 is zero in the middle. How far does it move?</p>
+<ol>
+<li><b>Chance of being there.</b> \(\int_{0.45}^{0.55}2\sin^2(2\pi x)\,dx=0.0065\).</li>
+<li><b>First order.</b> \(0.5\times0.0065=0.0032\) eV.</li>
+</ol>
+<p>Thirty times less than level 1. The bump stands where the electron is almost never found.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Small compared with what?</span>
+<p>Not with the level itself, but with the gaps to the other levels. The links \(\langle m|H'|n\rangle\) must be small next to \(E_n-E_m\). When two levels lie close, a tiny change can do a lot.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Levels that share</h2>
+<p class="lead-in">Two states have the same energy. Second order would divide by zero. What then?</p>
+<p>The formula fails because its first step fails. Any mix of the two states is as good as the old ones. The change itself picks the mixes. So solve those two states exactly, and leave the rest.</p>
+<div class="box key"><span class="tag">Key idea · Two levels and a link</span>
+<p>Two states with energies \(E_a\) and \(E_b\) and a link \(v=\langle a|H'|b\rangle\) give the new levels</p>
+\[
+E_\pm=\frac{E_a+E_b}2\pm\sqrt{\left(\frac{E_a-E_b}2\right)^2+v^2}
+\]
+<p>If \(E_a=E_b\), they move apart by \(2|v|\), and the new states are the equal mixes \((|a\rangle\pm|b\rangle)/\sqrt2\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where it comes from</span>
+<p>Put \(c_a|a\rangle+c_b|b\rangle\) into the equation. It becomes a 2 by 2 table, as in Unit 4:</p>
+\[
+\begin{pmatrix}E_a&amp;v\\v&amp;E_b\end{pmatrix}\begin{pmatrix}c_a\\c_b\end{pmatrix}=E\begin{pmatrix}c_a\\c_b\end{pmatrix}
+\]
+<p>It has an answer when \((E_a-E)(E_b-E)=v^2\). Solve for \(E\).</p>
+</div>
+<figure class="fig"><!-- fig:cross --><svg viewBox="0 0 360 190" role="img" aria-label="Two dashed straight lines cross. Two curves follow them but turn aside at the crossing and leave a gap."><path d="M31.2,173.6L328.8,10.4" stroke="var(--text-muted)" stroke-width="1.4" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M31.2,10.4L328.8,173.6" stroke="var(--text-muted)" stroke-width="1.4" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M31.2,8.3L34.9,10.3L38.6,12.3L42.4,14.2L46.1,16.2L49.8,18.2L53.5,20.2L57.2,22.1L61,24.1L64.7,26.1L68.4,28L72.1,30L75.8,31.9L79.6,33.8L83.3,35.8L87,37.7L90.7,39.6L94.4,41.5L98.2,43.4L101.9,45.3L105.6,47.1L109.3,49L113,50.8L116.8,52.6L120.5,54.4L124.2,56.1L127.9,57.9L131.6,59.6L135.4,61.2L139.1,62.8L142.8,64.3L146.5,65.8L150.2,67.2L154,68.5L157.7,69.7L161.4,70.7L165.1,71.6L168.8,72.3L172.6,72.9L176.3,73.2L180,73.3L183.7,73.2L187.4,72.9L191.2,72.3L194.9,71.6L198.6,70.7L202.3,69.7L206,68.5L209.8,67.2L213.5,65.8L217.2,64.3L220.9,62.8L224.6,61.2L228.4,59.6L232.1,57.9L235.8,56.1L239.5,54.4L243.2,52.6L247,50.8L250.7,49L254.4,47.1L258.1,45.3L261.8,43.4L265.6,41.5L269.3,39.6L273,37.7L276.7,35.8L280.4,33.8L284.2,31.9L287.9,30L291.6,28L295.3,26.1L299,24.1L302.8,22.1L306.5,20.2L310.2,18.2L313.9,16.2L317.6,14.2L321.4,12.3L325.1,10.3L328.8,8.3" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M31.2,175.7L34.9,173.7L38.6,171.7L42.4,169.8L46.1,167.8L49.8,165.8L53.5,163.8L57.2,161.9L61,159.9L64.7,157.9L68.4,156L72.1,154L75.8,152.1L79.6,150.2L83.3,148.2L87,146.3L90.7,144.4L94.4,142.5L98.2,140.6L101.9,138.7L105.6,136.9L109.3,135L113,133.2L116.8,131.4L120.5,129.6L124.2,127.9L127.9,126.1L131.6,124.4L135.4,122.8L139.1,121.2L142.8,119.7L146.5,118.2L150.2,116.8L154,115.5L157.7,114.3L161.4,113.3L165.1,112.4L168.8,111.7L172.6,111.1L176.3,110.8L180,110.7L183.7,110.8L187.4,111.1L191.2,111.7L194.9,112.4L198.6,113.3L202.3,114.3L206,115.5L209.8,116.8L213.5,118.2L217.2,119.7L220.9,121.2L224.6,122.8L228.4,124.4L232.1,126.1L235.8,127.9L239.5,129.6L243.2,131.4L247,133.2L250.7,135L254.4,136.9L258.1,138.7L261.8,140.6L265.6,142.5L269.3,144.4L273,146.3L276.7,148.2L280.4,150.2L284.2,152.1L287.9,154L291.6,156L295.3,157.9L299,159.9L302.8,161.9L306.5,163.8L310.2,165.8L313.9,167.8L317.6,169.8L321.4,171.7L325.1,173.7L328.8,175.7" stroke="var(--pink, #d147bd)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M180,92L180,81.4" stroke="var(--yellow)" stroke-width="1.8" fill="none" stroke-linejoin="round"/><polygon points="180,74.3 184,83.2 176,83.2" fill="var(--yellow)"/><path d="M180,92L180,102.6" stroke="var(--yellow)" stroke-width="1.8" fill="none" stroke-linejoin="round"/><polygon points="180,109.7 176,100.8 184,100.8" fill="var(--yellow)"/><text x="196" y="97" fill="var(--yellow)" text-anchor="start">2v</text><text x="39.2" y="92" fill="var(--text-muted)" text-anchor="middle">with no link</text></svg><!-- /fig --><figcaption>Two levels that would cross. With a link between them they turn aside. The closest they come is 2v.</figcaption></figure>
+<p>You have met this already. The two wells of Unit 2 are two equal levels with a small link, and the split is \(2v\).</p>
+<div class="box ex"><span class="tag">Worked example · Hydrogen in an electric field</span>
+<p>The states 2s and 2p (\(m=0\)) share one level. A field of \(10^7\) V/m links them with \(v=3eFa_0\). How far apart do they move?</p>
+<ol>
+<li><b>Link.</b> \(3\times10^7\times5.29\times10^{-11}=1.59\times10^{-3}\) eV.</li>
+<li><b>Split.</b> \(2v=3.17\times10^{-3}\) eV.</li>
+<li><b>Other states.</b> The other two 2p states have no link to these, and stay.</li>
+</ol>
+<p>The split grows in step with the field. In the lowest state there is no partner, so its shift goes as the field squared and is far smaller.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Close, but not equal</span>
+<p>Two levels lie 0.10 eV apart, with a link of 0.05 eV. Where do they go?</p>
+<ol>
+<li><b>Half the gap.</b> 0.05 eV.</li>
+<li><b>Root.</b> \(\sqrt{0.05^2+0.05^2}=0.0707\) eV.</li>
+<li><b>New gap.</b> 0.141 eV. Each has moved by 0.021 eV, away from the other.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Levels do not cross for free</span>
+<p>Turn a knob so that two levels approach. If anything links them, they turn aside. They cross only when a symmetry keeps the link at zero.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Thin slices</h2>
+<p class="lead-in">Uranium-238 lives for billions of years. Polonium-212 is gone in less than a microsecond. Both throw out the same particle, with energies only a factor of two apart. How can the times differ by a factor of more than \(10^{23}\)?</p>
+<p>Unit 3 had walls with flat tops. Real ones slope. Cut a slope into slices so thin that each is flat. In each slice the wave has its own \(k=\sqrt{2m(E-V)}/\hbar\), and the phases add up:</p>
+\[
+\psi(x)\approx\frac{C}{\sqrt{k(x)}}\,\exp\left(\pm i\int k\,dx\right)
+\]
+<p>The factor in front keeps the current the same in every slice. This is the <b>WKB</b> method. It needs \(V\) to change little over one wavelength.</p>
+<div class="box key"><span class="tag">Key idea · Through a wall of any shape</span>
+<p>Under the wall \(k\) becomes \(\kappa=\sqrt{2m(V-E)}/\hbar\), and</p>
+\[
+T\approx e^{-G},\qquad G=2\int\kappa\,dx
+\]
+<p>The integral runs from where the particle goes in to where it comes out.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Pulled out of a metal</span>
+<p>Electrons in a metal need 4.5 eV to leave. A field of 5 V/nm bends the wall into a triangle. What is the chance at each try?</p>
+<ol>
+<li><b>Thickness.</b> \(4.5/5=0.90\) nm.</li>
+<li><b>Integral.</b> \(G=\frac43\sqrt{\frac{2m}{\hbar^2}}\,\frac{\phi^{3/2}}{eF}=\frac43\times5.123\times\frac{9.546}{5}=13.0\).</li>
+<li><b>Chance.</b> \(e^{-13.0}=2.2\times10^{-6}\).</li>
+</ol>
+<p>With no field there is no far side at all. Flash memory moves its electrons in this way.</p>
+</div>
+<h3>Alpha decay</h3>
+<p>An alpha particle sits in a nucleus with energy \(Q\) above the outside. The strong force holds it up to a radius \(R\). Beyond that the electric push \(V=2Z_dk_ee^2/r\) makes a wall that ends at \(b=2Z_dk_ee^2/Q\). Here \(Z_d\) is the charge of the nucleus left behind, and \(k_ee^2=1.44\) MeV·fm.</p>
+\[
+G=\frac{2\sqrt{2mQ}}{\hbar}\,b\left[\arccos\sqrt x-\sqrt{x(1-x)}\right]
+\]
+<p>Here \(x=R/b\). It strikes the wall \(f\approx v/2R\) times each second, and \(T_{1/2}=\ln2/(f\,e^{-G})\).</p>
+<figure class="fig"><!-- fig:gamow --><svg viewBox="0 0 360 200" role="img" aria-label="A deep well up to R, then a wall that rises to 28 and falls slowly. The level at 4.27 meets the wall again at b, 61 femtometres out."><path d="M74,132.5L74,35.7L77.4,44.6L80.7,52.2L84.1,58.8L87.5,64.6L90.9,69.6L94.2,74.1L97.6,78.2L101,81.8L104.4,85.1L107.7,88L111.1,90.7L114.5,93.2L117.9,95.5L121.2,97.6L124.6,99.6L128,101.4L131.4,103.1L134.7,104.6L138.1,106.1L141.5,107.5L144.9,108.8L148.2,110L151.6,111.1L155,112.2L158.4,113.3L161.7,114.2L165.1,115.1L168.5,116L171.9,116.9L175.2,117.6L178.6,118.4L182,119.1L185.4,119.8L188.7,120.5L192.1,121.1L195.5,121.7L198.9,122.3L202.2,122.8L205.6,123.4L209,123.9L212.4,124.4L215.7,124.9L219.1,125.3L222.5,125.8L225.9,126.2L229.2,126.6L232.6,127L236,127.4L239.3,127.7L242.7,128.1L246.1,128.5L249.5,128.8L252.8,129.1L256.2,129.4L259.6,129.7L263,130L266.3,130.3L269.7,130.6L273.1,130.9L276.5,131.2L279.8,131.4L283.2,131.7L286.6,131.9L290,132.1L293.3,132.4L293.3,132.5Z" fill="var(--green)" opacity="0.25"/><path d="M34,176L74,176L74,35.6L74,35.7L77.4,44.6L80.7,52.2L84.1,58.8L87.5,64.6L90.9,69.6L94.2,74.1L97.6,78.2L101,81.8L104.4,85.1L107.7,88L111.1,90.7L114.5,93.2L117.9,95.5L121.2,97.6L124.6,99.6L128,101.4L131.4,103.1L134.7,104.6L138.1,106.1L141.5,107.5L144.9,108.8L148.2,110L151.6,111.1L155,112.2L158.4,113.3L161.7,114.2L165.1,115.1L168.5,116L171.9,116.9L175.2,117.6L178.6,118.4L182,119.1L185.4,119.8L188.7,120.5L192.1,121.1L195.5,121.7L198.9,122.3L202.2,122.8L205.6,123.4L209,123.9L212.4,124.4L215.7,124.9L219.1,125.3L222.5,125.8L225.9,126.2L229.2,126.6L232.6,127L236,127.4L239.3,127.7L242.7,128.1L246.1,128.5L249.5,128.8L252.8,129.1L256.2,129.4L259.6,129.7L263,130L266.3,130.3L269.7,130.6L273.1,130.9L276.5,131.2L279.8,131.4L283.2,131.7L286.6,131.9L290,132.1L293.3,132.4L296.7,132.6L300.1,132.8L303.5,133L306.8,133.3L310.2,133.5L313.6,133.7L317,133.9L320.3,134L323.7,134.2L327.1,134.4L330.5,134.6L333.8,134.8L337.2,134.9L340.6,135.1" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M34,132.5L350,132.5" stroke="var(--yellow)" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M34,150L350,150" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 4" stroke-linejoin="round"/><text x="82" y="39.3" fill="var(--text)" text-anchor="start">28 MeV</text><text x="348" y="124.5" fill="var(--yellow)" text-anchor="end">4.27 MeV</text><text x="84" y="170" fill="var(--text)" text-anchor="middle">R</text><text x="295" y="168" fill="var(--text)" text-anchor="middle">b</text></svg><!-- /fig --><figcaption>The wall of uranium-238. The level meets it at R and leaves it at b, far outside.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Uranium-238</span>
+<p>\(Q=4.27\) MeV, \(Z_d=90\) and \(R=9.3\) fm. Estimate the half-life.</p>
+<ol>
+<li><b>Far end.</b> \(b=2\times90\times1.44/4.27=60.7\) fm.</li>
+<li><b>Exponent.</b> \(x=0.153\), and the bracket is 0.808. With \(\sqrt{2mQ}/\hbar=0.896\) per fm, \(G=2\times0.896\times60.7\times0.808=88\).</li>
+<li><b>Tries.</b> \(v=1.45\times10^7\) m/s, so \(f=7.8\times10^{20}\) per second.</li>
+<li><b>Half-life.</b> \(0.693/(7.8\times10^{20}\times6\times10^{-39})\approx1.5\times10^{17}\) s, or 4.6 billion years.</li>
+</ol>
+<p>Measured: 4.46 billion years. So close an answer is luck. The model is good to a factor of ten or a hundred.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Polonium-212</span>
+<p>\(Q=8.95\) MeV, \(Z_d=82\) and \(R=9.0\) fm.</p>
+<ol>
+<li><b>Far end.</b> \(b=26.4\) fm. The wall is a third as thick.</li>
+<li><b>Exponent.</b> \(G=32.3\).</li>
+<li><b>Half-life.</b> 65 ns. Measured: 294 ns.</li>
+</ol>
+<p>The model spans nearly 24 powers of ten and misses by less than one.</p>
+</div>
+<h3>Levels in a slow well</h3>
+<p>The same slices give the levels of a smooth well. Between the two turning points the phase must fit:</p>
+\[
+\int k\,dx=\left(n-\tfrac12\right)\pi,\qquad n=1,2,3,\dots
+\]
+<p>For a spring this gives every level exactly. With a hard wall on one side the \(\tfrac12\) becomes \(\tfrac14\).</p>
+<div class="box mistake"><span class="tag">Common mistake · The top of the wall is not enough</span>
+<p>A wall twice as high does not square the chance. \(G\) goes as the root of the height, and as the whole thickness. Both belong in the integral.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Fine structure</h2>
+<p class="lead-in">Look closely at the red line of hydrogen and it is two lines. What did Unit 5 leave out?</p>
+<p>Two small things, of the same size. The electron moves at about 1/137 of the speed of light, so its energy of motion is a little off. And it has spin. In its own frame the nucleus circles it and makes a magnetic field, and the spin feels that field.</p>
+<p>For states with \(\ell=0\) a third effect of the same size takes the place of the magnetic one.</p>
+<p>Add the orbital and the spin turning to a total \(j=\ell\pm\tfrac12\). First order does the rest.</p>
+<div class="box key"><span class="tag">Key idea · The shift</span>
+\[
+\Delta E=E_n\,\frac{\alpha^2Z^2}{n^2}\left(\frac{n}{j+\frac12}-\frac34\right),\qquad \alpha=\frac1{137.04}
+\]
+<p>\(\alpha\) is the <b>fine-structure constant</b>. \(\ell\) has dropped out: states with the same \(n\) and \(j\) still share a level.</p>
+</div>
+<figure class="fig"><!-- fig:finesplit --><svg viewBox="0 0 360 180" role="img" aria-label="One plain level on the left. On the right two levels below it: j three halves a little lower, j one half five times lower."><path d="M20,30L130,30" stroke="var(--text-muted)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="75" y="20" fill="var(--text)" text-anchor="middle">n = 2, plain</text><path d="M130,30L200,52" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M130,30L200,140" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M200,52L300,52" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M200,140L300,140" stroke="var(--pink, #d147bd)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><text x="250" y="44" fill="var(--blue)" text-anchor="middle">2p, j = 3/2</text><text x="250" y="160" fill="var(--pink, #d147bd)" text-anchor="middle">2s and 2p, j = 1/2</text><path d="M310,96L310,62.2" stroke="var(--yellow)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><polygon points="310,55 314.1,64 305.9,64" fill="var(--yellow)"/><path d="M310,96L310,129.8" stroke="var(--yellow)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><polygon points="310,137 305.9,128 314.1,128" fill="var(--yellow)"/><text x="318" y="101" fill="var(--yellow)" text-anchor="start">45 µeV</text></svg><!-- /fig --><figcaption>The level n = 2 of hydrogen, much enlarged. Both parts lie below the plain value.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The split of n = 2</span>
+<p>Find the two shifts for \(n=2\) and the gap between them.</p>
+<ol>
+<li><b>In front.</b> \(E_2\,\alpha^2/4=-3.40\times5.325\times10^{-5}/4=-4.53\times10^{-5}\) eV.</li>
+<li><b>Total of one half.</b> The bracket is \(2-0.75=1.25\): \(-5.66\times10^{-5}\) eV.</li>
+<li><b>Total of three halves.</b> \(1-0.75=0.25\): \(-1.13\times10^{-5}\) eV.</li>
+<li><b>Gap.</b> \(4.53\times10^{-5}\) eV. Divide by \(h\): 10.9 GHz.</li>
+</ol>
+</div>
+<p>Nature goes on. 2s and 2p with \(j=\tfrac12\) are still apart by a little, because the empty field around an atom is never still. This is the <b>Lamb shift</b>. And the proton has a spin of its own. In the lowest state it splits the level by \(5.87\times10^{-6}\) eV. The radio wave of that split has a length of 21 cm, and astronomers map the gas of galaxies with it.</p>
+<div class="box mistake"><span class="tag">Common mistake · Not a big speed, but a clear mark</span>
+<p>\(\alpha^2\) is \(5\times10^{-5}\). It is small for hydrogen. But the shift goes as \(Z^4\). For one electron round \(Z=80\) first order is no longer enough.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Steps in time.</b> All three methods here find levels. A change that comes and goes moves a system from level to level. The driven spin of Unit 4 is the simplest case.</li>
+<li><b>Electrons that avoid each other.</b> Our helium guess lets both sit anywhere. Letting the wave know their distance closes most of the last 1.5 eV.</li>
+<li><b>How the alpha particle forms.</b> We took it as ready made. In nuclei with odd numbers it forms less easily, and the half-life is longer.</li>
+<li><b>When the series fails.</b> The sum of orders need not settle. It is often useful for a few terms and then gets worse.</li>
+</ul>
+<p>This is the end of the course. You can now set up a wave, find its levels, follow it in time, put in spin, add a second particle and get close when no exact answer exists.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Variational_method_%28quantum_mechanics%29" target="_blank" rel="noopener">Wikipedia, Variational method</a>: the bound and its use.</li>
+<li><a href="https://en.wikipedia.org/wiki/Helium_atom" target="_blank" rel="noopener">Wikipedia, Helium atom</a>: the two results for helium and the measured energy.</li>
+<li><a href="https://en.wikipedia.org/wiki/Perturbation_theory_%28quantum_mechanics%29" target="_blank" rel="noopener">Wikipedia, Perturbation theory</a>: the first two orders and shared levels.</li>
+<li><a href="https://en.wikipedia.org/wiki/Stark_effect" target="_blank" rel="noopener">Wikipedia, Stark effect</a>: atoms in an electric field.</li>
+<li><a href="https://en.wikipedia.org/wiki/WKB_approximation" target="_blank" rel="noopener">Wikipedia, WKB approximation</a>: the slices and the turning points.</li>
+<li><a href="https://en.wikipedia.org/wiki/Alpha_decay" target="_blank" rel="noopener">Wikipedia, Alpha decay</a>: tries each second and the history of the idea.</li>
+<li><a href="https://en.wikipedia.org/wiki/Isotopes_of_uranium" target="_blank" rel="noopener">Wikipedia, Isotopes of uranium</a> and <a href="https://en.wikipedia.org/wiki/Isotopes_of_polonium" target="_blank" rel="noopener">Isotopes of polonium</a>: half-lives and masses.</li>
+<li><a href="https://en.wikipedia.org/wiki/Fine_structure" target="_blank" rel="noopener">Wikipedia, Fine structure</a>: the parts of the shift.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hydrogen_line" target="_blank" rel="noopener">Wikipedia, Hydrogen line</a>: the 21 cm wave.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

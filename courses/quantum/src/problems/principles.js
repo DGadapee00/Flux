@@ -32,4 +32,9 @@ export const PRINCIPLES = {
   pauli: { name: 'Two to a level, from the bottom', statement: 'Fill the lowest levels with one electron of each spin. The first jump starts at the top filled level.', cue: 'Many electrons in a box, a chain or a metal.', family: 'Many particles' },
   pairspin: { name: 'Singlet with plus, triplet with minus', statement: 'The whole wave changes sign. A singlet needs a wave in space that stays the same, a triplet one that changes sign.', cue: 'Two electrons, and their total spin.', family: 'Many particles' },
   entangled: { name: 'One state for both', statement: 'In the singlet E(a, b) = −cos(a − b). Any plan fixed in advance keeps S at 2 or less.', cue: 'Two far apart spins and a choice of angles.', family: 'Many particles' },
+  guess: { name: 'A guess is never too low', statement: 'The average energy of any wave that fits is at least the lowest level. Turn the knob to the lowest result.', cue: 'A trial wave with a number left free.', family: 'Approximation' },
+  nudged: { name: 'Average the change', statement: 'First order is ⟨n|H′|n⟩. Second order is the sum of |link|² over the gaps, and it lowers the lowest level.', cue: 'A solved problem with something small added.', family: 'Approximation' },
+  linked: { name: 'Two levels push apart', statement: 'E± = middle ± √((half the gap)² + v²). Equal levels part by 2v.', cue: 'Two levels that are equal or close, and something that links them.', family: 'Approximation' },
+  slices: { name: 'Add up the phase slice by slice', statement: 'Under a wall T ≈ e^(−G) with G = 2∫κ dx. In a slow well ∫k dx = (n − ½)π.', cue: 'A potential that slopes.', family: 'Approximation' },
+  fine: { name: 'n and j set the level', statement: 'ΔE = Eₙ (α²Z²/n²)(n/(j+½) − ¾). States with the same n and j share it.', cue: 'A tiny split in the levels of hydrogen.', family: 'Approximation' },
 };

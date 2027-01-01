@@ -13,6 +13,8 @@ const UNITS = [
     ['A box with three sides', 'Angular momentum', 'Spherical harmonics', 'The energies of hydrogen', 'Where the electron is']),
   unit(6, 'Many particles', { exchange: 'Two in one box', filling: 'Two to a level', bell: 'Spins that agree too well' },
     ['Two that are alike', 'Kept apart, drawn together', 'Filling the levels', 'Two spins and helium', 'Entangled pairs']),
+  unit(7, 'Approximation', { helium: 'Guess an atom', nudge: 'A bump in the box', alpha: 'Out of the nucleus' },
+    ['The best guess', 'A small change', 'Levels that share', 'Thin slices', 'Fine structure']),
 ];
 
 export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));
