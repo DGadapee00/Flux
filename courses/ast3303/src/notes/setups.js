@@ -31,6 +31,22 @@ export const SETUPS = {
       { tag: 'A hundred Suns let go', lab: 'collapse', scenario: 'cloud', read: (c) => ({ MJ: [c.MJ, 17], fall: [c.fall, 1.066], cores: [c.cores, 5.88] }) },
     ],
   },
+  u3: {
+    s1: [{ tag: 'Weighing everything inside our orbit', lab: 'spin', scenario: 'sun', read: (c) => ({ M: [c.M / 1e11, 1.01], lap: [c.lap, 219] }) }],
+    s2: [
+      { tag: 'The speed that should be', lab: 'spin', scenario: 'bare', read: (c) => ({ V: [c.V, 109], M: [c.M / 1e10, 5.48] }) },
+      { tag: 'How much of it is dark?', lab: 'spin', scenario: 'out', read: (c) => ({ V: [c.V, 228], dark: [c.dark, 0.773], M: [c.M / 1e11, 2.42] }) },
+    ],
+    s3: [
+      { tag: 'Reading one cloud', lab: 'sightline', scenario: 'near', read: (c) => ({ R: [c.R, 5.14], v: [c.v, 68.4], other: [c.other, 10.2] }) },
+      { tag: 'The fastest gas on the line', lab: 'sightline', scenario: 'tangent', read: (c) => ({ R: [c.R, 4.1], v: [c.v, 115] }) },
+    ],
+    s4: [
+      { tag: 'One lap later', lab: 'arms', scenario: 'lap', read: (c) => ({ pitch: [c.pitch, 6.32], turns: [c.turns, 1] }) },
+      { tag: 'A billion years later', lab: 'arms', scenario: 'billion', read: (c) => ({ pitch: [c.pitch, 1.82], wraps: [c.wraps, 6.72] }) },
+      { tag: 'Where stars keep step', lab: 'arms', scenario: 'start', read: (c) => ({ co: [c.co, 9.2], between: [c.between, 1008] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

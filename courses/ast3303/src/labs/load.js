@@ -7,6 +7,9 @@ const loader = createLabLoader({
   dust: () => import('./dust.js'),
   bubble: () => import('./bubble.js'),
   collapse: () => import('./collapse.js'),
+  spin: () => import('./spin.js'),
+  sightline: () => import('./sightline.js'),
+  arms: () => import('./arms.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

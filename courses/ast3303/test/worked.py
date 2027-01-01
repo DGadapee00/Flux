@@ -59,4 +59,37 @@ W['u2.18'] = dict(m=10 ** jeans(20, 3000) / MS, t=freefall(3000))
 W['u2.19'] = dict(t=2.1 * freefall(9000) / freefall(1000), x=10 ** (jeans(10, 1000) - jeans(10, 9000)))
 W['u2.21'] = dict(t=freefall(200), R=1e9 / freefall(200) / 1e6, p=2 / (1e9 / freefall(200) / 1e6) * 100)
 
+# Unit 3
+KPC = 1000 * PC
+mass = lambda V, R: (V * 1e3) ** 2 * R * KPC / G / MS
+lap = lambda V, R: 2 * pi * R * KPC / (V * 1e3) / YR / 1e6
+W['u3.2'] = dict(M=mass(180, 15), t=lap(180, 15))
+W['u3.4'] = dict(t=lap(230, 8.2), n=4600 / lap(230, 8.2))
+W['u3.6'] = dict(V=sqrt(G * 4e10 * MS / (20 * KPC)) / 1e3, f=100 * (1 - 4e10 / mass(200, 20)))
+W['u3.7'] = dict(M=mass(220, 30) - mass(220, 15), x=(mass(220, 30) - mass(220, 15)) / 1e10)
+# the same round model, added up in rings
+def model(R, st, ha):
+    n = 20000; dr = R / n; seen = 0; dark = 0; v2 = None
+    for i in range(n):
+        r = (i + .5) * dr
+        seen += (4.5e10 / 2.6 ** 2 * r * exp(-r / 2.6) + 3e10 * .16 * r * r / (r * r + .16) ** 2.5) * dr
+        dark += r * r / (r * r + 9) * dr
+    return seen, dark
+s8, h8 = model(8.2, 1, 1); k = (mass(230, 8.2) - s8) / h8
+sR, hR = model(12, 1, 1); Ms, Mh = sR, .5 * k * hR
+W['u3.8'] = dict(V=sqrt(G * (Ms + Mh) * MS / (12 * KPC)) / 1e3, f=100 * Mh / (Ms + Mh))
+def dish(l, d):  # place, turn, project
+    l = radians(l); x, y = d * sin(l), 8.2 - d * cos(l); R = hypot(x, y)
+    return R, (230 * y / R - 230) * sin(l) + (230 * x / R) * cos(l)
+Rc, vc = dish(40, 5)
+W['u3.9'] = dict(R=Rc, v=vc)
+W['u3.11'] = dict(R=8.2 * sin(radians(40)), V=70 + 230 * sin(radians(40)))
+b = 8.2 * cos(radians(40)); q = sqrt(6 ** 2 - (8.2 * sin(radians(40))) ** 2)
+W['u3.12'] = dict(n=b - q, f=b + q)
+W['u3.14'] = dict(n=500 / lap(230, 8.2), i=degrees(atan(1 / (1 / tan(radians(25)) + 2 * pi * 500 / lap(230, 8.2)))))
+W['u3.16'] = dict(R=220 / 20)
+W['u3.17'] = dict(d=230 / 8.2 - 20, t=.5 / (1 / lap(230, 8.2) - 1 / (lap(20, 1))))
+W['u3.19'] = dict(v=230 - 25 * 5, d=(230 - 25 * 5) * 1e3 * 5e6 * YR / PC)
+W['u3.21'] = dict(M=.0088 * 4 / 3 * pi * 50 ** 3, p=100 * .0088 / (.0088 + .1))
+
 print(json.dumps({k: {a: float(f'{b:.6g}') for a, b in v.items()} for k, v in W.items()}, indent=1))

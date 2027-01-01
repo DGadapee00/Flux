@@ -53,3 +53,23 @@ test('gas: the glow, the Jeans mass and the fall agree with shells, search and q
   for (const s of [[1, 10, 3], [3, 40, 5], [-1, 5, 6]]) assert.ok(g.collapse({ logM: s[0], T: s[1], logn: s[2] }).gap < 1e-5);
   for (const s of [[49, 2, 6], [47.5, 4, 0.2]]) assert.ok(g.bubble({ logQ: s[0], logn: s[1], age: s[2] }).gap < 1e-6);
 });
+
+test('disc: the model gives 230 km/s here, a flat curve outside, and the shells add up', async () => {
+  const g = await import('../src/physics/galaxy-disc.js');
+  near(g.speedAt(8.2), 230, 1e-12);
+  for (let R = 6; R <= 20; R += 2) near(g.speedAt(R), 230, 0.02);
+  for (const [R, stars, halo] of [[1, 1, 1], [8, 0.3, 2], [20, 2, 0]]) assert.ok(g.spin({ R, stars, halo }).gap < 1e-6);
+});
+
+test('disc: the speed along a line agrees with velocities on the map, near and far alike', async () => {
+  const g = await import('../src/physics/galaxy-disc.js');
+  for (const l of [-150, -40, 20, 70, 130]) for (const d of [1, 6, 15]) assert.ok(g.sightline({ l, d }).gap < 1e-9);
+  const c = g.sightline({ l: 30, d: 4 });
+  near(g.along(30, c.other), c.v, 1e-9);
+});
+
+test('disc: painted arms wind by the slope of their own shape', async () => {
+  const g = await import('../src/physics/galaxy-disc.js');
+  for (const t of [0, 300, 3000]) assert.ok(g.arms({ t, op: 30, i0: 25 }).gap < 1e-5);
+  near(g.arms({ t: 1000, op: 25, i0: 20 }).pitch, 1.82, 2e-3);
+});
