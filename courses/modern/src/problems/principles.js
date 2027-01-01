@@ -26,4 +26,10 @@ export const PRINCIPLES = {
   born: P('Add the waves, then square', 'P = |ψ₁ + ψ₂|². With the path on record, add the chances.', 'Two ways to the same place.', 'Matter waves'),
   uncertainty: P('The uncertainty principle', 'Δx Δp ≥ ħ/2, and ΔE is about ħ/τ.', 'Something held in a small space, or living a short time.', 'Matter waves'),
   packet: P('A packet spreads', 'Width² = first width² + (Δv·t)².', 'A free particle, some time later.', 'Matter waves'),
+  rutherford: P('Scattering off a nucleus', 'r₀ = 2Z·ke²/K head on, and tan(θ/2) = r₀/2b.', 'Alpha particles and a foil.', 'The atom'),
+  bohr: P('Levels and jumps', 'E = −13.6 eV·Z²/n², and the photon takes the difference.', 'An atom with one electron, and a line.', 'The atom'),
+  bohrorbit: P('Bohr’s orbits', 'mvr = nħ gives r = a₀n²/Z and v = (c/137)Z/n.', 'The size or speed of an orbit.', 'The atom'),
+  levels: P('An atom takes all or nothing', 'Energy goes in only in the size of a jump between levels.', 'Electrons hit atoms in a gas.', 'The atom'),
+  moseley: P('Moseley’s rule', 'E = 10.2 eV·(Z − 1)² for the strongest X-ray line.', 'An X-ray line that names an element.', 'The atom'),
+  limits: P('Know where a model stops', 'Bohr’s levels hold for one electron. His tracks do not exist.', 'A question that the model cannot answer.', 'The atom'),
 };

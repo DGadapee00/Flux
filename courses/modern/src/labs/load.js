@@ -14,6 +14,9 @@ const loader = createLabLoader({
   'matter-wave': () => import('./matter-wave.js'),
   'one-by-one': () => import('./one-by-one.js'),
   spread: () => import('./spread.js'),
+  rutherford: () => import('./rutherford.js'),
+  hydrogen: () => import('./hydrogen.js'),
+  'franck-hertz': () => import('./franck-hertz.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

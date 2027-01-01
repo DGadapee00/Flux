@@ -5,12 +5,14 @@ export const EXAMS = [
   unit('u5', 2, 'Momentum and energy', '2.1–2.4', ['add-speeds', 'doppler', 'push', 'collide']),
   unit('u2', 3, 'Light as particles', '3.1–3.4', ['blackbody', 'photoelectric', 'compton']),
   unit('u3', 4, 'Matter as waves', '4.1–4.4', ['matter-wave', 'one-by-one', 'spread']),
+  unit('u4', 5, 'The atom', '5.1–5.4', ['rutherford', 'hydrogen', 'franck-hertz']),
 ];
 const TITLES = {
   relativity: 'Light clock', spacetime: 'Spacetime diagram', twins: 'Two paths, two ages',
   'add-speeds': 'Chase the light', doppler: 'Color of a moving lamp', push: 'Push toward c', collide: 'Making mass',
   blackbody: 'Glow of a hot body', photoelectric: 'Photoelectric effect', compton: 'A photon bounces',
   'matter-wave': 'Electrons make rings', 'one-by-one': 'One at a time', spread: 'Squeeze a wave',
+  rutherford: 'Shoot at the atom', hydrogen: 'Hydrogen’s lines', 'franck-hertz': 'Franck and Hertz',
 };
 export const LAB_META = Object.fromEntries(EXAMS.flatMap((e) => e.labs.map((id) => [id, { id, exam: e.id, title: TITLES[id] }])));
 export const CHAPTER_TITLES = {
@@ -18,6 +20,7 @@ export const CHAPTER_TITLES = {
   2.1: 'Adding speeds', 2.2: 'The Doppler shift of light', 2.3: 'Momentum and energy', 2.4: 'Mass and energy',
   3.1: 'Black bodies', 3.2: 'The photoelectric effect', 3.3: 'The Compton effect', 3.4: 'X-rays and pairs',
   4.1: 'De Broglie’s wave', 4.2: 'Electrons and crystals', 4.3: 'One particle, two slits', 4.4: 'Uncertainty',
+  5.1: 'The nucleus', 5.2: 'Bohr’s atom', 5.3: 'Spectra', 5.4: 'Energy levels without light',
 };
 export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
 export const examForLab = (id) => examById(LAB_META[id]?.exam);
