@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Matter as waves</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 4</div>
+  <h1>Matter as waves</h1>
+  <p class="lede">Light turned out to come in lumps. Then a student in Paris asked the question the other way round. If waves can act as particles, can particles act as waves? They can. This is why atoms have a size.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A wave for everything</a>
+    <a href="#s2"><span>2</span>Crystals give it away</a>
+    <a href="#s3"><span>3</span>One at a time</a>
+    <a href="#s4"><span>4</span>Uncertainty</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A wave for everything</h2>
+<p class="lead-in">An electron has mass and charge. You can count them one by one. What could it mean for one to have a wavelength?</p>
+<p>In 1924 Louis de Broglie took the photon’s rule, \(p=h/\lambda\), and proposed it for all matter.</p>
+<div class="box key"><span class="tag">Key idea · The de Broglie wavelength</span>
+\[
+\lambda=\frac{h}{p}
+\]
+<p>For a slow particle \(p=mv=\sqrt{2mK}\). For a fast one \(pc=\sqrt{K^2+2K\,mc^2}\), as in Unit 2.</p>
+</div>
+<p>It is easiest in electron-volts. With \(hc=1240\) eV nm,</p>
+\[
+\lambda=\frac{hc}{pc}=\frac{1240\ \text{eV nm}}{\sqrt{2\,mc^2\,K}}
+\]
+<table><thead><tr><th>Thing</th><th>Energy or speed</th><th>λ</th></tr></thead><tbody><tr><td>electron</td><td>54 eV</td><td>0.167 nm</td></tr><tr><td>electron</td><td>100 keV</td><td>3.7 pm</td></tr><tr><td>neutron</td><td>0.025 eV</td><td>0.18 nm</td></tr><tr><td>C60 molecule</td><td>220 m/s</td><td>2.5 pm</td></tr><tr><td>baseball</td><td>40 m/s</td><td>10⁻³⁴ m</td></tr></tbody></table>
+<p>The first and third are about as long as atoms are wide. So crystals can show these waves. The last one is hopeless, and that is why nobody noticed.</p>
+<div class="box ex"><span class="tag">Worked example · Electrons from a classroom tube</span>
+<p>Electrons cross 5 kV. Find their wavelength and their speed.</p>
+<ol>
+<li><b>Momentum.</b> \(pc=\sqrt{2\times511{,}000\times5000} = 71{,}500\) eV.</li>
+<li><b>Wavelength.</b> \(1240/71{,}500 = 0.01735\) nm, or 17.3 pm.</li>
+<li><b>Speed.</b> \(v/c\approx pc/mc^2 = 71.5/511 = 0.14\). The full rule gives 0.139 and changes λ by a quarter of a percent.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Cool neutrons</span>
+<p>Neutrons from a reactor are slowed in water until they have the energy of warm matter, 0.025 eV. Can they be used to look at crystals?</p>
+<ol>
+<li><b>Momentum.</b> \(pc=\sqrt{2\times939.6\times10^6\times0.025} = 6854\) eV.</li>
+<li><b>Wavelength.</b> \(1240/6854 = 0.181\) nm. Good: about the spacing of atoms.</li>
+<li><b>Compare with an X-ray</b> of the same wavelength. Its energy is 6854 eV. The neutron is gentler by a factor of 270,000.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Using 1240/λ for an electron’s energy</span>
+<p>\(E=hc/\lambda\) is for light, which has no mass. For a particle with mass, \(1240/\lambda\) gives \(pc\). Its kinetic energy is \((pc)^2/2mc^2\).</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Crystals give it away</h2>
+<p class="lead-in">How do you test such an idea? What you need is a grating with slits about 0.2 nm apart.</p>
+<p>Nature makes them. In PHY 2049 X-rays bounced off planes of atoms in a crystal. Where the paths from neighboring planes differ by a whole wave, the reflection is strong:</p>
+\[
+2d\sin\theta=n\lambda
+\]
+<p>In 1927 Clinton Davisson and Lester Germer bounced slow electrons off a nickel crystal and found a strong reflection at one angle. In the same year George Thomson and Alexander Reid sent fast electrons through thin films and saw rings. Both fitted \(\lambda=h/p\).</p>
+<div class="box ex"><span class="tag">Worked example · The nickel crystal</span>
+<p>Electrons of 54 eV came back strongest at 50° from the beam. Rows of nickel atoms on the face are 0.215 nm apart. Do the two agree?</p>
+<ol>
+<li><b>From de Broglie.</b> \(1240/\sqrt{2\times511{,}000\times54} = 1240/7429 = 0.167\) nm.</li>
+<li><b>From the crystal.</b> The rows act as a grating: \(0.215\sin50^\circ = 0.165\) nm.</li>
+<li><b>Verdict.</b> They differ by about 1%. An error of one degree in the angle would do that.</li>
+</ol>
+</div>
+<p>Why rings? A thin foil holds many tiny crystals, turned every way. Each that happens to have the right tilt sends the beam off by \(2\theta\). All directions round the beam are equal, so the spots join up to a ring. Its radius is \(R=L\tan2\theta\), close to \(\lambda L/d\).</p>
+<div class="box ex"><span class="tag">Worked example · Slower electrons, wider rings</span>
+<p>At 2.5 kV, how wide are the rings on a screen 140 mm from a graphite foil? Its rows are 0.213 nm and 0.123 nm apart.</p>
+<ol>
+<li><b>Wave.</b> \(1240/\sqrt{2\times511{,}000\times2500} = 0.0245\) nm.</li>
+<li><b>Inner ring.</b> \(0.0245\times140/0.213 = 16.1\) mm. The full rule gives 16.2.</li>
+<li><b>Outer ring.</b> \(0.0245\times140/0.123 = 27.9\) mm. The full rule gives 28.3.</li>
+<li><b>Check the crystal.</b> \(0.213/0.123 = 1.73\). This is \(\sqrt3\), the mark of a honeycomb.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Bigger rings mean faster electrons</span>
+<p>It is the reverse. Faster means shorter waves, and shorter waves bend less.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>One at a time</h2>
+<p class="lead-in">Send electrons through two slits, so slowly that only one is on its way at any moment. What can it interfere with?</p>
+<p>Claus Jönsson made electron fringes with slits in 1961. In 1974 Merli, Missiroli and Pozzi sent single electrons. Each made one dot on the screen. The dots looked random. After thousands, there were fringes.</p>
+<p>Look at the lab with 30 electrons, and then with 5000. Three things are true at once:</p>
+<ul>
+<li>Each electron lands in one place, whole.</li>
+<li>Nobody can say where the next one will land.</li>
+<li>The chance of landing is a wave pattern. It has places where almost nothing lands, though either slit alone would send electrons there.</li>
+</ul>
+<div class="box key"><span class="tag">Key idea · The wave gives the chance</span>
+<p>Each particle has a <b>wave function</b> ψ. The chance to find the particle at a place goes as</p>
+\[
+P=|\psi|^2
+\]
+<p>If there are two ways to get there and no record of which one was taken, <b>add the waves, then square</b>:</p>
+\[
+P=|\psi_1+\psi_2|^2
+\]
+</div>
+<p>The spacing of the fringes is the one you know: \(\Delta x=\lambda L/d\).</p>
+<div class="box ex"><span class="tag">Worked example · Fringes from electrons</span>
+<p>Electrons of 5 pm pass slits 400 nm apart. The screen is 1 m away.</p>
+<ol>
+<li><b>Spacing.</b> \(5\times10^{-12}\times1/(4\times10^{-7}) = 1.25\times10^{-5}\) m. That is 12.5 µm.</li>
+<li><b>Height.</b> At the center the two waves agree, so the sum is twice one of them. Squared, that is 4 times what one slit gives, and twice what both would give as plain chances.</li>
+<li><b>Where does the extra come from?</b> From the dark places. The number of electrons is the same.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A detector at the slits</span>
+<p>Now a detector records which slit each electron used. What is the chance at the place that was dark?</p>
+<ol>
+<li><b>Add chances.</b> \(|\psi_1|^2+|\psi_2|^2\), with no cross term.</li>
+<li><b>At the center</b> that is half the bright value: 1 in place of 2.</li>
+<li><b>At the dark place</b> it is 0.95. The patch is smooth, and the fringes are gone.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “It went through one slit, and we do not know which”</span>
+<p>If that were all, closing the other slit would take electrons away and add none. But at a dark place, closing one slit makes electrons <i>appear</i>. Something about both slits matters for each one.</p>
+</div>
+<p>The same has been done with neutrons, atoms and molecules. One of them, C60, has 60 atoms. It is hard with large things, since a stray molecule or a bit of heat radiation is enough to record the path.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Uncertainty</h2>
+<p class="lead-in">If an electron is a wave, where is it? A steady wave with one wavelength is everywhere. How do you get one that is somewhere?</p>
+<p>Add many waves of slightly different wavelengths. They agree in one region and cancel outside it. That is a <b>wave packet</b>. To make it narrower, you need a wider range of wavelengths. And wavelength means momentum.</p>
+<div class="box key"><span class="tag">Key idea · Heisenberg’s uncertainty principle</span>
+\[
+\Delta x\,\Delta p\ge\frac{\hbar}{2},\qquad \hbar=\frac{h}{2\pi}
+\]
+<p>The widths are standard deviations. In handy units, \(\hbar c = 197.3\) eV nm.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · A rough look with two waves</span>
+<p>Waves of wavelength \(\lambda\) and \(\lambda+\Delta\lambda\) agree at one place. They cancel where one has fallen half a wave behind. In a stretch \(x\) the counts are \(x/\lambda\) and \(x/(\lambda+\Delta\lambda)\). So they cancel where</p>
+\[
+x\,\Delta\!\left(\frac1\lambda\right)=\frac12
+\]
+<p>But \(1/\lambda=p/h\). So \(x\,\Delta p\approx h/2\). A careful sum over a bell-shaped range of waves gives the least product, \(\hbar/2\).</p>
+</div>
+<p>This is no fault of tools. A particle in a narrow packet <i>has</i> no single momentum, as a click has no single pitch.</p>
+<p>It has a grand consequence. A thing held in a small space cannot be at rest. It must have energy.</p>
+<div class="box ex"><span class="tag">Worked example · An electron in the space of an atom</span>
+<p>Hold an electron to within 0.1 nm.</p>
+<ol>
+<li><b>Spread of momentum.</b> \(197.3/(2\times0.1) = 987\) eV/\(c\).</li>
+<li><b>Energy.</b> \(987^2/(2\times511{,}000) = 0.95\) eV. In three directions, three times that.</li>
+<li><b>Sense.</b> Energies in chemistry are a few eV. Here you see why: it is the size of atoms and the mass of the electron.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A proton in a nucleus</span>
+<p>Hold a proton to within 2 fm.</p>
+<ol>
+<li><b>Spread of momentum.</b> In nuclear units \(\hbar c = 197.3\) MeV fm. So \(197.3/4 = 49.3\) MeV/\(c\).</li>
+<li><b>Energy.</b> \(49.3^2/(2\times938.3) = 1.30\) MeV.</li>
+<li><b>Sense.</b> Nuclear energies come in MeV, a million times those of chemistry. Size again.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Let it go</span>
+<p>Free the first electron. How soon is its packet wider?</p>
+<ol>
+<li><b>Spread of speed.</b> \(987/511{,}000 = 0.00193\) of \(c\), or \(5.8\times10^5\) m/s.</li>
+<li><b>One spreading time.</b> The time for that speed to cover 0.1 nm: \(1.7\times10^{-16}\) s.</li>
+<li><b>After two of them.</b> The widths add as squares: \(0.1\sqrt{1+2^2} = 0.224\) nm.</li>
+</ol>
+<p>A 1 µg grain held to 1 µm would need some 600,000 years for the same. So large things stay put.</p>
+</div>
+<p>There is a cousin of this rule for energy and time. A state that lasts only a time \(\tau\) has an energy that is blurred by about \(\hbar/\tau\). Atoms live for nanoseconds, so their lines are sharp. Some particles live for \(10^{-23}\) s, and their masses are blurred by many MeV.</p>
+<div class="box fix"><span class="tag">Common mistake · Δ is not an error bar</span>
+<p>Δx is not the error of a ruler. It is the width of the wave. Measure many electrons, all prepared alike, with perfect rulers. The results will still be spread by Δx.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>How strong each ring is.</b> That depends on how each atom scatters. We give only the radii.</li>
+<li><b>Lenses.</b> Fringes this fine are too small to see. Real setups magnify them with lenses for electrons.</li>
+<li><b>Two kinds of speed.</b> The ripples in a packet do not move at the speed of the packet. The packet moves at the particle’s speed.</li>
+<li><b>The equation.</b> We have said that ψ exists, and not what law it obeys. That is Unit 6, and after it the Quantum Physics course.</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Matter_wave" target="_blank" rel="noopener">Wikipedia, Matter wave</a>: de Broglie, and the wavelength of C60.</li>
+<li><a href="https://en.wikipedia.org/wiki/Davisson%E2%80%93Germer_experiment" target="_blank" rel="noopener">Wikipedia, Davisson–Germer experiment</a>: electrons on nickel.</li>
+<li><a href="https://en.wikipedia.org/wiki/Electron_diffraction" target="_blank" rel="noopener">Wikipedia, Electron diffraction</a>: Thomson, Reid and the thin films.</li>
+<li><a href="https://en.wikipedia.org/wiki/Graphite" target="_blank" rel="noopener">Wikipedia, Graphite</a>: the 0.142 nm bond that sets the two spacings.</li>
+<li><a href="https://en.wikipedia.org/wiki/Double-slit_experiment" target="_blank" rel="noopener">Wikipedia, Double-slit experiment</a>: Jönsson, and single electrons in 1974.</li>
+<li><a href="https://en.wikipedia.org/wiki/Uncertainty_principle" target="_blank" rel="noopener">Wikipedia, Uncertainty principle</a>: the exact statement, and the energy and time version.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

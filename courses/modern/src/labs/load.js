@@ -11,6 +11,9 @@ const loader = createLabLoader({
   blackbody: () => import('./blackbody.js'),
   photoelectric: () => import('./photoelectric.js'),
   compton: () => import('./compton.js'),
+  'matter-wave': () => import('./matter-wave.js'),
+  'one-by-one': () => import('./one-by-one.js'),
+  spread: () => import('./spread.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

@@ -52,18 +52,18 @@ export const pick = (id, label, options, correct) => ({ id, kind: 'choice', labe
  * A unit's bank. `q(id, chapter, principle, level, spec)` adds a problem. `cases` are [name, values, answers], with the
  * answers worked by hand, apart from the code. `varies` says what changes between versions besides the numbers.
  */
-/** Turns each list of options by a step taken from the problem's id, so that the right one has no usual place. */
-function mixed(spec) {
-  const turn = Math.imul([...spec.id].reduce((h, x) => Math.imul(h ^ x.charCodeAt(0), 16777619), 2166136261), 2654435761) >>> 13;
-  for (const [i, part] of spec.parts.entries()) if (part.kind === 'choice') { const k = (turn + i) % part.options.length; part.options = [...part.options.slice(k), ...part.options.slice(0, k)]; }
+/** Turns each list of options one step further than the list before it in the bank, so that the right one has no usual place. */
+function mixed(spec, seen) {
+  for (const part of spec.parts) if (part.kind === 'choice') { const k = (3 * seen.n++ + 2) % part.options.length; part.options = [...part.options.slice(k), ...part.options.slice(0, k)]; }
   return problem(spec);
 }
 export function bank(exam) {
   const list = [];
+  const seen = { n: 0 };
   const q = (id, ch, principle, level, { cases = [], varies, ...spec }) => list.push(mixed({
     id: `${exam}.${id}`, exam, ch, level, src: 'Flux', topics: [principle], principles: [principle], ...(varies ? { variety: varies } : {}), ...spec,
     cases: cases.map(([name, v, want]) => kase(`Flux, ${name}`, v, want)),
-  }));
+  }, seen));
   return { list, q };
 }
 

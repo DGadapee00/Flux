@@ -25,6 +25,6 @@ Quantum Physics and Nuclear Physics. This rebuild makes it a survey course that 
 - **One way to write a lab.** `src/labs/kit.js` holds what every lab needs, and `src/labs/paint.js` the small pictures.
 - **Depth belongs elsewhere.** Operators, angular momentum and perturbation are left to Quantum Physics. Shell model,
   reactions and detectors are left to Nuclear Physics. This course says so where it stops.
-- **The order of options** in a choice is turned by a step taken from the problem's id. The course test checks that the
+- **The order of options** in a choice is turned by a fixed step that grows along the bank. The course test checks that the
   right one has no usual place.
 - **Earlier files** are in `docs/history/modern-2027-01/`.

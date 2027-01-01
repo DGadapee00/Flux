@@ -20,4 +20,10 @@ export const PRINCIPLES = {
   compton: P('The Compton shift', 'λ′ − λ = (h/mc)(1 − cos θ), from energy and momentum.', 'A photon bounces off an electron.', 'Light'),
   xray: P('The edge of an X-ray spectrum', 'λ(min) = hc/eV. One electron, one photon.', 'A tube with a known voltage.', 'Light'),
   pairs: P('Light into matter', 'hf = 2mc² + K. At least 1.022 MeV.', 'A pair is made, or vanishes.', 'Light'),
+  debroglie: P('The de Broglie wavelength', 'λ = h/p, for anything that has momentum.', 'A particle with a known energy or speed, and a wavelength.', 'Matter waves'),
+  electrondiff: P('Diffraction by a crystal', 'd sin θ = λ for rows, 2d sin θ = λ for planes.', 'Electrons or neutrons, and atoms in rows.', 'Matter waves'),
+  doubleslit: P('Fringe spacing', 'Δx = λL/d.', 'Two slits or a grating, and a screen.', 'Matter waves'),
+  born: P('Add the waves, then square', 'P = |ψ₁ + ψ₂|². With the path on record, add the chances.', 'Two ways to the same place.', 'Matter waves'),
+  uncertainty: P('The uncertainty principle', 'Δx Δp ≥ ħ/2, and ΔE is about ħ/τ.', 'Something held in a small space, or living a short time.', 'Matter waves'),
+  packet: P('A packet spreads', 'Width² = first width² + (Δv·t)².', 'A free particle, some time later.', 'Matter waves'),
 };
