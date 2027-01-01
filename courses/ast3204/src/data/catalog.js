@@ -1,15 +1,23 @@
-const unit = (n, title, chapters, labs) => ({ id: `u${n}`, n, title, chapters, date: `Unit ${n}`, labs, coming: [] });
+/**
+ * Course map, in teaching order. Ids are older than the order, and saved progress uses them: u5 is Unit 3.
+ * A chapter's first number is its unit's place, not its id.
+ */
+const unit = (id, n, title, chapters, labs) => ({ id, n, title, chapters, date: `Unit ${n}`, labs, coming: [] });
 export const EXAMS = [
-  unit(1, 'Starlight', '1.1–1.3', ['color', 'size']),
-  unit(2, 'Reading the spectrum', '2.1–2.4', ['lines', 'orbit']),
-  unit(3, 'Why a star shines', '3.1–3.3', ['balance', 'cluster']),
-  unit(4, 'How stars end', '4.1–4.3', ['dwarf', 'squeeze']),
+  unit('u1', 1, 'Starlight', '1.1–1.3', ['color', 'size']),
+  unit('u2', 2, 'Reading the spectrum', '2.1–2.4', ['lines', 'orbit']),
+  unit('u5', 3, 'Light through a star’s gas', '3.1–3.4', ['fog', 'walk', 'growth']),
+  unit('u3', 4, 'Why a star shines', '4.1–4.3', ['balance', 'cluster']),
+  unit('u4', 5, 'How stars end', '5.1–5.3', ['dwarf', 'squeeze']),
 ];
 export const LAB_META = {
   color: { id: 'color', exam: 'u1', title: 'A star’s color' },
   size: { id: 'size', exam: 'u1', title: 'Size from light' },
   lines: { id: 'lines', exam: 'u2', title: 'Lines and heat' },
   orbit: { id: 'orbit', exam: 'u2', title: 'Weigh a star' },
+  fog: { id: 'fog', exam: 'u5', title: 'How far light gets' },
+  walk: { id: 'walk', exam: 'u5', title: 'A photon’s way out' },
+  growth: { id: 'growth', exam: 'u5', title: 'A line fills up' },
   balance: { id: 'balance', exam: 'u3', title: 'Heat against gravity' },
   cluster: { id: 'cluster', exam: 'u3', title: 'Age of a cluster' },
   dwarf: { id: 'dwarf', exam: 'u4', title: 'Earth-sized star' },
@@ -18,8 +26,9 @@ export const LAB_META = {
 export const CHAPTER_TITLES = {
   1.1: 'Color and temperature', 1.2: 'Light per square metre', 1.3: 'Size from light',
   2.1: 'Dark lines', 2.2: 'Motion', 2.3: 'Mass', 2.4: 'Distance',
-  3.1: 'Balance', 3.2: 'Fuel', 3.3: 'Lifetimes and ages',
-  4.1: 'White dwarfs', 4.2: 'Collapse', 4.3: 'Black holes',
+  3.1: 'Optical depth', 3.2: 'Opacity', 3.3: 'The walk out', 3.4: 'How many atoms',
+  4.1: 'Balance', 4.2: 'Fuel', 4.3: 'Lifetimes and ages',
+  5.1: 'White dwarfs', 5.2: 'Collapse', 5.3: 'Black holes',
 };
 export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
 export const examForLab = (id) => examById(LAB_META[id]?.exam);

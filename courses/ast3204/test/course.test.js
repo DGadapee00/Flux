@@ -14,8 +14,9 @@ import { PROBLEMS } from '../src/problems/index.js';
 const near = (a, b, tol, what) => assert.ok(Math.abs(a - b) <= tol * Math.max(Math.abs(a), Math.abs(b)), `${what}: ${a} against ${b}`);
 const labs = Object.keys(LAB_META);
 const read = (set) => fs.readFileSync(new URL(`../src/notes/content/${set.file}`, import.meta.url), 'utf8');
-/** Every slider at its lowest, middle and highest value, one at a time and all together. */
+/** Every slider at its lowest, middle and highest value, one at a time and all together. A lab made with makeLab lists its own. */
 const SWEEPS = { color: { T: [2400, 25000] }, size: { T: [2400, 25000] }, lines: { T: [3000, 30000] }, orbit: { logM1: [-0.5, 1.7], logM2: [-3.1, 1.5], logP: [0, 4], tilt: [5, 90] }, balance: { logM: [-0.52, 1.3], logR: [-0.4, 1.3] }, cluster: { logAge: [0.1, 4.7] }, dwarf: { M: [0.2, 1.43] }, squeeze: { logM: [-0.3, 1.5], logR: [0, 6.2] } };
+const sweep = (lab) => SWEEPS[lab.id] || Object.fromEntries(lab.sliders.map((x) => [x.key, [x.min, x.max]]));
 /** Problems whose answer is a value on a slider of a lab, by the slider. */
 const GIVEN = { color: ['T'], size: ['T', 'L'], orbit: ['m1', 'm2'], cluster: ['t'], dwarf: ['M'] };
 
@@ -30,7 +31,7 @@ test('each lab has a route and agrees with its second method on every scenario a
       assert.ok(lab.compute(s).gap < lab.gapLimit, `${id}/${sc.id}`);
     }
     for (let i = 0; i <= 20; i++) {
-      const at = Object.fromEntries(Object.entries(SWEEPS[id]).map(([key, [lo, hi]]) => [key, lo + ((hi - lo) * i) / 20]));
+      const at = Object.fromEntries(Object.entries(sweep(lab)).map(([key, [lo, hi]]) => [key, lo + ((hi - lo) * i) / 20]));
       for (const set of [at, ...Object.entries(at).map(([key, v]) => ({ [key]: v }))]) {
         const s = { ...lab.defaultState(), ...set };
         const c = lab.compute(s);
@@ -95,7 +96,8 @@ test('each answer is found a second way, and right and wrong answers are told ap
           continue;
         }
         const want = part.get(inst.$);
-        near(want, other[part.id], 1e-3, `${p.id} ${part.id}`);
+        assert.ok(Number.isFinite(want) && want !== 0, `${p.id} ${part.id}: ${want}`);
+        near(want, other[part.id], p.slack ?? 1e-3, `${p.id} ${part.id}`);
         assert.equal(grade(part, inst.$, String(want)).correct, true, p.id);
         assert.equal(grade(part, inst.$, String(want * 1.3)).correct, false, p.id);
       }
@@ -112,4 +114,45 @@ test('each answer is found a second way, and right and wrong answers are told ap
 
 test('a problem that asks for what a lab shows on a slider opens no lab', () => {
   for (const p of PROBLEMS) if (p.lab) assert.ok(!p.parts.some((x) => GIVEN[p.lab]?.includes(x.id)), p.id);
+});
+
+test('each problem carries one case worked apart from the code', () => {
+  for (const p of PROBLEMS) {
+    const [k] = p.cases || [];
+    assert.ok(k?.src, `${p.id} has no case`);
+    const { $ } = instance(p, 0);
+    for (const [key, v] of Object.entries(k.v)) assert.equal($[key], v, `${p.id} opens on its case`);
+    for (const key of Object.keys(p.vars || {})) assert.ok(key in k.v, `${p.id} leaves ${key} out of its case`);
+    for (const part of p.parts) {
+      if (part.kind === 'choice') assert.equal(part.correct($), k.want[part.id], `${p.id} ${part.id}`);
+      else near(part.get($), k.want[part.id], 2e-3, `${p.id} ${part.id} against its case`);
+    }
+  }
+});
+
+test('each unit has enough practice of every kind', () => {
+  for (const { id } of EXAMS) {
+    const bank = PROBLEMS.filter((p) => p.exam === id);
+    const share = (f) => bank.filter(f).length / bank.length;
+    assert.ok(bank.length >= 18, `${id}: ${bank.length} problems`);
+    assert.ok(share((p) => p.kind === 'conceptual') >= 0.25, `${id}: conceptual`);
+    assert.ok(share((p) => p.parts.length > 1) >= 1 / 3, `${id}: multi-part ${share((p) => p.parts.length > 1)}`);
+    assert.ok(bank.filter((p) => p.level === 3).length >= 4, `${id}: level 3`);
+    for (const p of bank) {
+      const numeric = p.parts.filter((x) => x.kind !== 'choice');
+      if (numeric.length) assert.ok(numeric.reduce((n, x) => n + (x.traps?.length || 0), 0) >= 2, `${p.id}: traps`);
+    }
+    for (const p of bank) for (let seed = 0; seed < 30; seed++) assert.doesNotMatch(JSON.stringify(render(instance(p, seed))), /(^|[^\d.,])1 (Suns|years|steps|times|days|km\/h each)\b/, p.id);
+    assert.ok(Object.values(SETUPS[id]).flat().length >= 6, `${id}: examples`);
+  }
+});
+
+test('a trap is never the right answer', () => {
+  for (const p of PROBLEMS) for (let seed = 0; seed < 30; seed++) {
+    const { $ } = instance(p, seed);
+    for (const part of p.parts) for (const t of part.traps || []) {
+      const wrong = typeof (t.get ?? t[0]) === 'function' ? (t.get ?? t[0])($) : null;
+      if (wrong !== null && Number.isFinite(wrong)) assert.ok(Math.abs(wrong / part.get($) - 1) > (part.tol || 0.02), `${p.id} ${part.id}: a trap equals the answer for ${JSON.stringify($)}`);
+    }
+  }
 });

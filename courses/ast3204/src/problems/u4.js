@@ -9,7 +9,7 @@ const density = ($) => ($.M * 1.989e30) / ((4 / 3) * Math.PI * ($.R * 1000) ** 3
 const inertia = (R) => { let s = 0; for (let i = 0; i < 200; i++) s += 3 * ((i + 0.5) / 200) ** 4 * (1 / 200); return (2 / 3) * s * R * R; };
 
 export const U4 = [
-  base('1', '4.1', 'degenerate', {
+  base('1', '5.1', 'degenerate', {
     title: 'Add some mass', kind: 'conceptual',
     vars: { what: choice(['planet', 'a rocky planet'], ['dwarf', 'a white dwarf']) },
     text: (T) => `You pour more matter onto ${T.what}. What happens to its radius?`,
@@ -21,7 +21,7 @@ export const U4 = [
     hints: ['What is holding it up?', 'Try it in the lab with a white dwarf.'],
     steps: ($) => [$.what === 'planet' ? 'Atoms in rock are already touching, and they resist being squeezed. More of them take more room.' : 'Gravity grows with the mass. To match it the electrons must be packed tighter, so the whole star shrinks.'],
   }),
-  base('2', '4.1', 'degenerate', {
+  base('2', '5.1', 'degenerate', {
     title: 'A teaspoon of star',
     vars: { M: range(0.4, 1.2, 0.1, 'Suns'), R: range(5000, 12000, 500, 'km') },
     // Near the size a white dwarf of this mass has.
@@ -33,7 +33,7 @@ export const U4 = [
     // The ball as a pile of thin shells.
     second: ($) => { let v = 0; const R = $.R * 1000; for (let i = 0; i < 4000; i++) v += 4 * Math.PI * (((i + 0.5) / 4000) * R) ** 2 * (R / 4000); return { s: ((($.M * 1.989e30) / v) * 5e-6) / 1000 }; },
   }),
-  base('3', '4.1', 'degenerate', {
+  base('3', '5.1', 'degenerate', {
     title: 'The rule for light ones', level: 2,
     vars: { k: choice([2, 'twice'], [1.5, '1.5 times'], [3, 'three times']) },
     text: (T) => `For light white dwarfs, the radius goes as the mass to the power −1/3. One has ${T.k} the mass of another. What is its radius as a share of the other’s?`,
@@ -43,7 +43,7 @@ export const U4 = [
     // Mass times volume is the same for both.
     second: ($) => { let [lo, hi] = [0.1, 1]; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if ($.k * m ** 3 > 1) hi = m; else lo = m; } return { r: (lo + hi) / 2 }; },
   }),
-  base('4', '4.1', 'degenerate', {
+  base('4', '5.1', 'degenerate', {
     title: 'Which stars become which?', kind: 'conceptual',
     vars: { M: choice([1, '1 Sun'], [5, '5 Suns'], [15, '15 Suns']) },
     text: (T) => `A star is born with a mass of ${T.M}. What does it most likely leave behind?`,
@@ -55,7 +55,7 @@ export const U4 = [
     hints: ['The limit of 1.4 Suns is for the core at the end, not for the star at the start.', 'A star of 5 Suns loses most of its mass as a giant.'],
     steps: ($) => [$.M < 8 ? 'It swells, blows off its outer layers, and leaves a core under 1.4 Suns: a white dwarf.' : 'Its core fuses all the way to iron, passes the limit and collapses. The rest is thrown out as a supernova.'],
   }),
-  base('5', '4.2', 'fuel', {
+  base('5', '5.2', 'fuel', {
     title: 'Why it stops at iron', kind: 'conceptual', level: 2,
     text: () => 'A heavy star fuses hydrogen, then helium, then carbon, and on up to iron. Why does iron end it?',
     parts: [pick('a', 'the reason', [
@@ -67,7 +67,7 @@ export const U4 = [
     hints: ['Each fusion so far has paid for the star’s light.', 'What happens when the next one costs energy?'],
     steps: () => ['With no energy coming in, only electrons hold the core up. When it passes about 1.4 Suns they fail, and it falls in on itself.'],
   }),
-  base('6', '4.2', 'spin', {
+  base('6', '5.2', 'spin', {
     title: 'The skater’s trick',
     vars: { P: range(5, 60, 5, 'minutes'), R: choice([3000, '3000'], [4000, '4000'], [5000, '5000']), r: range(10, 14, 1, 'km') },
     text: (T) => `A star’s core of radius ${T.R} km turns once in ${T.P} minutes. It collapses to a radius of ${T.r} km, and keeps its spin. How long is one turn now, in milliseconds?`,
@@ -76,7 +76,7 @@ export const U4 = [
     steps: ($) => [String.raw`$\left(\frac{${$.r}}{${$.R}}\right)^2 = ${n3(($.r / $.R) ** 2)}$`, String.raw`$${$.P * 60}\ \text{s}\times${n3(($.r / $.R) ** 2)} = ${n3(spun($.P * 60, $.R, $.r) * 1000)}$ ms. The Crab pulsar turns 30 times a second, once in 33 ms.`],
     second: ($) => ({ p: ($.P * 60 * 1000 * inertia($.r)) / inertia($.R) }),
   }),
-  base('7', '4.2', 'escape', {
+  base('7', '5.2', 'escape', {
     title: 'Leaving a neutron star', level: 2, lab: 'squeeze',
     vars: { M: range(1.4, 2, 0.1, 'Suns'), R: range(10, 14, 1, 'km') },
     text: (T) => `A neutron star has a mass of ${T.M} Suns and a radius of ${T.R} km. The Sun’s radius of no return is 2.95 km. What is the escape speed, as a percentage of the speed of light?`,
@@ -86,7 +86,7 @@ export const U4 = [
     sim: { scenario: 'neutron', setup(s, $) { Object.assign(s, { logM: Math.log10($.M), logR: Math.log10($.R) }); }, read: (c) => ({ v: 100 * c.v }) },
     second: ($) => ({ v: 100 * escapeByWork($.M, $.R) }),
   }),
-  base('8', '4.3', 'escape', {
+  base('8', '5.3', 'escape', {
     title: 'The radius of no return',
     vars: { M: choice([1, '1 Sun'], [10, '10 Suns'], [21, '21 Suns'], [60, '60 Suns'], [4000000, '4 million Suns']) },
     text: (T) => `How large is the radius of no return of a black hole of ${T.M}, in km? G is 6.674 × $10^{-11}$ N·m²/kg², the Sun’s mass is 1.989 × $10^{30}$ kg, and c is 2.998 × $10^{8}$ m/s.`,
@@ -95,7 +95,7 @@ export const U4 = [
     steps: ($) => [String.raw`$R_S = \frac{2GM}{c^2} = 2.95\times${n3($.M)} = ${n3(horizon($.M))}$ km`, ...($.M > 1e6 ? ['That is the one at the centre of our galaxy. It would fit well inside Mercury’s orbit.'] : [])],
     second: ($) => { let [lo, hi] = [1e-3, 1e10]; for (let i = 0; i < 60; i++) { const m = Math.sqrt(lo * hi); if (escapeByWork($.M, m) > 1) lo = m; else hi = m; } return { r: Math.sqrt(lo * hi) }; },
   }),
-  base('9', '4.3', 'escape', {
+  base('9', '5.3', 'escape', {
     title: 'Swap the Sun for a black hole', kind: 'conceptual',
     text: () => 'Suppose the Sun turned into a black hole tonight, with the same mass. What would happen to Earth’s orbit?',
     parts: [pick('a', 'Earth', [
@@ -106,7 +106,7 @@ export const U4 = [
     hints: ['Which two things set the pull of gravity on Earth?', 'Has either one changed?'],
     steps: () => ['It would get dark and very cold, and the year would still have 365 days. The strange effects are only close in, within a few times 3 km of the centre.'],
   }),
-  base('10', '4.3', 'escape', {
+  base('10', '5.3', 'escape', {
     title: 'Dark companion', kind: 'conceptual', level: 2,
     vars: { m: choice([0.6, '0.6'], [1.5, '1.5'], [19.5, '19.5']) },
     text: (T) => `A star’s lines swing back and forth, so something unseen orbits it. The swing gives the hidden mass as ${T.m} Suns. It gives off almost no light, and it is tiny. What is it most likely to be?`,
@@ -118,7 +118,7 @@ export const U4 = [
     hints: ['What can hold up that much mass?', 'Electrons manage up to 1.4 Suns. Neutrons manage to somewhere near 3.'],
     steps: ($) => [$.m < 1.4 ? 'Below 1.4 Suns, electrons are enough.' : $.m < 3 ? 'Between 1.4 and about 3 Suns, it must be neutrons.' : 'This is Cygnus X-1. The star in Unit 2 swings at 75 km/s because of it.'],
   }),
-  base('11', '4.3', 'escape', {
+  base('11', '5.3', 'escape', {
     title: 'The whole story', level: 3,
     vars: { M: range(1.4, 2, 0.1, 'Suns'), R0: choice([3000, '3000'], [5000, '5000'], [6000, '6000']) },
     text: (T) => `The iron core of a dying star has a mass of ${T.M} Suns and a radius of ${T.R0} km. It collapses to a neutron star 12 km in radius. A Sun’s radius of no return is 2.95 km. Find the escape speed before and after, as percentages of light speed. Then find how small the neutron star would have to be to become a black hole.`,

@@ -1,0 +1,165 @@
+= 3 | Light through a star’s gas
+> Starlight does not come from a surface. It comes out of a depth of gas that stops it, sends it off again and stops it again. This unit asks how far light gets, why the trip out takes so long, and how a dark line can be used to count atoms.
+## How far can you see?
+? Stand in fog and look at a street lamp. Walk away from it. The lamp does not go out at some fixed distance. It fades. What sets how fast?
+Each bit of gas in the way takes the same share of the light that reaches it. Call the blocking area of one kilogram of gas its *opacity* $\kappa$, in m²/kg. Call the density $\rho$. Then a metre of gas takes out the share $\kappa\rho$.
+[why Why light fades as e to a power]
+A thin slice of thickness $dx$ takes the share $\kappa\rho\,dx$ of the light $I$ that reaches it:
+$$
+dI = -\kappa\rho\,I\,dx .
+$$
+Divide by $I$ and add up all the slices from 0 to $L$:
+$$
+\ln\frac{I}{I_0} = -\kappa\rho L .
+$$
+So the light falls as $I=I_0e^{-\kappa\rho L}$. Equal steps take equal shares, never equal amounts.
+[/]
+[key Optical depth]
+$$
+I = I_0\,e^{-\tau}, \qquad \tau = \kappa\rho L = \frac{L}{\ell}, \qquad \ell = \frac{1}{\kappa\rho}
+$$
+$\ell$ is the *mean free path*: how far light goes, on average, before the gas stops it. $\tau$ is the *optical depth*: how many mean free paths are in the way.
+[/]
+An optical depth of 1 leaves 37% of the light. At 3 it is 5%. At 10 it is 1 part in 22,000.
+[ex The Sun’s visible surface]
+In the layer we see, the density is about $2\times10^{-4}$ kg/m³, a few thousand times thinner than air. The opacity is about 0.03 m²/kg. How much light crosses 300 km of it?
+1. *Mean free path.* $\ell = 1/(0.03\times2\times10^{-4}) = 1.67\times10^{5}$ m, or 167 km.
+1. *Optical depth.* $300/167 = 1.8$.
+1. *Light left.* $e^{-1.8} = 0.165$, so 16.5%.
+So you can see a few hundred kilometres into the Sun and no farther. Its radius is 696,000 km. A layer that thin looks like a sharp edge.
+[/]
+@fig seeing | You see down to an optical depth of about 1. Light from deeper is stopped before it gets out.
+[ex Fog on a road]
+Fog holds about 0.05 grams of water in each cubic metre, in drops 10 micrometres wide. Such drops block about 300 m²/kg. How far off can you see a lamp?
+1. *Mean free path.* $\ell = 1/(300\times5\times10^{-5}) = 67$ m.
+1. *At 200 m.* $\tau = 200/67 = 3$, and $e^{-3} = 0.05$.
+1. *What you see.* Only a twentieth of the lamp’s direct light is left. The rest is scattered into a glow with no shape.
+A star’s visible surface is like that: the distance into a fog at which shapes are lost.
+[/]
+[mistake The surface is not where the gas ends]
+The gas goes on above the layer you see, and far below it. Look at a wavelength that the gas blocks more strongly and your “surface” is higher up. There is one for each wavelength.
+[/]
+That last point explains the dark lines of Unit 2. At the wavelength of a line the gas blocks more, so you see down only to a higher layer. Higher layers of a star like the Sun are cooler and give less light. So the line is dark.
+## What does the blocking?
+? A flame is clear enough to see through. The gas of a star at the same heat is not. What in it gets in the way?
+Three things matter in turn as the gas gets hotter.
+- *Loosely held electrons.* Near 6000 K some hydrogen atoms pick up a second electron. It is held so weakly that visible light can knock it off. These ions are rare, and they still do most of the blocking at the Sun’s surface.
+- *Heavy atoms.* At a few million kelvins hydrogen and helium have lost all their electrons. Iron and other heavy atoms still hold some, and light is used up knocking them out. This blocking falls steeply with heat.
+- *Free electrons.* In very hot, thin gas almost nothing is left but loose electrons. They scatter light the same way at any temperature.
+[key Two rules for opacity]
+$$
+\kappa_{\text{atoms}} \propto \rho\,T^{-3.5}
+$$
+$$
+\kappa_{\text{electrons}} = 0.02\,(1+X)\ \frac{\text{m}^2}{\text{kg}}
+$$
+The first is *Kramers’ rule*. In the second, $X$ is the share of hydrogen by mass: 0.7 for fresh gas. It is a floor. Hot gas does not get clearer than this.
+[/]
+[ex Hotter and clearer]
+One layer inside a star is at 4 million K. Another, at the same density, is at 8 million K. How do their opacities compare, by Kramers’ rule?
+1. *Ratio of temperatures.* $8/4=2$.
+1. *Raise it to the power.* $2^{-3.5} = 0.088$.
+1. *See it in the lab.* Where light went 1 cm before, it now goes 11 cm.
+The hotter layer blocks less than a tenth as much. This is why light leaves a heavy star so easily: its inside is hotter.
+[/]
+### How bright can a star be?
+Light carries momentum. When an electron scatters it, the electron gets a push. Turn up the light far enough and the push beats gravity.
+[why The Eddington limit]
+At a distance $r$ from the middle, each square metre gets a power $L/4\pi r^2$. Light carries momentum equal to its energy over $c$. A kilogram of gas blocks $\kappa$ square metres, so it is pushed with a force
+$$
+F_{\text{light}} = \frac{\kappa L}{4\pi r^2 c}.
+$$
+Gravity pulls the same kilogram with $GM/r^2$. Set them equal. The $r^2$ cancels, so the answer is the same at any distance:
+$$
+L_{\text{max}} = \frac{4\pi GMc}{\kappa}.
+$$
+With $\kappa = 0.034$ m²/kg this is about 38,000 Suns of light for each Sun of mass.
+[/]
+[ex The Sun’s safety margin]
+How close is the Sun to blowing itself apart with light?
+1. *Its limit.* $4\pi\times6.67\times10^{-11}\times1.99\times10^{30}\times3.00\times10^{8}/0.034 = 1.47\times10^{31}$ W.
+1. *Its light.* $3.83\times10^{26}$ W.
+1. *Compare.* The Sun gives one part in 38,000 of its limit.
+A star of 50 Suns gives nearly a million Suns of light, and its limit is under two million. Such stars shed gas all their lives. This is why no star is a thousand times the Sun’s mass.
+[/]
+## The long walk out
+? Light crosses the radius of the Sun in 2.3 seconds if nothing is in the way. So why does the Sun’s energy take so long to get out?
+Inside the Sun light goes about a centimetre before it is absorbed. The gas then sends it off again, in any direction at all. The next step has nothing to do with the last one. This is a *random walk*.
+[why Steps add like the sides of a right triangle]
+After $N$ steps the distance from the start is $\vec d = \vec s_1 + \vec s_2 + \dots + \vec s_N$. Square it. You get each step squared, plus cross terms like $2\,\vec s_1\cdot\vec s_2$:
+$$
+d^2 = N\ell^2 + \text{cross terms}.
+$$
+Each cross term is as likely to be positive as negative. Averaged over many walks they add to nothing. So
+$$
+d = \sqrt{N}\,\ell .
+$$
+To leave a ball of radius $R$ the walk needs $d=R$, and so $N = (R/\ell)^2$ steps.
+[/]
+@fig walk | One walk from the middle of a ball nine steps in radius. The rule gives about 81 steps. Single walks vary a lot.
+[ex Ten steps to the edge]
+A ball is 10 steps in radius. How long does the walk out take?
+1. *By the rule.* $10^2=100$ steps, not 10.
+1. *Check it by walking.* The lab sends 500 photons out and counts. The average is 103.
+1. *One photon.* Any single walk may take 40 steps or 300. The first in the lab takes 73.
+[/]
+[ex The Sun]
+Take $R = 6.96\times10^{8}$ m and an average step of 1 cm.
+1. *Steps.* $(6.96\times10^{8}/0.01)^2 = 4.8\times10^{21}$.
+1. *Length of the path.* $4.8\times10^{21}\times0.01 = 4.8\times10^{19}$ m, about 5000 light-years.
+1. *Time.* So 5000 years, in place of 2.3 seconds.
+[/]
+Careful estimates are longer, 100,000 years or more. Steps are far shorter than a centimetre near the middle, where the gas is densest. And the energy spends most of its time stored in the heat of the gas, not in flight.
+[mistake It is not one photon that gets out]
+A photon that is absorbed is gone. New ones are sent off in its place. One photon of X-rays made in the core comes out at last as a few thousand photons of visible light. What walks out is the energy.
+[/]
+Neutrinos do not walk. They cross the Sun in a straight line, because almost nothing stops them. So they bring news from the core that is 8 minutes old. Unit 6 follows them.
+## How many atoms made this line?
+? In Unit 2 a dark line told you which atoms are there. Can it also tell you how many?
+Measure how much light is missing. Draw a completely black line that takes the same amount, and give its width. That is the *equivalent width* $W$. It does not depend on how sharp your spectrograph is.
+[ex A line in a spectrum]
+A line is a triangle in shape. It is 0.06 nm wide at the top, and at its deepest 80% of the light is missing.
+1. *Area of the gap.* $\tfrac12\times0.80\times0.06 = 0.024$ nm.
+1. *Say it as a width.* A black line 0.024 nm wide, or 24 picometres, would take the same light.
+[/]
+Now add atoms. The width grows in three stages.
+1. *Weak.* No atom stands in another’s shadow. Twice the atoms take twice the light.
+1. *Full.* The middle of the line is black. New atoms there have no light left to take. The line widens only a little.
+1. *Spreading.* There are so many atoms that even those far from the right wavelength take some. The line grows wide *wings*.
+[key The curve of growth]
+$$
+\text{weak: } W\propto N \qquad \text{spreading: } W\propto\sqrt{N}
+$$
+In between, $W$ hardly changes. To count atoms, first find where on the curve your line sits.
+[/]
+@fig growth | The curve of growth. Both axes are logarithmic.
+[ex A weak line with a little more iron]
+In the lab, the weak line has an optical depth of 0.05 at its middle. Give it twice the atoms.
+1. *Before.* The width is 0.0873 Doppler widths.
+1. *After.* At 0.1 it is 0.171.
+1. *Compare.* $0.171/0.0873 = 1.96$. Nearly twice, so the width counts atoms.
+[/]
+[ex A very strong line]
+Now the strong line, with an optical depth of 10,000 at its middle. Its width is 26.8. Give it twice the atoms.
+1. *After.* At 20,000 the width is 37.8.
+1. *Compare.* $37.8/26.8=1.41$, or $\sqrt2$. Most of the new atoms are wasted in the shadow of the old ones.
+[/]
+[mistake Dark does not mean plentiful]
+Two lines can be equally black in the middle while one has a hundred times the atoms. Once the middle is black, its darkness says nothing. Look at the width.
+[/]
+This is how the recipe of a star is worked out. Astronomers use many weak lines of each element, and the heat and pressure of the gas to say what share of its atoms is ready. Unit 2 showed why that second part matters: the Sun has far more hydrogen than its lines suggest.
+## What the model leaves out
+- *One opacity.* The opacity here is the same at every wavelength. In a real star it is not, and each color shows you a slightly different depth.
+- *Gas that glows.* The beam lab counts only the light that was there at the start. In a star the gas also gives off its own. What you see is the sum, and Unit 6 uses it to explain the Sun’s dark rim.
+- *Equal steps.* The walking photon takes equal steps. Real steps vary, and they are longer where the gas is thin.
+- *One layer for a line.* The curve of growth treats the gas as one slab in front of a bright wall. A real line forms over a range of depths.
+- *Density and opacity by hand.* The values for the Sun’s surface, its inside and the fog are round numbers chosen to be typical.
+Next is Unit 4: what makes the energy that walks out, and why the star stays steady while it does.
+### Sources
+All read on 1 January 2027. The words, pictures and problems here are our own.
+- [OpenStax Astronomy 2e, 16.3](https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory): how far light goes inside the Sun, and how slowly it gets out.
+- [Wikipedia, Kramers’ opacity law](https://en.wikipedia.org/wiki/Kramers%27_opacity_law): the two rules for opacity.
+- [Wikipedia, Radiation zone](https://en.wikipedia.org/wiki/Radiation_zone): an estimate of 170,000 years for the trip.
+- [Wikipedia, Eddington luminosity](https://en.wikipedia.org/wiki/Eddington_luminosity): the limit on a star’s light.
+- [Wikipedia, Curve of growth](https://en.wikipedia.org/wiki/Curve_of_growth): the three stages of a line.
+- [Wikipedia, Equivalent width](https://en.wikipedia.org/wiki/Equivalent_width): what the width of a line means.
