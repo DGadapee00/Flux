@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bound states</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 2</div>
+  <h1>Bound states</h1>
+  <p class="lede">Shut a wave between walls and only some waves fit. Each one that fits has its own energy. This is where the levels of atoms, molecules and quantum dots come from.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>The infinite well</a>
+    <a href="#s2"><span>2</span>The finite well</a>
+    <a href="#s3"><span>3</span>The delta well</a>
+    <a href="#s4"><span>4</span>The harmonic oscillator</a>
+    <a href="#s5"><span>5</span>Two states at once</a>
+    <a href="#s6"><span>6</span>The double well</a>
+    <a href="#s7"><span>7</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>The infinite well</h2>
+<p class="lead-in">A guitar string has notes, not a slide of pitches, because it is held at both ends. What does holding an electron at both ends do to its energy?</p>
+<p>Look first for states that do not change their shape in time. Try \(\Psi(x,t)=\psi(x)\,f(t)\) in the Schrödinger equation. One side then depends only on \(t\) and the other only on \(x\), so both equal one constant, \(E\).</p>
+<div class="box key"><span class="tag">Key idea · Stationary states</span>
+\[
+\hat H\psi=E\psi,\qquad
+\Psi(x,t)=\psi(x)\,e^{-iEt/\hbar}
+\]
+<p>The phase turns at the rate \(E/\hbar\). Its size is always 1, so \(|\Psi|^2\) stands still. Every measurement of the energy gives \(E\), with no spread.</p>
+</div>
+<p>Now the walls. Between \(x=0\) and \(x=L\) the potential is zero. Outside it is so high that the electron is never there. So \(\psi\) must be zero at both walls.</p>
+<div class="box why"><span class="tag">Derivation · Half waves that fit</span>
+<p>Inside, \(\psi''=-k^2\psi\) with \(E=\hbar^2k^2/2m\). Starting from zero at \(x=0\), the solution is \(A\sin kx\). It is zero again at \(L\) only when \(kL=n\pi\), with \(n=1,2,3\dots\) So</p>
+\[
+E_n=\frac{n^2\pi^2\hbar^2}{2mL^2}=\frac{n^2h^2}{8mL^2}
+\]
+<p>The average of \(\sin^2\) is 1/2, so \(A^2L/2=1\) and \(\psi_n=\sqrt{2/L}\,\sin(n\pi x/L)\).</p>
+</div>
+<figure class="fig"><!-- fig:modes --><svg viewBox="0 0 360 210" role="img" aria-label="A box with three levels at heights one, four and nine. The waves on them have one, two and three half waves."><rect x="60" y="10" width="20" height="180" fill="var(--gold)" opacity="0.2"/><rect x="280" y="10" width="20" height="180" fill="var(--gold)" opacity="0.2"/><path d="M80,10L80,190L280,190L280,10" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M80,173L280,173" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M80,173L81.7,172.7L83.3,172.3L85,172L86.7,171.6L88.3,171.3L90,171L91.7,170.6L93.3,170.3L95,170L96.7,169.6L98.3,169.3L100,169L101.7,168.7L103.3,168.3L105,168L106.7,167.7L108.3,167.4L110,167.1L111.7,166.8L113.3,166.5L115,166.2L116.7,165.9L118.3,165.6L120,165.4L121.7,165.1L123.3,164.8L125,164.6L126.7,164.3L128.3,164.1L130,163.8L131.7,163.6L133.3,163.3L135,163.1L136.7,162.9L138.3,162.7L140,162.5L141.7,162.3L143.3,162.1L145,161.9L146.7,161.7L148.3,161.6L150,161.4L151.7,161.3L153.3,161.1L155,161L156.7,160.9L158.3,160.7L160,160.6L161.7,160.5L163.3,160.4L165,160.4L166.7,160.3L168.3,160.2L170,160.2L171.7,160.1L173.3,160.1L175,160L176.7,160L178.3,160L180,160L181.7,160L183.3,160L185,160L186.7,160.1L188.3,160.1L190,160.2L191.7,160.2L193.3,160.3L195,160.4L196.7,160.4L198.3,160.5L200,160.6L201.7,160.7L203.3,160.9L205,161L206.7,161.1L208.3,161.3L210,161.4L211.7,161.6L213.3,161.7L215,161.9L216.7,162.1L218.3,162.3L220,162.5L221.7,162.7L223.3,162.9L225,163.1L226.7,163.3L228.3,163.6L230,163.8L231.7,164.1L233.3,164.3L235,164.6L236.7,164.8L238.3,165.1L240,165.4L241.7,165.6L243.3,165.9L245,166.2L246.7,166.5L248.3,166.8L250,167.1L251.7,167.4L253.3,167.7L255,168L256.7,168.3L258.3,168.7L260,169L261.7,169.3L263.3,169.6L265,170L266.7,170.3L268.3,170.6L270,171L271.7,171.3L273.3,171.6L275,172L276.7,172.3L278.3,172.7L280,173" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="330" y="178" fill="var(--text)" text-anchor="middle">n = 1</text><text x="50" y="178" fill="var(--text)" text-anchor="end">E₁</text><path d="M80,122L280,122" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M80,122L81.7,121.3L83.3,120.6L85,120L86.7,119.3L88.3,118.6L90,118L91.7,117.3L93.3,116.7L95,116.1L96.7,115.5L98.3,114.9L100,114.4L101.7,113.8L103.3,113.3L105,112.8L106.7,112.3L108.3,111.9L110,111.5L111.7,111.1L113.3,110.7L115,110.4L116.7,110.1L118.3,109.9L120,109.6L121.7,109.4L123.3,109.3L125,109.2L126.7,109.1L128.3,109L130,109L131.7,109L133.3,109.1L135,109.2L136.7,109.3L138.3,109.4L140,109.6L141.7,109.9L143.3,110.1L145,110.4L146.7,110.7L148.3,111.1L150,111.5L151.7,111.9L153.3,112.3L155,112.8L156.7,113.3L158.3,113.8L160,114.4L161.7,114.9L163.3,115.5L165,116.1L166.7,116.7L168.3,117.3L170,118L171.7,118.6L173.3,119.3L175,120L176.7,120.6L178.3,121.3L180,122L181.7,122.7L183.3,123.4L185,124L186.7,124.7L188.3,125.4L190,126L191.7,126.7L193.3,127.3L195,127.9L196.7,128.5L198.3,129.1L200,129.6L201.7,130.2L203.3,130.7L205,131.2L206.7,131.7L208.3,132.1L210,132.5L211.7,132.9L213.3,133.3L215,133.6L216.7,133.9L218.3,134.1L220,134.4L221.7,134.6L223.3,134.7L225,134.8L226.7,134.9L228.3,135L230,135L231.7,135L233.3,134.9L235,134.8L236.7,134.7L238.3,134.6L240,134.4L241.7,134.1L243.3,133.9L245,133.6L246.7,133.3L248.3,132.9L250,132.5L251.7,132.1L253.3,131.7L255,131.2L256.7,130.7L258.3,130.2L260,129.6L261.7,129.1L263.3,128.5L265,127.9L266.7,127.3L268.3,126.7L270,126L271.7,125.4L273.3,124.7L275,124L276.7,123.4L278.3,122.7L280,122" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="330" y="127" fill="var(--text)" text-anchor="middle">n = 2</text><text x="50" y="127" fill="var(--text)" text-anchor="end">4E₁</text><path d="M80,37L280,37" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M80,37L81.7,36L83.3,35L85,34L86.7,33L88.3,32L90,31.1L91.7,30.2L93.3,29.4L95,28.6L96.7,27.8L98.3,27.1L100,26.5L101.7,25.9L103.3,25.4L105,25L106.7,24.6L108.3,24.4L110,24.2L111.7,24L113.3,24L115,24L116.7,24.2L118.3,24.4L120,24.6L121.7,25L123.3,25.4L125,25.9L126.7,26.5L128.3,27.1L130,27.8L131.7,28.6L133.3,29.4L135,30.2L136.7,31.1L138.3,32L140,33L141.7,34L143.3,35L145,36L146.7,37L148.3,38L150,39L151.7,40L153.3,41L155,42L156.7,42.9L158.3,43.8L160,44.6L161.7,45.4L163.3,46.2L165,46.9L166.7,47.5L168.3,48.1L170,48.6L171.7,49L173.3,49.4L175,49.6L176.7,49.8L178.3,50L180,50L181.7,50L183.3,49.8L185,49.6L186.7,49.4L188.3,49L190,48.6L191.7,48.1L193.3,47.5L195,46.9L196.7,46.2L198.3,45.4L200,44.6L201.7,43.8L203.3,42.9L205,42L206.7,41L208.3,40L210,39L211.7,38L213.3,37L215,36L216.7,35L218.3,34L220,33L221.7,32L223.3,31.1L225,30.2L226.7,29.4L228.3,28.6L230,27.8L231.7,27.1L233.3,26.5L235,25.9L236.7,25.4L238.3,25L240,24.6L241.7,24.4L243.3,24.2L245,24L246.7,24L248.3,24L250,24.2L251.7,24.4L253.3,24.6L255,25L256.7,25.4L258.3,25.9L260,26.5L261.7,27.1L263.3,27.8L265,28.6L266.7,29.4L268.3,30.2L270,31.1L271.7,32L273.3,33L275,34L276.7,35L278.3,36L280,37" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="330" y="42" fill="var(--text)" text-anchor="middle">n = 3</text><text x="50" y="42" fill="var(--text)" text-anchor="end">9E₁</text></svg><!-- /fig --><figcaption>The three lowest states, each drawn at the height of its energy. Level n has n half waves.</figcaption></figure>
+<p>\(n=0\) would make \(\psi\) zero everywhere: no electron. So the least energy is \(E_1\), and it is not zero.</p>
+<div class="box ex"><span class="tag">Worked example · An electron in one nanometre</span>
+<p>An electron is shut in a box 1 nm wide. Find its lowest energy, and the light that lifts it to level 2. For an electron \(\hbar^2/2m=0.0381\) eV·nm², and \(hc=1239.8\) eV·nm.</p>
+<ol>
+<li><b>Wave number.</b> \(k_1=\pi/1=3.142\) nm⁻¹.</li>
+<li><b>Lowest energy.</b> \(E_1=0.0381\times3.142^2=0.376\) eV.</li>
+<li><b>Level 2.</b> \(E_2=4E_1\), so the step is \(3E_1=1.128\) eV.</li>
+<li><b>Light.</b> \(\lambda=1239.8/1.128=1099\) nm, which is infrared.</li>
+</ol>
+<p>Atoms are ten times smaller, and there the steps are electron volts to hundreds of them.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A box tuned to red</span>
+<p>How wide must the box be for the step from 1 to 2 to take in red light of 620 nm?</p>
+<ol>
+<li><b>Energy of the light.</b> \(1239.8/620=2.00\) eV.</li>
+<li><b>Set it to the step.</b> \(3\times0.376/L^2=2.00\), with \(L\) in nm.</li>
+<li><b>Solve.</b> \(L=\sqrt{1.128/2.00}=0.75\) nm.</li>
+</ol>
+<p>This is the idea of a quantum dot: the size sets the color, and a smaller dot gives bluer light.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · More nodes do not mean a faster average</span>
+<p>In every one of these states \(\langle p\rangle=0\). The wave is as much \(+\hbar k\) as \(-\hbar k\). But \(\langle p^2\rangle=\hbar^2k^2\) grows with \(n\), and so does the energy.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The finite well</h2>
+<p class="lead-in">No real wall is infinitely high. What does the electron do at a wall it does not have the energy to climb?</p>
+<p>Outside the well, where \(V_0>E\), the equation becomes \(\psi''=\kappa^2\psi\). Its solutions are not waves. One grows as \(e^{\kappa x}\) and one dies as \(e^{-\kappa x}\).</p>
+<div class="box key"><span class="tag">Key idea · The wave reaches into the wall</span>
+\[
+\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}
+\]
+<p>An allowed state uses only the dying part, on both sides. \(1/\kappa\) is how far it reaches.</p>
+</div>
+<p>Both \(\psi\) and its slope must be continuous at each wall. Pick any energy, start with the dying part on the left, and follow the equation across. On the right you get a mixture, and the growing part wins. Only at special energies is its share exactly zero. That is why the energies are separate.</p>
+<figure class="fig"><!-- fig:hunt --><svg viewBox="0 0 360 190" role="img" aria-label="Three curves through the same well. One climbs away on the right, one falls away, and the middle one dies to zero."><rect x="20" y="12" width="100" height="140" fill="var(--gold)" opacity="0.2"/><rect x="220" y="12" width="120" height="140" fill="var(--gold)" opacity="0.2"/><path d="M20,110L340,110" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M20,109.8L21.3,109.8L22.7,109.8L24,109.8L25.3,109.8L26.7,109.8L28,109.7L29.3,109.7L30.7,109.7L32,109.7L33.3,109.6L34.7,109.6L36,109.6L37.3,109.5L38.7,109.5L40,109.4L41.3,109.4L42.7,109.3L44,109.3L45.3,109.2L46.7,109.2L48,109.1L49.3,109L50.7,108.9L52,108.8L53.3,108.7L54.7,108.6L56,108.5L57.3,108.4L58.7,108.2L60,108.1L61.3,107.9L62.7,107.7L64,107.5L65.3,107.3L66.7,107.1L68,106.9L69.3,106.6L70.7,106.3L72,106L73.3,105.6L74.7,105.3L76,104.8L77.3,104.4L78.7,103.9L80,103.4L81.3,102.8L82.7,102.2L84,101.5L85.3,100.8L86.7,100L88,99.2L89.3,98.2L90.7,97.2L92,96.1L93.3,94.9L94.7,93.6L96,92.2L97.3,90.7L98.7,89.3L100,87.8L101.3,86.3L102.7,84.9L104,83.4L105.3,82L106.7,80.6L108,79.2L109.3,77.8L110.7,76.4L112,75.1L113.3,73.7L114.7,72.4L116,71.1L117.3,69.8L118.7,68.5L120,67.2L121.3,66L122.7,64.7L124,63.5L125.3,62.3L126.7,61.1L128,60L129.3,58.9L130.7,57.7L132,56.7L133.3,55.6L134.7,54.5L136,53.5L137.3,52.5L138.7,51.5L140,50.6L141.3,49.7L142.7,48.8L144,47.9L145.3,47L146.7,46.2L148,45.4L149.3,44.6L150.7,43.9L152,43.2L153.3,42.5L154.7,41.8L156,41.2L157.3,40.6L158.7,40L160,39.5L161.3,38.9L162.7,38.5L164,38L165.3,37.6L166.7,37.2L168,36.8L169.3,36.5L170.7,36.2L172,35.9L173.3,35.6L174.7,35.4L176,35.2L177.3,35.1L178.7,34.9L180,34.9L181.3,34.8L182.7,34.8L184,34.8L185.3,34.8L186.7,34.9L188,35L189.3,35.1L190.7,35.2L192,35.4L193.3,35.6L194.7,35.9L196,36.2L197.3,36.5L198.7,36.8L200,37.2L201.3,37.6L202.7,38L204,38.5L205.3,39L206.7,39.5L208,40.1L209.3,40.6L210.7,41.2L212,41.9L213.3,42.5L214.7,43.2L216,43.9L217.3,44.7L218.7,45.5L220,46.3L221.3,47.1L222.7,47.9L224,48.8L225.3,49.7L226.7,50.7L228,51.6L229.3,52.6L230.7,53.6L232,54.6L233.3,55.7L234.7,56.7L236,57.8L237.3,58.9L238.7,60.1L240,61.2L241.3,62.4L242.7,63.6L244,64.8L245.3,66L246.7,67.3L248,68.6L249.3,69.8L250.7,70.8L252,71.5L253.3,72L254.7,72.2L256,72.1L257.3,71.8L258.7,71.2L260,70.4L261.3,69.3L262.7,67.9L264,66.2L265.3,64.3L266.7,62L268,59.4L269.3,56.4L270.7,53.1L272,49.4L273.3,45.2L274.7,40.7L276,35.6L277.3,30.1L278.7,24L280,17.3L281.3,14" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M20,109.8L21.3,109.8L22.7,109.8L24,109.8L25.3,109.8L26.7,109.7L28,109.7L29.3,109.7L30.7,109.7L32,109.6L33.3,109.6L34.7,109.6L36,109.5L37.3,109.5L38.7,109.5L40,109.4L41.3,109.4L42.7,109.3L44,109.3L45.3,109.2L46.7,109.1L48,109L49.3,109L50.7,108.9L52,108.8L53.3,108.7L54.7,108.6L56,108.4L57.3,108.3L58.7,108.2L60,108L61.3,107.9L62.7,107.7L64,107.5L65.3,107.3L66.7,107L68,106.8L69.3,106.5L70.7,106.2L72,105.9L73.3,105.5L74.7,105.2L76,104.7L77.3,104.3L78.7,103.8L80,103.3L81.3,102.7L82.7,102.1L84,101.4L85.3,100.7L86.7,99.9L88,99.1L89.3,98.2L90.7,97.1L92,96.1L93.3,94.9L94.7,93.6L96,92.2L97.3,90.7L98.7,89.3L100,87.9L101.3,86.4L102.7,85L104,83.6L105.3,82.3L106.7,80.9L108,79.6L109.3,78.3L110.7,77L112,75.7L113.3,74.4L114.7,73.2L116,72L117.3,70.8L118.7,69.6L120,68.5L121.3,67.4L122.7,66.3L124,65.2L125.3,64.2L126.7,63.2L128,62.2L129.3,61.2L130.7,60.3L132,59.4L133.3,58.6L134.7,57.8L136,57L137.3,56.2L138.7,55.5L140,54.8L141.3,54.2L142.7,53.5L144,52.9L145.3,52.4L146.7,51.9L148,51.4L149.3,51L150.7,50.6L152,50.2L153.3,49.9L154.7,49.6L156,49.3L157.3,49.1L158.7,48.9L160,48.8L161.3,48.7L162.7,48.6L164,48.6L165.3,48.6L166.7,48.6L168,48.7L169.3,48.8L170.7,49L172,49.2L173.3,49.4L174.7,49.7L176,50L177.3,50.4L178.7,50.8L180,51.2L181.3,51.6L182.7,52.1L184,52.7L185.3,53.2L186.7,53.8L188,54.5L189.3,55.2L190.7,55.9L192,56.6L193.3,57.4L194.7,58.2L196,59L197.3,59.9L198.7,60.8L200,61.7L201.3,62.7L202.7,63.7L204,64.7L205.3,65.8L206.7,66.8L208,67.9L209.3,69.1L210.7,70.2L212,71.4L213.3,72.6L214.7,73.8L216,75.1L217.3,76.3L218.7,77.6L220,78.9L221.3,80.3L222.7,81.6L224,83L225.3,84.4L226.7,85.8L228,87.2L229.3,88.6L230.7,90.1L232,91.5L233.3,93L234.7,94.4L236,95.9L237.3,97.4L238.7,98.9L240,100.4L241.3,102L242.7,103.5L244,105L245.3,106.5L246.7,108.1L248,109.6L249.3,111.1L250.7,112.7L252,114.2L253.3,115.8L254.7,117.4L256,119.1L257.3,120.8L258.7,122.6L260,124.5L261.3,126.5L262.7,128.6L264,130.8L265.3,133.2L266.7,135.7L268,138.3L269.3,141.2L270.7,144.3L272,147.6L273.3,150" stroke="var(--red)" stroke-width="2.4" fill="none" stroke-dasharray="5 4" stroke-linejoin="round"/><path d="M20,109.8L21.3,109.8L22.7,109.8L24,109.8L25.3,109.8L26.7,109.7L28,109.7L29.3,109.7L30.7,109.7L32,109.7L33.3,109.6L34.7,109.6L36,109.6L37.3,109.5L38.7,109.5L40,109.4L41.3,109.4L42.7,109.3L44,109.3L45.3,109.2L46.7,109.1L48,109.1L49.3,109L50.7,108.9L52,108.8L53.3,108.7L54.7,108.6L56,108.5L57.3,108.3L58.7,108.2L60,108.1L61.3,107.9L62.7,107.7L64,107.5L65.3,107.3L66.7,107.1L68,106.8L69.3,106.5L70.7,106.3L72,105.9L73.3,105.6L74.7,105.2L76,104.8L77.3,104.4L78.7,103.9L80,103.3L81.3,102.8L82.7,102.2L84,101.5L85.3,100.8L86.7,100L88,99.1L89.3,98.2L90.7,97.2L92,96.1L93.3,94.9L94.7,93.6L96,92.2L97.3,90.7L98.7,89.3L100,87.8L101.3,86.4L102.7,85L104,83.5L105.3,82.1L106.7,80.8L108,79.4L109.3,78L110.7,76.7L112,75.4L113.3,74.1L114.7,72.8L116,71.5L117.3,70.3L118.7,69L120,67.8L121.3,66.7L122.7,65.5L124,64.4L125.3,63.2L126.7,62.2L128,61.1L129.3,60.1L130.7,59L132,58.1L133.3,57.1L134.7,56.2L136,55.3L137.3,54.4L138.7,53.5L140,52.7L141.3,51.9L142.7,51.2L144,50.4L145.3,49.7L146.7,49.1L148,48.4L149.3,47.8L150.7,47.3L152,46.7L153.3,46.2L154.7,45.8L156,45.3L157.3,44.9L158.7,44.5L160,44.2L161.3,43.9L162.7,43.6L164,43.4L165.3,43.2L166.7,43L168,42.9L169.3,42.8L170.7,42.7L172,42.7L173.3,42.7L174.7,42.8L176,42.8L177.3,42.9L178.7,43.1L180,43.3L181.3,43.5L182.7,43.7L184,44L185.3,44.3L186.7,44.7L188,45.1L189.3,45.5L190.7,46L192,46.4L193.3,47L194.7,47.5L196,48.1L197.3,48.7L198.7,49.4L200,50L201.3,50.8L202.7,51.5L204,52.3L205.3,53.1L206.7,53.9L208,54.8L209.3,55.6L210.7,56.6L212,57.5L213.3,58.5L214.7,59.5L216,60.5L217.3,61.5L218.7,62.6L220,63.7L221.3,64.8L222.7,66L224,67.2L225.3,68.4L226.7,69.6L228,70.8L229.3,72.1L230.7,73.3L232,74.6L233.3,75.9L234.7,77.3L236,78.6L237.3,80L238.7,81.3L240,82.7L241.3,84.1L242.7,85.6L244,87L245.3,88.4L246.7,89.9L248,91.4L249.3,92.8L250.7,94.2L252,95.4L253.3,96.6L254.7,97.6L256,98.6L257.3,99.5L258.7,100.3L260,101.1L261.3,101.8L262.7,102.4L264,103L265.3,103.6L266.7,104.1L268,104.5L269.3,105L270.7,105.4L272,105.7L273.3,106.1L274.7,106.4L276,106.7L277.3,106.9L278.7,107.2L280,107.4L281.3,107.6L282.7,107.8L284,108L285.3,108.1L286.7,108.3L288,108.4L289.3,108.5L290.7,108.6L292,108.8L293.3,108.9L294.7,108.9L296,109L297.3,109.1L298.7,109.2L300,109.2L301.3,109.3L302.7,109.4L304,109.4L305.3,109.5L306.7,109.5L308,109.5L309.3,109.6L310.7,109.6L312,109.6L313.3,109.7L314.7,109.7L316,109.7L317.3,109.7L318.7,109.8L320,109.8L321.3,109.8L322.7,109.8L324,109.8L325.3,109.8L326.7,109.9L328,109.9L329.3,109.9L330.7,109.9L332,109.9L333.3,109.9L334.7,109.9L336,109.9L337.3,109.9L338.7,109.9L340,109.9" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="338" y="176" fill="var(--red)" text-anchor="end">too low: up and away</text><text x="22" y="176" fill="var(--green)" text-anchor="start">allowed: dies away</text></svg><!-- /fig --><figcaption>The same well at three energies. Too low, it blows up one way. Too high, it blows up the other way. In between it dies away.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The matching rule</span>
+<p>Measure \(x\) from the middle of the well. The even states are \(\cos kx\) inside. Divide slope by value at the wall, on each side: \(-k\tan(kL/2)=-\kappa\). The odd states, \(\sin kx\), give \(k\cot(kL/2)=-\kappa\). Both conditions are in one line:</p>
+\[
+kL=n\pi-2\arcsin\frac{k}{k_0},\qquad k_0=\frac{\sqrt{2mV_0}}{\hbar}
+\]
+<p>The box gave \(kL=n\pi\). The arcsine is what the soft wall takes off. It lowers every level.</p>
+</div>
+<p>Since \(k\) cannot pass \(k_0\), the number of levels is \(k_0L/\pi\) rounded up. That is never zero. In one dimension even the weakest well holds one state.</p>
+<div class="box ex"><span class="tag">Worked example · Counting levels</span>
+<p>How many levels does a well 10 eV deep and 0.6 nm wide hold, and where is the lowest?</p>
+<ol>
+<li><b>Largest wave number.</b> \(k_0=\sqrt{10/0.0381}=16.20\) nm⁻¹.</li>
+<li><b>Count.</b> \(k_0L/\pi=9.72/3.142=3.09\). Round up: four levels.</li>
+<li><b>Lowest level.</b> Try \(k=4.3\): \(kL=2.580\), and \(\pi-2\arcsin(4.3/16.2)=2.604\). A little low. Try \(4.333\): \(2.600\) on both sides.</li>
+<li><b>Energy.</b> \(0.0381\times4.333^2=0.715\) eV. The box of the same width gives 1.045 eV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Outside the walls</span>
+<p>In that lowest state, how far does the wave reach into the wall, and how often is the electron found there?</p>
+<ol>
+<li><b>Decay.</b> \(\kappa=\sqrt{(10-0.715)/0.0381}=15.61\) nm⁻¹.</li>
+<li><b>Reach.</b> \(1/\kappa=0.064\) nm, about half an atom.</li>
+<li><b>Chance.</b> Adding \(|\psi|^2\) outside and dividing by the total gives 1.3%.</li>
+</ol>
+<p>A ball would never be there. The top level of the same well, close to the rim, is outside 63% of the time.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The wave loses no energy in the wall</span>
+<p>\(\psi\) shrinks inside the wall. Its energy does not. The state has one energy everywhere. What falls is the chance of finding the electron there.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The delta well</h2>
+<p class="lead-in">Make the well narrower and deeper until only its strength matters. How many levels are left?</p>
+<p>A single attractive defect, or one thin layer in a crystal, can be much narrower than the electron wave around it. The shape then does not matter. Keep the area \(\alpha=V_0L\), in eV·nm, and let \(L\) go to zero: \(V=-\alpha\,\delta(x)\).</p>
+<div class="box key"><span class="tag">Key idea · One state, whatever the strength</span>
+\[
+\psi=\sqrt\kappa\,e^{-\kappa|x|}
+\]
+\[
+\kappa=\frac{m\alpha}{\hbar^2},\qquad
+E=-\frac{m\alpha^2}{2\hbar^2}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · The kink</span>
+<p>Away from zero the electron is free with \(E\lt 0\), so \(\psi\) dies as \(e^{-\kappa|x|}\) on both sides. Integrate the Schrödinger equation across the spike. The term \(E\psi\) gives nothing over no width, and the delta gives \(-\alpha\psi(0)\). What is left is the jump in slope:</p>
+\[
+\psi'(0^+)-\psi'(0^-)=-\frac{2m\alpha}{\hbar^2}\,\psi(0)
+\]
+<p>The slopes on the two sides are \(\mp\kappa\psi(0)\). So \(2\kappa=2m\alpha/\hbar^2\). One value of \(\kappa\), one state.</p>
+</div>
+<figure class="fig"><!-- fig:kink --><svg viewBox="0 0 360 170" role="img" aria-label="A peak with a sharp corner at the middle, falling off on both sides."><path d="M20,110L340,110" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M180,110L180,160" stroke="var(--gold)" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M20,110L20,108.4L22.7,108.3L25.3,108.2L28,108.1L30.7,108L33.3,107.8L36,107.7L38.7,107.5L41.3,107.3L44,107.2L46.7,107L49.3,106.8L52,106.5L54.7,106.3L57.3,106L60,105.8L62.7,105.5L65.3,105.2L68,104.8L70.7,104.5L73.3,104.1L76,103.7L78.7,103.3L81.3,102.8L84,102.3L86.7,101.8L89.3,101.2L92,100.6L94.7,99.9L97.3,99.2L100,98.5L102.7,97.7L105.3,96.9L108,95.9L110.7,95L113.3,93.9L116,92.8L118.7,91.7L121.3,90.4L124,89L126.7,87.6L129.3,86L132,84.4L134.7,82.6L137.3,80.7L140,78.7L142.7,76.6L145.3,74.3L148,71.8L150.7,69.2L153.3,66.4L156,63.4L158.7,60.1L161.3,56.7L164,53L166.7,49.1L169.3,44.9L172,40.4L174.7,35.6L177.3,30.5L180,25L182.7,30.5L185.3,35.6L188,40.4L190.7,44.9L193.3,49.1L196,53L198.7,56.7L201.3,60.1L204,63.4L206.7,66.4L209.3,69.2L212,71.8L214.7,74.3L217.3,76.6L220,78.7L222.7,80.7L225.3,82.6L228,84.4L230.7,86L233.3,87.6L236,89L238.7,90.4L241.3,91.7L244,92.8L246.7,93.9L249.3,95L252,95.9L254.7,96.9L257.3,97.7L260,98.5L262.7,99.2L265.3,99.9L268,100.6L270.7,101.2L273.3,101.8L276,102.3L278.7,102.8L281.3,103.3L284,103.7L286.7,104.1L289.3,104.5L292,104.8L294.7,105.2L297.3,105.5L300,105.8L302.7,106L305.3,106.3L308,106.5L310.7,106.8L313.3,107L316,107.2L318.7,107.3L321.3,107.5L324,107.7L326.7,107.8L329.3,108L332,108.1L334.7,108.2L337.3,108.3L340,108.4L340,110Z" fill="var(--blue)" opacity="0.15"/><path d="M20,108.4L22.7,108.3L25.3,108.2L28,108.1L30.7,108L33.3,107.8L36,107.7L38.7,107.5L41.3,107.3L44,107.2L46.7,107L49.3,106.8L52,106.5L54.7,106.3L57.3,106L60,105.8L62.7,105.5L65.3,105.2L68,104.8L70.7,104.5L73.3,104.1L76,103.7L78.7,103.3L81.3,102.8L84,102.3L86.7,101.8L89.3,101.2L92,100.6L94.7,99.9L97.3,99.2L100,98.5L102.7,97.7L105.3,96.9L108,95.9L110.7,95L113.3,93.9L116,92.8L118.7,91.7L121.3,90.4L124,89L126.7,87.6L129.3,86L132,84.4L134.7,82.6L137.3,80.7L140,78.7L142.7,76.6L145.3,74.3L148,71.8L150.7,69.2L153.3,66.4L156,63.4L158.7,60.1L161.3,56.7L164,53L166.7,49.1L169.3,44.9L172,40.4L174.7,35.6L177.3,30.5L180,25L182.7,30.5L185.3,35.6L188,40.4L190.7,44.9L193.3,49.1L196,53L198.7,56.7L201.3,60.1L204,63.4L206.7,66.4L209.3,69.2L212,71.8L214.7,74.3L217.3,76.6L220,78.7L222.7,80.7L225.3,82.6L228,84.4L230.7,86L233.3,87.6L236,89L238.7,90.4L241.3,91.7L244,92.8L246.7,93.9L249.3,95L252,95.9L254.7,96.9L257.3,97.7L260,98.5L262.7,99.2L265.3,99.9L268,100.6L270.7,101.2L273.3,101.8L276,102.3L278.7,102.8L281.3,103.3L284,103.7L286.7,104.1L289.3,104.5L292,104.8L294.7,105.2L297.3,105.5L300,105.8L302.7,106L305.3,106.3L308,106.5L310.7,106.8L313.3,107L316,107.2L318.7,107.3L321.3,107.5L324,107.7L326.7,107.8L329.3,108L332,108.1L334.7,108.2L337.3,108.3L340,108.4" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="206" y="30" fill="var(--text)" text-anchor="start">the slope jumps here</text><text x="196" y="150" fill="var(--gold)" text-anchor="start">the spike −α δ(x)</text></svg><!-- /fig --><figcaption>The state of a delta well. The slope jumps at the spike. ψ itself does not.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · An electron on a thin layer</span>
+<p>A layer attracts an electron with strength \(\alpha=0.50\) eV·nm. How tightly is the electron bound, and how far out does it reach?</p>
+<ol>
+<li><b>Decay.</b> \(m/\hbar^2=1/(2\times0.0381)=13.12\) per eV·nm². So \(\kappa=13.12\times0.50=6.56\) nm⁻¹.</li>
+<li><b>Energy.</b> \(E=-0.0381\times6.56^2=-1.64\) eV.</li>
+<li><b>Reach.</b> \(1/\kappa=0.152\) nm.</li>
+</ol>
+<p>Check by doubling \(\alpha\): \(\kappa\) doubles, and the binding becomes four times as strong.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · A kink is allowed here only</span>
+<p>\(\psi\) is always continuous. Its slope is continuous too, unless the potential is infinite at that point. The delta well and the walls of a perfect box are the two cases in this course.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The harmonic oscillator</h2>
+<p class="lead-in">The atoms of a molecule sit on a spring that never stops vibrating, even at absolute zero. Why not?</p>
+<p>Near the bottom of almost any valley the potential looks like a parabola, \(V=\tfrac12m\omega^2x^2\). So this one problem covers vibrating molecules, atoms in crystals and ions in traps.</p>
+<div class="box key"><span class="tag">Key idea · Equal steps, and half a step at the bottom</span>
+\[
+E_n=\left(n+\tfrac12\right)\hbar\omega,\qquad n=0,1,2\dots
+\]
+<p>The natural length is \(b=\sqrt{\hbar/m\omega}\). The lowest state is a Gaussian, \(\psi_0\propto e^{-x^2/2b^2}\), with spread \(\Delta x=b/\sqrt2\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Climbing without solving</span>
+<p>Write \(u=x/b\) and \(q=pb/\hbar\). Then \(\hat H=\tfrac12\hbar\omega(\hat q^2+\hat u^2)\) and \([\hat u,\hat q]=i\). Define two operators:</p>
+\[
+\hat a=\frac{\hat u+i\hat q}{\sqrt2},\qquad
+\hat a^\dagger=\frac{\hat u-i\hat q}{\sqrt2}
+\]
+<p>Multiply them out. The commutator leaves a half:</p>
+\[
+\hat H=\hbar\omega\left(\hat a^\dagger\hat a+\tfrac12\right),\qquad
+[\hat a,\hat a^\dagger]=1
+\]
+<p>From these, \(\hat H\hat a^\dagger=\hat a^\dagger(\hat H+\hbar\omega)\). So if \(\psi\) has energy \(E\), then \(\hat a^\dagger\psi\) has energy \(E+\hbar\omega\), and \(\hat a\psi\) has \(E-\hbar\omega\). Going down must stop, since \(\hat H\) is never negative. It stops at the state with \(\hat a\psi_0=0\), and that state has \(E=\tfrac12\hbar\omega\).</p>
+</div>
+<figure class="fig"><!-- fig:ladder --><svg viewBox="0 0 360 220" role="img" aria-label="A parabola with five evenly spaced levels. Arrows go up and down by one level."><path d="M30,9L31.8,15.5L33.7,21.8L35.5,28.1L37.3,34.2L39.2,40.3L41,46.2L42.8,52L44.7,57.8L46.5,63.4L48.3,68.9L50.2,74.3L52,79.5L53.8,84.7L55.7,89.8L57.5,94.7L59.3,99.6L61.2,104.3L63,109L64.8,113.5L66.7,117.9L68.5,122.2L70.3,126.4L72.2,130.5L74,134.4L75.8,138.3L77.7,142.1L79.5,145.7L81.3,149.2L83.2,152.7L85,156L86.8,159.2L88.7,162.3L90.5,165.3L92.3,168.2L94.2,171L96,173.6L97.8,176.2L99.7,178.6L101.5,181L103.3,183.2L105.2,185.3L107,187.4L108.8,189.3L110.7,191.1L112.5,192.7L114.3,194.3L116.2,195.8L118,197.2L119.8,198.4L121.7,199.6L123.5,200.6L125.3,201.5L127.2,202.3L129,203L130.8,203.6L132.7,204.1L134.5,204.5L136.3,204.8L138.2,204.9L140,205L141.8,204.9L143.7,204.8L145.5,204.5L147.3,204.1L149.2,203.6L151,203L152.8,202.3L154.7,201.5L156.5,200.6L158.3,199.6L160.2,198.4L162,197.2L163.8,195.8L165.7,194.3L167.5,192.7L169.3,191.1L171.2,189.3L173,187.4L174.8,185.3L176.7,183.2L178.5,181L180.3,178.6L182.2,176.2L184,173.6L185.8,171L187.7,168.2L189.5,165.3L191.3,162.3L193.2,159.2L195,156L196.8,152.7L198.7,149.2L200.5,145.7L202.3,142.1L204.2,138.3L206,134.4L207.8,130.5L209.7,126.4L211.5,122.2L213.3,117.9L215.2,113.5L217,109L218.8,104.3L220.7,99.6L222.5,94.7L224.3,89.8L226.2,84.7L228,79.5L229.8,74.3L231.7,68.9L233.5,63.4L235.3,57.8L237.2,52L239,46.2L240.8,40.3L242.7,34.2L244.5,28.1L246.3,21.8L248.2,15.5L250,9" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M106.7,187L173.3,187" stroke="var(--text-muted)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><text x="300" y="192" fill="var(--text)" text-anchor="middle">½ ħω</text><path d="M82.3,151L197.7,151" stroke="var(--text-muted)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><text x="300" y="156" fill="var(--text)" text-anchor="middle">1½ ħω</text><path d="M65.5,115L214.5,115" stroke="var(--text-muted)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><text x="300" y="120" fill="var(--text)" text-anchor="middle">2½ ħω</text><path d="M51.8,79L228.2,79" stroke="var(--text-muted)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><text x="300" y="84" fill="var(--text)" text-anchor="middle">3½ ħω</text><path d="M40,43L240,43" stroke="var(--text-muted)" stroke-width="1.6" fill="none" stroke-linejoin="round"/><text x="300" y="48" fill="var(--text)" text-anchor="middle">4½ ħω</text><path d="M125,151L125,126.2" stroke="var(--yellow)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="125,119 129.1,128 121,128" fill="var(--yellow)"/><text x="108" y="141" fill="var(--yellow)" text-anchor="middle">a†</text><path d="M155,115L155,139.8" stroke="var(--pink, #d147bd)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="155,147 150.9,138 159.1,138" fill="var(--pink, #d147bd)"/><text x="170" y="141" fill="var(--pink, #d147bd)" text-anchor="middle">a</text></svg><!-- /fig --><figcaption>The ladder. Each use of the raising operator adds one step ħω.</figcaption></figure>
+<p>The rule \(\hat a\psi_0=0\) is a short equation, \(u\psi+d\psi/du=0\). Its solution is the Gaussian. To keep the area at 1, \(\hat a^\dagger\psi_n=\sqrt{n+1}\,\psi_{n+1}\) and \(\hat a\psi_n=\sqrt n\,\psi_{n-1}\).</p>
+<div class="box ex"><span class="tag">Worked example · The bond in hydrogen chloride</span>
+<p>HCl takes in infrared light around 2886 cm⁻¹. Its bond acts on a mass of 0.980 u. How much does the bond length jitter in the lowest state?</p>
+<ol>
+<li><b>One step.</b> \(\hbar\omega=hc\times2886\) cm⁻¹ \(=0.358\) eV.</li>
+<li><b>Zero-point energy.</b> Half of it: 0.179 eV.</li>
+<li><b>Mass.</b> 0.980 u is 1786 electron masses. So \(\hbar^2/m=0.0762/1786=4.27\times10^{-5}\) eV·nm².</li>
+<li><b>Length.</b> \(b^2=(\hbar^2/m)/\hbar\omega=1.19\times10^{-4}\) nm², so \(b=10.9\) pm.</li>
+<li><b>Spread.</b> \(b/\sqrt2=7.7\) pm. That is a seventh of the radius of a hydrogen atom.</li>
+</ol>
+<p>At room temperature the heat energy \(kT\) is 0.026 eV, far less than one step. Almost every molecule is in this lowest state.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Past the turning points</span>
+<p>An electron sits in the lowest state of a spring with \(\hbar\omega=0.5\) eV. Where are its turning points, and how often is it found beyond them?</p>
+<ol>
+<li><b>Length.</b> \(b=\sqrt{0.0762/0.5}=0.390\) nm.</li>
+<li><b>Turning points.</b> There \(\tfrac12\hbar\omega(x/b)^2=\tfrac12\hbar\omega\), so \(x=\pm b=\pm0.390\) nm.</li>
+<li><b>Chance beyond.</b> The density is \(e^{-u^2}/\sqrt\pi\). Its area beyond \(|u|=1\) is 0.157.</li>
+</ol>
+<p>One time in six the electron is where a ball on that spring could never be.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Counting from one</span>
+<p>The box counts from \(n=1\). The oscillator counts from \(n=0\). The third level up is \(n=2\), with energy \(2.5\,\hbar\omega\).</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Two states at once</h2>
+<p class="lead-in">One energy state stands still. So how does anything in quantum mechanics ever move?</p>
+<p>Add two of them. The Schrödinger equation is linear, so a sum of solutions is a solution, each part turning at its own rate.</p>
+<div class="box key"><span class="tag">Key idea · A sum of two states beats</span>
+\[
+\Psi=c_1\psi_1e^{-iE_1t/\hbar}+c_2\psi_2e^{-iE_2t/\hbar}
+\]
+\[
+|\Psi|^2=\text{steady part}+\text{a part turning at }\frac{E_2-E_1}{\hbar}
+\]
+<p>The density repeats after \(T=h/(E_2-E_1)\). Only the <i>difference</i> of energies can be seen.</p>
+</div>
+<p>An energy measurement gives \(E_1\) with chance \(|c_1|^2\) or \(E_2\) with chance \(|c_2|^2\), and never a value between. Those chances do not change in time. The average energy is \(|c_1|^2E_1+|c_2|^2E_2\).</p>
+<figure class="fig"><!-- fig:beat --><svg viewBox="0 0 360 168" role="img" aria-label="Two pictures of the density in a box: piled up on the left, and half a period later piled up on the right."><rect x="12" y="20" width="8" height="110" fill="var(--gold)" opacity="0.2"/><rect x="160" y="20" width="8" height="110" fill="var(--gold)" opacity="0.2"/><path d="M20,130L160,130" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M20,130L20,130L21.2,129.8L22.3,129.2L23.5,128.3L24.7,127L25.8,125.3L27,123.3L28.2,120.9L29.3,118.3L30.5,115.4L31.7,112.2L32.8,108.7L34,105.1L35.2,101.2L36.3,97.3L37.5,93.2L38.7,89L39.8,84.8L41,80.5L42.2,76.3L43.3,72.2L44.5,68.1L45.7,64.1L46.8,60.3L48,56.6L49.2,53.1L50.3,49.9L51.5,46.9L52.7,44.2L53.8,41.8L55,39.7L56.2,37.9L57.3,36.4L58.5,35.3L59.7,34.5L60.8,34.1L62,34L63.2,34.2L64.3,34.8L65.5,35.8L66.7,37L67.8,38.6L69,40.4L70.2,42.5L71.3,44.9L72.5,47.5L73.7,50.4L74.8,53.4L76,56.6L77.2,59.9L78.3,63.4L79.5,66.9L80.7,70.5L81.8,74.2L83,77.9L84.2,81.5L85.3,85.2L86.5,88.8L87.7,92.3L88.8,95.7L90,99L91.2,102.2L92.3,105.2L93.5,108.1L94.7,110.8L95.8,113.4L97,115.7L98.2,117.9L99.3,119.9L100.5,121.7L101.7,123.3L102.8,124.7L104,125.9L105.2,127L106.3,127.8L107.5,128.5L108.7,129.1L109.8,129.5L111,129.8L112.2,130L113.3,130L114.5,130L115.7,129.8L116.8,129.6L118,129.4L119.2,129.1L120.3,128.7L121.5,128.4L122.7,128L123.8,127.7L125,127.3L126.2,127L127.3,126.7L128.5,126.5L129.7,126.2L130.8,126L132,125.9L133.2,125.8L134.3,125.8L135.5,125.8L136.7,125.8L137.8,125.9L139,126.1L140.2,126.3L141.3,126.5L142.5,126.7L143.7,127L144.8,127.3L146,127.6L147.2,127.9L148.3,128.2L149.5,128.5L150.7,128.8L151.8,129L153,129.3L154.2,129.5L155.3,129.7L156.5,129.8L157.7,129.9L158.8,130L160,130L160,130Z" fill="var(--green)" opacity="0.35"/><path d="M20,130L21.2,129.8L22.3,129.2L23.5,128.3L24.7,127L25.8,125.3L27,123.3L28.2,120.9L29.3,118.3L30.5,115.4L31.7,112.2L32.8,108.7L34,105.1L35.2,101.2L36.3,97.3L37.5,93.2L38.7,89L39.8,84.8L41,80.5L42.2,76.3L43.3,72.2L44.5,68.1L45.7,64.1L46.8,60.3L48,56.6L49.2,53.1L50.3,49.9L51.5,46.9L52.7,44.2L53.8,41.8L55,39.7L56.2,37.9L57.3,36.4L58.5,35.3L59.7,34.5L60.8,34.1L62,34L63.2,34.2L64.3,34.8L65.5,35.8L66.7,37L67.8,38.6L69,40.4L70.2,42.5L71.3,44.9L72.5,47.5L73.7,50.4L74.8,53.4L76,56.6L77.2,59.9L78.3,63.4L79.5,66.9L80.7,70.5L81.8,74.2L83,77.9L84.2,81.5L85.3,85.2L86.5,88.8L87.7,92.3L88.8,95.7L90,99L91.2,102.2L92.3,105.2L93.5,108.1L94.7,110.8L95.8,113.4L97,115.7L98.2,117.9L99.3,119.9L100.5,121.7L101.7,123.3L102.8,124.7L104,125.9L105.2,127L106.3,127.8L107.5,128.5L108.7,129.1L109.8,129.5L111,129.8L112.2,130L113.3,130L114.5,130L115.7,129.8L116.8,129.6L118,129.4L119.2,129.1L120.3,128.7L121.5,128.4L122.7,128L123.8,127.7L125,127.3L126.2,127L127.3,126.7L128.5,126.5L129.7,126.2L130.8,126L132,125.9L133.2,125.8L134.3,125.8L135.5,125.8L136.7,125.8L137.8,125.9L139,126.1L140.2,126.3L141.3,126.5L142.5,126.7L143.7,127L144.8,127.3L146,127.6L147.2,127.9L148.3,128.2L149.5,128.5L150.7,128.8L151.8,129L153,129.3L154.2,129.5L155.3,129.7L156.5,129.8L157.7,129.9L158.8,130L160,130" stroke="var(--green)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><text x="90" y="156" fill="var(--text)" text-anchor="middle">at the start</text><rect x="192" y="20" width="8" height="110" fill="var(--gold)" opacity="0.2"/><rect x="340" y="20" width="8" height="110" fill="var(--gold)" opacity="0.2"/><path d="M200,130L340,130" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M200,130L200,130L201.2,130L202.3,129.9L203.5,129.8L204.7,129.7L205.8,129.5L207,129.3L208.2,129L209.3,128.8L210.5,128.5L211.7,128.2L212.8,127.9L214,127.6L215.2,127.3L216.3,127L217.5,126.7L218.7,126.5L219.8,126.3L221,126.1L222.2,125.9L223.3,125.8L224.5,125.8L225.7,125.8L226.8,125.8L228,125.9L229.2,126L230.3,126.2L231.5,126.5L232.7,126.7L233.8,127L235,127.3L236.2,127.7L237.3,128L238.5,128.4L239.7,128.7L240.8,129.1L242,129.4L243.2,129.6L244.3,129.8L245.5,130L246.7,130L247.8,130L249,129.8L250.2,129.5L251.3,129.1L252.5,128.5L253.7,127.8L254.8,127L256,125.9L257.2,124.7L258.3,123.3L259.5,121.7L260.7,119.9L261.8,117.9L263,115.7L264.2,113.4L265.3,110.8L266.5,108.1L267.7,105.2L268.8,102.2L270,99L271.2,95.7L272.3,92.3L273.5,88.8L274.7,85.2L275.8,81.5L277,77.9L278.2,74.2L279.3,70.5L280.5,66.9L281.7,63.4L282.8,59.9L284,56.6L285.2,53.4L286.3,50.4L287.5,47.5L288.7,44.9L289.8,42.5L291,40.4L292.2,38.6L293.3,37L294.5,35.8L295.7,34.8L296.8,34.2L298,34L299.2,34.1L300.3,34.5L301.5,35.3L302.7,36.4L303.8,37.9L305,39.7L306.2,41.8L307.3,44.2L308.5,46.9L309.7,49.9L310.8,53.1L312,56.6L313.2,60.3L314.3,64.1L315.5,68.1L316.7,72.2L317.8,76.3L319,80.5L320.2,84.8L321.3,89L322.5,93.2L323.7,97.3L324.8,101.2L326,105.1L327.2,108.7L328.3,112.2L329.5,115.4L330.7,118.3L331.8,120.9L333,123.3L334.2,125.3L335.3,127L336.5,128.3L337.7,129.2L338.8,129.8L340,130L340,130Z" fill="var(--green)" opacity="0.35"/><path d="M200,130L201.2,130L202.3,129.9L203.5,129.8L204.7,129.7L205.8,129.5L207,129.3L208.2,129L209.3,128.8L210.5,128.5L211.7,128.2L212.8,127.9L214,127.6L215.2,127.3L216.3,127L217.5,126.7L218.7,126.5L219.8,126.3L221,126.1L222.2,125.9L223.3,125.8L224.5,125.8L225.7,125.8L226.8,125.8L228,125.9L229.2,126L230.3,126.2L231.5,126.5L232.7,126.7L233.8,127L235,127.3L236.2,127.7L237.3,128L238.5,128.4L239.7,128.7L240.8,129.1L242,129.4L243.2,129.6L244.3,129.8L245.5,130L246.7,130L247.8,130L249,129.8L250.2,129.5L251.3,129.1L252.5,128.5L253.7,127.8L254.8,127L256,125.9L257.2,124.7L258.3,123.3L259.5,121.7L260.7,119.9L261.8,117.9L263,115.7L264.2,113.4L265.3,110.8L266.5,108.1L267.7,105.2L268.8,102.2L270,99L271.2,95.7L272.3,92.3L273.5,88.8L274.7,85.2L275.8,81.5L277,77.9L278.2,74.2L279.3,70.5L280.5,66.9L281.7,63.4L282.8,59.9L284,56.6L285.2,53.4L286.3,50.4L287.5,47.5L288.7,44.9L289.8,42.5L291,40.4L292.2,38.6L293.3,37L294.5,35.8L295.7,34.8L296.8,34.2L298,34L299.2,34.1L300.3,34.5L301.5,35.3L302.7,36.4L303.8,37.9L305,39.7L306.2,41.8L307.3,44.2L308.5,46.9L309.7,49.9L310.8,53.1L312,56.6L313.2,60.3L314.3,64.1L315.5,68.1L316.7,72.2L317.8,76.3L319,80.5L320.2,84.8L321.3,89L322.5,93.2L323.7,97.3L324.8,101.2L326,105.1L327.2,108.7L328.3,112.2L329.5,115.4L330.7,118.3L331.8,120.9L333,123.3L334.2,125.3L335.3,127L336.5,128.3L337.7,129.2L338.8,129.8L340,130" stroke="var(--green)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><text x="270" y="156" fill="var(--text)" text-anchor="middle">half a period later</text></svg><!-- /fig --><figcaption>Half a box state 1 and half state 2. At the start the two add on the left. Half a period later they add on the right.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The clock in a box</span>
+<p>An electron in a 1 nm box starts as an equal mix of levels 1 and 2. How long until the same picture comes back?</p>
+<ol>
+<li><b>The gap.</b> \(E_2-E_1=1.504-0.376=1.128\) eV.</li>
+<li><b>The period.</b> \(T=h/1.128=4.136/1.128=3.67\) fs.</li>
+<li><b>Mean energy.</b> \((0.376+1.504)/2=0.940\) eV. No single measurement gives this.</li>
+</ol>
+<p>The electron's charge swings back and forth at this rate, \(2.7\times10^{14}\) times a second. That is the frequency of light with photons of 1.128 eV.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A slower clock</span>
+<p>Two wells of 0.8 nm are joined through a barrier 3 eV high and 0.2 nm thick. The two lowest levels are 0.4065 and 0.4852 eV. The electron starts on the left. When is it on the right?</p>
+<ol>
+<li><b>The gap.</b> 0.0788 eV.</li>
+<li><b>The period.</b> \(4.136/0.0788=52.5\) fs for the trip there and back.</li>
+<li><b>Half of it.</b> At 26.2 fs the electron is on the right.</li>
+</ol>
+</div>
+<div class="box why"><span class="tag">Derivation · The average obeys Newton</span>
+<p>Take the time derivative of \(\langle x\rangle\) and put in the Schrödinger equation. Integrating by parts gives</p>
+\[
+\frac{d\langle x\rangle}{dt}=\frac{\langle p\rangle}{m},\qquad
+\frac{d\langle p\rangle}{dt}=-\left\langle\frac{dV}{dx}\right\rangle
+\]
+<p>This is Ehrenfest's theorem. For an oscillator the force is proportional to \(x\), so \(\langle x\rangle\) swings exactly as a ball would, at \(\omega\).</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The electron does not hop between levels</span>
+<p>A mix of levels 1 and 2 is not an electron that is now in one and now in the other. The phase between the two parts is real, and the sloshing proves it. An electron in one level or the other, unknown to you, would show no sloshing at all.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>The double well</h2>
+<p class="lead-in">The nitrogen atom of ammonia can sit above or below its three hydrogens, with a barrier between. It does not stay on either side. What sets how fast it crosses?</p>
+<p>With a high barrier, each well has its own lowest state, both at the same energy. Let them talk through the barrier and the true states are the sum and the difference.</p>
+<div class="box key"><span class="tag">Key idea · Even below odd</span>
+\[
+\psi_\pm\approx\frac{\psi_L\pm\psi_R}{\sqrt2}
+\]
+<p>The even state \(\psi_+\) has the lower energy. The gap \(E_--E_+\) shrinks about as \(e^{-\kappa w}\) for a barrier of thickness \(w\).</p>
+</div>
+<figure class="fig"><!-- fig:pair --><svg viewBox="0 0 360 226" role="img" aria-label="The even state has a hump in each well, both up. The odd state has one up and one down."><rect x="20" y="10" width="10" height="206" fill="var(--gold)" opacity="0.2"/><rect x="330" y="10" width="10" height="206" fill="var(--gold)" opacity="0.2"/><rect x="163.3" y="10" width="33.3" height="206" fill="var(--gold)" opacity="0.2"/><path d="M30,74L330,74" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M30,74L32.5,72.6L35,71.3L37.5,69.9L40,68.6L42.5,67.2L45,65.9L47.5,64.6L50,63.4L52.5,62.2L55,61L57.5,59.8L60,58.7L62.5,57.6L65,56.6L67.5,55.6L70,54.7L72.5,53.8L75,53L77.5,52.2L80,51.6L82.5,50.9L85,50.4L87.5,49.9L90,49.5L92.5,49.1L95,48.8L97.5,48.6L100,48.5L102.5,48.4L105,48.4L107.5,48.5L110,48.7L112.5,48.9L115,49.2L117.5,49.6L120,50L122.5,50.5L125,51.1L127.5,51.8L130,52.5L132.5,53.2L135,54.1L137.5,55L140,55.9L142.5,56.9L145,57.9L147.5,59L150,60.2L152.5,61.3L155,62.5L157.5,63.8L160,65L162.5,66.3L165,67.6L167.5,68.8L170,69.9L172.5,71L175,72L177.5,73L180,74L182.5,75L185,76L187.5,77L190,78.1L192.5,79.2L195,80.4L197.5,81.7L200,83L202.5,84.2L205,85.5L207.5,86.7L210,87.8L212.5,89L215,90.1L217.5,91.1L220,92.1L222.5,93L225,93.9L227.5,94.8L230,95.5L232.5,96.2L235,96.9L237.5,97.5L240,98L242.5,98.4L245,98.8L247.5,99.1L250,99.3L252.5,99.5L255,99.6L257.5,99.6L260,99.5L262.5,99.4L265,99.2L267.5,98.9L270,98.5L272.5,98.1L275,97.6L277.5,97.1L280,96.4L282.5,95.8L285,95L287.5,94.2L290,93.3L292.5,92.4L295,91.4L297.5,90.4L300,89.3L302.5,88.2L305,87L307.5,85.8L310,84.6L312.5,83.4L315,82.1L317.5,80.8L320,79.4L322.5,78.1L325,76.7L327.5,75.4L330,74" stroke="var(--pink, #d147bd)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="36" y="32" fill="var(--pink, #d147bd)" text-anchor="start">odd, higher</text><path d="M30,184L330,184" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M30,184L32.5,182.8L35,181.6L37.5,180.4L40,179.3L42.5,178.1L45,176.9L47.5,175.8L50,174.7L52.5,173.6L55,172.5L57.5,171.5L60,170.5L62.5,169.5L65,168.5L67.5,167.6L70,166.8L72.5,166L75,165.2L77.5,164.4L80,163.7L82.5,163.1L85,162.5L87.5,162L90,161.5L92.5,161.1L95,160.7L97.5,160.4L100,160.1L102.5,159.9L105,159.7L107.5,159.6L110,159.6L112.5,159.6L115,159.7L117.5,159.9L120,160.1L122.5,160.3L125,160.6L127.5,161L130,161.4L132.5,161.9L135,162.4L137.5,163L140,163.7L142.5,164.3L145,165.1L147.5,165.9L150,166.7L152.5,167.5L155,168.4L157.5,169.4L160,170.3L162.5,171.4L165,172.3L167.5,173.2L170,173.8L172.5,174.3L175,174.7L177.5,174.9L180,175L182.5,174.9L185,174.7L187.5,174.3L190,173.8L192.5,173.2L195,172.3L197.5,171.4L200,170.3L202.5,169.4L205,168.4L207.5,167.5L210,166.7L212.5,165.9L215,165.1L217.5,164.3L220,163.7L222.5,163L225,162.4L227.5,161.9L230,161.4L232.5,161L235,160.6L237.5,160.3L240,160.1L242.5,159.9L245,159.7L247.5,159.6L250,159.6L252.5,159.6L255,159.7L257.5,159.9L260,160.1L262.5,160.4L265,160.7L267.5,161.1L270,161.5L272.5,162L275,162.5L277.5,163.1L280,163.7L282.5,164.4L285,165.2L287.5,166L290,166.8L292.5,167.6L295,168.5L297.5,169.5L300,170.5L302.5,171.5L305,172.5L307.5,173.6L310,174.7L312.5,175.8L315,176.9L317.5,178.1L320,179.3L322.5,180.4L325,181.6L327.5,182.8L330,184" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="36" y="142" fill="var(--blue)" text-anchor="start">even, lower</text></svg><!-- /fig --><figcaption>The two lowest states of a double well. The even one reaches through the barrier. The odd one must cross zero there, and that costs energy.</figcaption></figure>
+<p>An electron put on the left is an equal mix of the two. By the last section it sloshes across and back with the period \(T=h/(E_--E_+)\).</p>
+<div class="box ex"><span class="tag">Worked example · A barrier twice as thick</span>
+<p>Make the barrier of the last example 0.4 nm thick. The levels become 0.4407 and 0.4560 eV. What happens to the slosh?</p>
+<ol>
+<li><b>The gap.</b> 0.0153 eV.</li>
+<li><b>The period.</b> \(4.136/0.0153=270\) fs, five times as long.</li>
+<li><b>Against the rule.</b> \(\kappa=\sqrt{2.55/0.0381}=8.2\) nm⁻¹, so \(e^{-\kappa\times0.2}=0.19\). The gap fell by \(0.0153/0.0788=0.19\). The rule holds.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The ammonia clock</span>
+<p>Ammonia takes in microwaves of 23.79 GHz. That is the step between its even and odd states. How big is the gap, and how long is one slosh?</p>
+<ol>
+<li><b>The gap.</b> \(E=hf=4.136\times10^{-15}\times23.79\times10^{9}=9.84\times10^{-5}\) eV.</li>
+<li><b>The period.</b> \(T=1/f=42\) ps, there and back.</li>
+</ol>
+<p>The gap is thousands of times smaller than any electron step. The atoms are heavy, so \(\kappa\) is large. Ammonia drove the first maser.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The particle does not climb over</span>
+<p>No energy is borrowed. The energies here are well below the top of the barrier the whole time. The state reaches through the barrier, and the phases do the rest.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">7</span>What the model leaves out</h2>
+<ul>
+<li><b>Sharp walls.</b> Real wells have rounded edges. The levels shift a little. The count and the order do not change much.</li>
+<li><b>A spring that breaks.</b> A real bond is not a parabola far from the bottom. The steps get smaller on the way up, and a stretched bond breaks.</li>
+<li><b>One electron only.</b> Two electrons in one well repel, and they may not share a state. Unit 6 takes this up.</li>
+<li><b>Levels with a life.</b> An excited electron gives out light and falls. Then its energy is not perfectly sharp.</li>
+</ul>
+<p>Next is Unit 3. The electron is free again, and runs into a barrier.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Finite_potential_well" target="_blank" rel="noopener">Wikipedia, Finite potential well</a>: that a symmetric well always holds at least one state.</li>
+<li><a href="https://en.wikipedia.org/wiki/Delta_potential" target="_blank" rel="noopener">Wikipedia, Delta potential</a>: the one bound state and its energy.</li>
+<li><a href="https://en.wikipedia.org/wiki/Quantum_harmonic_oscillator" target="_blank" rel="noopener">Wikipedia, Quantum harmonic oscillator</a>: zero-point energy and the classical limit.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hydrogen_chloride" target="_blank" rel="noopener">Wikipedia, Hydrogen chloride</a>: the infrared band at 2886 cm⁻¹.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ammonia" target="_blank" rel="noopener">Wikipedia, Ammonia</a>: the 23.79 GHz line and its place in the first maser.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

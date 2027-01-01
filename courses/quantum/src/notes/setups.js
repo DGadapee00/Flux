@@ -1,7 +1,8 @@
 /** Worked examples the labs can show. `tag` matches the text after "Worked example · ". One file per unit. */
 import u1 from './setups/u1.js';
+import u2 from './setups/u2.js';
 
-export const SETUPS = { u1 };
+export const SETUPS = { u1, u2 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {

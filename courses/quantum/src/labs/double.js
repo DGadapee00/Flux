@@ -63,12 +63,12 @@ export default makeLab({
     bead(ctx, Q.X(t), Q.Y(c.now));
     grip.put(corner, { x: Q.X(t), y: Q.Y(c.now), r: 36, move: (st, x) => { st.t = clamp(Q.X.invert(x) / c.period, 0, 2); if (st.show) st.show.play = false; } });
     words(ctx, `left ${pc(c.now)}`, at(s.a / 2), box.y1 - 12, { color: C.text, bold: true });
-    words(ctx, `period ${fs(c.period)}`, Q.box.x1, Q.box.y0 - (small ? -8 : 8), { color: C.teal, bold: true, align: 'right' });
+    if (!small) words(ctx, `period ${fs(c.period)}`, Q.box.x1, Q.box.y0 - 8, { color: C.teal, bold: true, align: 'right' });
   },
   law: () => [String.raw`\psi=\tfrac{1}{\sqrt2}(\psi_++\psi_-)`, String.raw`T=\frac{h}{E_--E_+}`],
   live: (s, c) => [['Lower level E₊', `${f3(c.lo.E)} eV`], ['Upper level E₋', `${f3(c.hi.E)} eV`], ['Gap', `${f3(c.micro)} meV`], ['Period', fs(c.period)], ['In the left well now', pc(c.now)]],
   coach(s, c) {
-    if (c.micro < 5) return { title: 'Nearly cut off', body: 'The gap is tiny and the slosh takes long. In ammonia the nitrogen passes through the plane of its hydrogens this way, 24 billion times a second.' };
+    if (c.micro < 5) return { title: 'Nearly cut off', body: 'The gap is tiny and the slosh takes long. In ammonia the nitrogen passes through the plane of its hydrogens this way, there and back 24 billion times a second.' };
     if (s.Vb < 2 && s.w < 0.1) return { title: 'Hardly a barrier', body: 'The two levels are far apart, close to levels 1 and 2 of one wide box.' };
     return { title: 'Two energies make a clock', body: 'Each level alone stands still. Together their phases drift apart at the rate gap/ħ, and the electron swings from side to side.' };
   },

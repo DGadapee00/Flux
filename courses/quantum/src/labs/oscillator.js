@@ -61,12 +61,12 @@ export default makeLab({
     const per = c.b * k;
     const rho = samples((x) => hermite(s.n, x / per) ** 2 / per, -wide, wide, 500);
     const Q = plotIn(B, right, { lo: -wide, hi: wide }, { lo: 0, hi: (s.n ? 0.62 : 0.72) / per }, pad);
-    axes(Q, { xLabel: `Position x, ${unit}`, yLabel: small ? '|ψ|²' : `Probability density |ψ|², per ${unit}`, yTicks: !small });
+    axes(Q, { xLabel: `Position x, ${unit}`, yLabel: small ? '' : `Probability density |ψ|², per ${unit}`, yTicks: !small });
     fillUnder(Q, rho, alpha(C.teal, 0.3));
     line(Q, rho, { color: C.teal, width: 2.2 });
     const turn = c.turn * k;
     line(Q, samples((u) => 1 / (Math.PI * Math.sqrt(Math.max(1e-9, turn * turn - u * u))), -turn * 0.998, turn * 0.998, 300), { color: C.pink, width: 1.8, dash: [5, 4] });
-    words(ctx, 'dashed: a ball on this spring', Q.box.x1, Q.box.y0 + (small ? 2 : -8), { color: C.pink, align: 'right' });
+    words(ctx, small ? 'dashed: a ball' : 'dashed: a ball on this spring', Q.box.x1, Q.box.y0 - 8, { color: C.pink, align: 'right' });
   },
   law: () => [String.raw`E_n=\left(n+\tfrac12\right)\hbar\omega`, String.raw`b=\sqrt{\hbar/m\omega}`],
   live: (s, c) => { const [k, u] = size(c.b); return [['Energy', `${f3(c.E)} eV`], ['Length scale b', `${f3(c.b * k)} ${u}`], ['Spread Δx', `${f3(c.spread * k)} ${u}`], ['Found past the turning points', pc(c.past)], ['Δx Δp', `${f3(c.product)} ħ`]]; },

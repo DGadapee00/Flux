@@ -190,3 +190,11 @@ test('most problems vary in what is asked, and not only in their numbers', () =>
   const varied = PROBLEMS.filter((p) => p.variety || Object.values(p.vars).some((v) => v.type === 'choice' && v.options.some((o) => typeof o.value !== 'number')));
   assert.ok(varied.length >= 0.6 * PROBLEMS.length, `${varied.length} of ${PROBLEMS.length}`);
 });
+
+test('the right choice has no usual place in the list', () => {
+  const places = [];
+  for (const p of PROBLEMS) for (const part of choices(p).filter((x) => !x.multi)) for (let seed = 0; seed < 6; seed++) places.push(part.options.findIndex((o) => o.value === part.correct(instance(p, seed).$)) / (part.options.length - 1));
+  const first = places.filter((x) => x === 0).length / places.length;
+  const last = places.filter((x) => x === 1).length / places.length;
+  assert.ok(first > 0.12 && first < 0.45 && last > 0.12 && last < 0.45, `first ${first}, last ${last}`);
+});

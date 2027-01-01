@@ -22,7 +22,12 @@ export const kase = (src, v, want) => ({ src, v, want, note: null });
 /** A case worked on paper, with rounded numbers, before the code was run. It opens as the first version. */
 export const byHand = (v, want) => [kase('Flux, worked by hand', v, want)];
 
+/** Choices are listed in an order fixed by the problem's id, so that the right one has no usual place. */
+const rank = (text) => { let h = 2166136261; for (const c of text) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; return Math.imul(h, 2246822519) >>> 0; };
+const mixed = (id, part) => (part.kind === 'choice' ? { ...part, options: [...part.options].sort((a, b) => rank(`${id}|${part.id}|${a.value}`) - rank(`${id}|${part.id}|${b.value}`)) } : part);
+
 export function problem(spec) {
+  spec.parts = spec.parts.map((part) => mixed(spec.id, part));
   return { level: 1, topics: [], vars: {}, derive: () => ({}), valid: () => true, hints: [], steps: () => [], sim: null, cases: [], ...spec };
 }
 /** A problem of one unit: id, chapter, the one idea that decides it, and the rest. */

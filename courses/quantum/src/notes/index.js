@@ -1,6 +1,7 @@
 import u1 from './units/u1.js';
+import u2 from './units/u2.js';
 
-export const NOTES = { u1 };
+export const NOTES = { u1, u2 };
 export const notesForExam = (id) => NOTES[id] || null;
 export const allNotes = () => Object.values(NOTES);
 /** The section that teaches a problem's chapter. */
