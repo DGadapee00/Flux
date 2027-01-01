@@ -60,7 +60,7 @@ export default lab({
     hold('probe', px, py, (st, x) => { st.logL = clamp(log10(P.X.invert(x)), -1, 2); }, 24);
     const [mx, my] = [P.X(c.peak), P.Y(fit(planck(c.peak, s.T)))];
     bead(ctx, mx, my);
-    words(ctx, `peak ${length(c.peak)}`, Math.max(mx, P.box.x0 + 48), my + 40 > P.box.y1 ? my - 18 : my + 29, { color: C.yellow, bold: true, edge: true });
+    words(ctx, `peak ${length(c.peak)}`, Math.max(mx, P.box.x0 + 48, px < mx && Math.abs(py - my - 29) < 16 ? px + 56 : 0), my + 40 > P.box.y1 ? my - 18 : my + 29, { color: C.yellow, bold: true, edge: true });
     hold('peak', mx, my, (st, x) => { st.T = snap(clamp(2897.77 / P.X.invert(x), 300, 12000), 1); });
   },
   law: () => [String.raw`\lambda_{\text{peak}}\,T=2898\ \text{µm K}`, String.raw`\frac{P}{A}=\sigma T^4`],

@@ -238,6 +238,7 @@ test('no answer stays the same whatever the numbers are, and a word takes the ri
       const inst = instance(p, seed);
       const shown = render(inst);
       assert.doesNotMatch(shown.text, /\\b[Aa] (electron|iron|atom|aluminum|ultraviolet|infrared|x-ray|X-ray|uranium|hour|old|isotope)/, p.id);
+      assert.doesNotMatch([shown.text, ...shown.steps, ...shown.hints].join(' '), /<\/?[a-z]+>/, `${p.id} prints a tag`);
       for (const part of p.parts) if (part.get && typeof part.get(inst.$) === 'number') (seen[part.id] ||= new Set()).add(part.get(inst.$).toPrecision(4));
     }
     for (const [id, values] of Object.entries(seen)) assert.ok(values.size > 1, `${p.id} ${id} never varies`);

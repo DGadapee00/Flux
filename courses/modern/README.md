@@ -18,7 +18,8 @@ The ids `u1` to `u4` are older than the order of the units. Saved progress uses 
 
 - **Labs** are in `src/labs/`. `kit.js` holds what each lab needs, and `paint.js` the drawing helpers.
 - **Models** are in `packages/subjects/src/physics/modern-*.js`. Each finds its numbers by two methods. The tests compare them.
-- **Problems** are in `src/problems/`, one file for each unit. Each answer is found a second way, and each has a case worked by hand.
+- **Problems** are in `src/problems/`, one file for each unit. `printed.js` holds the constants as the
+  problems print them, and the answers use those. Each answer is found a second way, and each has a case worked by hand.
 - **Notes** are in `src/notes/content/`. Examples that open in a lab are checked against it.
 
 `npm test -w @flux/modern` runs all the checks. `npm run dev -w @flux/modern` starts the course.

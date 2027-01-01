@@ -1,11 +1,6 @@
 /**
- * Authoring kit. Values inside `$` are SI. A range is sampled in its display unit
- * and multiplied by `si`.
+ * Authoring kit. A range is sampled in the unit it is shown in, and `$` holds that number times `si`.
  */
-import { G, G_FT } from '@flux/subjects/mechanics/constants.js';
-
-export { G, G_FT };
-
 export const range = (min, max, step, unit = '', si = 1) => ({ type: 'range', min, max, step, unit, si });
 export const choice = (...opts) => ({ type: 'choice', options: opts.map(([value, label]) => ({ value, label })) });
 
@@ -19,27 +14,6 @@ export const num = (id, get, unit, o = {}) => ({
   abs: o.abs ?? 1e-6,
   label: o.label ?? null,
   ...(o.traps ? { traps: o.traps } : {}),
-});
-
-export const mc = (id, options, correct, o = {}) => ({
-  id,
-  kind: 'choice',
-  options: options.map(([value, label]) => ({ value, label })),
-  correct,
-  multi: !!o.multi,
-  label: o.label ?? null,
-});
-
-export const sym = (id, expr, vars, get, o = {}) => ({
-  id,
-  kind: 'symbolic',
-  expr,
-  vars: Object.keys(vars),
-  units: vars,
-  unit: o.unit ?? null,
-  get,
-  alias: o.alias ?? {},
-  label: o.label ?? null,
 });
 
 /** A number for a worked step, in TeX: four figures, or a power of ten. */

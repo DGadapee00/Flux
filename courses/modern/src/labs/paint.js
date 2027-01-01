@@ -31,15 +31,6 @@ export function words(ctx, text, x, y, { color = C.muted, align = 'center', bold
   ctx.fillText(text, x, y);
   ctx.restore();
 }
-/** Words kept inside a box, whatever their width. */
-export function wordsIn(ctx, box, text, x, y, o = {}) {
-  ctx.save();
-  ctx.font = `${o.bold ? `600 ${(o.size ?? 12) + 1}px` : `${o.size ?? 12}px`} Inter, system-ui, sans-serif`;
-  const w = ctx.measureText(text).width;
-  ctx.restore();
-  const left = o.align === 'left' ? 0 : o.align === 'right' ? w : w / 2;
-  words(ctx, text, clamp(x, box.x0 + left + 2, Math.max(box.x0 + left + 2, box.x1 - (w - left) - 2)), clamp(y, box.y0 + 7, box.y1 - 7), o);
-}
 export function shaft(ctx, x0, y0, x1, y1, color, width = 2.5) {
   const L = Math.hypot(x1 - x0, y1 - y0);
   if (L < 4) return;

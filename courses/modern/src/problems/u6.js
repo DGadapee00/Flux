@@ -86,7 +86,7 @@ q('5', '6.1', 'box', 3, {
 q('6', '6.2', 'wells', 1, {
   title: 'Why only some energies?', kind: 'conceptual', varies: 'what holds it',
   vars: { w: choice(['w', 'a well with soft walls'], ['n', 'the pull of a nucleus']) },
-  text: (T) => `An electron is held by ${T.w}. The Schrödinger equation has a solution for <i>every</i> energy. Yet only a few energies occur. What rules out the others?`,
+  text: (T) => `An electron is held by ${T.w}. The Schrödinger equation has a solution for every energy. Yet only a few energies occur. What rules out the others?`,
   parts: [pick('a', 'the reason', [
     ['blow', 'For other energies the wave grows without end far outside. Then it cannot give a chance', 'The chances must add up to one. An endless wave cannot do that.'],
     ['whole', 'The equation contains whole numbers', 'It does not. The whole numbers come out because the wave must fade on both sides.'],
@@ -115,7 +115,7 @@ q('8', '6.2', 'fade', 2, {
   title: 'How far does it leak?', varies: 'the depth',
   vars: { U: range(3, 9, 0.5, 'eV'), E: range(0.3, 2, 0.1, 'eV') },
   derive: ($) => ({ k: kappa($.U - $.E) }),
-  text: (T) => `An electron with an energy of ${T.E} eV sits in a well ${T.U} eV deep. Outside, its wave fades as e^(−x/δ) with δ = ħ/√(2m(U − E)). Find δ. The <i>chance</i> ψ² fades too. At 0.1 nm from the edge, what percentage of its value at the edge is left? Use ħc = 197.3 eV nm and mc² = 511,000 eV.`,
+  text: (T) => `An electron with an energy of ${T.E} eV sits in a well ${T.U} eV deep. Outside, its wave fades as e^(−x/δ) with δ = ħ/√(2m(U − E)). Find δ. The chance ψ² fades too. At 0.1 nm from the edge, what percentage of its value at the edge is left? Use ħc = 197.3 eV nm and mc² = 511,000 eV.`,
   parts: [
     val('d', 'δ', 'nm', ($) => 1 / $.k, [[($) => 1 / kappa($.U), 'What counts is how much the electron lacks: U − E.'], [($) => 1 / kappa($.E), 'E gives the wave inside. Outside use U − E.']]),
     val('p', 'what is left of ψ², in percent', '%', ($) => 100 * exp(-0.2 * $.k), [[($) => 100 * exp(-0.1 * $.k), 'That is ψ. The chance goes as ψ², so the exponent doubles.']]),

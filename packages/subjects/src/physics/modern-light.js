@@ -72,6 +72,5 @@ export function compton({ keV = 100, deg = 90 }) {
   return { E1, K, pm, pm1, shift: pm1 - pm, phi: (atan2(py, px) * 180) / PI, pe: Math.hypot(px, py), share: K / keV, gap: max(gapOf(E1, (a + b) / 2), gapOf(HC / pm1, E1)) };
 }
 
-/** The shortest wave from an X-ray tube at `kV`, in pm, and the least photon energy that makes a pair, in MeV. */
+/** The shortest wave from an X-ray tube at `kV`, in pm. */
 export const tubeEdge = (kV) => HC / kV;
-export const PAIR = (2 * MEC2) / 1e6;
