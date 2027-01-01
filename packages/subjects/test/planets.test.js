@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MARS_YEAR, days, mars, miss, path, transfer } from '../src/physics/planets/orbits.js';
+import { comet, fall, kneaded, warmIce } from '../src/physics/planets/small.js';
 import { SKIES, blanket, column, keeping, scaleHeight } from '../src/physics/planets/air.js';
 import { WORLDS, ball, core, heatAt } from '../src/physics/planets/inside.js';
 import { clock, craters, isochron, lumpy, mountain, plain } from '../src/physics/planets/surface.js';
@@ -67,4 +68,16 @@ test('air: blankets, tails and columns agree by two routes', () => {
   for (const a of [[1, 1000, 10.8], [2, 250, 4.9], [18, 390, 2.38], [28, 1000, 10.8]]) assert.ok(keeping({ m: a[0], T: a[1], vesc: a[2] }).gap < 2e-3, `${a}`);
   for (const id of Object.keys(SKIES)) for (const z of [1, 20, 60]) assert.ok(column(SKIES[id], z).gap < 1e-5, `${id} ${z}`);
   near(scaleHeight(288, 9.81, 28.97), 8.43, 1e-3);
+});
+
+test('small worlds: kneaded moons, comets and falling rocks agree by two routes', () => {
+  const io = kneaded({ M: 1.898e27, a: 421.8, e: 0.0041, R: 1821.6, soft: 0.015 });
+  near(io.heat, 9.31e13, 2e-3);
+  assert.ok(io.gap < 2e-3);
+  near(io.days, 1.77, 1e-3);
+  for (const r of [0.4, 1, 2.5, 6]) { const w = warmIce(r); near(5.67e-8 * w.T ** 4 + 2.84e6 * w.Z, w.inn, 1e-6); }
+  assert.ok(comet({ q: 0.587, e: 0.967, nu: 1, R: 5, f: 0.2 }).gap < 1e-6);
+  const rock = fall({ L: 20, v: 18, angle: 45, rho: 2600, strength: 2 });
+  assert.ok(rock.burst > 18 && rock.burst < 26, 'the published table has 22.4 km');
+  for (const L of [1, 30, 300, 9000]) assert.ok(fall({ L, v: 20, angle: 30, rho: 3000, strength: 3 }).gap < 0.02, `${L} m`);
 });

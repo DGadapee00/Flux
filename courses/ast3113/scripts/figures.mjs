@@ -77,6 +77,23 @@ export const FIGURES = {
     const c = (cx, sgn) => { let d = ''; for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2 + 0.3; const pts = [[66, 0], [44, 0.34], [24, 1.15]].map(([r, t]) => [cx + r * Math.cos(a - sgn * t), 84 + r * Math.sin(a - sgn * t)]); const [[x0, y0], [xm, ym], [x1, y1]] = pts; d += `<path d="M ${x0} ${y0} Q ${xm} ${ym} ${x1} ${y1}" fill="none" stroke="${BLUE}" stroke-width="2"/>` + arrow(x1 + (xm - x1) * 0.25, y1 + (ym - y1) * 0.25, x1, y1, BLUE, 2); } return d; };
     return svg(360, 184, 'Air flows in toward a low and is turned aside: against the clock in the north, with the clock in the south', c(92, 1) + c(268, -1) + text(92, 88, 'low', T) + text(268, 88, 'low', T) + text(92, 176, 'north', MUTED) + text(268, 176, 'south', MUTED), 'Air heads for the low from all sides. In the north each stream is bent to its right, and in the south to its left.');
   },
+  knead() {
+    const pts = Array.from({ length: 91 }, (_, i) => { const t = (i * TAU) / 90; return [184 + 128 * Math.cos(t), 112 + 90 * Math.sin(t)]; });
+    const px = 184 - Math.sqrt(128 ** 2 - 90 ** 2);
+    const egg = (x, y, a, b) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${a}" ry="${b}" fill="${BLUE}"/>`;
+    return svg(360, 226, 'A moon on an oval orbit, stretched long at its near point and nearly round at its far point', line(pts, MUTED, 1.2, '3 4') + dot(px, 112, 15, '#c9a477') + egg(56, 112, 14, 7) + egg(312, 112, 10.5, 9.5) + text(px, 142, 'planet', T) + text(56, 94, 'long', BLUE) + text(312, 94, 'rounder', BLUE), 'The stretch is largest at the near point and smallest at the far one. It is drawn far too large here, and so is the oval.');
+  },
+  tails() {
+    const [sx, sy, q] = [150, 128, 38];
+    const at = (n) => { const r = (2 * q) / (1 + Math.cos(n)); return [sx - r * Math.cos(n), sy - r * Math.sin(n)]; };
+    let d = '';
+    for (const n of [-1.6, 0, 1.6]) {
+      const [x, y] = at(n); const [u, v] = [-Math.cos(n), -Math.sin(n)];
+      const [p, w] = [at(n - 0.01), at(n + 0.01)]; const L = Math.hypot(w[0] - p[0], w[1] - p[1]); const [a, b] = [(w[0] - p[0]) / L, (w[1] - p[1]) / L];
+      d += `<path d="M ${f1(x)} ${f1(y)} Q ${f1(x + 26 * u)} ${f1(y + 26 * v)} ${f1(x + 42 * u - 22 * a)} ${f1(y + 42 * v - 22 * b)}" fill="none" stroke="${GOLD}" stroke-width="5" opacity="0.75"/>` + line([[x, y], [x + 50 * u, y + 50 * v]], BLUE, 2.2) + dot(x, y, 5);
+    }
+    return svg(360, 256, 'A comet at three places on its path round the Sun. At each place a straight gas tail points away from the Sun and a dust tail curves beside it', line(Array.from({ length: 61 }, (_, i) => at(-2 + (4 * i) / 60)), MUTED, 1.2, '3 4') + dot(sx, sy, 13, GOLD) + d + text(sx + 20, sy + 4, 'the Sun', T, 'start') + text(300, 118, 'blue: gas', BLUE) + text(300, 136, 'gold: dust', GOLD) + text(176, 224, 'coming in', MUTED, 'start') + text(176, 40, 'going out', MUTED, 'start'), 'The comet comes in at the bottom and goes out at the top. Its tails point away from the Sun all the way.');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);

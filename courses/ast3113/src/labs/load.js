@@ -15,6 +15,9 @@ const loader = createLabLoader({
   blanket: () => import('./blanket.js'),
   keep: () => import('./keep.js'),
   column: () => import('./column.js'),
+  icemoon: () => import('./icemoon.js'),
+  comet: () => import('./comet.js'),
+  impact: () => import('./impact.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

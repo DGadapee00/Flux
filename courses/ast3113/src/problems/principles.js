@@ -26,4 +26,10 @@ export const PRINCIPLES = {
   column: { name: 'Each step up takes its share', statement: 'P = P₀e^(−z/H), with H = RT/(Mg).', cue: 'Pressure at a height.', family: 'Air' },
   lapse: { name: 'Rising air cools', statement: 'Dry air that rises cools by g/c_p for each metre.', cue: 'Temperature at a height, or air over a mountain.', family: 'Air' },
   turning: { name: 'A turning world bends its winds', statement: 'The sideways push is 2Ωv sin(latitude).', cue: 'A wind, a storm or a spin.', family: 'Air' },
+  kneading: { name: 'Bending makes heat', statement: 'A moon on an oval orbit is bent over and over. The heat is (21/2)(k₂/Q)n⁵R⁵e²/G.', cue: 'A warm moon far from the Sun.', family: 'Small and icy worlds' },
+  shell: { name: 'Ice as thick as the heat allows', statement: 'The flow through ice is 567 ln(T_sea/T_top) over its thickness.', cue: 'A sea under ice.', family: 'Small and icy worlds' },
+  glow: { name: 'Giants still give off heat', statement: 'What a planet sends out, less what it takes in, is its own heat.', cue: 'A giant warmer than sunlight makes it.', family: 'Small and icy worlds' },
+  sublime: { name: 'Sunlight makes gas out of ice', statement: 'S(1 − A)/4r² = σT⁴ + LZ. Near the Sun most goes into gas, and far away nearly none.', cue: 'A comet.', family: 'Small and icy worlds' },
+  strike: { name: 'Energy goes as speed squared', statement: 'E = ½mv². A rock that meets its own mass of air does not get through whole.', cue: 'A rock that falls.', family: 'Small and icy worlds' },
+  nudge: { name: 'A small push, early', statement: 'A change of speed moves an orbit, and the change of place grows with time.', cue: 'Turning an asteroid aside.', family: 'Small and icy worlds' },
 };
