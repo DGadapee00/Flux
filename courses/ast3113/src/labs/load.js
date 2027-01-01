@@ -4,6 +4,9 @@ const loader = createLabLoader({
   mars: () => import('./mars.js'),
   ellipse: () => import('./ellipse.js'),
   trip: () => import('./trip.js'),
+  tide: () => import('./tide.js'),
+  leash: () => import('./leash.js'),
+  meet: () => import('./meet.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

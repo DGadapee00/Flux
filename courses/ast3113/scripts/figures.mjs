@@ -40,6 +40,14 @@ export const FIGURES = {
     const g = (t.lead * Math.PI) / 180; const R = 1.5237 * k;
     return svg(360, 262, 'Half an ellipse from Earth’s orbit to Mars’s orbit, with Mars 44 degrees ahead at launch', ring(cx, cy, k, BLUE) + ring(cx, cy, R, RED) + line(pts, T, 2.2) + dot(cx, cy, 7, GOLD) + dot(cx + k, cy, 5, BLUE) + text(cx + k + 9, cy + 18, 'leave Earth', BLUE, 'start').replace('start', 'middle') + dot(cx - R, cy, 6, RED) + text(cx - R + 12, cy + 20, 'arrive, day 259', RED, 'start') + ring(cx + R * Math.cos(g), cy - R * Math.sin(g), 6, RED, '') + text(cx + R * Math.cos(g) + 8, cy - R * Math.sin(g) - 10, 'Mars at launch', RED) + line(arc(cx, cy, 34, 0, g, 12), MUTED, 1.2) + line([[cx, cy], [cx + R * Math.cos(g), cy - R * Math.sin(g)]], MUTED, 1, '2 3') + text(cx + 48, cy - 12, '44°'), 'The ship coasts half way round. Mars must start 44° ahead, so that both arrive together.');
   },
+  tide() {
+    const [cx, cy, r] = [150, 76, 40];
+    return svg(360, 166, 'Arrows show the Moon pulling the near side of Earth hardest and the far side least, and the bulges that result', `<ellipse cx="${cx}" cy="${cy}" rx="${r + 13}" ry="${r - 4}" fill="none" stroke="${BLUE}" stroke-width="1.8"/>` + dot(cx, cy, r - 8, '#3b5f86') + arrow(cx - r - 20 - 2, cy, cx - r + 0, cy, RED, 2.4) + arrow(cx - 14, cy, cx + 18, cy, RED, 2.4) + arrow(cx + r - 4, cy, cx + r + 42, cy, RED, 2.4) + dot(326, cy, 11, MUTED) + text(326, cy + 28, 'Moon') + text(cx, cy + 60, 'water', BLUE) + text(cx - 86, cy - 44, 'least', RED) + text(cx, cy - 50, 'middling', RED) + text(cx + 78, cy - 24, 'most', RED), 'The red arrows are the Moon’s pull on the far side, the middle and the near side. Take away the middle one, and what is left points outward on both sides.');
+  },
+  hill() {
+    const cy = 78;
+    return svg(360, 160, 'A planet with its Hill sphere, a safe orbit at a quarter of it, and the balance points toward and away from the Sun', dot(-4, cy, 30, GOLD) + text(20, cy + 52, 'Sun', MUTED) + ring(214, cy, 60, BLUE, '4 4', 1.6) + ring(214, cy, 30, MUTED, '2 4') + ring(214, cy, 15.4, GREEN, '', 1.6) + dot(214, cy, 6, '#58a0dd') + dot(229.4, cy, 3, T) + dot(154, cy, 3, RED) + dot(274, cy, 3, RED) + text(132, cy - 10, 'balance', RED) + text(298, cy - 10, 'balance', RED) + text(214, cy - 66, 'Hill radius, 1.5 million km', BLUE) + text(290, cy + 54, 'Moon’s orbit', GREEN) + line([[262, cy + 46], [227, cy + 10]], GREEN, 1), 'Earth’s Hill sphere, to scale with the Moon’s orbit. The thin dotted circle is half the Hill radius, about where orbits stop being safe. The Sun is not to scale.');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);
