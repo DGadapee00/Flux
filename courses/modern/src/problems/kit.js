@@ -54,7 +54,7 @@ export const pick = (id, label, options, correct) => ({ id, kind: 'choice', labe
  */
 /** Turns each list of options by a step taken from the problem's id, so that the right one has no usual place. */
 function mixed(spec) {
-  const turn = [...spec.id].reduce((h, x) => (h * 31 + x.charCodeAt(0)) % 9973, 7);
+  const turn = Math.imul([...spec.id].reduce((h, x) => Math.imul(h ^ x.charCodeAt(0), 16777619), 2166136261), 2654435761) >>> 13;
   for (const [i, part] of spec.parts.entries()) if (part.kind === 'choice') { const k = (turn + i) % part.options.length; part.options = [...part.options.slice(k), ...part.options.slice(0, k)]; }
   return problem(spec);
 }

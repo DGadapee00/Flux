@@ -1,7 +1,8 @@
 import u1 from './units/u1.js';
 import u5 from './units/u5.js';
+import u2 from './units/u2.js';
 
-export const NOTES = { u1, u5 };
+export const NOTES = { u1, u5, u2 };
 export const notesForExam = (id) => NOTES[id] || null;
 export const allNotes = () => Object.values(NOTES);
 

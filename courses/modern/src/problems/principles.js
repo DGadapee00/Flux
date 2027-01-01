@@ -13,4 +13,11 @@ export const PRINCIPLES = {
   energy: P('E² = (pc)² + (mc²)²', 'E = γmc² = K + mc², and v/c = pc/E.', 'Two of energy, momentum, mass and speed are known.', 'Momentum and energy'),
   massenergy: P('Mass is energy at rest', 'ΔE = Δm c², for energy of any kind.', 'Something gives off energy, or falls apart.', 'Momentum and energy'),
   invariant: P('The mass of a system', 'M² = E² − p², with the totals of all the parts.', 'A collision that makes something, or a lump that forms.', 'Momentum and energy'),
+  blackbody: P('Two black-body laws', 'λ(peak)·T = 2898 µm K, and P/A = σT⁴.', 'Something glows because it is hot.', 'Light'),
+  quanta: P('Energy in lumps of hf', 'Light of frequency f trades energy only in whole steps of hf.', 'A wave that heat should feed, and does not.', 'Light'),
+  photon: P('A photon’s energy and momentum', 'E = hf = hc/λ, and p = h/λ. Power over E counts them.', 'Light of a known color, and a count or a push.', 'Light'),
+  photoelectric: P('One photon, one electron', 'K(max) = hf − φ. Color sets the energy, brightness the number.', 'Light frees electrons from a metal.', 'Light'),
+  compton: P('The Compton shift', 'λ′ − λ = (h/mc)(1 − cos θ), from energy and momentum.', 'A photon bounces off an electron.', 'Light'),
+  xray: P('The edge of an X-ray spectrum', 'λ(min) = hc/eV. One electron, one photon.', 'A tube with a known voltage.', 'Light'),
+  pairs: P('Light into matter', 'hf = 2mc² + K. At least 1.022 MeV.', 'A pair is made, or vanishes.', 'Light'),
 };

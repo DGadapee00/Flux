@@ -8,6 +8,9 @@ const loader = createLabLoader({
   doppler: () => import('./doppler.js'),
   push: () => import('./push.js'),
   collide: () => import('./collide.js'),
+  blackbody: () => import('./blackbody.js'),
+  photoelectric: () => import('./photoelectric.js'),
+  compton: () => import('./compton.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Light as particles</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 3</div>
+  <h1>Light as particles</h1>
+  <p class="lede">PHY 2049 showed that light is a wave. It bends round corners and makes fringes. All of that is true. Now we look at what happens when light is made or taken in. There it comes in lumps.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A glow that should not be</a>
+    <a href="#s2"><span>2</span>Light that frees electrons</a>
+    <a href="#s3"><span>3</span>Light that bounces</a>
+    <a href="#s4"><span>4</span>X-rays, and matter out of light</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A glow that should not be</h2>
+<p class="lead-in">Heat a poker and it glows red, then orange, then white. Why does it never glow with more ultraviolet than red? The physics of 1900 said that it must.</p>
+<p>Every warm thing gives off light. You do too, in the infrared. The purest case is a <b>black body</b>: a thing that takes in all light that falls on it. When hot, it glows in a way that depends on its temperature and on nothing else. A small hole in the wall of an oven is a good one. So is a star, nearly.</p>
+<div class="box key"><span class="tag">Key idea · Two rules for a black body</span>
+\[
+\lambda_{\text{peak}}\,T=2898\ \text{µm K}
+\]
+\[
+\frac{P}{A}=\sigma T^4,\quad \sigma=5.67\times10^{-8}\ \frac{\text{W}}{\text{m}^2\text{K}^4}
+\]
+<p>The first is Wien’s law, and the second is the Stefan–Boltzmann law. \(T\) is in kelvin.</p>
+</div>
+<p>Hotter means bluer, and far brighter.</p>
+<div class="box ex"><span class="tag">Worked example · The Sun’s surface</span>
+<p>Sunlight is strongest near 0.502 µm. How hot is the Sun’s surface, and how much power leaves each square metre?</p>
+<ol>
+<li><b>Temperature.</b> \(2898/0.502 = 5773\) K.</li>
+<li><b>Power.</b> \(5.67\times10^{-8}\times5772^4 = 6.29\times10^7\) W. That is 63 MW from each square metre.</li>
+<li><b>Look.</b> The peak is green. But all visible colors are strong there, and together they look white.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · You, glowing in the dark</span>
+<p>Skin is near 306 K. Where does it glow?</p>
+<ol>
+<li><b>Peak.</b> \(2898/306 = 9.47\) µm. That is far into the infrared. Heat cameras look there.</li>
+<li><b>Power.</b> \(5.67\times10^{-8}\times306^4 = 497\) W from each square metre.</li>
+<li><b>So why not starve?</b> A room at 293 K sends 418 W back to each square metre. You lose the difference, about 79 W for each.</li>
+</ol>
+</div>
+<h3>The failure, and the fix</h3>
+<p>Light in an oven is a set of standing waves. Short waves fit in more ways than long ones. Classical physics gives each of them the same energy, \(kT\). Add them up, and the total has no limit. This is the dashed line in the lab. It fits at long waves and then shoots off.</p>
+<p>In 1900 Max Planck found a formula that fits everywhere. To get it, he had to assume something odd.</p>
+<div class="box key"><span class="tag">Key idea · Planck’s rule</span>
+<p>Light of frequency \(f\) trades energy only in whole lumps of</p>
+\[
+E=hf,\qquad h=6.626\times10^{-34}\ \text{J s}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · Why lumps save the day</span>
+<p>Heat offers energies near \(kT\). The chance of finding \(E\) in one place falls as \(e^{-E/kT}\). If energy comes in any amount, each wave gets \(kT\) on average. But if the smallest amount is \(hf\), the average is the sum over 0, 1, 2 … lumps:</p>
+\[
+\bar E=\frac{hf}{e^{hf/kT}-1}
+\]
+<p>When \(hf\) is far below \(kT\), this is \(kT\) again. When \(hf\) is far above it, the wave gets next to nothing. It cannot afford even one lump.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “Red hot is the hottest”</span>
+<p>Red is the coolest glow you can see. Orange, yellow, white and blue-white follow as the temperature rises.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Light that frees electrons</h2>
+<p class="lead-in">Shine ultraviolet light on a metal plate in a vacuum, and electrons leave it. Shine red light ten thousand times stronger, and none do. Why?</p>
+<p>Hertz saw the effect in 1887. Lenard studied it in detail. Put a second plate nearby, the collector, and the electrons make a current. Make the collector negative, and it pushes them back. The voltage at which the last of them fails to arrive is the <b>stopping voltage</b>. It tells the energy of the fastest electron: one electron-volt for each volt.</p>
+<p>A wave should shake electrons harder when it is brighter. Given time, any color should do. Here is what happens instead:</p>
+<ul>
+<li>Below a certain frequency, nothing comes out, however bright the light.</li>
+<li>Above it, electrons come out at once, however dim.</li>
+<li>Brighter light gives more electrons, and none is faster.</li>
+<li>Bluer light gives faster ones.</li>
+</ul>
+<p>In 1905 Einstein took Planck’s lumps at their word. Light <i>is</i> lumps of energy \(hf\). We call them photons. One photon is taken in by one electron, whole.</p>
+<div class="box key"><span class="tag">Key idea · The photoelectric equation</span>
+\[
+K_{\text{max}}=hf-\phi=eV_{\text{stop}}
+\]
+<p>The <b>work function</b> \(\phi\) is what it costs to leave the metal. For wavelengths in nm,</p>
+\[
+hf=\frac{hc}{\lambda}=\frac{1240\ \text{eV nm}}{\lambda}
+\]
+</div>
+<table><thead><tr><th>Metal</th><th>φ, eV</th><th>longest wave that works, nm</th></tr></thead><tbody><tr><td>cesium</td><td>1.95</td><td>636</td></tr><tr><td>potassium</td><td>2.29</td><td>541</td></tr><tr><td>sodium</td><td>2.75</td><td>451</td></tr><tr><td>calcium</td><td>2.87</td><td>432</td></tr><tr><td>lead</td><td>4.25</td><td>292</td></tr><tr><td>tungsten</td><td>4.5</td><td>276</td></tr></tbody></table>
+<div class="box ex"><span class="tag">Worked example · Violet light on potassium</span>
+<p>Light of 400 nm and 1 mW falls on potassium, with a work function of 2.29 eV.</p>
+<ol>
+<li><b>One photon.</b> \(1240/400 = 3.10\) eV.</li>
+<li><b>Fastest electron.</b> \(3.10-2.29 = 0.81\) eV. So \(-0.81\) V on the collector stops them all.</li>
+<li><b>The limit.</b> \(1240/2.29 = 541\) nm. Green light works, and yellow does not.</li>
+<li><b>How many?</b> One photon has \(3.10\times1.602\times10^{-19} = 4.97\times10^{-19}\) J. So 1 mW is \(2.0\times10^{15}\) photons each second.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Strong red light</span>
+<p>Now use 650 nm and five times the power.</p>
+<ol>
+<li><b>One photon.</b> \(1240/650 = 1.91\) eV.</li>
+<li><b>Compare.</b> That is below 2.29 eV. No electron leaves.</li>
+<li><b>Would more power help?</b> No. It is like a machine that takes only dollar coins. A bag of quarters buys nothing.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Ultraviolet on sodium, held back</span>
+<p>Light of 300 nm falls on sodium (2.75 eV). The collector is at \(-1\) V. Does any current flow?</p>
+<ol>
+<li><b>Fastest electron.</b> \(4.133-2.75 = 1.38\) eV.</li>
+<li><b>Cost of the climb.</b> 1 eV. So the fastest ones arrive, with 0.38 eV left.</li>
+<li><b>How many?</b> The lab spreads the energies evenly from 0 to 1.38 eV. Those above 1 eV make it: \(0.38/1.38 = 28\%\).</li>
+</ol>
+</div>
+<p>Plot \(K_{\text{max}}\) against \(f\), and you get a straight line. Its slope is \(h\), the same for every metal. Only the starting point moves. Millikan measured this in 1914. He had not believed in the lumps. His numbers supported them.</p>
+<div class="box fix"><span class="tag">Common mistake · Mixing up energy and number</span>
+<p>Ask two questions in this order. First: is one photon enough? That is about color. Then: how many arrive each second? That is about power.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Light that bounces</h2>
+<p class="lead-in">A photon has energy. Does it have momentum too? Can it knock something away, as one ball knocks another?</p>
+<p>Unit 2 says that a thing with no mass has \(p=E/c\). So for a photon</p>
+<div class="box key"><span class="tag">Key idea · Momentum of a photon</span>
+\[
+p=\frac{E}{c}=\frac{h}{\lambda}
+\]
+</div>
+<p>In 1923 Arthur Compton sent X-rays at graphite and measured the wavelength of those that bounced. Classical waves keep their frequency when they scatter. His came back longer, and by more at larger angles.</p>
+<div class="box why"><span class="tag">Derivation · Billiards with one light ball</span>
+<p>A photon of energy \(E\) hits an electron at rest. It leaves at angle \(\theta\) with \(E'\). The electron’s momentum is the difference of the two photon momenta. As squares,</p>
+\[
+(p_ec)^2=E^2+E'^2-2EE'\cos\theta
+\]
+<p>The electron’s energy is \(E-E'+mc^2\). Put both into \(E_e^2=(p_ec)^2+(mc^2)^2\). Almost everything cancels:</p>
+\[
+mc^2\,(E-E')=EE'\,(1-\cos\theta)
+\]
+<p>Divide by \(EE'\,mc^2\), and use \(1/E=\lambda/hc\).</p>
+</div>
+<div class="box key"><span class="tag">Key idea · The Compton shift</span>
+\[
+\lambda'-\lambda=\frac{h}{m_ec}\,(1-\cos\theta)
+\]
+<p>\(h/m_ec = 2.426\) pm is called the Compton wavelength of the electron.</p>
+</div>
+<p>The shift does not depend on the wavelength. So it is a large part of an X-ray’s few picometres, and nothing at all for green light.</p>
+<div class="box ex"><span class="tag">Worked example · Compton’s own X-rays</span>
+<p>Photons of 17.5 keV bounce at 90°.</p>
+<ol>
+<li><b>Before.</b> \(1240/17.5 = 70.9\) pm.</li>
+<li><b>Shift.</b> \(2.426\,(1-0) = 2.43\) pm.</li>
+<li><b>After.</b> 73.3 pm, or 16.92 keV.</li>
+<li><b>The electron</b> gets the missing 0.58 keV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A photon in a PET scan</span>
+<p>A 511 keV photon bounces off an electron in the body at 60°. What is left?</p>
+<ol>
+<li><b>Shift.</b> \(2.426\,(1-0.5) = 1.213\) pm.</li>
+<li><b>After.</b> \(2.426+1.213 = 3.639\) pm. That is \(1240/3.639 = 340.7\) keV.</li>
+<li><b>The electron</b> gets 170.3 keV and flies off at 41° on the other side.</li>
+</ol>
+<p>The scanner throws away photons with less than about their full energy. They no longer point back to where they came from.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Which mass?</span>
+<p>The formula has the mass of whatever recoils. If the electron is bound so tightly that it stays, the whole atom recoils. Then the shift is thousands of times smaller. Compton saw this line too: it sat at the old wavelength.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>X-rays, and matter out of light</h2>
+<p class="lead-in">If light can give all its energy to an electron, can an electron give all its energy to light?</p>
+<p>Yes. In an X-ray tube electrons cross a high voltage and hit metal. As one swerves past a nucleus it loses energy, and the energy leaves as a photon. Most give up their energy in parts. Now and then one gives all of it at once. So the spectrum has a sharp edge.</p>
+<div class="box key"><span class="tag">Key idea · The edge of an X-ray spectrum</span>
+\[
+\lambda_{\text{min}}=\frac{hc}{eV}=\frac{1240\ \text{keV pm}}{eV}
+\]
+<p>It depends on the voltage, and on neither the metal nor the current.</p>
+</div>
+<p>Sharp peaks stand on top of that smooth spectrum. They do depend on the metal. Unit 5 explains them. You know X-rays already from PHY 2049, where they showed the spacing of atoms in a crystal. That was the wave side. This is the other one.</p>
+<div class="box ex"><span class="tag">Worked example · An X-ray tube at 60 kV</span>
+<p>What are the shortest wave and the heat load at 60 kV and 10 mA?</p>
+<ol>
+<li><b>Edge.</b> \(1240/60 = 20.7\) pm.</li>
+<li><b>Power in.</b> \(60{,}000\times0.010 = 600\) W.</li>
+<li><b>Out.</b> Only about 1% of it becomes X-rays. The target must get rid of 594 W. That is why many targets spin.</li>
+</ol>
+</div>
+<h3>Light into matter</h3>
+<p>A photon with enough energy can vanish near a nucleus and leave an electron and its twin with a positive charge, the <b>positron</b>. Patrick Blackett saw such pairs in a cloud chamber.</p>
+<div class="box key"><span class="tag">Key idea · Pair production</span>
+\[
+hf=2m_ec^2+K_{\text{both}}
+\]
+<p>So it needs at least 1.022 MeV. The nucleus takes up the spare momentum. Without it, energy and momentum cannot both be kept.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A gamma ray sent straight back</span>
+<p>Most gamma rays have less than they need to make a pair. A 662 keV photon from cesium-137 bounces straight back. What does a detector behind the source see?</p>
+<ol>
+<li><b>Ratio.</b> \(662/511 = 1.2955\), and \(1-\cos180^\circ = 2\).</li>
+<li><b>After.</b> \(662/(1+2\times1.2955) = 184.3\) keV.</li>
+<li><b>The electron</b> gets 477.7 keV, the most it can.</li>
+</ol>
+<p>Radiation counters really show a small hump near 184 keV. It is light that bounced off the wall behind.</p>
+</div>
+<p>The reverse also happens. A positron that stops will soon meet an electron. Both vanish, and two photons of 511 keV fly off in opposite directions. A PET scanner finds a tumor by catching such pairs.</p>
+<div class="box fix"><span class="tag">Common mistake · “So light is a particle after all”</span>
+<p>Light makes fringes, and light arrives in lumps. Both are seen, sometimes in one experiment. A photon is not a small ball that waves, nor a wave that is chopped. The next unit does the same to electrons, and then the two sides come together.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Surfaces.</b> Real metals have a range of work functions. It depends on the face of the crystal and on dirt. Our values are single ones from a table of ranges.</li>
+<li><b>Yield.</b> How many photons free an electron depends on color and metal. The lab uses one in a thousand for all.</li>
+<li><b>Gray bodies.</b> Real surfaces give off less than a black body, by a factor that depends on color.</li>
+<li><b>Moving electrons.</b> Electrons in an atom are not at rest. This makes Compton’s shifted line broad.</li>
+<li><b>How likely.</b> We say where a photon may go, and not how often. That needs quantum electrodynamics.</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Black-body_radiation" target="_blank" rel="noopener">Wikipedia, Black-body radiation</a>: the two laws and the constant σ.</li>
+<li><a href="https://en.wikipedia.org/wiki/Planck%27s_law" target="_blank" rel="noopener">Wikipedia, Planck’s law</a>: the year 1900, and the classical limit.</li>
+<li><a href="https://en.wikipedia.org/wiki/Photoelectric_effect" target="_blank" rel="noopener">Wikipedia, Photoelectric effect</a>: Hertz, Lenard, Einstein and Millikan.</li>
+<li><a href="https://en.wikipedia.org/wiki/Work_function" target="_blank" rel="noopener">Wikipedia, Work function</a>: the table our values come from. Where it gives a range, we take a value inside it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Compton_scattering" target="_blank" rel="noopener">Wikipedia, Compton scattering</a>: the year, the target, and the line that did not move.</li>
+<li><a href="https://en.wikipedia.org/wiki/X-ray_tube" target="_blank" rel="noopener">Wikipedia, X-ray tube</a>: one percent of the power, and the edge of the spectrum.</li>
+<li><a href="https://en.wikipedia.org/wiki/Pair_production" target="_blank" rel="noopener">Wikipedia, Pair production</a>: the threshold, and Blackett’s cloud chamber.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
