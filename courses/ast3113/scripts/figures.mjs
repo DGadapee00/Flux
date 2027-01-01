@@ -69,6 +69,14 @@ export const FIGURES = {
     const ball = (x, r, hot) => dot(x, 84, r, '#5a4a44') + (hot ? dot(x, 84, hot, '#e8722f') : '');
     return svg(360, 176, 'Three balls of the same age: a small one cold all through, a middle one with a small hot centre, and a large one hot under a thin lid', ball(40, 14, 0) + ball(128, 38, 15) + ball(270, 70, 56) + text(40, 118, 'asteroid', MUTED) + text(128, 142, 'Moon', MUTED) + text(270, 170, 'Earth', MUTED), 'All three are equally old. The lid is about as thick in each, so the small one is all lid. Not to scale.');
   },
+  blanket() {
+    const g = 150;
+    return svg(360, 196, 'Sunlight of one unit reaches the ground; the ground sends up two units of infrared; a layer of gas takes both and sends one unit up and one down', `<rect x="10" y="${g}" width="340" height="16" fill="#5d6e4c"/><rect x="10" y="66" width="340" height="24" fill="#b98a52" opacity="0.55"/>` + arrow(60, 18, 60, g - 3, GOLD, 3) + arrow(160, g - 3, 160, 93, RED, 5) + arrow(236, 92, 236, g - 3, RED, 3) + arrow(292, 64, 292, 18, RED, 3) + text(60, 12, 'sunlight 1', GOLD) + text(160, 82, 'gas', T) + text(292, 12, 'infrared 1', RED) + text(128, 124, '2', RED) + text(256, 124, '1', RED) + text(180, 186, 'ground: takes in 1 + 1, gives off 2', T), 'One full blanket. What goes out at the top must equal the sunlight that comes in.');
+  },
+  storm() {
+    const c = (cx, sgn) => { let d = ''; for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2 + 0.3; const pts = [[66, 0], [44, 0.34], [24, 1.15]].map(([r, t]) => [cx + r * Math.cos(a - sgn * t), 84 + r * Math.sin(a - sgn * t)]); const [[x0, y0], [xm, ym], [x1, y1]] = pts; d += `<path d="M ${x0} ${y0} Q ${xm} ${ym} ${x1} ${y1}" fill="none" stroke="${BLUE}" stroke-width="2"/>` + arrow(x1 + (xm - x1) * 0.25, y1 + (ym - y1) * 0.25, x1, y1, BLUE, 2); } return d; };
+    return svg(360, 184, 'Air flows in toward a low and is turned aside: against the clock in the north, with the clock in the south', c(92, 1) + c(268, -1) + text(92, 88, 'low', T) + text(268, 88, 'low', T) + text(92, 176, 'north', MUTED) + text(268, 176, 'south', MUTED), 'Air heads for the low from all sides. In the north each stream is bent to its right, and in the south to its left.');
+  },
 };
 
 const dir = new URL('../src/notes/content/', import.meta.url);

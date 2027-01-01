@@ -66,7 +66,7 @@ export const U1 = [
   base('4', '1.1', 'sightline', {
     title: 'Never far from the Sun', level: 2,
     vars: { p: named(FAR) },
-    text: (T, $) => `Seen from Earth, ${T.p} never stands more than about ${FAR[$.p][1]}° from the Sun. Take both orbits as circles. At that moment your line of sight just touches its orbit. How large is its orbit, and how far is it from Earth then? Use AU.`,
+    text: (T, $) => `Seen from Earth, ${T.p} never stands more than about ${FAR[$.p][1]}° from the Sun. Take both orbits as circles. At that moment your line of sight touches its orbit. How large is its orbit, and how far is it from Earth then? Use AU.`,
     parts: [
       num('r', ($) => sin(FAR[$.p][1] * RAD), 'AU', { label: 'orbit size', tol: 0.01, traps: [[($) => cos(FAR[$.p][1] * RAD), 'That is its distance from Earth. The orbit’s radius is the side opposite the angle at Earth.'], [($) => Math.tan(FAR[$.p][1] * RAD), 'The right angle is at the planet, so Earth’s 1 AU is the longest side. Use the sine.']] }),
       num('d', ($) => cos(FAR[$.p][1] * RAD), 'AU', { label: 'distance from Earth', tol: 0.01, traps: [[($) => 1 - sin(FAR[$.p][1] * RAD), 'That is when it passes between you and the Sun. Here it is off to the side.'], [($) => sin(FAR[$.p][1] * RAD), 'That is its distance from the Sun.']] }),
@@ -189,7 +189,7 @@ export const U1 = [
       ['slow', 'Slow it down along its path', 'Less speed gives it less energy, so the far side of its orbit sinks toward the Sun.'],
       ['aim', 'Point straight at the planet and push', 'The ship already moves sideways at 30 km/s. A push toward the planet wastes fuel, and the planet will have moved.'],
     ], ($) => ($.to === 'in' ? 'slow' : 'fast'))],
-    hints: ['The size of an orbit depends on its energy.', 'The far side of the new orbit must just touch the target’s orbit.'],
+    hints: ['The size of an orbit depends on its energy.', 'The far side of the new orbit must touch the target’s orbit.'],
     steps: ($) => [$.to === 'in' ? 'To fall inward it must move slower than Earth does. Then the Sun pulls it in.' : 'To climb outward it must move faster than Earth does.', 'The push changes the far side of the orbit, half a turn away.'],
     cases: [kase('the lab’s Venus trip', { to: 'in' }, { a: 'slow' })],
   }),
@@ -251,7 +251,7 @@ export const U1 = [
     text: () => 'Chances to launch to Mars come every 26 months. Chances to launch to Jupiter come every 13 months, though Jupiter is much farther away. Why?',
     parts: [pick('a', 'the reason', [
       ['rate', 'Mars moves almost as fast round the Sun as Earth, so Earth takes long to lap it', 'The wait depends on the difference between the two rates. Jupiter hardly moves, so Earth comes round to it in little more than a year.'],
-      ['pull', 'Jupiter’s gravity pulls the ship in, so any time will do', 'Its gravity helps only at the very end. The ship must still meet it.'],
+      ['pull', 'Jupiter’s gravity pulls the ship in, so any time will do', 'Its gravity helps only at the end. The ship must still meet it.'],
       ['size', 'Jupiter is large, so it is easier to hit', 'Both are tiny targets next to the size of the orbits.'],
       ['trip', 'The trip to Mars takes longer', 'The trip to Mars is much shorter: 9 months against nearly 3 years.'],
     ], 'rate')],

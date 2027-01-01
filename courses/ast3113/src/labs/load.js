@@ -12,6 +12,9 @@ const loader = createLabLoader({
   mountain: () => import('./mountain.js'),
   core: () => import('./core.js'),
   warm: () => import('./warm.js'),
+  blanket: () => import('./blanket.js'),
+  keep: () => import('./keep.js'),
+  column: () => import('./column.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

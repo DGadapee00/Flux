@@ -201,7 +201,7 @@ export const U3 = [
     text: (T) => T.q,
     parts: [pick('a', 'the reason', [
       ['weight', 'The same rock weighs less, so the base can carry more of it', 'The limit is Y/(ρg). Gravity on Mars is 0.38 of Earth’s.'],
-      ['build', 'Nothing there built them up. The limit only says how high they could be', 'Mars had one hot spot that fed a volcano for a very long time. The Moon had no such thing.'],
+      ['build', 'Nothing there built them up. The limit only says how high they could be', 'Mars had one hot spot that fed a volcano for a long time. The Moon had no such thing.'],
       ['air', 'There is less air to wear it down', 'Erosion does shape mountains, but it does not set how much rock the base can hold.'],
       ['hard', 'The rock there is much harder', 'The rocks are alike. Both are mostly lava like that of Hawaii.'],
     ], ($) => ($.q === 'g' ? 'weight' : 'build'))],

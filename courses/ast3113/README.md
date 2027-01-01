@@ -9,6 +9,7 @@ them round other stars. There is no syllabus yet, so the units follow our own or
 | 2 Gravity pulls things apart | Pulled apart, Whose moon is it?, Meetings with Jupiter | `tides.js` |
 | 3 Reading a surface | Craters as a clock, The age of a rock, How high can it stand? | `surface.js` |
 | 4 What is inside | Find the core, Big rocks stay hot | `inside.js` |
+| 5 Air | A blanket of air, Who keeps their air?, Up through the air | `air.js` |
 
 - The number files are in `packages/subjects/src/physics/planets/`. Each result is found by two
   routes there. `npm test -w @flux/ast3113` checks every lab on every scenario, every problem, the

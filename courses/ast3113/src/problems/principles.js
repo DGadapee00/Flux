@@ -21,4 +21,9 @@ export const PRINCIPLES = {
   cooling: { name: 'Cooling time grows as the square', statement: 'Heat needs R²/(π²κ) to leak out of a ball.', cue: 'Two sizes, or a question of who is still warm.', family: 'Inside a world' },
   heating: { name: 'Rock makes its own heat', statement: 'Power is mass times H, and H falls as the atoms decay.', cue: 'Watts per kilogram, or a heat flow.', family: 'Inside a world' },
   dynamo: { name: 'A field needs a moving liquid', statement: 'A conducting liquid that is stirred and turning can keep up a magnetic field.', cue: 'A world with a field, or one without.', family: 'Inside a world' },
+  balance: { name: 'Heat in equals heat out', statement: 'S(1 − A)/4 = σT⁴ sets the temperature of a bare planet. Gas that stops infrared raises the ground above it.', cue: 'A planet’s temperature, its distance or its clouds.', family: 'Air' },
+  leak: { name: 'The fast few get away', statement: 'The usual speed is √(3kT/m). A gas lasts if the escape speed is more than about six times that.', cue: 'Which gases a world still has.', family: 'Air' },
+  column: { name: 'Each step up takes its share', statement: 'P = P₀e^(−z/H), with H = RT/(Mg).', cue: 'Pressure at a height.', family: 'Air' },
+  lapse: { name: 'Rising air cools', statement: 'Dry air that rises cools by g/c_p for each metre.', cue: 'Temperature at a height, or air over a mountain.', family: 'Air' },
+  turning: { name: 'A turning world bends its winds', statement: 'The sideways push is 2Ωv sin(latitude).', cue: 'A wind, a storm or a spin.', family: 'Air' },
 };

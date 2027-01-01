@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MARS_YEAR, days, mars, miss, path, transfer } from '../src/physics/planets/orbits.js';
+import { SKIES, blanket, column, keeping, scaleHeight } from '../src/physics/planets/air.js';
 import { WORLDS, ball, core, heatAt } from '../src/physics/planets/inside.js';
 import { clock, craters, isochron, lumpy, mountain, plain } from '../src/physics/planets/surface.js';
 import { LIQUID, MU_MOST, STIFF, balancePoint, hillRadius, leash, meetings, resonance, tide } from '../src/physics/planets/tides.js';
@@ -58,4 +59,12 @@ test('inside: shells add up, and the series matches the steps', () => {
   for (const [id, x, dense, tol] of [['earth', 0.597, 11, 1e-3], ['moon', 0.258, 7, 1e-3], ['ganymede', 0.521, 5.5, 1e-3]]) { const w = WORLDS[id]; const c = core({ x, dense, mean: w.mean, k: w.k }); near(c.k, w.k, tol); assert.ok(c.gap < 1e-5); }
   near(heatAt(4.5), 7.385e-12, 1e-3);
   for (const a of [[100, 0.05, 1500], [500, 2, 1500], [1737, 4.5, 1500], [1000, 4.5, 300]]) assert.ok(ball({ R: a[0], t: a[1], T0: a[2] }).gap < 2e-3, `${a}`);
+});
+
+test('air: blankets, tails and columns agree by two routes', () => {
+  near(blanket({ d: 1, A: 0.3, n: 0 }).T, 254.58, 1e-4);
+  for (const n of [0, 0.6, 5, 111]) assert.ok(blanket({ d: 0.7, A: 0.5, n }).gap < 1e-9);
+  for (const a of [[1, 1000, 10.8], [2, 250, 4.9], [18, 390, 2.38], [28, 1000, 10.8]]) assert.ok(keeping({ m: a[0], T: a[1], vesc: a[2] }).gap < 2e-3, `${a}`);
+  for (const id of Object.keys(SKIES)) for (const z of [1, 20, 60]) assert.ok(column(SKIES[id], z).gap < 1e-5, `${id} ${z}`);
+  near(scaleHeight(288, 9.81, 28.97), 8.43, 1e-3);
 });
