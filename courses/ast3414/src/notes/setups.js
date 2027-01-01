@@ -107,6 +107,18 @@ export const SETUPS = {
       { tag: 'The first lumps', lab: 'growth', scenario: 'early', read: (c) => ({ a: [c.done, 0.0937], age: [c.doneAge, 0.493] }) },
     ],
   },
+  u8: {
+    s1: [
+      { tag: 'Two patches 60 degrees apart', lab: 'horizon', scenario: 'apart', read: (c) => ({ apart: [c.apart, 13890], reach: [c.reach, 281], times: [c.times, 24.7] }) },
+      { tag: 'How close is close enough?', lab: 'horizon', scenario: 'close', read: (c) => ({ widest: [c.widest, 2.32] }) },
+    ],
+    s3: [
+      { tag: 'How much is enough?', lab: 'horizon', scenario: 'inflated', read: (c) => ({ need: [c.need, 60.3], half: [c.half, 6950] }) },
+      { tag: 'What is left of a bend', lab: 'flat', scenario: 'enough', read: (c) => ({ before: [c.before, 1], end: [c.end, 3.48e-57], now: [c.now, 3.87e-5] }) },
+      { tag: 'At the edge of what we could see', lab: 'flat', scenario: 'edge', read: (c) => ({ before: [c.before, -0.5], now: [c.now, -0.00192] }) },
+      { tag: 'Too short a burst', lab: 'flat', scenario: 'short', read: (c) => ({ now: [c.now, 344], omega: [c.omegaNow, 0.0029] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

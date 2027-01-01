@@ -137,6 +137,22 @@ export function flatten({ start, N }) {
   const logNow = log10(abs(before)) - (2 * N) / Math.LN10 - 2 * log10(A_END) + log10(STANDARD.r);
   return { before, end, now, omegaNow, logNow, gap: Math.abs(log10(abs(now)) - logNow) };
 }
+/** How much |1/Ω − 1| grows from the end of inflation until now: a closed form, and the sum of its slopes over ln a. */
+export const LATER = STANDARD.r / A_END ** 2;
+export function laterCheck(M = STANDARD) {
+  const slope = (u) => { const x = exp(u); return (4 * M.r / x ** 4 + 3 * M.m / x ** 3) / E2(x, M) - 2; };
+  return exp(simpson(slope, log(A_END), 0, 4000));
+}
+/** What a patch of space looked like through inflation and after: log10 |1/Ω − 1| against log10 of the growth in size. */
+export function flatTrack({ start, N }) {
+  const top = N / Math.LN10;
+  const first = log10(abs(1 / start - 1));
+  const end = first - 2 * top;
+  const pts = [[0, first], [top, end]];
+  const span = -log10(A_END);
+  for (let i = 1; i <= 40; i++) { const a = A_END * 10 ** ((span * i) / 40); pts.push([top + (span * i) / 40, end + log10(1 / (E2(a, STANDARD) * a * a)) + log10(LATER)]); }
+  return pts;
+}
 /** |Ω − 1| against the scale factor in a universe of matter and light, no dark energy, from its value `dev` at `a0`. */
 export function drift(dev, a0, a) {
   const M = STANDARD;

@@ -23,6 +23,7 @@ export const U6 = [
   }),
   base('2', '6.1', 'bath', {
     title: 'Who can appear out of light?', kind: 'conceptual',
+    variety: 'the epoch',
     vars: { T: choice([1e10, 'after one second, with kT = 0.86 MeV'], [1e12, 'after a ten-thousandth of a second, with kT = 86 MeV'], [1e9, 'after three minutes, with kT = 0.08 MeV']) },
     text: (T) => `A pair of particles can appear out of light when kT is not much smaller than the energy of one of them. An electron has 0.511 MeV, a muon 106 MeV, a proton 938 MeV. Which pairs were common ${T.T}?`,
     parts: [pick('a', 'common pairs', [
@@ -65,6 +66,7 @@ export const U6 = [
   }),
   base('5', '6.2', 'neutrons', {
     title: 'When the swapping stops', level: 3,
+    variety: 'the kinds of particle',
     vars: { k: choice([2, 'two'], [3, 'three'], [4, 'four']) },
     derive: ($) => ({ h: { 2: 0.625, 3: 0.67, 4: 0.715 }[$.k] }),
     text: (T, $) => `Near 1 MeV the swaps run at about 2.0(kT)⁵ per second, with kT in MeV. With ${T.k} kinds of neutrino, space grows at H = ${$.h}(kT)² per second. At what kT are the two rates equal? How many neutrons are there for each proton in balance at that heat, with Q = 1.293 MeV?`,
@@ -174,8 +176,8 @@ export const U6 = [
   }),
   base('13', '6.4', 'weigh', {
     title: 'The weight of all atoms',
-    vars: { eta: choice([6.1, '6.1'], [3, '3.0'], [9, '9.0'], [1.5, '1.5']) },
-    text: (T) => `Suppose deuterium in old gas points to ${T.eta} × $10^{-10}$ protons and neutrons for each photon. There are 4.11 × $10^{8}$ photons in a cubic metre today. How many protons and neutrons is that in a cubic metre? What percentage of the critical density, 5.15 in a cubic metre, do they make?`,
+    vars: { eta: choice([6.1, '6.1'], [3, '3.0'], [9, '9.0'], [1.5, '1.5']), stuff: choice(['gas in front of a quasar', 'gas in front of a quasar'], ['a cloud that never made stars', 'a cloud that never made stars'], ['a small galaxy with few stars', 'a small galaxy with few stars']) },
+    text: (T) => `Suppose deuterium in ${T.stuff} points to ${T.eta} × $10^{-10}$ protons and neutrons for each photon. There are 4.11 × $10^{8}$ photons in a cubic metre today. How many protons and neutrons is that in a cubic metre? What percentage of the critical density, 5.15 in a cubic metre, do they make?`,
     parts: [
       num('n', ($) => $.eta * 1e-10 * 4.11e8, 'in 1 m³', { label: 'protons and neutrons', traps: [[($) => 4.11e8 / ($.eta * 1e-10), 'Multiply by the photons.']] }),
       num('p', ($) => (100 * $.eta * 1e-10 * 4.11e8) / 5.15, '%', { label: 'of the critical density', traps: [[($) => ($.eta * 1e-10 * 4.11e8) / 5.15, 'Times 100 for a percentage.']] }),
@@ -183,7 +185,7 @@ export const U6 = [
     hints: ['Ratio × photons.', 'Then divide by 5.15.'],
     steps: ($) => [String.raw`$${$.eta}\times10^{-10}\times4.11\times10^{8} = ${n3($.eta * 0.0411)}$ in a cubic metre`, String.raw`$${n3($.eta * 0.0411)}/5.15 = ${n3(($.eta * 4.11) / 5.15)}\%$`],
     second: ($) => { const n = $.eta * 1e-10 * photons(2.7255); return { n, p: (100 * n * M_PROTON) / criticalDensity(67.7) }; },
-    cases: known({ eta: 6.1 }, { n: 0.2507, p: 4.868 }),
+    cases: known({ eta: 6.1, stuff: 'gas in front of a quasar' }, { n: 0.2507, p: 4.868 }),
   }),
   base('14', '6.4', 'weigh', {
     title: 'The better scale', kind: 'conceptual',
@@ -227,8 +229,8 @@ export const U6 = [
   }),
   base('17', '6.4', 'weigh', {
     title: 'A census of neutrinos', lab: 'helium',
-    vars: { got: choice([24.5, '24.5%'], [25.6, '25.6%'], [26.2, '26.2%'], [23.9, '23.9%']) },
-    text: (T) => `Near three kinds of neutrino each extra kind adds 1.3% of helium by weight, and three kinds give 24.9%. Suppose a survey of old gas finds ${T.got}. What number of kinds fits best? The survey is good to 0.4%. How many kinds does that error amount to?`,
+    vars: { got: choice([24.5, '24.5%'], [25.6, '25.6%'], [26.2, '26.2%'], [23.9, '23.9%']), stuff: choice(['small galaxies with few stars', 'small galaxies with few stars'], ['clouds in front of quasars', 'clouds in front of quasars'], ['hot gas round young stars', 'hot gas round young stars']) },
+    text: (T) => `Near three kinds of neutrino each extra kind adds 1.3% of helium by weight, and three kinds give 24.9%. Suppose a survey of ${T.stuff} finds ${T.got}. What number of kinds fits best? The survey is good to 0.4%. How many kinds does that error amount to?`,
     parts: [
       num('k', ($) => 3 + ($.got - 24.9) / 1.3, 'kinds', { label: 'best number', traps: [[($) => $.got / 1.3, 'Compare with the 24.9% that three kinds give.'], [($) => 3 - ($.got - 24.9) / 1.3, 'More helium means more kinds.']], tol: 0.02 }),
       num('e', () => 0.4 / 1.3, 'kinds', { label: 'error', traps: [[() => 0.4 * 1.3, 'Divide by the change for each kind.']] }),
@@ -238,7 +240,7 @@ export const U6 = [
     second: ($) => { const Y = (k) => 100 * helium({ kinds: k }).Y; const k = bisect((x) => Y(Number(x.toFixed(2))) - $.got + (24.944 - 24.9), 1.5, 4.9, 9); return { k, e: 0.4 / ((Y(3.5) - Y(2.5)) / 1) }; },
     loose: { k: 0.035, e: 0.06 },
     sim: { scenario: 'ours', setup(s, $) { s.kinds = Math.max(2, 3 + ($.got - 24.9) / 1.3); }, read: () => ({}) },
-    cases: known({ got: 26.2 }, { k: 4, e: 0.3077 }),
+    cases: known({ got: 26.2, stuff: 'small galaxies with few stars' }, { k: 4, e: 0.3077 }),
   }),
   base('18', '6.2', 'neutrons', {
     title: 'The clock in the lab', level: 2, lab: 'neutrons',
@@ -258,8 +260,8 @@ export const U6 = [
   }),
   base('19', '6.4', 'weigh', {
     title: 'Atoms and the rest', level: 2,
-    vars: { b: range(4.5, 5.5, 0.1, '%'), m: range(28, 34, 1, '%') },
-    text: (T, $) => `Ordinary matter makes up ${$.b.toFixed(1)}% of the critical density and all matter ${$.m}%. How many kilograms of dark matter are there for each kilogram of atoms? What percentage of all matter is made of atoms?`,
+    vars: { b: range(4.5, 5.5, 0.1, '%'), m: range(28, 34, 1, '%'), stuff: choice(['A fit to the microwave sky', 'A fit to the microwave sky'], ['A survey of clusters', 'A survey of clusters'], ['A map of galaxies', 'A map of galaxies']) },
+    text: (T, $) => `${T.stuff} says that ordinary matter makes up ${$.b.toFixed(1)}% of the critical density and all matter ${$.m}%. How many kilograms of dark matter are there for each kilogram of atoms? What percentage of all matter is made of atoms?`,
     parts: [
       num('k', ($) => ($.m - $.b) / $.b, 'kg', { label: 'dark matter for 1 kg of atoms', traps: [[($) => $.m / $.b, 'All matter includes the atoms. Take them away first.'], [($) => (100 - $.b) / $.b, 'The rest of the 100% is mostly dark energy, which is not matter.']] }),
       num('p', ($) => (100 * $.b) / $.m, '%', { label: 'atoms in all matter', traps: [[($) => $.b, 'That is the share of the critical density. Compare with the matter.']] }),
@@ -267,6 +269,6 @@ export const U6 = [
     hints: ['Dark matter = all matter less ordinary matter.', 'Compare with the atoms, then with the whole.'],
     steps: ($) => [String.raw`$${$.m}-${$.b.toFixed(1)} = ${n3($.m - $.b)}$, and $${n3($.m - $.b)}/${$.b.toFixed(1)} = ${n3(($.m - $.b) / $.b)}$`, String.raw`$${$.b.toFixed(1)}/${$.m} = ${n3((100 * $.b) / $.m)}\%$`],
     second: ($) => { const p = $.b / $.m; return { p: 100 * p, k: 1 / p - 1 }; },
-    cases: known({ b: 4.9, m: 31 }, { k: 5.327, p: 15.81 }),
+    cases: known({ b: 4.9, m: 31, stuff: 'A fit to the microwave sky' }, { k: 5.327, p: 15.81 }),
   }),
 ];

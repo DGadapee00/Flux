@@ -29,4 +29,8 @@ export const PRINCIPLES = {
   bend: { name: 'Weighing by bent light', statement: 'θ² = (4GM/c²)·D_LS/(D_L·D_S).', cue: 'A ring, an arc or two pictures of one galaxy.', family: 'Dark matter and structure' },
   ripples: { name: 'Ripples grow with space', statement: 'δ goes as a while matter rules. At about 1.69 the patch falls together.', cue: 'A surplus of matter, then and later.', family: 'Dark matter and structure' },
   falls: { name: 'Pressure against gravity', statement: 'λ = c_s·√(π/(Gρ)). Larger clouds fall, smaller ones ring.', cue: 'A cloud of gas: does it fall?', family: 'Dark matter and structure' },
+  even: { name: 'The reach of light', statement: 'Two places can share their heat only if light has had time to go between them.', cue: 'Far patches with the same temperature.', family: 'Inflation and open questions' },
+  flat: { name: 'Flatness does not last', statement: '|1/Ω − 1| goes as 1/(ρa²): as a² under light, as a under matter.', cue: 'Near flat today, and what about then?', family: 'Inflation and open questions' },
+  burst: { name: 'Growth in e-folds', statement: 'a goes as e^N, and |1/Ω − 1| as e^(−2N).', cue: 'Doublings, e-folds, or a stretch by a huge factor.', family: 'Inflation and open questions' },
+  open: { name: 'Known, modelled, unknown', statement: 'Say what was measured, what is a model and what nobody knows.', cue: 'A claim about the whole universe.', family: 'Inflation and open questions' },
 };

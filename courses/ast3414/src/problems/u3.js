@@ -56,8 +56,8 @@ export const U3 = [
   }),
   base('4', '3.1', 'critical', {
     title: 'One ball, by hand', level: 2,
-    vars: { r: range(50, 300, 25, 'Mpc'), rho: range(1.5, 6, 0.5, '') },
-    text: (T, $) => `A ball of galaxies has a radius of ${$.r} Mpc and a mean density of ${$.rho} × $10^{-27}$ kg/m³. H₀ is 70 km/s per Mpc. How fast does its edge move? What is the escape speed at the edge? Take 1 Mpc = 3.086 × $10^{22}$ m and G = 6.674 × $10^{-11}$ N m²/kg².`,
+    vars: { r: range(50, 300, 25, 'Mpc'), rho: range(1.5, 6, 0.5, ''), stuff: choice(['galaxies', 'galaxies'], ['thin gas', 'thin gas'], ['dark matter', 'dark matter']) },
+    text: (T, $) => `A ball of ${T.stuff} has a radius of ${$.r} Mpc and a mean density of ${$.rho} × $10^{-27}$ kg/m³. H₀ is 70 km/s per Mpc. How fast does its edge move? What is the escape speed at the edge? Take 1 Mpc = 3.086 × $10^{22}$ m and G = 6.674 × $10^{-11}$ N m²/kg².`,
     parts: [
       num('v', ($) => 70 * $.r, 'km/s', { label: 'speed of the edge' }),
       num('e', ($) => sqrt((8 / 3) * PI * G_SI * $.rho * 1e-27) * $.r * MPC / 1000, 'km/s', { label: 'escape speed', traps: [[($) => sqrt((4 / 3) * PI * G_SI * $.rho * 1e-27) * $.r * MPC / 1000, 'The escape speed has a 2 under the root: v² = 2GM/r.'], [($) => sqrt((8 / 3) * PI * G_SI * $.rho * 1e-27) * $.r * MPC, 'That is in m/s. Divide by 1000.']] }),
@@ -66,7 +66,7 @@ export const U3 = [
     hints: ['Mass = density × volume, M = (4/3)πr³ρ.', 'Escape speed is √(2GM/r).'],
     steps: ($) => { const r = $.r * MPC; const M = (4 / 3) * PI * r ** 3 * $.rho * 1e-27; return [String.raw`$v = 70\times${$.r} = ${70 * $.r}$ km/s`, String.raw`$M = \tfrac43\pi r^3\rho = ${n3(M)}$ kg`, String.raw`$v_e = \sqrt{2GM/r} = ${n3(sqrt((2 * G_SI * M) / r) / 1000)}$ km/s`, 'The edge is faster, so it gets away.']; },
     second: ($) => ({ v: 70 * $.r, e: 70 * $.r * sqrt(($.rho * 1e-27) / crit(70)) }),
-    cases: known({ r: 100, rho: 3 }, { v: 7000, e: 3996, a: 'yes' }),
+    cases: known({ r: 100, rho: 3, stuff: 'galaxies' }, { v: 7000, e: 3996, a: 'yes' }),
   }),
   base('5', '3.1', 'critical', {
     title: 'How large before it turns?', level: 3, lab: 'throw',
@@ -136,6 +136,7 @@ export const U3 = [
   }),
   base('10', '3.2', 'dilution', {
     title: 'Who was in charge?', level: 3, lab: 'mix',
+    variety: 'the epoch',
     vars: { z: choice([1089, 'when the fog of the early universe cleared, at z = 1089'], [5999, 'at z = 5999'], [9, 'when the first galaxies were shining, at z = 9'], [0.5, 'at z = 0.5']) },
     text: (T) => `Today matter is 0.31 of the critical density, dark energy 0.69 and light with neutrinos 9.1 × $10^{-5}$. What share of the whole did matter have ${T.z}? Who held the largest share?`,
     parts: [
@@ -202,9 +203,9 @@ export const U3 = [
   }),
   base('15', '3.4', 'push', {
     title: 'Slowing or speeding?', lab: 'fate',
-    vars: { m: range(0.1, 2, 0.1), L: range(0, 1, 0.1) },
+    vars: { m: range(0.1, 2, 0.1), L: range(0, 1, 0.1), stuff: choice(['A universe in a computer', 'A universe in a computer'], ['A rival to our model', 'A rival to our model'], ['A universe in an exam', 'A universe in an exam']) },
     valid: ($) => Math.abs($.m / 2 - $.L) > 0.09 && Math.abs($.m + $.L - 1) > 0.05 && $.m + $.L > 0.15 && Math.abs($.m / 2 - $.L) < 1.5,
-    text: (T, $) => `A universe has Ωm = ${$.m} and ΩΛ = ${$.L}. What is ΩΛ − Ωm/2, the push less the pull? What is Ωk? Is the expansion slowing down or speeding up now?`,
+    text: (T, $) => `${T.stuff} has Ωm = ${$.m} and ΩΛ = ${$.L}. What is ΩΛ − Ωm/2, the push less the pull? What is Ωk? Is the expansion slowing down or speeding up now?`,
     parts: [
       num('q', ($) => $.L - $.m / 2, '', { label: 'push less pull', traps: [[($) => $.L - $.m, 'Only half of the matter’s share counts in the pull.'], [($) => $.m / 2 - $.L, 'The sign is turned round. The push counts as positive here.']] }),
       num('k', ($) => Number((1 - $.m - $.L).toFixed(6)), '', { abs: 1e-3, label: 'Ωk', traps: [[($) => $.m + $.L, 'Ωk is what is missing to 1.']] }),
@@ -214,7 +215,7 @@ export const U3 = [
     steps: ($) => [String.raw`Push less pull: $${$.L} - ${$.m}/2 = ${n3Zero($.L - $.m / 2)}$`, String.raw`$\Omega_k = 1 - ${$.m} - ${$.L} = ${n3Zero(1 - $.m - $.L)}$`, $.L > $.m / 2 ? 'The push is stronger: it speeds up.' : 'The pull is stronger: it slows down.'],
     second: ($) => { const M = { H: 1, m: $.m, r: 0, L: $.L }; const v2 = (a) => (a * rate(a, M)) ** 2; return { q: (v2(1.0001) - v2(0.9999)) / 0.0004, k: Number(((rate(0.5, M) ** 2 - $.m / 0.125 - $.L) / 4).toFixed(6)) }; },
     sim: { scenario: 'ours', setup(s, $) { s.m = $.m; s.L = $.L; }, read: (c) => ({ q: -c.q }) },
-    cases: known({ m: 0.4, L: 0.9 }, { q: 0.7, k: -0.3, a: 'up' }),
+    cases: known({ m: 0.4, L: 0.9, stuff: 'A universe in a computer' }, { q: 0.7, k: -0.3, a: 'up' }),
   }),
   base('16', '3.4', 'push', {
     title: 'Why would more of it speed things up?', kind: 'conceptual', level: 2,
@@ -231,8 +232,8 @@ export const U3 = [
   }),
   base('17', '3.4', 'push', {
     title: 'The turn from slowing to speeding', level: 3,
-    vars: { m: range(0.2, 0.45, 0.05) },
-    text: (T, $) => `A flat universe has Ωm = ${$.m} and dark energy for the rest. At what redshift did the expansion stop slowing and begin to speed up? What share of the whole did dark energy have at that moment?`,
+    vars: { m: range(0.2, 0.45, 0.05), stuff: choice(['A count of clusters', 'A count of clusters'], ['A set of supernovae', 'A set of supernovae'], ['A map of galaxies', 'A map of galaxies']) },
+    text: (T, $) => `${T.stuff} points to a flat universe with Ωm = ${$.m} and dark energy for the rest. At what redshift did the expansion stop slowing and begin to speed up? What share of the whole did dark energy have at that moment?`,
     parts: [
       num('z', ($) => cbrt((2 * (1 - $.m)) / $.m) - 1, '', { label: 'redshift', traps: [[($) => cbrt((1 - $.m) / $.m) - 1, 'That is where the densities are equal. The push wins earlier, when it has half of the matter’s density.'], [($) => cbrt((2 * (1 - $.m)) / $.m), 'That is 1 + z. Take away 1.']] }),
       num('L', () => 100 / 3, '%', { label: 'dark energy’s share', traps: [[() => 50, 'At equal shares the push has already won.']] }),
@@ -240,7 +241,7 @@ export const U3 = [
     hints: ['At the turn, ΩΛ = Ωm(1 + z)³/2.', 'So dark energy has half of the density of matter. What share of the whole is that?'],
     steps: ($) => [String.raw`$(1+z)^3 = \frac{2\times${r3(1 - $.m)}}{${$.m}} = ${n3((2 * (1 - $.m)) / $.m)}$`, String.raw`$z = ${n3(cbrt((2 * (1 - $.m)) / $.m) - 1)}$`, 'Dark energy is 1 part where matter is 2 parts. Its share is one third, whatever the mix today.'],
     second: ($) => { const M = { H: 1, m: $.m, r: 0, L: 1 - $.m }; const v = (a) => a * rate(a, M); const a = bisect((x) => v(x * 1.0005) - v(x * 0.9995), 0.2, 1); return { z: 1 / a - 1, L: (100 * (1 - $.m)) / rate(a, M) ** 2 }; },
-    cases: known({ m: 0.3 }, { z: 0.6711, L: 33.33 }),
+    cases: known({ m: 0.3, stuff: 'A count of clusters' }, { z: 0.6711, L: 33.33 }),
   }),
   base('18', '3.4', 'push', {
     title: 'Doubling for ever', level: 2,

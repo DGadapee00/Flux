@@ -13,8 +13,8 @@ const MP = 3.0857e22;
 export const U7 = [
   base('1', '7.1', 'weight', {
     title: 'Too fast for its stars',
-    vars: { s: range(400, 1200, 50, 'km/s'), R: range(0.8, 2, 0.1, 'Mpc') },
-    text: (T, $) => `The speeds of the galaxies in a cluster spread by ${$.s} km/s. Its radius is ${$.R.toFixed(1)} Mpc. Find its mass in Suns from M = 5σ²R/G, with G = 4.30 × $10^{-9}$ Mpc (km/s)² per Sun. Its stars have 1.0 × $10^{13}$ Suns. How many Suns of mass are there for each Sun of stars?`,
+    vars: { s: range(400, 1200, 50, 'km/s'), R: range(0.8, 2, 0.1, 'Mpc'), stuff: choice(['a round cluster', 'a round cluster'], ['a cluster full of hot gas', 'a cluster full of hot gas'], ['a far cluster', 'a far cluster']) },
+    text: (T, $) => `The speeds of the galaxies in ${T.stuff} spread by ${$.s} km/s. Its radius is ${$.R.toFixed(1)} Mpc. Find its mass in Suns from M = 5σ²R/G, with G = 4.30 × $10^{-9}$ Mpc (km/s)² per Sun. Its stars have 1.0 × $10^{13}$ Suns. How many Suns of mass are there for each Sun of stars?`,
     parts: [
       num('M', ($) => (5 * $.s ** 2 * $.R) / G, 'Suns', { label: 'mass', traps: [[($) => (5 * $.s * $.R) / G, 'Square the speed.'], [($) => ($.s ** 2 * $.R) / G, 'You left out the 5.']] }),
       num('k', ($) => (5 * $.s ** 2 * $.R) / G / 1e13, '', { label: 'for each Sun of stars' }),
@@ -22,7 +22,7 @@ export const U7 = [
     hints: ['Square the speed first.', 'Divide the mass by the mass of the stars.'],
     steps: ($) => { const M = (5 * $.s ** 2 * $.R) / G; return [String.raw`$5\times${$.s}^2\times${$.R.toFixed(1)} = ${n3(5 * $.s ** 2 * $.R)}$`, String.raw`$M = ${n3(M)}$ Suns`, String.raw`$${n3(M)}/10^{13} = ${n3(M / 1e13)}$`]; },
     second: ($) => { const M = (5 * ($.s * 1000) ** 2 * $.R * MPC) / G_SI / M_SUN; return { M, k: M / 1e13 }; },
-    cases: known({ s: 1000, R: 1.5 }, { M: 1.744e15, k: 174.4 }),
+    cases: known({ s: 1000, R: 1.5, stuff: 'a round cluster' }, { M: 1.744e15, k: 174.4 }),
   }),
   base('2', '7.1', 'weight', {
     title: 'Which of these is evidence?', kind: 'conceptual',
@@ -39,8 +39,8 @@ export const U7 = [
   }),
   base('3', '7.1', 'weight', {
     title: 'A census of a cluster', level: 2,
-    vars: { M: choice([1e15, '1.0 × 10¹⁵'], [6e14, '6.0 × 10¹⁴'], [2e15, '2.0 × 10¹⁵']), s: range(1, 3, 0.5, '%'), g: range(11, 15, 1, '%') },
-    text: (T, $) => `A cluster has ${T.M} Suns of mass. ${$.s}% of it is stars and ${$.g}% is hot gas. How many Suns of gas is that? How many kilograms of dark matter are there for each kilogram of ordinary matter?`,
+    vars: { M: choice([1e15, '1.0 × 10¹⁵'], [6e14, '6.0 × 10¹⁴'], [2e15, '2.0 × 10¹⁵']), s: range(1, 3, 0.5, '%'), g: range(11, 15, 1, '%'), stuff: choice(['A round cluster', 'A round cluster'], ['A cluster that ran through another', 'A cluster that ran through another'], ['A cluster that is still growing', 'A cluster that is still growing']) },
+    text: (T, $) => `${T.stuff} has ${T.M} Suns of mass. ${$.s}% of it is stars and ${$.g}% is hot gas. How many Suns of gas is that? How many kilograms of dark matter are there for each kilogram of ordinary matter?`,
     parts: [
       num('gas', ($) => ($.M * $.g) / 100, 'Suns', { label: 'gas', traps: [[($) => ($.M * ($.g + $.s)) / 100, 'That includes the stars.']] }),
       num('k', ($) => (100 - $.s - $.g) / ($.s + $.g), 'kg', { label: 'dark matter for 1 kg of ordinary', traps: [[($) => (100 - $.s) / $.s, 'The gas is ordinary matter too. It outweighs the stars.'], [($) => 100 / ($.s + $.g), 'Take the ordinary part away from the 100%.']] }),
@@ -48,7 +48,7 @@ export const U7 = [
     hints: ['Ordinary matter = stars + gas.', 'Dark = all the rest.'],
     steps: ($) => [String.raw`$${n3($.M)}\times${$.g / 100} = ${n3(($.M * $.g) / 100)}$ Suns`, String.raw`Ordinary: $${$.s} + ${$.g} = ${$.s + $.g}\%$. Dark: $${100 - $.s - $.g}\%$.`, String.raw`$${100 - $.s - $.g}/${$.s + $.g} = ${n3((100 - $.s - $.g) / ($.s + $.g))}$`, 'The microwave sky gives 5.3 for the whole universe. Clusters are near that, as a fair sample should be.'],
     second: ($) => { const o = ($.M * ($.s + $.g)) / 100; return { gas: o - ($.M * $.s) / 100, k: $.M / o - 1 }; },
-    cases: known({ M: 1e15, s: 2, g: 13 }, { gas: 1.3e14, k: 5.667 }),
+    cases: known({ M: 1e15, s: 2, g: 13, stuff: 'A round cluster' }, { gas: 1.3e14, k: 5.667 }),
   }),
   base('4', '7.1', 'weight', {
     title: 'Would it fly apart?', level: 3,
@@ -79,8 +79,8 @@ export const U7 = [
   }),
   base('6', '7.2', 'bend', {
     title: 'The size of the ring', level: 2, lab: 'lens',
-    vars: { M: choice([1e11, '1.0 × 10¹¹'], [5e11, '5.0 × 10¹¹'], [1e12, '1.0 × 10¹²'], [2e12, '2.0 × 10¹²']) },
-    text: (T) => `A galaxy with ${T.M} Suns lies exactly in front of another. The angular distances are 948 Mpc to the lens, 1698 Mpc to the source and 1082 Mpc between them. What is the radius of the ring in arcseconds? How many kiloparsecs is that at the lens? Use GM/c² = 1477 m for one Sun, 1 Mpc = 3.086 × $10^{22}$ m and 206,265 arcseconds to a radian.`,
+    vars: { M: choice([1e11, '1.0 × 10¹¹'], [5e11, '5.0 × 10¹¹'], [1e12, '1.0 × 10¹²'], [2e12, '2.0 × 10¹²']), stuff: choice(['a blue galaxy', 'a blue galaxy'], ['a quasar', 'a quasar'], ['a galaxy full of dust', 'a galaxy full of dust']) },
+    text: (T) => `A galaxy with ${T.M} Suns lies exactly in front of ${T.stuff}. The angular distances are 948 Mpc to the lens, 1698 Mpc to the source and 1082 Mpc between them. What is the radius of the ring in arcseconds? How many kiloparsecs is that at the lens? Use GM/c² = 1477 m for one Sun, 1 Mpc = 3.086 × $10^{22}$ m and 206,265 arcseconds to a radian.`,
     parts: [
       num('e', ($) => sqrt(((4 * SUN * $.M) / MP) * (1082 / (948 * 1698))) * AS, 'arcsec', { label: 'ring', traps: [[($) => sqrt(((4 * SUN * $.M) / MP) * (1 / 948)) * AS, 'The source is not endlessly far. Put in D_LS/D_S.'], [($) => sqrt(((SUN * $.M) / MP) * (1082 / (948 * 1698))) * AS, 'You left out the 4.']] }),
       num('r', ($) => sqrt(((4 * SUN * $.M) / MP) * (1082 / (948 * 1698))) * 948000, 'kpc', { label: 'at the lens', traps: [[($) => sqrt(((4 * SUN * $.M) / MP) * (1082 / (948 * 1698))) * 1698000, 'The ring is at the lens, so use its distance.']] }),
@@ -89,12 +89,12 @@ export const U7 = [
     steps: ($) => { const q = (4 * SUN * $.M) / MP; const t = sqrt(q * (1082 / (948 * 1698))); return [String.raw`$4GM/c^2 = ${n3(q)}$ Mpc`, String.raw`$1082/(948\times1698) = 6.722\times10^{-4}$ per Mpc`, String.raw`$\theta = ${n3(t)}$ rad $= ${n3(t * AS)}$ arcsec`, String.raw`$${n3(t)}\times948{,}000 = ${n3(t * 948000)}$ kpc`]; },
     second: ($) => { const e = bisect((x) => massOfRing(x, 948, 1698, 1082) - $.M, 0.01, 50); return { e, r: (e / AS) * 948000 }; },
     sim: { scenario: 'line', setup(s, $) { s.logM = Math.log10($.M); }, read: (c) => ({ e: c.E, r: c.across }) },
-    cases: known({ M: 1e12 }, { e: 2.339, r: 10.75 }),
+    cases: known({ M: 1e12, stuff: 'a blue galaxy' }, { e: 2.339, r: 10.75 }),
   }),
   base('7', '7.2', 'bend', {
     title: 'Mass from arcs', level: 3,
-    vars: { t: range(15, 50, 5, 'arcsec') },
-    text: (T, $) => `Blue arcs lie on a ring with a radius of ${$.t} arcseconds round a cluster. The distances are D_L = 650 Mpc, D_S = 1790 Mpc and D_LS = 1480 Mpc. How many Suns are inside the ring? Stars in there shine like 5.0 × $10^{12}$ Suns. How many Suns of mass are there for each Sun of light? Use GM/c² = 1477 m for one Sun, 1 Mpc = 3.086 × $10^{22}$ m and 206,265 arcseconds to a radian.`,
+    vars: { t: range(15, 50, 5, 'arcsec'), stuff: choice(['Blue arcs', 'Blue arcs'], ['Red arcs', 'Red arcs'], ['Arcs of radio light', 'Arcs of radio light']) },
+    text: (T, $) => `${T.stuff} lie on a ring with a radius of ${$.t} arcseconds round a cluster. The distances are D_L = 650 Mpc, D_S = 1790 Mpc and D_LS = 1480 Mpc. How many Suns are inside the ring? Stars in there shine like 5.0 × $10^{12}$ Suns. How many Suns of mass are there for each Sun of light? Use GM/c² = 1477 m for one Sun, 1 Mpc = 3.086 × $10^{22}$ m and 206,265 arcseconds to a radian.`,
     parts: [
       num('M', ($) => ((($.t / AS) ** 2 * ((650 * 1790) / 1480)) * MP) / (4 * SUN), 'Suns', { label: 'mass in the ring', traps: [[($) => (((($.t / AS)) * ((650 * 1790) / 1480)) * MP) / (4 * SUN), 'Square the angle.'], [($) => ((($.t / AS) ** 2 * ((650 * 1790) / 1480)) * MP) / SUN, 'Divide by 4 too.']] }),
       num('k', ($) => ((($.t / AS) ** 2 * ((650 * 1790) / 1480)) * MP) / (4 * SUN) / 5e12, 'Suns', { label: 'mass for each Sun of light' }),
@@ -102,12 +102,12 @@ export const U7 = [
     hints: ['Solve the ring formula for M.', 'GM/c² = θ²·D_L·D_S/(4·D_LS).'],
     steps: ($) => { const th = $.t / AS; const q = (th * th * 650 * 1790) / 1480; return [String.raw`$\theta = ${$.t}/206265 = ${n3(th)}$ rad`, String.raw`$4GM/c^2 = ${n3(q)}$ Mpc $= ${n3(q * MP)}$ m`, String.raw`$M = ${n3((q * MP) / (4 * SUN))}$ Suns`, String.raw`For each Sun of light: $${n3((q * MP) / (4 * SUN) / 5e12)}$ Suns. A mix of old stars has only a few.`]; },
     second: ($) => { const M = exp(bisect((x) => ringOf(exp(x), 650, 1790, 1480) - $.t, log(1e10), log(1e17))); return { M, k: M / 5e12 }; },
-    cases: known({ t: 20 }, { M: 3.86e13, k: 7.72 }),
+    cases: known({ t: 20, stuff: 'Blue arcs' }, { M: 3.86e13, k: 7.72 }),
   }),
   base('8', '7.2', 'bend', {
     title: 'Two pictures of one galaxy', level: 2, lab: 'lens',
-    vars: { b: range(0.4, 2.4, 0.2, 'arcsec') },
-    text: (T, $) => `A lens could make a ring with a radius of 1.28 arcseconds. The far galaxy is ${$.b.toFixed(1)} arcseconds off the line. The pictures solve β = θ − θ_E²/θ. How far from the lens is the outer picture, and how far on the other side the inner one?`,
+    vars: { b: range(0.4, 2.4, 0.2, 'arcsec'), stuff: choice(['galaxy', 'galaxy'], ['quasar', 'quasar'], ['supernova', 'supernova']) },
+    text: (T, $) => `A lens could make a ring with a radius of 1.28 arcseconds. The far ${T.stuff} is ${$.b.toFixed(1)} arcseconds off the line. The pictures solve β = θ − θ_E²/θ. How far from the lens is the outer picture, and how far on the other side the inner one?`,
     parts: [
       num('o', ($) => ($.b + sqrt($.b ** 2 + 4 * 1.28 ** 2)) / 2, 'arcsec', { label: 'outer picture', traps: [[($) => $.b + 1.28, 'The angles do not add like this. Solve the square equation.']] }),
       num('i', ($) => (sqrt($.b ** 2 + 4 * 1.28 ** 2) - $.b) / 2, 'arcsec', { label: 'inner picture', traps: [[($) => Math.abs(1.28 - $.b), 'The angles do not subtract like this. Solve the square equation.']] }),
@@ -117,7 +117,7 @@ export const U7 = [
     second: ($) => { const r = images($.b, 1.28); return { o: r.far, i: 1.28 ** 2 / r.far }; },
     loose: { o: 0.002, i: 0.002 },
     sim: { scenario: 'galaxy', setup(s, $) { s.b = $.b; }, read: (c) => ({ o: c.far, i: c.near }) },
-    cases: known({ b: 1 }, { o: 1.874, i: 0.8742 }),
+    cases: known({ b: 1, stuff: 'galaxy' }, { o: 1.874, i: 0.8742 }),
   }),
   base('9', '7.2', 'bend', {
     title: 'Is it one galaxy or two?', kind: 'conceptual',
@@ -147,8 +147,8 @@ export const U7 = [
   }),
   base('11', '7.3', 'ripples', {
     title: 'How far has it grown?',
-    vars: { z: range(4, 24, 1), d: choice([0.001, '0.0010'], [0.003, '0.0030'], [0.005, '0.0050']) },
-    text: (T, $) => `When the fog cleared, at a = 1/1090, a patch had ${T.d} more matter than the average, as a share. While matter rules, this surplus grows in step with a. How many times has it grown by redshift ${$.z}? What is the surplus then?`,
+    vars: { z: range(4, 24, 1), d: choice([0.001, '0.0010'], [0.003, '0.0030'], [0.005, '0.0050']), stuff: choice(['that became a cluster', 'that became a cluster'], ['that became a wall of galaxies', 'that became a wall of galaxies'], ['that is still thin gas', 'that is still thin gas']) },
+    text: (T, $) => `When the fog cleared, at a = 1/1090, a patch ${T.stuff} had ${T.d} more matter than the average, as a share. While matter rules, this surplus grows in step with a. How many times has it grown by redshift ${$.z}? What is the surplus then?`,
     parts: [
       num('g', ($) => 1090 / (1 + $.z), 'times', { label: 'growth', traps: [[($) => 1090 / $.z, 'a = 1/(1 + z).'], [($) => (1090 / (1 + $.z)) ** 1.5, 'That is how the age grows. Ripples grow as a.']] }),
       num('d2', ($) => ($.d * 1090) / (1 + $.z), '', { label: 'surplus' }),
@@ -156,12 +156,12 @@ export const U7 = [
     hints: ['Find a at that redshift.', 'Growth = a then ÷ a at the start.'],
     steps: ($) => [String.raw`$a = 1/${1 + $.z}$, so the growth is $1090/${1 + $.z} = ${n3(1090 / (1 + $.z))}$`, String.raw`$${$.d}\times${n3(1090 / (1 + $.z))} = ${n3(($.d * 1090) / (1 + $.z))}$`, 'The lab gives about 2% less at z = 20 or so, since light still held things back a bit at first.'],
     second: ($) => { let y = 1; const n = 4000; const h = log(1090 / (1 + $.z)) / n; for (let i = 0; i < n; i++) y *= 1 + h + (h * h) / 2; return { g: y, d2: $.d * y }; },
-    cases: known({ z: 9, d: 0.005 }, { g: 109, d2: 0.545 }),
+    cases: known({ z: 9, d: 0.005, stuff: 'that became a cluster' }, { g: 109, d2: 0.545 }),
   }),
   base('12', '7.3', 'ripples', {
     title: 'The first to fall', level: 3,
-    vars: { d: choice([0.02, '0.020'], [0.03, '0.030'], [0.015, '0.015'], [0.01, '0.010']) },
-    text: (T) => `A small patch had a surplus of ${T.d} when the fog cleared at a = 1/1090. It falls together when the surplus, grown in step with a, would be 1.69. At what a is that? At what redshift? How old was the universe, from t = 17.2 billion years × $a^{3/2}$? Give it in millions of years.`,
+    vars: { d: choice([0.02, '0.020'], [0.03, '0.030'], [0.015, '0.015'], [0.01, '0.010']), stuff: choice(['the seed of a small galaxy', 'the seed of a small galaxy'], ['the seed of a swarm of stars', 'the seed of a swarm of stars'], ['later the middle of a great cluster', 'later the middle of a great cluster']) },
+    text: (T) => `A small patch, ${T.stuff}, had a surplus of ${T.d} when the fog cleared at a = 1/1090. It falls together when the surplus, grown in step with a, would be 1.69. At what a is that? At what redshift? How old was the universe, from t = 17.2 billion years × $a^{3/2}$? Give it in millions of years.`,
     parts: [
       num('a', ($) => 1.69 / $.d / 1090, '', { label: 'a', traps: [[($) => 1.69 / $.d, 'That is the growth. Multiply by 1/1090.']] }),
       num('z', ($) => (1090 * $.d) / 1.69 - 1, '', { label: 'redshift', traps: [[($) => (1090 * $.d) / 1.69, 'That is 1 + z.']] }),
@@ -170,7 +170,7 @@ export const U7 = [
     hints: ['Growth needed = 1.69 ÷ surplus.', 'Then 1 + z = 1/a.'],
     steps: ($) => { const a = 1.69 / $.d / 1090; return [String.raw`Growth: $1.69/${$.d} = ${n3(1.69 / $.d)}$`, String.raw`$a = ${n3(1.69 / $.d)}/1090 = ${n3(a)}$, so $z = ${n3(1 / a - 1)}$`, String.raw`$t = 17200\times${n3(a)}^{3/2} = ${n3(17200 * a ** 1.5)}$ million years`]; },
     second: ($) => { const a = exp(bisect((x) => $.d * 1090 * exp(x) - 1.69, log(1e-4), log(2))); return { a, z: 1 / a - 1, t: 17200 * a * sqrt(a) }; },
-    cases: known({ d: 0.02 }, { a: 0.07752, z: 11.9, t: 371.3 }),
+    cases: known({ d: 0.02, stuff: 'the seed of a small galaxy' }, { a: 0.07752, z: 11.9, t: 371.3 }),
   }),
   base('13', '7.3', 'ripples', {
     title: 'Without dark matter', kind: 'conceptual',
@@ -219,9 +219,9 @@ export const U7 = [
   }),
   base('16', '7.4', 'falls', {
     title: 'Does this cloud fall?', level: 2,
-    vars: { T: choice([10, '10 K', 0.19], [20, '20 K', 0.27], [100, '100 K', 0.94]), n: choice([1e9, '1.0 × 10⁹'], [1e10, '1.0 × 10¹⁰'], [4e8, '4.0 × 10⁸']) },
+    vars: { T: choice([10, '10 K', 0.19], [20, '20 K', 0.27], [100, '100 K', 0.94]), n: choice([1e9, '1.0 × 10⁹'], [1e10, '1.0 × 10¹⁰'], [4e8, '4.0 × 10⁸']), stuff: choice(['A dark cloud in the Milky Way', 'A dark cloud in the Milky Way'], ['A cloud in a small galaxy nearby', 'A cloud in a small galaxy nearby'], ['A cloud in a far spiral galaxy', 'A cloud in a far spiral galaxy']) },
     derive: ($) => ({ cs: { 10: 0.19, 20: 0.27, 100: 0.94 }[$.T] }),
-    text: (T, $) => `A cloud of gas at ${T.T} holds ${T.n} hydrogen masses in a cubic metre. Sound travels at ${$.cs} km/s in it. What is its density in kg/m³, with 1.67 × $10^{-27}$ kg for each? What is the smallest width that falls together, in light-years? Use λ = c_s √(π/(Gρ)), G = 6.67 × $10^{-11}$ N m²/kg² and 1 light-year = 9.46 × $10^{15}$ m.`,
+    text: (T, $) => `${T.stuff} at ${T.T} holds ${T.n} hydrogen masses in a cubic metre. Sound travels at ${$.cs} km/s in it. What is its density in kg/m³, with 1.67 × $10^{-27}$ kg for each? What is the smallest width that falls together, in light-years? Use λ = c_s √(π/(Gρ)), G = 6.67 × $10^{-11}$ N m²/kg² and 1 light-year = 9.46 × $10^{15}$ m.`,
     parts: [
       num('rho', ($) => $.n * 1.67e-27, 'kg/m³', { abs: 1e-24, label: 'density' }),
       num('l', ($) => ($.cs * 1000 * sqrt(PI / (6.67e-11 * $.n * 1.67e-27))) / 9.46e15, 'light-years', { label: 'smallest width', traps: [[($) => ($.cs * sqrt(PI / (6.67e-11 * $.n * 1.67e-27))) / 9.46e15, 'Put the speed of sound in m/s.'], [($) => ($.cs * 1000 * (PI / (6.67e-11 * $.n * 1.67e-27))) / 9.46e15, 'Take the root.']] }),
@@ -229,7 +229,7 @@ export const U7 = [
     hints: ['Density = number × mass of one.', 'Work out the root in seconds first.'],
     steps: ($) => { const r = $.n * 1.67e-27; const q = sqrt(PI / (6.67e-11 * r)); return [String.raw`$\rho = ${n3(r)}$ kg/m³`, String.raw`$\sqrt{\pi/(G\rho)} = ${n3(q)}$ s`, String.raw`$${$.cs * 1000}\times${n3(q)} = ${n3($.cs * 1000 * q)}$ m $= ${n3(($.cs * 1000 * q) / 9.46e15)}$ light-years`, 'Cold and dense clouds break into small pieces. Those become stars.']; },
     second: ($) => { const J = jeans({ T: $.T, n: $.n, sound: $.cs * 1000 }); return { rho: $.n * M_PROTON, l: J.length }; },
-    cases: known({ T: 10, n: 1e9 }, { rho: 1.67e-18, l: 3.373 }),
+    cases: known({ T: 10, n: 1e9, stuff: 'A dark cloud in the Milky Way' }, { rho: 1.67e-18, l: 3.373 }),
   }),
   base('17', '7.4', 'falls', {
     title: 'Ring or fall', kind: 'conceptual',
@@ -260,9 +260,9 @@ export const U7 = [
   }),
   base('19', '7.4', 'falls', {
     title: 'Two clouds compared', level: 3,
-    vars: { T: range(2, 9, 1, 'times'), n: range(10, 100, 10, 'times') },
+    vars: { T: range(2, 9, 1, 'times'), n: range(10, 100, 10, 'times'), stuff: choice(['Near the Sun', 'Near the Sun'], ['In a small galaxy', 'In a small galaxy'], ['In a young spiral galaxy', 'In a young spiral galaxy']) },
     valid: ($) => $.T !== 4 || $.n !== 20,
-    text: (T, $) => `A cloud just at the limit has 1000 Suns. Another cloud is ${$.T} times hotter and ${$.n} times denser. How does its Jeans length compare with the first one’s? How many Suns does it need to fall? The limit goes as the density times the cube of the length.`,
+    text: (T, $) => `${T.stuff}, a cloud just at the limit has 1000 Suns. Another cloud is ${$.T} times hotter and ${$.n} times denser. How does its Jeans length compare with the first one’s? How many Suns does it need to fall? The limit goes as the density times the cube of the length.`,
     parts: [
       num('l', ($) => sqrt($.T / $.n), 'times', { label: 'length against the first', traps: [[($) => $.T / $.n, 'Sound goes as √T, and the time to fall as 1/√ρ.'], [($) => $.T / sqrt($.n), 'The speed of sound goes as the root of T.']] }),
       num('M', ($) => 1000 * $.n * ($.T / $.n) ** 1.5, 'Suns', { label: 'mass needed', traps: [[($) => 1000 * ($.T / $.n) ** 1.5, 'Multiply by the density as well.']] }),
@@ -270,6 +270,6 @@ export const U7 = [
     hints: ['λ goes as √(T/ρ).', 'M goes as ρλ³.'],
     steps: ($) => [String.raw`$\sqrt{${$.T}/${$.n}} = ${n3(sqrt($.T / $.n))}$`, String.raw`$1000\times${$.n}\times${n3(sqrt($.T / $.n))}^3 = ${n3(1000 * $.n * ($.T / $.n) ** 1.5)}$ Suns`, 'Heat makes the limit go up, and density makes it go down.'],
     second: ($) => { const A = jeans({ T: 20, n: 1e9 }); const B = jeans({ T: 20 * $.T, n: 1e9 * $.n }); return { l: B.length / A.length, M: (1000 * B.mass) / A.mass }; },
-    cases: known({ T: 4, n: 100 }, { l: 0.2, M: 800 }),
+    cases: known({ T: 4, n: 100, stuff: 'Near the Sun' }, { l: 0.2, M: 800 }),
   }),
 ];

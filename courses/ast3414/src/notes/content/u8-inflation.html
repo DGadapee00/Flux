@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inflation and open questions</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 8</div>
+  <h1>Inflation and open questions</h1>
+  <p class="lede">The story so far fits what we see. But it starts from a universe that was even, flat and full of fine ripples, and does not say why. This unit looks at the best idea about that, and then at the list of things that nobody knows.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Too even</a>
+    <a href="#s2"><span>2</span>Too flat</a>
+    <a href="#s3"><span>3</span>A burst of growth</a>
+    <a href="#s4"><span>4</span>What nobody knows</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Too even</h2>
+<p class="lead-in">Look at the microwave sky on your left, then on your right. Both have the same heat, to 1 part in 100,000. How did they agree on it?</p>
+<p>Things become equally warm by exchanging heat, and nothing travels faster than light. So ask how far light had come by the time the fog cleared. We measure that in today's distances, as in Unit 4.</p>
+<div class="box key"><span class="tag">Key idea · The reach of light</span>
+\[
+\chi = c\int\frac{dt}{a}
+\]
+<p>From the start until the fog cleared this is 281 Mpc. From then until now it is 13,890 Mpc.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Two patches 60 degrees apart</span>
+<p>Both lie 13,890 Mpc away from us.</p>
+<ol>
+<li><b>Their distance.</b> Two sides of 13,890 Mpc with 60 degrees between them make a triangle with three equal sides. The patches are 13,890 Mpc apart.</li>
+<li><b>Their reach.</b> Each could have heard from places up to 281 Mpc away. Together that is 562 Mpc.</li>
+<li><b>Compare.</b> They are 25 times too far apart. Nothing had ever gone from one to the other, nor from any third place to both.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · How close is close enough?</span>
+<ol>
+<li><b>Two reaches</b> span 562 Mpc.</li>
+<li><b>Angle.</b> \(562/13890 = 0.0405\) radians \(= 2.3\) degrees.</li>
+<li><b>The sky</b> has thousands of patches of this size. In the plain story no two far ones ever met.</li>
+</ol>
+</div>
+<p>This is the <b>horizon problem</b>. It is not a contradiction. The universe may have begun even. But then we have to accept it without a reason.</p>
+<div class="box mistake"><span class="tag">Common mistake · "They were close together at the start"</span>
+<p>They were. But space also grew faster the farther back one goes. Early on, two places moved apart faster than light could close the gap. Small does not mean that there was time to meet.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Too flat</h2>
+<p class="lead-in">We measure that space is flat to about 0.4%. Why should anyone wonder at that?</p>
+<p>Because flatness does not last by itself. From Unit 3, the distance from flat is</p>
+\[
+\left|\frac1\Omega - 1\right| \propto \frac{1}{\rho\,a^2} .
+\]
+<p>While light rules, \(\rho\propto a^{-4}\), so this grows as \(a^2\). While matter rules, it grows as \(a\).</p>
+<div class="box key"><span class="tag">Key idea · A pencil on its tip</span>
+<p>Any small distance from flat grows with time. To be near flat today, space had to be extremely near flat at the start.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · How flat at one second?</span>
+<p>Today the distance from flat is at most 0.004. At one second \(a = 2\times10^{-10}\) or so. Count the growth since then.</p>
+<ol>
+<li><b>Light rules</b> until \(a = 2.9\times10^{-4}\). The size grew \(1.45\times10^{6}\) times, and the distance from flat grew by the square: \(2.1\times10^{12}\).</li>
+<li><b>Matter rules</b> until today: about 3400 times.</li>
+<li><b>Together</b> some \(7\times10^{15}\).</li>
+<li><b>At one second</b> space was flat to about 1 part in \(2\times10^{18}\).</li>
+</ol>
+<p>Had it been off by 1 part in a million, the universe would have fallen back or thinned out long before there were stars.</p>
+</div>
+<p>This is the <b>flatness problem</b>. Like the other it asks for a reason.</p>
+<div class="box mistake"><span class="tag">Common mistake · Flat does not mean two-dimensional</span>
+<p>Flat space has three dimensions, and the angles of its triangles add up to 180 degrees.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>A burst of growth</h2>
+<p class="lead-in">Could one thing explain both?</p>
+<p>Around 1980 Alan Guth and others proposed a brief early burst of growth: <b>inflation</b>. For a tiny part of a second something acted like a dark energy of enormous strength. Its density did not thin out as space grew. So \(H\) stayed fixed, and the size grew by steady doubling.</p>
+<div class="box key"><span class="tag">Key idea · E-folds</span>
+\[
+a \propto e^{Ht}, \qquad N = H\,\Delta t
+\]
+<p>\(N\) counts how many times space grew by the factor \(e\), about 2.72. One doubling is 0.69 of an e-fold.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Both problems at once</span>
+<ol>
+<li><b>Even.</b> Before the burst our whole universe was one tiny spot. It had had time to get one heat. The burst pulled its parts out of each other's sight.</li>
+<li><b>Flat.</b> During the burst \(\rho\) is fixed, so \(1/(\rho a^2)\) falls as \(a^{-2} = e^{-2N}\). Curved space is ironed flat.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · How much is enough?</span>
+<p>Take the patches 60 degrees apart.</p>
+<ol>
+<li><b>Reach needed.</b> 6,950 Mpc for each.</li>
+<li><b>The lab</b> says 60.3 e-folds, if the burst ended at \(10^{28}\) K.</li>
+<li><b>In doublings.</b> \(60.3/0.693 = 87\).</li>
+<li><b>In size.</b> \(e^{60.3} = 1.5\times10^{26}\) times.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · What is left of a bend</span>
+<p>Begin with half the critical density, and 65 e-folds.</p>
+<ol>
+<li><b>Before.</b> \(1/0.5 - 1 = 1\).</li>
+<li><b>After the burst.</b> \(e^{-130} = 3.5\times10^{-57}\).</li>
+<li><b>Since then</b> it has grown \(1.1\times10^{52}\) times.</li>
+<li><b>Today.</b> \(3.9\times10^{-5}\). We measure to about \(4\times10^{-3}\), so this looks flat.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Too short a burst</span>
+<p>With 57 e-folds the same start leaves \(e^{-114}\times1.1\times10^{52} = 344\).</p>
+<ol>
+<li><b>Density today</b> would be \(1/(1+344) = 0.3\%\) of critical.</li>
+<li><b>The result.</b> Space would have thinned out before galaxies could form.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · At the edge of what we could see</span>
+<p>Begin with twice the critical density, and 62.7 e-folds.</p>
+<ol>
+<li><b>Before.</b> \(1/2 - 1 = -0.5\). The sign means a ball.</li>
+<li><b>Today.</b> \(-0.5\times e^{-125.4}\times1.11\times10^{52} = -0.0019\).</li>
+<li><b>Compare.</b> We can tell 0.004 from flat. A measurement three times better could show this bend.</li>
+</ol>
+</div>
+<p>How long would this take? One common picture has a doubling every \(10^{-37}\) s. Then 100 doublings take \(10^{-35}\) s.</p>
+<h3>The gift of ripples</h3>
+<p>Inflation was made to explain the evenness. It also explains why the evenness is not perfect. Quantum physics lets no field be perfectly still. The burst stretches these tiny jitters to the size of galaxies and more. They become the ripples of Unit 7.</p>
+<p>The idea says what such ripples should look like. They should be random. They should be nearly as strong at every size, and slightly stronger at large sizes. The microwave sky shows all that.</p>
+<h3>Is it true?</h3>
+<p>That is not settled. Nobody knows what drove the burst, when it happened, or how it began and ended. There are many versions. Some would also have made waves of gravity that leave a pattern in the microwave sky. People are looking for it and have not found it. Some physicists doubt the whole idea, since it can be adjusted to fit so much.</p>
+<div class="box mistake"><span class="tag">Common mistake · Inflation is not the Big Bang itself</span>
+<p>It does not say how everything began. It is a stage that may have come before the hot universe of Unit 6. What came before inflation is not known.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>What nobody knows</h2>
+<p class="lead-in">After eight units, how much of the universe do we understand?</p>
+<p>We can weigh it. Atoms make up 5%, dark matter 26% and dark energy 69%. So 95% of the universe has a name and a weight but no explanation.</p>
+<h3>Why is there anything?</h3>
+<p>Every particle has an opposite. When the two meet they become light. The young universe made both in equal numbers, as far as we can tell. Then all should have vanished. But there was a small surplus of matter.</p>
+<div class="box ex"><span class="tag">Worked example · One in a billion</span>
+<p>Today there are 0.252 protons and neutrons and \(4.11\times10^8\) photons in a cubic metre.</p>
+<ol>
+<li><b>Photons for each particle.</b> \(4.11\times10^8/0.252 = 1.6\times10^9\).</li>
+<li><b>What it means.</b> Nearly all of this light goes back to pairs that vanished. For about a billion pairs there was one particle left over.</li>
+<li><b>We are made of</b> the one.</li>
+</ol>
+</div>
+<p>Andrei Sakharov worked out in 1967 what it takes to make such a surplus. Something must change the number of protons and neutrons. Nature must treat matter and its opposite differently. And it must happen out of balance. All three are possible. No known process makes enough.</p>
+<h3>Why is there so little dark energy?</h3>
+<p>Quantum physics says that empty space should have energy. So does the speeding up of Unit 3. Let us compare.</p>
+<div class="box ex"><span class="tag">Worked example · The worst estimate in physics</span>
+<ol>
+<li><b>Measured.</b> Dark energy has 0.69 of the critical density: \(5.9\times10^{-27}\) kg/m³.</li>
+<li><b>Estimated.</b> Add up the quantum jitters down to the smallest length at which our theories could hold. That gives about \(5\times10^{96}\) kg/m³.</li>
+<li><b>Ratio.</b> About \(10^{123}\).</li>
+</ol>
+<p>More careful versions give a smaller mismatch, but still over 50 powers of ten.</p>
+</div>
+<p>Nobody knows why. Some think that the value varies from place to place, and that we can live only where it is small. Others find that no answer at all. It may also not be a constant at all. Large surveys of galaxies are testing that.</p>
+<h3>The rest of the list</h3>
+<ul>
+<li><b>What is dark matter?</b> Unit 7.</li>
+<li><b>How fast does space grow?</b> The near way and the far way differ by about 8%. Unit 4.</li>
+<li><b>Where is the missing lithium?</b> Unit 6.</li>
+<li><b>Is the universe endless?</b> We see a part 13,890 Mpc in radius. Nothing says that it stops there. We may never know.</li>
+<li><b>How did it begin?</b> Our equations run back to endless density and stop. That tells us about the equations. Gravity and quantum physics need one theory there, and we do not have it.</li>
+</ul>
+<div class="box mistake"><span class="tag">Common mistake · "So anything could be true"</span>
+<p>No. The expansion, the hot start, the age and the helium rest on several independent measurements each. A new theory will have to give them all again. What is open lies at the edges.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The heat at the end.</b> Both labs take inflation to end at \(10^{28}\) K and the hot universe to start at once. This is a guess. A cooler end needs fewer e-folds.</li>
+<li><b>No cause.</b> The labs put in a fixed \(H\) for the burst. They do not say what made it.</li>
+<li><b>The growth since then</b> is that of our own universe. Far from flat it would differ, so the large values in the flatness lab show the size only roughly.</li>
+<li><b>Ripples from quantum jitters</b> are told and not computed.</li>
+</ul>
+<p>This is the last unit. If you have come this far, you can work out the age of the universe, its heat at any time and the helium in it from a few measured numbers. That was nobody's knowledge a hundred years ago.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-6-the-inflationary-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.6</a>: the two problems and the idea of inflation.</li>
+<li><a href="https://en.wikipedia.org/wiki/Cosmic_inflation" target="_blank" rel="noopener">Wikipedia, Cosmic inflation</a>: times, tests and critics.</li>
+<li><a href="https://en.wikipedia.org/wiki/Horizon_problem" target="_blank" rel="noopener">Wikipedia, Horizon problem</a>: why far patches could not have met.</li>
+<li><a href="https://en.wikipedia.org/wiki/Flatness_problem" target="_blank" rel="noopener">Wikipedia, Flatness problem</a>: how a small curving grows.</li>
+<li><a href="https://en.wikipedia.org/wiki/Shape_of_the_universe" target="_blank" rel="noopener">Wikipedia, Shape of the universe</a>: how flat space is measured to be.</li>
+<li><a href="https://en.wikipedia.org/wiki/Baryogenesis" target="_blank" rel="noopener">Wikipedia, Baryogenesis</a>: the surplus of matter and Sakharov's conditions.</li>
+<li><a href="https://en.wikipedia.org/wiki/Cosmological_constant_problem" target="_blank" rel="noopener">Wikipedia, Cosmological constant problem</a>: how far the estimates miss.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

@@ -43,6 +43,7 @@ export const U5 = [
   }),
   base('3', '5.1', 'glow', {
     title: 'A box of old light',
+    variety: 'the container',
     vars: { box: choice([30, 'a small classroom of 30 m³'], [0.001, 'a one-litre bottle'], [250, 'a house of 250 m³'], [1.5, 'a phone booth of 1.5 m³']) },
     text: (T) => `There are 411 photons of the background light in each cubic centimetre, and their energy is 4.17 × $10^{-14}$ J in a cubic metre. How many are in ${T.box} at any moment? How much energy do they have together?`,
     parts: [
@@ -56,8 +57,8 @@ export const U5 = [
   }),
   base('4', '5.1', 'glow', {
     title: 'Photons for each atom', level: 2,
-    vars: { share: choice([4.9, '4.9%'], [4, '4%'], [6, '6%'], [10, '10%']) },
-    text: (T) => `Suppose ordinary matter makes up ${T.share} of the critical density, which is 8.61 × $10^{-27}$ kg/m³. How many protons and neutrons are in a cubic metre on average? There are 4.11 × $10^{8}$ photons in it. How many photons is that for each? Take 1.673 × $10^{-27}$ kg for one.`,
+    vars: { share: choice([4.9, '4.9%'], [4, '4%'], [6, '6%'], [10, '10%']), stuff: choice(['deuterium in old gas', 'deuterium in old gas'], ['the microwave sky', 'the microwave sky'], ['a count of stars and gas', 'a count of stars and gas']) },
+    text: (T) => `Suppose ${T.stuff} showed that ordinary matter makes up ${T.share} of the critical density, which is 8.61 × $10^{-27}$ kg/m³. How many protons and neutrons are in a cubic metre on average? There are 4.11 × $10^{8}$ photons in it. How many photons is that for each? Take 1.673 × $10^{-27}$ kg for one.`,
     parts: [
       num('n', ($) => (($.share / 100) * 8.61e-27) / 1.673e-27, 'in 1 m³', { label: 'protons and neutrons', traps: [[($) => ($.share * 8.61e-27) / 1.673e-27, 'Turn the percentage into a share.']] }),
       num('r', ($) => 4.11e8 / ((($.share / 100) * 8.61e-27) / 1.673e-27), 'photons', { label: 'photons for each', traps: [[($) => (($.share / 100) * 8.61e-27) / 1.673e-27 / 4.11e8, 'That is atoms for each photon. Turn it over.']] }),
@@ -65,7 +66,7 @@ export const U5 = [
     hints: ['Density of ordinary matter = share × critical density.', 'Divide by the mass of one, then compare with the photons.'],
     steps: ($) => { const n = (($.share / 100) * 8.61e-27) / 1.673e-27; return [String.raw`$${r3($.share / 100)}\times8.61\times10^{-27}/1.673\times10^{-27} = ${n3(n)}$ in a cubic metre`, String.raw`$4.11\times10^{8}/${n3(n)} = ${n3(4.11e8 / n)}$`, 'The ratio does not change as space grows. Both thin out alike.']; },
     second: ($) => { const n = (($.share / 100) * criticalByEscape(67.7)) / M_PROTON; return { n, r: photonsCheck(T_NOW) / n }; },
-    cases: known({ share: 4.9 }, { n: 0.2522, r: 1.63e9 }),
+    cases: known({ share: 4.9, stuff: 'deuterium in old gas' }, { n: 0.2522, r: 1.63e9 }),
   }),
   base('5', '5.1', 'glow', {
     title: 'What changes as space grows?', kind: 'conceptual',
@@ -253,8 +254,8 @@ export const U5 = [
   }),
   base('18', '5.4', 'spots', {
     title: 'How faint are the spots?',
-    vars: { one: choice([25000, '25,000'], [50000, '50,000'], [100000, '100,000']) },
-    text: (T) => `A spot differs from the mean sky of 2.7255 K by 1 part in ${T.one}. How many microkelvin is that? Our own motion makes a difference of 3.36 mK. How many times larger is that?`,
+    vars: { one: choice([25000, '25,000'], [50000, '50,000'], [100000, '100,000']), stuff: choice(['A warm spot', 'A warm spot'], ['A cold spot', 'A cold spot']) },
+    text: (T) => `${T.stuff} differs from the mean sky of 2.7255 K by 1 part in ${T.one}. How many microkelvin is that? Our own motion makes a difference of 3.36 mK. How many times larger is that?`,
     parts: [
       num('u', ($) => 2.7255e6 / $.one, 'µK', { label: 'the spot', traps: [[($) => 2.7255e3 / $.one, 'That is in mK. One mK is 1000 µK.']] }),
       num('k', ($) => 3360 / (2.7255e6 / $.one), 'times', { label: 'our motion is larger by', traps: [[($) => 3.36 / (2.7255e6 / $.one), 'Use the same unit for both.']] }),
@@ -262,7 +263,7 @@ export const U5 = [
     hints: ['Divide the mean by the number.', '1 K is a million µK.'],
     steps: ($) => [String.raw`$2.7255\times10^{6}/${$.one} = ${n3(2.7255e6 / $.one)}$ µK`, String.raw`$3360/${n3(2.7255e6 / $.one)} = ${n3(3360 / (2.7255e6 / $.one))}$`, 'So our motion has to be taken out before the spots can be seen.'],
     second: ($) => { const u = (T_NOW * (1 + 1 / $.one) - T_NOW) * 1e6; return { u, k: ((3.36e-3 / T_NOW) * $.one) }; },
-    cases: known({ one: 25000 }, { u: 109, k: 30.82 }),
+    cases: known({ one: 25000, stuff: 'A warm spot' }, { u: 109, k: 30.82 }),
   }),
   base('19', '5.4', 'spots', {
     title: 'What does the spot size rest on?', kind: 'conceptual',

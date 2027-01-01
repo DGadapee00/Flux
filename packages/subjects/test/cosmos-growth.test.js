@@ -45,5 +45,8 @@ test('reach, meeting and the e-folds needed agree', () => {
 test('inflation flattens and ordinary growth does the opposite', () => {
   for (const N of [0, 20, 60, 70]) assert.ok(G.flatten({ start: 0.5, N }).gap < 1e-6);
   assert.ok(Math.abs(G.flatten({ start: 0.5, N: 70 }).now) < 1e-3);
+  near(G.laterCheck(), G.LATER, 0.02);
+  const f = G.flatten({ start: 0.5, N: 60 });
+  near(10 ** G.flatTrack({ start: 0.5, N: 60 }).at(-1)[1], f.now, 1e-6);
   for (const dev of [1e-6, -1e-6]) near(G.drift(dev, 1e-3, 0.5), G.driftCheck(dev, 1e-3, 0.5), 1e-3);
 });

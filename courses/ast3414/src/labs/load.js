@@ -17,6 +17,8 @@ const loader = createLabLoader({
   helium: () => import('./helium.js'),
   lens: () => import('./lens.js'),
   growth: () => import('./growth.js'),
+  horizon: () => import('./horizon.js'),
+  flat: () => import('./flat.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
