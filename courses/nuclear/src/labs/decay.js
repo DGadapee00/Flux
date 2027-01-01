@@ -16,7 +16,7 @@ export default makeLab({
   title: 'Decay and activity',
   hint: 'Drag the bead along the curve, or drag across the tray, to move through time.',
   scenarios: [
-    { id: 'scan', name: 'Technetium-99m after a day', set: { iso: 'Tc-99m', x: 3.995, logN: 13, seed: 1 } },
+    { id: 'base', name: 'Technetium-99m after a day', set: { iso: 'Tc-99m', x: 3.995, logN: 13, seed: 1 } },
     { id: 'start', name: 'Iodine-131, one half-life', set: { iso: 'I-131', x: 1, logN: 15, seed: 2 } },
     { id: 'radon', name: 'Radon-222 in a sealed room', set: { iso: 'Rn-222', x: 2, logN: 10, seed: 3 } },
     { id: 'old', name: 'Carbon-14 in old wood', set: { iso: 'C-14', x: 1.5, logN: 20, seed: 4 } },

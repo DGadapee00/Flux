@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radioactive decay</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Nuclear Physics · Unit 2</div>
+  <h1>Radioactive decay</h1>
+  <p class="lede">No one can say when one nucleus will decay. Anyone can say how many of a billion will. This unit follows from that one fact to hospital scans, the heat of a rock, and the age of a boat.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>The law of decay</a>
+    <a href="#s2"><span>2</span>Chains</a>
+    <a href="#s3"><span>3</span>Alpha decay</a>
+    <a href="#s4"><span>4</span>Beta decay</a>
+    <a href="#s5"><span>5</span>Gamma rays</a>
+    <a href="#s6"><span>6</span>Clocks</a>
+    <a href="#s7"><span>7</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>The law of decay</h2>
+<p class="lead-in">You have one atom of iodine-131. Its half-life is 8 days. It has sat there for 24 days. Is it due to go?</p>
+<p>No. A nucleus has no clock inside and keeps no record. In each second it has the same small chance to decay, whether it was made today or a year ago. Call that chance \(\lambda\).</p>
+<p>With one atom that is all you can say. With a great many, chance turns into a steady rate.</p>
+<div class="box key"><span class="tag">Key idea · Activity</span>
+\[
+A = \lambda N
+\]
+<p>\(N\) is how many nuclei there are and \(A\) is how many decay each second. One decay a second is a <b>becquerel</b>, Bq. An older unit, the curie, is \(3.7\times10^{10}\) Bq.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · From a fixed chance to a half-life</span>
+<p>Each decay takes away one nucleus, so \(dN/dt = -\lambda N\). Put the \(N\) on one side and add up:</p>
+\[
+\int_{N_0}^{N}\frac{dN'}{N'} = -\lambda\int_0^t dt'
+\]
+\[
+N = N_0\,e^{-\lambda t}.
+\]
+<p>Set \(N = N_0/2\). The time it takes is the half-life:</p>
+\[
+T_{1/2} = \frac{\ln 2}{\lambda} = \frac{0.6931}{\lambda}.
+\]
+<p>\(N_0\) has dropped out. So it does not matter how many you start with, or when you start to look. The mean life of a nucleus is \(1/\lambda\), which is 1.44 half-lives. A few that last long pull it up.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Iodine for a thyroid</span>
+<p>A capsule holds \(1.0\times10^{15}\) atoms of iodine-131, half-life 8.025 days. How active is it when new, and after 24 days?</p>
+<ol>
+<li><b>Chance each second.</b> \(8.025\) days is \(6.934\times10^5\) s, so \(\lambda = 0.6931/6.934\times10^5 = 1.00\times10^{-6}\).</li>
+<li><b>New.</b> \(A = 1.00\times10^{-6}\times1.0\times10^{15} = 1.00\times10^9\) Bq, or 1.00 GBq.</li>
+<li><b>Later.</b> 24 days is \(24/8.025 = 2.99\) half-lives. \(1.00\times2^{-2.99} = 0.126\) GBq.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A scan, one day on</span>
+<p>Technetium-99m has a half-life of 6.007 hours. How much of a dose is left after 24 hours?</p>
+<ol>
+<li><b>Half-lives.</b> \(24/6.007 = 3.995\).</li>
+<li><b>Left.</b> \(2^{-3.995} = 0.0627\), or 6.3%.</li>
+<li><b>Why doctors like it.</b> It lasts long enough to take a picture, and a day later it has nearly gone.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Two half-lives do not finish the job</span>
+<p>After one half-life half is left. After two, a quarter. It takes ten to get down to a thousandth. Each half-life takes half of what is there, not half of what there was.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Chains</h2>
+<p class="lead-in">Radon-222 lasts 3.8 days. The Earth is 4.5 billion years old. Why is there any radon in your basement?</p>
+<p>Because radium makes more of it all the time. And uranium makes the radium. Many nuclei decay into something that also decays.</p>
+<p>So a daughter has one pipe in and one pipe out. Its parent fills it, and its own decay drains it:</p>
+\[
+\frac{dN_2}{dt} = \lambda_1N_1 - \lambda_2N_2.
+\]
+<div class="box why"><span class="tag">Derivation · What the daughter does</span>
+<p>The parent goes as \(N_1 = N_0e^{-\lambda_1t}\). Try \(N_2 = ae^{-\lambda_1t} + be^{-\lambda_2t}\) in the equation. The first part needs \(a = \lambda_1N_0/(\lambda_2-\lambda_1)\). Starting with no daughter needs \(b = -a\). So</p>
+\[
+N_2 = \frac{\lambda_1N_0}{\lambda_2-\lambda_1}\left(e^{-\lambda_1t} - e^{-\lambda_2t}\right).
+\]
+<p>If the parent lives longer, the second part dies away first. Then the ratio of activities settles:</p>
+\[
+\frac{A_2}{A_1} \to \frac{\lambda_2}{\lambda_2-\lambda_1} = \frac{T_1}{T_1-T_2}.
+\]
+<p>The daughter is at its peak when it is made as fast as it goes, at \(t = \ln(\lambda_2/\lambda_1)/(\lambda_2-\lambda_1)\).</p>
+</div>
+<ul>
+<li><b>The parent lives far longer.</b> The ratio goes to 1. Each daughter decays as the next is made. This is <b>secular equilibrium</b>. In an old rock, every member of the uranium chain has the same activity.</li>
+<li><b>The parent lives a little longer.</b> The daughter ends up a little ahead of it, and the two fade together.</li>
+<li><b>The parent lives less long.</b> The parent runs out. The daughter is left to decay by itself.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · The generator after a day</span>
+<p>Hospitals buy molybdenum-99 (65.93 hours) and wash out the technetium-99m (6.007 hours) that it makes. They call this milking. What is there 24 hours after the last milking? Take every decay as making technetium-99m.</p>
+<ol>
+<li><b>Parent.</b> \(2^{-24/65.93} = 0.777\) of its starting activity.</li>
+<li><b>Daughter.</b> \(\frac{65.93}{65.93-6.007}\,(0.777 - 0.0627) = 0.786\).</li>
+<li><b>Read it.</b> In one day the daughter has caught up with the parent. Milk it again. The peak was at 22.8 hours.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Strontium and yttrium</span>
+<p>Strontium-90 (28.9 years) makes yttrium-90 (64.05 hours). Yttrium is washed out. What is its activity 8 days later, next to the strontium’s?</p>
+<ol>
+<li><b>Half-lives.</b> 8 days is 192 hours, or \(192/64.05 = 3.00\).</li>
+<li><b>The parent</b> has hardly changed, so the daughter climbs toward it as \(1 - 2^{-3.00} = 0.875\).</li>
+<li><b>Given time</b> the two are equal. Here it is 87.5% of the way.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Equal activity is not equal numbers</span>
+<p>In step, \(\lambda_1N_1 = \lambda_2N_2\). The long-lived parent must have far more atoms. One gram of radium goes with only 6.4 millionths of a gram of radon.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Alpha decay</h2>
+<p class="lead-in">An alpha leaves radium with 4.87 MeV. But to get out it must cross a wall 27 MeV high. How?</p>
+<p>First see why it wants to leave. Add the masses. Radium-226 weighs more than radon-222 and helium-4 together. The difference, \(Q\), is the energy released. A lone proton or neutron would cost energy to take out. An alpha is bound so tightly that it leaves with energy to spare.</p>
+<div class="box key"><span class="tag">Key idea · The alpha’s share</span>
+\[
+Q = (M_{\text{parent}} - M_{\text{left}} - M_{\text{He}})c^2
+\]
+\[
+K_\alpha = Q\,\frac{A-4}{A}
+\]
+<p>The two pieces fly apart with equal momentum. Energy is \(p^2/2m\), so the light piece gets nearly all of it. \(A\) is the parent’s.</p>
+</div>
+<p>Now the wall. Inside the nucleus the strong force holds the alpha. Just outside, that force is gone, and the alpha is pushed away by every proton left behind. Coming from far away, it would have to climb a hill:</p>
+\[
+V(r) = \frac{2Z\,(1.44\ \text{MeV·fm})}{r}.
+\]
+<p>The top is where the surfaces touch, at \(R = 1.2\,(A^{1/3} + 4^{1/3})\) fm. In these two lines \(Z\) and \(A\) belong to the nucleus that is left.</p>
+<p>In everyday physics the alpha stays in forever. But it is a wave, and a wave does not stop dead at a wall. It fades inside it. If the wall ends, a little comes out on the far side. That is <b>tunneling</b>.</p>
+<div class="box why"><span class="tag">Derivation · The chance to get through</span>
+<p>In a layer of thickness \(dr\) where the wall is above the alpha’s energy, the wave fades by \(e^{-\kappa\,dr}\), with \(\kappa = \sqrt{2m(V-Q)}/\hbar\). Chance goes as the wave squared. Multiply all the layers:</p>
+\[
+P = e^{-G},
+\]
+\[
+G = \frac{2}{\hbar}\int_R^{b}\!\sqrt{2m\,(V-Q)}\;dr.
+\]
+<p>The wall ends at \(b = 2Z(1.44)/Q\), where \(V\) has fallen to \(Q\). The integral can be done with \(r = b\cos^2u\):</p>
+\[
+G = \frac{2b\sqrt{2mQ}}{\hbar}\left[\arccos\sqrt{x} - \sqrt{x(1-x)}\right],
+\]
+<p>with \(x = R/b\). The alpha hits the wall about \(2.4\times10^{21}\) times a second, so \(\lambda = 2.4\times10^{21}\,e^{-G}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Radium-226</span>
+<p>Radium leaves radon behind: \(Z = 86\), \(A = 222\), and \(Q = 4.87\) MeV.</p>
+<ol>
+<li><b>Touching.</b> \(R = 1.2(222^{1/3} + 4^{1/3}) = 9.17\) fm.</li>
+<li><b>Wall.</b> \(V = 2(86)(1.44)/9.17 = 27.0\) MeV.</li>
+<li><b>Far edge.</b> \(b = 2(86)(1.44)/4.87 = 50.9\) fm. The wall is over 40 fm thick.</li>
+<li><b>Chance.</b> The integral gives \(G = 72.8\), so \(P = 2.4\times10^{-32}\).</li>
+<li><b>Half-life.</b> \(0.693/(2.4\times10^{21}\times2.4\times10^{-32})\) is about \(1.2\times10^{10}\) s, or 380 years. The measured value is 1,600.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Polonium-212</span>
+<p>Here \(Q = 8.95\) MeV and lead-208 is left. What changes?</p>
+<ol>
+<li><b>Wall.</b> \(V = 26.2\) MeV, almost the same.</li>
+<li><b>Far edge.</b> \(b = 2(82)(1.44)/8.95 = 26.4\) fm, half as far.</li>
+<li><b>Chance.</b> \(G = 32.3\), so \(P = 9.5\times10^{-15}\).</li>
+<li><b>Half-life.</b> About \(3\times10^{-8}\) s. The measured value is \(2.9\times10^{-7}\) s.</li>
+</ol>
+</div>
+<p>Look at the two together. The energy doubles and the half-life falls by a factor of \(10^{17}\). Geiger and Nuttall saw this pattern in 1911, long before anyone could explain it. With only the radius and the depth of the well put in, the formula gets within about ten times of most measured lives, over 24 powers of ten.</p>
+<div class="box mistake"><span class="tag">Common mistake · The alpha does not go over the wall</span>
+<p>It comes out at the far edge with energy \(Q\), not with the height of the wall. It never had more than \(Q\). Nothing is borrowed.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Beta decay</h2>
+<p class="lead-in">Carbon-14 has two neutrons too many. It could throw one out. It does not, because that costs 8 MeV. What else can it do?</p>
+<p>It can turn one into a proton. This is the work of the <b>weak force</b>, and there are three ways.</p>
+<table>
+<thead><tr><th>Way</th><th>What happens</th><th>Needs</th></tr></thead>
+<tbody>
+<tr><td>Beta minus</td><td>\(n \to p + e^- + \bar\nu\)</td><td>The atom with one more proton is lighter</td></tr>
+<tr><td>Beta plus</td><td>\(p \to n + e^+ + \nu\)</td><td>The atom with one fewer is lighter by more than 1.022 MeV</td></tr>
+<tr><td>Capture</td><td>\(p + e^- \to n + \nu\)</td><td>The atom with one fewer is lighter</td></tr>
+</tbody>
+</table>
+<p>The \(e^+\) is a <b>positron</b>, an electron with positive charge. The \(\nu\) is a <b>neutrino</b>. The number of nucleons stays the same. Only the mix changes.</p>
+<div class="box why"><span class="tag">Derivation · Where 1.022 MeV comes from</span>
+<p>Use whole atoms. In beta minus, the nucleus gains a proton and the atom gains the electron that was made. So the books balance, and \(Q\) is the plain difference of atomic masses.</p>
+<p>In beta plus, the nucleus loses a proton. The new atom has one electron too many, and a positron has been made as well. That is two electron masses more than the new atom needs:</p>
+\[
+Q_{\beta^+} = (M - M')c^2 - 2(0.511\ \text{MeV}).
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Fluorine-18</span>
+<p>Fluorine-18 (18.000937 u) turns into oxygen-18 (17.999160 u). PET scanners use its positrons. How much energy can one have?</p>
+<ol>
+<li><b>Masses.</b> \(18.000937 - 17.999160 = 0.001777\) u, or 1.655 MeV.</li>
+<li><b>Pay for two electrons.</b> \(1.655 - 1.022 = 0.633\) MeV at most.</li>
+<li><b>Later</b> the positron meets an electron and the two vanish. Two photons of 0.511 MeV fly off in opposite directions. The scanner catches both.</li>
+</ol>
+</div>
+<h3>The missing energy</h3>
+<p>Two pieces that fly apart share the energy in one fixed way. That is why each alpha emitter has sharp lines. So beta electrons should have one energy as well.</p>
+<p>They do not. They come out with every energy from zero up to a top value. For years it looked as if energy went missing. In 1930 Wolfgang Pauli proposed that a third piece, too shy to be seen, takes the rest. Cowan and Reines caught it in 1956, next to a reactor.</p>
+<div class="box ex"><span class="tag">Worked example · An electron from phosphorus</span>
+<p>Phosphorus-32 releases 1.711 MeV. One electron comes out with 0.684 MeV.</p>
+<ol>
+<li><b>Neutrino.</b> \(1.711 - 0.684 = 1.027\) MeV.</li>
+<li><b>Speed.</b> \(\gamma = 1 + 0.684/0.511 = 2.339\), so \(v/c = \sqrt{1 - 1/2.339^2} = 0.904\).</li>
+<li><b>On average</b> the electron gets 0.72 MeV in this model. The neutrino gets more than half.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A slow one from carbon</span>
+<p>Carbon-14 releases only 156.5 keV. One electron leaves with 50 keV.</p>
+<ol>
+<li><b>Neutrino.</b> \(156.5 - 50 = 106.5\) keV.</li>
+<li><b>Speed.</b> \(\gamma = 1 + 50/511 = 1.098\), so \(v/c = 0.413\).</li>
+<li><b>Use.</b> Electrons this weak stop in a sheet of plastic wrap or in dead skin. So carbon-14 is a handy label in a laboratory.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The electron was not inside</span>
+<p>No electron was waiting in the nucleus. It is made in the decay, just as a photon is made when an atom drops to a lower level.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Gamma rays</h2>
+<p class="lead-in">Cobalt-60 is called a gamma source. But cobalt-60 makes no gamma rays. What does?</p>
+<p>Nickel-60 does. Cobalt-60 turns into nickel-60 by beta decay and leaves it excited, high on its ladder of levels. The nickel then drops, and each drop sends out one photon. Most nuclei do this within \(10^{-12}\) s.</p>
+<figure class="fig"><svg viewBox="0 0 360 210" role="img" aria-label="Energy levels. Cobalt-60 decays to nickel-60 at 2.506 MeV, which drops to 1.333 MeV and then to zero, with a gamma ray each time"><line x1="14.0" y1="30.0" x2="112.0" y2="30.0" stroke="var(--text)" stroke-width="2.5"/><text x="63.0" y="22.0" fill="var(--text)" text-anchor="middle" font-size="12">cobalt-60</text><line x1="170.0" y1="48.0" x2="290.0" y2="48.0" stroke="var(--text)" stroke-width="2.5"/><text x="298.0" y="52.0" fill="var(--text)" text-anchor="start" font-size="12">2.506 MeV</text><line x1="170.0" y1="112.0" x2="290.0" y2="112.0" stroke="var(--text)" stroke-width="2.5"/><text x="298.0" y="116.0" fill="var(--text)" text-anchor="start" font-size="12">1.333 MeV</text><line x1="170.0" y1="182.0" x2="290.0" y2="182.0" stroke="var(--text)" stroke-width="2.5"/><text x="298.0" y="186.0" fill="var(--text)" text-anchor="start" font-size="12">0</text><line x1="112.0" y1="31.0" x2="163.3" y2="45.1" stroke="var(--teal)" stroke-width="2"/><polygon points="170.0,47.0 160.3,48.5 162.4,40.8" fill="var(--teal)"/><text x="122.0" y="58.0" fill="var(--teal)" text-anchor="middle" font-size="12">electron</text><line x1="205.0" y1="49.0" x2="205.0" y2="104.0" stroke="var(--gold)" stroke-width="2"/><polygon points="205.0,111.0 201.0,102.0 209.0,102.0" fill="var(--gold)"/><text x="213.0" y="84.0" fill="var(--gold)" text-anchor="start" font-size="12">1.173 MeV</text><line x1="240.0" y1="113.0" x2="240.0" y2="174.0" stroke="var(--gold)" stroke-width="2"/><polygon points="240.0,181.0 236.0,172.0 244.0,172.0" fill="var(--gold)"/><text x="248.0" y="151.0" fill="var(--gold)" text-anchor="start" font-size="12">1.333 MeV</text><text x="230.0" y="201.0" fill="var(--text)" text-anchor="middle" font-size="12">nickel-60</text></svg><figcaption>Cobalt-60 makes an electron and leaves nickel-60 excited. The nickel drops twice and sends out two photons.</figcaption></figure>
+<div class="box key"><span class="tag">Key idea · A gamma’s energy is a gap</span>
+\[
+E_\gamma = E_{\text{upper}} - E_{\text{lower}}
+\]
+<p>Each nuclide has its own ladder, so its gamma lines name it. \(Z\) and \(A\) do not change.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The kick</span>
+<p>Barium-137 drops by 0.662 MeV and sends out a photon. How long is the wave? How hard does the nucleus kick back?</p>
+<ol>
+<li><b>Wavelength.</b> \(\lambda = 1240/0.662 = 1870\) fm, a hundred times a nucleus and a hundredth of an atom.</li>
+<li><b>Momentum.</b> The nucleus gets \(pc = 0.662\) MeV.</li>
+<li><b>Energy.</b> \(\frac{0.662^2}{2(137)(931.5)} = 1.7\times10^{-6}\) MeV, or 1.7 eV. The photon keeps nearly all.</li>
+</ol>
+</div>
+<p>A few upper levels last much longer than the rest, because the drop needs a large change of spin. The letter m marks them. Technetium-99m holds on for 6 hours and then sends out 140 keV. That is a gift to medicine. It gives a clean gamma ray, with no beta particle to do harm.</p>
+<figure class="fig"><svg viewBox="0 0 360 214" role="img" aria-label="A chart of neutrons across and protons up. Alpha decay moves two left and two down. Beta minus moves one left and one up. Beta plus moves one right and one down"><line x1="70.0" y1="10.0" x2="70.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="10.0" x2="250.0" y2="10.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="106.0" y1="10.0" x2="106.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="46.0" x2="250.0" y2="46.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="142.0" y1="10.0" x2="142.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="82.0" x2="250.0" y2="82.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="178.0" y1="10.0" x2="178.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="118.0" x2="250.0" y2="118.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="214.0" y1="10.0" x2="214.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="154.0" x2="250.0" y2="154.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="250.0" y1="10.0" x2="250.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><line x1="70.0" y1="190.0" x2="250.0" y2="190.0" stroke="var(--text-muted)" stroke-width="0.6"/><circle cx="196.0" cy="100.0" r="9" fill="var(--text)"/><circle cx="124.0" cy="172.0" r="7" fill="var(--red)"/><line x1="187.5" y1="108.5" x2="135.3" y2="160.7" stroke="var(--red)" stroke-width="2"/><polygon points="130.4,165.6 133.9,156.4 139.6,162.1" fill="var(--red)"/><circle cx="160.0" cy="64.0" r="7" fill="var(--teal)"/><line x1="187.5" y1="91.5" x2="171.3" y2="75.3" stroke="var(--teal)" stroke-width="2"/><polygon points="166.4,70.4 175.6,73.9 169.9,79.6" fill="var(--teal)"/><circle cx="232.0" cy="136.0" r="7" fill="var(--pink)"/><line x1="204.5" y1="108.5" x2="220.7" y2="124.7" stroke="var(--pink)" stroke-width="2"/><polygon points="225.6,129.6 216.4,126.1 222.1,120.4" fill="var(--pink)"/><text x="262.0" y="70.0" fill="var(--teal)" text-anchor="start" font-size="12">electron out</text><text x="262.0" y="140.0" fill="var(--pink)" text-anchor="start" font-size="12">positron out</text><text x="262.0" y="155.0" fill="var(--pink)" text-anchor="start" font-size="12">or capture</text><text x="262.0" y="178.0" fill="var(--red)" text-anchor="start" font-size="12">alpha out</text><text x="160.0" y="206.0" fill="var(--text)" text-anchor="middle" font-size="12">neutrons →</text><text x="52" y="100" fill="var(--text)" text-anchor="middle" font-size="12" transform="rotate(-90 52 100)">protons →</text></svg><figcaption>Where each decay takes a nucleus. Gamma decay leaves it in the same square.</figcaption></figure>
+<div class="box mistake"><span class="tag">Common mistake · Gamma decay does not change the element</span>
+<p>A photon has no charge. The nucleus after is the same nuclide, lower in energy.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>Clocks</h2>
+<p class="lead-in">A plank from a sunken boat has 70% of the carbon-14 of living wood. When was the tree cut down?</p>
+<p>Decay does not care about heat, pressure or chemistry. So it makes a good clock. You need to know how much there was at the start, and that nothing has got in or out.</p>
+<div class="box key"><span class="tag">Key idea · Two ways to read it</span>
+<p>From what is left:</p>
+\[
+t = \frac{T_{1/2}}{\ln 2}\,\ln\frac{N_0}{N}.
+\]
+<p>From what it has become, with \(D\) daughters for \(P\) parents left:</p>
+\[
+t = \frac{T_{1/2}}{\ln 2}\,\ln\!\left(1 + \frac{D}{P}\right).
+\]
+<p>The second follows from the first, because \(N_0 = P + D\).</p>
+</div>
+<p>Cosmic rays make carbon-14 in the air all the time. Living things take it in with their food, and their share stays level. When they die it starts to fall.</p>
+<div class="box ex"><span class="tag">Worked example · The boat</span>
+<p>The plank has 70% left, and carbon-14 has a half-life of 5,700 years.</p>
+<ol>
+<li><b>Logarithm.</b> \(\ln(100/70) = 0.3567\).</li>
+<li><b>Age.</b> \(\frac{5700}{0.6931}\times0.3567 = 2930\) years.</li>
+<li><b>Check.</b> That is 0.51 of a half-life. \(2^{-0.51} = 0.70\).</li>
+</ol>
+</div>
+<p>Carbon works back to about 50,000 years. Rocks need slower clocks. A zircon crystal takes in uranium when it forms and keeps lead out. So all the lead in it was once uranium.</p>
+<div class="box ex"><span class="tag">Worked example · The zircon</span>
+<p>A zircon has 0.50 atoms of lead-206 for each atom of uranium-238, half-life 4.463 billion years.</p>
+<ol>
+<li><b>At the start</b> there were 1.50 uranium atoms for each one now.</li>
+<li><b>Age.</b> \(\frac{4.463}{0.6931}\ln 1.50 = 2.61\) billion years.</li>
+<li><b>Check with the other clock.</b> Uranium-235 halves every 0.704 billion years and ends as lead-207. There should be \(2^{2.61/0.704} - 1 = 12\) of those for each atom left. If the two clocks disagree, lead has leaked out.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The daughter ratio is not the fraction gone</span>
+<p>With \(D/P = 1\), half has gone. With \(D/P = 3\), three quarters has. Use \(\ln(1 + D/P)\), not \(\ln(D/P)\).</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">7</span>What the model leaves out</h2>
+<ul>
+<li><b>Branches.</b> Some nuclides decay in more than one way. Potassium-40 makes calcium nine times out of ten and argon once. Each way has its own share of \(\lambda\), and the shares add.</li>
+<li><b>The alpha has to form.</b> The tunneling model takes it as ready and waiting. In polonium-210, with a magic number of neutrons, it forms rarely, and the model is a hundred times too fast.</li>
+<li><b>The pull on the electron.</b> The beta lab counts ways to share the energy. It leaves out the nucleus pulling the electron back, so its mean energies are a little high.</li>
+<li><b>The air has changed.</b> Carbon-14 in the air has gone up and down. Real dates are corrected with tree rings.</li>
+<li><b>Chance in small samples.</b> The curves are for averages. Unit 4 deals with the scatter.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Alpha_decay" target="_blank" rel="noopener">Wikipedia, Alpha decay</a>: tunneling, and why the alpha is the piece that leaves.</li>
+<li><a href="https://en.wikipedia.org/wiki/Geiger%E2%80%93Nuttall_law" target="_blank" rel="noopener">Wikipedia, Geiger–Nuttall law</a>: the 1911 pattern.</li>
+<li><a href="https://en.wikipedia.org/wiki/Beta_decay" target="_blank" rel="noopener">Wikipedia, Beta decay</a>: the three ways and the two electron masses.</li>
+<li><a href="https://en.wikipedia.org/wiki/Neutrino" target="_blank" rel="noopener">Wikipedia, Neutrino</a>: Pauli in 1930, Cowan and Reines in 1956.</li>
+<li><a href="https://en.wikipedia.org/wiki/Gamma_ray" target="_blank" rel="noopener">Wikipedia, Gamma ray</a>: how fast an excited nucleus drops.</li>
+<li><a href="https://en.wikipedia.org/wiki/Technetium-99m_generator" target="_blank" rel="noopener">Wikipedia, Technetium-99m generator</a>: milking a parent for its daughter.</li>
+<li><a href="https://en.wikipedia.org/wiki/Secular_equilibrium" target="_blank" rel="noopener">Wikipedia, Secular equilibrium</a>: parents that hardly fade.</li>
+<li><a href="https://en.wikipedia.org/wiki/Radiocarbon_dating" target="_blank" rel="noopener">Wikipedia, Radiocarbon dating</a>: the limit near 50,000 years.</li>
+<li><a href="https://en.wikipedia.org/wiki/Uranium%E2%80%93lead_dating" target="_blank" rel="noopener">Wikipedia, Uranium–lead dating</a>: zircon, and two clocks that check each other.</li>
+<li><a href="https://en.wikipedia.org/wiki/Potassium-40" target="_blank" rel="noopener">Wikipedia, Potassium-40</a>: a nuclide with two ways to go.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

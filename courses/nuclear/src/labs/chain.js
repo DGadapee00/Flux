@@ -6,6 +6,8 @@ import { C, alpha, clamp, fmt, makeLab, span } from './make.js';
 const { log10, max, min } = Math;
 const hours = (h) => span(h * HOUR);
 const MOST = 10;
+/** A share as a percent. Next to nothing is called that. */
+const part = (x) => (x > 0 && x < 1e-4 ? 'under 0.01%' : `${fmt(100 * x)}%`);
 
 export default makeLab({
   id: 'chain',
@@ -53,7 +55,7 @@ export default makeLab({
       B.rect(x - jar / 2, y, x + jar / 2, top + tall, alpha(ink[k], 0.45));
       B.path([[x - jar / 2, top], [x - jar / 2, top + tall], [x + jar / 2, top + tall], [x + jar / 2, top]], { color: C.text, width: 2 });
       B.say(k ? 'daughter' : 'parent', x, top + tall + 16, { color: ink[k], bold: true });
-      if (!B.blind) B.say(`${fmt(100 * full[k])}%`, x, top - 14, { color: C.text });
+      if (!B.blind) B.say(`${part(full[k])}`, x, top - 14, { color: C.text });
     });
     B.arrow(X[0] + jar / 2 + 4, top + tall * 0.5, X[1] - jar / 2 - 4, top + tall * 0.5, C.muted, 3);
     if (!B.small) B.say('level in each jar: its activity', a.x0 + w / 2, a.y0 + 10);
@@ -72,7 +74,7 @@ export default makeLab({
   },
   law: () => [String.raw`\frac{dN_2}{dt} = \lambda_1N_1 - \lambda_2N_2`, String.raw`\frac{A_2}{A_1}\to\frac{\lambda_2}{\lambda_2-\lambda_1}`],
   liveRows: (s, c) => kv('Time', hours(c.t)) + kv('Since the last milking', hours(c.t - s.m * c.T2)) + kv('Daughter ÷ parent', fmt(c.ratio)) + kv('Most daughter after', hours(c.best * c.T2)),
-  readout: (s, c) => cells([['Time', hours(c.t)], ['Parent', `${fmt(100 * c.one)}%`], ['Daughter', `${fmt(100 * c.two)}%`], ['Daughter ÷ parent', fmt(c.ratio)]]),
+  readout: (s, c) => cells([['Time', hours(c.t)], ['Parent', `${part(c.one)}`], ['Daughter', `${part(c.two)}`], ['Daughter ÷ parent', fmt(c.ratio)]]),
   coach(s, c) {
     const r = c.T1 / c.T2;
     if (s.x - s.m < 0.3) return { title: 'Freshly milked', body: 'The daughter has been washed out. The parent is still making it at the same rate, so it starts to fill again at once.' };

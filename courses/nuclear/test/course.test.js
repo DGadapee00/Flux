@@ -120,6 +120,21 @@ test('each unit has enough problems of each kind', () => {
   assert.ok(varied.length / PROBLEMS.length >= 0.6, `varied ${varied.length} of ${PROBLEMS.length}`);
 });
 
+test('the browser check can answer the first problem of a unit, and can reset the first four labs', async () => {
+  for (const { id } of EXAMS) { const part = problemsForExam(id)[0].parts[0]; assert.equal(part.id, 'value', id); assert.equal(part.kind, 'numeric', id); }
+  for (const id of Object.keys(OLD.labs)) if (LAB_META[id]) { const lab = await loadLab(id); assert.equal(lab.scenarios[0].id, 'base', id); assert.ok(Object.keys(lab.ranges).length, id); }
+});
+
+test('the right answer has no favorite place, and no answer is the same in every version', () => {
+  const places = [];
+  for (const p of PROBLEMS) {
+    for (const part of p.parts) if (part.kind === 'choice' && part.options.length > 2) for (const seed of SEEDS.slice(0, 6)) places.push(part.options.findIndex((o) => o.value === part.correct(instance(p, seed).$)));
+    if (p.parts.length > 1 && Object.keys(p.vars).length) for (const part of p.parts) if (part.kind === 'numeric') assert.ok(new Set(SEEDS.map((seed) => expected(part, instance(p, seed).$))).size > 1, `${p.id} ${part.id} never varies`);
+  }
+  const first = places.filter((i) => i === 0).length / places.length;
+  assert.ok(first < 0.45, `right answer listed first ${Math.round(100 * first)}% of the time`);
+});
+
 test('problems read well in every version', () => {
   for (const p of PROBLEMS) {
     assert.ok(sectionForProblem(p)?.section, p.id);
@@ -191,7 +206,7 @@ test('a problem’s lab shows its setup, agrees with it, and leaves the answer o
       p.sim.setup(s, $);
       for (const [key, [lo, hi]] of Object.entries(lab.ranges)) assert.ok(s[key] >= lo - 1e-9 && s[key] <= hi + 1e-9, `${p.id}: ${key} = ${s[key]} is off the slider`);
       for (const [key, values] of Object.entries(lab.choices)) assert.ok(values.includes(s[key]), `${p.id}: ${key} = ${s[key]} is not on the menu`);
-      const got = p.sim.read(lab.compute(s), s);
+      const got = p.sim.read(lab.compute(s), s, $);
       assert.ok(Object.keys(got).length, p.id);
       for (const [id, v] of Object.entries(got)) near(v, expected(p.parts.find((x) => x.id === id), $), p.labTol ?? 0.01, `${p.id} ${id} in the lab`);
       const text = render({ ...inst, $ }).text;

@@ -2,6 +2,7 @@ import { CHAPTER_TITLES, EXAMS } from '../data/catalog.js';
 
 /** Each unit's file, and the lab each of its sections opens. There is one section for a chapter, then the limits. */
 const FILES = {
+  u2: { file: 'u2-decay.html', load: () => import('./content/u2-decay.html?raw'), labs: ['decay', 'chain', 'alpha', 'beta', null, 'decay'] },
   u1: { file: 'u1-nucleus.html', load: () => import('./content/u1-nucleus.html?raw'), labs: ['probe', null, 'binding', 'pull'] },
 };
 const first = (labs, i) => labs[i] && labs.indexOf(labs[i]) === i;

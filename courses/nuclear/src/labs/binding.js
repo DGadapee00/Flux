@@ -12,19 +12,24 @@ export default makeLab({
   title: 'Mass defect',
   hint: 'Drag the yellow bead along the curve to weigh another nucleus.',
   scenarios: [
-    { id: 'helium', name: 'Helium-4', set: { id: 'He-4' } },
-    { id: 'deuteron', name: 'Hydrogen-2, the loosest', set: { id: 'H-2' } },
-    { id: 'carbon', name: 'Carbon-12', set: { id: 'C-12' } },
-    { id: 'iron', name: 'Iron-56', set: { id: 'Fe-56' } },
-    { id: 'nickel', name: 'Nickel-62', set: { id: 'Ni-62' } },
-    { id: 'uranium', name: 'Uranium-235', set: { id: 'U-235' } },
+    { id: 'base', name: 'Helium-4', set: { id: 'He-4', A: 4 } },
+    { id: 'deuteron', name: 'Hydrogen-2, the loosest', set: { id: 'H-2', A: 2 } },
+    { id: 'carbon', name: 'Carbon-12', set: { id: 'C-12', A: 12 } },
+    { id: 'iron', name: 'Iron-56', set: { id: 'Fe-56', A: 56 } },
+    { id: 'nickel', name: 'Nickel-62', set: { id: 'Ni-62', A: 62 } },
+    { id: 'uranium', name: 'Uranium-235', set: { id: 'U-235', A: 235 } },
   ],
   menus: [{ key: 'id', label: 'Nucleus', options: CURVE.map((k) => [k, `${nuclide(k).name}-${nuclide(k).A}`]) }],
-  note: 'Masses are for whole atoms. The electrons are the same on both sides, so they cancel.',
+  sliders: [{ key: 'A', label: 'Nucleons, A', min: 2, max: 239, step: 1 }],
+  settle(s, key) {
+    if (key === 'id') s.A = nuclide(s.id).A;
+    else if (nuclide(s.id).A !== s.A) s.id = ALL.reduce((best, x) => (Math.abs(x.A - s.A) < Math.abs(best.A - s.A) ? x : best)).key;
+  },
+  note: 'The slider goes to the nearest nucleus on the curve. Masses are for whole atoms. The electrons are the same on both sides, so they cancel.',
   compute: (s) => bindingOf(s.id),
   predictions: [
-    { id: 'binding-iron', scenario: 'helium', ask: 'Swap helium-4 for iron-56. What happens to the binding energy of each nucleon?', apply(s) { s.id = 'Fe-56'; }, watch: [{ id: 'per', label: 'Binding energy per nucleon', get: (c) => c.per }], expect: { per: 'bigger' }, why: 'The force between nucleons is short. Up to iron, each new nucleon has more neighbors close enough to pull on it.' },
-    { id: 'binding-uranium', scenario: 'iron', ask: 'Swap iron-56 for uranium-235. Watch both the total and the share of each nucleon.', apply(s) { s.id = 'U-235'; }, watch: [{ id: 'B', label: 'Total binding energy', get: (c) => c.B }, { id: 'per', label: 'Per nucleon', get: (c) => c.per }], expect: { B: 'bigger', per: 'smaller' }, why: 'There are four times as many nucleons, so the total is larger. But 92 protons push each other apart across the whole nucleus, so each nucleon is held less tightly.' },
+    { id: 'binding-iron', scenario: 'base', ask: 'Swap helium-4 for iron-56. What happens to the binding energy of each nucleon?', apply(s) { Object.assign(s, { id: 'Fe-56', A: 56 }); }, watch: [{ id: 'per', label: 'Binding energy per nucleon', get: (c) => c.per }], expect: { per: 'bigger' }, why: 'The force between nucleons is short. Up to iron, each new nucleon has more neighbors close enough to pull on it.' },
+    { id: 'binding-uranium', scenario: 'iron', ask: 'Swap iron-56 for uranium-235. Watch both the total and the share of each nucleon.', apply(s) { Object.assign(s, { id: 'U-235', A: 235 }); }, watch: [{ id: 'B', label: 'Total binding energy', get: (c) => c.B }, { id: 'per', label: 'Per nucleon', get: (c) => c.per }], expect: { B: 'bigger', per: 'smaller' }, why: 'There are four times as many nucleons, so the total is larger. But 92 protons push each other apart across the whole nucleus, so each nucleon is held less tightly.' },
   ],
   draw(B, s, c) {
     const [a, b] = B.halves(B.small ? 0.47 : 0.48);
@@ -66,7 +71,7 @@ export default makeLab({
     const P = B.chart(b, { lo: 0, hi: 245, label: 'Nucleons, A' }, { lo: 0, hi: 9.4, label: 'MeV per nucleon', ticks: [0, 2, 4, 6, 8] });
     P.curve(ALL.map((x) => [x.A, x.per]), { color: alpha(C.teal, 0.8), width: 1.5 });
     for (const x of ALL) P.dot(x.A, x.per, 2, C.teal);
-    P.bead('nucleus', c.A, c.per, (q, A, per) => { q.id = ALL.reduce((best, x) => (Math.abs(x.A - A) + 3 * Math.abs(x.per - per) < Math.abs(best.A - A) + 3 * Math.abs(best.per - per) ? x : best)).key; });
+    P.bead('nucleus', c.A, c.per, (q, A, per) => { const x0 = ALL.reduce((best, x) => (Math.abs(x.A - A) + 3 * Math.abs(x.per - per) < Math.abs(best.A - A) + 3 * Math.abs(best.per - per) ? x : best)); Object.assign(q, { id: x0.key, A: x0.A }); });
     P.note(`${fmt(c.per)} MeV`, c.A, c.per, { dy: 20, dx: c.A < 40 ? 34 : 0, color: C.yellow, bold: true, over: true });
   },
   law: () => [String.raw`\Delta m = Z m_{\text{H}} + N m_n - M`, String.raw`B = \Delta m\,c^2`],

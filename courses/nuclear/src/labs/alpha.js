@@ -29,12 +29,12 @@ export default makeLab({
   settle(s, key) { if (key === 'id') s.Q = q3(OF[s.id].Q); },
   compute(s) { const o = OF[s.id]; return { ...o, ...alphaDecay({ Z: o.Z, A: o.A, Q: s.Q }), Q: s.Q, real: Math.abs(s.Q - q3(o.Q)) < 0.006 }; },
   predictions: [
-    { id: 'alpha-up', scenario: 'radium', ask: 'Raise the alpha’s energy from 4.87 to 5.87 MeV, one fifth more. What happens to the half-life?', apply(s) { s.Q = 5.87; }, watch: [{ id: 'half', label: 'Half-life', get: (c) => c.half }], mode: 'factor', factors: [0.8, 0.5, 0.01, 1e-5], tol: 1, expect: { half: 1e-5 }, why: 'The chance to get through goes as e to a large negative number. One more MeV makes that number smaller by 12 or so, and that is a factor of a hundred thousand.' },
+    { id: 'alpha-up', scenario: 'radium', ask: 'Raise the alpha’s energy from 4.87 to 5.87 MeV, one fifth more. What happens to the half-life?', apply(s) { s.Q = 5.87; }, watch: [{ id: 'half', label: 'Half-life', get: (c) => c.half }], mode: 'factor', factors: [0.8, 0.5, 0.01, 1e-6], tol: 1.5, expect: { half: 1e-6 }, why: 'The chance to get through goes as e to a large negative number. One more MeV makes that number smaller by 13 or so, and e to the 13 is about half a million.' },
     { id: 'alpha-wall', scenario: 'radium', ask: 'Raise the energy to 6 MeV. What happens to the distance at which the alpha comes out of the wall?', apply(s) { s.Q = 6; }, watch: [{ id: 'out', label: 'Outer edge of the wall', get: (c) => c.out }, { id: 'height', label: 'Top of the wall', get: (c) => c.height }], expect: { out: 'smaller', height: 'same' }, why: 'The wall ends where the electric energy has fallen to Q. A higher Q meets the slope closer in. The top of the wall depends only on charge and radius.' },
   ],
   draw(B, s, c) {
     const [a, b] = B.halves(B.small ? 0.52 : 0.52);
-    const P = B.chart(a, { lo: 0, hi: 80, label: 'Distance, fm', ticks: [0, 20, 40, 60, 80] }, { lo: -12, hi: 32, label: 'Energy, MeV', ticks: [0, 10, 20, 30] });
+    const P = B.chart(a, { lo: 0, hi: 80, label: 'Distance, fm', ticks: [0, 20, 40, 60, 80], ...(B.blind ? { text: () => '' } : {}) }, { lo: -12, hi: 32, label: 'Energy, MeV', ticks: [0, 10, 20, 30], ...(B.blind ? { text: () => '' } : {}) });
     const V = (r) => (r < c.R ? -12 : (2 * c.Z * E2) / r);
     const wall = [[c.R, c.height], ...Array.from({ length: 120 }, (_, i) => { const r = c.R + ((80 - c.R) * (i + 1)) / 120; return [r, V(r)]; })];
     if (!B.blind) P.area([...wall.filter(([r]) => r <= c.out)].map(([r, v]) => [r, v]), alpha(C.red, 0.12));
