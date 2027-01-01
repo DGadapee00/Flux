@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 export default defineConfig({
   base: './',
   server: {
-    port: 5205,
+    port: 5303,
     strictPort: true,
     open: false,
   },

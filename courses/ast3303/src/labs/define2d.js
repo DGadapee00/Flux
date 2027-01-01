@@ -34,7 +34,7 @@ export function defineLab(spec) {
     coach: () => ({ title: '', body: '' }),
     plot: () => null,
     pointer: null,
-    app: true,
+    app: false,
     ...spec,
     kind: 'plot2d',
   });

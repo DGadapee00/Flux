@@ -45,3 +45,21 @@ body.plot-lab #hint-plane {
   flex: 0 0 84px;
   width: 84px;
 }
+
+/* A figure in the notes: its own drawing, never wider than the text. */
+.nt-doc .fig { margin: 18px 0; }
+.nt-doc .fig svg {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: 12px;
+}
+.nt-doc .fig figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: .88em;
+  text-align: center;
+}
