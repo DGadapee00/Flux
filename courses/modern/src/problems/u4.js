@@ -62,12 +62,12 @@ q('5', '5.1', 'rutherford', 1, {
   vars: { foil: choice(['gold', 'gold (Z = 79)'], ['silver', 'silver (Z = 47)'], ['aluminum', 'aluminum (Z = 13)']), K: range(4, 8, 0.1, 'MeV') },
   derive: ($) => ({ Z: FOILS[$.foil].Z, b: 0 }),
   text: (T) => `An alpha particle with ${T.K} MeV goes straight at a nucleus of ${T.foil}. It has a charge of 2e. How close does it get, in fm, before it turns back? Use ke² = 1.44 MeV fm.`,
-  parts: [val('d', 'closest distance', 'fm', ($) => (2 * $.Z * KE2) / $.K, [[($) => ($.Z * KE2) / $.K, 'The alpha particle has two charges.'], [($) => sqrt((2 * $.Z * KE2) / $.K), 'That would be for force. Energy goes as 1/r, not 1/r².']])],
+  parts: [val('value', 'closest distance', 'fm', ($) => (2 * $.Z * KE2) / $.K, [[($) => ($.Z * KE2) / $.K, 'The alpha particle has two charges.'], [($) => sqrt((2 * $.Z * KE2) / $.K), 'That would be for force. Energy goes as 1/r, not 1/r².']])],
   hints: ['At the turning point its kinetic energy has become electric energy.', 'K = 2Z ke²/r.'],
   steps: ($) => [String.raw`$r = \frac{2\times${$.Z}\times1.44}{${$.K}} = ${n3((2 * $.Z * KE2) / $.K)}$ fm`],
-  second: ($) => ({ d: ((KC * 2 * $.Z * QE * QE) / ($.K * 1e6 * QE)) * 1e15 }),
-  sim: { scenario: 'head', setup(s, $) { s.foil = $.foil; s.K = $.K; s.b = 0; }, read: (x) => ({ d: x.near }) },
-  cases: [['5 MeV on gold', { foil: 'gold', K: 5 }, { d: 45.5 }]],
+  second: ($) => ({ value: ((KC * 2 * $.Z * QE * QE) / ($.K * 1e6 * QE)) * 1e15 }),
+  sim: { scenario: 'head', setup(s, $) { s.foil = $.foil; s.K = $.K; s.b = 0; }, read: (x) => ({ value: x.near }) },
+  cases: [['5 MeV on gold', { foil: 'gold', K: 5 }, { value: 45.5 }]],
 });
 q('6', '5.1', 'rutherford', 1, {
   title: 'What bounced back means', kind: 'conceptual', varies: 'the foil',

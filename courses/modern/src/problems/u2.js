@@ -14,13 +14,13 @@ q('5', '3.1', 'blackbody', 1, {
   vars: { what: choice(['star', 'A star'], ['oven', 'The wall of a furnace'], ['wire', 'A hot wire']), um: range(0.4, 2.4, 0.05, 'µm') },
   text: (T) => `${T.what} glows like a black body, and its light is strongest at ${T.um} µm. Find its temperature, and the power that leaves each square metre. Use 2898 µm K for the peak rule and σ = 5.67 × 10⁻⁸ W/(m² K⁴).`,
   parts: [
-    val('T', 'temperature', 'K', ($) => WIEN / $.um, [[($) => WIEN * $.um, 'Peak times temperature is fixed, so divide.']]),
+    val('value', 'temperature', 'K', ($) => WIEN / $.um, [[($) => WIEN * $.um, 'Peak times temperature is fixed, so divide.']]),
     val('p', 'power from each m²', 'W/m²', ($) => SIGMA * (WIEN / $.um) ** 4, [[($) => SIGMA * (WIEN / $.um), 'The temperature goes in to the fourth power.'], [($) => SIGMA * (WIEN / $.um - 273) ** 4, 'Keep kelvin. Do not turn it into Celsius.']], { tol: 0.03 }),
   ],
   hints: ['λ(peak) T = 2898 µm K.', 'Then P/A = σT⁴, with T in kelvin.'],
   steps: ($) => { const T = WIEN / $.um; return [String.raw`$T = 2898/${$.um} = ${n3(T)}$ K`, String.raw`$P/A = 5.67\times10^{-8}\times(${n3(T)})^4 = ${n3(SIGMA * T ** 4)}$ W/m²`]; },
-  second: ($) => { let [a, b] = [1, 12]; for (let i = 0; i < 80; i++) { const x = (a + b) / 2; if (5 * (1 - Math.exp(-x)) > x) a = x; else b = x; } const T = (H * CL) / (KB * a * $.um * 1e-6); return { T, p: (2 * PI ** 5 * (KB * T) ** 4) / (15 * H ** 3 * CL ** 2) }; },
-  cases: [['a peak at 1 µm', { what: 'wire', um: 1 }, { T: 2898, p: 4.0e6 }]],
+  second: ($) => { let [a, b] = [1, 12]; for (let i = 0; i < 80; i++) { const x = (a + b) / 2; if (5 * (1 - Math.exp(-x)) > x) a = x; else b = x; } const T = (H * CL) / (KB * a * $.um * 1e-6); return { value: T, p: (2 * PI ** 5 * (KB * T) ** 4) / (15 * H ** 3 * CL ** 2) }; },
+  cases: [['a peak at 1 µm', { what: 'wire', um: 1 }, { value: 2898, p: 4.0e6 }]],
 });
 q('1.energy', '3.2', 'photon', 1, {
   title: 'Energy of one photon', lab: 'photoelectric', varies: 'the source',
