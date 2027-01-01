@@ -25,7 +25,7 @@ export const U1 = [
   base('2', '1.1', 'modulus', {
     title: 'How far is that star?',
     vars: { M: choice([-3, '−3.0'], [0, '0.0'], [0.6, '0.6'], [1.5, '1.5'], [4.8, '4.8']), m: range(7, 16, 0.5) },
-    valid: ($) => $.m - $.M > 3, at: { M: 0.6, m: 11 },
+    valid: ($) => { const d = 10 ** (($.m - $.M + 5) / 5); return d > 300 && d < 60000; }, at: { M: 0.6, m: 11 },
     text: (T) => `A star high above the disc, clear of dust, has magnitude ${T.m}. Its type has absolute magnitude ${T.M}. How far away is it, in parsecs?`,
     parts: [num('d', ($) => 10 ** (($.m - $.M + 5) / 5), 'pc', { label: 'distance', traps: [[($) => 10 ** (($.m - $.M) / 5), 'That leaves out the 10 parsecs in the definition. Multiply by 10.'], [($) => 10 * 10 ** (($.m - $.M) / 2.5), 'Brightness falls as the square of distance. Divide by 5, not 2.5.']] })],
     hints: ['m − M = 5 log₁₀(d / 10 pc).', 'Divide the difference by 5, raise 10 to that power, and multiply by 10 pc.'],
@@ -184,7 +184,7 @@ export const U1 = [
     title: 'The whole velocity', level: 3,
     vars: { p: choice([0.04, '0.040'], [0.05, '0.050'], [0.1, '0.100'], [0.125, '0.125']), mu: range(0.2, 1.6, 0.1, 'arcseconds'), s: range(0.04, 0.3, 0.02, 'nm'), way: choice(['red', 'longer'], ['blue', 'shorter']) },
     valid: ($) => (4.74 * $.mu) / $.p < 250, at: { p: 0.1, mu: 1, s: 0.08, way: 'blue' },
-    text: (T) => `A star’s parallax is ${T.p} arcseconds. It drifts ${T.mu} arcseconds a year. Its hydrogen line, 656.28 nm in the laboratory, arrives ${T.s} nm ${T.way}. Find its speed across our line of sight, its speed along it, and its speed in all, in km/s. Which way does it go along the line? Light travels at 299,792 km/s.`,
+    text: (T, $) => `A star’s parallax is ${T.p} arcseconds. It drifts ${$.mu.toFixed(1)} arcseconds a year. Its hydrogen line, 656.28 nm in the laboratory, arrives ${T.s} nm ${T.way}. Find its speed across our line of sight, its speed along it, and its speed in all, in km/s. Which way does it go along the line? Light travels at 299,792 km/s.`,
     parts: [
       num('t', ($) => (4.74 * $.mu) / $.p, 'km/s', { label: 'across', traps: [[($) => 4.74 * $.mu * $.p, 'The distance is one over the parallax.']] }),
       num('r', ($) => (299792.458 * $.s) / 656.28, 'km/s', { label: 'along', traps: [[($) => 299792.458 * $.s, 'Divide the shift by the wavelength first.']] }),
@@ -197,7 +197,7 @@ export const U1 = [
   }),
   base('16', '1.4', 'proper', {
     title: 'Same drift, different stars', kind: 'conceptual',
-    vars: { k: choice([3, 'three'], [5, 'five'], [2, 'two']) }, at: { k: 3 },
+    vars: { k: choice([3, 'three'], [5, 'five'], [4, 'four']) }, at: { k: 3 },
     text: (T) => `Two stars drift at the same rate across the sky. Star B is ${T.k} times as far away as star A. Which has the greater speed across our line of sight?`,
     parts: [pick('a', 'the faster one', [
       ['b', 'Star B, in step with its distance', 'The same angle covers a longer path when it is farther off.'],

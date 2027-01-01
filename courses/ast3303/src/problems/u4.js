@@ -25,16 +25,16 @@ export const U4 = [
   }),
   base('2', '4.1', 'crowd', {
     title: 'Elbow room', level: 2,
-    vars: { n: choice([0.1, '0.1'], [1000, '1000'], [1e5, '100,000'], [1e6, 'a million'], [1e7, 'ten million']), where: choice(['globular', 'a']) },
-    derive: ($) => ({ name: { 0.1: 'Near the Sun', 1000: 'In the middle of a loose cluster', 1e5: 'In the heart of a globular cluster', 1e6: 'In the outer part of the star cluster at the Galaxy’s center', 1e7: 'In the innermost parsec of the Galaxy' }[$.n] }),
+    vars: { n: choice([1000, '1000'], [1e5, '100,000'], [1e6, 'a million'], [1e7, 'ten million']), where: choice(['globular', 'a']) },
+    derive: ($) => ({ name: { 1000: 'In the middle of a loose cluster', 1e5: 'In the heart of a globular cluster', 1e6: 'In the outer part of the star cluster at the Galaxy’s center', 1e7: 'In the innermost parsec of the Galaxy' }[$.n] }),
     at: { n: 1e6, where: 'globular' },
-    text: (T, $) => `${$.name} there ${$.n === 0.1 ? 'is' : 'are'} about ${T.n} ${$.n === 0.1 ? 'of a star' : 'stars'} in each cubic parsec. About how far apart are neighbors, in AU? One parsec is 206,265 AU. How many times closer is that than the Sun’s nearest neighbor, 268,000 AU away?`,
+    text: (T, $) => `${$.name} there are about ${T.n} stars in each cubic parsec. About how far apart are neighbors, in AU? One parsec is 206,265 AU. How many times closer is that than the Sun’s nearest neighbor, 268,000 AU away?`,
     parts: [
       num('s', ($) => PCAU / cbrt($.n), 'AU', { label: 'spacing', traps: [[($) => PCAU / sqrt($.n), 'Stars fill a volume. Take the cube root.'], [($) => PCAU / $.n, 'That is the volume for each star. Its side is the cube root.']] }),
       num('x', ($) => (268000 * cbrt($.n)) / PCAU, 'times', { label: 'closer than our neighbor' }),
     ],
     hints: ['Give each star its own cube. What is the volume of the cube?', 'The side is n^(−1/3) parsecs.'],
-    steps: ($) => [String.raw`Each star has $1/${n3($.n)} = ${n3(1 / $.n)}$ pc³.`, String.raw`Side: $${n3(1 / cbrt($.n))}$ pc $= ${n3(PCAU / cbrt($.n))}$ AU`, String.raw`$268{,}000/${n3(PCAU / cbrt($.n))} = ${n3((268000 * cbrt($.n)) / PCAU)}$${$.n === 0.1 ? '. Our nearest neighbor is closer than usual.' : ''}`],
+    steps: ($) => [String.raw`Each star has $1/${n3($.n)} = ${n3(1 / $.n)}$ pc³.`, String.raw`Side: $${n3(1 / cbrt($.n))}$ pc $= ${n3(PCAU / cbrt($.n))}$ AU`, String.raw`$268{,}000/${n3(PCAU / cbrt($.n))} = ${n3((268000 * cbrt($.n)) / PCAU)}$`],
     second: ($) => { const s = bisect((x) => x ** 3 * $.n - 1, 1e-6, 100, 100) * PCAU; return { s, x: 268000 / s }; },
   }),
   base('3', '4.1', 'crowd', {
