@@ -12,6 +12,8 @@ export const SWEEPS = {
   glow: { logA: [-3.5, 0.3] },
   fog: { T: [2600, 4600], logEta: [-10, -8] },
   patches: { k: [-0.1, 0.1] },
+  neutrons: { logt: [-2, 3], tau: [200, 1500], kinds: [2, 5] },
+  helium: { logEta: [-10.3, -8], kinds: [2, 5], tau: [200, 1500] },
 };
 /** Parts of problems that a slider of the lab would give away. */
-export const GIVEN = { galaxies: ['H'], night: ['R', 'w', 'n'], triangle: ['K', 's'], throw: ['H', 'n'], fate: ['m', 'L'], candle: ['z', 'm', 'L'], ruler: ['size'], fog: ['T'], patches: ['k'] };
+export const GIVEN = { galaxies: ['H'], night: ['R', 'w', 'n'], triangle: ['K', 's'], throw: ['H', 'n'], fate: ['m', 'L'], candle: ['z', 'm', 'L'], ruler: ['size'], fog: ['T'], patches: ['k'], neutrons: ['tau', 'kinds'], helium: ['tau', 'kinds'] };

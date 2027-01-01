@@ -21,4 +21,8 @@ export const PRINCIPLES = {
   fog: { name: 'The fog clears', statement: 'Free path ℓ = 1/(nₑσ). Atoms form near 3700 K, when the tail of the photons gets too thin.', cue: 'Free electrons, or how far light goes.', family: 'The oldest light' },
   dipole: { name: 'The warm side', statement: 'ΔT/T = (v/c) cos θ.', cue: 'A speed against the background light.', family: 'The oldest light' },
   spots: { name: 'Spots as a ruler', statement: 'Angle = 145 Mpc ÷ distance now, changed by curvature.', cue: 'The size of spots on the microwave sky.', family: 'The oldest light' },
+  bath: { name: 'Heat tells the time', statement: 'T ≈ 10¹⁰ K ÷ √t, with t in seconds.', cue: 'A time or a heat in the first minutes.', family: 'The first minutes' },
+  neutrons: { name: 'Neutrons against protons', statement: 'n/p = e^(−Q/kT) in balance. Later the free neutrons decay as e^(−t/τ).', cue: 'A ratio of neutrons and protons.', family: 'The first minutes' },
+  elements: { name: 'Helium from the neutrons left', statement: 'Y = 2(n/p)/(1 + n/p).', cue: 'How much helium, or why it waited.', family: 'The first minutes' },
+  weigh: { name: 'Weighing the atoms', statement: 'Atoms = ratio × photons. It comes to about 5% of the critical density.', cue: 'Deuterium, or atoms for each photon.', family: 'The first minutes' },
 };

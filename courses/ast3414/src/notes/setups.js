@@ -79,6 +79,22 @@ export const SETUPS = {
       { tag: 'If space were like a ball', lab: 'patches', scenario: 'ball', read: (c) => ({ d: [c.degrees, 0.696], D: [c.D, 11920], s: [c.straight, 14250] }) },
     ],
   },
+  u6: {
+    s1: [{ tag: 'One second', lab: 'neutrons', scenario: 'freeze', read: (c) => ({ kT: [c.T, 0.865], H: [c.H, 0.5] }) }],
+    s2: [
+      { tag: 'A hundredth of a second', lab: 'neutrons', scenario: 'early', read: (c) => ({ kT: [c.T, 8.59], x: [c.X, 0.463] }) },
+      { tag: 'Waiting for fusion', lab: 'neutrons', scenario: 'start', read: (c) => ({ x: [c.X, 0.125], pn: [c.pn, 7.02] }) },
+    ],
+    s3: [
+      { tag: 'One in seven', lab: 'helium', scenario: 'ours', read: (c) => ({ Y: [c.Y, 0.25] }) },
+      { tag: 'When does deuterium last?', lab: 'helium', scenario: 'ours', read: (c) => ({ t: [c.t, 223], T: [c.heat, 8.8e8] }) },
+    ],
+    s4: [
+      { tag: 'From photons to atoms', lab: 'helium', scenario: 'ours', read: (c) => ({ n: [c.atoms, 0.252], share: [c.share, 4.9] }) },
+      { tag: 'A fourth kind of neutrino', lab: 'helium', scenario: 'four', read: (c) => ({ Y: [c.Y, 0.262], x: [c.X, 0.131] }) },
+      { tag: 'Six times fewer atoms', lab: 'helium', scenario: 'thin', read: (c) => ({ Y: [c.Y, 0.24], t: [c.t, 256] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

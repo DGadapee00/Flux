@@ -13,6 +13,8 @@ const loader = createLabLoader({
   glow: () => import('./glow.js'),
   fog: () => import('./fog.js'),
   patches: () => import('./patches.js'),
+  neutrons: () => import('./neutrons.js'),
+  helium: () => import('./helium.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
