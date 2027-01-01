@@ -1,21 +1,13 @@
 # Modern Physics: provenance
 
-This is original introductory Flux material, written on 10 November 2026. Its short navigation
-label is not an institutional course number. There is no instructor course pack or syllabus.
-No textbook text, figures, tables or exercise statements are reproduced.
+Original Flux material. The first version was written on 10 November 2026 and rebuilt on 1 January 2027. The first version is
+kept in `docs/history/modern-2027-01/`. There is no course pack, syllabus or instructor behind it.
 
-The unit notes link external references, record reading dates and describe the model limits:
+No textbook text, figure, table or problem is reproduced. The pictures are drawn from the lab models.
 
-- Unit 1: `Space, time and relativity`. References are linked in `src/notes/content/u1-notes.html`.
-- Unit 2: `Photons and the photoelectric effect`. References are linked in `src/notes/content/u2-notes.html`.
-- Unit 3: `Matter waves and diffraction`. References are linked in `src/notes/content/u3-notes.html`.
-- Unit 4: `Atomic energy levels and spectra`. References are linked in `src/notes/content/u4-notes.html`.
-
-The diagrams are generated from the lab models. The numeric and conceptual exercises are
-written for Flux. Constants use rounded CODATA 2022 values from
-https://physics.nist.gov/cuu/Constants/. Numerical models live in
-`packages/subjects/src/physics/foundations.js` and include independent checks.
-
-These four units provide an introductory sequence, not a complete upper-level syllabus.
-Advanced topics without labs are identified as further study in the notes. No raw course
-materials are included or shipped.
+- **Facts** were checked against the pages that each unit lists under Sources, with the day they were read. They are
+  Wikipedia pages. The OpenStax links are for further reading. Nothing here was checked against them.
+- **Constants** are rounded CODATA values.
+- **Atomic and particle masses** in Unit 8 are from the Wikipedia pages of the isotopes and particles.
+- **Nuclear binding** in the lab comes from the five-term formula, with the first least-squares set that Wikipedia lists.
+- **First ionization energies** in Unit 6 are from the Wikipedia data page.

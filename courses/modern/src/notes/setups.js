@@ -1,4 +1,15 @@
-export const SETUPS={u1:{s2:[{tag:'starting setup',lab:'relativity',scenario:'base',read:c=>({"gamma":[c.gamma,1.25],"time":[c.time,2.5],"contracted":[c.contracted,0.8]})}]},u2:{s2:[{tag:'starting setup',lab:'photoelectric',scenario:'base',read:c=>({"energy":[c.energy,4.132806614440009],"kinetic":[c.kinetic,1.7328066144400087],"stopping":[c.stopping,1.7328066144400087],"cutoff":[c.cutoff,516.6008268050011]})}]},u3:{s2:[{tag:'starting setup',lab:'matter-wave',scenario:'base',read:c=>({"wavelength":[c.wavelength,0.12264259653234232],"speed":[c.speed,5930969.580731296],"momentum":[c.momentum,5.4027477706349975e-24]})}]},u4:{s2:[{tag:'starting setup',lab:'hydrogen',scenario:'base',read:c=>({"photon":[c.photon,1.8896796004158334],"wavelength":[c.wavelength,656.1122764193301],"upperEnergy":[c.upperEnergy,-1.5117436803326667],"lowerEnergy":[c.lowerEnergy,-3.4014232807485]})}]}};
+/** Worked examples the labs can show. Each unit keeps its own list beside its sections. */
+import u1 from './setups/u1.js';
+import u5 from './setups/u5.js';
+import u2 from './setups/u2.js';
+import u3 from './setups/u3.js';
+import u4 from './setups/u4.js';
+import u6 from './setups/u6.js';
+import u7 from './setups/u7.js';
+import u8 from './setups/u8.js';
+
+export const SETUPS = { u1, u5, u2, u3, u4, u6, u7, u8 };
+
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {
   return tagText.replace(/^\s*Worked examples?\s*(·\s*)?/, '').trim();

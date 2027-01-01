@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Many particles</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 7</div>
+  <h1>Many particles</h1>
+  <p class="lede">One atom is hard enough. A gram of matter holds about 10²² of them. Yet crowds follow simple rules. The rule depends on one question: may two particles be in the same state?</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>The spread of speeds</a>
+    <a href="#s2"><span>2</span>Who may share?</a>
+    <a href="#s3"><span>3</span>Lasers</a>
+    <a href="#s4"><span>4</span>Bands and semiconductors</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>The spread of speeds</h2>
+<p class="lead-in">Two rooms are at the same temperature, one filled with helium and one with air. In which are the molecules faster? And what is temperature, for one molecule?</p>
+<p>Molecules collide and trade energy all the time. Some are slow and some are fast. What settles down is the <b>average</b>, and the shape of the spread.</p>
+<div class="box key"><span class="tag">Key idea · Temperature and energy</span>
+\[
+\overline{\tfrac12mv^2}=\tfrac32\,kT
+\]
+\[
+k=1.381\times10^{-23}\ \tfrac{\text{J}}{\text{K}}=8.617\times10^{-5}\ \tfrac{\text{eV}}{\text{K}}
+\]
+<p>At 300 K, \(kT=0.0259\) eV. Remember “a fortieth of an eV”.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · The Boltzmann factor</span>
+<p>In a crowd at temperature \(T\), a state with energy \(E\) above another is rarer by</p>
+\[
+e^{-E/kT}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · The shape of the curve</span>
+<p>For one direction of flight the chance goes as \(e^{-mv_x^2/2kT}\). Multiply the three directions: the exponents add up to \(-mv^2/2kT\).</p>
+<p>How many ways are there to have a speed \(v\)? The tips of all such arrows form a sphere of area \(4\pi v^2\). So</p>
+\[
+f(v)\propto v^2e^{-mv^2/2kT}
+\]
+<p>The factor \(v^2\) lifts the curve from zero. The exponential brings it down again. Its top is at \(v=\sqrt{2kT/m}\), and its average at \(\sqrt{8kT/\pi m}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Air in a room</span>
+<p>How fast is nitrogen (28 u) at 300 K?</p>
+<ol>
+<li><b>Mass.</b> \(28\times1.661\times10^{-27} = 4.65\times10^{-26}\) kg.</li>
+<li><b>Average.</b> \(\sqrt{8kT/\pi m} = 476\) m/s, faster than sound.</li>
+<li><b>Faster than 800 m/s?</b> The lab adds up the tail: 6.6%.</li>
+<li><b>Energy.</b> \(1.5\times0.0259 = 0.039\) eV, whatever the gas.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Helium in the same room</span>
+<ol>
+<li><b>Same energy</b>, and \(28/4=7\) times less mass.</li>
+<li><b>Speed.</b> \(\sqrt7 = 2.65\) times as large: 1260 m/s.</li>
+</ol>
+<p>Over ages the fastest light molecules leave a planet for good. That is why there is so little helium in our air.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “Ten percent hotter, ten percent more”</span>
+<p>That holds for the average energy. The far tail grows by much more. Take a step that needs 0.5 eV. From 290 to 300 K its rate doubles. This is why food keeps longer in a fridge.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Who may share?</h2>
+<p class="lead-in">What changes when the crowd is so dense that particles want the same state?</p>
+<p>Nature has two kinds of particles.</p>
+<ul>
+<li><b>Fermions</b>: electrons, protons, neutrons. They have spin ½. A state holds one or none. This is Pauli’s rule.</li>
+<li><b>Bosons</b>: photons, and anything built of an even number of fermions. A state holds any number.</li>
+</ul>
+<div class="box why"><span class="tag">Derivation · The two rules from counting</span>
+<p>Weigh “\(N\) particles in the state” with \(e^{-Nx}\), where \(x=(E-\mu)/kT\). Here \(\mu\), the <b>chemical potential</b>, is set by how many particles there are.</p>
+<p>Fermions: \(N\) is 0 or 1. The mean is</p>
+\[
+\bar n=\frac{0+e^{-x}}{1+e^{-x}}=\frac{1}{e^x+1}
+\]
+<p>Bosons: \(N=0,1,2…\) The sum \(1+e^{-x}+e^{-2x}+…\) is \(1/(1-e^{-x})\), and the mean comes out as</p>
+\[
+\bar n=\frac{1}{e^x-1}
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Mean number in one state</span>
+\[
+\bar n=\frac{1}{e^{(E-\mu)/kT}\pm1}
+\]
+<p>Plus for fermions and minus for bosons. When \(\bar n\) is tiny, the 1 does not matter. Then both give \(e^{-(E-\mu)/kT}\), the classical rule.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A state above the sea</span>
+<p>In a metal at 300 K a state lies 0.05 eV above \(\mu\). How often is it filled?</p>
+<ol>
+<li><b>x.</b> \(0.05/0.0259 = 1.93\).</li>
+<li><b>Chance.</b> \(1/(e^{1.93}+1) = 0.126\).</li>
+<li><b>By the classical rule</b> it would be 0.145.</li>
+</ol>
+</div>
+<p>Electrons in a metal fill the lowest states like a sea. At zero temperature the top of the sea is the <b>Fermi energy</b>. For \(n\) free electrons in each volume</p>
+\[
+E_F=\frac{\hbar^2}{2m}\,(3\pi^2n)^{2/3}
+\]
+<div class="box ex"><span class="tag">Worked example · How deep is the sea in copper?</span>
+<p>Copper has \(8.47\times10^{22}\) free electrons in a cm³. That is 84.7 in a nm³.</p>
+<ol>
+<li><b>The root.</b> \((3\pi^2\times84.7)^{1/3} = 13.6\) per nm.</li>
+<li><b>Energy.</b> \((197.3\times13.6)^2/(2\times511{,}000) = 7.0\) eV.</li>
+<li><b>Against warmth.</b> \(kT\) is 0.026 eV, or 0.4% of that. Only electrons close to the top can take up heat. The rest find no empty state within reach.</li>
+</ol>
+</div>
+<p><b>Bosons</b> do the reverse. Cool them enough, and a large share falls into the one lowest state. In 1995 Eric Cornell and Carl Wieman did this with rubidium atoms at 170 nK. It is called a <b>Bose–Einstein condensate</b>.</p>
+<div class="box ex"><span class="tag">Worked example · Bosons near μ</span>
+<p>A state for bosons lies 0.01 eV above \(\mu\), at 300 K.</p>
+<ol>
+<li><b>x.</b> \(0.01/0.0259 = 0.387\).</li>
+<li><b>Mean.</b> \(1/(e^{0.387}-1) = 2.1\). More than two in one state, on average.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “Cold electrons stand still”</span>
+<p>At zero temperature the fastest electrons in copper still have 7 eV. That is half a percent of the speed of light. They are not hot. There is no lower state for them to go to.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Lasers</h2>
+<p class="lead-in">A lamp sends light everywhere, in many colors. What makes the light of a laser march in one direction, in one color, in step?</p>
+<p>Light and an atom can do three things:</p>
+<ol>
+<li><b>Take in.</b> An atom in the lower level takes a photon and goes up.</li>
+<li><b>Fall by itself.</b> A lifted atom falls and sends a photon anywhere.</li>
+<li><b>Fall when asked.</b> A passing photon of the right energy sets off a lifted atom. The new photon is a twin: same color, same direction, in step.</li>
+</ol>
+<p>The third is <b>stimulated emission</b>. To win with it, a photon must meet more lifted atoms than low ones.</p>
+<div class="box key"><span class="tag">Key idea · When light grows</span>
+\[
+I\to I\,e^{gL},\qquad g\propto N_{\text{up}}-N_{\text{low}}
+\]
+<p>Between two mirrors, of which one sends back a share \(R\), the light grows if</p>
+\[
+R\,e^{2gL}\gt1
+\]
+</div>
+<p>Warmth can never do it: \(N_{\text{up}}/N_{\text{low}}=e^{-E/kT}\) is always below one. Theodore Maiman’s ruby laser of 1960 used a flash lamp and <b>three levels</b>. The flash lifts chromium atoms to a high level. They drop at once to a middle one, where they stay for about 3 ms. That is long enough to pile up. The fall from there gives red light of 694.3 nm.</p>
+<div class="box ex"><span class="tag">Worked example · Will it run?</span>
+<p>In the lab’s rod, 60% of the atoms are lifted. It is 8 cm long, and one mirror sends back 50%.</p>
+<ol>
+<li><b>Gain.</b> A fully lifted rod has 0.4 per cm. Here \(0.6-0.4 = 0.2\) of that: \(g=0.08\) per cm.</li>
+<li><b>One pass.</b> \(e^{0.64} = 1.90\).</li>
+<li><b>Round trip.</b> \(0.5\times1.90^2 = 1.80\). It grows.</li>
+<li><b>After 12 trips</b> it is \(1.8^{12} \approx 1100\) times stronger.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The least that works</span>
+<p>Make the rod half as long, 4 cm, and lift 70%.</p>
+<ol>
+<li><b>Gain.</b> \(0.4\times(0.7-0.3) = 0.16\) per cm. That is twice as much.</li>
+<li><b>Round trip.</b> Twice the gain in half the length: 1.80 as before.</li>
+</ol>
+<p>Only the product \(gL\) counts.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “A laser makes energy”</span>
+<p>It gives out less than you pump in. What is special is the order: all the photons are in nearly the same state. Photons are bosons, so they may be.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Bands and semiconductors</h2>
+<p class="lead-in">Copper conducts. Diamond does not. Silicon does a little, and that runs the world. Where does the difference come from?</p>
+<p>One atom has sharp levels. Put two atoms together, and each level splits in two. Put \(10^{22}\) together, and it becomes a <b>band</b>: so many levels so close that they look continuous. Between bands there can be a <b>gap</b> with no states at all.</p>
+<ul>
+<li><b>Metal.</b> The top band is partly full. Electrons find empty states right above. They move at the slightest push.</li>
+<li><b>Insulator.</b> The band is full, and the next one is far above. Diamond’s gap is 5.5 eV.</li>
+<li><b>Semiconductor.</b> As an insulator, but with a small gap. Silicon’s is 1.14 eV. Warmth or light can lift a few electrons over it.</li>
+</ul>
+<p>A lifted electron leaves a <b>hole</b>. Its neighbors can move into it. So the hole travels too, like a positive charge.</p>
+<div class="box key"><span class="tag">Key idea · Light and the gap</span>
+<p>A photon is taken in if \(hf\gt E_{\text{gap}}\). When an electron falls back in an LED, it gives off light with</p>
+\[
+\lambda\approx\frac{hc}{E_{\text{gap}}}
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Warmth and the gap</span>
+\[
+n\,p=n_i^2,\qquad n_i\propto T^{3/2}e^{-E_{\text{gap}}/2kT}
+\]
+<p>\(n\) counts free electrons and \(p\) counts holes in each volume.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Silicon and infrared light</span>
+<p>Does silicon take in light of 0.8 eV, the kind that runs through glass fibers?</p>
+<ol>
+<li><b>Compare.</b> \(0.8\lt1.14\). No. It goes through.</li>
+<li><b>The limit.</b> \(1240/1.14 = 1090\) nm. Longer waves pass.</li>
+<li><b>So</b> a camera chip of silicon is blind beyond about 1.1 µm.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A pinch of phosphorus</span>
+<p>Put \(10^{16}\) phosphorus atoms in each cm³ of silicon. That is 1 atom in 5 million.</p>
+<ol>
+<li><b>Phosphorus</b> has five outer electrons where silicon has four. The fifth is loose.</li>
+<li><b>Electrons.</b> \(n=10^{16}\). Pure silicon has about \(10^{10}\). So it is a million times more.</li>
+<li><b>Holes.</b> \(p=n_i^2/n\). The lab’s rule gives \(6000\) in a cm³.</li>
+</ol>
+<p>This is <b>n-type</b>. Boron has three outer electrons and leaves holes: <b>p-type</b>.</p>
+</div>
+<p>Join a p-type and an n-type piece, and you have a <b>diode</b>. Current flows easily one way only. Run it forward, and electrons meet holes at the join. In the right crystal they give light: an LED. Let light in instead, and it pushes charges apart: a solar cell.</p>
+<div class="box fix"><span class="tag">Common mistake · “Warm things conduct worse”</span>
+<p>Metals do. In a pure semiconductor the number of carriers grows so fast that it conducts better.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Crowded gases.</b> We took molecules that meet only in short collisions.</li>
+<li><b>Free electrons.</b> The sea in a metal ignores the atoms. It works better than one would expect.</li>
+<li><b>A laser that runs.</b> As light grows, it uses up lifted atoms, until gain and loss are equal. The lab stops before that.</li>
+<li><b>Gaps.</b> Some crystals, silicon among them, take in light badly just above the gap and make poor LEDs. That has to do with momentum.</li>
+<li><b>Numbers of carriers.</b> Our rule for silicon gives \(7.9\times10^9\) at 300 K. The accepted value is \(9.65\times10^9\).</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>Read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution" target="_blank" rel="noopener">Wikipedia, Maxwell–Boltzmann distribution</a>: the curve and its three speeds.</li>
+<li><a href="https://en.wikipedia.org/wiki/Fermi%E2%80%93Dirac_statistics" target="_blank" rel="noopener">Wikipedia, Fermi–Dirac statistics</a>: the rule for fermions.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bose%E2%80%93Einstein_condensate" target="_blank" rel="noopener">Wikipedia, Bose–Einstein condensate</a>: rubidium at 170 nK in 1995.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ruby_laser" target="_blank" rel="noopener">Wikipedia, Ruby laser</a>: three levels, 694.3 nm and 3 ms.</li>
+<li><a href="https://en.wikipedia.org/wiki/Band_gap" target="_blank" rel="noopener">Wikipedia, Band gap</a>: the gaps of the crystals.</li>
+<li><a href="https://en.wikipedia.org/wiki/Charge_carrier_density" target="_blank" rel="noopener">Wikipedia, Charge carrier density</a>: electrons in metals, and carriers in silicon.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
