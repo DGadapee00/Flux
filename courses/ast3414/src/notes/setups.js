@@ -64,6 +64,21 @@ export const SETUPS = {
     ],
     s4: [{ tag: 'The rate from a near supernova', lab: 'candle', scenario: 'near', read: (c, s) => ({ H: [(299792 * s.z) / c.now, 70.8] }) }],
   },
+  u5: {
+    s1: [
+      { tag: 'The light around you', lab: 'glow', scenario: 'now', read: (c) => ({ peak: [c.peak, 1.063], n: [c.cc, 411] }) },
+      { tag: 'A sky as warm as you', lab: 'glow', scenario: 'warm', read: (c) => ({ a: [c.a, 0.00879], z: [c.z, 112.7] }) },
+      { tag: 'The light when it set out', lab: 'glow', scenario: 'clear', read: (c) => ({ T: [c.T, 2971], nm: [c.peak * 1e6, 975] }) },
+    ],
+    s2: [
+      { tag: 'Half and half', lab: 'fog', scenario: 'half', read: (c) => ({ x: [c.x, 0.5], z: [c.z, 1370] }) },
+      { tag: 'How far did light go?', lab: 'fog', scenario: 'hot', read: (c) => ({ l: [c.path, 2350], x: [c.x, 0.979] }) },
+    ],
+    s4: [
+      { tag: 'The angle in flat space', lab: 'patches', scenario: 'flat', read: (c) => ({ d: [c.degrees, 0.597], D: [c.D, 13890] }) },
+      { tag: 'If space were like a ball', lab: 'patches', scenario: 'ball', read: (c) => ({ d: [c.degrees, 0.696], D: [c.D, 11920], s: [c.straight, 14250] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

@@ -9,6 +9,9 @@ export const SWEEPS = {
   fate: { m: [0.05, 2.5], L: [-1, 2] },
   candle: { z: [0.05, 1.8], m: [0.1, 1.2], L: [-0.5, 1] },
   ruler: { logZ: [-1.3, 1.08], size: [10, 500000] },
+  glow: { logA: [-3.5, 0.3] },
+  fog: { T: [2600, 4600], logEta: [-10, -8] },
+  patches: { k: [-0.1, 0.1] },
 };
 /** Parts of problems that a slider of the lab would give away. */
-export const GIVEN = { galaxies: ['H'], night: ['R', 'w', 'n'], triangle: ['K', 's'], throw: ['H', 'n'], fate: ['m', 'L'], candle: ['z', 'm', 'L'], ruler: ['size'] };
+export const GIVEN = { galaxies: ['H'], night: ['R', 'w', 'n'], triangle: ['K', 's'], throw: ['H', 'n'], fate: ['m', 'L'], candle: ['z', 'm', 'L'], ruler: ['size'], fog: ['T'], patches: ['k'] };

@@ -10,6 +10,9 @@ const loader = createLabLoader({
   fate: () => import('./fate.js'),
   candle: () => import('./candle.js'),
   ruler: () => import('./ruler.js'),
+  glow: () => import('./glow.js'),
+  fog: () => import('./fog.js'),
+  patches: () => import('./patches.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

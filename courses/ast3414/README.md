@@ -10,6 +10,7 @@ own order.
 | 2 Growing and curved space | Light on growing space, Triangles in curved space | `cosmos.js` |
 | 3 What drives it | Ball of galaxies, What fills it, Choose a universe | `cosmos.js` |
 | 4 Measuring it | One lamp, far away, Rulers in the sky | `cosmos.js` |
+| 5 The oldest light | Glow in all of space, Clearing the fog, Spots on the sky | `cosmos-hot.js` |
 
 - The number files are in `packages/subjects/src/physics/`. `npm test -w @flux/ast3414` checks every lab
   and every problem by a second method.

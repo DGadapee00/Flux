@@ -4,6 +4,7 @@ export const EXAMS = [
   unit(2, 'Growing and curved space', '2.1–2.4', ['stretch', 'triangle']),
   unit(3, 'What drives it', '3.1–3.4', ['throw', 'mix', 'fate']),
   unit(4, 'Measuring it', '4.1–4.4', ['candle', 'ruler']),
+  unit(5, 'The oldest light', '5.1–5.4', ['glow', 'fog', 'patches']),
 ];
 const TITLES = {
   galaxies: 'No center',
@@ -15,6 +16,9 @@ const TITLES = {
   fate: 'Choose a universe',
   candle: 'One lamp, far away',
   ruler: 'Rulers in the sky',
+  glow: 'Glow in all of space',
+  fog: 'Clearing the fog',
+  patches: 'Spots on the sky',
 };
 export const LAB_META = Object.fromEntries(EXAMS.flatMap((e) => e.labs.map((id) => [id, { id, exam: e.id, title: TITLES[id] }])));
 export const CHAPTER_TITLES = {
@@ -22,6 +26,7 @@ export const CHAPTER_TITLES = {
   2.1: 'The scale factor', 2.2: 'Light on its way', 2.3: 'Curved space', 2.4: 'The rule for distance',
   3.1: 'Newton’s ball', 3.2: 'What fills it', 3.3: 'The history and the age', 3.4: 'Dark energy and the end',
   4.1: 'Distance by brightness', 4.2: 'Far supernovae', 4.3: 'Rulers', 4.4: 'Two answers for the rate',
+  5.1: 'Light that fills space', 5.2: 'The fog clears', 5.3: 'Our own motion', 5.4: 'Spots and shape',
 };
 export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
 export const examForLab = (id) => examById(LAB_META[id]?.exam);

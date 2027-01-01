@@ -17,4 +17,8 @@ export const PRINCIPLES = {
   supernova: { name: 'What a faint supernova says', statement: 'Fainter than an even expansion gives: the expansion sped up.', cue: 'Brightness compared between two universes.', family: 'Measuring it' },
   rulers: { name: 'Angle and distance', statement: 'Angle = size ÷ distance then, or a growing spacing ÷ distance now.', cue: 'A known length and an angle on the sky.', family: 'Measuring it' },
   tension: { name: 'The Hubble tension', statement: 'The ladder gives 73.5 ± 0.8 and the early universe 67.4 ± 0.5.', cue: 'Two values of H₀ and their errors.', family: 'Measuring it' },
+  glow: { name: 'The light cools as space grows', statement: 'T = 2.7255 K (1 + z). Photons thin out as 1/a³ and stretch as a.', cue: 'The background light at another time.', family: 'The oldest light' },
+  fog: { name: 'The fog clears', statement: 'Free path ℓ = 1/(nₑσ). Atoms form near 3700 K, when the tail of the photons gets too thin.', cue: 'Free electrons, or how far light goes.', family: 'The oldest light' },
+  dipole: { name: 'The warm side', statement: 'ΔT/T = (v/c) cos θ.', cue: 'A speed against the background light.', family: 'The oldest light' },
+  spots: { name: 'Spots as a ruler', statement: 'Angle = 145 Mpc ÷ distance now, changed by curvature.', cue: 'The size of spots on the microwave sky.', family: 'The oldest light' },
 };
