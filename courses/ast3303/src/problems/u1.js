@@ -1,0 +1,271 @@
+/** Unit 1 bank: the Milky Way from inside. `second` finds each number another way. */
+import { KAPPA, reach, seen, track } from '@flux/subjects/physics/galaxy-inside.js';
+import { MYR_PER, bisect } from '@flux/subjects/physics/galaxy-units.js';
+import { choice, inUnit, n3, num, pick, range, say } from './kit.js';
+
+const base = inUnit('u1');
+const { log10, sqrt, hypot, PI } = Math;
+/** Distance in pc by stepping the brightness out from 10 pc. */
+const walk = (mu) => bisect((d) => 2.5 * log10((d / 10) ** 2) - mu, 1e-3, 1e9, 200);
+
+export const U1 = [
+  base('1', '1.1', 'census', {
+    title: 'The shape of an orchard', kind: 'conceptual',
+    vars: { sky: choice(['band', 'a crowded band right round you, and few stars above or below'], ['even', 'the same number of stars in every direction, up, down and around'], ['patch', 'a crowded patch on one side, and few stars anywhere else']) },
+    at: { sky: 'band' },
+    text: (T) => `You wake up inside a group of stars. There is no dust. You see ${T.sky}. What is the simplest picture?`,
+    parts: [pick('a', 'the group', [
+      ['disc', 'A flat disc, with you inside it', 'Long lines of sight run along the disc. They are crowded. Lines straight up leave it at once.'],
+      ['ball', 'A round ball, with you near its middle', 'Every line of sight is then equally long.'],
+      ['out', 'A group of any shape, with you outside it', 'From outside, the group fills only part of your sky.'],
+    ], ($) => ({ band: 'disc', even: 'ball', patch: 'out' })[$.sky])],
+    hints: ['Longer lines of sight hold more stars.', 'In which directions is your line of sight long?'],
+    steps: ($) => [{ band: 'The crowded directions all lie in one plane. So the group is thin one way and wide the other two: a disc.', even: 'Equal counts in every direction mean equal depth in every direction. That is a ball seen from its middle.', patch: 'A crowd on one side only means that you look at the group from outside it.' }[$.sky]],
+  }),
+  base('2', '1.1', 'modulus', {
+    title: 'How far is that star?',
+    vars: { M: choice([-3, '−3.0'], [0, '0.0'], [0.6, '0.6'], [1.5, '1.5'], [4.8, '4.8']), m: range(7, 16, 0.5) },
+    valid: ($) => { const d = 10 ** (($.m - $.M + 5) / 5); return d > 300 && d < 60000; }, at: { M: 0.6, m: 11 },
+    text: (T) => `A star high above the disc, clear of dust, has magnitude ${T.m}. Its type has absolute magnitude ${T.M}. How far away is it, in parsecs?`,
+    parts: [num('d', ($) => 10 ** (($.m - $.M + 5) / 5), 'pc', { label: 'distance', traps: [[($) => 10 ** (($.m - $.M) / 5), 'That leaves out the 10 parsecs in the definition. Multiply by 10.'], [($) => 10 * 10 ** (($.m - $.M) / 2.5), 'Brightness falls as the square of distance. Divide by 5, not 2.5.']] })],
+    hints: ['m − M = 5 log₁₀(d / 10 pc).', 'Divide the difference by 5, raise 10 to that power, and multiply by 10 pc.'],
+    steps: ($) => [String.raw`$m - M = ${n3($.m - $.M)}$`, String.raw`$d = 10\times10^{${n3($.m - $.M)}/5} = ${n3(10 ** (($.m - $.M + 5) / 5))}$ pc`],
+    variety: 'The kind of star changes.',
+    second: ($) => ({ d: walk($.m - $.M) }),
+  }),
+  base('3', '1.1', 'modulus', {
+    title: 'A deeper count',
+    vars: { k: range(1, 6, 0.5) }, at: { k: 2 },
+    text: (T) => `Stars are spread evenly through clear space. Your new camera sees stars ${T.k} magnitudes fainter than the old one. By what factor does its reach grow? By what factor does the number of stars grow?`,
+    parts: [
+      num('r', ($) => 10 ** ($.k / 5), 'times', { label: 'reach', traps: [[($) => 10 ** ($.k / 2.5), 'That is how much fainter the light is. Distance goes as its square root.']] }),
+      num('n', ($) => 10 ** (0.6 * $.k), 'times', { label: 'number of stars', traps: [[($) => 10 ** ($.k / 5), 'The number goes as the volume, which is the cube of the reach.'], [($) => 10 ** (0.4 * $.k), 'That would be an area. Stars fill a volume.']] }),
+    ],
+    hints: ['Five magnitudes are 100 times in light, and 10 times in distance.', 'The number of stars goes as the volume: reach cubed.'],
+    steps: ($) => [String.raw`Reach: $10^{${$.k}/5} = ${n3(10 ** ($.k / 5))}$ times.`, String.raw`Stars: $${n3(10 ** ($.k / 5))}^3 = ${n3(10 ** (0.6 * $.k))}$ times.`],
+    second: ($) => { const r = reach(0, 10 + $.k, 0) / reach(0, 10, 0); return { r, n: r * r * r }; },
+  }),
+  base('4', '1.1', 'modulus', {
+    title: 'The count falls short', kind: 'conceptual', level: 2,
+    text: () => 'Along the Milky Way, each extra magnitude brings in only 2.5 times as many stars, not 4. What can you conclude from the count alone?',
+    parts: [pick('a', 'the conclusion', [
+      ['either', 'The stars thin out, or something dims them, or both', 'Either one makes the count grow slowly. You need other evidence to tell them apart, such as the reddening of distant stars.'],
+      ['thin', 'The stars must thin out with distance', 'That is one way. Dust gives the same slow count in a crowd that never thins.'],
+      ['dust', 'There must be dust', 'That is one way. A group of stars that ends would do it too.'],
+      ['error', 'The telescope has missed stars', 'It may have missed a few. It would have to miss more and more at each step.'],
+    ], 'either')],
+    hints: ['Where does the factor of 4 come from? It needs two things to be true.', 'Even stars, and clear space.'],
+    steps: () => ['The factor 3.98 assumes that stars are spread evenly and that space is clear. A lower number says that one of the two fails. It does not say which.'],
+  }),
+  base('5', '1.2', 'modulus', {
+    title: 'Fog in the forest', kind: 'conceptual',
+    vars: { who: choice(['star', 'William Herschel counted about the same number of stars in every direction along the Milky Way'], ['ship', 'A sailor in fog sees the same stretch of grey sea on every side']) },
+    at: { who: 'star' },
+    text: (T) => `${T.who}. What does that show?`,
+    parts: [pick('a', 'it shows', [
+      ['limit', 'That the view ends at about the same distance each way', 'Something limits the view. Your own place in the larger whole stays unknown.'],
+      ['middle', 'That the observer is in the middle', 'Anyone in the same fog would say the same, wherever they stood.'],
+      ['end', 'That nothing lies beyond the edge of the view', 'The edge belongs to the view and not to the place.'],
+    ], 'limit')],
+    hints: ['Would someone a long way off count the same thing?', 'What sets the edge of the view: the place, or the fog?'],
+    steps: ($) => [$.who === 'star' ? 'Dust stopped Herschel’s view at about 6000 light-years each way. The Sun is really about 27,000 light-years from the center.' : 'The fog moves with the view. Every ship in it seems to be in the middle of its own circle of sea.'],
+  }),
+  base('6', '1.2', 'modulus', {
+    title: 'What the dust lets through',
+    vars: { a: choice([0.8, '0.8'], [1, '1.0'], [1.5, '1.5']), d: range(1, 6, 0.5, 'kpc') }, at: { a: 1, d: 3 },
+    text: (T) => `Dust along the disc dims starlight by ${T.a} magnitudes for each kiloparsec. A star is ${T.d} kpc away. How many magnitudes does it lose to dust? What fraction of its light gets through the dust?`,
+    parts: [
+      num('A', ($) => $.a * $.d, 'magnitudes', { label: 'lost to dust', traps: [[($) => $.a / $.d, 'Every kiloparsec adds the same loss. Multiply.']] }),
+      num('f', ($) => 10 ** (-0.4 * $.a * $.d), '', { label: 'fraction that gets through', tol: 0.03, traps: [[($) => 10 ** (0.4 * $.a * $.d), 'That is how many times dimmer it is. The fraction is one over that.'], [($) => 1 / (1 + $.a * $.d), 'Magnitudes are powers of ten. Use 10^(−0.4A).'], [($) => 1 - 10 ** (-0.4 * $.a * $.d), 'That is the part that is lost.']] }),
+    ],
+    hints: ['The dust adds up in step with distance.', 'A loss of A magnitudes leaves 10^(−0.4A) of the light.'],
+    steps: ($) => [String.raw`$A = ${$.a}\times${$.d} = ${n3($.a * $.d)}$ magnitudes`, String.raw`Fraction: $10^{-0.4\times${n3($.a * $.d)}} = ${n3(10 ** (-0.4 * $.a * $.d))}$`],
+    second: ($) => { let f = 1; const n = 20000; for (let i = 0; i < n; i++) f -= f * 0.4 * Math.LN10 * $.a * ($.d / n); return { A: seen(0, $.d, $.a) - seen(0, $.d, 0), f }; },
+  }),
+  base('7', '1.2', 'modulus', {
+    title: 'The price of ignoring dust', level: 2,
+    vars: { m: range(12, 19, 0.5), M: choice([-4, '−4.0'], [-2, '−2.0'], [0.6, '0.6']), A: range(0.5, 4, 0.5, 'magnitudes') },
+    valid: ($) => $.m - $.M - $.A > 8 && $.m - $.M - $.A < 15.5, at: { m: 15, M: -2, A: 2 },
+    text: (T) => `A pulsing star in the disc has magnitude ${T.m}. Its absolute magnitude is ${T.M}. Dust on the way takes ${T.A} magnitudes. How far away is it, in kpc? If you forgot the dust, by what factor would your distance be too large?`,
+    parts: [
+      num('d', ($) => 10 ** (($.m - $.M - $.A - 10) / 5), 'kpc', { label: 'true distance', traps: [[($) => 10 ** (($.m - $.M - 10) / 5), 'That leaves out the dust. Take A away first.'], [($) => 10 ** (($.m - $.M + $.A - 10) / 5), 'Dust makes the star look fainter. Take A away from m, so that it gets closer.']] }),
+      num('x', ($) => 10 ** ($.A / 5), 'times', { label: 'too far by', traps: [[($) => 10 ** ($.A / 2.5), 'That is the factor in light. Distance goes as its square root.']] }),
+    ],
+    hints: ['Put A on the same side as m: m − A is what you would see with no dust.', 'For the second part, M and m cancel. Only 10^(A/5) is left.'],
+    steps: ($) => [String.raw`Clear of dust it would be at $${$.m}-${$.A} = ${n3($.m - $.A)}$.`, String.raw`$d = 10\times10^{(${n3($.m - $.A)}${$.M < 0 ? '+' : '-'}${Math.abs($.M)})/5}$ pc $= ${n3(10 ** (($.m - $.M - $.A - 10) / 5))}$ kpc`, String.raw`Ignoring dust: $10^{${$.A}/5} = ${n3(10 ** ($.A / 5))}$ times too far.`],
+    second: ($) => { const d = walk($.m - $.M - $.A) / 1000; return { d, x: walk($.m - $.M) / 1000 / d }; },
+  }),
+  base('8', '1.2', 'modulus', {
+    title: 'How deep can you see in the disc?', level: 3, lab: 'reach',
+    vars: { m: range(14, 24, 1), M: choice([-3, '−3.0'], [0, '0.0'], [2, '2.0']), A: choice([0.7, '0.7'], [1, '1.0'], [1.5, '1.5']) },
+    valid: ($) => reach($.M, $.m, $.A) > 1 && reach($.M, $.m, $.A) < 20, at: { m: 18, M: 0, A: 1 },
+    text: (T) => `A telescope sees stars down to magnitude ${T.m}. You look along the disc for stars of absolute magnitude ${T.M}. Dust takes ${T.A} magnitudes per kpc. How far away can you still see such a star, in kpc? You will have to try values.`,
+    parts: [num('d', ($) => reach($.M, $.m, $.A), 'kpc', { label: 'reach', tol: 0.03, traps: [[($) => reach($.M, $.m, 0), 'That is the reach in clear space. The dust has to be in the sum too.'], [($) => 10 ** (($.m - $.M - $.A - 10) / 5), 'That takes off one kiloparsec of dust. The loss is A for every kiloparsec.']] })],
+    hints: ['Write d in kpc: 5 log₁₀(100 d) + A d = m − M.', 'Guess d, work out the left side, and move d up or down. The dust term does most of the work.'],
+    steps: ($) => { const d = reach($.M, $.m, $.A); const one = Math.max(0.5, Math.round(d)); return [String.raw`Solve $5\log_{10}(100d) + ${$.A}\,d = ${n3($.m - $.M)}$.`, String.raw`Try $d=${one}$: $${n3(5 * log10(100 * one))} + ${n3($.A * one)} = ${n3(seen(0, one, $.A))}$.`, String.raw`Adjust until it fits: $d = ${n3(d)}$ kpc.`, `Clear space would allow ${say(reach($.M, $.m, 0))} kpc.`]; },
+    sim: { scenario: 'herschel', setup(s, $) { Object.assign(s, { m: $.m, M: $.M, A: $.A }); }, read: (c) => ({ d: c.d }) },
+    variety: 'The telescope, the star and the dust all change which term wins.',
+    second: ($) => ({ d: bisect((d) => seen($.M, d, $.A) - $.m, 1e-4, 100) }),
+  }),
+  base('9', '1.2', 'modulus', {
+    title: 'Seeing through it', kind: 'conceptual',
+    text: () => 'The center of the Galaxy is hidden in visible light. Infrared and radio telescopes see it well. Why?',
+    parts: [pick('a', 'the reason', [
+      ['size', 'The dust grains are much smaller than those waves, so the waves pass them by', 'Grains block light whose waves are about their own size or shorter. Longer waves hardly notice them.'],
+      ['bright', 'The center gives off no visible light', 'It is packed with stars that do. The light is stopped on the way.'],
+      ['speed', 'Infrared and radio waves travel faster than visible light', 'All light travels at the same speed in space.'],
+      ['space', 'Those telescopes sit beyond the dust', 'The dust fills thousands of light-years. No telescope has gone past it.'],
+    ], 'size')],
+    hints: ['Compare the size of a grain with the length of the wave.', 'A grain is smaller than a ten-thousandth of a millimetre. Radio waves are centimetres long.'],
+    steps: () => ['A wave much longer than a grain passes round it. Blue light is stopped most, red light less, infrared little and radio waves hardly at all.'],
+  }),
+  base('10', '1.3', 'modulus', {
+    title: 'A cluster’s distance', level: 2,
+    vars: { m: range(14, 19, 0.5), A: range(0.1, 0.9, 0.1, 'magnitudes') }, at: { m: 15.5, A: 0.4 },
+    text: (T) => `RR Lyrae stars in a globular cluster average magnitude ${T.m}. Dust dims them by ${T.A} magnitudes. Their absolute magnitude is 0.6. How far away is the cluster, in kpc?`,
+    parts: [num('d', ($) => 10 ** (($.m - $.A - 0.6 - 10) / 5), 'kpc', { label: 'distance', traps: [[($) => 10 ** (($.m - 0.6 - 10) / 5), 'The dust made them fainter. Take it off first.'], [($) => 10 ** (($.m - $.A - 0.6 - 5) / 5) / 10000, 'Check the 10 parsecs: m − M = 5 log₁₀(d/10 pc).']] })],
+    hints: ['First find the magnitude without dust.', 'm − A − M = 5 log₁₀(d/10 pc). Turn parsecs into kpc at the end.'],
+    steps: ($) => [String.raw`Without dust: $${$.m}-${$.A} = ${n3($.m - $.A)}$`, String.raw`$m - M = ${n3($.m - $.A)}-0.6 = ${n3($.m - $.A - 0.6)}$`, String.raw`$d = 10\times10^{${n3($.m - $.A - 0.6)}/5}$ pc $= ${n3(10 ** (($.m - $.A - 10.6) / 5))}$ kpc`],
+    second: ($) => ({ d: walk($.m - $.A - 0.6) / 1000 }),
+  }),
+  base('11', '1.3', 'census', {
+    title: 'Five clusters on a line', level: 2,
+    vars: { a: range(18, 26, 1, 'kpc'), b: range(11, 17, 1, 'kpc'), c: range(7, 10, 1, 'kpc'), e: range(2, 6, 1, 'kpc'), f: range(1, 6, 1, 'kpc') }, at: { a: 20, b: 14, c: 8, e: 4, f: 6 },
+    text: (T) => `Five globular clusters lie along one line through the Sun. Toward Sagittarius there are four, at ${T.a} kpc, ${T.b} kpc, ${T.c} kpc and ${T.e} kpc. One is the opposite way, at ${T.f} kpc. Where do they put the center? Give its distance toward Sagittarius in kpc.`,
+    parts: [num('x', ($) => ($.a + $.b + $.c + $.e - $.f) / 5, 'kpc', { label: 'center', traps: [[($) => ($.a + $.b + $.c + $.e + $.f) / 5, 'The last one is the other way. It counts as negative.'], [($) => ($.a + $.b + $.c + $.e) / 4, 'Leave none out. The one behind us pulls the average back.']] })],
+    hints: ['Use a number line with the Sun at zero.', 'The cluster on the other side has a negative position.'],
+    steps: ($) => [String.raw`$\frac{${$.a}+${$.b}+${$.c}+${$.e}-${$.f}}{5} = ${n3(($.a + $.b + $.c + $.e - $.f) / 5)}$ kpc`, 'Five clusters give a rough answer. Shapley used 93.'],
+    // The center is the point about which the distances balance.
+    second: ($) => { const xs = [$.a, $.b, $.c, $.e, -$.f]; return { x: bisect((q) => xs.reduce((t, v) => t + q - v, 0), -50, 50) }; },
+  }),
+  base('12', '1.3', 'census', {
+    title: 'Another observer', kind: 'conceptual',
+    vars: { who: choice(['mid', 'about the same number of globular clusters in every part of the sky'], ['edge', 'nearly all the globular clusters in one half of the sky']) }, at: { who: 'mid' },
+    text: (T) => `Astronomers on a planet in another spiral galaxy see ${T.who}. Dust does not hide any. Where is their planet?`,
+    parts: [pick('a', 'the planet is', [
+      ['center', 'Near the center of its galaxy', 'Clusters gather round the center. From there they look even.'],
+      ['off', 'Well out from the center', 'The crowded half points to the center.'],
+      ['cannot', 'They cannot tell, because they are inside', 'They cannot see their galaxy from outside. They can still see which way the clusters lean.'],
+    ], ($) => ($.who === 'mid' ? 'center' : 'off'))],
+    hints: ['Clusters circle the center of the galaxy in all directions.', 'Try both places in the lab.'],
+    steps: ($) => [$.who === 'mid' ? 'An even sky of clusters puts you at their middle, and so at the center.' : 'The clusters surround the center. If they are mostly on one side of you, so is the center.'],
+  }),
+  base('13', '1.3', 'census', {
+    title: 'Is the lean real?', level: 2,
+    variety: 'Some leans are real and some are luck.',
+    vars: { N: choice([64, '64'], [100, '100'], [144, '144']), f: choice([0.56, 'a'], [0.625, 'b'], [0.75, 'c'], [0.875, 'd']) },
+    derive: ($) => ({ n: Math.round($.N * $.f) }), at: { N: 100, f: 0.75 },
+    text: (T, $) => `You map ${$.N} clusters. ${$.n} of them lie in the half of the sky round Sagittarius. If each cluster were equally likely to be on either side, the count would be ${$.N / 2}, give or take √N/2. How big is that give or take? How many times that is the real count away from even?`,
+    parts: [
+      num('s', ($) => sqrt($.N) / 2, 'clusters', { label: 'give or take', traps: [[($) => sqrt($.N), 'Halve it: the spread of a fair coin count is √N/2.'], [($) => $.N / 2, 'That is the even count itself.']] }),
+      num('z', ($) => ($.n - $.N / 2) / (sqrt($.N) / 2), 'times', { label: 'distance from even', traps: [[($) => $.n / (sqrt($.N) / 2), 'Measure from the even count. Take N/2 away first.']] }),
+      pick('a', 'so the lean is', [['real', 'Hard to blame on luck', 'More than 3 spreads away from even happens by luck about once in a thousand tries.'], ['luck', 'Possibly luck', 'Less than 2 spreads from even happens by luck often.']], ($) => (($.n - $.N / 2) / (sqrt($.N) / 2) > 2 ? 'real' : 'luck')),
+    ],
+    valid: ($) => { const z = ($.n - $.N / 2) / (sqrt($.N) / 2); return z < 1.9 || z > 2.9; },
+    hints: ['The spread is √N/2.', 'Take the even count from the real one, then divide by the spread.'],
+    steps: ($) => [String.raw`Spread: $\sqrt{${$.N}}/2 = ${n3(sqrt($.N) / 2)}$`, String.raw`$\frac{${$.n}-${$.N / 2}}{${n3(sqrt($.N) / 2)}} = ${n3(($.n - $.N / 2) / (sqrt($.N) / 2))}$`, ($.n - $.N / 2) / (sqrt($.N) / 2) > 2 ? 'That is too far to be luck. The clusters have a center, and it is that way.' : 'A fair coin does this often. Map more clusters before you decide.'],
+    // The variance of N fair coins, added one at a time.
+    second: ($) => { let v = 0; for (let i = 0; i < $.N; i++) v += 0.25; return { s: sqrt(v), z: (2 * $.n - $.N) / sqrt($.N) }; },
+  }),
+  base('14', '1.4', 'proper', {
+    title: 'From drift to speed',
+    vars: { p: choice([0.05, '0.050'], [0.08, '0.080'], [0.1, '0.100'], [0.2, '0.200'], [0.025, '0.025']), mu: range(0.1, 2, 0.1, 'arcseconds') }, at: { p: 0.1, mu: 0.8 },
+    valid: ($) => (4.74 * $.mu) / $.p < 260,
+    text: (T) => `A star has a parallax of ${T.p} arcseconds and drifts ${T.mu} arcseconds a year across the sky. How far away is it, in parsecs? How fast does it move across our line of sight, in km/s?`,
+    parts: [
+      num('d', ($) => 1 / $.p, 'pc', { label: 'distance', traps: [[($) => 3.26 / $.p, 'That is in light-years.']] }),
+      num('v', ($) => (4.74 * $.mu) / $.p, 'km/s', { label: 'speed across', traps: [[($) => 4.74 * $.mu * $.p, 'Multiply by the distance. That is one over the parallax.'], [($) => $.mu / $.p, 'That is in AU a year. One AU a year is 4.74 km/s.']] }),
+    ],
+    hints: ['d = 1/p, in parsecs and arcseconds.', 'v = 4.74 μd gives km/s.'],
+    steps: ($) => [String.raw`$d = 1/${$.p} = ${n3(1 / $.p)}$ pc`, String.raw`$v_t = 4.74\times${$.mu}\times${n3(1 / $.p)} = ${n3((4.74 * $.mu) / $.p)}$ km/s`],
+    second: ($) => ({ d: 1 / $.p, v: bisect((vt) => track({ d: 1 / $.p, vt, vr: 0 }, 1)[0] - $.mu, 0, 2000) }),
+  }),
+  base('15', '1.4', 'proper', {
+    title: 'The whole velocity', level: 3,
+    vars: { p: choice([0.04, '0.040'], [0.05, '0.050'], [0.1, '0.100'], [0.125, '0.125']), mu: range(0.2, 1.6, 0.1, 'arcseconds'), s: range(0.04, 0.3, 0.02, 'nm'), way: choice(['red', 'longer'], ['blue', 'shorter']) },
+    valid: ($) => (4.74 * $.mu) / $.p < 250, at: { p: 0.1, mu: 1, s: 0.08, way: 'blue' },
+    text: (T, $) => `A star’s parallax is ${T.p} arcseconds. It drifts ${$.mu.toFixed(1)} arcseconds a year. Its hydrogen line, 656.28 nm in the laboratory, arrives ${T.s} nm ${T.way}. Find its speed across our line of sight, its speed along it, and its speed in all, in km/s. Which way does it go along the line? Light travels at 299,792 km/s.`,
+    parts: [
+      num('t', ($) => (4.74 * $.mu) / $.p, 'km/s', { label: 'across', traps: [[($) => 4.74 * $.mu * $.p, 'The distance is one over the parallax.']] }),
+      num('r', ($) => (299792.458 * $.s) / 656.28, 'km/s', { label: 'along', traps: [[($) => 299792.458 * $.s, 'Divide the shift by the wavelength first.']] }),
+      num('v', ($) => hypot((4.74 * $.mu) / $.p, (299792.458 * $.s) / 656.28), 'km/s', { label: 'in all', traps: [[($) => (4.74 * $.mu) / $.p + (299792.458 * $.s) / 656.28, 'They are at right angles. Add the squares and take the root.']] }),
+      pick('a', 'along the line it goes', [['away', 'Away from us', 'A longer wave means the distance is growing.'], ['toward', 'Toward us', 'A shorter wave means the distance is shrinking.']], ($) => ($.way === 'red' ? 'away' : 'toward')),
+    ],
+    hints: ['The drift and the parallax give the speed across.', 'The shift gives the speed along: v = cΔλ/λ.', 'The two are the sides of a right triangle.'],
+    steps: ($) => { const t = (4.74 * $.mu) / $.p; const r = (299792.458 * $.s) / 656.28; return [String.raw`Across: $4.74\times${$.mu}/${$.p} = ${n3(t)}$ km/s`, String.raw`Along: $299{,}792\times${$.s}/656.28 = ${n3(r)}$ km/s, ${$.way === 'red' ? 'away from us' : 'toward us'}`, String.raw`In all: $\sqrt{${n3(t)}^2+${n3(r)}^2} = ${n3(hypot(t, r))}$ km/s`]; },
+    second: ($) => { const t = (KAPPA * $.mu) / $.p; const r = ((656.28 + $.s) / 656.28 - 1) * 299792.458; return { t, r, v: r / Math.cos(Math.atan2(t, r)) }; },
+  }),
+  base('16', '1.4', 'proper', {
+    title: 'Same drift, different stars', kind: 'conceptual',
+    vars: { k: choice([3, 'three'], [5, 'five'], [4, 'four']) }, at: { k: 3 },
+    text: (T) => `Two stars drift at the same rate across the sky. Star B is ${T.k} times as far away as star A. Which has the greater speed across our line of sight?`,
+    parts: [pick('a', 'the faster one', [
+      ['b', 'Star B, in step with its distance', 'The same angle covers a longer path when it is farther off.'],
+      ['a', 'Star A, because near stars drift faster', 'Near stars do drift faster when the speeds are equal. Here the drifts are equal.'],
+      ['same', 'Neither. The drift is the speed', 'Drift is an angle each year. The speed is that angle times the distance.'],
+    ], 'b')],
+    hints: ['A plane high up seems to crawl. Is it slow?', 'v = 4.74 μd.'],
+    steps: (  $) => [String.raw`With the same $\mu$, $v_t\propto d$. So star B moves ${$.k} times as fast.`],
+  }),
+  base('17', '1.4', 'proper', {
+    title: 'A star’s closest pass', level: 3,
+    vars: { d: range(2, 12, 1, 'pc'), t: range(20, 120, 10, 'km/s'), r: range(30, 150, 10, 'km/s') }, at: { d: 4, t: 30, r: 40 },
+    text: (T) => `A star is ${T.d} pc away. It moves at ${T.t} km/s across our line of sight and comes toward us at ${T.r} km/s. It keeps going in a straight line. How near to the Sun will it pass, in parsecs? In how many thousand years? One parsec at 1 km/s takes 978 thousand years.`,
+    parts: [
+      num('q', ($) => ($.d * $.t) / hypot($.t, $.r), 'pc', { label: 'closest distance', tol: 0.03, traps: [[($) => ($.d * $.r) / hypot($.t, $.r), 'That is how far it travels before it is closest. The closest distance uses the speed across.'], [($) => ($.d * $.t) / $.r, 'The path is the long side of the speed triangle. Divide by the total speed.']] }),
+      num('y', ($) => ($.d * $.r * 1000 * MYR_PER) / ($.t ** 2 + $.r ** 2) / 1000, 'thousand years', { label: 'time', tol: 0.03, traps: [[($) => ($.d / $.r) * MYR_PER, 'That is the time to reach us on a head-on course. It is going sideways too.']] }),
+    ],
+    hints: ['Draw the path. The closest point makes a right angle with it.', 'The triangle of distances has the same shape as the triangle of speeds: closest/d = across/total.', 'The way to go is d × along/total, and it goes at the total speed.'],
+    steps: ($) => { const v = hypot($.t, $.r); return [String.raw`Total speed: $\sqrt{${$.t}^2+${$.r}^2} = ${n3(v)}$ km/s`, String.raw`Closest: $${$.d}\times\frac{${$.t}}{${n3(v)}} = ${n3(($.d * $.t) / v)}$ pc`, String.raw`Path to there: $${$.d}\times\frac{${$.r}}{${n3(v)}} = ${n3(($.d * $.r) / v)}$ pc`, String.raw`Time: $\frac{${n3(($.d * $.r) / v)}}{${n3(v)}}\times978 = ${n3((($.d * $.r) / v ** 2) * MYR_PER)}$ thousand years`]; },
+    // Walk along the path and keep the nearest point.
+    second: ($) => { const at = (T) => hypot($.d - ($.r * T) / MYR_PER, ($.t * T) / MYR_PER); let [lo, hi] = [0, 2000]; for (let i = 0; i < 200; i++) { const [a, b] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3]; if (at(a) < at(b)) hi = b; else lo = a; } return { q: at(lo), y: lo }; },
+  }),
+  base('18', '1.5', 'populations', {
+    title: 'Which part does it belong to?', kind: 'conceptual',
+    vars: { who: choice(['disc', 'It is blue and very luminous, holds many heavy elements, and goes round the center on a near-circle'], ['halo', 'It has a thousandth of the Sun’s share of iron, and its orbit is long, narrow and steeply tilted'], ['thick', 'It is about 11 billion years old, has somewhat fewer heavy elements than the Sun, and turns with the disc but swings high above it']) }, at: { who: 'halo' },
+    text: (T) => `You measure a star. ${T.who}. Where does it belong?`,
+    parts: [pick('a', 'it belongs to', [
+      ['disc', 'The thin disc', 'Young stars, heavy elements and round orbits go together. This is where gas and star birth are.'],
+      ['thick', 'The thick disc', 'Old stars that still turn with the disc and swing well above and below it.'],
+      ['halo', 'The stellar halo', 'The oldest stars. They hold few heavy elements and do not share the disc’s turning.'],
+    ], ($) => $.who)],
+    hints: ['Use three clues: age, makeup and orbit.', 'Few heavy elements means an early birth.'],
+    steps: ($) => [{ disc: 'Blue and luminous means young. It has not had time to leave the gas it formed in, which is the thin disc.', halo: 'So little iron means it formed when hardly any had been made. Its orbit has nothing to do with the disc.', thick: 'Old, but turning with the disc and spread high above it: the thick disc.' }[$.who]],
+  }),
+  base('19', '1.5', 'populations', {
+    title: 'Why old stars are poor', kind: 'conceptual', level: 2,
+    text: () => 'Halo stars have far fewer heavy elements than the Sun. What is the best reason?',
+    parts: [pick('a', 'the reason', [
+      ['early', 'They formed before earlier stars had made and scattered much of them', 'The gas itself was poor then. A star’s surface keeps the makeup of the gas it came from.'],
+      ['used', 'They have used theirs up', 'Stars make heavy elements. They do not burn them away.'],
+      ['sank', 'The halo is far from where heavy elements fall', 'Nothing rains heavy elements on the disc. They come from stars that lived and died there.'],
+      ['small', 'Small stars cannot hold them', 'Small stars in the disc hold plenty.'],
+    ], 'early')],
+    hints: ['Where do heavy elements come from?', 'What was the gas like before there had been many stars?'],
+    steps: () => ['The first gas was hydrogen and helium. Each generation of stars adds heavier elements to the gas. So a star’s share of them is a rough date of birth.'],
+  }),
+  base('20', '1.5', 'populations', {
+    title: 'How many stars in the disc?', level: 2,
+    vars: { n: choice([0.08, '0.08'], [0.1, '0.10'], [0.14, '0.14']), R: range(12, 16, 1, 'kpc'), h: range(400, 800, 100, 'pc') }, at: { n: 0.1, R: 15, h: 600 },
+    text: (T) => `Near the Sun there are ${T.n} stars in each cubic parsec. Treat the disc as a flat cylinder of radius ${T.R} kpc and thickness ${T.h} pc, filled at that density. What is its volume in cubic parsecs? How many billion stars does it hold?`,
+    parts: [
+      num('V', ($) => PI * ($.R * 1000) ** 2 * $.h, 'pc³', { label: 'volume', tol: 0.03, traps: [[($) => PI * $.R ** 2 * $.h, 'Put the radius in parsecs first.'], [($) => PI * ($.R * 500) ** 2 * $.h, 'That value is already the radius. Do not halve it.']] }),
+      num('N', ($) => ($.n * PI * ($.R * 1000) ** 2 * $.h) / 1e9, 'billion', { label: 'stars', tol: 0.03, traps: [[($) => (PI * ($.R * 1000) ** 2 * $.h) / 1e9, 'That is the volume. Multiply by the stars in each cubic parsec.']] }),
+    ],
+    hints: ['A cylinder’s volume is πR²h. Use parsecs throughout.', 'Stars = density × volume.'],
+    steps: ($) => { const V = PI * ($.R * 1000) ** 2 * $.h; return [String.raw`$V = \pi\times(${$.R * 1000})^2\times${$.h} = ${n3(V)}\ \text{pc}^3$`, String.raw`$N = ${$.n}\times${n3(V)} = ${n3($.n * V)}$`, 'The real number is larger, 100 to 400 billion for the whole Galaxy, because stars crowd toward the center.']; },
+    second: ($) => { let V = 0; const n = 2000; const dr = ($.R * 1000) / n; for (let i = 0; i < n; i++) V += 2 * PI * (i + 0.5) * dr * dr * $.h; return { V, N: (V * $.n) / 1e9 }; },
+  }),
+  base('21', '1.2', 'modulus', {
+    title: 'The cost of seeing twice as far', level: 3,
+    vars: { d: range(1, 6, 1, 'kpc'), a: choice([0.8, '0.8'], [1, '1.0'], [1.2, '1.2']) }, at: { d: 2, a: 1 },
+    text: (T) => `In a dusty disc your telescope sees a certain kind of star out to ${T.d} kpc. Dust takes ${T.a} magnitudes per kpc. You want to see the same kind of star twice as far off. How many magnitudes deeper must the telescope go? How many times as much light must it gather?`,
+    parts: [
+      num('m', ($) => 5 * log10(2) + $.a * $.d, 'magnitudes', { label: 'deeper by', traps: [[() => 5 * log10(2), 'That pays for distance alone. The light also crosses more dust.'], [($) => 5 * log10(2) + 2 * $.a * $.d, 'Only the extra stretch is new. The first half of the dust was there already.']] }),
+      num('x', ($) => 10 ** (0.4 * (5 * log10(2) + $.a * $.d)), 'times', { label: 'more light', tol: 0.03, traps: [[() => 4, 'That is the answer in clear space.']] }),
+    ],
+    hints: ['Two costs: distance and dust. Work out each in magnitudes.', 'Twice as far costs 5 log₁₀ 2 = 1.51 magnitudes. The extra dust costs a × d.', 'Each magnitude is a factor of 10^0.4 in light.'],
+    steps: ($) => { const m = 5 * log10(2) + $.a * $.d; return [String.raw`Distance: $5\log_{10}2 = 1.505$ magnitudes`, String.raw`Extra dust: $${$.a}\times${$.d} = ${n3($.a * $.d)}$ magnitudes`, String.raw`Total: $${n3(m)}$ magnitudes, a factor $10^{0.4\times${n3(m)}} = ${n3(10 ** (0.4 * m))}$ in light`, 'In clear space a factor of 4 would do.']; },
+    second: ($) => { const m = seen(0, 2 * $.d, $.a) - seen(0, $.d, $.a); return { m, x: 4 * Math.exp(0.4 * Math.LN10 * $.a * $.d) }; },
+  }),
+];

@@ -64,6 +64,7 @@ export const TRACKS = [
     name: 'Astronomy',
     courses: [
       { id: 'ast3204', code: 'AST 3204', title: 'Stellar Astronomy', term: null, href: 'ast3204/' },
+      { id: 'ast3303', code: 'AST 3303', title: 'Galactic Astronomy', term: null, href: 'ast3303/' },
       { id: 'ast3414', code: 'AST 3414', title: 'Cosmology', term: null, href: 'ast3414/' },
     ],
   },

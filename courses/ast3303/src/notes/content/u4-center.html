@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The center</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3303 · Galactic Astronomy · Unit 4</div>
+  <h1>The center</h1>
+  <p class="lede">At the center of the Galaxy something weighs 4.3 million Suns and gives almost no light. You will weigh it with one star, squeeze it until only a black hole fits, see its shadow, and watch what it does to a star that comes too close.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A crowded place</a>
+    <a href="#s2"><span>2</span>Weighing the center</a>
+    <a href="#s3"><span>3</span>Why it is a black hole</a>
+    <a href="#s4"><span>4</span>The shadow</a>
+    <a href="#s5"><span>5</span>Stars that come too close</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A crowded place</h2>
+<p class="lead-in">What would the night sky look like from the middle of the Galaxy?</p>
+<p>Dust hides the center from our eyes. Infrared and radio telescopes see in. They find about ten million stars inside the innermost parsec. Near the Sun a cubic parsec holds about a tenth of a star.</p>
+<div class="box ex"><span class="tag">Worked example · How close are the neighbors?</span>
+<p>There are about \(10^7\) stars in one cubic parsec. How far apart are they?</p>
+<ol>
+<li><b>Room for each.</b> \(1/10^7 = 10^{-7}\) pc³.</li>
+<li><b>The side of that cube.</b> \((10^{-7})^{1/3} = 0.0046\) pc.</li>
+<li><b>In AU.</b> A parsec is 206,265 AU, so that is 960 AU.</li>
+</ol>
+<p>That is about thirty times as far as Neptune is from the Sun. The nearest star to us is 270,000 AU away. From a planet there, thousands of stars would outshine Venus.</p>
+</div>
+<p>Most of these stars are old red giants. But more than a hundred are massive and hot, and they cannot be more than a few million years old. That is a puzzle. A cloud of gas so near the center ought to be pulled to shreds before it can fall together. Perhaps the stars formed in a thick disc of gas round the center, or came in from farther out.</p>
+<p>Right in the middle is a small, bright radio source called <b>Sagittarius A</b>*. Nothing else there moves so little. Everything else goes round it.</p>
+<div class="box fix"><span class="tag">Common mistake · The center is bright, so something bright must sit there</span>
+<p>The stars round it are bright. The middle itself is faint at every wavelength, for its mass. Weighing it is the only way to learn how much is there.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Weighing the center</h2>
+<p class="lead-in">A star called S2 goes round an empty spot once in 16 years. What is in the spot?</p>
+<p>For some thirty years two teams, led by Reinhard Genzel and Andrea Ghez, have followed stars close to Sagittarius A*. S2 is the best known. Its whole path has been seen.</p>
+<div class="box why"><span class="tag">Derivation · Kepler’s law in handy units</span>
+<p>Newton’s form of Kepler’s third law, for a light body round a heavy one of mass \(M\), is</p>
+\[
+\frac{a^3}{P^2} = \frac{GM}{4\pi^2}
+\]
+<p>For Earth, \(a = 1\) AU, \(P = 1\) year and \(M = 1\) Sun. Divide the two laws and all the constants cancel:</p>
+\[
+M = \frac{a^3}{P^2}
+\]
+<p>\(M\) is in Suns, \(a\) in AU and \(P\) in years. \(a\) is half the long axis of the path.</p>
+</div>
+<p>There is a useful rule for sizes too. An angle of 1″ at a distance of 1 pc spans 1 AU. So size in AU is angle in arcseconds times distance in parsecs.</p>
+<div class="box ex"><span class="tag">Worked example · Weighing with S2</span>
+<p>Half the long axis of S2’s path is 0.1254″. One lap takes 16.05 years. The center is 8200 pc away. What mass does S2 go round?</p>
+<ol>
+<li><b>The size.</b> \(a = 0.1254\times8200 = 1030\) AU.</li>
+<li><b>Cube it.</b> \(1030^3 = 1.093\times10^9\).</li>
+<li><b>Square the time.</b> \(16.05^2 = 257.6\).</li>
+<li><b>Divide.</b> \(M = 4.24\times10^6\) Suns.</li>
+</ol>
+<p>The best measurement today is 4.30 million Suns. It rests on newer values for the distance and the path. Both enter as a cube, so a change of half a percent shows. From here on we use 4.3 million.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · S2 at its closest</span>
+<p>The path is stretched: its eccentricity is 0.885. How close does S2 come, and how fast is it there?</p>
+<ol>
+<li><b>Closest distance.</b> \(a(1-e) = 1030\times0.115 = 118\) AU.</li>
+<li><b>Average speed.</b> \(2\pi a/P = 403\) AU a year. One AU a year is 4.74 km/s, so that is 1910 km/s.</li>
+<li><b>At the closest point.</b> Multiply by \(\sqrt{(1+e)/(1-e)} = 4.05\). That gives 7740 km/s.</li>
+</ol>
+<p>The speed measured in 2018 was 7650 km/s, over 2% of the speed of light. Neptune goes at 5.4 km/s.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · One star weighs the dark</span>
+<p>You need a path and a time. You do not need to know the mass of the star, or to see what it goes round.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A heavier star would go round faster</span>
+<p>A star twice as heavy is pulled twice as hard and is twice as hard to move. Its path is the same.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Why it is a black hole</h2>
+<p class="lead-in">Four million Suns in the dark. Could it be a swarm of dead stars?</p>
+<p>S2 has been within 118 AU of the middle, and it still goes round the whole mass. So all of it lies inside that.</p>
+<div class="box ex"><span class="tag">Worked example · How densely must it be packed?</span>
+<p>Put 4.3 million Suns in a ball of radius 118 AU. How many Suns are in each cubic parsec?</p>
+<ol>
+<li><b>The radius.</b> \(118/206{,}265 = 5.72\times10^{-4}\) pc.</li>
+<li><b>The volume.</b> \(\frac43\pi r^3 = 7.84\times10^{-10}\) pc³.</li>
+<li><b>The density.</b> \(4.3\times10^6/(7.84\times10^{-10}) = 5.5\times10^{15}\) Suns per cubic parsec.</li>
+</ol>
+<p>That is some \(10^{16}\) or \(10^{17}\) times the density near us. Stars packed like that would collide and merge, and the swarm could not last.</p>
+</div>
+<p>One thing we know of is smaller and does last.</p>
+<div class="box why"><span class="tag">Derivation · The size of a black hole</span>
+<p>To escape from distance \(r\) you need the speed \(\sqrt{2GM/r}\). Ask where that reaches the speed of light:</p>
+\[
+r_s = \frac{2GM}{c^2}
+\]
+<p>General relativity gives the same size for a hole that does not turn. It is 2.95 km for each Sun of mass. Nothing that crosses this edge, the <b>horizon</b>, comes back.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The hole at the center</span>
+<p>How large is the horizon of 4.3 million Suns?</p>
+<ol>
+<li><b>In km.</b> \(2.95\times4.3\times10^6 = 1.27\times10^7\) km.</li>
+<li><b>In AU.</b> \(1.27\times10^7/(1.496\times10^8) = 0.085\) AU.</li>
+</ol>
+<p>Mercury’s path is more than four times as wide. Light crosses that radius in 42 seconds.</p>
+</div>
+<p>There is more evidence. Sagittarius A* flares in X-rays and infrared, and the light can change within minutes. A source cannot change all over faster than light crosses it. So the flares come from a place only a few horizons wide.</p>
+<div class="box fix"><span class="tag">Common mistake · A black hole sucks everything in</span>
+<p>At a distance it pulls like any other mass. If the Sun turned into a black hole, Earth would go on round it. S2 has passed close by and come back out.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The shadow</h2>
+<p class="lead-in">A black hole gives no light. What is there to photograph?</p>
+<p>Hot gas swirls about the hole and glows. Some of that light heads past the hole on its way to us. If it passes too close, it is caught. The caught light leaves a dark patch.</p>
+<div class="box why"><span class="tag">Derivation · How close is too close</span>
+<p>Aim a ray so that on a straight line it would miss the center by \(b\). Gravity bends it inward. Relativity gives its closest distance \(r\):</p>
+\[
+b = \frac{r}{\sqrt{1-r_s/r}}
+\]
+<p>Try values of \(r\). As \(r\) gets smaller, \(b\) falls, reaches a lowest value, and rises again. The lowest is at \(r = \frac32r_s\), where</p>
+\[
+b_{\text{edge}} = \frac{\sqrt{27}}{2}\,r_s = 2.6\,r_s
+\]
+<p>A ray aimed closer than this has no turning point. It falls in.</p>
+</div>
+<p>So the dark patch is 2.6 times as wide as the hole. Light that is almost caught can swing round before it leaves, and it makes a bright ring at the edge. At \(1.5\,r_s\) light could go round in a circle, balanced on a knife edge.</p>
+<div class="box ex"><span class="tag">Worked example · The shadow at our center</span>
+<p>How wide is the shadow of Sagittarius A* on the sky?</p>
+<ol>
+<li><b>Its width.</b> \(2\times2.6\times0.0849 = 0.441\) AU.</li>
+<li><b>Its angle.</b> At 8200 pc, \(0.441/8200 = 5.4\times10^{-5}\) arcseconds. That is 54 microarcseconds (µas).</li>
+</ol>
+<p>In 2022 the Event Horizon Telescope published its picture. The bright ring is \(51.8\pm2.3\) µas wide. It fits.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A telescope as wide as Earth</span>
+<p>The finest angle a telescope can see is about its wavelength over its width. The dishes work at 1.3 mm and are spread over the whole Earth, 12,700 km. Is that enough?</p>
+<ol>
+<li><b>The ratio.</b> \(0.0013/(1.27\times10^7) = 1.0\times10^{-10}\) radians.</li>
+<li><b>In µas.</b> A radian is \(2.06\times10^{11}\) µas, so 21 µas.</li>
+</ol>
+<p>It is enough, with little to spare. The shadow is two or three spots across. That is why the picture looks blurred.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The heavy one far away</span>
+<p>The galaxy M87 is 16.4 million pc away. Its black hole holds about 6.5 billion Suns. How wide is its shadow?</p>
+<ol>
+<li><b>Its horizon.</b> \(2.95\times6.5\times10^9 = 1.92\times10^{10}\) km, or 128 AU.</li>
+<li><b>Its width.</b> \(2\times2.6\times128 = 667\) AU.</li>
+<li><b>Its angle.</b> \(667/(1.64\times10^7) = 4.1\times10^{-5}\)″, or 41 µas.</li>
+</ol>
+<p>It is 1500 times as heavy and 2000 times as far. The two look nearly alike. M87’s was the first to be pictured, in 2019. It is so large that its gas takes days to go round, and it holds still for the camera.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Stars that come too close</h2>
+<p class="lead-in">Now and then a quiet galaxy’s center flares up for months, then fades. What did it eat?</p>
+<p>A star near a black hole is pulled harder on its near side than on its far side. The difference stretches it. That is a <b>tide</b>, as the Moon raises on Earth. Close enough in, the tide beats the star’s own gravity.</p>
+<div class="box why"><span class="tag">Derivation · Where a star is torn</span>
+<p>Take a star of mass \(m\) and radius \(R\), at distance \(r\) from a hole of mass \(M\). The pull per kilogram is \(GM/r^2\). Across a distance \(R\) it changes by about \(2GMR/r^3\). The star’s own pull at its surface is \(Gm/R^2\). Set them equal:</p>
+\[
+\frac{2GMR}{r^3} = \frac{Gm}{R^2}
+\]
+\[
+r_t = R\left(\frac{2M}{m}\right)^{1/3}
+\]
+</div>
+<figure class="fig"><svg viewBox="0 0 400 130" role="img" aria-label="A black hole on the left and a star on the right. The arrow on the near side of the star is longer than the arrow on the far side.">
+<circle cx="50" cy="62" r="16" fill="#000" stroke="var(--text)" stroke-width="1.5"/><ellipse cx="270" cy="62" rx="46" ry="28" fill="var(--gold)" opacity="0.85"/>
+<g stroke="var(--copper)" stroke-width="3"><path d="M224 62h-84"/><path d="M270 62h-34"/><path d="M316 62h-26"/></g><g fill="var(--copper)"><path d="M140 62l12 -6v12z"/><path d="M232 62l10 -5v10z"/><path d="M286 62l10 -5v10z"/></g>
+<g fill="var(--text)" font-size="13" text-anchor="middle"><text x="50" y="100">black hole</text><text x="182" y="48">strong pull</text><text x="352" y="48">weaker pull</text><text x="270" y="112">star</text></g>
+</svg><figcaption>The near side is pulled harder. What matters is the difference.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The Sun at our own black hole</span>
+<p>Where would Sagittarius A* tear the Sun apart? The Sun’s radius is 696,000 km.</p>
+<ol>
+<li><b>The ratio.</b> \(2M/m = 8.6\times10^6\).</li>
+<li><b>Its cube root.</b> 205.</li>
+<li><b>The distance.</b> \(205\times696{,}000 = 1.43\times10^8\) km, or 0.95 AU.</li>
+</ol>
+<p>That is 11 times the radius of the horizon. The Sun would be torn up in plain view.</p>
+</div>
+<p>After that, about half of the star is flung out. The other half falls back, crowds round the hole and heats up. The center of the galaxy lights up, sometimes brighter than all its stars. Later the light fades about as \(t^{-5/3}\). We call it a <b>tidal disruption event</b>.</p>
+<div class="box ex"><span class="tag">Worked example · The Sun at a giant</span>
+<p>What if the hole holds a billion Suns?</p>
+<ol>
+<li><b>Tearing distance.</b> \(696{,}000\times(2\times10^9)^{1/3} = 8.8\times10^8\) km, or 5.9 AU.</li>
+<li><b>Horizon.</b> \(2.95\times10^9\) km, or 19.7 AU.</li>
+</ol>
+<p>The horizon is outside. The Sun would slip across it whole, and nobody would see a thing.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Only the lighter holes give a flash</span>
+<p>The horizon grows in step with \(M\). The tearing distance grows as \(M^{1/3}\). For stars like the Sun they meet near a hundred million Suns.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Heavier black holes tear harder</span>
+<p>At the horizon of a heavier hole the tide is weaker, because the horizon is so much farther from the middle.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Relativity for S2.</b> At its closest, its light is reddened by gravity and its path turns a little each lap. Both have been measured, and both fit Einstein. The lab uses Newton.</li>
+<li><b>A hole that turns.</b> Real holes spin. That shifts the shadow and squeezes it a little. Ours does not turn.</li>
+<li><b>Messy gas.</b> The bright ring comes from moving, glowing gas. Its width is close to the shadow’s, not equal to it.</li>
+<li><b>Star structure.</b> A star with a dense core holds on longer than our rule says. It gives the right size to within a factor of about two.</li>
+<li><b>A tilted path.</b> We see S2’s path at a slant. The lab shows it face on.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Galactic_Center" target="_blank" rel="noopener">Wikipedia, Galactic Center</a>: the crowd of stars and the puzzle of the young ones.</li>
+<li><a href="https://en.wikipedia.org/wiki/S2_(star)" target="_blank" rel="noopener">Wikipedia, S2 (star)</a>: its path, its lap and its pass in 2018.</li>
+<li><a href="https://en.wikipedia.org/wiki/Sagittarius_A*" target="_blank" rel="noopener">Wikipedia, Sagittarius A*</a>: the mass, the flares and the size of the ring.</li>
+<li><a href="https://en.wikipedia.org/wiki/Messier_87" target="_blank" rel="noopener">Wikipedia, Messier 87</a>: its distance, its black hole and the first picture.</li>
+<li><a href="https://en.wikipedia.org/wiki/Photon_sphere" target="_blank" rel="noopener">Wikipedia, Photon sphere</a>: where light can circle.</li>
+<li><a href="https://en.wikipedia.org/wiki/Tidal_disruption_event" target="_blank" rel="noopener">Wikipedia, Tidal disruption event</a>: the flash, the fading and the hundred million Suns.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
