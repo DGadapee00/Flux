@@ -27,4 +27,9 @@ export const PRINCIPLES = {
   harmonic: { name: 'Add |Y|² over the solid angle', statement: 'A ring at θ has solid angle 2π sin θ dθ. |Y|² times that is a chance.', cue: 'A direction, a cone, a pole or an equator.', family: 'Three dimensions' },
   hydrogen: { name: 'Z² over n²', statement: 'One electron and a charge Z: E = −13.6 eV Z²/n². Each level holds n² states, or 2n² with spin.', cue: 'One electron and one nucleus, and an energy or a color.', family: 'Three dimensions' },
   shells: { name: 'Distance counts whole shells', statement: 'The chance at a distance is P(r) = r²R². The average distance is (a₀/2Z)(3n² − ℓ(ℓ+1)).', cue: 'How far out, or inside what radius.', family: 'Three dimensions' },
+  alike: { name: 'A swap may only change the sign', statement: 'Identical bosons: ψ stays the same. Identical fermions: ψ changes sign. So no two electrons share one state.', cue: 'Two or more of the same particle, and which states they may take.', family: 'Many particles' },
+  diagonal: { name: 'The exchange term', statement: '⟨(x₁−x₂)²⟩ loses 2x_ab² for bosons and gains it for same-spin fermions.', cue: 'How close two identical particles come.', family: 'Many particles' },
+  pauli: { name: 'Two to a level, from the bottom', statement: 'Fill the lowest levels with one electron of each spin. The first jump starts at the top filled level.', cue: 'Many electrons in a box, a chain or a metal.', family: 'Many particles' },
+  pairspin: { name: 'Singlet with plus, triplet with minus', statement: 'The whole wave changes sign. A singlet needs a wave in space that stays the same, a triplet one that changes sign.', cue: 'Two electrons, and their total spin.', family: 'Many particles' },
+  entangled: { name: 'One state for both', statement: 'In the singlet E(a, b) = −cos(a − b). Any plan fixed in advance keeps S at 2 or less.', cue: 'Two far apart spins and a choice of angles.', family: 'Many particles' },
 };

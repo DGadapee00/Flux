@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Many particles</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 6</div>
+  <h1>Many particles</h1>
+  <p class="lede">One electron has a wave. Two electrons do not have two waves. They share one. That single fact builds the table of the elements, keeps matter from collapsing, and lets far apart spins agree in a way no plan could arrange.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Two that are alike</a>
+    <a href="#s2"><span>2</span>Kept apart, drawn together</a>
+    <a href="#s3"><span>3</span>Filling the levels</a>
+    <a href="#s4"><span>4</span>Two spins and helium</a>
+    <a href="#s5"><span>5</span>Entangled pairs</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Two that are alike</h2>
+<p class="lead-in">Two electrons meet and part. Which one is which? Nature keeps no answer.</p>
+<p>For two particles the wave function takes both places at once: \(\psi(x_1,x_2)\). Its square is the chance of finding one at \(x_1\) and the other at \(x_2\).</p>
+<p>All electrons are the same in every way. So no measurement may change when the two are swapped:</p>
+\[
+|\psi(x_1,x_2)|^2=|\psi(x_2,x_1)|^2
+\]
+<p>Swap twice and you are back. So the swap can do only two things to the wave: nothing, or a change of sign.</p>
+<div class="box key"><span class="tag">Key idea · Two kinds of particle</span>
+<p><b>Bosons</b> have whole spin. Their wave stays the same: \(\psi(x_2,x_1)=+\psi(x_1,x_2)\).</p>
+<p><b>Fermions</b> have spin \(\tfrac12,\tfrac32,\dots\) Their wave changes sign: \(\psi(x_2,x_1)=-\psi(x_1,x_2)\). Electrons, protons and neutrons are fermions.</p>
+<p>Here \(x\) stands for the place and the spin together.</p>
+</div>
+<p>An atom swaps as a whole. Each fermion in it gives one change of sign. So an atom made of an even number of protons, neutrons and electrons acts as a boson, and an odd number makes a fermion.</p>
+<p>That spin decides the sign is a theorem of relativity and quantum theory together. We take it as given.</p>
+<p>Put one particle in state \(a\) and the other in state \(b\). With both spins the same:</p>
+\[
+\psi_\pm=\frac{1}{\sqrt2}\left[\psi_a(x_1)\psi_b(x_2)\pm\psi_b(x_1)\psi_a(x_2)\right]
+\]
+<figure class="fig"><!-- fig:swap --><svg viewBox="0 0 360 150" role="img" aria-label="Three square maps. Told apart: a ring. Same-spin electrons: two spots off the diagonal. Bosons: two spots on the diagonal."><rect x="21" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="21" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="21" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="21" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="21" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="21" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="21" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="28" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="28" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.17"/><rect x="28" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="28" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="28" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="28" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="28" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="28" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="28" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="28" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="28" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.17"/><rect x="28" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="35" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="35" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="35" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="35" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="35" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="35" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="35" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="35" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="35" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="35" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="35" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="35" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="42" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="42" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="42" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="42" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="42" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="42" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="42" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="42" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="42" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="42" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="42" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="42" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="49" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="49" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="49" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="49" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="49" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="49" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="49" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="49" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="49" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="49" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="49" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="49" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="56" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="56" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="56" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="56" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="56" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="56" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="56" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="56" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="56" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="56" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="56" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="56" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="63" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="63" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="63" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="63" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="63" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="63" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="63" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="63" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="63" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="63" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="63" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="63" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="70" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="70" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="70" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="70" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="70" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="70" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="70" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.16"/><rect x="70" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="70" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="70" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="70" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="70" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="77" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="77" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="77" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="77" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="77" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="77" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="77" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="77" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="77" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="77" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="77" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="77" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="84" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="84" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="84" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="84" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="84" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="84" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="84" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="84" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.4"/><rect x="84" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.42"/><rect x="84" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.37"/><rect x="84" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="84" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="91" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="91" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.17"/><rect x="91" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="91" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="91" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="91" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="91" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="91" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.31"/><rect x="91" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.3"/><rect x="91" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="91" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.17"/><rect x="91" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="98" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="98" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="98" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="98" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.14"/><rect x="98" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="98" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="98" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><path d="M14,20L14,118L112,118" stroke="var(--text-muted)" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M14,118L112,20" stroke="var(--text)" stroke-width="1" fill="none" stroke-dasharray="3 4" stroke-linejoin="round"/><text x="63" y="138" fill="var(--text)" text-anchor="middle">told apart</text><rect x="131" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="138" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="138" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="138" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="138" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="138" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="138" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="138" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="138" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="145" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="145" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="145" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="145" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="145" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="145" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="145" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.34"/><rect x="145" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="152" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="152" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="152" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="152" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="152" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="152" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.74"/><rect x="152" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="152" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="159" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="159" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="159" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="159" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="159" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.86"/><rect x="159" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="159" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="159" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="159" y="20" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="166" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="166" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="166" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="166" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="166" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="166" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="166" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="166" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="166" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="166" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="166" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="173" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="173" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="173" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="173" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="173" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="173" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="173" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="173" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="173" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="173" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="173" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="180" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="180" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="180" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="180" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="180" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="180" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="180" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="180" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="180" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="180" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="180" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="187" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="187" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="187" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="187" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="187" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="187" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="187" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="187" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="187" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="187" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="187" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="194" y="111" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="194" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="194" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="194" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="194" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.86"/><rect x="194" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="194" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="194" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="194" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="201" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="201" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="201" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.74"/><rect x="201" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="201" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="201" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="201" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="201" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="208" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="208" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.34"/><rect x="208" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="208" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="208" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="208" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="208" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="208" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="215" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="215" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="215" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="215" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="215" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="215" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="215" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="215" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="222" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><path d="M131,20L131,118L229,118" stroke="var(--text-muted)" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M131,118L229,20" stroke="var(--text)" stroke-width="1" fill="none" stroke-dasharray="3 4" stroke-linejoin="round"/><text x="180" y="138" fill="var(--text)" text-anchor="middle">same-spin</text><rect x="248" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="255" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="255" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="255" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="255" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="255" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="255" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="255" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="255" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="262" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="262" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.34"/><rect x="262" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="262" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="262" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="262" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="262" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="262" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="269" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="269" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="269" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.74"/><rect x="269" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="269" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="269" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="269" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="269" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="276" y="111" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="276" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="276" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="276" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="276" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.86"/><rect x="276" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="276" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="276" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="276" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="283" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="283" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="283" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="283" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="283" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="283" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="283" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="283" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="283" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="283" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="283" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="290" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="290" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="290" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="290" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="290" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="290" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="290" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="290" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="290" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="290" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="290" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="297" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="297" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="297" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="297" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="297" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="297" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.07"/><rect x="297" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="297" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="297" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="297" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="297" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="304" y="104" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="304" y="97" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="304" y="90" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="304" y="83" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="304" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="304" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="304" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="304" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="304" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="304" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="304" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="311" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.04"/><rect x="311" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.19"/><rect x="311" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.43"/><rect x="311" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.7"/><rect x="311" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.86"/><rect x="311" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="311" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="311" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="311" y="20" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><rect x="318" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.09"/><rect x="318" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.26"/><rect x="318" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.49"/><rect x="318" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.71"/><rect x="318" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.82"/><rect x="318" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.74"/><rect x="318" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="318" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="325" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.1"/><rect x="325" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="325" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.38"/><rect x="325" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.52"/><rect x="325" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.57"/><rect x="325" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.51"/><rect x="325" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.34"/><rect x="325" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="332" y="76" width="7.3" height="7.3" fill="var(--green)" opacity="0.05"/><rect x="332" y="69" width="7.3" height="7.3" fill="var(--green)" opacity="0.11"/><rect x="332" y="62" width="7.3" height="7.3" fill="var(--green)" opacity="0.18"/><rect x="332" y="55" width="7.3" height="7.3" fill="var(--green)" opacity="0.23"/><rect x="332" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.25"/><rect x="332" y="41" width="7.3" height="7.3" fill="var(--green)" opacity="0.22"/><rect x="332" y="34" width="7.3" height="7.3" fill="var(--green)" opacity="0.15"/><rect x="332" y="27" width="7.3" height="7.3" fill="var(--green)" opacity="0.06"/><rect x="339" y="48" width="7.3" height="7.3" fill="var(--green)" opacity="0.03"/><path d="M248,20L248,118L346,118" stroke="var(--text-muted)" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M248,118L346,20" stroke="var(--text)" stroke-width="1" fill="none" stroke-dasharray="3 4" stroke-linejoin="round"/><text x="297" y="138" fill="var(--text)" text-anchor="middle">bosons</text></svg><!-- /fig --><figcaption>Where two particles in levels 1 and 2 are found. One place runs to the right, the other up. On the dashed line both are in one place.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · One state for two</span>
+<p>Two electrons with the same spin are both put in the lowest level of a box. What is their wave?</p>
+<ol>
+<li><b>Write it.</b> \(\frac1{\sqrt2}[\psi_1(x_1)\psi_1(x_2)-\psi_1(x_1)\psi_1(x_2)]\).</li>
+<li><b>Subtract.</b> It is zero everywhere. There is no such state.</li>
+</ol>
+<p>This is <b>Pauli’s rule</b>: no two electrons share one state, spin included. With opposite spins they can share the level, since their states differ.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The energy of a pair</span>
+<p>Two electrons with the same spin are in a box 1 nm long. What is their lowest energy, with the push between them left out?</p>
+<ol>
+<li><b>Levels.</b> \(E_1=0.376\) eV and \(E_2=4\times0.376=1.504\) eV.</li>
+<li><b>Same spin, so different levels.</b> \(0.376+1.504=1.88\) eV.</li>
+<li><b>Opposite spins.</b> Both may sit in level 1: \(0.752\) eV.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Labels are not names</span>
+<p>\(x_1\) and \(x_2\) are two places, not two electrons with names. “Electron 1 is in state \(a\)” says more than nature knows.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Kept apart, drawn together</h2>
+<p class="lead-in">Two electrons with the same spin keep their distance even if you switch off the electric push. What holds them apart?</p>
+<p>The sign does. Where the two places are equal, a swap changes nothing. But the wave must change sign. Only zero does both.</p>
+<div class="box key"><span class="tag">Key idea · The gap on the diagonal</span>
+<p>For same-spin fermions \(\psi_-(x,x)=0\).</p>
+<p>For bosons in different states the two parts add there. The chance is twice what it would be for two that you can tell apart.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · How far apart on average</span>
+<p>Average \((x_1-x_2)^2=x_1^2+x_2^2-2x_1x_2\) over \(|\psi_\pm|^2\). Write \(\langle x\rangle_a\) for an average in state \(a\), and \(x_{ab}=\int\psi_a\,x\,\psi_b\,dx\). Then</p>
+\[
+\langle(x_1-x_2)^2\rangle=\langle x^2\rangle_a+\langle x^2\rangle_b-2\langle x\rangle_a\langle x\rangle_b\mp2x_{ab}^2
+\]
+<p>The first three terms are for particles you can tell apart. The last one is the <b>exchange term</b>: less for bosons, more for fermions.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three kinds of pair</span>
+<p>Two particles fill levels 1 and 2 of a box of 1 nm. Find the typical distance, the root of the mean square, for each kind.</p>
+<ol>
+<li><b>Averages.</b> \(\langle x\rangle=0.5\) nm in both. \(\langle x^2\rangle=\frac13-\frac1{2n^2\pi^2}\) gives 0.2827 and 0.3207 nm².</li>
+<li><b>Told apart.</b> \(0.2827+0.3207-0.5=0.1034\) nm². The root is 0.321 nm.</li>
+<li><b>Exchange.</b> \(x_{12}=-16/9\pi^2=-0.180\) nm, so \(2x_{12}^2=0.0649\) nm².</li>
+<li><b>Same-spin electrons.</b> \(\sqrt{0.1034+0.0649}=0.410\) nm.</li>
+<li><b>Bosons.</b> \(\sqrt{0.1034-0.0649}=0.196\) nm.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Close encounters</span>
+<p>For the same pair, what is the chance of finding the two within 0.2 nm? Read it from the lab.</p>
+<ol>
+<li><b>Told apart.</b> 39.9%.</li>
+<li><b>Same-spin electrons.</b> 11.2%.</li>
+<li><b>Bosons.</b> 68.6%.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · It is not a force</span>
+<p>People speak of an exchange force. No energy in Schrödinger’s equation stands for it. It is a rule about which waves exist. Its effects are real all the same.</p>
+</div>
+<p>When two waves do not overlap, \(x_{ab}\) is zero and the kind of particle no longer matters. An electron here and one on the Moon need no common wave.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Filling the levels</h2>
+<p class="lead-in">Cool a piece of copper to absolute zero. Its electrons still race about with several electron volts each. Why do they not settle down?</p>
+<p>The low levels are full. Each holds two electrons, one of each spin. The rest must go higher.</p>
+<div class="box key"><span class="tag">Key idea · From the bottom up</span>
+<p>Put \(N\) electrons in the lowest states that are free. In a box of length \(L\) with \(N\) even, the top filled level is \(n=N/2\). The first jump needs</p>
+\[
+\Delta E=E_{n+1}-E_n=(2n+1)\frac{\pi^2\hbar^2}{2mL^2}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Six electrons</span>
+<p>Six electrons share a box of 1 nm. Find the total energy and the light that lifts the top one.</p>
+<ol>
+<li><b>Fill.</b> Levels 1, 2 and 3, two in each.</li>
+<li><b>Total.</b> \(2(1+4+9)\times0.376=10.5\) eV. If all could share level 1 it would be 2.26 eV.</li>
+<li><b>Step.</b> \((16-9)\times0.376=2.63\) eV.</li>
+<li><b>Light.</b> \(1240/2.63=471\) nm. Blue light is taken up.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The color of a carrot</span>
+<p>β-carotene has a chain about 2.4 nm long with 22 electrons free to run along it. What light should it take up?</p>
+<ol>
+<li><b>Fill.</b> 11 levels.</li>
+<li><b>Step.</b> \(23\times0.376/2.4^2=1.50\) eV.</li>
+<li><b>Light.</b> 826 nm, in the infrared.</li>
+<li><b>Compare.</b> The real one takes up light near 450 nm, which is why it looks orange. The model has the size right within a factor of two. It leaves out that the bonds along the chain are not alike.</li>
+</ol>
+</div>
+<figure class="fig"><!-- fig:fill --><svg viewBox="0 0 360 212" role="img" aria-label="A box with four levels. The lower three hold two electrons each. An arrow runs from the third to the fourth."><path d="M90,10L90,198L270,198L270,10" stroke="var(--gold)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M90,185L270,185" stroke="var(--text-muted)" stroke-width="1.3" fill="none" stroke-linejoin="round"/><text x="80" y="190" fill="var(--text)" text-anchor="end">n = 1</text><circle cx="150" cy="185" r="5.5" fill="var(--blue)"/><circle cx="210" cy="185" r="5.5" fill="var(--pink, #d147bd)"/><path d="M90,152L270,152" stroke="var(--text-muted)" stroke-width="1.3" fill="none" stroke-linejoin="round"/><text x="80" y="157" fill="var(--text)" text-anchor="end">n = 2</text><circle cx="150" cy="152" r="5.5" fill="var(--blue)"/><circle cx="210" cy="152" r="5.5" fill="var(--pink, #d147bd)"/><path d="M90,97L270,97" stroke="var(--text-muted)" stroke-width="1.3" fill="none" stroke-linejoin="round"/><text x="80" y="102" fill="var(--text)" text-anchor="end">n = 3</text><circle cx="150" cy="97" r="5.5" fill="var(--blue)"/><circle cx="210" cy="97" r="5.5" fill="var(--pink, #d147bd)"/><path d="M90,20L270,20" stroke="var(--text-muted)" stroke-width="1.3" fill="none" stroke-linejoin="round"/><text x="80" y="25" fill="var(--text)" text-anchor="end">n = 4</text><path d="M180,95L180,29.2" stroke="var(--yellow)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><polygon points="180,22 184.1,31 175.9,31" fill="var(--yellow)"/></svg><!-- /fig --><figcaption>Six electrons in a box. Two to a level, one of each spin. The arrow is the first jump.</figcaption></figure>
+<h3>A metal</h3>
+<p>In a large cube the states are so many that we can count them as a volume. Each state is a point \((n_x,n_y,n_z)\) with positive whole numbers. Those below energy \(E\) fill one eighth of a ball with radius \(n\). Two spins for each:</p>
+\[
+N=2\times\frac18\times\frac43\pi n^3,\qquad E_F=\frac{\hbar^2}{2m}\left(3\pi^2\frac NV\right)^{2/3}
+\]
+<p>\(E_F\) is the <b>Fermi energy</b>, the top filled level. The size of the piece has dropped out. Only the crowding counts.</p>
+<div class="box ex"><span class="tag">Worked example · The electrons of copper</span>
+<p>Copper gives about 85 free electrons to each cubic nanometre. Find the Fermi energy.</p>
+<ol>
+<li><b>Inside the bracket.</b> \(3\pi^2\times85=2517\) per nm³.</li>
+<li><b>Power.</b> \(2517^{2/3}=185\) per nm².</li>
+<li><b>Energy.</b> \(0.0381\times185=7.05\) eV.</li>
+</ol>
+<p>Heat at room temperature offers 0.025 eV. It can stir only the few electrons near the top.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Full does not mean still</span>
+<p>Filled levels at absolute zero hold electrons that move fast. Only the top ones can change their state, because only they have empty levels within reach.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Two spins and helium</h2>
+<p class="lead-in">Helium has two electrons in its lowest level. Lift one of them up and two families of levels appear. What sets them apart?</p>
+<p>Two spins of one half have four states. Sort them by what a swap does:</p>
+\[
+|S\rangle=\frac{|{\uparrow\downarrow}\rangle-|{\downarrow\uparrow}\rangle}{\sqrt2},\qquad
+|T\rangle=|{\uparrow\uparrow}\rangle,\ \frac{|{\uparrow\downarrow}\rangle+|{\downarrow\uparrow}\rangle}{\sqrt2},\ |{\downarrow\downarrow}\rangle
+\]
+<p>The <b>singlet</b> \(S\) changes sign. Its total spin is 0. The three states of the <b>triplet</b> do not. Their total spin is 1.</p>
+<div class="box key"><span class="tag">Key idea · Spin and place together</span>
+<p>The whole wave of two electrons must change sign. So</p>
+<ul>
+<li>a singlet goes with a wave in space that stays the same, \(\psi_+\),</li>
+<li>a triplet goes with a wave in space that changes sign, \(\psi_-\).</li>
+</ul>
+</div>
+<div class="box why"><span class="tag">Derivation · Why the total spin is 0 or 1</span>
+<p>The z parts add. \(\uparrow\uparrow\) has \(+\hbar\), so a total spin of 1 must be there, with its three values \(+\hbar\), 0 and \(-\hbar\). That uses up three of the four states. The one left has 0 along \(z\). It must be a total spin of 0.</p>
+</div>
+<p>In the lowest state of helium both electrons are in 1s. The wave in space cannot change sign, so the spins must be the singlet. Put one electron in 2s, and both kinds are possible. In the triplet the electrons keep apart, so they repel each other less.</p>
+<div class="box key"><span class="tag">Key idea · Exchange splits a level</span>
+<p>Let \(J\) be the average push between the two clouds and \(K>0\) the exchange part:</p>
+\[
+\begin{aligned}E_\text{singlet}&amp;=E_a+E_b+J+K\\E_\text{triplet}&amp;=E_a+E_b+J-K\end{aligned}
+\]
+<p>The triplet lies lower, by \(2K\).</p>
+</div>
+<p>The magnetic force between the spins is far too weak to do this. The electric push does it, through the sign of the wave.</p>
+<div class="box ex"><span class="tag">Worked example · How much they push</span>
+<p>The lowest level of helium is at \(-79.0\) eV, counted from a bare nucleus with both electrons far away. How much of that is the push between the electrons?</p>
+<ol>
+<li><b>No push.</b> Two electrons around \(Z=2\): \(2\times(-4\times13.6)=-108.8\) eV.</li>
+<li><b>The push.</b> \(-79.0-(-108.8)=29.8\) eV.</li>
+<li><b>Take one away.</b> What remains is at \(-54.4\) eV. So it costs \(79.0-54.4=24.6\) eV.</li>
+</ol>
+<p>A push of 29.8 eV is no small matter. Unit 7 finds it with a few lines of algebra.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Parallel spins do not attract</span>
+<p>The triplet is lower in an excited atom because its electrons avoid each other. Two electrons in one and the same level cannot be in a triplet at all.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Entangled pairs</h2>
+<p class="lead-in">Two spins leave one source in the singlet state and fly apart. Measure one, and you know what the other will give along that direction. Did they agree on it before they left?</p>
+<p>Look at the singlet again. Neither spin is up, and neither is down. It cannot be written as one state for the left times one for the right. Such a state is <b>entangled</b>.</p>
+<div class="box key"><span class="tag">Key idea · What the singlet predicts</span>
+<p>Measure the left spin along \(a\) and the right one along \(b\). Write \(+1\) for up and \(-1\) for down. The average of the product is</p>
+\[
+E(a,b)=-\cos(a-b)
+\]
+<p>Along one direction the results are always opposite. Each side alone sees half up and half down, whatever the other side does. So no message passes.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where the cosine comes from</span>
+<p>Suppose the left result is up along \(a\). The singlet looks the same along every axis, so the right spin is now down along \(a\). At a magnet \(\theta=a-b\) away it goes down with chance \(\cos^2\frac\theta2\) and up with chance \(\sin^2\frac\theta2\). The product is \(-1\) in the first case and \(+1\) in the second: \(\sin^2\frac\theta2-\cos^2\frac\theta2=-\cos\theta\).</p>
+</div>
+<p>Now suppose the two did agree before they left. Each carries a list: what to answer at each setting. John Bell saw that this can be tested.</p>
+<div class="box why"><span class="tag">Derivation · No list can pass 2</span>
+<p>Give each side two settings, \(a\) or \(a'\) and \(b\) or \(b'\). A list fixes four answers, \(A,A',B,B'\), each \(+1\) or \(-1\). Look at</p>
+\[
+A(B-B')+A'(B+B')
+\]
+<p>Either \(B=B'\) and the first bracket is zero, or \(B=-B'\) and the second is. What is left is \(+2\) or \(-2\). So the average over any stock of lists obeys</p>
+\[
+\begin{aligned}S&amp;=|E(a,b)-E(a,b')\\&amp;\quad+E(a',b)+E(a',b')|\le2\end{aligned}
+\]
+<p>It assumes one more thing: the setting on one side does not change the answer on the other.</p>
+</div>
+<figure class="fig"><!-- fig:bell --><svg viewBox="0 0 360 190" role="img" aria-label="A curve and a dashed straight line from minus 1 at 0 degrees to plus 1 at 180 degrees. They cross at 90 degrees. The curve is the lower of the two before that and the higher after."><path d="M40,12L40,160L344,160" stroke="var(--text-muted)" stroke-width="1.2" fill="none" stroke-linejoin="round"/><path d="M40,86L344,86" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="2 4" stroke-linejoin="round"/><path d="M40,150L340,22" stroke="var(--gold)" stroke-width="1.8" fill="none" stroke-dasharray="6 4" stroke-linejoin="round"/><path d="M40,150L42.5,150L45,149.9L47.5,149.8L50,149.6L52.5,149.5L55,149.2L57.5,148.9L60,148.6L62.5,148.2L65,147.8L67.5,147.4L70,146.9L72.5,146.3L75,145.7L77.5,145.1L80,144.5L82.5,143.8L85,143L87.5,142.2L90,141.4L92.5,140.6L95,139.7L97.5,138.7L100,137.8L102.5,136.8L105,135.7L107.5,134.7L110,133.6L112.5,132.4L115,131.3L117.5,130.1L120,128.8L122.5,127.6L125,126.3L127.5,125L130,123.6L132.5,122.2L135,120.9L137.5,119.4L140,118L142.5,116.5L145,115.1L147.5,113.6L150,112L152.5,110.5L155,108.9L157.5,107.4L160,105.8L162.5,104.2L165,102.6L167.5,100.9L170,99.3L172.5,97.7L175,96L177.5,94.4L180,92.7L182.5,91L185,89.3L187.5,87.7L190,86L192.5,84.3L195,82.7L197.5,81L200,79.3L202.5,77.6L205,76L207.5,74.3L210,72.7L212.5,71.1L215,69.4L217.5,67.8L220,66.2L222.5,64.6L225,63.1L227.5,61.5L230,60L232.5,58.4L235,56.9L237.5,55.5L240,54L242.5,52.6L245,51.1L247.5,49.8L250,48.4L252.5,47L255,45.7L257.5,44.4L260,43.2L262.5,41.9L265,40.7L267.5,39.6L270,38.4L272.5,37.3L275,36.3L277.5,35.2L280,34.2L282.5,33.3L285,32.3L287.5,31.4L290,30.6L292.5,29.8L295,29L297.5,28.2L300,27.5L302.5,26.9L305,26.3L307.5,25.7L310,25.1L312.5,24.6L315,24.2L317.5,23.8L320,23.4L322.5,23.1L325,22.8L327.5,22.5L330,22.4L332.5,22.2L335,22.1L337.5,22L340,22" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><circle cx="115" cy="131.3" r="5" stroke="var(--yellow)" stroke-width="2" fill="none"/><circle cx="265" cy="40.7" r="5" stroke="var(--yellow)" stroke-width="2" fill="none"/><text x="34" y="27" fill="var(--text)" text-anchor="end">+1</text><text x="34" y="91" fill="var(--text)" text-anchor="end">0</text><text x="34" y="154" fill="var(--text)" text-anchor="end">−1</text><text x="40" y="178" fill="var(--text)" text-anchor="middle">0°</text><text x="115" y="178" fill="var(--text)" text-anchor="middle">45°</text><text x="190" y="178" fill="var(--text)" text-anchor="middle">90°</text><text x="265" y="178" fill="var(--text)" text-anchor="middle">135°</text><text x="340" y="178" fill="var(--text)" text-anchor="middle">180°</text></svg><!-- /fig --><figcaption>The average product against the angle. The curve is the singlet. The dashed line is a plan that reaches S = 2.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The settings that do best</span>
+<p>Take \(a=0°\), \(a'=90°\), \(b=45°\) and \(b'=135°\). Find \(S\).</p>
+<ol>
+<li><b>Three pairs are 45° apart.</b> \(E=-\cos45°=-0.707\) for \((a,b)\), \((a',b)\) and \((a',b')\).</li>
+<li><b>One pair is 135° apart.</b> \(E(a,b')=+0.707\).</li>
+<li><b>Add.</b> \(S=|-0.707-0.707-0.707-0.707|=2.83\).</li>
+</ol>
+<p>This is \(2\sqrt2\), the most that quantum mechanics allows. No list reaches it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A weaker choice</span>
+<p>Take \(a=0°\), \(a'=60°\), \(b=30°\) and \(b'=90°\).</p>
+<ol>
+<li><b>Averages.</b> \(E(a,b)=E(a',b)=E(a',b')=-\cos30°=-0.866\) and \(E(a,b')=0\).</li>
+<li><b>Add.</b> \(S=3\times0.866=2.60\). Still more than 2.</li>
+</ol>
+</div>
+<p>The test has been done many times since 1972, mostly with pairs of photons. In 2015 three experiments closed the main loopholes at once. The results pass 2, as quantum mechanics says. The Nobel Prize in physics of 2022 was for this work.</p>
+<div class="box mistake"><span class="tag">Common mistake · It sends no signal</span>
+<p>Turn the left magnet, and the right side still sees half up and half down. Only when the two lists of results are put side by side does the pattern show. That takes an ordinary message.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>The push between electrons.</b> Filling levels one by one treats each electron as alone in an average pull. In real atoms and molecules the push reorders levels.</li>
+<li><b>The lattice.</b> Copper’s electrons move among ions, not in an empty box. The Fermi energy comes out close all the same.</li>
+<li><b>Spin tied to motion.</b> We treated spin and place as separate. In heavy atoms they are linked.</li>
+<li><b>Noise.</b> A real pair touches its surroundings, and the agreement fades. Real tests get a little less than the ideal value.</li>
+</ul>
+<p>Next is Unit 7. Most problems cannot be solved exactly. Here is how to get close.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Spin%E2%80%93statistics_theorem" target="_blank" rel="noopener">Wikipedia, Spin–statistics theorem</a>: which particles change sign.</li>
+<li><a href="https://en.wikipedia.org/wiki/Pauli_exclusion_principle" target="_blank" rel="noopener">Wikipedia, Pauli exclusion principle</a>: its statement and its part in everyday matter.</li>
+<li><a href="https://en.wikipedia.org/wiki/Particle_in_a_box" target="_blank" rel="noopener">Wikipedia, Particle in a box</a>: the electrons and the length of β-carotene.</li>
+<li><a href="https://en.wikipedia.org/wiki/Fermi_energy" target="_blank" rel="noopener">Wikipedia, Fermi energy</a>: free electrons in metals.</li>
+<li><a href="https://en.wikipedia.org/wiki/Copper" target="_blank" rel="noopener">Wikipedia, Copper</a>: density and atomic weight, with like pages for <a href="https://en.wikipedia.org/wiki/Sodium" target="_blank" rel="noopener">sodium</a>, <a href="https://en.wikipedia.org/wiki/Silver" target="_blank" rel="noopener">silver</a> and <a href="https://en.wikipedia.org/wiki/Aluminium" target="_blank" rel="noopener">aluminium</a>.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ionization_energies_of_the_elements_%28data_page%29" target="_blank" rel="noopener">Wikipedia, Ionization energies of the elements</a>: the cost of each electron, used in the practice.</li>
+<li><a href="https://en.wikipedia.org/wiki/Helium_atom" target="_blank" rel="noopener">Wikipedia, Helium atom</a>: its two families of levels and its lowest energy.</li>
+<li><a href="https://en.wikipedia.org/wiki/CHSH_inequality" target="_blank" rel="noopener">Wikipedia, CHSH inequality</a>: the sum S and its two limits.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bell_test" target="_blank" rel="noopener">Wikipedia, Bell test</a>: the experiments and the 2022 prize.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

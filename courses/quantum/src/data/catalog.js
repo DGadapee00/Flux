@@ -11,6 +11,8 @@ const UNITS = [
     ['Two outcomes', 'States and bases', 'Operators', 'Measurement', 'A spin in a field', 'Driven flips']),
   unit(5, 'Three dimensions', { box3: 'A box with three sides', angular: 'How an electron turns', orbital: 'Inside hydrogen' },
     ['A box with three sides', 'Angular momentum', 'Spherical harmonics', 'The energies of hydrogen', 'Where the electron is']),
+  unit(6, 'Many particles', { exchange: 'Two in one box', filling: 'Two to a level', bell: 'Spins that agree too well' },
+    ['Two that are alike', 'Kept apart, drawn together', 'Filling the levels', 'Two spins and helium', 'Entangled pairs']),
 ];
 
 export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));

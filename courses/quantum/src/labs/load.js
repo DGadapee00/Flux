@@ -17,6 +17,9 @@ const loader = createLabLoader({
   box3: () => import('./box3.js'),
   angular: () => import('./angular.js'),
   orbital: () => import('./orbital.js'),
+  exchange: () => import('./exchange.js'),
+  filling: () => import('./filling.js'),
+  bell: () => import('./bell.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
