@@ -26,6 +26,9 @@ const PLATFORM_HREF = {
   quantum: 'quantum/',
   nuclear: 'nuclear/',
   ast3204: 'ast3204/',
+  ast3113: 'ast3113/',
+  ast3303: 'ast3303/',
+  ast3414: 'ast3414/',
 
   eml3101: 'eml3101/',
   design: 'design/',
@@ -74,7 +77,7 @@ test('eight tracks in order, each with a built course unless it is still to come
 test('the built courses, in hub order', () => {
   assert.deepEqual(
     builtCourses().map((course) => course.id),
-    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'ast3204', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
+    ['phy2048', 'phy2049', 'modern', 'quantum', 'nuclear', 'mac2311', 'mac2313', 'map2302', 'egn3203', 'statics', 'egn3321', 'ema3010', 'egn3331', 'ast3204', 'ast3113', 'ast3303', 'ast3414', 'sta3032', 'eml3100', 'eml3101', 'eml3015', 'eml4140', 'eel3111', 'rocket', 'satellite', 'design', 'dome'],
   );
 });
 

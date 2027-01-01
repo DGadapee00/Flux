@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starlight</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 1</div>
+  <h1>Starlight</h1>
+  <p class="lede">Nobody has been to a star. Almost everything we know about one comes from its light. This unit takes two measurements, the color and the total light, and gets the temperature and the size.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Color is a temperature</a>
+    <a href="#s2"><span>2</span>Light from one square metre</a>
+    <a href="#s3"><span>3</span>Size from light</a>
+    <a href="#s4"><span>4</span>The H–R diagram</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Color is a temperature</h2>
+<p class="lead-in">Look at Orion on a clear winter night. One shoulder is orange. Most of the other stars are blue-white. What is different about them?</p>
+<p>A hot, dense body glows at every wavelength at once. It does not glow equally at all of them. The curve of light against wavelength rises to a peak and falls away. An ideal body that glows this way is called a <b>black body</b>. Stars come close to it.</p>
+<p>Heat the body and two things happen. The whole curve rises, at every wavelength. And the peak moves to shorter wavelengths. The second fact is <b>Wien’s law</b>.</p>
+<div class="box key"><span class="tag">Key idea · Wien’s law</span>
+\[
+\lambda_{\text{peak}}\,T = 2.898\times10^{6}\ \text{nm·K}
+\]
+<p>\(T\) is the temperature of the star’s surface in kelvins. Your eye sees from about 380 nm, violet, to 750 nm, red.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Betelgeuse</span>
+<p>Betelgeuse is the orange star in Orion. Its surface is at about 3600 K. Where does its light peak?</p>
+<ol>
+<li><b>Divide.</b> \(\lambda_{\text{peak}} = 2.898\times10^{6}/3600 = 805\) nm.</li>
+<li><b>Compare with your eye.</b> That is past 750 nm, so the peak is in the infrared.</li>
+<li><b>Look at the part you can see.</b> The visible band is on the short side of the peak. There the curve climbs from blue to red, so red wins.</li>
+</ol>
+<p>The star looks orange and not deep red, because some of every color gets through.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The color of the peak is not the color you see</span>
+<p>The Sun’s light peaks near 502 nm, which is green. The Sun is not green. Its light is almost as strong in blue and in red, and your eye mixes them all to white. No temperature makes a green star.</p>
+</div>
+<p>In the lab, drag the peak across the visible band and watch the star. It goes from orange through white to blue-white. It never turns green.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Light from one square metre</h2>
+<p class="lead-in">A hotter surface is bluer. It is also brighter, by far more than you might guess.</p>
+<p>Add up the light at every wavelength. That is the area under the curve: the power that leaves one square metre of surface.</p>
+<div class="box key"><span class="tag">Key idea · The Stefan–Boltzmann law</span>
+\[
+F = \sigma T^4, \qquad \sigma = 5.670\times10^{-8}\ \frac{\text{W}}{\text{m}^2\,\text{K}^4}
+\]
+<p>Double the temperature and each square metre gives \(2^4 = 16\) times the light.</p>
+</div>
+<p>Most of the time you compare a star with the Sun. Then \(\sigma\) cancels, and only a ratio is left. The Sun’s surface is at 5772 K.</p>
+<div class="box ex"><span class="tag">Worked example · A white dwarf’s surface</span>
+<p>The star 40 Eridani B has a surface at 12,000 K. How does one square metre of it compare with one square metre of the Sun?</p>
+<ol>
+<li><b>Take the ratio of temperatures.</b> \(12{,}000/5772 = 2.079\).</li>
+<li><b>Raise it to the fourth power.</b> \(2.079^4 = 18.7\).</li>
+</ol>
+<p>Each square metre is 18.7 times brighter. Remember this number. The whole star gives only 1/275 of the Sun’s light.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Using degrees Celsius</span>
+<p>Both laws need kelvins. A ratio of two Celsius temperatures means nothing here.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Size from light</h2>
+<p class="lead-in">In a telescope nearly every star is a point. So how can anyone say how wide one is?</p>
+<p>The temperature tells you how much light one square metre gives. The star’s total light, its <b>luminosity</b> \(L\), tells you how many square metres there must be. The area then gives the radius.</p>
+<div class="box why"><span class="tag">Derivation · The radius from L and T</span>
+<p>A sphere has a surface of \(4\pi R^2\). Each square metre gives \(\sigma T^4\). So</p>
+\[
+L = 4\pi R^2\,\sigma T^4 .
+\]
+<p>Write the same line for the Sun, marked \(\odot\), and divide. The \(4\pi\sigma\) cancels:</p>
+\[
+\frac{L}{L_\odot} = \left(\frac{R}{R_\odot}\right)^{2}\left(\frac{T}{T_\odot}\right)^{4}.
+\]
+<p>Solve for the radius:</p>
+\[
+\frac{R}{R_\odot} = \sqrt{\frac{L}{L_\odot}}\left(\frac{T_\odot}{T}\right)^{2}.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · A red supergiant</span>
+<p>Betelgeuse gives about 46,000 times the Sun’s light, from a surface at 3600 K. How wide is it?</p>
+<ol>
+<li><b>The light.</b> \(\sqrt{46{,}000} = 214\).</li>
+<li><b>The temperature.</b> \((5772/3600)^2 = 2.57\). The surface is cooler than the Sun’s, so the star must be wider still.</li>
+<li><b>Multiply.</b> \(R = 214 \times 2.57 = 551\) Suns.</li>
+</ol>
+<p>That is 384 million km. Earth’s orbit is 150 million km in radius. Put Betelgeuse where the Sun is, and Earth and Mars would be inside it.</p>
+<p>The source lists a radius of about 500 million km, larger than this. The radius goes as \(1/T^2\), so a small error in \(T\) counts twice. The edge of such a thin star is also hard to define.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A white dwarf</span>
+<p>40 Eridani B has a surface at 12,000 K and gives 1/275 of the Sun’s light.</p>
+<ol>
+<li><b>The light.</b> \(\sqrt{1/275} = 0.0603\).</li>
+<li><b>The temperature.</b> \((5772/12{,}000)^2 = 0.231\).</li>
+<li><b>Multiply.</b> \(R = 0.0603 \times 0.231 = 0.0140\) Suns, or 9700 km.</li>
+</ol>
+<p>Earth’s radius is 6370 km. This is a star about the size of a planet.</p>
+</div>
+<h3>Where the total light comes from</h3>
+<p>You do not measure \(L\) directly. You measure the <b>brightness</b> \(b\), the power that lands on one square metre here. The star’s light has spread over a sphere as wide as its distance \(d\), so</p>
+\[
+L = 4\pi d^2\, b .
+\]
+<p>Try it on the Sun. Sunlight brings \(b = 1361\) W/m² to Earth, at \(d = 1.496\times10^{11}\) m. That gives \(L = 3.83\times10^{26}\) W.</p>
+<p>So the whole chain is: color gives \(T\). Brightness and distance give \(L\). The two together give \(R\).</p>
+<div class="box mistake"><span class="tag">Common mistake · Bright does not mean big</span>
+<p>A star can look bright because it is near, because it is hot, or because it is large. You need the distance and the temperature before you can say anything about its size.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The H–R diagram</h2>
+<p class="lead-in">Plot the total light of many stars against their temperature. They do not scatter everywhere.</p>
+<p>This plot is the <b>Hertzsprung–Russell diagram</b>. By custom, hot is on the left. Each point on it has one radius, so you can read a star’s size from where it sits.</p>
+<table>
+<thead><tr><th>Where</th><th>What must be true</th><th>Name</th></tr></thead>
+<tbody>
+<tr><td>A band from upper left to lower right</td><td>Hotter stars give more light. Radii differ much less than luminosities.</td><td>Main sequence</td></tr>
+<tr><td>Upper right</td><td>Cool, yet very luminous. It must be huge.</td><td>Giants and supergiants</td></tr>
+<tr><td>Lower left</td><td>Hot, yet dim. It must be tiny.</td><td>White dwarfs</td></tr>
+</tbody>
+</table>
+<p>About 90% of the stars in our part of space are on the main sequence. The Sun is one of them.</p>
+<p>In the lab, each dashed red line joins stars of one radius. Drag a star along a line: it gets hotter and gives more light, and its size stays the same.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>Dark lines.</b> Gas in a star’s outer layers removes light at certain wavelengths. Those lines show what the star is made of, and give a better temperature than color does.</li>
+<li><b>Dust.</b> Dust between the stars dims a star and makes it look redder. A star behind dust seems cooler and fainter than it is.</li>
+<li><b>One temperature.</b> A real surface has hot and cool patches, and its edge looks darker than its middle.</li>
+<li><b>Your eye.</b> The colors in the labs are what a screen can show for that spectrum. In the sky most stars are too faint for your eye to see much color.</li>
+</ul>
+<p>Next is Unit 2: the dark lines, and what they say about a star’s atoms, motion and mass.</p>
+<h3>Sources</h3>
+<p>All read on 31 December 2026. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/5-2-the-electromagnetic-spectrum" target="_blank" rel="noopener">OpenStax Astronomy 2e, 5.2</a>: the two radiation laws.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/17-2-colors-of-stars" target="_blank" rel="noopener">OpenStax Astronomy 2e, 17.2</a>: star colors and their temperatures, including Vega and Spica.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/18-3-diameters-of-stars" target="_blank" rel="noopener">OpenStax Astronomy 2e, 18.3</a>: other ways to measure a star’s width.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" target="_blank" rel="noopener">OpenStax Astronomy 2e, 18.4</a>: the main-sequence stars in the lab, and 40 Eridani B.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" target="_blank" rel="noopener">OpenStax Astronomy 2e, 22.1</a>: Betelgeuse compared with the Sun.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
