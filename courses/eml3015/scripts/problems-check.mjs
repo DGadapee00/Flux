@@ -95,7 +95,8 @@ function checkAnswers(tpl, inst, label) {
 
 function checkSecond(tpl, inst, label) {
   if (typeof tpl.second !== 'function') {
-    if (!tpl.sim) err(tpl.id, 'needs a second method or a lab');
+    // A question with no number in it is settled by reasoning, and each option says why.
+    if (!tpl.sim && tpl.parts.some((p) => p.kind === 'numeric')) err(tpl.id, 'needs a second method or a lab');
     return;
   }
   let got;
@@ -187,7 +188,7 @@ for (const tpl of PROBLEMS) {
   if (!CHAPTER_ORDER.includes(tpl.ch)) err(tpl.id, `unknown chapter ${tpl.ch}`);
   if (!CHAPTER_TITLES[tpl.ch]) err(tpl.id, `chapter ${tpl.ch} has no title`);
   if (tpl.sim && !tpl.lab) err(tpl.id, 'sim without lab');
-  if (typeof tpl.second !== 'function' && !tpl.sim) err(tpl.id, 'no second method and no lab');
+  if (typeof tpl.second !== 'function' && !tpl.sim && tpl.parts.some((p) => p.kind === 'numeric')) err(tpl.id, 'no second method and no lab');
   if (!tpl.cases.length) err(tpl.id, 'no worked case');
   if (!tpl.title) err(tpl.id, 'no title for the practice list');
   if (!Array.isArray(tpl.hints) || tpl.hints.length < 2 || tpl.hints.length > 3) {

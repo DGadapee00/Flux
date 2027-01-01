@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Viscosity and shear</title>
+<title>Viscosity and surfaces</title>
 </head>
 <body>
 <header class="top">
-  <div class="eyebrow">EML 3015 · Fluids · Unit 1 · Cleynen, Fluid Dynamics for Engineers, ch. 5</div>
-  <h1>Viscosity and shear</h1>
-  <p class="lede">What makes a fluid resist being sheared, why that is not the same as being heavy, and how a moving wall drags the fluid next to it into motion.</p>
+  <div class="eyebrow">EML 3015 · Fluids · Unit 1</div>
+  <h1>Viscosity and surfaces</h1>
+  <p class="lede">A fluid has weight, it resists being sheared, and its surface pulls on itself. This unit puts a number on each. Later units use those numbers on every page.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,95 +16,290 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · Shear</h3>
-    <a href="#s1"><span>1</span>Viscosity: stress from a velocity gradient</a>
-    <a href="#s2"><span>2</span>Momentum spreads in from the wall</a>
-    <h3>Part II · Surfaces</h3>
-    <a href="#s4"><span>3</span>Surface tension and capillary rise</a>
+    <h3>Part I · What a fluid is</h3>
+    <a href="#s5"><span>1</span>Density, weight and the label on the drum</a>
+    <h3>Part II · Shear</h3>
+    <a href="#s1"><span>2</span>Viscosity: stress from a velocity gradient</a>
+    <a href="#s6"><span>3</span>Shafts, bearings and the viscometer</a>
+    <a href="#s7"><span>4</span>Liquids that thin or thicken when worked</a>
+    <a href="#s2"><span>5</span>Momentum spreads in from the wall</a>
+    <h3>Part III · Surfaces and limits</h3>
+    <a href="#s4"><span>6</span>Surface tension and capillary rise</a>
+    <a href="#s8"><span>7</span>Boiling cold, and squeezing a liquid</a>
     <h3>Reference</h3>
-    <a href="#s3"><span>4</span>Formula sheet</a>
+    <a href="#s9"><span>8</span>What this unit leaves out</a>
+    <a href="#s3"><span>9</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
   <div class="eyebrow">Part I</div>
+  <h2>What a fluid is</h2>
+</div>
+
+<section class="topic" id="s5">
+<h2><span class="n">1</span>Density, weight and the label on the drum</h2>
+<p>A drum of oil is marked "SG 0.87". Will two people lift it? To answer you need the mass in each cubic metre, and you need to know what the label compares it with.</p>
+<p>A solid holds its shape when you push sideways on it. A fluid gives way, and keeps giving way as long as you push. That is what makes water, honey and air all fluids. We treat the fluid as smooth stuff with a density at every point, and forget that it is made of molecules.</p>
+\[ \rho = \frac{m}{\mathcal V}, \qquad \gamma = \rho g, \qquad SG = \frac{\rho}{\rho_\text{water}} \]
+<p>Density \(\rho\) is mass per volume. Specific weight \(\gamma\) is weight per volume. Specific gravity SG compares a liquid with water at 4 °C, 1000 kg/m³, so it has no units.</p>
+<p>In US customary units, use the specific weight. Water weighs 62.4 lbf/ft³. Its density is \(62.4/32.2 = 1.94\) slug/ft³. One slug is the mass that one pound-force speeds up at 1 ft/s².</p>
+<div class="box ex"><span class="tag">Worked example · a 55-gallon drum of oil</span>
+<p>A drum holds 55 US gallons of oil with SG 0.87. Water weighs 62.4 lbf/ft³ and 1 ft³ is 7.48 gal. What does the oil weigh, and what is its mass in kilograms?</p>
+<ol>
+<li><b>Find the volume.</b> \(55/7.48 = 7.35\) ft³.</li>
+<li><b>Find the specific weight.</b> \(\gamma = 0.87 \times 62.4 = 54.3\) lbf/ft³.</li>
+<li><b>Multiply.</b> \(W = 54.3 \times 7.35 = 399\) lbf.</li>
+<li><b>Check it in SI.</b> 55 gal is 0.208 m³. The mass is \(870 \times 0.208 = 181\) kg, and \(181 \times 2.205 = 399\) lbm.</li>
+</ol>
+<p>The oil alone weighs 400 lbf. Two people should find a hand truck.</p>
+</div>
+<div class="box fix"><span class="tag">Mixing pounds of mass and pounds of force</span>
+<p>A pound-mass weighs one pound-force on Earth, so the numbers match and the units do not. In \(F = ma\) with feet and seconds, use slugs. If you start from lbm, divide by 32.2 first.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
   <h2>Shear</h2>
 </div>
 
 <section class="topic" id="s1">
-<h2><span class="n">1</span>Viscosity: stress from a velocity gradient</h2>
-<p>A fluid sticks to every surface it touches. Drag a plate at speed \(U\) over a thin layer of thickness \(h\), with a still wall below, and the fluid's speed runs from 0 at the wall to \(U\) at the plate. Each layer slides over the one beneath it.</p>
-<p>Sliding layers rub. The stress between them is proportional to how fast the speed changes across the layer, and the constant is the viscosity \(\mu\).</p>
+<h2><span class="n">2</span>Viscosity: stress from a velocity gradient</h2>
+<p>Slide a sheet of glass over a wet table. Something holds it back, yet nothing solid touches it. What sets the size of that drag?</p>
+<p>A fluid sticks to every surface it touches. This is the no-slip condition. Drag a plate at speed \(U\) over a layer of thickness \(h\) on a still floor. The fluid's speed runs from 0 at the floor to \(U\) at the plate. Each layer slides over the one beneath it and pulls it along.</p>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="A plate moving over a thin layer of fluid, with the fluid speed growing from the floor to the plate">
+<rect x="20" y="118" width="320" height="16" fill="var(--text-muted)" opacity="0.35"/><rect x="20" y="42" width="320" height="76" fill="var(--blue)" opacity="0.18"/><rect x="40" y="24" width="280" height="18" fill="var(--text-muted)" opacity="0.7"/>
+<line x1="90" y1="118" x2="210" y2="42" stroke="var(--teal)" stroke-width="2.5"/><line x1="90" y1="118" x2="90" y2="42" stroke="var(--text-muted)"/>
+<g stroke="var(--teal)" stroke-width="2"><line x1="90" y1="99" x2="120" y2="99"/><line x1="90" y1="80" x2="150" y2="80"/><line x1="90" y1="61" x2="180" y2="61"/></g>
+<line x1="270" y1="44" x2="270" y2="116" stroke="var(--text)"/><text x="278" y="84">h</text><text x="216" y="60">U at the plate</text><text x="100" y="131">0 at the floor</text><text x="150" y="18">plate pulled at U</text>
+</svg><figcaption>The fluid moves with whatever it touches. Between the floor and the plate its speed grows in a straight line.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-\[
-\tau = \mu\,\frac{du}{dy}, \qquad \text{and with a straight-line profile } \frac{du}{dy} = \frac{U}{h}, \text{ so } \tau = \mu\,\frac{U}{h}.
-\]
-<p>The force on a plate of area \(A\) is \(\tau A\).</p>
+<p>Experiment shows that for water, oil and air the stress between layers is in proportion to how fast the speed changes across them. The constant is the viscosity \(\mu\).</p>
+\[ \tau = \mu\,\frac{du}{dy} \]
+<p>In a steady thin layer nothing speeds up, so the stress is the same at every height. Then \(du/dy\) is the same too, the profile is a straight line, and</p>
+\[ \tau = \mu\,\frac{U}{h}, \qquad F = \tau A. \]
 </div>
 <div class="box ex"><span class="tag">Worked example · water under a plate</span>
-<p>A plate moves at 0.5 m/s over a 2 mm layer of water, with \(\mu = 1.0016\times10^{-3}\) Pa·s. The stress is \(1.0016\times10^{-3} \times 0.5/0.002 = 0.250\) Pa. On a 0.1 m² plate that is a force of 0.025 N.</p>
+<p>A 0.1 m² plate moves at 0.5 m/s over 2 mm of water, \(\mu = 1.0016\times10^{-3}\) Pa·s. What force keeps it moving?</p>
+<ol>
+<li><b>Find the gradient.</b> \(U/h = 0.5/0.002 = 250\) s⁻¹.</li>
+<li><b>Find the stress.</b> \(\tau = 1.0016\times10^{-3} \times 250 = 0.250\) Pa.</li>
+<li><b>Multiply by the area.</b> \(F = 0.250 \times 0.1 = 0.025\) N.</li>
+</ol>
+<p>That is the weight of 2.5 grams. Water is a good lubricant when something keeps the plate from touching the floor.</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking viscosity as how heavy a fluid is. Mercury is 13.5 times denser than water, but its viscosity is only 1.5 times bigger, so under the same plate the stress is only 1.5 times bigger: 0.38 Pa.</p>
+<div class="box ex"><span class="tag">Worked example · the same plate on glycerol</span>
+<p>Swap the water for glycerol, \(\mu = 1.412\) Pa·s, and keep the speed and the gap.</p>
+<ol>
+<li><b>Keep the gradient.</b> It is still 250 s⁻¹. The fluid does not change it.</li>
+<li><b>Find the stress.</b> \(1.412 \times 250 = 353\) Pa.</li>
+<li><b>Find the force.</b> \(353 \times 0.1 = 35.3\) N.</li>
+</ol>
+<p>The pull is 1,400 times bigger. Glycerol is only 26% denser than water, so density is not the reason.</p>
+</div>
+<div class="box fix"><span class="tag">Taking viscosity as heaviness</span>
+<p>Mercury is 13.5 times denser than water. Its viscosity is only 1.5 times bigger. Under the same plate the stress is only 1.5 times bigger: 0.38 Pa.</p>
 </div>
 <div class="box key"><span class="tag">Key idea</span>
 <p>The stress depends on the gradient \(U/h\), not on the speed alone. Halve the gap and the stress doubles.</p>
 </div>
 </section>
 
-<section class="topic" id="s2">
-<h2><span class="n">2</span>Momentum spreads in from the wall</h2>
-<p>Start the plate from rest. At first only the fluid touching it moves. The moving layer drags the next, and motion spreads into the gap. This is diffusion of momentum, and it obeys the same equation as heat spreading through a rod.</p>
+<section class="topic" id="s6">
+<h2><span class="n">3</span>Shafts, bearings and the viscometer</h2>
+<p>How do you measure a viscosity? Turn a cylinder in a cup of the liquid and read the torque. A shaft in an oiled bearing is the same machine, and there the torque is a loss.</p>
+<p>Take a shaft of radius \(R\) and length \(L\) that turns at \(\omega\) with a thin film of thickness \(h\) round it. The film is thin, so unroll it into a flat layer.</p>
 <div class="box why"><span class="tag">Derivation</span>
-\[
-\frac{\partial u}{\partial t} = \nu\,\frac{\partial^2 u}{\partial y^2}, \qquad \nu = \frac{\mu}{\rho}.
-\]
-<p>The kinematic viscosity \(\nu\) sets how fast motion spreads. Across a gap \(h\) the slowest part of the start-up dies away on a time \(h^2/(\pi^2\nu)\). The profile is within 1% of its straight line after \(t_1 = \dfrac{h^2}{\pi^2\nu}\ln\dfrac{200}{\pi}\).</p>
+<p>The surface moves at \(U = \omega R\), so \(\tau = \mu\omega R/h\). The film touches an area \(2\pi RL\), and the force acts at a distance \(R\) from the axis:</p>
+\[ T = \tau\,(2\pi R L)\,R = \frac{2\pi\mu\,\omega R^3 L}{h} \]
+\[ P = T\omega = \frac{2\pi\mu\,\omega^2R^3L}{h} \]
+<p>The radius enters as a cube. One \(R\) comes from the speed, one from the area and one from the lever arm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · an oiled bearing</span>
+<p>A 50 mm shaft turns at 1800 rpm in a bearing 80 mm long. The film is 0.10 mm of oil with \(\mu = 0.030\) Pa·s. How much power turns into heat?</p>
+<ol>
+<li><b>Find the surface speed.</b> \(\omega = 1800(2\pi/60) = 188.5\) rad/s, so \(U = 188.5 \times 0.025 = 4.71\) m/s.</li>
+<li><b>Find the stress.</b> \(\tau = 0.030 \times 4.71/0.0001 = 1414\) Pa.</li>
+<li><b>Find the torque.</b> \(T = 1414 \times 2\pi(0.025)(0.080) \times 0.025 = 0.444\) N·m.</li>
+<li><b>Find the power.</b> \(P = 0.444 \times 188.5 = 83.7\) W.</li>
+</ol>
+<p>That heat goes into a few millilitres of oil. It thins as it warms, and the loss drops. Real bearings settle where the heat made equals the heat carried off.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · reading a viscometer</span>
+<p>A bob of radius 20 mm turns at 60 rpm in a cup with a 2 mm gap. It is 60 mm deep in oil. The torque is 2.73 mN·m. What is the viscosity?</p>
+<ol>
+<li><b>Try the flat layer.</b> \(\omega = 6.28\) rad/s. \(T = 2\pi\mu\omega R^3L/h\) gives \(\mu = 0.00273 \times 0.002/(2\pi \times 6.28 \times 8\times10^{-6} \times 0.06) = 0.288\) Pa·s.</li>
+<li><b>Ask if the gap is thin.</b> It is a tenth of the radius. The stress falls as \(1/r^2\) across it, by 17%.</li>
+<li><b>Use the exact result for a round gap.</b> \(T = 4\pi\mu L\omega/(1/R_1^2 - 1/R_2^2)\). With \(1/0.020^2 - 1/0.022^2 = 433.9\) m⁻², \(\mu = 0.00273 \times 433.9/(4\pi \times 0.06 \times 6.28) = 0.250\) Pa·s.</li>
+</ol>
+<p>The flat layer reads 15% too high. Use it for films. Use the round one for a cup and bob.</p>
+</div>
+<div class="box fix"><span class="tag">Using the diameter for the radius</span>
+<p>\(R^3\) punishes this. A diameter in place of a radius gives a torque 8 times too big.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">4</span>Liquids that thin or thicken when worked</h2>
+<p>Why does paint run under the brush and then stay on the wall? Its viscosity is not one number.</p>
+<p>Plot the stress against the shear rate. For water the graph is a straight line through zero, and the slope is \(\mu\). Such a liquid is called Newtonian. For many others the line bends. A common fit is the power law:</p>
+\[ \tau = K\,\dot\gamma^{\,n}, \qquad \mu_\text{app} = \frac{\tau}{\dot\gamma} = K\,\dot\gamma^{\,n-1} \]
+<ul>
+<li>With \(n \lt  1\) the liquid is <b>shear thinning</b>. Paint, ketchup and blood are examples.</li>
+<li>With \(n \gt  1\) it is <b>shear thickening</b>. Cornstarch in water is the famous one.</li>
+<li>With \(n = 1\) it is Newtonian, and \(K\) is the viscosity.</li>
+</ul>
+<p>Some liquids do not move at all until the stress passes a yield value. Toothpaste stays on the brush for that reason.</p>
+<div class="box ex"><span class="tag">Worked example · paint under the brush</span>
+<p>A wall paint follows \(\tau = 6\,\dot\gamma^{0.5}\) in pascals. Compare its viscosity as it creeps down the wall at 1 s⁻¹ with its viscosity under a brush that moves at 0.5 m/s with a 1 mm layer.</p>
+<ol>
+<li><b>On the wall.</b> \(\mu_\text{app} = 6 \times 1^{-0.5} = 6\) Pa·s. That is close to honey.</li>
+<li><b>Under the brush.</b> \(\dot\gamma = 0.5/0.001 = 500\) s⁻¹.</li>
+<li><b>Use the power law.</b> \(\mu_\text{app} = 6 \times 500^{-0.5} = 0.27\) Pa·s.</li>
+</ol>
+<p>The same paint is 22 times thinner under the brush. It spreads easily and then sets itself.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · finding n from two readings</span>
+<p>In the cup and bob, paint takes 2.55 mN·m at 6 rpm and 8.06 mN·m at 60 rpm. What is \(n\)?</p>
+<ol>
+<li><b>Compare the torques.</b> \(8.06/2.55 = 3.16\).</li>
+<li><b>Compare the speeds.</b> \(60/6 = 10\).</li>
+<li><b>Take logs.</b> \(n = \log 3.16/\log 10 = 0.50\).</li>
+</ol>
+<p>One reading gives one point. You need two to see that a liquid is not Newtonian.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">5</span>Momentum spreads in from the wall</h2>
+<p>Start the plate from rest. Does the whole layer move at once? How long until the straight line is there?</p>
+<p>At first only the fluid that touches the plate moves. It drags the next layer, and that one drags the next. Motion soaks into the gap as heat soaks into a cold wall, and it obeys the same equation.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Take a slab of fluid of thickness \(dy\). The stress on its top minus the stress on its bottom speeds it up:</p>
+\[ \rho\,\frac{\partial u}{\partial t} = \frac{\partial\tau}{\partial y} = \mu\,\frac{\partial^2u}{\partial y^2} \quad\Rightarrow\quad \frac{\partial u}{\partial t} = \nu\,\frac{\partial^2u}{\partial y^2} \]
+<p>Here \(\nu = \mu/\rho\) is the kinematic viscosity, in m²/s. It sets how fast motion spreads. Across a gap \(h\) the slowest part of the start dies away over a time \(h^2/(\pi^2\nu)\). The profile is within 1% of its line after</p>
+\[ t_1 = \frac{h^2}{\pi^2\nu}\,\ln\frac{200}{\pi}. \]
 </div>
 <div class="box ex"><span class="tag">Worked example · water settles</span>
-<p>For water, \(\nu = 1.002\times10^{-6}\) m²/s. Across a 2 mm gap, \(t_1 = \dfrac{(0.002)^2}{\pi^2 \times 1.002\times10^{-6}}\ln\dfrac{200}{\pi} = 1.68\) s.</p>
+<p>How long does a 2 mm layer of water, \(\nu = 1.002\times10^{-6}\) m²/s, need to settle?</p>
+<ol>
+<li><b>Find the basic time.</b> \(h^2/(\pi^2\nu) = 4\times10^{-6}/(9.89\times10^{-6}) = 0.404\) s.</li>
+<li><b>Multiply by the logarithm.</b> \(\ln(200/\pi) = 4.15\), so \(t_1 = 1.68\) s.</li>
+</ol>
+<p>For glycerol \(\nu\) is 1,100 times bigger. The same layer settles in 1.5 ms.</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Expecting a thick fluid to respond slowly. Glycerol is 1,400 times more viscous than water and only 26% denser, so its \(\nu\) is about 1,100 times bigger. The same gap settles in 1.5 ms, where water takes 1.7 s.</p>
-</div>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>The fluid is Newtonian and the flow laminar, with no edges or end walls. Honey, paint and blood change viscosity as they are sheared.</p>
+<div class="box fix"><span class="tag">Expecting a thick fluid to respond slowly</span>
+<p>A viscous fluid passes motion on quickly. Density is what slows it. That is why \(\nu\), and not \(\mu\), sets the time.</p>
 </div>
 </section>
 
 <div class="part">
-  <div class="eyebrow">Part II</div>
-  <h2>Surfaces</h2>
+  <div class="eyebrow">Part III</div>
+  <h2>Surfaces and limits</h2>
 </div>
 
 <section class="topic" id="s4">
-<h2><span class="n">3</span>Surface tension and capillary rise</h2>
-<p>A liquid surface pulls along itself with a force \(\sigma\) per unit length. Curved, it holds a pressure jump across it.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Across a surface with principal radii \(R_1\), \(R_2\), \(\Delta p = \sigma(1/R_1 + 1/R_2)\). In a tube of radius \(r\), where the liquid meets the wall at contact angle \(\theta\), the wall pulls the column up with \(2\pi r\sigma\cos\theta\); the column's weight is \(\rho g\pi r^2h\). Equal when</p>
-\[
-h = \frac{2\sigma\cos\theta}{\rho g r}.
-\]
-<p>For \(\theta > 90^\circ\), \(\cos\theta < 0\) and the column sinks.</p>
+<h2><span class="n">6</span>Surface tension and capillary rise</h2>
+<p>Water climbs a thin glass tube by itself. What lifts it, and why does mercury go down instead?</p>
+<p>Molecules inside a liquid are pulled from all sides. Those at the surface are not, so the surface acts like a stretched skin. It pulls along itself with a force \(\sigma\) on each metre of edge. For clean water at 20 °C, \(\sigma = 0.0728\) N/m.</p>
+<div class="box why"><span class="tag">Pressure inside a drop</span>
+<p>Cut a drop of radius \(R\) in half. The skin pulls on the rim with \(\sigma(2\pi R)\). The extra pressure inside pushes on the disc with \(\Delta p(\pi R^2)\). They balance:</p>
+\[ \Delta p = \frac{2\sigma}{R} \]
+<p>A soap bubble has two skins, so it holds \(4\sigma/R\).</p>
+</div>
+<div class="box why"><span class="tag">Height in a tube</span>
+<p>In a tube of radius \(r\) the liquid meets the wall at a contact angle \(\theta\). The skin pulls up with \(\sigma\cos\theta(2\pi r)\). The column weighs \(\rho g(\pi r^2h)\). They balance:</p>
+\[ h = \frac{2\sigma\cos\theta}{\rho g r} \]
+<p>Water wets clean glass and \(\theta \approx 0\). Mercury meets it at about 140°. Then \(\cos\theta\) is negative and the column sinks.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · water in a 0.5 mm tube</span>
-<p>With \(\sigma = 0.0728\) N/m, \(\theta = 0\) and \(\rho = 998\) kg/m³: \(h = 2 \times 0.0728/(998 \times 9.81 \times 0.0005) = 29.7\) mm. In a 0.1 mm tube, 149 mm.</p>
+<p>How high does water climb in a clean tube of radius 0.5 mm?</p>
+<ol>
+<li><b>Put in the numbers.</b> \(h = 2(0.0728)(1)/(998 \times 9.81 \times 0.0005)\).</li>
+<li><b>Work it out.</b> \(h = 0.1456/4.895 = 0.0297\) m, or 29.7 mm.</li>
+</ol>
+<p>A tube five times narrower lifts it five times higher, 149 mm. Soil and paper towels work with pores much thinner than that.</p>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Expecting a wider tube to draw more liquid higher. The pull grows with the circumference, \(r\), but the weight with the area, \(r^2\): the rise goes as \(1/r\). Mercury in glass sinks instead, by 11 mm in a 0.5 mm tube.</p>
+<div class="box ex"><span class="tag">Worked example · mercury in the same tube</span>
+<p>Mercury has \(\sigma = 0.485\) N/m, \(\theta = 140^\circ\) and \(\rho = 13\,534\) kg/m³.</p>
+<ol>
+<li><b>Find the cosine.</b> \(\cos 140^\circ = -0.766\).</li>
+<li><b>Put it in.</b> \(h = 2(0.485)(-0.766)/(13\,534 \times 9.81 \times 0.0005) = -0.0112\) m.</li>
+</ol>
+<p>The mercury sits 11 mm below the level outside. A mercury barometer with a thin tube reads low for this reason.</p>
 </div>
+<div class="box fix"><span class="tag">Expecting a wider tube to lift more</span>
+<p>The pull grows with the circumference, as \(r\). The weight grows with the area, as \(r^2\). The rise goes as \(1/r\).</p>
+</div>
+</section>
+
+<section class="topic" id="s8">
+<h2><span class="n">7</span>Boiling cold, and squeezing a liquid</h2>
+<p>Can water boil at room temperature? Yes, if the pressure is low enough. This one fact limits every pump and siphon in this course.</p>
+<p>Each liquid has a <b>vapor pressure</b> \(p_v\) that rises with temperature. Where the pressure falls to \(p_v\) the liquid boils. Water's is 2.34 kPa at 20 °C, 47.4 kPa at 80 °C and 101 kPa at 100 °C. In a fast flow the pressure can drop that far with no heating. Bubbles form, drift to higher pressure and collapse hard. This is <b>cavitation</b>, and it eats metal.</p>
+<p>Liquids also give a little when squeezed. The <b>bulk modulus</b> \(K\) says how much:</p>
+\[ \Delta p = -K\,\frac{\Delta\mathcal V}{\mathcal V} \]
+<p>For water \(K \approx 2.2\) GPa.</p>
+<div class="box ex"><span class="tag">Worked example · how high can a pump suck?</span>
+<p>A pump stands above a pond and pulls water up a pipe. What is the greatest height, with the water at 20 °C and then at 80 °C?</p>
+<ol>
+<li><b>See what lifts the water.</b> The air pushes on the pond with 101.3 kPa. The pump only lowers the pressure at the top.</li>
+<li><b>Set the lowest pressure.</b> It is \(p_v\), where the water boils.</li>
+<li><b>Balance the column.</b> \(h = (p_\text{atm} - p_v)/\rho g = (101.3 - 2.34)\times10^3/(998 \times 9.81) = 10.1\) m.</li>
+<li><b>Repeat at 80 °C.</b> \(\rho = 972\) kg/m³, so \(h = (101.3 - 47.4)\times10^3/(972 \times 9.81) = 5.65\) m.</li>
+</ol>
+<p>No pump at the top can beat this. Deep wells have the pump at the bottom, where it pushes.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · water at the bottom of the sea</span>
+<p>At 4000 m the pressure is about 40 MPa. How much is a litre of water squeezed?</p>
+<ol>
+<li><b>Use the bulk modulus.</b> \(\Delta\mathcal V/\mathcal V = -40\times10^6/(2.2\times10^9) = -0.018\).</li>
+<li><b>Apply it.</b> One litre loses 18 mL.</li>
+</ol>
+<p>Less than 2% under 400 atmospheres. That is why we take water's density as fixed from here on.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Reference</div>
+  <h2>Everything on one page</h2>
+</div>
+
+<section class="topic" id="s9">
+<h2><span class="n">8</span>What this unit leaves out</h2>
+<p>How far can you trust these numbers? Here is what the unit takes as fixed, and where that fails.</p>
+<ul>
+<li><b>Temperature.</b> Oil can lose half its viscosity in 15 °C. Water at 60 °C is about half as viscous as at 20 °C. Gases go the other way and thicken as they warm.</li>
+<li><b>Smooth flow.</b> The straight profile holds while the layer is laminar. Fast flow in a wide gap breaks into eddies.</li>
+<li><b>Clean surfaces.</b> A trace of soap cuts water's surface tension to less than half. Grease raises the contact angle.</li>
+<li><b>The continuum.</b> In a gas so thin that molecules cross the gap without meeting, no-slip fails.</li>
+</ul>
+
+<div class="box ex"><span class="tag">Worked example · is the oil still the oil?</span>
+<p>The bearing in section 3 warms up and its oil thins from 0.030 to 0.015 Pa·s. What happens to the loss at the same speed?</p>
+<ol>
+<li><b>Look at the formula.</b> \(P\) is in proportion to \(\mu\).</li>
+<li><b>Halve it.</b> 83.7 W becomes 42 W.</li>
+</ol>
+<p>Before you trust three figures in an answer, ask how well you know \(\mu\). It is often the weakest number on the page.</p>
+</div>
+<p><b>Sources we opened and read.</b> <a href="https://openstax.org/books/university-physics-volume-1/pages/14-1-fluids-density-and-pressure" rel="noopener">OpenStax, University Physics 1, 14.1</a> for density and specific gravity. <a href="https://openstax.org/books/university-physics-volume-1/pages/14-7-viscosity-and-turbulence" rel="noopener">OpenStax 14.7</a> for viscosity. Wikipedia on <a href="https://en.wikipedia.org/wiki/Non-Newtonian_fluid" rel="noopener">non-Newtonian fluids</a>, <a href="https://en.wikipedia.org/wiki/Surface_tension" rel="noopener">surface tension</a>, <a href="https://en.wikipedia.org/wiki/Vapour_pressure_of_water" rel="noopener">the vapor pressure of water</a> and <a href="https://en.wikipedia.org/wiki/Cavitation" rel="noopener">cavitation</a>. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 5.</p>
 </section>
 
 <section class="topic" id="s3">
-<h2><span class="n">4</span>Formula sheet</h2>
-\[
-\tau = \mu\,\frac{du}{dy}, \qquad \tau = \mu\,\frac{U}{h}, \qquad F = \tau A, \qquad \nu = \frac{\mu}{\rho}, \qquad t_1 = \frac{h^2}{\pi^2\nu}\ln\frac{200}{\pi}.
-\]
-\[ \Delta p = \sigma\left(\frac1{R_1} + \frac1{R_2}\right), \qquad h = \frac{2\sigma\cos\theta}{\rho g r}. \]
+<h2><span class="n">9</span>Formula sheet</h2>
+\[ \gamma = \rho g, \qquad SG = \frac{\rho}{\rho_\text{water}}, \qquad \nu = \frac{\mu}{\rho} \]
+\[ \tau = \mu\,\frac{du}{dy} = \mu\,\frac{U}{h}, \qquad F = \tau A \]
+\[ T = \frac{2\pi\mu\,\omega R^3L}{h}, \qquad P = T\omega \]
+\[ \tau = K\,\dot\gamma^{\,n}, \qquad t_1 = \frac{h^2}{\pi^2\nu}\ln\frac{200}{\pi} \]
+\[ \Delta p_\text{drop} = \frac{2\sigma}{R}, \qquad h = \frac{2\sigma\cos\theta}{\rho g r} \]
+\[ \Delta p = -K\,\frac{\Delta\mathcal V}{\mathcal V}, \qquad h_\text{max} = \frac{p_\text{atm} - p_v}{\rho g} \]
+<p>Water at 20 °C: \(\rho = 998\) kg/m³, \(\mu = 1.00\times10^{-3}\) Pa·s, \(\sigma = 0.0728\) N/m, \(p_v = 2.34\) kPa. In US customary units \(\gamma = 62.4\) lbf/ft³.</p>
 </section>
 
 </main>
-<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 5 (Effects of shear). Viscosities from Wikipedia's List of viscosities and densities from its Density article, as of 6 November 2026.</footer>
+<footer>Our own notes, written for Flux.</footer>
 </body>
 </html>

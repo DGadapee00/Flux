@@ -7,26 +7,26 @@ export const EXAMS = [
   {
     id: 'u1',
     n: 1,
-    title: 'Viscosity and shear',
-    chapters: '5',
+    title: 'Viscosity and surfaces',
+    chapters: '1',
     date: 'Unit 1',
-    labs: ['viscosity', 'capillary'],
-    coming: ['Couette and Poiseuille flow'],
+    labs: ['viscosity', 'viscometer', 'capillary'],
+    coming: [],
   },
   {
     id: 'u2',
     n: 2,
-    title: 'Pressure on walls and in moving tanks',
-    chapters: '4',
+    title: 'Fluids at rest',
+    chapters: '2',
     date: 'Unit 2',
-    labs: ['gate', 'rigid-tank', 'float'],
+    labs: ['manometer', 'gate', 'round-wall', 'float', 'rigid-tank'],
     coming: [],
   },
   {
     id: 'u3',
     n: 3,
     title: 'Following the flow',
-    chapters: '6',
+    chapters: '3',
     date: 'Unit 3',
     labs: ['nozzle', 'bend', 'continuity', 'transport', 'vane', 'pipe', 'headloss', 'network', 'model', 'layer', 'drag'],
     coming: [],
@@ -35,8 +35,11 @@ export const EXAMS = [
 
 export const LAB_META = {
   viscosity: { id: 'viscosity', exam: 'u1', title: 'Viscosity' },
+  viscometer: { id: 'viscometer', exam: 'u1', title: 'Viscometer' },
+  manometer: { id: 'manometer', exam: 'u2', title: 'Manometer' },
+  'round-wall': { id: 'round-wall', exam: 'u2', title: 'Curved wall' },
   gate: { id: 'gate', exam: 'u2', title: 'Gate' },
-  'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Accelerating tank' },
+  'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Moving tank' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
   bend: { id: 'bend', exam: 'u3', title: 'Bend' },
   continuity: { id: 'continuity', exam: 'u3', title: 'Continuity' },
@@ -50,12 +53,6 @@ export const LAB_META = {
   capillary: { id: 'capillary', exam: 'u1', title: 'Capillary' },
   float: { id: 'float', exam: 'u2', title: 'Floating' },
   drag: { id: 'drag', exam: 'u3', title: 'Drag' },
-};
-
-export const CHAPTER_TITLES = {
-  4: 'Effects of pressure',
-  5: 'Effects of shear',
-  6: 'Prediction of fluid flows',
 };
 
 export function examById(id) {
