@@ -8,7 +8,8 @@
 ## Round models we chose
 
 - The Sun is 8.2 kpc from the center and goes round at 230 km/s. The central black hole has 4.3 million Suns.
-- Dust dims evenly along the disc, by one magnitude for each kpc.
+- Dust dims evenly along the disc, by one magnitude for each kpc. Measured values run from about one to two.
+- Dust fades with wavelength by two power laws. The first gives 3.1 for the ratio of dimming to reddening. Past 700 nm the power is 1.61, which leaves about a ninth of the visual dimming at 2200 nm.
 - The accretion disc uses Newton's gravity. Its inner edge is put at 2.5 horizon radii, so that it gives off a tenth of mc².
 - The sinking of a satellite uses a fixed Coulomb logarithm of 3.
 - Echo masses use a shape factor of 4.

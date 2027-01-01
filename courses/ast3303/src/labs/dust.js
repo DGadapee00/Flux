@@ -57,7 +57,7 @@ export default makeLab({
     if (blind) { words(ctx, 'dust cloud', cx, cy, { edge: '#121316' }); return []; }
     bead(ctx, cx, cy, 7);
     disc(ctx, ex + 14, left.y1 - 26, 10, seen.map((v) => v * dim));
-    words(ctx, slim(left) ? `you get ${percent(c.leftV)}` : `what you see: ${percent(c.leftV)} of its light at 550 nm`, ex + 34, left.y1 - 26, { align: 'left', within: left });
+    words(ctx, slim(left) ? `${percent(c.leftV)} at 550 nm` : `what you see: ${percent(c.leftV)} of its light at 550 nm`, ex + 34, left.y1 - 26, { align: 'left', within: left });
     const nm = Array.from({ length: 120 }, (_, i) => 300 + i * 16);
     const top = Math.max(...nm.map((w) => behind(w, s.T, 0)));
     const P = graph(B, right, { lo: 300, hi: 2200 }, { lo: 0, hi: 1.05 }, { xLabel: slim(right) ? 'nm' : 'wavelength, nm', yLabel: 'light', yFmt: (v) => (v === 0 || v === 1 ? String(v) : ''), xFmt: (v) => (v % 1000 ? '' : String(v)), pad: slim(right) ? { left: 28 } : {} });

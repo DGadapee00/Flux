@@ -22,7 +22,7 @@ export default makeLab({
   scenarios: [
     { id: 'ours', name: 'The Sun meets our own black hole', logM: Math.log10(4.3e6), logm: 0, x: 2.5 },
     { id: 'inside', name: 'The same, too close', logM: Math.log10(4.3e6), logm: 0, x: 0.8 },
-    { id: 'giant', name: 'The Sun meets a hole of a billion Suns', logM: 9, logm: 0, x: 2.5 },
+    { id: 'giant', name: 'The Sun and a billion-Sun hole', logM: 9, logm: 0, x: 2.5 },
     { id: 'blue', name: 'A star of 10 Suns', logM: Math.log10(4.3e6), logm: 1, x: 2.5 },
   ],
   tiny: 'Distances and the hole are to scale with each other. The star is drawn far too large. Its radius follows a round rule, R = m to the power 0.8.',

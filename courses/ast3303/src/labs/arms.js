@@ -12,7 +12,7 @@ const DOTS = Array.from({ length: 420 }, () => [1.5 + 13 * Math.sqrt(u()), u() *
 
 export default makeLab({
   id: 'arms', exam: 'u3', title: 'Why are there arms?',
-  hint: 'Left: drag the Sun round to let time pass. Right: drag the dashed ring to change how fast the pattern turns.',
+  hint: 'Painted arms: drag the Sun round to let time pass. Wave: drag the dashed ring to change how fast the pattern turns.',
   sliders: [
     { key: 't', label: 'Time passed (million years)', min: 0, max: 3000, step: 5 },
     { key: 'op', label: 'Turning rate of the pattern (km/s per kpc)', min: 16, max: 60, step: 0.5 },
@@ -24,7 +24,7 @@ export default makeLab({
     { id: 'billion', name: 'A billion years later', t: 1000, op: 25, i0: 20 },
     { id: 'fast', name: 'A faster pattern', t: 1000, op: 46, i0: 20 },
   ],
-  tiny: 'Left: arms made of the same stars for ever. Right: arms that are a crowded place, which stars enter and leave.',
+  tiny: 'Paint: arms made of the same stars for ever. Wave: arms that are a crowded place, which stars enter and leave.',
   play: 'Let it turn',
   compute: arms,
   tick(dt, s) { if (s.t >= 3000) s.t = 0; s.t = calm() ? 3000 : Math.min(3000, s.t + dt * 90); if (s.t >= 3000) s.anim = false; return true; },
@@ -91,7 +91,7 @@ export default makeLab({
   readout: (s, c) => cells([['Time', `${amount(s.t)} Myr`], ['Paint: open by', `${amount(c.pitch)}°`], ['Wave: open by', `${s.i0}°`], ['In step at', `${amount(c.co)} kpc`]]),
   coach(s, c) {
     if (s.t < 1) return { title: 'Paint two arms', body: 'Let time pass. The inner stars finish a lap sooner than the outer ones, so paint cannot keep its shape.' };
-    if (c.pitch > 6) return { title: 'Already winding', body: `After ${amount(c.turns)} ${amount(c.turns) === '1' ? 'lap' : 'laps'} of the Sun the painted arms have closed from ${s.i0}° to ${amount(c.pitch)}°. The wave on the right has only turned.` };
+    if (c.pitch > 6) return { title: 'Already winding', body: `After ${amount(c.turns)} ${amount(c.turns) === '1' ? 'lap' : 'laps'} of the Sun the painted arms have closed from ${s.i0}° to ${amount(c.pitch)}°. The wave has turned and kept its shape.` };
     return { title: 'The winding problem', body: `The painted arms are down to ${amount(c.pitch)}°, tighter than any real spiral. Real arms stay open, so they cannot be the same stars for ever. They are more like a traffic jam: cars come and go and the jam stays.` };
   },
 });

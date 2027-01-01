@@ -71,7 +71,7 @@ export default makeLab({
     ];
   },
   law: () => [String.raw`W = 2V\sin i`, String.raw`\cos i = b/a`, String.raw`L = 2\times10^{10}\left(\frac{V}{200}\right)^4`],
-  liveRows: (s, c) => kv('Width of the line', `${amount(c.W)} km/s`) + kv('Short side over long side', amount(c.ratio)) + kv('Speed of the disc', `${amount(s.V)} km/s`) + kv('Light it gives off', suns(c.L)) + kv('Magnitude at 10 pc', amount(c.M).replace('-', '−')) + kv('Magnitude we see', amount(c.m)) + kv('Distance if you forgot the tilt', `${amount(c.wrong)} Mpc`),
+  liveRows: (s, c) => kv('Width of the line', `${amount(c.W)} km/s`) + kv('Short side over long side', c.ratio < 1e-6 ? '0' : amount(c.ratio)) + kv('Speed of the disc', `${amount(s.V)} km/s`) + kv('Light it gives off', suns(c.L)) + kv('Magnitude at 10 pc', amount(c.M).replace('-', '−')) + kv('Magnitude we see', amount(c.m)) + kv('Distance if you forgot the tilt', `${amount(c.wrong)} Mpc`),
   readout: (s, c) => cells([['Line width', `${amount(c.W)} km/s`], ['Power', suns(c.L)], ['We see', `mag ${amount(c.m)}`], ['Distance', `${amount(c.D)} Mpc`]]),
   coach(s, c) {
     if (s.i < 35) return { title: 'Too near face on', body: `The disc turns at ${amount(s.V)} km/s and the line shows a width of only ${amount(c.W)}. A small error in the tilt now makes a large error in the speed. Astronomers leave such galaxies out.` };

@@ -62,7 +62,7 @@ export default makeLab({
     path(ctx, [[P.X(t0), y0], [P.X(t0), y1]], alpha(C.text, 0.4), 1.1, [3, 4]);
     path(ctx, [[P.X(t0), y1], [P.X(t0 + s.lag), y1]], C.yellow, 3);
     bead(ctx, P.X(t0 + s.lag), y1, 6);
-    words(ctx, `${amount(s.lag)} days`, P.X(t0 + s.lag / 2), y1 + 17, { bold: true, color: C.yellow, edge: '#121316', within: right });
+    words(ctx, `${amount(s.lag)} days`, P.X(t0) + 6, y1 - 18, { align: 'left', bold: true, color: C.yellow, edge: '#121316', within: right });
     words(ctx, 'disc', P.box.x1 - 4, P.box.y0 + 9, { align: 'right', color: '#8fc8ff', edge: '#121316' });
     words(ctx, 'clouds', P.box.x1 - 4, P.box.y1 - 9, { align: 'right', color: '#ef8790', edge: '#121316' });
     return [
@@ -75,6 +75,6 @@ export default makeLab({
   readout: (s, c) => cells([['Delay', `${amount(s.lag)} days`], ['Clouds at', `${amount(c.R)} AU`], ['Speed', `${amount(s.v)} km/s`], ['Mass', suns(c.M)]]),
   coach(s, c) {
     if (s.lag < 8) return { title: 'A quick echo', body: `The clouds are only ${amount(c.R)} AU out. You must watch every night, or you will miss the delay.` };
-    return { title: 'A ruler made of time', body: `No telescope can see these clouds as more than a point. But their light flickers ${amount(s.lag)} days after the disc’s. So they are ${amount(s.lag)} light-days out, and with their speed that gives ${suns(c.M)}.` };
+    return { title: 'A ruler made of time', body: `Almost every telescope sees these clouds as one point. But their light flickers ${amount(s.lag)} days after the disc’s. So they are ${amount(s.lag)} light-days out, and with their speed that gives ${suns(c.M)}.` };
   },
 });

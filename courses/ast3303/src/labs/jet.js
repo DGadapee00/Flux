@@ -57,14 +57,14 @@ export default makeLab({
       bead(ctx, ...tip, 7);
       // How far the second flash lags behind the first, along the way to us.
       if (go > 0.9) { const y = o[1] + 30; if (y < left.y1 - 22) { path(ctx, [[now[0], y], [o[0] + L, y]], '#ff8d76', 4); path(ctx, [now, [now[0], y]], alpha('#ff8d76', 0.5), 1, [2, 3]); path(ctx, [[o[0] + L, o[1]], [o[0] + L, y]], alpha('#ff8d76', 0.5), 1, [2, 3]); } }
-      words(ctx, c.wait * 365.25 > 30 ? `a year looks like ${amount(c.wait * 12)} months` : `a year looks like ${amount(c.wait * 365.25)} days`, (left.x0 + left.x1) / 2, left.y1 - 10, { color: '#ff8d76', bold: true, edge: '#121316', within: left });
+      words(ctx, c.wait * 365.25 > 30 ? `a year looks like ${amount(c.wait * 12)} months` : `a year looks like ${amount(c.wait * 365.25)} days`, left.x1 - 6, left.y1 - 10, { align: 'right', color: '#ff8d76', bold: true, edge: '#121316', within: left });
       words(ctx, `seems ${amount(c.seen)} c`, left.x0 + 6, left.y0 + 12, { align: 'left', color: C.yellow, bold: true, edge: '#121316', within: left });
     });
     if (blind) return [];
     const top = Math.max(2, 1.15 * c.most);
     const P = graph(B, right, { lo: 0, hi: 90 }, { lo: 0, hi: top }, { xLabel: slim(right) ? 'degrees' : 'angle from our line of sight, degrees', yLabel: slim(right) ? 'c' : 'speed across the sky, in c', pad: slim(right) ? { left: 30 } : { left: 44 } });
     path(ctx, [[P.box.x0, P.Y(1)], [P.box.x1, P.Y(1)]], alpha(C.text, 0.55), 1.3, [5, 5]);
-    words(ctx, slim(right) ? 'light' : 'the speed of light', P.box.x1 - 4, P.Y(1) + (P.box.y1 - P.Y(1) > 24 ? 12 : -12), { align: 'right', color: C.muted, edge: '#121316' });
+    words(ctx, slim(right) ? 'light' : 'the speed of light', P.box.x1 - 4, P.Y(1) + (P.box.y1 - P.Y(1) > 18 ? 11 : -12), { align: 'right', color: C.muted, edge: '#121316' });
     line(P, Array.from({ length: 200 }, (_, i) => 90 * (i / 199) ** 2).map((t) => [t, across(s.b, t)]), { color: '#8fc8ff', width: 2.6 });
     dot(P, s.th, c.seen, { color: C.yellow, r: 6, ring: alpha(C.yellow, 0.5) });
     return [

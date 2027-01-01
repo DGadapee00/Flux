@@ -35,7 +35,7 @@ export default makeLab({
   scenarios: [
     { id: 'cluster', name: 'A cluster of galaxies', logM: 14.6, u: 0.35, DL: 1000, DS: 2000 },
     { id: 'ring', name: 'Straight behind', logM: 14.6, u: 0, DL: 1000, DS: 2000 },
-    { id: 'galaxy', name: 'One large galaxy, and a quasar behind', logM: 12, u: 0.5, DL: 1000, DS: 2000 },
+    { id: 'galaxy', name: 'A quasar behind one galaxy', logM: 12, u: 0.5, DL: 1000, DS: 2000 },
     { id: 'weak', name: 'Well off to the side', logM: 14.6, u: 1.7, DL: 1000, DS: 2000 },
   ],
   tiny: 'All the mass sits at one point here, and space does not stretch. A real cluster is spread out, so it makes more and stranger arcs.',
@@ -91,6 +91,6 @@ export default makeLab({
   coach(s, c) {
     if (s.u < 0.08) return { title: 'A ring', body: `The far galaxy is straight behind. Its light comes round on every side, so you see a ring ${amount(c.E)}″ in radius. Its size gives the mass inside it: ${suns(c.M)}.` };
     if (s.u > 1.5) return { title: 'Hardly bent', body: 'One image is close to where it should be. The other is faint and hugs the mass in front. Slide the galaxy in.' };
-    return { title: 'Two images of one galaxy', body: `They are ${amount(c.apart)}″ apart, on opposite sides. Together they are ${amount(c.bright)} times as bright as the galaxy would be. Astronomers use such clusters as telescopes.` };
+    return { title: 'Two images of one galaxy', body: `They are ${amount(c.apart)}″ apart, on opposite sides. Together they are ${amount(c.bright)} times as bright as the far one would be. ${s.logM > 13.5 ? 'Astronomers use such clusters as telescopes.' : 'One galaxy is enough to do this.'}` };
   },
 });

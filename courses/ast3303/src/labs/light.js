@@ -33,8 +33,8 @@ export default makeLab({
   scenarios: [
     { id: 'disc', name: 'A disc', r: 5, Re: 5, n: 1 },
     { id: 'round', name: 'An elliptical', r: 5, Re: 5, n: 4 },
-    { id: 'wide', name: 'A disc, with the ring twice as wide', r: 10, Re: 5, n: 1 },
-    { id: 'halo', name: 'An elliptical, with the ring twice as wide', r: 10, Re: 5, n: 4 },
+    { id: 'wide', name: 'A disc, ring twice as wide', r: 10, Re: 5, n: 1 },
+    { id: 'halo', name: 'An elliptical, ring twice as wide', r: 10, Re: 5, n: 4 },
   ],
   tiny: 'The picture is stretched so that faint parts show. The arms are painted on. The numbers use the smooth light.',
   compute: light,

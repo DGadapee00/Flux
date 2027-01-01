@@ -39,7 +39,7 @@ export default defineLab({
   hand: H.hand,
   predictions: [
     { id: 'reach-deep', scenario: 'clear', ask: 'There is no dust. Your new telescope sees stars 5 magnitudes fainter. By what factor does its reach grow?', apply(s) { s.m += 5; }, watch: [{ id: 'd', label: 'the reach', get: (c) => c.d }], mode: 'factor', factors: [2.5, 5, 10, 100], expect: { d: 10 }, why: 'Five magnitudes are a factor of 100 in light. Light thins as the square of distance, so the reach grows by the square root, 10.' },
-    { id: 'reach-dust', scenario: 'herschel', ask: 'Now there is dust, 1 magnitude per kpc. The same new telescope sees 5 magnitudes fainter. Does its reach grow 10 times?', apply(s) { s.m += 5; }, watch: [{ id: 'd', label: 'it grows 10 times', get: (c, s) => c.d > 15 }], mode: 'bool', expect: { d: false }, why: 'Each extra kpc costs distance and dust too. The reach goes from 1.8 to 4.9 kpc. Dust beats big mirrors.' },
+    { id: 'reach-dust', scenario: 'herschel', ask: 'Now there is dust, 1 magnitude per kpc. The same new telescope sees 5 magnitudes fainter. Does its reach grow 10 times?', apply(s) { s.m += 5; }, watch: [{ id: 'd', label: 'it grows 10 times', get: (c, s) => c.d > 15 }], mode: 'bool', expect: { d: false }, why: 'Each extra kpc costs distance and dust too. The reach goes from 1.9 to 4.8 kpc. Dust beats big mirrors.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {
     const B = begin(canvas);
@@ -88,6 +88,7 @@ export default defineLab({
   coach(s, c) {
     if (c.dust > 3) return { title: 'The dust wins', body: `Dust removes ${amount(c.dust)} magnitudes here. Only ${percent(c.left)} of the light gets through. A bigger mirror helps little, so people turn to infrared and radio.` };
     if (s.A < 0.02) return { title: 'Clear space', body: 'With no dust, 5 more magnitudes take you 10 times farther. That holds when you look up, out of the disc.' };
+    if (s.A < 0.25) return { title: 'Up, out of the dust', body: `The dust is a thin layer. Look up and you leave it soon, so there is little in the way. You reach ${size(c.d)}. Along the disc, with the same telescope, you would see far less.` };
     return { title: 'A false middle', body: 'Dust stops your view at about the same distance in every direction along the disc. So the counts look even, and you seem to be in the middle. Herschel was fooled by this in 1785.' };
   },
 });

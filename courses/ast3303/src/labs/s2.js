@@ -57,7 +57,7 @@ export default makeLab({
       shaft(ctx, ...star, star[0] + ((dir[0] - star[0]) / L) * len, star[1] + ((dir[1] - star[1]) / L) * len, C.green, 2.5);
       disc(ctx, ...star, 8, [190, 215, 255]);
       bead(ctx, ...end, 7);
-      words(ctx, suns(c.M), o[0] + (tall ? 12 : 0), o[1] + (tall ? -14 : -18), { bold: true, color: C.yellow, edge: '#121316', align: tall ? 'left' : 'center', within: left });
+      words(ctx, suns(c.M), (left.x0 + left.x1) / 2, left.y0 + 11, { bold: true, color: C.yellow, edge: '#121316', within: left });
       words(ctx, `${amount(c.v)} km/s`, left.x0 + 4, left.y1 - 12, { color: C.green, align: 'left', edge: '#121316', within: left });
     });
     if (blind) return [];

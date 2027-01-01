@@ -51,7 +51,7 @@ export default makeLab({
       if (blind) { path(ctx, [[left.x0 + 10, mid[1] - 3.5 * k], [mid[0] - 3 * k, mid[1] - 3.5 * k]], C.yellow, 3); words(ctx, 'light', left.x0 + 30, mid[1] - 3.5 * k - 14, { color: C.yellow, within: left }); words(ctx, 'black hole', mid[0], mid[1] + k + 16, { edge: '#121316' }); return; }
       bead(ctx, ...aim, 7);
       words(ctx, c.falls ? 'it falls in' : `it turns by ${amount(c.turn)}°`, mid[0], left.y1 - 12, { bold: true, color: c.falls ? '#ff8d76' : C.yellow, edge: '#121316', within: left });
-      if (!slim(left)) words(ctx, 'light can circle here', mid[0], mid[1] + 1.5 * k + 13, { color: C.muted, edge: '#121316' });
+      if (!slim(left)) words(ctx, 'dashed: light can circle here', mid[0], left.y0 + 11, { color: C.muted, edge: '#121316' });
     });
     if (blind) return [];
     // What you would see: a bright ring round a dark patch, to scale on the sky.

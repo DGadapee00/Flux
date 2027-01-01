@@ -58,7 +58,7 @@ export default makeLab({
       ring(ctx, ...d, big, alpha(C.text, 0.5), [4, 4], 1.2);
       ring(ctx, ...d, 3 * c.r * k, '#ff8d76', [], 1.8);
       bead(ctx, ...d, 5);
-      words(ctx, c.loses ? `holds out to ${amount(c.r)} kpc` : 'keeps all its stars', tall ? (left.x0 + left.x1) / 2 : d[0], left.y1 - 12, { bold: true, color: c.loses ? '#ff8d76' : C.text, edge: '#121316', within: left });
+      words(ctx, c.loses ? `holds out to ${amount(c.r)} kpc` : 'keeps all its stars', tall ? (left.x0 + left.x1) / 2 : left.x0 + 8, left.y1 - 12, { align: tall ? 'center' : 'left', bold: true, color: c.loses ? '#ff8d76' : C.text, edge: '#121316', within: left });
     });
     if (blind) return [];
     const top = Math.max(6, s.a * 1.25, grip(c.m, 100) * 1.05);

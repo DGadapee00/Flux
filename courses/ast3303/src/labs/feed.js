@@ -77,7 +77,7 @@ export default makeLab({
   coach(s, c) {
     if (c.f > 1) return { title: 'Too much', body: 'The light pushes outward on the gas harder than the hole pulls in. A steady stream like this cannot last. Pour less, or choose a heavier hole.' };
     if (c.suns > 1e12) return { title: 'A quasar', body: `${amount(c.D)} Suns of gas a year, and it gives ${suns(c.suns)} of light. That is more than a hundred times the whole Milky Way, from a region the size of the Solar System.` };
-    if (c.f < 1e-4) return { title: 'A sleeping giant', body: 'With so little gas, a real disc turns thin and hot and gives off even less than this. Most large galaxies have a hole like that in the middle. Ours does.' };
+    if (c.f < 1e-4) return { title: 'A sleeping giant', body: 'With so little gas, a real disc swells into thin hot gas and gives off even less than this. Most large galaxies have a hole like that in the middle. Ours does.' };
     return { title: 'Hotter toward the middle', body: `The inner edge is at ${amount(c.T)} K and shines mostly at ${amount(c.wave)} nm, in the ultraviolet. Farther out the disc is cooler and redder.` };
   },
 });

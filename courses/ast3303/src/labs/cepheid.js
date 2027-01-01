@@ -21,7 +21,7 @@ export default makeLab({
   ],
   scenarios: [
     { id: 'm100', name: 'A Cepheid in the galaxy M100', logP: Math.log10(30), m: 26, A: 0 },
-    { id: 'm31', name: 'A Cepheid like Hubble’s, in Andromeda', logP: Math.log10(31.4), m: 19.2, A: 0 },
+    { id: 'm31', name: 'Like Hubble’s, in Andromeda', logP: Math.log10(31.4), m: 19.2, A: 0 },
     { id: 'quick', name: 'A quick, weak one', logP: Math.log10(5), m: 22, A: 0 },
     { id: 'dusty', name: 'Behind some dust', logP: Math.log10(30), m: 26, A: 1 },
   ],
@@ -49,7 +49,7 @@ export default makeLab({
       const hot = clamp(0.5 - now, 0, 1);
       disc(ctx, ...mid, r, [255, Math.round(205 + 40 * hot), Math.round(130 + 110 * hot)]);
       if (blind) { words(ctx, 'a star that beats', mid[0], mid[1] + big * 1.5 + 18, { edge: '#121316' }); return; }
-      words(ctx, `as bright as ${suns(c.L)}`, mid[0], left.y1 - 12, { bold: true, color: C.yellow, edge: '#121316', within: left });
+      words(ctx, `${slim(left) ? 'like' : 'as bright as'} ${suns(c.L)}`, mid[0], left.y1 - 12, { bold: true, color: C.yellow, edge: '#121316', within: left });
       words(ctx, far(c.mpc), mid[0], left.y0 + 12, { bold: true, color: C.blue, edge: '#121316', within: left });
     });
     if (blind) return [];

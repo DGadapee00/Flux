@@ -18,7 +18,7 @@ export default makeLab({
   ],
   scenarios: [
     { id: 'near', name: 'A cloud inside our orbit', l: 30, d: 4 },
-    { id: 'tangent', name: 'Where the line comes nearest the center', l: 30, d: 7.1 },
+    { id: 'tangent', name: 'Closest to the center', l: 30, d: 7.1 },
     { id: 'mirror', name: 'The other side of the center', l: -30, d: 4 },
     { id: 'outer', name: 'A cloud outside our orbit', l: 120, d: 6 },
     { id: 'center', name: 'Straight at the center', l: 0, d: 5 },
@@ -76,7 +76,7 @@ export default makeLab({
   liveRows: (s, c) => kv('Speed along the line', `${amount(Math.abs(c.v) < 0.005 ? 0 : Math.abs(c.v))} km/s, ${way(c.v)}`) + kv('Cloud to center', `${amount(c.R)} kpc`) + kv('The line arrives at', `${c.freq.toFixed(3)} MHz`) + (c.top ? kv('Most extreme speed on this line', `${amount(Math.abs(c.top))} km/s`) : '') + (c.other ? kv('Same speed also at', `${amount(c.other)} kpc`) : ''),
   readout: (s, c) => cells([['Direction', `${s.l}°`.replace('-', '−')], ['To the center', `${amount(c.R)} kpc`], ['Speed', `${Math.round(Math.abs(c.v))} km/s`], ['Line at', `${c.freq.toFixed(2)} MHz`]]),
   coach(s, c) {
-    if (Math.abs(s.l) < 2 || Math.abs(s.l) > 178) return { title: 'Everything moves sideways', body: 'Toward the center, every cloud goes across your line of sight. The dish reads zero at any distance. This is the one direction the radio line cannot map.' };
+    if (Math.abs(s.l) < 2 || Math.abs(s.l) > 178) return { title: 'Everything moves sideways', body: 'Along this line every cloud goes across your line of sight. The dish reads zero at any distance. So the radio line cannot map this direction.' };
     if (c.tangent && Math.abs(s.d - c.tangent) < 0.3) return { title: 'The corner of the line', body: 'Here the line comes closest to the center, and the gas moves straight along it. No other cloud on the line reads a higher speed. So the highest reading gives the speed of the disc at this radius.' };
     if (c.other) return { title: 'One speed, two places', body: `Clouds at ${amount(s.d)} and ${amount(c.other)} kpc read the same. You need another clue, such as how wide the cloud looks.` };
     return { title: 'Out past our orbit', body: 'Outside our circle each reading fits one distance. Clouds out there take longer to go round, so we leave them behind or catch them up.' };
