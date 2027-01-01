@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Space and time</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Modern Physics · Unit 1</div>
+  <h1>Space and time</h1>
+  <p class="lede">Light has the same speed for everyone. That one fact changes what a second is, what a metre is, and what “now” means. This unit builds all of it from a clock made of two mirrors.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Moving clocks</a>
+    <a href="#s2"><span>2</span>Moving lengths</a>
+    <a href="#s3"><span>3</span>Whose now?</a>
+    <a href="#s4"><span>4</span>The interval and the twins</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Moving clocks</h2>
+<p class="lead-in">In PHY 2049 you found the speed of light from two constants of electricity and magnetism. Nothing in that result said who was measuring. So who is?</p>
+<p>Sound moves at 340 m/s through the air. Run after it and it pulls away more slowly. Physicists expected light to do the same in some medium of its own. In 1887 Michelson and Morley compared the speed of light along two directions, while Earth carried the instrument along. They found no difference.</p>
+<p>In 1905 Einstein took the result at its word. He built a theory on two statements.</p>
+<div class="box key"><span class="tag">Key idea · The two postulates</span>
+<ul>
+<li>The laws of physics are the same in every frame that coasts.</li>
+<li>Light in a vacuum goes at \(c = 2.998\times10^8\) m/s in every one of them.</li>
+</ul>
+</div>
+<p>A <b>frame</b> is a set of rulers and clocks that move together. “Coasts” means that it does not speed up, slow down or turn. Its full name is an inertial frame.</p>
+<h3>A clock made of light</h3>
+<p>Take two mirrors, one above the other, a distance \(h\) apart. A flash goes up and comes back. Call that one tick. For someone who holds the clock, a tick lasts \(\Delta\tau = 2h/c\).</p>
+<p>Now let the clock fly past you at speed \(v\). The mirrors slide along while the light travels. So you see the light go along a slant, up and then down. The slant is longer than \(2h\). But the light still moves at \(c\). So the tick must last longer for you.</p>
+<figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Left: light goes straight up and down between two mirrors. Right: the clock moves, and the light follows two long slants"><g fill="none" stroke-linecap="round"><path d="M30 30H80M30 130H80" stroke="var(--blue)" stroke-width="5"/><path d="M55 127V33" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="4 5"/><path d="M135 130H175M215 30H255M295 130H335" stroke="var(--red)" stroke-width="5"/><path d="M155 127L235 33L315 127" stroke="var(--yellow)" stroke-width="2" stroke-dasharray="4 5"/><path d="M235 36V130H159" stroke="var(--text-muted)" stroke-width="1"/></g><g fill="var(--text)"><text x="62" y="84">h</text><text x="242" y="84">h</text><text x="170" y="74">cΔt/2</text><text x="186" y="148">vΔt/2</text></g></svg><figcaption>Up and back for a clock at rest, and for one that moves to the right.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · Time dilation from a right triangle</span>
+<p>In half a tick the light covers the long side, \(c\,\Delta t/2\). The clock moves \(v\,\Delta t/2\) along the bottom. The height is \(h = c\,\Delta\tau/2\). Pythagoras gives</p>
+\[
+\left(\frac{c\,\Delta t}{2}\right)^2=\left(\frac{v\,\Delta t}{2}\right)^2+\left(\frac{c\,\Delta\tau}{2}\right)^2
+\]
+<p>Collect the two \(\Delta t\) terms and divide by \(c^2\):</p>
+\[
+\Delta t^2\left(1-\frac{v^2}{c^2}\right)=\Delta\tau^2
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Moving clocks run slow</span>
+\[
+\Delta t=\gamma\,\Delta\tau,\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}
+\]
+<p>\(\Delta\tau\) is the <b>proper time</b>. One clock reads it, and that clock is present at both events. Everyone else measures a longer time.</p>
+</div>
+<p>We write \(\beta\) for \(v/c\), so \(\gamma = 1/\sqrt{1-\beta^2}\). At \(\beta=0.1\) it is 1.005. At 0.6 it is 1.25, at 0.8 it is 1.667, and at 0.99 it is 7.09.</p>
+<p>It is not about mirrors. If your pulse kept time with the light clock at rest and not in flight, you could tell that you were moving. The first postulate says you cannot. So every clock on board slows by the same factor: a watch, a heart, a radioactive nucleus.</p>
+<div class="box ex"><span class="tag">Worked example · A beacon on a passing probe</span>
+<p>A beacon flashes every 1.5 µs by its own clock. It flies past at \(0.8c\). How far apart are the flashes for us?</p>
+<ol>
+<li><b>Name the proper time.</b> The beacon is at both flashes. So \(\Delta\tau=1.5\) µs.</li>
+<li><b>Find γ.</b> \(1-0.8^2 = 0.36\), and its root is 0.6. So \(\gamma = 1/0.6 = 1.667\).</li>
+<li><b>Stretch.</b> \(\Delta t = 1.667\times1.5 = 2.5\) µs.</li>
+</ol>
+<p>The lab shows a 1.2 m rod on the same probe as well. It is 0.72 m long as it goes by. The next section says why.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The muon that reached the ground</span>
+<p>Cosmic rays make muons high in the air. A muon at rest lives about 2.2 µs. Take one at \(0.95c\). How far does it get in one lifetime?</p>
+<ol>
+<li><b>Without relativity.</b> \(0.95\times299.8\ \text{m/µs}\times2.2\ \text{µs} = 627\) m. Hardly any would reach the ground.</li>
+<li><b>Find γ.</b> \(1/\sqrt{1-0.9025} = 3.203\).</li>
+<li><b>Life by our clocks.</b> \(3.203\times2.2 = 7.05\) µs.</li>
+<li><b>Distance.</b> \(0.95\times299.8\times7.05 = 2007\) m.</li>
+</ol>
+<p>Most muons are faster than this one. At \(0.995c\), γ is 10. They cross the whole atmosphere, and we count them at sea level.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A clock on an airliner</span>
+<p>An airliner flies at 250 m/s for 10 hours. How much time does its clock lose?</p>
+<ol>
+<li><b>Avoid the calculator’s trap.</b> Here \(\gamma\) is 1.000000000000…, and the useful digits are lost. For small speeds, \(\gamma-1\approx v^2/2c^2\).</li>
+<li><b>Put in the speed.</b> \(\frac{250^2}{2(2.998\times10^8)^2} = 3.48\times10^{-13}\).</li>
+<li><b>Multiply by the time.</b> \(36{,}000\ \text{s}\times3.48\times10^{-13} = 1.25\times10^{-8}\) s, or 12.5 ns.</li>
+</ol>
+<p>In 1971 Hafele and Keating flew atomic clocks around the world and saw shifts of this size. Height also changed their clocks, and so did Earth’s own spin. The eastward clocks lost 59 ns, and the prediction was 40 ns with an uncertainty of 23.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Which clock is the slow one?</span>
+<p>The crew of the probe say that <i>your</i> clock is slow. Both of you are right. Each statement is about one clock that passes a row of clocks in the other frame. There is no contest to settle until the two meet again. Section 4 deals with that.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Moving lengths</h2>
+<p class="lead-in">We say the muon’s clock runs slow. For the muon, its own clock is fine. So how does it explain that it reached the ground?</p>
+<p>The muon sees the ground rush up at \(0.95c\). It has only 2.2 µs. It gets there because, for the muon, the air is not so thick.</p>
+<div class="box why"><span class="tag">Derivation · Length contraction from time dilation</span>
+<p>A rod of rest length \(L_0\) passes a post at speed \(v\). Ask how long the passing takes, twice.</p>
+<p>On the rod, the post runs along its length \(L_0\). That takes \(\Delta t = L_0/v\). Two clocks are needed, one at each end.</p>
+<p>At the post, a single clock sees both ends go by. It reads the proper time \(\Delta\tau = L/v\), where \(L\) is the moving rod’s length. Since \(\Delta t = \gamma\,\Delta\tau\),</p>
+\[
+\frac{L_0}{v}=\gamma\,\frac{L}{v}
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Moving lengths shrink</span>
+\[
+L=\frac{L_0}{\gamma}
+\]
+<p>Only along the motion. Widths and heights stay as they are. \(L_0\), the <b>proper length</b>, is measured at rest, and it is the longest.</p>
+</div>
+<p>Why not the height? Hang a brush at the train’s roof line, so that it paints the wall as the train goes by. People on the train and people by the wall must agree about where the paint is. If moving things shrank in height, each side would expect the mark to be off in the opposite direction.</p>
+<div class="box ex"><span class="tag">Worked example · A satellite goes by</span>
+<p>A satellite 3.0 m long passes lengthwise at \(0.6c\). How long is it for you?</p>
+<ol>
+<li><b>Find γ.</b> \(1/\sqrt{1-0.36} = 1.25\).</li>
+<li><b>Divide.</b> \(3.0/1.25 = 2.4\) m.</li>
+</ol>
+<p>Measuring a moving length means noting both ends <i>at the same time</i>. Note the nose now and the tail later and you get nonsense, in any theory. Hold on to that phrase for the next section.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same muon, from its own side</span>
+<p>The muon above travels 2007 m of air by our measure. How thick is that layer for the muon?</p>
+<ol>
+<li><b>The air moves, so the air shrinks.</b> \(2007/3.203 = 627\) m.</li>
+<li><b>How long does it take to go by?</b> \(627/(0.95\times299.8) = 2.2\) µs.</li>
+</ol>
+<p>That is one lifetime, the same verdict as before. We say that its clock is slow. It says that the air is thin. The number of muons at the ground is the same either way.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Seen and measured are different things</span>
+<p>\(L_0/\gamma\) is what you get from rulers and clocks laid out along the path. A photograph is something else. Light from the far end left earlier, and that changes the picture again. The formulas here are about measurements, after light travel has been allowed for.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Whose now?</h2>
+<p class="lead-in">A runner with a 15 m ladder heads for a 9 m barn, fast enough that the ladder is 9 m long for the farmer. But for the runner, the barn is the one that shrinks. Does the ladder fit or not?</p>
+<p>Before the answer, look at two flashes. A train car passes you. A lamp at its middle flashes. For passengers, the light reaches the front wall and the back wall at the same time. For you, the back wall comes to meet the light, and the front wall runs away from it. The light has speed \(c\) for you too. So it reaches the back wall first.</p>
+<p>Two events at once in one frame are not at once in another. This is no delay in seeing. It is about when things happen.</p>
+<div class="box key"><span class="tag">Key idea · The Lorentz transformation</span>
+\[
+x'=\gamma\,(x-vt)
+\]
+\[
+t'=\gamma\left(t-\frac{vx}{c^2}\right)
+\]
+<p>An event at \((x,t)\) for us is at \((x',t')\) for someone who moves at \(v\) along \(x\). Both set their clocks to zero as they passed.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where the two lines come from</span>
+<p>Take a stick at rest in the moving frame, from its origin out to \(x'\). For us it moves, so it is \(x'/\gamma\) long. Its far end is at \(x = vt + x'/\gamma\). Solve for \(x'\) and the first line is done.</p>
+<p>The other frame can say the same about us, with \(v\) reversed: \(x = \gamma(x'+vt')\). Put the first line into this one and solve for \(t'\). The algebra uses \(1-1/\gamma^2 = v^2/c^2\), and it gives the second line.</p>
+</div>
+<p>The term \(vx/c^2\) is the new one. It says that clocks at different places in our frame are not set alike for the mover. Events at the same \(t\) but a distance \(L\) apart are \(\gamma vL/c^2\) apart for them. The event <i>ahead</i> of them comes first.</p>
+<h3>The diagram</h3>
+<p>Draw place across and time up, in light-seconds and seconds. Light goes along the diagonals. A mover’s own path is their time axis, tilted toward the diagonal. Their line of “now” tilts up by the same angle. In the lab, drag the end of the pink axis and both tilt together, like scissors. To read B on the slanted axes, go <i>parallel</i> to them.</p>
+<div class="box ex"><span class="tag">Worked example · Two lamps</span>
+<p>Two lamps are 4 light-seconds apart. They flash at the same time for us. An observer at \(0.5c\) passes lamp A as it flashes, on the way to lamp B. When does B flash for them?</p>
+<ol>
+<li><b>Write B as an event.</b> \(x = 4\), \(t = 0\).</li>
+<li><b>Find γ.</b> \(1/\sqrt{0.75} = 1.155\).</li>
+<li><b>Transform the time.</b> \(t' = 1.155(0-0.5\times4) = -2.31\) s.</li>
+<li><b>Say what it means.</b> B flashed 2.31 s before A for them. B is ahead of them, so it comes first.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The ladder in the barn</span>
+<p>The runner goes at \(0.8c\). The ladder is 15 m long at rest, and the barn is 9 m. The farmer shuts both doors for an instant at the same time. Let one square in the lab be 3 m across and 10 ns up. That works, since light goes 3 m in 10 ns.</p>
+<ol>
+<li><b>For the farmer.</b> \(\gamma = 1.667\), so the ladder is \(15/1.667 = 9\) m. It fits for an instant, and both doors shut.</li>
+<li><b>The two doors as events.</b> Near door: \((0,0)\). Far door: \(x = 3\) squares, \(t = 0\).</li>
+<li><b>For the runner.</b> \(t' = 1.667(0-0.8\times3) = -4\) squares, or \(-40\) ns. The far door shut 40 ns earlier.</li>
+<li><b>How far apart?</b> \(x' = 1.667\times3 = 5\) squares, or 15 m. That is the length of the ladder, and the two doors just clear its two ends.</li>
+</ol>
+<p>For the runner, the far door shuts and opens again right in front of the tip. The barn moves up, and then the near door shuts behind the tail. Nobody sees a ladder go through a door. “It fits” meant “both ends inside at the same time”, and the two sides do not share that time.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · Time dilation alone is not enough</span>
+<p>\(\Delta t=\gamma\,\Delta\tau\) holds for two events at one place in the moving frame. For two events at different places you need the whole transformation. If you ever get a paradox, look for the words “at the same time” with no frame named.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The interval and the twins</h2>
+<p class="lead-in">One twin flies to a star and back. The other stays home. Each says the other’s clock ran slow. They meet again. Who has more grey hair?</p>
+<p>Times differ between frames, and so do distances. One combination does not.</p>
+<div class="box why"><span class="tag">Derivation · A number everyone agrees on</span>
+<p>Square the two lines of the transformation and subtract, with \(c=1\):</p>
+\[
+t'^2-x'^2=\gamma^2\left[(t-vx)^2-(x-vt)^2\right]
+\]
+<p>The cross terms \(2vxt\) cancel. What is left is \(\gamma^2(1-v^2)(t^2-x^2)\), and \(\gamma^2(1-v^2)=1\).</p>
+</div>
+<div class="box key"><span class="tag">Key idea · The interval</span>
+\[
+s^2=(c\,\Delta t)^2-\Delta x^2
+\]
+<p>Every frame gets the same \(s^2\). When it is positive, \(s/c\) is the time on a clock that goes straight from one event to the other.</p>
+</div>
+<p>It looks like Pythagoras with a minus sign. That sign is the difference between time and space. It also sorts pairs of events:</p>
+<ul>
+<li>\(s^2>0\): light could make the trip with time to spare. One event can cause the other, and everybody agrees on the order.</li>
+<li>\(s^2=0\): only light can join them.</li>
+<li>\(s^2<0\): nothing can join them. Some frames put one first, some the other. So neither can be the cause.</li>
+</ul>
+<p>This is why nothing that carries a message may outrun light. If it could, some observer would see the answer arrive before the question was sent.</p>
+<div class="box ex"><span class="tag">Worked example · A throw and a catch</span>
+<p>A throws a ball. B catches it 4 s later, 1.5 light-seconds away. What does a clock inside the ball read for the flight? Check the interval in a frame at \(0.5c\).</p>
+<ol>
+<li><b>The interval.</b> \(4^2-1.5^2 = 13.75\).</li>
+<li><b>The ball’s clock.</b> It is at both events, so it reads \(\sqrt{13.75} = 3.71\) s.</li>
+<li><b>In the other frame.</b> \(t' = 1.155(4-0.75) = 3.753\) s and \(x' = 1.155(1.5-2) = -0.577\).</li>
+<li><b>Check.</b> \(3.753^2-0.577^2 = 13.75\). The same.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Four light-years and back</span>
+<p>One twin flies to a star 4 light-years away at \(0.8c\), turns and comes home.</p>
+<ol>
+<li><b>At home.</b> \(8/0.8 = 10\) years.</li>
+<li><b>On the ship.</b> \(\gamma = 1.667\), and the ship’s clock is at both the parting and the meeting. So it reads \(10/1.667 = 6\) years.</li>
+<li><b>From the ship’s side.</b> The star is only \(4/1.667 = 2.4\) light-years away. At \(0.8c\) that takes 3 years out and 3 back. It agrees.</li>
+</ol>
+<p>The traveller comes home 4 years younger than the twin who stayed.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Twenty-five light-years at 0.99</span>
+<p>How long is a trip to a star 25 light-years off, and back, at \(0.99c\)?</p>
+<ol>
+<li><b>At home.</b> \(50/0.99 = 50.5\) years.</li>
+<li><b>Find γ.</b> \(1/\sqrt{1-0.9801} = 7.089\).</li>
+<li><b>On the ship.</b> \(50.5/7.089 = 7.12\) years.</li>
+</ol>
+<p>Fast enough, a crew can go as far as they like in their own lifetime. The price is that everyone they know grows old meanwhile.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · “But motion is relative”</span>
+<p>The two twins are not alike. The one at home coasts all the way, in one frame. The traveller uses one frame going out and another coming back. An accelerometer on the ship shows the turn. On the diagram, one path is straight and the other is bent. Between two meetings the straight path always has the most time. That is the minus sign at work.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<ul>
+<li><b>Gravity.</b> A clock that is higher up runs faster. For the Global Positioning System that effect is larger than the effect of speed. Both are corrected. The theory for it is general relativity.</li>
+<li><b>Gentle turns.</b> The lab’s traveller turns at once. A real one would spend months slowing down. You then add up \(\Delta t/\gamma\) piece by piece. The conclusion stays.</li>
+<li><b>One line.</b> All motion here is along \(x\).</li>
+<li><b>Engines.</b> No ship comes close to these speeds. Particles do, every day. Unit 2 says what it costs.</li>
+</ul>
+</div>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/5-1-invariance-of-physical-laws" target="_blank" rel="noopener">OpenStax University Physics 3, 5.1</a>: the postulates, and what the Michelson–Morley result meant.</li>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/5-3-time-dilation" target="_blank" rel="noopener">OpenStax University Physics 3, 5.3</a>: proper time, and the muon as evidence.</li>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/5-5-the-lorentz-transformation" target="_blank" rel="noopener">OpenStax University Physics 3, 5.5</a>: the transformation and the interval.</li>
+<li><a href="https://en.wikipedia.org/wiki/Muon" target="_blank" rel="noopener">Wikipedia, Muon</a>: its mean life of 2.197 µs.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hafele%E2%80%93Keating_experiment" target="_blank" rel="noopener">Wikipedia, Hafele–Keating experiment</a>: the measured and predicted nanoseconds.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ladder_paradox" target="_blank" rel="noopener">Wikipedia, Ladder paradox</a>: the standard account of the barn.</li>
+<li><a href="https://en.wikipedia.org/wiki/Twin_paradox" target="_blank" rel="noopener">Wikipedia, Twin paradox</a>: the trip at 0.8 of light speed, told from both sides.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
