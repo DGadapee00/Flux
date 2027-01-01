@@ -11,4 +11,9 @@ export const PRINCIPLES = {
   ladder: { name: 'Equal steps of ħω', statement: 'E = (n + ½)ħω, and the length scale is √(ħ/mω).', cue: 'A spring, a vibration, or the bottom of a smooth valley.', family: 'Bound states' },
   beat: { name: 'Two energies beat', statement: 'A mix of two states repeats after h/(E₂−E₁). A measurement gives one energy or the other.', cue: 'A sum of states, and a question about time or chances.', family: 'Bound states' },
   split: { name: 'A barrier splits the level', statement: 'Two equal wells give an even and an odd state. The gap shrinks as e^(−κw).', cue: 'Two equal places and a barrier between.', family: 'Bound states' },
+  edge: { name: 'A change of wavelength reflects', statement: 'At an edge R = ((k − q)/(k + q))². The current in equals the current out.', cue: 'A beam and a sudden change in potential.', family: 'Barriers and scattering' },
+  through: { name: 'The wave outlasts the wall', statement: 'Inside, ψ falls with κ = √(2m(V−E))/ħ. What is left at the far edge runs on.', cue: 'Energy below the top of a barrier that ends.', family: 'Barriers and scattering' },
+  echo: { name: 'Two echoes can cancel', statement: 'Nothing is turned back when qw = nπ: a whole number of half waves across.', cue: 'Full passage, or a chance that goes up and down with energy.', family: 'Barriers and scattering' },
+  thick: { name: 'The exponent decides', statement: 'For a thick wall T goes as e^(−2κw).', cue: 'A tiny chance, a ratio of currents, or a tunnelling microscope.', family: 'Barriers and scattering' },
+  share: { name: 'A packet averages over its waves', statement: 'Each wave in the packet passes with its own T. The total chance stays 1.', cue: 'One electron that arrives, and a question about where it may be found.', family: 'Barriers and scattering' },
 };

@@ -5,6 +5,8 @@ const UNITS = [
     ['Probability', 'Averages and spreads', 'Momentum as an operator', 'The uncertainty principle', 'Packets that move and spread']),
   unit(2, 'Bound states', { well: 'Electron in a box', finite: 'Hunt the energy', oscillator: 'A quantum spring', double: 'Two wells, one electron' },
     ['The infinite well', 'The finite well', 'The delta well', 'The harmonic oscillator', 'Two states at once', 'The double well']),
+  unit(3, 'Barriers and scattering', { tunnel: 'Through a wall', hit: 'One electron hits', stm: 'Feel a row of atoms' },
+    ['Current and steps', 'The barrier', 'Echoes and resonance', 'Thick barriers', 'Packets that collide']),
 ];
 
 export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));

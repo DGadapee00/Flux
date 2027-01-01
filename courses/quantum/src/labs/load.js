@@ -8,6 +8,9 @@ const loader = createLabLoader({
   finite: () => import('./finite.js'),
   oscillator: () => import('./oscillator.js'),
   double: () => import('./double.js'),
+  tunnel: () => import('./tunnel.js'),
+  hit: () => import('./hit.js'),
+  stm: () => import('./stm.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
