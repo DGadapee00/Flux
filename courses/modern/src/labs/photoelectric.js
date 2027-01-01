@@ -73,7 +73,7 @@ export default lab({
     path(ctx, [[vx - 6, Y(0)], [vx + 6, Y(0)]], { color: C.muted, width: 1.5 });
     words(ctx, '0', vx + 14, Y(0), {});
     bead(ctx, vx, Y(s.V), 6);
-    words(ctx, `${amount(s.V)} V`, vx - 2, s.V > 1 ? Y(s.V) + 20 : Y(s.V) - 18, { color: C.yellow, edge: true });
+    words(ctx, `${amount(s.V)} V`, vx, box.y0 - 15, { color: C.yellow, edge: true });
     hold('voltage', vx, Y(s.V), (st, x, y) => { st.V = snap(clamp(((box.y1 - y) / h) * 6 - 4, -4, 2), 0.01); });
     // Einstein's line.
     const P = graph(B, right, [0, 1.6], [-5, 4], { xl: 'frequency, 10¹⁵ Hz', yl: 'largest energy, eV' });

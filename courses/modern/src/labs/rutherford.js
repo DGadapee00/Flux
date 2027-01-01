@@ -53,7 +53,7 @@ export default lab({
     bead(ctx, hx, hy);
     words(ctx, `aim ${amount(s.b)} fm`, hx - 8, hy - 20 < left.y0 + 8 ? hy + 20 : hy - 20, { color: C.yellow, align: 'left', edge: true });
     hold('aim', hx, hy, (st, x, y) => { st.b = snap(clamp(Math.abs(cy - y) / k, 0, 100), 0.5); });
-    if (!blind) words(ctx, `turned by ${amount(c.deg)}°`, left.x1 - 6, left.y0 + 12, { color: C.pink, align: 'right', bold: true, edge: true });
+    if (!blind) words(ctx, `turned by ${amount(c.deg)}°`, left.x1 - 6, left.y1 - 10, { color: C.pink, align: 'right', bold: true, edge: true });
     const P = graph(B, right, [0, 100], [0, 180], { xl: 'aim, fm', yl: small(free) ? 'angle, °' : 'angle of the turn, degrees' });
     if (blind) return;
     curve(P, (b) => (b < 1e-6 ? 180 : (2 * Math.atan(c.D / (2 * b)) * 180) / Math.PI), { color: C.pink, width: 2.5 });

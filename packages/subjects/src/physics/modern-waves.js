@@ -57,7 +57,8 @@ export function packet({ mc2 = MEC2, sx = 0.1, n = 0 }) {
   const sv = dpc / mc2;
   const tau = (sx * 1e-9) / (sv * CL);
   const wide = sx * sqrt(1 + n * n);
-  const Kmin = sqrt(mc2 * mc2 + dpc * dpc) - mc2;
+  // The same as E - mc², written so that a heavy particle does not round to zero.
+  const Kmin = dpc * dpc / (sqrt(mc2 * mc2 + dpc * dpc) + mc2);
   // Second way: build it from plain waves, let each turn at its own rate, and measure the width of the result.
   const [K, X] = [60, 70];
   const span = 6 * sqrt(1 + n * n);

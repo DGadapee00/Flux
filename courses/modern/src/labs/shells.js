@@ -51,7 +51,7 @@ export default lab({
     if (!blind) {
       path(ctx, FREE.map((e, i) => [P.X(i + 1), P.Y(e)]), { color: alpha(C.pink, 0.7), width: 1.8 });
       if (!small(free)) FREE.forEach((e, i) => ball(ctx, P.X(i + 1), P.Y(e), 2.5, C.pink));
-      for (const z of small(free) ? [10, 18, 36] : [2, 10, 18, 36]) words(ctx, SYMBOL[z - 1], P.X(z) + (z === 36 ? -2 : 0), P.Y(FREE[z - 1]) - 11, { color: C.text, edge: true });
+      for (const z of small(free) ? [10, 18, 36] : [2, 10, 18, 36]) if (z !== s.Z) words(ctx, SYMBOL[z - 1], P.X(z) + (z === 36 ? -2 : 0), P.Y(FREE[z - 1]) - 11, { color: C.text, edge: true });
       if (!small(free)) for (const z of [3, 11, 19]) words(ctx, SYMBOL[z - 1], P.X(z), P.Y(FREE[z - 1]) + 12, { color: C.text, edge: true });
     }
     const y = blind ? P.Y(1) : P.Y(c.ion);

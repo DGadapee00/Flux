@@ -62,7 +62,7 @@ export default lab({
     path(ctx, [[px, floor], [px, Math.max(high, tip)]], { color, width: 3, dash: [6, 4] });
     bead(ctx, px, Math.max(high + 6, tip));
     hold('photon', px, Math.max(high + 6, tip), (st, x, y, { dy }) => { st.hf = clamp(st.hf - dy / k, 0.3, 3); });
-    words(ctx, `${amount(s.hf)} eV`, px - 12, Math.max(high + 12, tip) + 2, { color: C.yellow, align: 'right', edge: true });
+    words(ctx, `${amount(s.hf)} eV`, px - 12, Math.max(high + 12, tip) + (Math.abs(tip - roof) < 9 ? 14 : 2), { color: C.yellow, align: 'right', edge: true });
     if (!blind) {
       const q = (t / 4) % 1;
       const gy = floor - 10;

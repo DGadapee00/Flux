@@ -73,6 +73,7 @@ export default lab({
     if (c.each <= 0) return { title: 'It falls apart', body: 'With these numbers nothing holds it together.' };
     if (c.split > 100) return { title: 'Ready to split', body: `Two halves are bound harder than the whole. Splitting gives about ${amount(c.split)} MeV. That is fission.` };
     if (s.A < 40) return { title: 'Too much surface', body: 'In a small nucleus most nucleons sit at the surface, with few neighbors. Joining two small ones gives energy. That is fusion.' };
+    if (c.split > 0) return { title: 'Past the top', body: `Two halves are bound a little harder, by ${amount(c.split)} MeV in all. A nucleus like this still does not split: a tall hill stands in the way.` };
     return { title: 'Near the top', body: 'Around iron each nucleon is held hardest. From here neither joining nor splitting gives energy.' };
   },
 });

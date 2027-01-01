@@ -15,7 +15,7 @@ export default lab({
   scenarios: [
     { id: 'probe', name: 'A fast ship fires a fast probe', v: at(0.6, 0.5) },
     { id: 'lamp', name: 'The ship turns on its headlight', v: at(0.6, 1) },
-    { id: 'bus', name: 'Slow speeds just add', v: at(0.05, 0.05) },
+    { id: 'bus', name: 'Slow speeds add up', v: at(0.05, 0.05) },
     { id: 'back', name: 'Firing backward', v: at(0.6, -0.6) },
     { id: 'both', name: 'Nearly light, twice', v: at(0.9, 0.9) },
   ],
@@ -24,7 +24,7 @@ export default lab({
   gap: 1e-9,
   predictions: [
     { id: 'add-0', scenario: 'lamp', ask: 'The headlight shines ahead. Speed the ship up from 0.6 to 0.9. What happens to the speed of the light beam for us?', apply(s) { s.v = 0.9; }, watch: [{ id: 'w', label: 'Speed of the beam', get: (c) => c.w }], expect: { w: 'same' }, why: 'Put u = c into the rule and the ship’s speed cancels. Light goes at c for the ship and for us.' },
-    { id: 'add-1', scenario: 'both', ask: 'Ship and shot are both at 0.9, so the plain sum is 1.8. Is the real speed below 1?', apply() {}, watch: [{ id: 'low', label: 'Slower than light', get: (c) => c.w < 1 }], mode: 'bool', expect: { low: true }, why: '1.8 is divided by 1 + 0.81. That gives 0.994. No pair of speeds below c can add up to c.' },
+    { id: 'add-1', scenario: 'probe', ask: 'Raise the ship’s speed and the shot’s speed to 0.9 each, so that the plain sum is 1.8. Is the shot still slower than light for us?', apply(s) { s.v = 0.9; s.u = 0.9; }, watch: [{ id: 'low', label: 'Slower than light', get: (c) => c.w < 1 }], mode: 'bool', expect: { low: true }, why: '1.8 is divided by 1 + 0.81. That gives 0.994. No pair of speeds below c can add up to c.' },
   ],
   draw({ B, ctx, free, s, c, blind, hold, t }) {
     const [top, low] = halves(free, free.y1 - free.y0 > 440 ? 0.42 : 0.5);

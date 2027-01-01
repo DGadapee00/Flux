@@ -55,7 +55,7 @@ export default lab({
     const E = light ? 5000 : 2500;
     // The height is fixed by the slowest curve that is still easy to read.
     const top = (light ? 1.2e-3 : 3.1e-3);
-    const P = graph(B, right, [0, E], [0, top], { xl: 'speed, m/s', yl: 'share of the molecules', yf: () => '', pad: { left: 20, right: 14, top: 26, bottom: 34 } });
+    const P = graph(B, right, [0, E], [0, top], { xl: 'speed, m/s', yl: 'share of the particles', yf: () => '', pad: { left: 20, right: 14, top: 26, bottom: 34 } });
     const f = (v) => { const x = v / c.likely; return ((4 / Math.sqrt(Math.PI)) * x * x * Math.exp(-x * x)) / c.likely; };
     const X = P.X(Math.min(s.v, E));
     if (!blind) {
@@ -77,7 +77,7 @@ export default lab({
   rows: (s, c) => [['Most likely speed', `${amount(c.likely)} m/s`], ['Average speed', `${amount(c.ave)} m/s`], ['Root of the mean square', `${amount(c.rms)} m/s`], ['Average energy', `${amount(c.K)} eV`], ['Faster than the mark', share(c.faster)]],
   cells: (s, c) => [['Most likely', `${amount(c.likely)} m/s`], ['Average', `${amount(c.ave)} m/s`], ['Energy', `${amount(c.K)} eV`], ['Above mark', share(c.faster)]],
   coach(s, c) {
-    if (c.faster < 1e-3) return { title: 'A long thin tail', body: 'Hardly any are so fast. Yet there are so many molecules that some always are. Heat the gas a little, and the tail grows by a large factor.' };
-    return { title: 'No one speed', body: 'Collisions keep passing energy round. Some molecules are slow and some are fast, and the curve stays the same.' };
+    if (c.faster < 1e-3) return { title: 'A long thin tail', body: 'Hardly any are so fast. Yet there are so many particles that some always are. Heat the gas a little, and the tail grows by a large factor.' };
+    return { title: 'No one speed', body: 'Collisions keep passing energy round. Some particles are slow and some are fast, and the curve stays the same.' };
   },
 });

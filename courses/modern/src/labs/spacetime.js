@@ -25,7 +25,7 @@ export default lab({
   compute: transform,
   gap: 1e-9,
   predictions: [
-    { id: 'spacetime-0', scenario: 'lamps', ask: 'Two lamps flash at the same time for us. A moving observer heads toward lamp B. For them, does B’s time come out below zero, so that B flashed first?', apply() {}, prep(s) { s.beta = 0.5; }, watch: [{ id: 'first', label: 'B flashed first for them', get: (c) => c.t2 < -1e-9 }], mode: 'bool', expect: { first: true }, why: 'Their line of “now” tilts up toward B. B lies under it, so for them B is already past when A flashes.' },
+    { id: 'spacetime-0', scenario: 'lamps', ask: 'Two lamps flash at the same time for us. An observer who heads toward lamp B finds that B flashed first. Turn them round, so that they head toward lamp A. Does B still flash first for them?', apply(s) { s.beta = -0.5; }, watch: [{ id: 'first', label: 'B flashed first for them', get: (c) => c.t2 < -1e-9 }], mode: 'bool', expect: { first: false }, why: 'Their line of “now” tilts the other way. B lies above it, so for them A flashes first. The order of two such flashes depends on who looks.' },
     { id: 'spacetime-1', scenario: 'apart', ask: 'Speed the observer up from 0.5 to 0.8. What happens to the interval between A and B?', apply(s) { s.beta = 0.8; }, watch: [{ id: 's2', label: 'The interval', get: (c) => c.s2 }], expect: { s2: 'same' }, why: 'Both the time and the distance change. The combination t² − x² does not. Every observer agrees on it.' },
   ],
   draw({ ctx, free, s, c, blind, hold }) {

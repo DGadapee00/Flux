@@ -75,6 +75,7 @@ export default lab({
   cells: (s, c) => [['Lifted', `${amount(s.up)}%`], ['One pass', `×${amount(c.pass)}`], ['Round trip', `×${amount(c.round)}`], ['Needed', c.need > 100 ? 'over 100%' : `${amount(c.need)}%`]],
   coach(s, c) {
     if (s.up < 50) return { title: 'The rod drinks light', body: 'More atoms are low than high. A photon is more likely to be taken in than to set off a second one.' };
+    if (s.up < 50.5) return { title: 'Even', body: 'As many atoms are high as low. The rod gives as much as it takes, and the mirror still lets light out. So the light dies.' };
     if (!c.works) return { title: 'Not quite a laser', body: 'The rod adds light, but the mirror lets more go than the rod gives. Lift more atoms, or use a longer rod.' };
     return { title: 'It is a laser', body: 'Every photon that passes a lifted atom may set off a twin: same color, same direction, in step. With each round trip there are more of them.' };
   },

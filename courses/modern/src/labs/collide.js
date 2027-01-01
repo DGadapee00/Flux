@@ -26,7 +26,7 @@ export default lab({
   gap: 1e-6,
   predictions: [
     { id: 'collide-0', scenario: 'head', ask: 'The two beams meet head on. Stop one beam, so that it is a proton at rest. What happens to the mass the collision can make?', apply(s) { s.p2 = 0; }, watch: [{ id: 'M', label: 'Mass available', get: (c) => c.M }], expect: { M: 'smaller' }, why: 'Now there is momentum left over. The debris must carry it, so some of the energy stays as motion.' },
-    { id: 'collide-1', scenario: 'photons', ask: 'Each photon has no mass. Two of them meet head on with 1 GeV each. Is the mass of the pair above zero?', apply() {}, watch: [{ id: 'any', label: 'The pair has mass', get: (c) => c.M > 0.5 }], mode: 'bool', expect: { any: true }, why: 'The momenta cancel and the energies add. So E² − p² is 4 GeV². Mass is not a thing that you add up piece by piece.' },
+    { id: 'collide-1', scenario: 'photons', ask: 'Two photons meet head on, and the pair has a mass of 2 GeV. Turn one round, so that both fly the same way. Does the pair still have mass?', apply(s) { s.p2 = Math.abs(s.p2); s.p1 = Math.abs(s.p1); }, watch: [{ id: 'any', label: 'The pair has mass', get: (c) => c.M > 0.5 }], mode: 'bool', expect: { any: false }, why: 'Head on, the momenta cancel and all the energy is mass. Side by side, E = pc for the two together as well, so nothing is left over for mass.' },
   ],
   draw({ B, ctx, free, s, c, blind, hold }) {
     const R = fit(max(c.E * 1.06, Math.abs(c.p) * 1.1, Math.abs(s.p1) * 1.05, Math.abs(s.p2) * 1.05));
@@ -53,7 +53,7 @@ export default lab({
       shaft(ctx, ...o, ...sum, C.pink, 4);
       const m = [X(0), Y(c.M)];
       path(ctx, [[m[0] - 7, m[1]], [m[0] + 7, m[1]]], { color: C.pink, width: 3 });
-      words(ctx, `mass ${amount(c.M)}`, m[0] + (c.p >= 0 ? -12 : 12), m[1] - 10, { color: C.pink, align: c.p >= 0 ? 'right' : 'left', bold: true, edge: true });
+      words(ctx, `mass ${amount(c.M)}`, m[0], max(m[1] - 20, P.box.y0 + 8), { color: C.pink, bold: true, edge: true });
     }
     shaft(ctx, ...o, ...a, C.blue, 3);
     shaft(ctx, ...o, ...b, C.green, 3);

@@ -55,11 +55,11 @@ export default lab({
     bead(ctx, hx, hy);
     words(ctx, `${amount(s.deg)}°`, cx + 30 * Math.cos(a / 2) + 8, cy - 30 * Math.sin(a / 2) - 4, { color: C.text, edge: true });
     hold('detector', hx, hy, (st, x, y) => { st.deg = snap(clamp((Math.atan2(Math.max(0, cy - y), x - cx) * 180) / Math.PI, 0, 180), 1); });
-    const P = graph(B, right, [0, 180], [0, 5], { xl: 'angle, degrees', yl: small(free) ? 'shift, pm' : 'growth of the wavelength, pm' });
+    const P = graph(B, right, [0, 180], [0, 6], { xl: 'angle, degrees', yl: small(free) ? 'shift, pm' : 'growth of the wavelength, pm' });
     if (blind) return;
     curve(P, (d) => LC * (1 - Math.cos((d * Math.PI) / 180)), { color: C.pink, width: 2.5 });
     mark(P, s.deg, c.shift);
-    words(ctx, `${amount(c.shift)} pm`, clamp(P.X(s.deg), P.box.x0 + 34, P.box.x1 - 34), P.Y(c.shift) + (s.deg > 120 ? 24 : -20), { color: C.yellow, bold: true, edge: true });
+    words(ctx, `${amount(c.shift)} pm`, Math.max(P.X(s.deg) - 10, P.box.x0 + 62), P.Y(c.shift) - 15, { align: 'right', color: C.yellow, bold: true, edge: true });
     hold('graph', P.X(s.deg), P.Y(c.shift), (st, x) => { st.deg = snap(clamp(P.X.invert(x), 0, 180), 1); });
   },
   law: () => [String.raw`\lambda'-\lambda=\frac{h}{m_ec}\,(1-\cos\theta)`, String.raw`\frac{h}{m_ec}=2.426\ \text{pm}`],

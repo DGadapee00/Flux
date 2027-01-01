@@ -35,7 +35,8 @@ export default lab({
     const Y = (t) => box.y1 - t * k;
     for (const q of [0.25, 0.5, 0.75, 1]) { path(ctx, [[box.x0, Y(T * q)], [box.x1, Y(T * q)]], { color: C.grid, width: 1 }); words(ctx, amount(T * q), box.x0 - 4, Y(T * q), { color: C.dim, align: 'right', size: 11 }); }
     words(ctx, 'years at home', box.x0 - 24, box.y0 - 14, { align: 'left' });
-    words(ctx, 'light-years away', box.x1, box.y1 + 16, { align: 'right' });
+    { const step = [1, 2, 5, 10, 20, 50].find((q) => q * k > 26) || 100; for (let d = step; X(d) < box.x1; d += step) words(ctx, String(d), X(d), box.y1 + 9, { color: C.dim, size: 11 }); }
+    words(ctx, 'light-years away', box.x1, box.y1 + 23, { align: 'right' });
     path(ctx, [[cx, Y(0)], [cx + k * T, Y(T)]].map(([x, y]) => [Math.min(x, box.x1), x > box.x1 ? Y((box.x1 - cx) / k) : y]), { color: alpha(C.yellow, 0.4), dash: [5, 5], width: 1.5 });
     path(ctx, [[cx, Y(0)], [cx, Y(c.home)]], { color: C.blue, width: 3 });
     const turn = [X(s.dist), Y(c.home / 2)];

@@ -70,6 +70,7 @@ export default lab({
   coach(s, c) {
     if (c.gamma > 20) return { title: 'All energy, no more speed', body: `Here γ is ${amount(c.gamma)}. The triangle is a needle: E and pc are almost the same length. Machines like this sell energy, not speed.` };
     if (c.gamma < 1.05) return { title: 'Newton is still good here', body: 'The kinetic energy is small beside mc², and the dashed line lies on the curve.' };
+    if (s.who !== 'electron') return { title: 'Newton falls behind', body: 'The kinetic energy is no longer small beside mc². The curve bends away from the dashed line and stays below c.' };
     return { title: 'A speed limit, measured', body: 'William Bertozzi timed electrons over 8.4 m and then weighed their energy as heat. The speed levelled off at c. The energy did not.' };
   },
 });

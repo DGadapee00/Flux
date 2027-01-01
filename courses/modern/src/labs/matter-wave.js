@@ -42,9 +42,9 @@ export default lab({
         const pc = 1239.842 / (2 * ROWS[1] * Math.sin(a));
         st.kV = snap(clamp((Math.hypot(pc, 510998.95) - 510998.95) / 1000, 1.5, 10), 0.1);
       });
-      c.radii.forEach((q, i) => { if (q < 46) words(ctx, `${amount(q)} mm`, cx, cy - q * k - (i ? 10 : -10), { color: C.text, edge: true }); });
+      c.radii.forEach((q, i) => { if (q < 46 && (i || (c.radii[1] - q) * k > 20)) words(ctx, `${amount(q)} mm`, cx, cy - q * k - 10, { color: C.text, edge: true }); });
     }
-    words(ctx, '100 mm', cx, cy + R + 2, { size: 11, edge: true });
+    words(ctx, '100 mm', cx, cy + R - 10, { size: 11, edge: true });
     const P = graph(B, right, [0, 11], [0, 45], { xl: 'voltage, kV', yl: 'wavelength, pm' });
     if (blind) { path(ctx, [[P.X(s.kV), P.box.y0], [P.X(s.kV), P.box.y1]], { color: C.yellow, dash: [4, 4], width: 1.5 }); bead(ctx, P.X(s.kV), P.box.y1 - 24); hold('graph', P.X(s.kV), P.box.y1 - 24, (st, x) => { st.kV = snap(clamp(P.X.invert(x), 1.5, 10), 0.1); }); return; }
     curve(P, (v) => waveOf(v * 1000) * 1000, { lo: 0.75, color: C.pink, width: 2.5 });

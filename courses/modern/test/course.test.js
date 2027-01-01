@@ -107,6 +107,10 @@ test('every prediction comes out as the lab says', async () => {
       const s = lab.defaultState();
       lab.applyScenario(p.scenario, s);
       p.prep?.(s);
+      const was = JSON.stringify(s);
+      const then = structuredClone(s);
+      p.apply(then);
+      assert.notEqual(JSON.stringify(then), was, `${p.id} changes nothing, so the lab already shows the answer`);
       const r = run(lab, s, p);
       assert.deepEqual(outcomes(p, r.before, r.after), p.expect, p.id);
     }
@@ -227,6 +231,19 @@ function sum(tex) {
   if (!/\d/.test(s) || /[a-zA-Z\\@{}]/.test(s.replace(/Math\.(sqrt|PI)/g, '').replace(/(\d)e(?=-?\d)/g, '$1'))) return null;
   try { const v = Function(`return ${s}`)(); return Number.isFinite(v) ? v : null; } catch { return null; }
 }
+test('no answer stays the same whatever the numbers are, and a word takes the right article', () => {
+  for (const p of PROBLEMS) {
+    const seen = {};
+    for (let seed = 0; seed < 40; seed++) {
+      const inst = instance(p, seed);
+      const shown = render(inst);
+      assert.doesNotMatch(shown.text, /\\b[Aa] (electron|iron|atom|aluminum|ultraviolet|infrared|x-ray|X-ray|uranium|hour|old|isotope)/, p.id);
+      for (const part of p.parts) if (part.get && typeof part.get(inst.$) === 'number') (seen[part.id] ||= new Set()).add(part.get(inst.$).toPrecision(4));
+    }
+    for (const [id, values] of Object.entries(seen)) assert.ok(values.size > 1, `${p.id} ${id} never varies`);
+  }
+});
+
 test('the sums printed in the steps are right', () => {
   let checked = 0;
   for (const p of PROBLEMS) for (let seed = 0; seed < 12; seed++) {
