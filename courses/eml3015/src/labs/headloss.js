@@ -1,8 +1,8 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, axes, begin, dot, label, line, plotIn, poly, seg } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
+import { defineLab } from './legacy-define.js';
+import { bindSlider, slider } from './legacy-widgets.js';
 import { FLUIDS, RE_LAMINAR, headLoss } from '@flux/subjects/mechanics/headloss.js';
 
 /**

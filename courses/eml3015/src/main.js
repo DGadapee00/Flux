@@ -10,7 +10,7 @@ import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import * as THREE from 'three';
 import { examById, examForLab } from './data/catalog.js';
 import { sceneScale, setFrame, workPlane } from './engine/frame.js';
-import { createChargePointer } from './engine/pointer.js';
+import { createPlotPointer } from './engine/pointer.js';
 import { neighborExam, parseHash, problemQuery, writeHash } from './engine/router.js';
 import { createViewPool } from './engine/views.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
@@ -136,6 +136,7 @@ let workFirst = false;
 function applyBlind() {
   if (practiceBlind || workFirst) camera.layers.disable(ANSWER_LAYER);
   else camera.layers.enable(ANSWER_LAYER);
+  app.dirty = true;
   document.body.classList.toggle('work-first', workFirst);
   const b = document.getElementById('btn-work-first');
   if (b) {
@@ -326,18 +327,12 @@ const hud = createHUD({
   },
 });
 
-const pointer = createChargePointer({
-  camera,
-  controls,
-  canvas,
-  getState: publicState,
-  getPool: () => pool,
-  getHandle: () => app.handles[app.labId],
+const pointer = createPlotPointer({
+  plot: stage.plot,
   getLab: () => app.lab,
-  bump: () => {
-    app.dirty = true;
-    practice?.noteEdit();
-  },
+  slice,
+  blind: () => practiceBlind || workFirst,
+  bump,
 });
 
 practice = createPractice({
@@ -435,8 +430,11 @@ function layoutChanged(now) {
   return true;
 }
 
-function drawStage(changed) {
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+let flowed = 0;
+function drawStage(changed, dt) {
   const lab = app.lab;
+  const blind = practiceBlind || workFirst;
   const plot = lab?.kind === 'plot2d';
   labels.domElement.hidden = plot;
   document.body.classList.toggle('plot-lab', plot);
@@ -447,9 +445,14 @@ function drawStage(changed) {
   }
   const relayout = layoutChanged(performance.now());
   if (changed || relayout || stageKind !== lab.id) {
-    stage.show(lab, slice());
+    stage.show(lab, slice(), undefined, { blind, t: 0 });
     stageKind = lab.id;
   }
+  // The water moves while nothing else changes, unless the learner or the system asks for stillness.
+  if (lab.flow && !slice().show?.still && !calm.matches) {
+    flowed += dt;
+    lab.draw(stage.plot, slice(), computed, { blind, t: flowed });
+  } else if (lab.flow && flowed && (changed || relayout)) lab.draw(stage.plot, slice(), computed, { blind, t: flowed });
 }
 
 function frame() {
@@ -473,7 +476,7 @@ function frame() {
     app.dirty = false;
     if (s.dirty !== undefined) s.dirty = false;
   }
-  drawStage(changed);
+  drawStage(changed, dt);
   practice.frame();
   renderer.render(scene, camera);
   labels.render(scene, camera);

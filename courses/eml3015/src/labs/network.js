@@ -1,8 +1,8 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
 import { C, alpha, arrow, axes, begin, dot, label, line, plotIn, sceneIn } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
+import { defineLab } from './legacy-define.js';
+import { bindSlider, slider } from './legacy-widgets.js';
 import { NET, curves, networkChecked } from '@flux/subjects/mechanics/pipenet.js';
 
 /**
