@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inside a star</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3204 · Stellar Astronomy · Unit 5</div>
+  <h1>Inside a star</h1>
+  <p class="lede">Nobody has seen the inside of a star. We know it anyway, because only one arrangement of the gas can hold itself up, carry its own light and not change. This unit works down through it.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Holding up the weight</a>
+    <a href="#s2"><span>2</span>How hot is it down there?</a>
+    <a href="#s3"><span>3</span>Two ways to make helium</a>
+    <a href="#s4"><span>4</span>How the heat gets out</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Holding up the weight</h2>
+<p class="lead-in">You stand on the floor of the sea. All the water above you presses down. Now do it with a star.</p>
+<p>Cut a thin slab of gas out of a star and ask what holds it up. Gravity pulls it in. The gas above pushes it down, and the gas below pushes it up. A star stays the same size for billions of years. So the three must cancel.</p>
+<div class="box why"><span class="tag">Derivation · The one equation every star obeys</span>
+<p>The slab has an area \(A\), a thickness \(dr\) and a density \(\rho\), so its mass is \(\rho A\,dr\). Only the mass \(m\) below it pulls it in. Its weight is</p>
+\[
+\frac{Gm}{r^2}\,\rho A\,dr .
+\]
+<p>The push from below minus the push from above must equal that. So going up by \(dr\) the pressure changes by</p>
+\[
+\frac{dP}{dr} = -\frac{G m\rho}{r^2} .
+\]
+<p>The minus sign says that pressure falls on the way out.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Balance at every depth</span>
+<p>Pressure grows inward by exactly the weight of each layer. Roughly, the pressure in the middle is density × gravity × depth:</p>
+\[
+P_{\text{middle}} \propto \frac{M}{R^3}\cdot\frac{M}{R^2}\cdot R = \frac{M^2}{R^4}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · What if the pressure stopped?</span>
+<p>Take the Sun’s pressure away. How long before it falls to the middle?</p>
+<ol>
+<li><b>The fall.</b> A ball of gas with nothing to hold it up falls in after \(\tfrac{\pi}{2}\sqrt{R^3/2GM}\).</li>
+<li><b>Put the Sun in.</b> \(\tfrac{\pi}{2}\sqrt{(6.96\times10^{8})^3/(2\times1.33\times10^{20})} = 1770\) s.</li>
+</ol>
+<p>Under half an hour. The Sun has held still for 4.6 billion years. So its pressure and its weight match at every depth, to a very fine degree.</p>
+</div>
+<p>The equation needs one more fact: how the gas is packed. In the lab a number \(n\) says so. A star that is stirred all through has \(n=1.5\). A star like the Sun is close to \(n=3\), which is packed much harder toward the middle.</p>
+<div class="box ex"><span class="tag">Worked example · The Sun, a third of the way out</span>
+<p>Set the lab to the Sun and the ring to 0.3 of the radius.</p>
+<ol>
+<li><b>Mass inside.</b> 54.5% of the Sun is in there, in 2.7% of its volume.</li>
+<li><b>Pressure.</b> \(1.27\times10^{15}\) Pa, over ten billion times the air’s.</li>
+<li><b>Temperature.</b> 6.8 million K.</li>
+<li><b>The middle.</b> \(1.24\times10^{16}\) Pa, 76,000 kg/m³ and 12 million K.</li>
+</ol>
+<p>Full models of the Sun, which follow its core as it fills with helium, give 150,000 kg/m³ and 15.7 million K for the middle. A model with one number gets within a factor of two.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Halfway out in a red dwarf</span>
+<p>A red dwarf of 0.2 Suns is 0.23 Suns in radius. It is stirred all through.</p>
+<ol>
+<li><b>Its middle.</b> 6.6 million K, and 139,000 kg/m³, denser than the lab’s Sun.</li>
+<li><b>Halfway out.</b> 3.7 million K, with 46% of the mass inside.</li>
+</ol>
+<p>It is cooler than the Sun inside and packed tighter. Small stars are dense stars.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Gravity is not strongest in the middle</span>
+<p>Pressure is greatest in the middle, and gravity there is zero. The star pulls equally from every side. Gravity is strongest part of the way in, where most of the mass is below you and close.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>How hot is it down there?</h2>
+<p class="lead-in">You cannot put a thermometer in the Sun. But you know what it must hold up.</p>
+<p>The push of a gas comes from its particles, and each one pushes in step with its heat. So if you know the pressure and the density, you know the temperature:</p>
+\[
+T = \frac{\mu\,m_H P}{\rho k} .
+\]
+<p>Here \(k\) is Boltzmann’s constant, \(m_H\) is the mass of a hydrogen atom, and \(\mu\) is the average mass of a particle in units of \(m_H\).</p>
+<div class="box key"><span class="tag">Key idea · Count the particles</span>
+<p>Inside a star every electron is loose, and it counts as a particle.</p>
+\[
+\frac1\mu = 2X+\tfrac34Y+\tfrac12Z
+\]
+<p>\(X\), \(Y\) and \(Z\) are the shares of hydrogen, helium and everything else, by mass.</p>
+</div>
+<p>A hydrogen atom gives 2 particles for 1 unit of mass. A helium atom gives 3 for 4 units.</p>
+<div class="box ex"><span class="tag">Worked example · The heat in the middle of the Sun</span>
+<p>Models put the middle at \(2.3\times10^{16}\) Pa and \(1.5\times10^{5}\) kg/m³, with 34% hydrogen and 64% helium left.</p>
+<ol>
+<li><b>Count.</b> \(2(0.34)+\tfrac34(0.64)+\tfrac12(0.02) = 1.17\), so \(\mu = 0.855\).</li>
+<li><b>Temperature.</b> \(0.855\times1.674\times10^{-27}\times2.3\times10^{16}\) over \(1.5\times10^{5}\times1.381\times10^{-23}\) gives \(1.59\times10^{7}\) K.</li>
+</ol>
+<p>About 16 million K, from nothing but weight.</p>
+</div>
+<h3>Why the Sun grows brighter</h3>
+<p>Fusion turns 4 hydrogen nuclei and their 4 electrons into 1 helium nucleus and 2 electrons. Eight particles become three. The weight above is the same, so the core is squeezed until each particle carries more heat. A hotter core fuses faster. So the Sun brightens as it ages, by about 40% since it formed.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Two ways to make helium</h2>
+<p class="lead-in">The Sun’s core is not hot enough for two protons to touch. It shines anyway. How?</p>
+<p>Two protons push each other away. To bring them within reach of the force that joins nuclei takes about a million electron-volts. At 15 million K a typical particle has 1300.</p>
+<div class="box ex"><span class="tag">Worked example · Short by a factor of 660</span>
+<ol>
+<li><b>To touch.</b> \(1.44\ \text{MeV}/1.7 = 0.85\) MeV, for a distance of \(1.7\times10^{-15}\) m.</li>
+<li><b>What they have.</b> \(kT = 8.617\times10^{-5}\times1.5\times10^{7} = 1290\) eV.</li>
+<li><b>Compare.</b> \(850{,}000/1290 = 660\) times too little.</li>
+</ol>
+</div>
+<p>Particles also behave as waves, and a wave does not stop dead at a wall. Now and then one is found on the far side. This is <b>tunnelling</b>. It is rare, and it gets less rare fast as the heat goes up. That is why fusion climbs so steeply.</p>
+<h3>Protons alone</h3>
+<p>In the Sun almost all the energy comes from the <b>proton–proton chain</b>.</p>
+<ol>
+<li>Two protons join, and one turns into a neutron. Out come a positron and a neutrino.</li>
+<li>A third proton joins. This is helium-3.</li>
+<li>Two helium-3 nuclei meet. They make helium-4 and give two protons back.</li>
+</ol>
+<p>The first step is the slow one. A proton in the core waits billions of years for it. That wait is what makes the Sun last.</p>
+<h3>With carbon’s help</h3>
+<p>A carbon nucleus can take in four protons, one after another. At the end it splits off a helium nucleus and is carbon again. This is the <b>CNO cycle</b>. Carbon has six charges, so the barrier is much higher.</p>
+<div class="box key"><span class="tag">Key idea · Heat decides</span>
+\[
+\varepsilon_{\text{pp}}\propto T^{4} \qquad \varepsilon_{\text{CNO}}\propto T^{17}
+\]
+<p>Near 19 million K the two are equal. Cooler cores use protons alone. Hotter ones use carbon.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 214" role="img" aria-label="Fusion power against core temperature for protons alone and with carbon"><polyline points="46,24 46,176 346,176" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-linejoin="round"/><polyline points="87.6,176 87.6,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="87.6" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">10</text><polyline points="216.8,176 216.8,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="216.8" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">20</text><polyline points="346,176 346,180" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="346" y="192" fill="var(--text-muted)" text-anchor="middle" font-size="12">40</text><polyline points="42,138 46,138" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="142" fill="var(--text-muted)" text-anchor="end" font-size="12">10⁻³</text><polyline points="42,81 46,81" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="85" fill="var(--text-muted)" text-anchor="end" font-size="12">1</text><polyline points="42,24 46,24" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="39" y="28" fill="var(--text-muted)" text-anchor="end" font-size="12">10³</text><text x="346" y="208" fill="var(--text-muted)" text-anchor="end" font-size="12">core, million K</text><text x="6" y="14" fill="var(--text-muted)" text-anchor="start" font-size="12">watts from a kilogram</text><polyline points="46,154.2 58,151.5 69.3,149.1 80,146.9 90.1,144.9 99.6,143 108.7,141.2 117.4,139.5 125.7,138 133.6,136.5 141.2,135.1 148.5,133.8 155.6,132.5 162.3,131.4 168.9,130.2 175.2,129.2 181.3,128.1 187.2,127.2 193,126.2 198.5,125.3 203.9,124.4 209.2,123.6 214.3,122.8 219.3,122.1 224.1,121.3 228.8,120.6 233.4,119.9 237.9,119.2 242.3,118.6 246.6,118 250.8,117.4 254.9,116.8 258.9,116.2 262.8,115.7 266.7,115.1 270.4,114.6 274.1,114.1 277.7,113.6 281.3,113.1 284.8,112.6 288.2,112.2 291.5,111.7 294.8,111.3 298.1,110.9 301.3,110.5 304.4,110.1 307.5,109.7 310.5,109.3 313.5,108.9 316.4,108.6 319.3,108.2 322.2,107.8 325,107.5 327.7,107.2 330.5,106.8 333.1,106.5 335.8,106.2 338.4,105.9 341,105.6 343.5,105.3 346,105" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="148.5,173.1 155.6,166.8 162.3,160.8 168.9,155 175.2,149.6 181.3,144.3 187.2,139.3 193,134.5 198.5,129.9 203.9,125.4 209.2,121.2 214.3,117 219.3,113.1 224.1,109.2 228.8,105.5 233.4,102 237.9,98.5 242.3,95.1 246.6,91.9 250.8,88.7 254.9,85.7 258.9,82.7 262.8,79.8 266.7,77 270.4,74.3 274.1,71.6 277.7,69 281.3,66.5 284.8,64.1 288.2,61.7 291.5,59.3 294.8,57 298.1,54.8 301.3,52.6 304.4,50.5 307.5,48.4 310.5,46.4 313.5,44.4 316.4,42.4 319.3,40.5 322.2,38.6 325,36.8 327.7,35 330.5,33.2 333.1,31.5 335.8,29.8 338.4,28.1 341,26.5 343.5,24.9" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="171.7,176 171.7,40" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/><text x="166.7" y="50" fill="var(--text-muted)" text-anchor="end" font-size="12">the Sun</text><text x="60" y="118" fill="var(--gold)" text-anchor="start" font-size="12">protons alone</text><text x="344" y="100" fill="var(--blue)" text-anchor="end" font-size="12">with carbon</text></svg><figcaption>Power from a kilogram of gas, both ways. The lines cross near 19 million K.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The Sun’s very middle</span>
+<p>Set the lab to the Sun’s core, 15.7 million K and 34% hydrogen.</p>
+<ol>
+<li><b>Protons alone.</b> \(6.4\times10^{-4}\) W from each kilogram, at the lab’s density of 100,000 kg/m³.</li>
+<li><b>With carbon.</b> \(8.2\times10^{-5}\) W. That is 11%.</li>
+</ol>
+<p>This is the hottest point. Farther out it is cooler, and carbon fades fast. Over the whole Sun it makes about 1%. In 2020 a detector under a mountain in Italy caught neutrinos from it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The core of a star of 10 Suns</span>
+<p>Now 31 million K, with half the hydrogen left.</p>
+<ol>
+<li><b>Protons alone.</b> 0.014 W/kg.</li>
+<li><b>With carbon.</b> 17.5 W/kg, over a thousand times more.</li>
+</ol>
+<p>Twice the Sun’s heat gives 24,000 times the power. So a heavy star needs only a little more heat to pay for thousands of times the light.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A star with no carbon</span>
+<p>The first stars had only hydrogen and helium. Take 25 million K and almost no carbon, a share of 0.0001.</p>
+<ol>
+<li><b>Protons alone.</b> 0.014 W/kg.</li>
+<li><b>With carbon.</b> 0.0086 W/kg, not even half of the total.</li>
+</ol>
+<p>A heavy star could not pay its bill this way. It had to shrink until it was hot enough to make carbon of its own, near 100 million K. The first heavy stars were smaller, hotter and bluer than heavy stars today.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · A star is not a fierce fire</span>
+<p>Each kilogram of the Sun gives 0.0002 W on average. Your body gives over 1 W for each kilogram. A compost heap beats the Sun’s core. The Sun is bright because there is so much of it.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>How the heat gets out</h2>
+<p class="lead-in">Put a pan of water on a low flame, and it gets hot and stays still. Turn the flame up, and it boils. A star does both.</p>
+<p>Light carries energy out by the slow walk of Unit 3. For light to flow, each layer must be hotter than the one above. The thicker the gas and the more light there is to carry, the steeper that fall in temperature must be.</p>
+<div class="box key"><span class="tag">Key idea · How steep is steep?</span>
+<p>Say how fast \(T\) falls as \(P\) falls: if \(P\) drops by 1%, \(T\) drops by \(\nabla\) percent. Light alone needs</p>
+\[
+\nabla = \frac{3\,\kappa L P}{64\pi\sigma G m T^4} .
+\]
+<p>If this is above 0.4, the layer boils.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where 0.4 comes from</span>
+<p>Lift a blob of gas a little. The pressure around it is lower, so it swells. Swelling does work, and the blob pays with its heat. For loose particles that swap no heat with the outside,</p>
+\[
+T \propto P^{2/5} .
+\]
+<p>So the blob cools by 0.4% for each 1% the pressure drops. If the gas around it cools faster than that, the blob ends up warmer than its surroundings. Warmer gas at the same pressure is lighter. It keeps going up. Cool gas sinks in its place, and the layer turns over.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 190" role="img" aria-label="Temperature against height for a lifted blob, and for a steep and a gentle surrounding gas"><polyline points="60,20 60,150 340,150" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-linejoin="round"/><polyline points="60,150 60,154" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="60" y="166" fill="var(--text-muted)" text-anchor="middle" font-size="12">start</text><polyline points="340,150 340,154" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round"/><text x="340" y="166" fill="var(--text-muted)" text-anchor="middle" font-size="12">higher</text><text x="340" y="182" fill="var(--text-muted)" text-anchor="end" font-size="12">height</text><text x="6" y="10" fill="var(--text-muted)" text-anchor="start" font-size="12">temp.</text><polyline points="60,23.6 69.3,29.5 78.7,35.3 88,40.8 97.3,46.1 106.7,51.3 116,56.3 125.3,61.2 134.7,65.9 144,70.4 153.3,74.8 162.7,79 172,83.1 181.3,87.1 190.7,90.9 200,94.7 209.3,98.2 218.7,101.7 228,105.1 237.3,108.3 246.7,111.5 256,114.5 265.3,117.4 274.7,120.3 284,123 293.3,125.7 302.7,128.3 312,130.8 321.3,133.2 330.7,135.5 340,137.7" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="60,23.6 69.3,24.5 78.7,25.4 88,26.3 97.3,27.2 106.7,28.1 116,28.9 125.3,29.8 134.7,30.7 144,31.6 153.3,32.4 162.7,33.3 172,34.1 181.3,35 190.7,35.8 200,36.7 209.3,37.5 218.7,38.3 228,39.2 237.3,40 246.7,40.8 256,41.6 265.3,42.4 274.7,43.2 284,44 293.3,44.8 302.7,45.6 312,46.4 321.3,47.2 330.7,48 340,48.8" fill="none" stroke="var(--green)" stroke-width="2.5" stroke-linejoin="round"/><polyline points="60,23.6 69.3,26 78.7,28.4 88,30.7 97.3,33 106.7,35.3 116,37.5 125.3,39.7 134.7,41.9 144,44 153.3,46.1 162.7,48.2 172,50.3 181.3,52.3 190.7,54.4 200,56.3 209.3,58.3 218.7,60.2 228,62.1 237.3,64 246.7,65.9 256,67.7 265.3,69.5 274.7,71.3 284,73.1 293.3,74.8 302.7,76.5 312,78.2 321.3,79.9 330.7,81.5 340,83.1" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="6 4"/><text x="336" y="40.8" fill="var(--green)" text-anchor="end" font-size="12">calm</text><text x="186" y="70.4" fill="var(--blue)" text-anchor="start" font-size="12">the blob</text><text x="336" y="123.7" fill="var(--red)" text-anchor="end" font-size="12">boils</text></svg><figcaption>A lifted blob cools along the dashed line. If its surroundings cool faster, it stays warmer than they are, and rises.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Halfway out in the Sun</span>
+<p>There \(T=3.9\) million K, \(P=6.9\times10^{13}\) Pa, \(\kappa=0.8\) m²/kg, and 94% of the mass is below.</p>
+<ol>
+<li><b>Steepness.</b> The formula gives \(\nabla = 0.193\).</li>
+<li><b>Lift a blob</b> until the pressure has fallen by a factor of \(e^{-0.4}\), to 67%. It cools to 3.32 million K.</li>
+<li><b>Its surroundings</b> are at 3.61 million K. The blob is cooler and heavier, and sinks back.</li>
+</ol>
+<p>Calm. Light does all the work here.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The Sun’s outer layers</span>
+<p>Higher up the gas is at 1 million K. Atoms hold on to some electrons, and the opacity is ten times larger.</p>
+<ol>
+<li><b>Steepness.</b> Light alone would need \(\nabla = 4.99\).</li>
+<li><b>The same test.</b> The blob comes out far warmer than the gas around it.</li>
+</ol>
+<p>It boils. From 0.71 of the radius up to the surface, the Sun turns over like soup. The bright grains you see on its face are the tops of rising gas, each about a thousand kilometres wide. They last about ten minutes.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The heart of a star of 10 Suns</span>
+<p>Here the gas is clear, with \(\kappa=0.035\) m²/kg. But 5000 Suns of light must get out of a core of 1 Sun.</p>
+<ol>
+<li><b>Steepness.</b> \(\nabla = 0.518\).</li>
+</ol>
+<p>It boils as well, for the other reason. The carbon way makes its energy in such a small space that light cannot carry it off.</p>
+</div>
+<p>So the two kinds of star are inside out. The Sun is calm in the middle and stirred outside. A star of 10 Suns is stirred in the middle and calm outside. Below about 0.35 Suns a star is stirred all through. Fresh hydrogen keeps reaching its core, so it can use nearly all of it. The smallest last for trillions of years.</p>
+<div class="box mistake"><span class="tag">Common mistake · Rising gas does not need a pump</span>
+<p>Nothing pushes the gas around. Lighter gas floats, as a cork does. All it takes is a fall in temperature steeper than 0.4.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>One number for the packing.</b> The layers lab uses the same \(n\) at every depth. The Sun is closer to 1.5 in its outer part and 3 deeper in.</li>
+<li><b>Helium.</b> The lab’s gas has the same mix everywhere, so its middle is cooler and thinner than the real Sun’s.</li>
+<li><b>Crowding.</b> Nearby electrons shield a nucleus a little and make fusion easier. The chains lab leaves that out, and the side branches of the proton chain. It also holds the gas at 100,000 kg/m³. So the real middle of the Sun gives two to three times the lab’s power.</li>
+<li><b>Where the two ways cross.</b> The lab uses recent measurements, which make the carbon way slower than people once thought. Older numbers put the crossing near 17 million K, and many books still say so.</li>
+<li><b>Light’s own push.</b> In heavy stars the pressure of light helps hold up the gas. The layers lab leaves it out.</li>
+<li><b>How steep a boiling layer ends up.</b> Once it boils, the temperature falls only a little faster than 0.4. The boil lab shows what light alone would need.</li>
+<li><b>Round values.</b> The heat, pressure and opacity in the boil lab are close to those of full models. They are not from one table.</li>
+</ul>
+<p>Next is Unit 6: where stars come from.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/16-3-the-solar-interior-theory" target="_blank" rel="noopener">OpenStax Astronomy 2e, 16.3</a>: balance, and how energy moves inside the Sun.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/16-4-the-solar-interior-observations" target="_blank" rel="noopener">OpenStax Astronomy 2e, 16.4</a>: the neutrinos of the carbon way.</li>
+<li><a href="https://en.wikipedia.org/wiki/Solar_core" target="_blank" rel="noopener">Wikipedia, Solar core</a>: its density, heat and power.</li>
+<li><a href="https://en.wikipedia.org/wiki/Standard_solar_model" target="_blank" rel="noopener">Wikipedia, Standard solar model</a>: how models of the Sun are made.</li>
+<li><a href="https://en.wikipedia.org/wiki/Proton%E2%80%93proton_chain" target="_blank" rel="noopener">Wikipedia, Proton–proton chain</a>: the steps, and their share of the Sun’s power.</li>
+<li><a href="https://en.wikipedia.org/wiki/CNO_cycle" target="_blank" rel="noopener">Wikipedia, CNO cycle</a>: the carbon way, where it takes over, and its neutrinos.</li>
+<li><a href="https://en.wikipedia.org/wiki/Convection_zone" target="_blank" rel="noopener">Wikipedia, Convection zone</a>: which stars are stirred, and where.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

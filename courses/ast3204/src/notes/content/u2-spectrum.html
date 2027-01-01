@@ -52,6 +52,37 @@
 </div><div class="box mistake"><span class="tag">Common mistake · A strong line does not mean a common atom</span>
 <p>Early astronomers saw metal lines in the Sun and took it for a hot copy of Earth. In 1925 Cecilia Payne worked out how the lines depend on heat. Stars turned out to be mostly hydrogen and helium, about three quarters and one quarter by mass.</p>
 </div>
+<h3>Why each line has its place</h3>
+<p>An electron in an atom can have only certain energies. In hydrogen, level \(n\) has</p>
+\[
+E_n = -\frac{13.6\ \text{eV}}{n^2} .
+\]
+<p>An <b>electron-volt</b>, eV, is a small unit of energy. Light lifts an electron from one level to another only if the photon brings exactly the difference. A photon of 1 eV has a wavelength of 1240 nm.</p>
+<figure class="fig"><svg viewBox="0 0 360 200" role="img" aria-label="The energy levels of hydrogen, with jumps from the second level in the visible and from the first in the ultraviolet"><polyline points="60,170 290,170" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/><polyline points="60,65 290,65" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/><polyline points="60,45.6 290,45.6" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/><polyline points="60,38.8 250,38.8" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/><polyline points="60,35.6 250,35.6" fill="none" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/><text x="54" y="174" fill="var(--text-muted)" text-anchor="end" font-size="12">n = 1</text><text x="54" y="69" fill="var(--text-muted)" text-anchor="end" font-size="12">2</text><text x="54" y="51.6" fill="var(--text-muted)" text-anchor="end" font-size="12">3</text><polyline points="110,170 110,73" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><polygon points="110,65 114,73 106,73" fill="var(--blue)"/><polyline points="135,170 135,53.6" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/><polygon points="135,45.6 139,53.6 131,53.6" fill="var(--blue)"/><text x="150" y="130" fill="var(--blue)" text-anchor="start" font-size="12">from 1: ultraviolet</text><polyline points="200,65 200,53.6" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><polygon points="200,45.6 204,53.6 196,53.6" fill="var(--red)"/><polyline points="225,65 225,46.8" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/><polygon points="225,38.8 229,46.8 221,46.8" fill="var(--red)"/><text x="240" y="58" fill="var(--red)" text-anchor="start" font-size="12">from 2: visible</text><text x="296" y="26" fill="var(--text-muted)" text-anchor="start" font-size="12">free</text><polyline points="60,30 290,30" fill="none" stroke="var(--text-muted)" stroke-width="1" stroke-linejoin="round" stroke-dasharray="4 4"/></svg><figcaption>Hydrogen’s levels. Only jumps that start from the second level take in visible light.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The red line of hydrogen</span>
+<p>What light lifts an electron from level 2 to level 3?</p>
+<ol>
+<li><b>The difference.</b> \(13.6\,(1/4-1/9) = 1.89\) eV.</li>
+<li><b>The wavelength.</b> \(1240/1.89 = 656\) nm, a deep red.</li>
+<li><b>From the lowest level instead.</b> \(13.6\,(1-1/4) = 10.2\) eV, which is 122 nm. That is ultraviolet.</li>
+</ol>
+<p>So cool hydrogen, with its electrons all in the lowest level, shows no lines you can see.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Vega at its best</span>
+<p>Vega is at 10,000 K. How many of its hydrogen atoms are ready to take in visible light?</p>
+<ol>
+<li><b>In the lab.</b> About 8700 in a billion, against 5 in the Sun.</li>
+<li><b>Calcium.</b> Only 120 for each billion hydrogen atoms. The rest of the calcium has lost a second electron and takes in other light.</li>
+</ol>
+<p>So Vega’s hydrogen lines are strong and its calcium line is weak. It has about the same mix of atoms as the Sun.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Spica is too hot</span>
+<p>Spica is at 25,000 K. Its hydrogen lines are weaker than Vega’s. Why?</p>
+<ol>
+<li><b>In the lab.</b> About 118 hydrogen atoms in a billion are ready, 74 times fewer than in Vega.</li>
+<li><b>Where did they go?</b> Nearly all of them have lost their electron. A bare proton has no levels, so it takes in no lines.</li>
+</ol>
+</div>
 <h3>The letters</h3>
 <p>Stars are sorted by their lines, and the classes turn out to be an order of temperature: O, B, A, F, G, K, M, from hot to cool. The letters are out of order because they came first, when nobody knew what the lines meant. The Sun is a G star.</p>
 </section>
@@ -75,6 +106,14 @@
 </div><div class="box mistake"><span class="tag">Common mistake · Only motion toward or away counts</span>
 <p>A star that crosses your line of sight shows no shift that you would notice, however fast it goes. If you see an orbit straight from above, its lines hold still.</p>
 </div>
+<h3>The motion across the sky</h3>
+<p>The sideways part shows as a slow creep among the other stars. At 1 parsec, 1 arcsecond a year is 4.74 km/s. So</p>
+\[
+v_{\text{sideways}} = 4.74\,\mu\,d \ \text{km/s},
+\]
+<p>with \(\mu\) in arcseconds a year and \(d\) in parsecs. The two parts are at right angles, so the full speed is \(\sqrt{v_r^2+v_{\text{sideways}}^2}\).</p>
+<h3>Spin</h3>
+<p>A star that spins has one edge coming toward us and one going away. Each line is smeared out to both sides. The Sun’s equator moves at 2 km/s, which widens a line at 500 nm by 0.007 nm. Some hot stars turn a hundred times as fast, and their lines are broad and shallow.</p>
 </section>
 
 <section class="topic" id="s3">
@@ -104,10 +143,29 @@ a^3 = \frac{G}{4\pi^2}(m_1+m_2)P^2 .
 <li><b>Its speed.</b> \(2\pi\times11.9\times10^{6}/(5.6\times86{,}400) = 155\) km/s.</li>
 <li><b>The part we see.</b> \(155\times\sin28.8^\circ = 74.7\) km/s.</li>
 </ol>
-<p>The measured swing is 74.8 km/s. So something dark, with the mass of 19.5 Suns, is there. Unit 4 says what it must be.</p>
+<p>The measured swing is 74.8 km/s. So something dark, with the mass of 19.5 Suns, is there. Unit 8 says what it must be.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A big star and a small one</span>
+<p>Two stars of 4 Suns and 1 Sun go round each other in 10 days, seen edge-on. How fast does each move?</p>
+<ol>
+<li><b>Distance apart.</b> \(a^3 = 5\times(10/365.25)^2\), so \(a = 0.155\) AU.</li>
+<li><b>The big star’s circle.</b> It is \(1/5\) of that, 0.0311 AU. Its speed is 33.8 km/s.</li>
+<li><b>The small star.</b> It goes round a circle 4 times as large in the same time, so 135 km/s.</li>
+</ol>
+<p>The ratio of speeds is 4, and so is the ratio of masses. You can read it straight off the two sets of lines.</p>
 </div>
 <h3>The same trick finds planets</h3>
 <p>Jupiter pulls the Sun round a small circle at 12.5 m/s, a little faster than the fastest sprinter. Someone far away could find Jupiter from that and never see it. Many planets of other stars were found this way.</p>
+<div class="box ex"><span class="tag">Worked example · Jupiter’s pull on the Sun</span>
+<p>Jupiter has 0.000955 of the Sun’s mass and goes round in 4333 days.</p>
+<ol>
+<li><b>Its distance.</b> \(a^3 = (4333/365.25)^2\), so \(a = 5.20\) AU.</li>
+<li><b>The Sun’s circle.</b> \(5.20\times0.000955 = 0.00496\) AU, a little more than the Sun’s own radius.</li>
+<li><b>Its speed.</b> 12.5 m/s, over a circle that takes 12 years.</li>
+</ol>
+</div>
+<p>The first planet found round a star like the Sun showed up in 1995. Its star, 51 Pegasi, swings by 56 m/s every 4.2 days. So the planet is close in, and about half as heavy as Jupiter.</p>
+
 <div class="box mistake"><span class="tag">Common mistake · The mass you get is often a minimum</span>
 <p>One set of lines gives the speed toward you, which is the true speed times \(\sin i\). If you do not know the tilt \(i\), the companion could be heavier than it looks. If one star passes in front of the other, the orbit is close to edge-on and the doubt goes away.</p>
 </div>
@@ -137,6 +195,20 @@ d = \frac{1}{p}
 \frac{b_1}{b_2} = 100^{(m_2-m_1)/5}
 \]
 <p>Sirius, the brightest star at night, has magnitude −1.5. Faint stars seen from a dark place are near 6. That is 7.5 magnitudes, a factor of 1000.</p>
+<p>How bright a star looks depends on its distance. To compare stars fairly, astronomers say what magnitude each would have at 10 parsecs. That is its <b>absolute magnitude</b> \(M\):</p>
+\[
+M = m + 5 - 5\log_{10} d .
+\]
+<p>Here \(m\) is the magnitude you see and \(d\) is in parsecs. The Sun’s is 4.83, so at 10 parsecs it would be a faint star.</p>
+<div class="box ex"><span class="tag">Worked example · Sirius and the Sun side by side</span>
+<p>Sirius has magnitude −1.46 and a parallax of 0.379 arcseconds.</p>
+<ol>
+<li><b>Distance.</b> \(1/0.379 = 2.64\) parsecs, or 8.6 light-years.</li>
+<li><b>Absolute magnitude.</b> \(-1.46+5-5\log_{10}2.64 = 1.43\).</li>
+<li><b>Against the Sun.</b> \(4.83-1.43 = 3.40\) magnitudes, a factor of \(100^{3.40/5} = 23\).</li>
+</ol>
+<p>Sirius looks bright mostly because it is near. But it also gives over twenty times the Sun’s visible light.</p>
+</div>
 <p>Now the chain from Unit 1 is complete. Parallax gives \(d\). Brightness and \(d\) give \(L\). The spectrum gives \(T\), and \(L\) and \(T\) give \(R\).</p>
 </section>
 
@@ -148,7 +220,7 @@ d = \frac{1}{p}
 <li><b>Oval orbits.</b> The lab’s orbits are circles. Most wide pairs move on ovals, and their speed curve is lopsided.</li>
 <li><b>Two sets of lines.</b> When both stars are bright, each line splits in two and closes again twice in each orbit. The lab draws one star’s line.</li>
 </ul>
-<p>Next is Unit 3: what keeps a star shining, and why the heavy ones die first.</p>
+<p>Next is Unit 3: how light fights its way out through a star’s gas, and what the width of a dark line says.</p>
 <h3>Sources</h3>
 <p>All read on 31 December 2026. The words, pictures and problems here are our own.</p>
 <ul>
@@ -159,6 +231,12 @@ d = \frac{1}{p}
 <li><a href="https://openstax.org/books/astronomy-2e/pages/19-2-surveying-the-stars" target="_blank" rel="noopener">OpenStax Astronomy 2e, 19.2</a>: parallax, Bessel and the parsec.</li>
 <li><a href="https://en.wikipedia.org/wiki/Cygnus_X-1" target="_blank" rel="noopener">Wikipedia, Cygnus X-1</a>: the period, tilt, speed and masses used here.</li>
 <li><a href="https://en.wikipedia.org/wiki/Saha_ionization_equation" target="_blank" rel="noopener">Wikipedia, Saha ionization equation</a>: the balance between atoms and ions in the lab.</li>
+</ul>
+<p>Read on 1 January 2027:</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/51_Pegasi_b" target="_blank" rel="noopener">Wikipedia, 51 Pegasi b</a>: the swing and period of its star.</li>
+<li><a href="https://en.wikipedia.org/wiki/Sirius" target="_blank" rel="noopener">Wikipedia, Sirius</a>: its magnitude and parallax.</li>
+<li><a href="https://en.wikipedia.org/wiki/Solar_rotation" target="_blank" rel="noopener">Wikipedia, Solar rotation</a>: how fast the Sun turns.</li>
 </ul>
 </section>
 

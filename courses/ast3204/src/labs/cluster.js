@@ -84,7 +84,7 @@ export default defineLab({
     dot(P, c.T, c.L, { color: C.yellow, r: 7, ring: alpha(C.yellow, 0.45) });
     const low = c.T < 7000;
     words(ctx, suns(c.M), X(c.T) + (low ? -16 : 16), Y(c.L) + (low ? 14 : -10), { color: C.yellow, bold: true, align: low ? 'right' : 'left', edge });
-    words(ctx, `${years(c.age)} years old`, box.x1 - 4, box.y0 + 12, { color: C.text, bold: true, align: 'right', edge });
+    words(ctx, `${years(c.age)} years old`, box.x1, box.y0 - 14, { color: C.text, bold: true, align: 'right', edge });
     if (c.age > 4e7) words(ctx, 'giants', X(3300), Y(Math.max(40, 2 * c.L)) - 24, { color: C.muted, edge });
     if (c.age > 6e7) words(ctx, 'white dwarfs', X(15000), Y(10 ** -3.6), { color: C.muted, edge });
   },

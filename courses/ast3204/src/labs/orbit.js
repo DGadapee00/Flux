@@ -24,7 +24,7 @@ const SCENARIOS = [
 ];
 const put = ({ m1, m2, P, tilt }) => ({ logM1: log10(m1), logM2: log10(m2), logP: log10(P), tilt, phase: 0.12 });
 const speed = (v) => (Math.abs(v) < 1 ? `${amount(Math.abs(v) * 1000)} m/s` : `${amount(Math.abs(v))} km/s`);
-const nm = (x) => `${Math.abs(x) < 1e-3 ? Math.abs(x).toExponential(1).replace(/e-(\d+)/, (_, n) => ` × 10⁻${[...n].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}`) : amount(Math.abs(x))} nm`;
+const nm = (x) => `${Math.abs(x) < 1e-12 ? 0 : Math.abs(x) < 1e-3 ? Math.abs(x).toExponential(1).replace(/e-(\d+)/, (_, n) => ` × 10⁻${[...n].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('')}`) : amount(Math.abs(x))} nm`;
 const days = (d) => (d > 730 ? `${amount(d / 365.25)} years` : `${amount(d)} days`);
 const mass = (m) => `${amount(m)} ${amount(m) === '1' ? 'Sun' : 'Suns'}`;
 const way = (v) => (Math.abs(v) < 1e-9 ? 'neither' : v > 0 ? 'away' : 'toward us');

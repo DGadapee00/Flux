@@ -1,0 +1,169 @@
+= 9 | Stars in pairs
+> A star on its own keeps most of its secrets. Put two together and they weigh each other, measure each other, feed each other, and sometimes destroy each other. This last unit follows pairs of stars to the end, and past it.
+## When one star hides the other
+? The star Algol fades to a third of its light every 2.87 days, and recovers within hours. What could do that?
+Algol is two stars. We see their orbit almost edge on, so once in each turn the large cool star slides in front of the small hot one. Half a turn later the hot one passes in front, and the light dips again, a little.
+No telescope needs to show two stars. The dips say enough.
+[key Three things in a dip]
+- *How deep* gives the temperatures. The same area is hidden in both dips, so the two depths are as the light of a square metre: $(T_2/T_1)^4$.
+- *How long* gives the sizes. While the light falls, the small star moves by its own width.
+- *How often* gives the masses, with the speeds from the spectrum.
+[/]
+@fig dips | The light of a pair through one turn. Hot surface is hidden in the deep dip, cool surface in the shallow one.
+[ex Algol]
+The hot star has 2.73 Suns of radius and 13,000 K. The cool one has 3.48 Suns and 4,500 K.
+1. *Light of each.* $2.73^2(13000/5772)^4 = 192$ Suns, and $3.48^2(4500/5772)^4 = 4.5$.
+1. *Deep dip.* The cool star covers three quarters of the hot one. The pair loses 73% of its light.
+1. *Shallow dip.* Now cool surface is covered. The loss is 1%.
+In magnitudes the deep dip is 1.4. Seen from Earth it is about 1.3, from 2.1 to 3.4. A third star in the system adds steady light, so the dip looks a little shallower.
+[/]
+[ex Two red dwarfs, CM Draconis]
+Two cool stars of 3,130 and 3,103 K, almost the same size, turn in 1.27 days.
+1. *Two dips.* 47% and 46%. Nearly equal dips mean nearly equal stars.
+1. *How long?* Each lasts 1.3 hours out of 30.
+Pairs like this gave us the best sizes and masses we have for small stars.
+[/]
+[ex A small cool star and a Sun]
+A star of 0.3 Suns at 3,400 K crosses one like the Sun.
+1. *In front.* It covers $0.3^2 = 9\%$ of the disc. The light falls by 8.9%.
+1. *Behind.* All of its own light is lost, 1.1%.
+The bottom of the first dip is flat, because the small disc is wholly inside the large one. A planet in front of its star does the same with a far shallower dip.
+[/]
+[why Most pairs never dip for us]
+Call the tilt $i$, with 90° edge on. At the closest pass the centres are $a\cos i$ apart as we see them. There is a dip only if
+$$
+a\cos i \lt R_1+R_2 .
+$$
+Orbits point every way, and $\cos i$ is then spread evenly from 0 to 1. So the chance is $(R_1+R_2)/a$. For Algol that is 47%. For two Suns as far apart as Earth and the Sun it is 1%.
+[/]
+[mistake The deep dip is not the big star hidden]
+Size does not choose which dip is deeper. The covered area is the same in both. Heat chooses.
+[/]
+## Gas that crosses over
+? In Algol the light star is old and swollen, and the heavy star is young. But heavy stars age faster. Who is right?
+Each star in a pair holds the gas around it. But it holds it only so far. Between the two is a point where the pulls and the spin of the orbit balance. Gas there can fall either way. The surface through that point wraps each star in a drop shape, its *Roche lobe*. Call it the star’s own ground.
+[key How large is its own ground?]
+With $q$ the mass of this star over the other, and $a$ the distance between them, a ball with the same volume has a radius of about
+$$
+\frac{r}{a} = \frac{0.49\,q^{2/3}}{0.6\,q^{2/3}+\ln(1+q^{1/3})} .
+$$
+[/]
+@fig lobes | Both stars’ own ground, for a star three times as heavy as its partner. Gas at the crossing point can fall either way.
+[ex Algol now]
+The cool star has 0.7 Suns and the hot one 3.17. They are 13.3 solar radii apart.
+1. *Mass ratio.* $q = 0.7/3.17 = 0.221$.
+1. *Its ground.* $r = 0.259\times13.33 = 3.45$ solar radii.
+1. *The star.* Its measured radius is 3.48.
+It fills its ground to the brim. Gas streams over to the hot star now.
+[/]
+So that is the answer. The cool star was once the heavy one. It aged first, swelled, and reached the edge of its ground. Most of its mass went over to its partner.
+### Fast, then slow
+What happens to the orbit decides what happens to the flow.
+[why The orbit answers]
+Say no mass and no spin is lost. The spin of a round orbit is
+$$
+J = M_1M_2\sqrt{\frac{Ga}{M_1+M_2}} .
+$$
+$J$ and the total mass stay the same. So $a(M_1M_2)^2$ stays the same too. The product $M_1M_2$ is largest when the masses are equal, and then the stars are closest.
+[/]
+[ex A swelling star of 3 Suns]
+Its partner has 1.5 Suns, 15 solar radii away.
+1. *Its ground.* $q=2$, so $r = 0.44\times15 = 6.6$ solar radii.
+1. *Let 0.6 Suns cross.* The masses are now 2.4 and 2.1. The distance falls to $15\times(4.5/5.04)^2 = 12.0$.
+1. *Its ground now.* 4.7 solar radii. It shrank by 29%.
+The star is suddenly too large for its ground, and still more spills. The flow feeds itself until the two are about equal. After that the giver is the lighter one, each bit moves them apart, and the flow slows to a trickle. Algol is in that long, quiet stage.
+[/]
+### Where the gas lands
+The gas has too much spin to fall straight in. It circles the partner in a flat disc, rubs, heats and drifts inward. If the partner is an ordinary star not much happens. If it is small and dense, the fall pays well: each kilogram sets free $GM/R$.
+[ex Falling onto a neutron star]
+1. *One kilogram.* $GM/R$ for 1.4 Suns and 12 km is $1.55\times10^{16}$ J. Fusion would give $6.4\times10^{14}$.
+1. *A thin stream.* A billionth of a Sun each year is $6.3\times10^{13}$ kg/s. That makes $9.8\times10^{29}$ W, or 2,500 Suns.
+It is so hot that it shines in X-rays. The black hole Cygnus X-1 gives itself away like this too.
+[/]
+## Stars that explode again
+? A white dwarf is a dead star. Yet some of them blow up, and some do it twice.
+### The skin
+Hydrogen from a partner settles on a white dwarf. The pull there is enormous, so the layer is squeezed and heated from below. It lights all at once. The skin blows off, and for some weeks the star is thousands of times brighter. This is a *nova*. The white dwarf is still there and starts to gather again.
+[ex T Coronae Borealis]
+A giant of 0.93 Suns and a white dwarf of 1.35 Suns turn in 228 days, 206 solar radii apart.
+1. *Its ground.* $q=0.69$, so $r = 71.7$ solar radii.
+1. *The giant.* Its measured radius is 69. It is at 96% of its ground.
+It flared in 1866 and in 1946. Most of the time it is too faint to see with the eye. During a flare it is as bright as the main stars of its constellation.
+[/]
+### The whole star
+You met a limit for white dwarfs in Unit 8: about 1.4 Suns. Near it the carbon deep inside can light. The core is held up by a pressure that does not answer to heat, so it cannot swell and cool. In seconds a large part of the star fuses to nickel, and the whole star flies apart. This is a *Type Ia supernova*.
+[ex Is there enough energy?]
+1. *Fuel.* Turning carbon into nickel changes 0.103% of the mass into energy. Take 0.8 Suns: $0.00103\times0.8\times1.99\times10^{30}\times c^2 = 1.5\times10^{44}$ J.
+1. *The cost.* To pull the star apart takes $0.5\times10^{44}$ J.
+1. *The rest* sets 1.4 Suns moving: $\sqrt{2\times1.0\times10^{44}/2.8\times10^{30}} = 8{,}400$ km/s.
+The sums work out, and speeds like this are seen. Nothing is left behind.
+[/]
+The stars that blow up are much alike, so the blasts are too. Each reaches a true magnitude near −19.3, about five billion Suns. That makes them lamps for far galaxies, hundreds of thousands of times brighter than a bright Cepheid.
+How they reach that point is still argued over. Gas from a partner may do it. So may two white dwarfs that fall together.
+[mistake Not every supernova is a dying giant]
+Unit 8 had a heavy star whose iron core falls in. That leaves a neutron star or a black hole. A Type Ia is a white dwarf that burns up whole and leaves nothing. Hydrogen in the spectrum usually tells them apart. White dwarfs have almost none, and most heavy stars still have some outside.
+[/]
+## The last turns
+? Two dead stars circle each other, with no gas left to shed. Does this go on for ever?
+No. Masses that circle shake space itself and send out *gravitational waves*. The waves carry energy. The pair pays by falling closer and turning faster. So it sends out stronger waves, and falls faster still.
+In 1974 Russell Hulse and Joseph Taylor found a pulsar that circles another neutron star every 7.75 hours. A pulsar is a fine clock, so its orbit could be timed to a tiny fraction of a second. Each year one turn gets 76.5 microseconds shorter. That is what Einstein’s theory says it should lose.
+[ex A clock that runs fast]
+How far ahead is the pair after 30 years?
+1. *Shrinking rate.* $76.5\times10^{-6}/3.16\times10^{7} = 2.42\times10^{-12}$ seconds in each second.
+1. *Add up the gains.* $\tfrac12\times\frac{2.42\times10^{-12}}{27907}\times(9.47\times10^{8})^2 = 39$ s.
+One turn is only 2.3 thousandths of a second shorter. But there have been 34,000 turns, and the gains add up.
+[/]
+[key The chirp]
+With a time $t$ left, the waves have a pitch of
+$$
+f = \frac1\pi\left(\frac{5}{256\,t}\right)^{3/8}\left(\frac{G\mathcal M}{c^3}\right)^{-5/8} .
+$$
+One mix of the masses sets the pace. It is called the *chirp mass*:
+$$
+\mathcal M = \frac{(M_1M_2)^{3/5}}{(M_1+M_2)^{1/5}} .
+$$
+For the Sun $GM/c^3$ is 4.925 microseconds.
+[/]
+[why Where the 3/8 comes from]
+The power in the waves goes as $1/a^5$. The energy of the orbit goes as $-1/a$, so its change goes as $\dot a/a^2$. Set them equal:
+$$
+\dot a \propto -\frac{1}{a^3} .
+$$
+So $a^4$ falls steadily to zero, and $a\propto t^{1/4}$, with $t$ the time left. Kepler’s law says $f\propto a^{-3/2}$. Together, $f\propto t^{-3/8}$.
+[/]
+[ex Two black holes, GW150914]
+On 14 September 2015 two detectors caught a wave for the first time. It climbed from 35 to 250 Hz in 0.2 seconds. Set 36 and 30 Suns, with 0.2 s left.
+1. *Chirp mass.* $1080^{0.6}/66^{0.2} = 28.6$ Suns.
+1. *Pitch.* 34 Hz, so 17 turns in each second.
+1. *Distance apart.* 916 km.
+1. *Speed.* One goes round the other at a third of the speed of light.
+No pair of ordinary stars could come so close. In the merger 3 Suns of mass went out as waves.
+[/]
+[ex Two neutron stars, GW170817]
+Now 1.46 and 1.27 Suns, 100 s from the end.
+1. *Pitch.* 24 Hz.
+1. *Distance apart.* 398 km.
+1. *Later.* One second before the end it is 136 Hz, and it runs on past 1000.
+Seconds after the chirp came a flash of gamma rays, and then a new light in a galaxy 40 million parsecs away. Its colors showed heavy atoms being made. Much of the gold and platinum in the universe may come from crashes like this one.
+[/]
+[mistake The heavier pair does not chirp higher]
+Large black holes touch while they are still far apart, when they turn slowly. So their chirp is short and low. Light pairs run on for minutes and end high.
+[/]
+### Where the story goes
+A star is born from gas. It spends its life giving light, and pays for it with its own mass. At the end it hands back carbon, oxygen, iron and gold. The next stars are made from that, and so are we.
+## What the model leaves out
+- *Round, even discs.* Real stars are darker at the rim, and a star near its partner is pulled out of round. Both change the shape of a dip a little.
+- *Gas that gets away.* The crossing lab loses no mass and no spin. Real pairs lose some of both.
+- *Close giants.* If a giant swallows its partner, the two turn inside one cloud of gas and spiral in. Close pairs of white dwarfs are made this way.
+- *Round orbits.* The chirp formula takes a circle. The Hulse–Taylor orbit is long and narrow, so it loses energy about twelve times faster than a round one as wide.
+- *The crash.* The formula stops as the two touch. The last waves need full calculations. Waves from far away also arrive stretched, so the masses read from them are a little too large.
+### Sources
+All read on 1 January 2027. The words, pictures and problems here are our own.
+- [OpenStax Astronomy 2e, 23.5](https://openstax.org/books/astronomy-2e/pages/23-5-the-evolution-of-binary-star-systems): novae, and white dwarfs that explode.
+- [OpenStax Astronomy 2e, 24.7](https://openstax.org/books/astronomy-2e/pages/24-7-gravitational-wave-astronomy): the waves and how they are caught.
+- [Wikipedia, Eclipsing binary](https://en.wikipedia.org/wiki/Eclipsing_binary), [Algol](https://en.wikipedia.org/wiki/Algol) and [CM Draconis](https://en.wikipedia.org/wiki/CM_Draconis): dips, and the measured stars.
+- [Wikipedia, Roche lobe](https://en.wikipedia.org/wiki/Roche_lobe): the formula for its size.
+- [Wikipedia, T Coronae Borealis](https://en.wikipedia.org/wiki/T_Coronae_Borealis): its masses, size and flares.
+- [Wikipedia, Type Ia supernova](https://en.wikipedia.org/wiki/Type_Ia_supernova): how bright, how much energy, and the open questions.
+- [Wikipedia, Hulse–Taylor pulsar](https://en.wikipedia.org/wiki/Hulse%E2%80%93Taylor_pulsar): the orbit that shrinks.
+- [Wikipedia, GW150914](https://en.wikipedia.org/wiki/GW150914) and [GW170817](https://en.wikipedia.org/wiki/GW170817): the two chirps.
