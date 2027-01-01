@@ -12,6 +12,7 @@ them round other stars. There is no syllabus yet, so the units follow our own or
 | 5 Air | A blanket of air, Who keeps their air?, Up through the air | `air.js` |
 | 6 Ice, giants and comets | Kneaded by tides, A comet wakes up, A rock falls | `small.js` |
 | 7 Making planets | A planet from a disc, Pulling in the rocks | `making.js` |
+| 8 Worlds of other stars | A star dims, A star wobbles, The air of another world | `others.js` |
 
 - The number files are in `packages/subjects/src/physics/planets/`. Each result is found by two
   routes there. `npm test -w @flux/ast3113` checks every lab on every scenario, every problem, the

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { EARTH, MARS, TAU, crossing, place, transfer, where } from '@flux/subjects/physics/planets/orbits.js';
 
+import { hidden } from '@flux/subjects/physics/planets/others.js';
 import { pass } from '@flux/subjects/physics/planets/making.js';
 
 const f1 = (x) => Number(x.toFixed(1));
@@ -106,6 +107,15 @@ export const FIGURES = {
     const [cx, cy, R] = [226, 104, 24]; let d = '';
     for (const b of [-3.9, -3.39, -2.4, -1.2, 1.2, 2.4, 3.39, 3.9]) { const q = pass(b, 0.3088, 14); const pts = q.pts.map(([x, y]) => [cx + R * x, cy - R * y]).filter(([x, y]) => x > 4 && x < 356 && y > 4 && y < 204); d += line(pts, q.hit || Math.abs(b) === 3.39 ? RED : MUTED, 1.6); }
     return svg(360, 226, 'Rocks come from the left. Those aimed within 3.4 radii are bent onto the body, and those farther out are bent past it', d + dot(cx, cy, R, '#a88c74') + text(cx, cy + 4, 'body', T) + text(8, 220, 'red: hits. gray: misses.', MUTED, 'start'), 'Rocks at 200 m/s meet a body 500 km in radius. The pull bends in all that are aimed within 3.4 radii.');
+  },
+  dip() {
+    const k = 0.22; const X = (x) => 180 + 82 * x; let d = '';
+    for (const x of [-1.9, -0.6, 0.6, 1.9]) d += dot(X(x), 60, 52 * k, '#20222a') + ring(X(x), 60, 52 * k, MUTED, '', 1);
+    const pts = Array.from({ length: 121 }, (_, i) => { const x = -2 + (4 * i) / 120; return [X(x), 142 + 780 * hidden(k, Math.abs(x) * (82 / 52))]; });
+    return svg(360, 222, 'A planet crosses a star from left to right. Below, the light of the star drops while the planet is in front and then comes back', dot(180, 60, 52, GOLD) + d + arrow(44, 92, 84, 92, MUTED) + line(pts, TEAL, 2.2) + text(20, 136, 'light', MUTED, 'start') + text(180, 202, 'dip', TEAL) + text(330, 212, 'time', MUTED, 'end'), 'The light drops as the planet moves onto the star, stays low while all of it is in front, and comes back.');
+  },
+  ringlight() {
+    return svg(360, 196, 'Starlight passes through the ring of air round a planet. In a clear color it gets through, and in the color a gas blocks it does not', [[92, GOLD, 52, 'clear color'], [268, RED, 66, 'blocked color']].map(([x, c, r, n]) => `<circle cx="${x}" cy="84" r="76" fill="${c}" opacity="0.5"/>` + dot(x, 84, r, '#3a4252') + dot(x, 84, 48, '#15161b') + ring(x, 84, 66, T, '3 4', 1) + text(x, 88, 'planet', T) + text(x, 184, n, c)).join(''), 'The same planet in two colors. Where a gas blocks the light, the air looks solid, and the planet looks larger. The air is drawn far too thick.');
   },
 };
 

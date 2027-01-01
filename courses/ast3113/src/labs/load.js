@@ -20,6 +20,9 @@ const loader = createLabLoader({
   impact: () => import('./impact.js'),
   disc: () => import('./disc.js'),
   gather: () => import('./gather.js'),
+  transit: () => import('./transit.js'),
+  wobble: () => import('./wobble.js'),
+  sniff: () => import('./sniff.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

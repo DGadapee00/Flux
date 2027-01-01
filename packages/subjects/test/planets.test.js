@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MARS_YEAR, days, mars, miss, path, transfer } from '../src/physics/planets/orbits.js';
+import { hidden, sniff, transit, wobble } from '../src/physics/planets/others.js';
 import { alHeat, feeding, gather, snowLine } from '../src/physics/planets/making.js';
 import { comet, fall, kneaded, warmIce } from '../src/physics/planets/small.js';
 import { SKIES, blanket, column, keeping, scaleHeight } from '../src/physics/planets/air.js';
@@ -89,4 +90,13 @@ test('making planets: the eaten ring and the bent path agree by two routes', () 
   near(feeding({ r: 1 }).mass, 0.0394, 3e-3);
   for (const v of [0.05, 0.2, 1, 5]) assert.ok(gather({ R: 500, v }).gap < 1e-4, `${v} km/s`);
   near(alHeat(0) / alHeat(0.717), 2, 1e-9);
+});
+
+test('other worlds: dips, wobbles and thick air agree by two routes', () => {
+  near(hidden(0.1, 0), 0.01, 1e-9);
+  for (const x of [0, 0.5, 0.95, 1.05]) assert.ok(transit({ Rs: 1, M: 1, Rp: 11, a: 1, b: 0.3, x }).gap < 1e-4, `${x}`);
+  near(transit({ Rs: 0.1191, M: 0.0898, Rp: 0.92, a: 0.02925, b: 0, x: 0 }).P, 6.1, 5e-3);
+  for (const e of [0, 0.3, 0.7]) assert.ok(wobble({ m: 2, M: 1, P: 300, tilt: 60, e, w: 40 }).gap < 1e-4, `${e}`);
+  near(wobble({ m: 1, M: 1, P: 4333, tilt: 90, e: 0 }).K, 12.46, 2e-3);
+  assert.ok(sniff({ Rs: 1, Rp: 10, T: 900, M: 2.3, g: 8, lam: 4.3, gases: ['carbon'] }).gap < 1e-6);
 });

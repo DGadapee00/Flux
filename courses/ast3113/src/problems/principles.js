@@ -38,4 +38,10 @@ export const PRINCIPLES = {
   melt: { name: 'Early heat from aluminium-26', statement: 'Its heat halves every 0.717 million years.', cue: 'Did a small world melt?', family: 'Making planets' },
   gather: { name: 'Gravity widens the target', statement: 'All that aim within R√(1 + v_esc²/v²) hit.', cue: 'A growing body and a crowd of slow rocks.', family: 'Making planets' },
   giant: { name: 'Gas, if there is time', statement: 'A core near ten Earths can pull in gas. The gas is gone in some millions of years.', cue: 'Why giants are far out.', family: 'Making planets' },
+  dip: { name: 'A dip is a ratio of areas', statement: 'The light lost is (R_planet/R_star)². The time between dips gives the distance, by Kepler.', cue: 'A star that dims again and again.', family: 'Other worlds' },
+  wobble: { name: 'The star moves too', statement: 'Star and planet share their momentum: M v_star = m v_planet. We see only the part along our line of sight.', cue: 'A star’s speed that swings.', family: 'Other worlds' },
+  bulk: { name: 'Mass and size give density', statement: 'A dip gives the size and a wobble gives the mass.', cue: 'What is it made of?', family: 'Other worlds' },
+  sniff: { name: 'A puffy sky shows itself', statement: 'The dip deepens by 2RH/R_star² for each scale height that blocks the light.', cue: 'The air of a planet in front of its star.', family: 'Other worlds' },
+  warm: { name: 'Equal light, equal warmth', statement: 'The same sunlight is found at a distance that goes as the square root of the star’s brightness.', cue: 'Where could water be liquid?', family: 'Other worlds' },
+  see: { name: 'A spark beside a lamp', statement: 'A planet throws back A(R/2a)² of its star’s light.', cue: 'A picture of a planet.', family: 'Other worlds' },
 };
