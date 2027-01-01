@@ -35,7 +35,7 @@ body.plot-lab #hint-plane {
 }
 .nt-doc td:first-child { width: 30%; }
 
-/* One course in the group so far, so on a phone the course picker gives its row to the picture. */
+/* On a phone the course picker gives its row to the picture. */
 @media (max-width: 720px) {
   #track-row {
     display: none;
@@ -44,4 +44,24 @@ body.plot-lab #hint-plane {
 #lab-controls .slider-num {
   flex: 0 0 84px;
   width: 84px;
+}
+
+/* A figure in the notes: its own drawing, never wider than the text. */
+.nt-doc .fig {
+  margin: 18px 0;
+}
+.nt-doc .fig svg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  font-family: var(--font);
+  font-size: 12px;
+}
+.nt-doc .fig figcaption {
+  max-width: 480px;
+  margin: 8px auto 0;
+  font-family: var(--font);
+  font-size: var(--fs-ui);
+  color: var(--text-muted);
 }

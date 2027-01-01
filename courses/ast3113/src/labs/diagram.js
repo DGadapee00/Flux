@@ -62,7 +62,7 @@ export function freeRect(w, h) {
 }
 
 /** One axis: a map from data to pixels, log or linear. */
-function axisMap(lo, hi, p0, p1, log) {
+export function axisMap(lo, hi, p0, p1, log) {
   const f = log ? Math.log10 : (v) => v;
   const a = f(lo);
   const b = f(hi);

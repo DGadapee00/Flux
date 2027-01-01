@@ -1,14 +1,12 @@
 import { createLabLoader } from '@flux/core';
 
 const loader = createLabLoader({
-  color: () => import('./color.js'),
-  size: () => import('./size.js'),
-  lines: () => import('./lines.js'),
-  orbit: () => import('./orbit.js'),
-  balance: () => import('./balance.js'),
-  cluster: () => import('./cluster.js'),
-  dwarf: () => import('./dwarf.js'),
-  squeeze: () => import('./squeeze.js'),
+  mars: () => import('./mars.js'),
+  ellipse: () => import('./ellipse.js'),
+  trip: () => import('./trip.js'),
+  tide: () => import('./tide.js'),
+  leash: () => import('./leash.js'),
+  meet: () => import('./meet.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
