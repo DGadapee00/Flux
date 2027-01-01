@@ -1,14 +1,13 @@
 export default {
   exam: 'u1',
-  title: 'Starlight',
+  title: 'Where the planets go',
   chapters: '1.1–1.3',
-  file: 'u1-starlight.html',
-  load: () => import('../content/u1-starlight.html?raw').then((m) => m.default),
+  file: 'u1.html',
+  load: () => import('../content/u1.html?raw').then((m) => m.default),
   sections: [
-    { id: 's1', n: 1, title: 'Color is a temperature', lab: 'color', ch: ['1.1'], topics: ['wien'], home: true },
-    { id: 's2', n: 2, title: 'Light from one square metre', lab: 'color', ch: ['1.2'], topics: ['stefan'] },
-    { id: 's3', n: 3, title: 'Size from light', lab: 'size', ch: ['1.3'], topics: ['radius'], home: true },
-    { id: 's4', n: 4, title: 'The H–R diagram', lab: 'size', ch: ['1.3'], topics: ['hr'] },
-    { id: 's5', n: 5, title: 'What the model leaves out', lab: null, ch: [] },
+    { id: 's1', n: 1, title: 'Finding an orbit', lab: 'mars', ch: ['1.1'], topics: ['sightline', 'synodic'], home: true },
+    { id: 's2', n: 2, title: 'Speed on an ellipse', lab: 'ellipse', ch: ['1.2'], topics: ['kepler2', 'kepler3', 'visviva'], home: true },
+    { id: 's3', n: 3, title: 'Trips', lab: 'trip', ch: ['1.3'], topics: ['transfer', 'escape'], home: true },
+    { id: 's4', n: 4, title: 'What the model leaves out', lab: null, ch: [] },
   ],
 };
