@@ -9,11 +9,11 @@ and every course that is thin, in the old style or half rebuilt, to be brought u
 |---|---|---|
 | New | AST 3113, AST 3303, AST 3414 | Everything |
 | Thin | AST 3204, MOD, QNT, NUC, EML 3015, EML 4140, EML 3101, EEL 3111, EGN 3203 | Units, notes, labs and practice |
-| Older style | EGN 3311, MAC 2311, MAC 2313, STA 3032 | Notes, worked examples, labs you can handle, practice |
+| Older style | EGN 3311, MAC 2311, MAC 2313 | Notes, worked examples, labs you can handle, practice |
 | Half rebuilt | EGN 3331 | Units 4 to 11, by its own design of 22 December |
 
 Left alone: PHY 2048, PHY 2049, MAP 2302, EGN 3321, EML 3100 and EMA 3010, which are already at the
-standard. So are the projects. Two open pull requests (177 and 178) decide the future of Satellite and
+standard. STA 3032 is left alone too, because the owner no longer needs it. So are the projects. Two open pull requests (177 and 178) decide the future of Satellite and
 Tank Dome, and the owner has chosen to leave the rocket page and its workbook as they are.
 
 ## The standard
