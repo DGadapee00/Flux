@@ -2,6 +2,8 @@
 const UNITS = [
   { title: 'The nucleus', labs: [['probe', 'Measure its size'], ['binding', 'Mass defect'], ['pull', 'Pull one out']],
     chapters: ['Size and shape', 'What is in it', 'Mass and binding energy', 'Taking one out'] },
+  { title: 'Radioactive decay', labs: [['decay', 'Decay and activity'], ['chain', 'Parent and daughter'], ['alpha', 'Through the wall'], ['beta', 'The missing energy']],
+    chapters: ['The law of decay', 'Chains', 'Alpha decay', 'Beta decay', 'Gamma rays', 'Clocks'] },
 ];
 export const EXAMS = UNITS.map((u, i) => ({ id: `u${i + 1}`, n: i + 1, title: u.title, chapters: `${i + 1}.1–${i + 1}.${u.chapters.length}`, date: `Unit ${i + 1}`, labs: u.labs.map(([id]) => id), coming: [] }));
 export const LAB_META = Object.fromEntries(UNITS.flatMap((u, i) => u.labs.map(([id, title]) => [id, { id, exam: `u${i + 1}`, title }])));

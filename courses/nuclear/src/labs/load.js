@@ -4,6 +4,10 @@ const loader = createLabLoader({
   binding: () => import('./binding.js'),
   probe: () => import('./probe.js'),
   pull: () => import('./pull.js'),
+  decay: () => import('./decay.js'),
+  chain: () => import('./chain.js'),
+  alpha: () => import('./alpha.js'),
+  beta: () => import('./beta.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
