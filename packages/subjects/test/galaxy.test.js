@@ -120,3 +120,17 @@ test('groups: the small galaxy’s grip is where the pulls balance, and the fall
   near(g.grip(4e8, g.safe(4e8, 2.5)), 2.5, 1e-9);
   for (const [logm, r, t] of [[10.3, 50, 1], [9, 20, 8], [8, 100, 14]]) assert.ok(g.sink({ logm, r, t }).gap < 1e-3);
 });
+
+test('active: the rings of the disc add up to a tenth of mc², and the limit is the known one', async () => {
+  const g = await import('../src/physics/galaxy-active.js');
+  for (const [logM, logD] of [[6, -5], [8, 0], [10, 2]]) assert.ok(g.feed({ logM, logD }).gap < 2e-3);
+  near(g.LIMIT, 1.26e31, 3e-3);
+  near(g.folding(1), 5e7, 3e-3);
+});
+
+test('active: a blob timed by two flashes, and an echo off a shell', async () => {
+  const g = await import('../src/physics/galaxy-active.js');
+  for (const [b, th] of [[0.3, 80], [0.9, 30], [0.995, 2]]) assert.ok(g.jet({ b, th }).gap < 1e-4);
+  near(g.across(0.9, Math.acos(0.9) * 180 / Math.PI), 0.9 / Math.sqrt(1 - 0.81), 1e-9);
+  for (const lag of [2, 20, 120]) assert.ok(g.echo({ lag, v: 3000 }).gap < 1e-4);
+});

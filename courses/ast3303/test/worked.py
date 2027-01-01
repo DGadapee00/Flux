@@ -160,4 +160,27 @@ W['u6.18'] = dict(m=fall(1, 60) / 8)
 Rsun = 6.957e8 / PC
 W['u6.20'] = dict(p=1e12 * pi * (2 * Rsun) ** 2 * 200, n=1e10 * pi * (2 * Rsun) ** 2 * 200)
 
+# Unit 7
+W['u7.2'] = dict(M=15 - 5 * log10(8e7), L=10 ** ((4.8 - 15) / 2.5) * (8e7) ** 2, x=10 ** ((4.8 - 15) / 2.5) * (8e7) ** 2 / 3.5e10)
+W['u7.3'] = dict(a=c * 6 * 3600 / AU, x=c * 6 * 3600 / rs(1e8))
+LS = 3.828e26
+W['u7.5'] = dict(D=3e12 * LS * YR / (.1 * c * c) / MS, y=1e9 / (3e12 * LS * YR / (.1 * c * c) / MS) / 1e6)
+Led = 4 * pi * G * MS * 1.67262e-27 * c / 6.65246e-29 / LS
+W['u7.6'] = dict(L=.2 * .1 * MS * c * c / YR / LS, f=100 * .2 * .1 * MS * c * c / YR / LS / (Led * 1e8))
+W['u7.8'] = dict(m=3e12 * LS * 1e7 * YR / (.007 * c * c) / MS, n=3e12 * LS * 1e7 * YR / (.1 * c * c) / MS)
+W['u7.9'] = dict(M=2e13 / Led, a=rs(2e13 / Led) / AU)
+W['u7.11'] = dict(n=log(2e8 / 1000), t=log(2e8 / 1000) * 50 / .5)
+def blob(b, th):  # two flashes from a moving lamp, one year apart
+    th = radians(th); far = 1e7
+    t = 1 + hypot(far - b * cos(th), b * sin(th)) - far
+    return b * sin(th) / t, t * 365.25
+W['u7.12'] = dict(v=blob(.95, 20)[0], d=blob(.95, 20)[1])
+W['u7.14'] = dict(b=100 * sin(atan(6)), g=1 / cos(atan(6)))
+W['u7.15'] = dict(v=.4e-3 / 206264.806 * 800e6 * PC / (YR * c))
+W['u7.16'] = dict(t=150 * KPC / (.3 * c) / YR / 1e6)
+Recho = 40 * 86400 * c
+W['u7.17'] = dict(R=Recho / AU, M=4 * Recho * (2.5e6) ** 2 / G / MS)
+W['u7.19'] = dict(M=3.1e8 * (250 / 200) ** 4, L=Led * 3.1e8 * (250 / 200) ** 4)
+W['u7.20'] = dict(M=4.8 - 2.5 * log10(.01 * Led * 4.3e6), m=4.8 - 2.5 * log10(.01 * Led * 4.3e6) + 5 * log10(820))
+
 print(json.dumps({k: {a: float(f'{b:.6g}') for a, b in v.items()} for k, v in W.items()}, indent=1))

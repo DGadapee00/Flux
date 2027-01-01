@@ -32,4 +32,10 @@ export const PRINCIPLES = {
   virial: { name: 'A swarm’s speed weighs it', statement: 'M = 5σ²R/G for an even ball that has settled.', cue: 'A spread of speeds and a radius.', family: 'Together' },
   lens: { name: 'Mass bends light', statement: 'θ_E² = (4GM/c²)(D_S − D_L)/(D_L D_S).', cue: 'Arcs, rings or double images.', family: 'Together' },
   friction: { name: 'The wake holds it back', statement: 'T = 1.17 r²V/(ln Λ Gm).', cue: 'A satellite in a dark halo, or a merger.', family: 'Together' },
+  // Unit 7
+  size: { name: 'A flicker limits the size', statement: 'A source that changes in a time t is no larger than about ct.', cue: 'A time of change, or a point with great power.', family: 'Active galaxies' },
+  feed: { name: 'Falling gas shines', statement: 'L = 0.1 Ṁc². One Sun a year gives 1.48 × 10¹² Suns of light.', cue: 'Gas each year, or the light of a quasar.', family: 'Active galaxies' },
+  limit: { name: 'Push against pull', statement: 'The most light is 3.28 × 10⁴ Suns for each Sun of mass.', cue: 'A brightness and a black hole’s mass.', family: 'Active galaxies' },
+  jet: { name: 'Chasing its own light', statement: 'β_seen = β sin θ/(1 − β cos θ), at most γβ.', cue: 'A blob that seems to outrun light.', family: 'Active galaxies' },
+  echo: { name: 'A delay is a size', statement: 'R = c × delay, then M = 4Rv²/G.', cue: 'Two light curves, or clouds with a speed.', family: 'Active galaxies' },
 };

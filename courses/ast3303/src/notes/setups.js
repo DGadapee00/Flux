@@ -87,6 +87,18 @@ export const SETUPS = {
       { tag: 'A light one', lab: 'sink', scenario: 'small', read: (c) => ({ T: [c.T, 50.9] }) },
     ],
   },
+  u7: {
+    s2: [
+      { tag: 'Running a quasar', lab: 'feed', scenario: 'quasar', read: (c) => ({ D: [c.D, 5], L: [c.suns / 1e12, 7.4] }) },
+      { tag: 'The heat of the inner disc', lab: 'feed', scenario: 'quasar', read: (c) => ({ T: [c.T, 59300], wave: [c.wave, 48.8] }) },
+    ],
+    s3: [{ tag: 'The least mass for a quasar', lab: 'feed', scenario: 'quasar', read: (c) => ({ share: [c.f, 0.225], least: [(c.M * c.f) / 1e8, 2.25] }) }],
+    s4: [
+      { tag: 'Six times light speed', lab: 'jet', scenario: 'near', read: (c) => ({ seen: [c.seen, 5.91], days: [c.wait * 365.25, 10.6] }) },
+      { tag: 'How fast at the least?', lab: 'jet', scenario: 'blazar', setup: (s) => { s.th = 5.7; }, read: (c) => ({ seen: [c.seen, 9.96], b: [c.b, 0.995] }) },
+    ],
+    s5: [{ tag: 'Weigh it by its echo', lab: 'echo', scenario: 'seyfert', read: (c) => ({ R: [c.R, 3460], M: [c.M / 1e7, 6.25] }) }],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

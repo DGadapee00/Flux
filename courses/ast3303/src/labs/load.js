@@ -19,6 +19,9 @@ const loader = createLabLoader({
   lens: () => import('./lens.js'),
   strip: () => import('./strip.js'),
   sink: () => import('./sink.js'),
+  feed: () => import('./feed.js'),
+  jet: () => import('./jet.js'),
+  echo: () => import('./echo.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
