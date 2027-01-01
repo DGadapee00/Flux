@@ -12,7 +12,7 @@ Quantum Physics and Nuclear Physics. This rebuild makes it a survey course that 
 | 3 | `u2` | Light as particles | `photoelectric`, `blackbody`, `compton` |
 | 4 | `u3` | Matter as waves | `matter-wave`, `one-by-one`, `spread` |
 | 5 | `u4` | The atom | `hydrogen`, `rutherford`, `franck-hertz` |
-| 6 | `u6` | Meeting the Schrödinger equation | `box`, `allowed`, `stm`, `shells` |
+| 6 | `u6` | The Schrödinger equation | `box`, `allowed`, `stm`, `shells` |
 | 7 | `u7` | Many particles | `gas-speeds`, `occupancy`, `laser`, `bands` |
 | 8 | `u8` | Nuclei and particles | `binding`, `decay-clock`, `quarks` |
 
