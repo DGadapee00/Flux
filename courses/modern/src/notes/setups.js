@@ -1,7 +1,8 @@
 /** Worked examples the labs can show. Each unit keeps its own list beside its sections. */
 import u1 from './setups/u1.js';
+import u5 from './setups/u5.js';
 
-export const SETUPS = { u1 };
+export const SETUPS = { u1, u5 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {

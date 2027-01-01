@@ -1,9 +1,10 @@
 /** Every unit's bank. Original problems. */
 import { CHAPTER_TITLES, EXAMS } from '../data/catalog.js';
 import { U1 } from './u1.js';
+import { U5 } from './u5.js';
 
 export { CHAPTER_TITLES };
-const ALL = [...U1];
+const ALL = [...U1, ...U5];
 const known = new Set(EXAMS.map((e) => e.id));
 export const CHAPTER_ORDER = Object.keys(CHAPTER_TITLES).sort();
 export const PROBLEMS = ALL.filter((p) => known.has(p.exam));

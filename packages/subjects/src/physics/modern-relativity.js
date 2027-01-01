@@ -85,7 +85,8 @@ export function merge({ m1 = 1, p1 = 2, m2 = 1, p2 = 0 }) {
   const p = p1 + p2;
   const M = sqrt(max(0, E * E - p * p));
   const beta = p / E;
-  // Second way: go to the frame where the momenta cancel, and add the two energies there.
+  // Second way: go to the frame where the momenta cancel, and add the two energies there. Light that goes one way has no such frame.
+  if (M < 1e-6 * E) return { E1, E2, E, p, M, beta, made: M - m1 - m2, plain: m1 + m2, gap: abs(m1 * m1 + m2 * m2 + 2 * (E1 * E2 - p1 * p2)) / (E * E) };
   const g = gammaOf(beta);
   const M2 = g * (E1 - beta * p1) + g * (E2 - beta * p2);
   const left = abs(g * (p1 - beta * E1) + g * (p2 - beta * E2));

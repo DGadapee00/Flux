@@ -14,6 +14,7 @@ const REACH = 30;
 export function lab({ id, exam, title, hint, note = '', controls: list, scenarios, start = {}, motion = null, compute, draw, rows, cells: bar, gap = 1e-3, ...rest }) {
   let grips = [];
   let held = null;
+  let last = null;
   let memo = ['', null];
   const at = (sc) => ({ ...start, ...sc.v });
   const keys = Object.keys(at(scenarios[0]));
@@ -50,9 +51,15 @@ export function lab({ id, exam, title, hint, note = '', controls: list, scenario
       near(s, x, y) {
         const best = grips.map((g) => [Math.hypot(x - g.x, y - g.y) / g.reach, g]).sort((a, b) => a[0] - b[0])[0];
         held = best && best[0] <= 1 ? best[1].name : null;
+        last = held ? { x, y, raw: null } : null;
         return !!held;
       },
-      move(s, x, y) { grips.find((g) => g.name === held)?.move(s, x, y); },
+      /** `drag` has the step since the last move, and `raw`, where a grip keeps its own unrounded value. */
+      move(s, x, y) {
+        const drag = { dx: x - last.x, dy: y - last.y, last };
+        grips.find((g) => g.name === held)?.move(s, x, y, drag);
+        Object.assign(last, { x, y });
+      },
       /** For the tests and the mouse script: what can be held now, and where. */
       grips: () => grips.map(({ name, x, y }) => ({ name, x, y })),
     },
