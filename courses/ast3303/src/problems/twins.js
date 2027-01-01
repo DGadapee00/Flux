@@ -49,7 +49,7 @@ export const TWINS = {
     ['grow', 'The mass goes on growing with the radius', 'Then the speed would stay level.'],
     ['neg', 'The mass inside gets smaller', 'The mass inside a circle can never go down as the circle grows.'],
   ], ['Use M = V²R/G.', 'What happens to V²R if V goes as 1/√R?'], 'V²R stays the same, so the mass inside stays the same. Curves like that are rare, which is why dark matter seems to be common.'],
-  'u3.13': ['Now you point the dish along the Sun’s own orbit, 90° from the center. The clouds are on circles with a flat curve. What do the speeds of gas on that line look like?', 'the speeds', [
+  'u3.13': ['You point a radio dish along the Sun’s own orbit, 90° from the center. The clouds are on circles with a flat curve. What do the speeds of gas on that line look like?', 'the speeds', [
     ['neg', 'All come toward us, more so the farther they are', 'They lie outside our circle and lag behind us on theirs. We are gaining on them.'],
     ['zero', 'All read zero, as toward the center', 'Our own motion is along this line, and theirs is not wholly along it. The two do not cancel.'],
     ['pos', 'All move away from us, faster the farther they are', 'We move toward them at 230 km/s. They move that way with less of their speed.'],
