@@ -5,6 +5,9 @@ const loader = createLabLoader({
   night: () => import('./night.js'),
   stretch: () => import('./stretch.js'),
   triangle: () => import('./triangle.js'),
+  throw: () => import('./throw.js'),
+  mix: () => import('./mix.js'),
+  fate: () => import('./fate.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

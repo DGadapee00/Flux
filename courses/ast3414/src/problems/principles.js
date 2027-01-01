@@ -9,4 +9,8 @@ export const PRINCIPLES = {
   'light-path': { name: 'Light on a growing road', statement: 'χ = ∫ c dt/a. Distance then = distance now ÷ (1 + z).', cue: 'How far, how long, or how fast, for far light.', family: 'Space' },
   curvature: { name: 'Angles measure curvature', statement: 'Sum of angles = π + K × area.', cue: 'A triangle too large for flat rules.', family: 'Space' },
   metric: { name: 'The metric', statement: 'dℓ² = a²[dχ² + S(χ)²dθ²], with S = R sin, χ or R sinh.', cue: 'A distance or an angle in curved or growing space.', family: 'Space' },
+  critical: { name: 'The critical density', statement: 'ρc = 3H²/(8πG), and Ω = ρ/ρc. With gravity alone, Ω above 1 falls back.', cue: 'A density and a rate, or a question about falling back.', family: 'What drives it' },
+  dilution: { name: 'How each part thins out', statement: 'Matter as 1/a³, light as 1/a⁴, dark energy not at all.', cue: 'A density or a share at another time.', family: 'What drives it' },
+  friedmann: { name: 'The Friedmann equation', statement: '(H/H₀)² = Ωr/a⁴ + Ωm/a³ + Ωk/a² + ΩΛ.', cue: 'A rate at another time, or an age.', family: 'What drives it' },
+  push: { name: 'Pull against push', statement: 'It speeds up when ΩΛ > Ωm/(2a³).', cue: 'Is it slowing or speeding up, and how does it end?', family: 'What drives it' },
 };

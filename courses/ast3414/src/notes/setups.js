@@ -28,6 +28,26 @@ export const SETUPS = {
     ],
     s4: [{ tag: 'Once round a circle', lab: 'triangle', scenario: 'ball', setup(s) { s.s = 1; }, read: (c) => ({ round: [c.round, 5.29], flat: [c.plainRound, 6.28] }) }],
   },
+  u3: {
+    s1: [
+      { tag: 'The critical density today', lab: 'throw', scenario: 'edge', read: (c) => ({ n: [c.crit, 5.15], omega: [c.omega, 1] }) },
+      { tag: 'All the matter we know of', lab: 'throw', scenario: 'ours', read: (c) => ({ omega: [c.omega, 0.311], t: [c.age, 11.6] }) },
+      { tag: 'Three times the critical density', lab: 'throw', scenario: 'heavy', read: (c) => ({ top: [c.top, 1.5], end: [c.crunch, 48.1] }) },
+    ],
+    s2: [
+      { tag: 'When light and matter were equal', lab: 'mix', scenario: 'even', read: (c) => ({ a: [c.a, 2.94e-4], T: [c.T, 9280], t: [c.age, 5.1e-5] }) },
+      { tag: 'When the fog cleared', lab: 'mix', scenario: 'clear', read: (c) => ({ r: [c.r, 0.242], m: [c.m, 0.758] }) },
+    ],
+    s3: [
+      { tag: 'Matter only', lab: 'fate', scenario: 'matter', read: (c) => ({ t: [c.age, 9.63] }) },
+      { tag: 'The measured mix', lab: 'fate', scenario: 'ours', read: (c) => ({ t: [c.age, 13.8] }) },
+    ],
+    s4: [
+      { tag: 'When did the push win?', lab: 'mix', scenario: 'now', setup(s) { s.logA = Math.log10(0.608); }, read: (c) => ({ t: [c.age, 7.63], m: [c.m, 0.666] }) },
+      { tag: 'The empty future', lab: 'mix', scenario: 'later', read: (c) => ({ L: [c.L, 0.947] }) },
+      { tag: 'Twice the critical density', lab: 'fate', scenario: 'crunch', read: (c) => ({ t: [c.age, 8.24], top: [c.turn, 2] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

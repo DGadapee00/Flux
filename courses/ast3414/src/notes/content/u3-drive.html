@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What drives the expansion</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 3</div>
+  <h1>What drives the expansion</h1>
+  <p class="lede">Space grows. What decides how fast? The answer is what is in it: matter, light and something we call dark energy. This unit weighs the universe with Newton's gravity, gets its age from the result, and asks how the story ends.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>How hard was it thrown?</a>
+    <a href="#s2"><span>2</span>What thins out, and how fast</a>
+    <a href="#s3"><span>3</span>The equation that runs it</a>
+    <a href="#s4"><span>4</span>The push</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>How hard was it thrown?</h2>
+<p class="lead-in">Throw a stone straight up and it comes back. Throw it at 11 km/s and it never does. Which kind of throw was the universe?</p>
+<p>Cut a ball of galaxies out of the universe, large enough to be smooth inside. By symmetry the matter outside pulls its edge in every direction alike, so it does not count. Only the matter inside pulls. That makes the edge of the ball a stone thrown up from a planet.</p>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="A ball of galaxies with radius r. Its edge flies outward with speed H r, and gravity pulls inward."><g fill="var(--text-muted)"><circle cx="30" cy="30" r="2"/><circle cx="68" cy="112" r="2"/><circle cx="318" cy="36" r="2"/><circle cx="304" cy="124" r="2"/><circle cx="96" cy="18" r="2"/><circle cx="268" cy="140" r="2"/><circle cx="342" cy="96" r="2"/><circle cx="18" cy="76" r="2"/></g><circle cx="170" cy="75" r="58" fill="var(--field-soft)" stroke="var(--field)" stroke-width="2"/><g fill="var(--text)"><circle cx="150" cy="44" r="2.4"/><circle cx="192" cy="50" r="2.4"/><circle cx="140" cy="92" r="2.4"/><circle cx="186" cy="108" r="2.4"/><circle cx="170" cy="75" r="2.4"/></g><path d="M170 75H228" stroke="var(--text-muted)" stroke-dasharray="4 3"/><path d="M228 75H286M278 70L287 75L278 80" fill="none" stroke="var(--copper)" stroke-width="2.4"/><g fill="var(--text)"><text x="196" y="69">r</text><text x="238" y="62">v = Hr</text></g></svg><figcaption>The edge moves out at v = Hr. The mass inside pulls it back.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · The density that stops it, and no more</span>
+<p>Take a galaxy of mass \(m\) on the edge, at distance \(r\). The ball holds the mass \(M = \frac43\pi r^3\rho\). The galaxy escapes if its energy is zero or more:</p>
+\[
+\tfrac12 m v^2 - \frac{GMm}{r} = 0 .
+\]
+<p>Put in Hubble's law, \(v = Hr\), and the mass:</p>
+\[
+\tfrac12 H^2r^2 = \tfrac43\pi G\rho\,r^2 .
+\]
+<p>The size \(r\) drops out. Every ball, large or small, gives the same answer. That is why it holds for the whole.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · The critical density</span>
+\[
+\rho_c = \frac{3H^2}{8\pi G}, \qquad \Omega = \frac{\rho}{\rho_c}
+\]
+<p>\(\Omega\) (omega) is the density as a share of the critical one. With gravity alone, \(\Omega &gt; 1\) falls back and \(\Omega \le 1\) grows for ever.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The critical density today</span>
+<p>How much matter does it take, if \(H_0 = 67.7\) km/s per Mpc?</p>
+<ol>
+<li><b>The rate in seconds.</b> \(67.7/(3.086\times10^{19}) = 2.19\times10^{-18}\) per second.</li>
+<li><b>Density.</b> \(\dfrac{3\,(2.19\times10^{-18})^2}{8\pi\times6.674\times10^{-11}} = 8.61\times10^{-27}\) kg/m³.</li>
+<li><b>In atoms.</b> A hydrogen atom has \(1.67\times10^{-27}\) kg. That makes 5.1 atoms in a cubic metre.</li>
+</ol>
+<p>The best vacuum in a laboratory holds many millions of times more.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · All the matter we know of</span>
+<p>Counted in every way we have, matter of all kinds comes to about 1.6 atoms' worth per cubic metre. Unit 7 says how. Does it stop the expansion?</p>
+<ol>
+<li><b>Share.</b> \(1.6/5.147 = 0.311\).</li>
+<li><b>Verdict.</b> Less than 1. With gravity alone the galaxies fly apart for ever.</li>
+<li><b>Age.</b> With only this matter slowing things, the lab gives 11.6 billion years.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three times the critical density</span>
+<p>Suppose \(\Omega = 3\). How large does the ball get?</p>
+<ol>
+<li><b>At the top the speed is zero.</b> The energy is then all potential. With today's size as 1, the energy per mass is \(\tfrac12H^2(1-\Omega)\), and the potential at size \(a\) is \(-\tfrac12H^2\Omega/a\).</li>
+<li><b>Set them equal.</b> \(a_{\text{top}} = \Omega/(\Omega-1) = 3/2\).</li>
+<li><b>Then it falls.</b> The lab gives 48.1 billion years from start to finish.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The explosion into empty space</span>
+<p>The ball is a trick for doing the sum. There is no edge, no center and no empty space outside. Each place may be taken as the middle of its own ball, and each gives the same law.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>What thins out, and how fast</h2>
+<p class="lead-in">Let every distance double. A box that held 8 galaxies now has one eighth of the density. Does light thin out in the same way?</p>
+<p>It does worse. The number of photons in each cubic metre falls 8 times, like the number of galaxies. But each photon's wave is also stretched to twice its length, and its energy is halved. Together the energy falls 16 times.</p>
+<div class="box key"><span class="tag">Key idea · Three ways to thin out</span>
+\[
+\rho_m \propto \frac{1}{a^3}, \qquad \rho_r \propto \frac{1}{a^4}, \qquad \rho_\Lambda = \text{constant}
+\]
+<p>\(m\) is matter, \(r\) is light and anything else that moves at light's speed, and \(\Lambda\) (lambda) is dark energy. That dark energy stays constant is an assumption. It fits what has been measured so far.</p>
+</div>
+<p>Go back in time and each in turn is in charge. Light rules first, then matter, then dark energy. The steepest line wins in the past. The flattest wins in the end.</p>
+<p>Light also cools as it stretches. Its temperature goes as \(T = 2.7255\ \text{K}/a\). Unit 5 says why.</p>
+<div class="box ex"><span class="tag">Worked example · When light and matter were equal</span>
+<p>Today matter is 0.31 of the critical density. Light and neutrinos together are \(9.1\times10^{-5}\).</p>
+<ol>
+<li><b>Ratio today.</b> \(9.1\times10^{-5}/0.31 = 2.94\times10^{-4}\).</li>
+<li><b>The ratio goes as \(1/a\).</b> It was 1 when \(a = 2.94\times10^{-4}\), at a redshift of 3400.</li>
+<li><b>Temperature then.</b> \(2.7255/2.94\times10^{-4} = 9280\) K, hotter than the surface of the Sun.</li>
+<li><b>Time.</b> The lab gives 51,000 years after the start.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · When the fog cleared</span>
+<p>Light from the microwave sky left when \(a = 1/1090\). Who was in charge?</p>
+<ol>
+<li><b>Matter against light.</b> The ratio of light to matter was \(2.94\times10^{-4}\times1090 = 0.320\).</li>
+<li><b>Shares.</b> Light had \(0.320/1.320 = 24\%\), matter 76%.</li>
+<li><b>Dark energy</b> has nearly the density it has now. Matter was \(1090^3 = 1.3\) billion times denser than now, so the share of dark energy was about one part in a billion.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Dark energy was not there before</span>
+<p>In this model it was always there, with the same density. Long ago it was lost under a huge amount of matter. It did not switch on. The rest thinned out.</p>
+</div>
+<p>How the numbers are known: the energy of the light follows from its temperature, which is measured to 0.02%. The share of neutrinos is computed from the theory of Unit 6. The shares of matter and dark energy come from the measurements of Unit 4 and Unit 5.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The equation that runs it</h2>
+<p class="lead-in">You know how full the universe is and how fast it grows today. Can you run the film backward and read off its age?</p>
+<p>Yes. The energy of the ball does not change. Write it once for today and once for any other time.</p>
+<div class="box why"><span class="tag">Derivation · The Friedmann equation, by Newton</span>
+<p>Let the edge be at \(r = a\), with today's size as 1. The energy per mass, twice over, is</p>
+\[
+\dot a^2 - \tfrac83\pi G\rho\,a^2 = \text{constant}.
+\]
+<p>Divide by \(a^2\) and by \(H_0^2\). Use the critical density for the matter, \(\frac83\pi G\rho_0 = \Omega_mH_0^2\), and the rules of the last section for how each thins out:</p>
+\[
+\left(\frac{H}{H_0}\right)^{2} = \frac{\Omega_r}{a^4}+\frac{\Omega_m}{a^3}
+\]
+\[
+\qquad\qquad +\ \frac{\Omega_k}{a^2}+\Omega_\Lambda .
+\]
+<p>The constant became \(\Omega_k = 1-\Omega_r-\Omega_m-\Omega_\Lambda\). Newton calls it leftover energy. Einstein's theory gives the same equation and a deeper meaning: it is the curvature of space. If the rest add up to 1, space is flat.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Density sets the shape</span>
+<p>More than the critical density in total: space is like a ball. Exactly critical: flat. Less: like a saddle.</p>
+</div>
+<p>Newton cannot tell you that light and dark energy pull or push as they do. For those terms the result is borrowed from Einstein's theory. The borrowed part is the same in form.</p>
+<h3>From the rate to the age</h3>
+<p>In a short time \(dt\) the size grows by \(da = aH\,dt\). Add up the times:</p>
+\[
+t = \int_0^1\frac{da}{a\,H(a)} .
+\]
+<div class="box ex"><span class="tag">Worked example · Matter only</span>
+<p>Take a flat universe with nothing but matter, so \(H = H_0\,a^{-3/2}\). How old is it?</p>
+<ol>
+<li><b>Put it in.</b> \(t = \dfrac1{H_0}\displaystyle\int_0^1 a^{1/2}\,da = \dfrac{2}{3H_0}\).</li>
+<li><b>Numbers.</b> \(1/H_0 = 14.4\) billion years, so \(t = 9.63\) billion years.</li>
+<li><b>Compare.</b> The oldest stars are 12 to 13 billion years old. Stars cannot be older than the universe, so this one is not ours.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The measured mix</span>
+<p>Now take 31% matter and 69% dark energy.</p>
+<ol>
+<li><b>Early on</b> the sum goes like the matter universe, but with less matter there was less slowing.</li>
+<li><b>Later</b> dark energy takes over and the growth speeds up.</li>
+<li><b>Result.</b> 13.8 billion years. There is room for the oldest stars.</li>
+</ol>
+</div>
+<p>In the lab drag the bead along the blue flat line and watch the start of the curve move left.</p>
+<div class="box mistake"><span class="tag">Common mistake · Is the age always 1/H?</span>
+<p>Our own value of \(1/H_0\), 14.4, lies near the age, 13.8, by accident. Early slowing makes the universe younger than \(1/H_0\) and late speeding up makes it older. Today the two almost cancel. In the distant past and in the future they do not.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The push</h2>
+<p class="lead-in">Every galaxy pulls on every other. So the expansion must be slowing down. In 1998 two teams measured by how much. What did they find?</p>
+<p>It is speeding up. Something acts against the pull. We call it <b>dark energy</b>, which is a name for what it does. Nobody knows what it is.</p>
+<div class="box why"><span class="tag">Derivation · How can more stuff make it go faster?</span>
+<p>Use the energy of the ball again: \(\dot a^2 = \frac83\pi G\rho a^2 + \text{constant}\).</p>
+<ul>
+<li>For matter \(\rho a^2\) goes as \(1/a\). It falls as the ball grows, so \(\dot a\) falls. The growth slows.</li>
+<li>If \(\rho\) stays constant, \(\rho a^2\) <b>grows</b>. Then \(\dot a\) grows too. The growth speeds up.</li>
+</ul>
+<p>Nothing else is needed. A thing whose density does not fall when space grows must drive space apart.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Who wins today</span>
+\[
+\frac{\ddot a}{a} = -H_0^2\left(\frac{\Omega_m}{2a^3}+\frac{\Omega_r}{a^4}-\Omega_\Lambda\right)
+\]
+<p>Leave the light out when \(a\) is near 1. The expansion speeds up when \(\Omega_\Lambda &gt; \Omega_m/(2a^3)\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · When did the push win?</span>
+<p>Take \(\Omega_m = 0.31\) and \(\Omega_\Lambda = 0.69\).</p>
+<ol>
+<li><b>Balance.</b> \(a^3 = \dfrac{0.31}{2\times0.69} = 0.225\), so \(a = 0.608\).</li>
+<li><b>Redshift.</b> \(1/0.608 - 1 = 0.645\).</li>
+<li><b>When.</b> The lab gives an age of 7.63 billion years. That is 6.2 billion years ago, before the Sun was born.</li>
+<li><b>Shares then.</b> Matter 67%, dark energy 33%. The push wins as soon as it has half of the matter's share.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The empty future</span>
+<p>Let all distances double once more. Who is in charge then?</p>
+<ol>
+<li><b>Matter</b> thins out 8 times, dark energy stays: \(0.31/8 = 0.039\) against \(0.69\).</li>
+<li><b>Share of dark energy.</b> \(0.69/(0.69+0.039) = 95\%\).</li>
+<li><b>From then on</b> \(H\) is nearly constant at \(67.7\sqrt{0.69} = 56\) km/s per Mpc. Distances double every 12 billion years, again and again.</li>
+</ol>
+<p>Far galaxies then leave our view one after another. Our own group stays, since its own gravity holds it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Twice the critical density</span>
+<p>Take \(\Omega_m = 2\) and no dark energy.</p>
+<ol>
+<li><b>Slowing.</b> \(\Omega_m/2 = 1\), so it slows strongly.</li>
+<li><b>Turn.</b> It stops at \(a = 2/(2-1) = 2\).</li>
+<li><b>Age now.</b> 8.24 billion years. Too young for the oldest stars.</li>
+</ol>
+</div>
+<table><tr><th>What fills it</th><th>Space</th><th>Later</th></tr><tr><td>Matter, less than critical</td><td>Saddle</td><td>Grows for ever</td></tr><tr><td>Matter, more than critical</td><td>Ball</td><td>Falls back</td></tr><tr><td>The measured mix</td><td>Flat, within 0.4%</td><td>Grows faster and faster</td></tr></table>
+<div class="box mistake"><span class="tag">Common mistake · Shape and fate are two questions</span>
+<p>"A closed universe falls back" is true with matter alone. With dark energy a universe like a ball can grow for ever. Try 0.5 and 1 in the lab.</p>
+</div>
+<h3>How well is the end known?</h3>
+<p>Only as well as dark energy is. If its density stays constant, the future is the empty one above. If it changed with time, the end could be another. Measurements so far agree with a constant within their errors, and teams are looking hard for a change.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>What dark energy is.</b> The model gives it one number. Estimates from particle theory miss that number by more than 50 powers of ten. Unit 8 comes back to this.</li>
+<li><b>Neutrinos with mass.</b> They moved like light early on and like matter now. The labs count them as light all the way. It changes the age by far less than 1%.</li>
+<li><b>Lumps.</b> The equations use the average density. Inside galaxies gravity won long ago.</li>
+<li><b>The first instant.</b> The equations run back to \(a = 0\), where the density has no limit. That says the theory ends there. It does not say what happened.</li>
+<li><b>Newton's part.</b> His ball gives the right equation for matter. That light pulls twice as hard and dark energy pushes comes from Einstein.</li>
+</ul>
+<p>Next is Unit 4: how to measure all this.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-1-the-age-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.1</a>: the discovery of the speeding up, and the age of the oldest stars.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-2-a-model-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.2</a>: the critical density and the possible fates.</li>
+<li><a href="https://en.wikipedia.org/wiki/Friedmann_equations" target="_blank" rel="noopener">Wikipedia, Friedmann equations</a>: the equations and the density shares.</li>
+<li><a href="https://en.wikipedia.org/wiki/Accelerating_expansion_of_the_universe" target="_blank" rel="noopener">Wikipedia, Accelerating expansion</a>: the two teams of 1998, and what would change the future.</li>
+<li><a href="https://en.wikipedia.org/wiki/Age_of_the_universe" target="_blank" rel="noopener">Wikipedia, Age of the universe</a>: 13.79 billion years, and how the age depends on the mix.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ultimate_fate_of_the_universe" target="_blank" rel="noopener">Wikipedia, Ultimate fate of the universe</a>: the ways it could end.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
