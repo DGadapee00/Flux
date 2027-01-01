@@ -10,7 +10,7 @@ import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import * as THREE from 'three';
 import { examById, examForLab } from './data/catalog.js';
 import { sceneScale, setFrame, workPlane } from './engine/frame.js';
-import { createChargePointer } from './engine/pointer.js';
+import { createPlotPointer } from './engine/pointer.js';
 import { neighborExam, parseHash, problemQuery, writeHash } from './engine/router.js';
 import { createViewPool } from './engine/views.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
@@ -137,6 +137,7 @@ function applyBlind() {
   if (practiceBlind || workFirst) camera.layers.disable(ANSWER_LAYER);
   else camera.layers.enable(ANSWER_LAYER);
   document.body.classList.toggle('work-first', workFirst);
+  app.dirty = true;
   const b = document.getElementById('btn-work-first');
   if (b) {
     b.setAttribute('aria-pressed', String(workFirst));
@@ -326,18 +327,12 @@ const hud = createHUD({
   },
 });
 
-const pointer = createChargePointer({
-  camera,
-  controls,
-  canvas,
-  getState: publicState,
-  getPool: () => pool,
-  getHandle: () => app.handles[app.labId],
+const pointer = createPlotPointer({
+  plot: stage.plot,
   getLab: () => app.lab,
-  bump: () => {
-    app.dirty = true;
-    practice?.noteEdit();
-  },
+  slice,
+  blind: () => practiceBlind || workFirst,
+  bump,
 });
 
 practice = createPractice({
@@ -447,7 +442,7 @@ function drawStage(changed) {
   }
   const relayout = layoutChanged(performance.now());
   if (changed || relayout || stageKind !== lab.id) {
-    stage.show(lab, slice());
+    stage.show(lab, slice(), undefined, { blind: practiceBlind || workFirst });
     stageKind = lab.id;
   }
 }
@@ -460,8 +455,10 @@ function frame() {
 
   const lab = app.lab;
   const s = slice();
+  let moved = false;
   if (lab?.tick && s.anim) {
-    if (lab.tick(dt, s, computed, ctx)) app.dirty = true;
+    // Motion moves the picture only. The numbers stay as they are.
+    if (lab.tick(dt, s, computed, ctx)) moved = true;
   }
 
   const changed = app.dirty || s.dirty || pointer.dragging || lab?.live;
@@ -473,7 +470,7 @@ function frame() {
     app.dirty = false;
     if (s.dirty !== undefined) s.dirty = false;
   }
-  drawStage(changed);
+  drawStage(changed || moved);
   practice.frame();
   renderer.render(scene, camera);
   labels.render(scene, camera);

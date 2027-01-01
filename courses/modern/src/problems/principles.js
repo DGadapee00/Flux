@@ -1,1 +1,10 @@
-export const PRINCIPLES={'model-and-units':{name:'State the model and keep units consistent',statement:'Identify the physical model, convert units before substitution, check a limiting case and compare the result with an independent calculation.',cue:'A model calculation, a limiting case or a probability normalization.',family:'Physics'}};
+const P = (name, statement, cue, family) => ({ name, statement, cue, family });
+export const PRINCIPLES = {
+  postulate: P('The two postulates', 'Physics is the same in every coasting frame, and light goes at c in all of them.', 'Someone asks what a crew notices in their own ship.', 'Relativity'),
+  dilation: P('Moving clocks run slow', 'Δt = γΔτ. Proper time is read on one clock that is at both events.', 'One clock and two events, or a lifetime in flight.', 'Relativity'),
+  contraction: P('Moving lengths shrink', 'L = L₀/γ along the motion, and nothing across it.', 'The length of something that passes you.', 'Relativity'),
+  simultaneity: P('“At the same time” depends on the frame', 'Events together in one frame are γvL/c² apart in another. The one ahead comes first.', 'Two events far apart, and the words “at once”.', 'Relativity'),
+  lorentz: P('The Lorentz transformation', 'x′ = γ(x − vt) and t′ = γ(t − vx/c²).', 'One event and two observers.', 'Relativity'),
+  interval: P('The interval is the same for all', 's² = (ct)² − x². Its sign says whether one event can cause the other.', 'Two events, and a question about order or cause.', 'Relativity'),
+  twins: P('The straight path takes the most time', 'Add Δt/γ along each path. The one that turns back ages less.', 'A trip out and back.', 'Relativity'),
+};
