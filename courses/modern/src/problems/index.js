@@ -6,9 +6,10 @@ import { U2 } from './u2.js';
 import { U3 } from './u3.js';
 import { U4 } from './u4.js';
 import { U6 } from './u6.js';
+import { U7 } from './u7.js';
 
 export { CHAPTER_TITLES };
-const ALL = [...U1, ...U5, ...U2, ...U3, ...U4, ...U6];
+const ALL = [...U1, ...U5, ...U2, ...U3, ...U4, ...U6, ...U7];
 const known = new Set(EXAMS.map((e) => e.id));
 export const CHAPTER_ORDER = Object.keys(CHAPTER_TITLES).sort();
 export const PROBLEMS = ALL.filter((p) => known.has(p.exam));

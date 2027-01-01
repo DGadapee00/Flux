@@ -43,4 +43,11 @@ export const PRINCIPLES = {
   spin: P('Spin has two ways', 'Two energies in a magnetic field, 2μB apart.', 'An electron and a magnet.', 'The Schrödinger equation'),
   pauli: P('The exclusion principle', 'No two electrons share the same four numbers.', 'Many electrons in one atom.', 'The Schrödinger equation'),
   shells: P('Shells make the table', 'Full shells hide the nucleus from the electron outside.', 'Comparing elements.', 'The Schrödinger equation'),
+  speeds: P('Temperature sets the energy', 'The mean of ½mv² is 3kT/2, for every gas.', 'Speeds in a gas.', 'Many particles'),
+  tail: P('The Boltzmann factor', 'The share with extra energy E goes as e^(−E/kT).', 'Rare events that need much energy.', 'Many particles'),
+  fermi: P('Fermions fill up', 'The mean number is 1/(e^((E−μ)/kT) + 1).', 'Electrons in a metal.', 'Many particles'),
+  bose: P('Bosons crowd', 'The mean number is 1/(e^((E−μ)/kT) − 1).', 'Photons, or cold atoms.', 'Many particles'),
+  laser: P('More up than down', 'Light grows only if more atoms are in the upper level.', 'A laser.', 'Many particles'),
+  gap: P('The gap decides', 'Light is taken in if hf is larger than the gap.', 'Light and a crystal.', 'Many particles'),
+  carriers: P('Free electrons and holes', 'np = nᵢ², and nᵢ goes as e^(−gap/2kT).', 'Counting charges in a semiconductor.', 'Many particles'),
 };

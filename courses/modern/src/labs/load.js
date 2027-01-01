@@ -21,6 +21,10 @@ const loader = createLabLoader({
   allowed: () => import('./allowed.js'),
   stm: () => import('./stm.js'),
   shells: () => import('./shells.js'),
+  'gas-speeds': () => import('./gas-speeds.js'),
+  occupancy: () => import('./occupancy.js'),
+  laser: () => import('./laser.js'),
+  bands: () => import('./bands.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
