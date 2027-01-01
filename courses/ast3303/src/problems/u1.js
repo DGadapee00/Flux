@@ -253,7 +253,7 @@ export const U1 = [
       num('N', ($) => ($.n * PI * ($.R * 1000) ** 2 * $.h) / 1e9, 'billion', { label: 'stars', tol: 0.03, traps: [[($) => (PI * ($.R * 1000) ** 2 * $.h) / 1e9, 'That is the volume. Multiply by the stars in each cubic parsec.']] }),
     ],
     hints: ['A cylinder’s volume is πR²h. Use parsecs throughout.', 'Stars = density × volume.'],
-    steps: ($) => { const V = PI * ($.R * 1000) ** 2 * $.h; return [String.raw`$V = \pi\times(${$.R * 1000})^2\times${$.h} = ${n3(V)}\ \text{pc}^3$`, String.raw`$N = ${$.n}\times${n3(V)} = ${n3($.n * V)}$`, 'The real number is larger, 200 to 400 billion for the whole Galaxy, because stars crowd toward the center.']; },
+    steps: ($) => { const V = PI * ($.R * 1000) ** 2 * $.h; return [String.raw`$V = \pi\times(${$.R * 1000})^2\times${$.h} = ${n3(V)}\ \text{pc}^3$`, String.raw`$N = ${$.n}\times${n3(V)} = ${n3($.n * V)}$`, 'The real number is larger, 100 to 400 billion for the whole Galaxy, because stars crowd toward the center.']; },
     second: ($) => { let V = 0; const n = 2000; const dr = ($.R * 1000) / n; for (let i = 0; i < n; i++) V += 2 * PI * (i + 0.5) * dr * dr * $.h; return { V, N: (V * $.n) / 1e9 }; },
   }),
   base('21', '1.2', 'modulus', {

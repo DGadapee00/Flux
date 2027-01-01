@@ -12,8 +12,10 @@ const PC_M = PC_KM * 1e3;
 /** A(V) / E(B−V) for the dust near the Sun. */
 export const RV = 3.1;
 const STEEP = log(1 + 1 / RV) / log(550 / 440);
-/** Dust at wavelength `nm` against dust at 550 nm: one power law that gives R_V at 440 nm. */
-export const dustLaw = (nm) => (550 / nm) ** STEEP;
+/** Past this wavelength, in nm, dust fades faster: as the power 1.61, the usual fit in the near infrared. */
+const RED = 700;
+/** Dust at wavelength `nm` against dust at 550 nm. Two power laws: the first gives R_V at 440 nm. */
+export const dustLaw = (nm) => (550 / Math.min(nm, RED)) ** STEEP * (RED / max(nm, RED)) ** 1.61;
 /** Light of a star at T (K) at `nm` after A magnitudes of dust at 550 nm. */
 export const behind = (nm, T, A) => planck(nm / 1000, T) * 10 ** (-0.4 * A * dustLaw(nm));
 const ratio = (T, A) => behind(440, T, A) / behind(550, T, A);

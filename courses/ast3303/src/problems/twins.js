@@ -59,7 +59,7 @@ export const TWINS = {
     ['same', 'The same as now', 'That needs a pattern that turns as one piece. Stars do not go round that way.'],
     ['straight', 'Pulled out straight', 'The inner stars run ahead, which curls the arm more and more.'],
   ], ['Which end of the arm gets ahead?', 'How many more laps does gas at half our distance make?'], 'With a flat curve, a star at half the radius makes two laps for each of ours. Galaxies are far older than ten laps, and their arms are open. So arms are not made of fixed stars.'],
-  'u3.18': ['You photograph the same spiral in the infrared, where small old stars give most of the light. How do the arms look now?', 'the arms', [
+  'u3.18': ['You photograph the same spiral in the infrared, where old stars give most of the light. How do the arms look now?', 'the arms', [
     ['faint', 'Smooth and much less marked', 'The old stars are spread over the whole disc, with only a small crowding in the arms.'],
     ['brighter', 'Even sharper than in blue light', 'The sharp part is the young blue stars, which add little here.'],
     ['gone', 'They are gone: old stars know no arms', 'The wave squeezes old stars too, by a little.'],
@@ -85,7 +85,7 @@ export const TWINS = {
     ['one', 'It goes down by 1%', 'The lap is squared in M = a³/P².'],
   ], ['Write M = a³/P².', 'A small change in P counts twice.'], 'One percent more in P is two percent more in P², so M goes down by two percent.'],
   'u4.13': ['Suppose the central mass were instead 4.3 million dark stars, each like the Sun, all within 100 AU. What would happen to such a swarm?', 'the swarm', [
-    ['hit', 'The stars would soon collide and the swarm would not last', 'They would be packed millions of times closer than stars near us, and move very fast.'],
+    ['hit', 'The stars would soon collide and the swarm would not last', 'They would be about 1 AU apart and move at thousands of km/s.'],
     ['fine', 'It could circle on quietly for billions of years', 'At thousands of km/s in so small a space, they would keep hitting each other.'],
     ['push', 'The stars would push each other out to a safe size', 'Gravity has no push. A few would be thrown out, and the rest would sink closer.'],
   ], ['How much room has each star?', 'How often would they meet?'], 'Nothing but a black hole can keep so much mass in so little room for so long.'],
@@ -145,10 +145,10 @@ export const TWINS = {
     ['chance', 'Stars line up like this by chance', 'They move together too, which chance does not do.'],
   ], ['Where do streams come from?', 'What happens when the tide goes on long enough?'], 'Each lap strips more. In the end only the stream is left, and it remembers the orbit.'],
   'u6.16': ['A satellite is on a long, thin orbit. At its closest it is twice as near as at its average distance. When does it lose most of its stars?', 'most are lost', [
-    ['close', 'Near the closest point, where the tide is 8 times as strong as at the average distance', 'The tide goes as one over the cube of the distance.'],
+    ['close', 'Near the closest point, where the tide is strongest', 'In a halo with a flat curve the tide goes as one over the square of the distance: 4 times as strong here.'],
     ['even', 'Evenly all along the orbit', 'The tide changes by large factors along the way.'],
     ['far', 'Far out, where it spends most of its time', 'It does linger there, but the tide is weakest.'],
-  ], ['How does the tide go with distance?', 'Two cubed is what?'], 'Stripping comes in bursts, one at each close pass. That leaves clumps along the streams.'],
+  ], ['How does the tide go with distance?', 'Use the tide from the notes, M(R)/R³, with M(R) growing in step with R.'], 'Stripping comes in bursts, one at each close pass. That leaves clumps along the streams.'],
   'u6.19': ['Two satellites move at the same speed through the same halo. One is ten times as heavy as the other. How do their slowdowns compare?', 'the heavy one', [
     ['ten', 'Slows ten times as quickly', 'Its wake is ten times as heavy, and pulls on each of its stars ten times as hard.'],
     ['same', 'Slows just as quickly, as all things fall alike', 'They do fall alike in the same pull. But the heavy one makes a stronger wake.'],

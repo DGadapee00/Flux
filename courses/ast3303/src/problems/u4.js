@@ -26,7 +26,7 @@ export const U4 = [
   base('2', '4.1', 'crowd', {
     title: 'Elbow room', level: 2,
     vars: { n: choice([0.1, '0.1'], [1000, '1000'], [1e5, '100,000'], [1e6, 'a million'], [1e7, 'ten million']), where: choice(['globular', 'a']) },
-    derive: ($) => ({ name: { 0.1: 'Near the Sun', 1000: 'In the middle of a loose cluster', 1e5: 'In the heart of a globular cluster', 1e6: 'A parsec or so from the center of the Galaxy', 1e7: 'In the innermost parsec of the Galaxy' }[$.n] }),
+    derive: ($) => ({ name: { 0.1: 'Near the Sun', 1000: 'In the middle of a loose cluster', 1e5: 'In the heart of a globular cluster', 1e6: 'In the outer part of the star cluster at the Galaxy’s center', 1e7: 'In the innermost parsec of the Galaxy' }[$.n] }),
     at: { n: 1e6, where: 'globular' },
     text: (T, $) => `${$.name} there ${$.n === 0.1 ? 'is' : 'are'} about ${T.n} ${$.n === 0.1 ? 'of a star' : 'stars'} in each cubic parsec. About how far apart are neighbors, in AU? One parsec is 206,265 AU. How many times closer is that than the Sun’s nearest neighbor, 268,000 AU away?`,
     parts: [
@@ -80,7 +80,8 @@ export const U4 = [
   }),
   base('6', '4.2', 'kepler', {
     title: 'From an angle to a mass', level: 3,
-    vars: { th: choice([0.05, '0.050'], [0.08, '0.080'], [0.1, '0.100'], [0.2, '0.200']), D: range(1, 4, 0.5), P: choice([200, '200'], [500, '500'], [1000, '1000'], [3000, '3000']) }, at: { th: 0.05, D: 2, P: 1000 },
+    vars: { th: choice([0.05, '0.050'], [0.08, '0.080'], [0.1, '0.100'], [0.2, '0.200']), D: range(1, 4, 0.5), P: choice([5, '5'], [10, '10'], [20, '20'], [50, '50'], [100, '100']) }, at: { th: 0.05, D: 2, P: 10 },
+    valid: ($) => { const M = ($.th * $.D * 1e6) ** 3 / ($.P * 1000) ** 2; return M > 1e6 && M < 1e10; },
     text: (T) => `A cloud of gas circles the center of a galaxy ${T.D} million parsecs away. The circle looks ${T.th}″ in radius. From the speed of the gas, one lap takes ${T.P} thousand years. How large is the circle, in thousand AU? What mass does the cloud go round? An angle of 1″ at 1 pc is 1 AU.`,
     parts: [
       num('a', ($) => $.th * $.D * 1000, 'thousand AU', { label: 'radius', traps: [[($) => $.D * 1000 / $.th, 'Size = angle × distance.']] }),
@@ -132,7 +133,7 @@ export const U4 = [
     text: (T) => `Gas and stars in a galaxy’s center circle a dark mass of ${T.M} Suns. The closest of them comes within ${T.r} AU of it. If the dark mass filled a ball of that radius, how many Suns would be in each cubic parsec? One parsec is 206,265 AU. The densest star clusters known have about a million. Could it be such a cluster?`,
     parts: [
       num('d', ($) => $.M / ((4 / 3) * PI * ($.r / PCAU) ** 3), 'Suns per pc³', { label: 'density', tol: 0.03, traps: [[($) => $.M / ((4 / 3) * PI * $.r ** 3), 'Put the radius in parsecs first.'], [($) => $.M / ($.r / PCAU) ** 3, 'A ball has volume (4/3)πr³.']] }),
-      pick('a', 'so it is', [['no', 'Not a cluster of stars', 'Packed like that, stars would collide and merge long before now.'], ['yes', 'Possibly a cluster like those', 'It is billions of times denser than any of them.']], 'no'),
+      pick('a', 'so it is', [['no', 'Not a cluster of stars', 'Packed like that, stars would collide and merge long before now.'], ['yes', 'Possibly a cluster like those', 'It is millions of times denser than any of them, or more.']], 'no'),
     ],
     hints: ['Turn AU into parsecs: divide by 206,265.', 'Compare the powers of ten.'],
     steps: ($) => { const r = $.r / PCAU; const d = $.M / ((4 / 3) * PI * r ** 3); return [String.raw`$r = ${$.r}/206{,}265 = ${n3(r)}$ pc`, String.raw`$\frac{${n3($.M)}}{\frac43\pi(${n3(r)})^3} = ${n3(d)}$ Suns per pc³`, String.raw`That is $${n3(d / 1e6)}$ times the densest clusters.`]; },

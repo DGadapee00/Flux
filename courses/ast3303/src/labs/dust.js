@@ -24,11 +24,11 @@ export default makeLab({
     { id: 'dark', name: 'A dark cloud', T: 9000, off: 0, thick: 10, lam: 550 },
     { id: 'infrared', name: 'The same dark cloud in infrared', T: 9000, off: 0, thick: 10, lam: 2200 },
   ],
-  tiny: 'The dust follows one smooth rule: 3.1 magnitudes at 550 nm for each magnitude of reddening.',
+  tiny: 'The dust takes 3.1 magnitudes at 550 nm for each magnitude of reddening. It fades faster past 700 nm.',
   compute: through,
   predictions: [
     { id: 'dust-double', scenario: 'sunlike', ask: 'The cloud gets twice as thick. By what factor does the reddening change?', apply(s) { s.thick *= 2; }, watch: [{ id: 'e', label: 'reddening, in magnitudes', get: (c) => c.E }], mode: 'factor', factors: [1, 2, 4, 10], expect: { e: 2 }, why: 'Each layer of dust takes the same number of magnitudes. Two clouds take twice as many of blue and of yellow, so the gap between them doubles too.' },
-    { id: 'dust-infrared', scenario: 'dark', ask: 'You stop looking at 550 nm and look at 2200 nm, in the infrared. Does more than a tenth of the light get through now?', apply(s) { s.lam = 2200; }, watch: [{ id: 'l', label: 'more than a tenth gets through', get: (c) => c.left > 0.1 }], mode: 'bool', expect: { l: true }, why: 'In visible light one part in 10,000 comes through. At 2200 nm the same dust takes only 1.8 magnitudes, and a fifth comes through.' },
+    { id: 'dust-infrared', scenario: 'dark', ask: 'You stop looking at 550 nm and look at 2200 nm, in the infrared. Does more than a tenth of the light get through now?', apply(s) { s.lam = 2200; }, watch: [{ id: 'l', label: 'more than a tenth gets through', get: (c) => c.left > 0.1 }], mode: 'bool', expect: { l: true }, why: 'In visible light one part in 10,000 comes through. At 2200 nm the same dust takes only 1.2 magnitudes, and a third comes through.' },
   ],
   draw(canvas, s, c, blind) {
     const B = begin(canvas);

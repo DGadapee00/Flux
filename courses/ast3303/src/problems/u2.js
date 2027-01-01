@@ -68,13 +68,14 @@ export const U2 = [
   base('5', '2.1', 'reddening', {
     title: 'Distance, with the dust put right', level: 3,
     vars: { m: range(9, 14, 0.5), M: choice([-4, '−4.0'], [-2, '−2.0'], [-1, '−1.0']), E: choice([0.3, '0.30'], [0.5, '0.50'], [0.8, '0.80']) }, at: { m: 11, M: -2, E: 0.5 },
+    valid: ($) => { const perKpc = (3.1 * $.E) / (10 ** (($.m - $.M - 3.1 * $.E + 5) / 5) / 1000); return perKpc > 0.25 && perKpc < 2.5; },
     text: (T) => `A blue star has V = ${T.m}. Its lines give an absolute magnitude of ${T.M}. Its color is ${T.E} magnitudes redder than it should be. Take A = 3.1 E(B − V). How far away is it, in parsecs? How many magnitudes of dust are there for each kiloparsec on the way?`,
     parts: [
       num('d', ($) => 10 ** (($.m - $.M - 3.1 * $.E + 5) / 5), 'pc', { label: 'distance', tol: 0.03, traps: [[($) => 10 ** (($.m - $.M + 5) / 5), 'That leaves out the dust.'], [($) => 10 ** (($.m - $.M - $.E + 5) / 5), 'E is the reddening. The dimming is 3.1 times as large.']] }),
       num('a', ($) => (3.1 * $.E) / (10 ** (($.m - $.M - 3.1 * $.E + 5) / 5) / 1000), 'magnitudes per kpc', { label: 'dust', tol: 0.03, traps: [[($) => (3.1 * $.E) / (10 ** (($.m - $.M + 5) / 5) / 1000), 'Use the corrected distance.']] }),
     ],
     hints: ['Turn the reddening into dimming first.', 'm − A − M = 5 log₁₀(d/10 pc).', 'Share the dimming over the distance in kpc.'],
-    steps: ($) => { const A = 3.1 * $.E; const d = 10 ** (($.m - $.M - A + 5) / 5); return [String.raw`$A = 3.1\times${$.E} = ${n3(A)}$`, String.raw`$m-A-M = ${n3($.m - A - $.M)}$`, String.raw`$d = 10\times10^{${n3($.m - A - $.M)}/5} = ${n3(d)}$ pc`, String.raw`$${n3(A)}/${n3(d / 1000)} = ${n3((1000 * A) / d)}$ magnitudes per kpc. Near the Sun 1 is usual along the disc.`]; },
+    steps: ($) => { const A = 3.1 * $.E; const d = 10 ** (($.m - $.M - A + 5) / 5); return [String.raw`$A = 3.1\times${$.E} = ${n3(A)}$`, String.raw`$m-A-M = ${n3($.m - A - $.M)}$`, String.raw`$d = 10\times10^{${n3($.m - A - $.M)}/5} = ${n3(d)}$ pc`, String.raw`$${n3(A)}/${n3(d / 1000)} = ${n3((1000 * A) / d)}$ magnitudes per kpc. Along the disc near the Sun it is usually 1 to 2.`]; },
     second: ($) => { const d = bisect((x) => $.M + 5 * log10(x / 10) + 3.1 * $.E - $.m, 1, 1e6, 100); return { d, a: ($.m - $.M - 5 * log10(d / 10)) / (d / 1000) }; },
   }),
   base('6', '2.2', 'stromgren', {
@@ -106,7 +107,7 @@ export const U2 = [
   base('8', '2.2', 'stromgren', {
     title: 'How many hot stars are hiding?', level: 3,
     vars: { R: range(5, 40, 5, 'pc'), n: choice([10, '10'], [20, '20'], [50, '50']) }, valid: ($) => $.n ** 2 * $.R ** 3 > 2e6 && $.n ** 2 * $.R ** 3 < 4e7, at: { R: 20, n: 20 },
-    text: (T) => `A giant glowing cloud in another galaxy has a radius of ${T.R}. Its gas has ${T.n} ions per cm³. How many ionizing photons does it need each second? If one hot O star gives $10^{49}$ a second, how many such stars is that? Use α = $2.6\\times10^{-13}$ cm³/s and 1 pc = $3.086\\times10^{18}$ cm.`,
+    text: (T) => `A giant glowing cloud in another galaxy has a radius of ${T.R} pc. Its gas has ${T.n} ions per cm³. How many ionizing photons does it need each second? If one hot O star gives $10^{49}$ a second, how many such stars is that? Use α = $2.6\\times10^{-13}$ cm³/s and 1 pc = $3.086\\times10^{18}$ cm.`,
     parts: [
       num('Q', ($) => (4 / 3) * PI * ($.R * PC) ** 3 * $.n ** 2 * ALPHA, 'per second', { label: 'photons', tol: 0.03, traps: [[($) => (4 / 3) * PI * ($.R * PC) ** 3 * $.n * ALPHA, 'Catches go as n². Square the density.'], [($) => (4 / 3) * PI * $.R ** 3 * $.n ** 2 * ALPHA, 'Put the radius in centimetres.']] }),
       num('N', ($) => ((4 / 3) * PI * ($.R * PC) ** 3 * $.n ** 2 * ALPHA) / 1e49, 'stars', { label: 'hot stars', tol: 0.03 }),
@@ -217,7 +218,7 @@ export const U2 = [
   base('17', '2.4', 'pressure', {
     title: 'How fast are the atoms?', level: 2,
     vars: { T: choice([80, '80'], [8000, '8000'], [1e6, 'a million'], [1e4, '10,000']), what: choice([1, 'hydrogen atoms'], [16, 'oxygen atoms']) }, at: { T: 8000, what: 16 },
-    text: (T, $) => `A typical hydrogen atom in gas at temperature T moves at 0.1573 √T km/s, with T in kelvin. An atom 16 times as heavy moves at a quarter of that. How fast do hydrogen atoms move in gas at ${T.T} K? How fast do ${$.what === 1 ? 'oxygen atoms, each 16 times as heavy,' : 'the oxygen atoms mixed in, each 16 times as heavy,'} move?`,
+    text: (T, $) => `A typical hydrogen atom in gas at temperature T moves at 0.1573 √T km/s, with T in kelvin. How fast do hydrogen atoms move in gas at ${T.T} K? How fast do ${$.what === 1 ? 'oxygen atoms, each 16 times as heavy,' : 'the oxygen atoms mixed in, each 16 times as heavy,'} move?`,
     parts: [
       num('h', ($) => 0.1573 * sqrt($.T), 'km/s', { label: 'hydrogen', traps: [[($) => 0.1573 * $.T, 'Take the square root of the temperature.']] }),
       num('o', ($) => (0.1573 * sqrt($.T)) / 4, 'km/s', { label: 'oxygen', traps: [[($) => (0.1573 * sqrt($.T)) / 16, 'Equal energy means mv² is the same. So v goes as one over the square root of the mass: a quarter.']] }),

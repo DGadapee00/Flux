@@ -71,6 +71,7 @@ export const U7 = [
   base('5', '7.2', 'feed', {
     title: 'A quasar’s appetite', level: 2,
     vars: { L: choice([1e11, '0.1'], [3e12, '3'], [1e13, '10'], [5e13, '50']), g: choice([1e8, '100 million'], [1e9, 'a billion'], [5e9, '5 billion']) }, at: { L: 3e12, g: 1e9 },
+    valid: ($) => { const myr = $.g / ($.L / ONE) / 1e6; return myr > 5 && myr < 5000; },
     text: (T) => `A quasar gives off ${T.L} trillion Suns of light. ${ONESAY} How many Suns of gas does it swallow each year? A merger has brought ${T.g} Suns of gas to the center. How many million years can it shine like this?`,
     parts: [
       num('D', ($) => $.L / ONE, 'Suns a year', { label: 'gas', traps: [[($) => $.L * ONE, 'Divide the light by the light from one Sun a year.'], [($) => ONE / $.L, 'Turn it over.']] }),
@@ -280,13 +281,18 @@ export const U7 = [
     title: 'Where have the quasars gone?', kind: 'conceptual',
     vars: { ask: choice(['gone', 'Quasars were most common some 10 billion years ago and are rare today. What became of them?'], ['view', 'One active galaxy shows two jets and two lobes but hardly any light from its center. Another shows a blinding point that flickers, and no lobes to the side. How can both hold the same engine?']) }, at: { ask: 'gone' },
     text: (T) => T.ask,
-    parts: [pick('a', 'the answer', [
+    parts: [pick('a', 'the answer', ($) => ($.ask === 'gone' ? [
       ['gone', 'Their black holes are still there, in quiet galaxies, with little to eat', 'Long ago there was more loose gas and there were more mergers.'],
-      ['view', 'We see the first from the side and look down the jet of the second', 'From the side, dust hides the center. Down the jet, its beamed light drowns the rest.'],
       ['dead', 'The black holes have faded away', 'Black holes this heavy do not go away.'],
-      ['two', 'They are quite different things that look a bit alike', 'They share the power, the jets and the tiny size. One engine explains them all.'],
-    ], ($) => $.ask)],
-    hints: ['What does a black hole need in order to shine?', 'Think of a flashlight: seen from the side, and seen head-on.'],
+      ['left', 'They have moved too far away for us to see', 'We do see the far ones, as they were long ago. Near us, and so lately, there are hardly any.'],
+      ['burst', 'They blew up and left nothing', 'A galaxy’s black hole does not blow up. It runs out of gas.'],
+    ] : [
+      ['view', 'We see the first from the side and look down the jet of the second', 'From the side, dust hides the center. Down the jet, its beamed light drowns the rest.'],
+      ['age', 'The first has burned out and the second is new', 'The jets and lobes of the first are still being fed.'],
+      ['mass', 'The second has a far heavier black hole', 'The mass sets the most light. It does not hide a center or make lobes vanish.'],
+      ['far', 'The second is much closer to us', 'Being close makes all of it brighter, the lobes too.'],
+    ]), ($) => $.ask)],
+    hints: [(T, $) => ($.ask === 'gone' ? 'What does a black hole need in order to shine?' : 'Think of a flashlight: seen from the side, and seen head-on.'), (T, $) => ($.ask === 'gone' ? 'Can a black hole this heavy go away?' : 'What lies round the center, and what comes out of it?')],
     steps: ($) => [$.ask === 'gone' ? 'The engine needs fuel. The holes remain, and we find them by the motion of stars near them. Our own is one.' : 'A jet beams its light forward. Your angle to it decides whether you call the thing a radio galaxy, a quasar or a blazar.'],
   }),
 ];

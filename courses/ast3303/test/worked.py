@@ -101,7 +101,7 @@ GMs = G * MS
 kep = lambda a, P: 4 * pi ** 2 * (a * AU) ** 3 / (P * YR) ** 2 / GMs
 W['u4.5'] = dict(M=kep(800, 11), n=800 * .4, v=sqrt(GMs * kep(800, 11) * (2 / (320 * AU) - 1 / (800 * AU))) / 1e3)
 a6 = .05 / 206264.806 * 2e6 * PC / AU
-W['u4.6'] = dict(a=a6 / 1000, M=kep(a6, 1e6))
+W['u4.6'] = dict(a=a6 / 1000, M=kep(a6, 1e4))
 W['u4.8'] = dict(r=(1 + .8) / (1 - .8), v=600 * 9)
 W['u4.10'] = dict(d=1e7 / (4 / 3 * pi * (200 * AU / PC) ** 3))
 rs = lambda M: 2 * G * M * MS / c ** 2

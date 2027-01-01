@@ -19,7 +19,7 @@ export const SETUPS = {
   u2: {
     s1: [
       { tag: 'A hot star turned yellow', lab: 'dust', scenario: 'blue', read: (c) => ({ E: [c.E, 0.516], A: [c.A, 1.6], left: [c.leftV, 0.23], far: [c.far, 2.09] }) },
-      { tag: 'A dark cloud in two kinds of light', lab: 'dust', scenario: 'infrared', read: (c) => ({ V: [c.leftV, 1e-4], A: [c.here, 1.76], left: [c.left, 0.198] }) },
+      { tag: 'A dark cloud in two kinds of light', lab: 'dust', scenario: 'infrared', read: (c) => ({ V: [c.leftV, 1e-4], A: [c.here, 1.17], left: [c.left, 0.34] }) },
     ],
     s2: [
       { tag: 'A hot star in a cloud', lab: 'bubble', scenario: 'hot', read: (c) => ({ R: [c.full, 3.15], t: [c.trec, 1219] }) },

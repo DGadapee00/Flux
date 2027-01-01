@@ -260,7 +260,7 @@ export const U3 = [
       ['dust', 'We would see distant galaxies dimmed and reddened, and the halo would glow in the infrared', 'That much dust would hide the sky.'],
       ['hot', 'The halo would shine brightly in X-rays', 'Gas at millions of degrees gives X-rays. We see some, far too little.'],
       ['cold', 'The halo would shine at 21 cm', 'Radio dishes weigh it by that line. There is far too little.'],
-      ['time', 'The Galaxy is not old enough to have any', 'The Galaxy has all three, in small amounts.'],
+      ['time', 'The Galaxy is not old enough to have any', 'It is old enough to have dust, cold gas and hot gas. It has some of each, far too little.'],
     ], ($) => $.what)],
     hints: ['Each kind of ordinary matter gives itself away somewhere in the spectrum.', 'Recall Unit 2: how do we see each of them?'],
     steps: ($) => [{ dust: 'Dust blocks starlight and glows in the infrared. The sky away from the disc is clear.', hot: 'Hot gas shines in X-rays.', cold: 'Cold atomic hydrogen shines at 21 cm.' }[$.what], 'So the halo is none of the matter we know how to look for.'],

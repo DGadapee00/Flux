@@ -157,7 +157,7 @@ test('each answer is found a second way, and right and wrong answers are told ap
       assert.doesNotMatch(said.replace(/\$[^$]+\$/g, ''), /\\times|\\text|\^\{|\\frac|\$/, `${p.id} has TeX outside dollars`);
       assert.doesNotMatch(said, /—|(?<![\d.,])1 (Suns|times|stars|days|years)\b/, `${p.id}: ${said}`);
       assert.doesNotMatch(text + said, /undefined|NaN|\[object|Infinity/, p.id);
-      for (const [key, v] of Object.entries(p.vars)) if (v.type === 'range' && v.unit) assert.match(view.text, new RegExp(`\\d ${v.unit}`), `${p.id} leaves out the unit of ${key}`);
+      for (const [key, v] of Object.entries(p.vars)) if (v.type === 'range' && v.unit) assert.ok([...view.text.matchAll(new RegExp(`([\\d.,]+) ?${v.unit}`, 'g'))].some((m) => Math.abs(Number(m[1].replaceAll(',', '')) - inst.$[key]) < 1e-9), `${p.id} leaves out the unit of ${key}: ${view.text}`);
       for (const tex of said.matchAll(/\$([^$]+)\$/g)) assert.doesNotThrow(() => katex.renderToString(tex[1], { throwOnError: true }), tex[1]);
       const other = p.second?.(inst.$);
       for (const part of p.parts) {
@@ -176,6 +176,8 @@ test('each answer is found a second way, and right and wrong answers are told ap
         assert.equal(grade(part, inst.$, String(want)).correct, true, p.id);
         assert.equal(grade(part, inst.$, String(Number(want.toPrecision(3)))).correct, true, `${p.id} takes three figures`);
         assert.equal(grade(part, inst.$, String(want * 1.3)).correct, false, p.id);
+        const wrongs = (part.traps || []).map(([wrong]) => Number(wrong(inst.$).toPrecision(6)));
+        if (seed === 0) assert.equal(new Set(wrongs).size, wrongs.length, `${p.id} ${part.id} names one mistake twice`);
         (part.traps || []).forEach(([wrong], i) => { const k = `${part.id}${i}`; seen[k] ??= 0; if (!grade(part, inst.$, String(wrong(inst.$))).correct) seen[k]++; });
       }
       if (p.sim) {

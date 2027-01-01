@@ -37,6 +37,8 @@ test('inside: proper motion, parallax and the track on the sky agree', () => {
 test('gas: the dust law gives 3.1, and a cloud dims most through its middle', async () => {
   const g = await import('../src/physics/galaxy-gas.js');
   near(1 / (g.dustLaw(440) - 1), 3.1, 1e-9);
+  // Near 2.2 µm the dust takes about a ninth of what it takes in V, as measured.
+  assert.ok(g.dustLaw(2200) > 0.1 && g.dustLaw(2200) < 0.13);
   for (const off of [0, 0.5, 0.9, 1.3]) assert.ok(g.through({ T: 9000, off, thick: 5, lam: 550 }).gap < 1e-9);
   assert.ok(g.through({ T: 9000, off: 0, thick: 5, lam: 550 }).looks < 9000);
 });

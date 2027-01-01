@@ -223,8 +223,8 @@ export const U5 = [
   }),
   base('17', '5.5', 'ladder', {
     title: 'Climb one step', level: 3,
-    vars: { mc: range(21, 25, 1), ms: range(7, 10, 1), mf: range(15, 19, 1) }, derive: ($) => ({ Ms: $.ms - ($.mc + 4) }), at: { mc: 22, ms: 7, mf: 17 },
-    valid: ($) => $.ms - ($.mc + 4) < -18.4 && $.ms - ($.mc + 4) > -20.1,
+    vars: { mc: range(21, 25, 0.5), ms: range(7, 10, 0.5), mf: range(15, 19, 1) }, derive: ($) => ({ Ms: $.ms - ($.mc + 4) }), at: { mc: 22, ms: 7, mf: 17 },
+    valid: ($) => $.ms - ($.mc + 4) < -18.9 && $.ms - ($.mc + 4) > -19.6,
     text: (T, $) => `A galaxy has a Cepheid with a beat of 10 days, for which $M = -4.0$. It averages magnitude ${T.mc}. How far is the galaxy, in millions of parsecs? Later a type Ia supernova goes off in it and peaks at magnitude ${T.ms}. What is the peak magnitude at 10 pc?`,
     parts: [
       num('d', ($) => away($.mc, -4) / 1e6, 'million pc', { label: 'distance', tol: 0.03, traps: [[($) => away($.mc, 4) / 1e6, 'M is −4.0, so m − M is m + 4.']] }),
@@ -238,7 +238,7 @@ export const U5 = [
     title: 'An exploding star far away', level: 2,
     vars: { m: range(13, 19, 1) }, at: { m: 16 },
     variety: 'Each step takes you to light from a different age of Earth.',
-    text: (T) => `A type Ia supernova peaks at magnitude ${T.m} in a faint galaxy. Take $M = -19.3$ and no dust. How far is the galaxy, in millions of parsecs? How many million years has the light traveled? One parsec is 3.26 light-years.`,
+    text: (T) => `A type Ia supernova peaks at magnitude ${T.m} in a faint galaxy. Take $M = -19.3$ and no dust, and leave out the growth of space. How far is the galaxy, in millions of parsecs? How many million years has the light traveled? One parsec is 3.26 light-years.`,
     parts: [
       num('d', ($) => away($.m, -19.3) / 1e6, 'million pc', { label: 'distance', tol: 0.03, traps: [[($) => 10 ** (($.m + 19.3) / 5) / 1e6, 'Add 5 before you divide: M is set at 10 pc.']] }),
       num('t', ($) => (3.26 * away($.m, -19.3)) / 1e6, 'million years', { label: 'light took', tol: 0.03, traps: [[($) => away($.m, -19.3) / 1e6 / 3.26, 'A parsec is longer than a light-year. Multiply.']] }),

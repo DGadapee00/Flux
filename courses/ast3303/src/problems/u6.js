@@ -55,6 +55,7 @@ export const U6 = [
   base('4', '6.2', 'virial', {
     title: 'Weigh a swarm', level: 2,
     vars: { s: range(500, 1200, 100, 'km/s'), R: range(600, 1500, 100, 'kpc'), N: choice([100, '100'], [300, '300'], [800, '800']) }, at: { s: 700, R: 800, N: 300 },
+    valid: ($) => { const x = (5 * $.s ** 2 * $.R) / G / ($.N * 5e10); return x > 15 && x < 150; },
     text: (T) => `A round cluster is ${T.R} kpc in radius. Along our line of sight its galaxies have a spread of speeds of ${T.s} km/s. What mass holds it together? Use $M = 5\\sigma^2R/G$. ${GSAY} It has ${T.N} galaxies, with about 50 billion Suns of stars in each. How many times the mass of the stars is the whole?`,
     parts: [
       num('M', ($) => (5 * $.s ** 2 * $.R) / G, 'Suns', { label: 'whole mass', traps: [[($) => (5 * $.s * $.R) / G, 'The speed is squared.'], [($) => ($.s ** 2 * $.R) / G, 'The factor 5 comes from three directions and the shape of the ball.']] }),
@@ -275,13 +276,18 @@ export const U6 = [
     title: 'After the crash', kind: 'conceptual', level: 2,
     vars: { ask: choice(['gas', 'What happens to their gas, soon after they meet?'], ['end', 'What is left some billions of years later?']) }, at: { ask: 'gas' },
     text: (T) => `Two large spirals, both rich in cold gas, collide and merge. ${T.ask}`,
-    parts: [pick('a', 'the answer', [
+    parts: [pick('a', 'the answer', ($) => ($.ask === 'gas' ? [
       ['gas', 'Clouds run into each other, are squeezed, and form stars in a burst', 'Clouds are large, so unlike stars they do meet.'],
+      ['pass', 'The clouds pass through each other untouched, as the stars do', 'A star is a speck. A cloud is some tens of parsecs wide, so clouds hit.'],
+      ['hole', 'All of it falls straight into the two black holes', 'Some gas does sink to the middle. Most is far out and still goes round.'],
+      ['halo', 'It is held back by the dark matter it runs into', 'Dark matter does not collide with gas. Gas collides with gas.'],
+    ] : [
       ['end', 'One smooth, yellowing galaxy with stars going every which way', 'The ordered spin of the two discs is lost, and the gas is used up or blown out.'],
       ['spin', 'One spiral twice as large, turning twice as fast', 'The two discs hardly ever line up. Their order is lost.'],
-      ['pass', 'Nothing much: the two pass through each other and go on', 'The dark halos drag on each other, so they come back and merge.'],
-    ], ($) => $.ask)],
-    hints: ['Compare the size of a cloud with that of a star.', 'Mix two turning discs at odd angles. Which way do the stars go?'],
+      ['pass', 'Two spirals again: they pass through each other and go on', 'The dark halos drag on each other, so they come back and merge.'],
+      ['wreck', 'A cloud of wreckage from the stars that crashed', 'Stars almost never hit each other. They live on, on new paths.'],
+    ]), ($) => $.ask)],
+    hints: [(T, $) => ($.ask === 'gas' ? 'Compare the size of a cloud with that of a star.' : 'Two halos drag on each other as they pass.'), (T, $) => ($.ask === 'gas' ? 'What do squeezed clouds do?' : 'Mix two turning discs at odd angles. Which way do the stars go?')],
     steps: ($) => [$.ask === 'gas' ? 'A cloud is some tens of parsecs wide, and the gas fills much of the disc. So clouds do collide. New blue stars light up.' : 'The blue stars die, little gas is left, and the stars’ orbits have been shuffled. That is an elliptical in all but name.'],
   }),
 ];
