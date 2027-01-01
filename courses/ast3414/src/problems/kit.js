@@ -70,3 +70,14 @@ export const kase = (src, v, want, o = {}) => ({ src, v, want, note: o.note ?? n
 export const known = (v, want) => [kase('Flux, worked by hand', v, want)];
 /** Three figures for words and labels outside TeX. */
 export const r3 = (x) => String(Number(Number(x).toPrecision(3)));
+
+/**
+ * The same order every time, but one that gives nothing away: each answer goes where a hash of its words puts it.
+ * The banks often write the right answer first. A choice of two keeps its order.
+ */
+const spot = (s) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261) % 9973;
+const order = (id, list) => (list.length < 3 ? list : [...list].sort((a, b) => spot(id + a.label) - spot(id + b.label)));
+export const mixed = (p) => ({
+  ...p,
+  parts: p.parts.map((x) => (x.kind !== 'choice' ? x : { ...x, options: typeof x.options === 'function' ? ($) => order(p.id, x.options($)) : order(p.id, x.options) })),
+});
