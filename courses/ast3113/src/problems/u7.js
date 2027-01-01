@@ -71,7 +71,7 @@ export const U7 = [
   base('5', '7.3', 'ring', {
     title: 'When the ring is empty', level: 3, lab: 'disc',
     vars: { r: choice([0.7, '0.7 AU'], [1, '1 AU'], [1.5, '1.5 AU'], [5.2, '5.2 AU'], [8, '8 AU']), f: range(1, 4, 1, '') },
-    derive: ($) => ({ s: Number(solids($.r, $.f).toFixed(1)) }),
+    derive: ($) => ({ s: Number(solids($.r, $.f).toPrecision(4)) }),
     text: (T, $) => `A seed planet grows at ${T.r} from the young Sun. The disc there holds ${$.s} kg of solids on each square metre. The seed sweeps up all within 3.464 Hill radii on each side, so it stops at M = (4π × 3.464 r²Σ)^(3/2)/(3M_Sun)^(1/2). The Sun has 1.989 × $10^{30}$ kg, 1 AU is 1.496 × $10^{11}$ m, and the Earth has 5.972 × $10^{24}$ kg. What mass does it reach, in Earth masses? How far did it reach on each side? The Hill radius is r(M/3M_Sun)^(1/3).`,
     parts: [
       num('M', ($) => (4 * PI * 3.464 * ($.r * AU) ** 2 * $.s) ** 1.5 / sqrt(3 * SUN) / EARTH, 'Earth masses', { label: 'mass', tol: 0.03, traps: [[($) => (4 * PI * 3.464 * $.r ** 2 * AU ** 2 * $.s) / EARTH, 'Take the power 3/2 and divide by the square root.']] }),
