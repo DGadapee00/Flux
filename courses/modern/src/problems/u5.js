@@ -5,7 +5,7 @@ import { bank, choice, n3, pick, range, val } from './kit.js';
 const { list, q } = bank('u5');
 export const U5 = list;
 const { sqrt, tanh, atanh, abs, cosh, sinh, exp, log } = Math;
-const c = 299792458;
+const c = 2.998e8;
 const ME = REST.electron;
 const b2 = (lo, hi, step = 0.01) => range(lo, hi, step);
 
@@ -120,7 +120,7 @@ q('9', '2.3', 'momentum', 1, {
   title: 'Momentum in a ring', varies: 'the particle',
   vars: { who: choice(['proton', 'proton', 938.3], ['electron', 'electron', 0.511], ['muon', 'muon', 105.7]), b: b2(0.3, 0.95) },
   derive: ($) => ({ m: { proton: 938.3, electron: 0.511, muon: 105.7 }[$.who] }),
-  text: (T, $) => `A ${T.who} has a rest energy of ${$.m} MeV. It moves at ${T.b}c. What is its momentum, in MeV/c?`,
+  text: (T, $) => `${$.who === 'electron' ? 'An' : 'A'} ${T.who} has a rest energy of ${$.m} MeV. It moves at ${T.b}c. What is its momentum, in MeV/c?`,
   parts: [val('p', 'momentum', 'MeV/c', ($) => gammaOf($.b) * $.b * $.m, [[($) => $.b * $.m, 'That is mv. At this speed you need γmv.'], [($) => gammaOf($.b) * $.m, 'That is the total energy. Multiply by v/c.']])],
   hints: ['In these units, pc = γβ times mc².', 'Find γ first.'],
   steps: ($) => [String.raw`$\gamma = ${n3(gammaOf($.b))}$`, String.raw`$pc = ${n3(gammaOf($.b))}\times${$.b}\times${$.m} = ${n3(gammaOf($.b) * $.b * $.m)}$ MeV`],
@@ -144,6 +144,8 @@ q('10', '2.3', 'energy', 1, {
 q('11', '2.3', 'energy', 2, {
   title: 'Electrons in a tube', lab: 'push', varies: 'the machine',
   vars: { what: choice(['x', 'an X-ray tube'], ['em', 'an electron microscope'], ['dg', 'a small accelerator']), kV: range(60, 900, 10, 'kV') },
+  // X-ray tubes reach about 450 kV, and most electron microscopes work between 60 and 300 kV.
+  valid: ($) => $.kV <= { x: 450, em: 300, dg: 900 }[$.what],
   text: (T) => `In ${T.what}, electrons start at rest and cross a voltage of ${T.kV} kV. An electron’s rest energy is 511 keV. Find γ and the speed. What speed would Newton’s formula give?`,
   parts: [
     val('g', 'γ', '', ($) => 1 + $.kV / (ME * 1000), [[($) => $.kV / (ME * 1000), 'γ is the total energy over mc². Add the rest energy to the kinetic energy.']], { tol: 0.005 }),
@@ -206,7 +208,7 @@ q('15', '2.4', 'massenergy', 1, {
     ['first', 'The first. It holds more energy', 'Every joule inside adds 1/c² to the mass. For these it is far below what any scale can show.'],
     ['same', 'They are the same. They have the same atoms', 'The atoms are the same, but their energy is not. Mass counts all the energy inside.'],
     ['second', 'The second', 'It gave energy away, and mass went with it.'],
-    ['nuc', 'Neither. Only nuclear energy has mass', 'Energy of every kind counts. Nuclear energies are large enough to be measured on a scale.'],
+    ['nuc', 'Neither. Only nuclear energy has mass', 'Energy of every kind counts. Nuclear energies are large enough to show in the measured masses of atoms.'],
   ], 'first')],
   hints: ['E = mc² does not ask what kind of energy it is.', 'Which one holds more energy?'],
   steps: () => [String.raw`$\Delta m = \Delta E/c^2$. Heat a litre of tea by 80 °C and you add about $3\times10^5$ J, or $4\times10^{-12}$ kg.`],
@@ -243,7 +245,7 @@ q('17', '2.4', 'invariant', 3, {
 });
 q('18', '2.4', 'invariant', 2, {
   title: 'Two lumps become one', lab: 'collide', varies: 'what collides',
-  vars: { what: choice(['nuc', 'nuclei'], ['clump', 'clumps of matter']), m: range(0.5, 2, 0.1, 'GeV/c²'), p: range(0.5, 6, 0.1, 'GeV/c') },
+  vars: { what: choice(['nuc', 'particles'], ['clump', 'clumps of matter']), m: range(0.5, 2, 0.1, 'GeV/c²'), p: range(0.5, 6, 0.1, 'GeV/c') },
   text: (T) => `Two equal ${T.what} have a mass of ${T.m} GeV/c² each. One is at rest. The other hits it with a momentum of ${T.p} GeV/c, and they stick. Find the mass of the lump and its speed.`,
   parts: [
     val('M', 'mass of the lump', 'GeV/c²', ($) => sqrt(2 * $.m * ($.m + sqrt($.m ** 2 + $.p ** 2))), [[($) => 2 * $.m, 'Mass is not added up piece by piece. Some of the energy of motion becomes mass.'], [($) => $.m + sqrt($.m ** 2 + $.p ** 2), 'That is the total energy. Take the momentum out, as squares.']]),
@@ -274,7 +276,7 @@ q('20', '2.3', 'energy', 3, {
   title: 'The last one percent', varies: 'the particle',
   vars: { who: choice(['proton', 'proton', 938.3], ['electron', 'electron', 0.511], ['muon', 'muon', 105.7]), a: choice([0.8, '0.8'], [0.9, '0.9'], [0.95, '0.95']) },
   derive: ($) => ({ m: { proton: 938.3, electron: 0.511, muon: 105.7 }[$.who] }),
-  text: (T, $) => `A ${T.who} has a rest energy of ${$.m} MeV. How much work takes it from ${T.a}c to 0.99c? How much more takes it from 0.99c to 0.999c?`,
+  text: (T, $) => `${$.who === 'electron' ? 'An' : 'A'} ${T.who} has a rest energy of ${$.m} MeV. How much work takes it from ${T.a}c to 0.99c? How much more takes it from 0.99c to 0.999c?`,
   parts: [
     val('w1', 'first step', 'MeV', ($) => (gammaOf(0.99) - gammaOf($.a)) * $.m, [[($) => 0.5 * $.m * (0.99 ** 2 - $.a ** 2), 'Work is the change in (γ − 1)mc², not in ½mv².'], [($) => (gammaOf(0.99) - 1) * $.m, 'That is the work from rest. Take away what it had already.']]),
     val('w2', 'second step', 'MeV', ($) => (gammaOf(0.999) - gammaOf(0.99)) * $.m, [[($) => 0.5 * $.m * (0.999 ** 2 - 0.99 ** 2), 'The speed hardly grows, but γ triples.']]),

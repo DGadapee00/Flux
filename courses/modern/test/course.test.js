@@ -194,7 +194,8 @@ test('each answer is found a second way, and right and wrong answers are told ap
         const want = part.get(inst.$);
         assert.ok(other && part.id in other, `${p.id} ${part.id} has no second method`);
         if (Math.abs(want) < (part.abs || 0)) assert.ok(Math.abs(want - other[part.id]) < 1e-6, `${p.id} ${part.id}`);
-        else near(want, other[part.id], 1e-3, `${p.id} ${part.id}`);
+        // The answer uses the constants as printed, and the second method the full ones.
+        else near(want, other[part.id], Math.max(5e-3, part.tol / 4), `${p.id} ${part.id}`);
         assert.equal(grade(part, inst.$, String(want)).correct, true, p.id);
         assert.equal(grade(part, inst.$, String(want * 1.3 + (want === 0 ? 1 : 0))).correct, false, p.id);
         for (const [trap, why] of part.traps) assert.ok(typeof trap(inst.$) === 'number' && why, `${p.id} trap`);
@@ -205,7 +206,7 @@ test('each answer is found a second way, and right and wrong answers are told ap
         const s = lab.defaultState();
         lab.applyScenario(p.sim.scenario, s);
         p.sim.setup(s, inst.$);
-        for (const [id, got] of Object.entries(p.sim.read(lab.compute(s)))) near(got, p.parts.find((x) => x.id === id).get(inst.$), 1e-3, `${p.id} in the lab`);
+        for (const [id, got] of Object.entries(p.sim.read(lab.compute(s)))) near(got, p.parts.find((x) => x.id === id).get(inst.$), 5e-3, `${p.id} in the lab`);
       } else assert.ok(!p.lab, `${p.id} opens a lab without setting it up`);
     }
     // A named slip must be a wrong answer in most versions, and not match by accident.
@@ -215,6 +216,32 @@ test('each answer is found a second way, and right and wrong answers are told ap
       assert.ok(hit <= 4, `${p.id} ${part.id}: a trap is marked right ${hit} times in 20`);
     }
   }
+});
+
+/** The value of a piece of TeX that holds numbers only, or null. */
+function sum(tex) {
+  const arg = String.raw`\{((?:[^{}]|\{[^{}]*\})*)\}`;
+  let s = tex.replace(/\{,\}/g, '').replace(/\\left|\\right|\\,|\\;|\^\\circ|\\text\{[^}]*\}/g, '').replace(/\\[td]?frac1\{/g, '\\frac{1}{').replace(/\\[td]frac/g, '\\frac');
+  for (let i = 0; i < 4; i++) s = s.replace(new RegExp(String.raw`\\frac${arg}${arg}`, 'g'), '(($1)/($2))').replace(new RegExp(String.raw`\\sqrt${arg}`, 'g'), 'Math.sqrt($1)');
+  s = s.replace(new RegExp(String.raw`\^${arg}`, 'g'), '**($1)').replace(/\^(\d)/g, '**$1').replace(/\\times/g, '*').replace(/\\pi/g, '*Math.PI*').replace(/\\(ln|sin|cos|tan)[\\,]*/g, ' @$1 ').replace(/\*\s*\*(?=Math)/g, '*').replace(/(^|[(/+-])\s*\*Math/g, '$1Math').replace(/PI\*\s*(\*|\)|$)/g, 'PI$1').replace(/(\d|\))\s*\(/g, '$1*(').replace(/Math\.sqrt\*/g, 'Math.sqrt').replace(/\*\*\*\(/g, '**(').replace(/(\d|\))Math/g, '$1*Math').replace(/\*\*\*/g, '**');
+  if (!/\d/.test(s) || /[a-zA-Z\\@{}]/.test(s.replace(/Math\.(sqrt|PI)/g, '').replace(/(\d)e(?=-?\d)/g, '$1'))) return null;
+  try { const v = Function(`return ${s}`)(); return Number.isFinite(v) ? v : null; } catch { return null; }
+}
+test('the sums printed in the steps are right', () => {
+  let checked = 0;
+  for (const p of PROBLEMS) for (let seed = 0; seed < 12; seed++) {
+    for (const step of render(instance(p, seed)).steps) for (const [, tex] of step.matchAll(/\$([^$]+)\$/g)) {
+      const sides = tex.split('=').map((x) => x.trim());
+      for (let i = 1; i < sides.length; i++) {
+        const [l, r] = [sum(sides[i - 1]), sum(sides[i])];
+        if (l === null || r === null) continue;
+        checked++;
+        // Inputs are rounded to four figures, and a difference or a power makes that larger.
+        assert.ok(Math.abs(l - r) <= 0.003 * Math.max(Math.abs(l), Math.abs(r)), `${p.id}: ${tex} gives ${l}`);
+      }
+    }
+  }
+  assert.ok(checked > 800, `only ${checked} sums were read`);
 });
 
 test('a problem does not ask for a number that its lab shows on a control', async () => {

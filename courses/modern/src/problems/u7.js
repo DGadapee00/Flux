@@ -2,6 +2,7 @@
 import { CL, H, HC, MEC2, QE } from '@flux/subjects/physics/modern-light.js';
 import { KEV, KJ, fermiOf, massOf } from '@flux/subjects/physics/modern-many.js';
 import { bank, choice, n3, pick, range, val } from './kit.js';
+import * as P from './printed.js';
 
 const { list, q } = bank('u7');
 export const U7 = list;
@@ -9,25 +10,26 @@ const { sqrt, PI, exp, log } = Math;
 const ME = 9.1093837139e-31;
 const AMU = 1.66053906892e-27;
 const NA = 6.02214076e23;
-const ave = (gas, T) => sqrt((8 * KJ * T) / (PI * massOf(gas)));
+const mass = (gas) => ({ nitrogen: 28, helium: 4, hydrogen: 2.02, carbon: 44 })[gas] * P.UKG;
+const ave = (gas, T) => sqrt((8 * P.KJ * T) / (PI * mass(gas)));
 const GAS = choice(['nitrogen', 'nitrogen (28 u)'], ['helium', 'helium (4.00 u)'], ['hydrogen', 'hydrogen (2.02 u)'], ['carbon', 'carbon dioxide (44 u)']);
 const METAL = { copper: 8.47, silver: 5.86, gold: 5.9 };
 
 q('1', '7.1', 'speeds', 1, {
   title: 'How fast is the air?', lab: 'gas-speeds', varies: 'the gas',
   vars: { gas: GAS, T: range(200, 900, 10, 'K') },
-  text: (T) => `A bottle holds ${T.gas} at ${T.T} K. What is the average speed of a molecule? Use v = √(8kT/πm), k = 1.381 × 10⁻²³ J/K and 1 u = 1.661 × 10⁻²⁷ kg.`,
-  parts: [val('v', 'average speed', 'm/s', ($) => ave($.gas, $.T), [[($) => sqrt((3 * KJ * $.T) / massOf($.gas)), 'That is the root of the mean square. It is 8% larger.'], [($) => sqrt((2 * KJ * $.T) / massOf($.gas)), 'That is the most likely speed.']])],
+  text: (T) => `A bottle holds ${T.gas} at ${T.T} K. What is the average speed of its particles? Use v = √(8kT/πm), k = 1.381 × 10⁻²³ J/K and 1 u = 1.661 × 10⁻²⁷ kg.`,
+  parts: [val('v', 'average speed', 'm/s', ($) => ave($.gas, $.T), [[($) => sqrt((3 * P.KJ * $.T) / mass($.gas)), 'That is the root of the mean square. It is 8% larger.'], [($) => sqrt((2 * P.KJ * $.T) / mass($.gas)), 'That is the most likely speed.']])],
   hints: ['First the mass in kg.', 'Then put it into the root.'],
-  steps: ($) => [String.raw`$m = ${n3(massOf($.gas))}$ kg`, String.raw`$v = \sqrt{\frac{8\times1.381\times10^{-23}\times${$.T}}{\pi\times${n3(massOf($.gas))}}} = ${n3(ave($.gas, $.T))}$ m/s`],
+  steps: ($) => [String.raw`$m = ${n3(mass($.gas))}$ kg`, String.raw`$v = \sqrt{\frac{8\times1.381\times10^{-23}\times${$.T}}{\pi\times${n3(mass($.gas))}}} = ${n3(ave($.gas, $.T))}$ m/s`],
   second: ($) => ({ v: sqrt((8 * 8.314462618 * $.T) / (PI * massOf($.gas) * NA)) }),
   sim: { scenario: 'air', setup(s, $) { s.gas = $.gas; s.T = $.T; }, read: (x) => ({ v: x.ave }) },
   cases: [['nitrogen at 300 K', { gas: 'nitrogen', T: 300 }, { v: 476 }]],
 });
 q('2', '7.1', 'speeds', 1, {
   title: 'Two gases in one room', kind: 'conceptual', varies: 'the pair',
-  vars: { p: choice(['a', 'helium and nitrogen'], ['b', 'hydrogen and oxygen']) },
-  text: (T) => `A room holds a little of ${T.p}. All is at one temperature. Which molecules have the larger average kinetic energy of flight?`,
+  vars: { p: choice(['a', 'helium and some nitrogen'], ['b', 'neon and some oxygen']) },
+  text: (T) => `A bottle holds some ${T.p}, at one temperature. Which particles have the larger average kinetic energy of flight?`,
   parts: [pick('a', 'the larger energy', [
     ['same', 'Neither. The averages are equal', 'The average is 3kT/2. The lighter ones make up for their mass with speed.'],
     ['light', 'The lighter ones, since they are faster', 'They are faster, by just enough to have the same energy.'],
@@ -39,37 +41,38 @@ q('2', '7.1', 'speeds', 1, {
 });
 q('3', '7.1', 'speeds', 2, {
   title: 'Energy of one molecule', varies: 'the place',
-  vars: { w: choice(['lung', 'In warm air'], ['oven', 'In a gas flame'], ['space', 'In a thin cloud in space']), T: range(100, 1800, 50, 'K') },
+  vars: { w: choice(['lung', 'In the air of an oven'], ['oven', 'In a gas flame'], ['space', 'In a thin cloud in space']), T: range(100, 2200, 50, 'K') },
+  valid: ($) => ({ lung: $.T >= 300 && $.T <= 550, oven: $.T >= 1500, space: $.T <= 1000 })[$.w],
   text: (T) => `${T.w} the temperature is ${T.T} K. What is the average kinetic energy of a molecule’s flight, in eV? How many times would it have to be larger to lift a hydrogen atom by 10.2 eV? Use k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
-    val('K', 'average energy', 'eV', ($) => 1.5 * KEV * $.T, [[($) => KEV * $.T, 'Flight in three directions gives 3/2 kT.']]),
-    val('r', 'times larger', '', ($) => 10.2 / (1.5 * KEV * $.T), [[($) => 1.5 * KEV * $.T / 10.2, 'Turn it over.'], [($) => 10.2 / (KEV * $.T), 'Use the average, 3/2 kT.']]),
+    val('K', 'average energy', 'eV', ($) => 1.5 * P.KEV * $.T, [[($) => P.KEV * $.T, 'Flight in three directions gives 3/2 kT.']]),
+    val('r', 'times larger', '', ($) => 10.2 / (1.5 * P.KEV * $.T), [[($) => 1.5 * P.KEV * $.T / 10.2, 'Turn it over.'], [($) => 10.2 / (P.KEV * $.T), 'Use the average, 3/2 kT.']]),
   ],
   hints: ['K = 3kT/2.', 'Then 10.2 eV over that.'],
-  steps: ($) => [String.raw`$1.5\times8.617\times10^{-5}\times${$.T} = ${n3(1.5 * KEV * $.T)}$ eV`, String.raw`$10.2/${n3(1.5 * KEV * $.T)} = ${n3(10.2 / (1.5 * KEV * $.T))}$. So gas at this temperature does not glow by collisions.`],
+  steps: ($) => [String.raw`$1.5\times8.617\times10^{-5}\times${$.T} = ${n3(1.5 * P.KEV * $.T)}$ eV`, String.raw`$10.2/${n3(1.5 * P.KEV * $.T)} = ${n3(10.2 / (1.5 * P.KEV * $.T))}$. So gas at this temperature does not glow by collisions.`],
   second: ($) => ({ K: (1.5 * KJ * $.T) / QE, r: (10.2 * QE) / (1.5 * KJ * $.T) }),
   cases: [['300 K', { w: 'lung', T: 300 }, { K: 0.03878, r: 263 }]],
 });
 q('4', '7.1', 'tail', 3, {
   title: 'A few degrees more', varies: 'the process',
-  vars: { E: choice([0.5, 'water leaves a wet cloth, and needs about 0.5 eV for a molecule'], [0.7, 'food spoils by a reaction that needs 0.7 eV for a molecule'], [1.0, 'a plastic breaks down by a reaction that needs 1.0 eV']), a: range(275, 295, 1, 'K'), d: range(8, 20, 1, 'K') },
-  text: (T, $) => `In one case, ${T.E}. The rate goes as e^(−E/kT). Find this factor at ${T.a} K. By what ratio does the rate grow if it gets ${T.d} K warmer? Use k = 8.617 × 10⁻⁵ eV/K.`,
+  vars: { E: choice([0.5, 'Water dries from a cloth. Each molecule needs about 0.5 eV to leave'], [0.7, 'Food spoils by a reaction that needs 0.7 eV for each molecule'], [1.0, 'A plastic breaks down by a reaction that needs 1.0 eV for each molecule']), a: range(275, 295, 1, 'K'), d: range(8, 20, 1, 'K') },
+  text: (T, $) => `${T.E}. The rate goes as e^(−E/kT). Find this factor at ${T.a} K. By what ratio does the rate grow if it gets ${T.d} K warmer? Use k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
-    val('f', 'factor at the lower temperature', '', ($) => exp(-$.E / (KEV * $.a)), [[($) => exp(-$.E / (1.5 * KEV * $.a)), 'In the exponent stands kT itself.']], { tol: 0.04 }),
-    val('r', 'ratio of the rates', '', ($) => exp(($.E / KEV) * (1 / $.a - 1 / ($.a + $.d))), [[($) => ($.a + $.d) / $.a, 'The rate does not go as T. It goes as e^(−E/kT).'], [($) => exp(-($.E / KEV) * (1 / $.a - 1 / ($.a + $.d))), 'Turn it over: it gets faster.']]),
+    val('f', 'factor at the lower temperature', '', ($) => exp(-$.E / (P.KEV * $.a)), [[($) => exp(-$.E / (1.5 * P.KEV * $.a)), 'In the exponent stands kT itself.']], { tol: 0.04 }),
+    val('r', 'ratio of the rates', '', ($) => exp(($.E / P.KEV) * (1 / $.a - 1 / ($.a + $.d))), [[($) => ($.a + $.d) / $.a, 'The rate does not go as T. It goes as e^(−E/kT).'], [($) => exp(-($.E / P.KEV) * (1 / $.a - 1 / ($.a + $.d))), 'Turn it over: it gets faster.']]),
   ],
   hints: ['Work out E/kT first. It has no unit.', 'The ratio is e to the difference of the two exponents.'],
-  steps: ($) => { const x = $.E / KEV / $.a; const y = $.E / KEV / ($.a + $.d); return [String.raw`$E/kT = ${n3(x)}$, and $e^{-${n3(x)}} = ${n3(exp(-x))}$`, String.raw`Warmer: $E/kT = ${n3(y)}$`, String.raw`Ratio: $e^{${n3(x)}-${n3(y)}} = ${n3(exp(x - y))}$`, 'The average energy grew by a few percent. The tail grew far more.']; },
+  steps: ($) => { const x = $.E / P.KEV / $.a; const y = $.E / P.KEV / ($.a + $.d); return [String.raw`$E/kT = ${n3(x)}$, and $e^{-${n3(x)}} = ${n3(exp(-x))}$`, String.raw`Warmer: $E/kT = ${n3(y)}$`, String.raw`Ratio: $e^{${n3(x)}-${n3(y)}} = ${n3(exp(x - y))}$`, 'The average energy grew by a few percent. The tail grew far more.']; },
   second: ($) => { const J = $.E * QE; return { f: exp(-J / (KJ * $.a)), r: exp((J * $.d) / (KJ * $.a * ($.a + $.d))) }; },
-  cases: [['0.5 eV, 290 K and 10 K', { E: 0.5, a: 290, d: 10 }, { f: 2.05e-9, r: 1.949 }]],
+  cases: [['0.5 eV, 290 K and 10 K', { E: 0.5, a: 290, d: 10 }, { f: 2.044e-9, r: 1.949 }]],
 });
 q('5', '7.2', 'fermi', 1, {
   title: 'Is the state taken?', lab: 'occupancy', varies: 'the metal and the side',
   vars: { s: choice([1, 'above'], [-1, 'below']), E: range(0.02, 0.2, 0.01, 'eV'), T: range(200, 1200, 50, 'K') },
   text: (T) => `In a metal at ${T.T} K, a state for one electron lies ${T.E} eV ${T.s} the chemical potential μ. What is the chance that it is filled? Use k = 8.617 × 10⁻⁵ eV/K.`,
-  parts: [val('n', 'chance that it is filled', '', ($) => 1 / (exp(($.s * $.E) / (KEV * $.T)) + 1), [[($) => 1 / (exp((-$.s * $.E) / (KEV * $.T)) + 1), 'That is the chance that it is empty. Watch the sign of E − μ.'], [($) => exp((-$.s * $.E) / (KEV * $.T)), 'That is the classical rule. Electrons need the +1.']])],
+  parts: [val('n', 'chance that it is filled', '', ($) => 1 / (exp(($.s * $.E) / (P.KEV * $.T)) + 1), [[($) => 1 / (exp((-$.s * $.E) / (P.KEV * $.T)) + 1), 'That is the chance that it is empty. Watch the sign of E − μ.'], [($) => exp((-$.s * $.E) / (P.KEV * $.T)), 'That is the classical rule. Electrons need the +1.']])],
   hints: ['x = (E − μ)/kT. It is negative below μ.', 'n = 1/(eˣ + 1).'],
-  steps: ($) => { const x = ($.s * $.E) / (KEV * $.T); return [String.raw`$kT = ${n3(KEV * $.T)}$ eV, so $x = ${n3(x)}$`, String.raw`$\frac{1}{e^{${n3(x)}}+1} = ${n3(1 / (exp(x) + 1))}$`]; },
+  steps: ($) => { const x = ($.s * $.E) / (P.KEV * $.T); return [String.raw`$kT = ${n3(P.KEV * $.T)}$ eV, so $x = ${n3(x)}$`, String.raw`$\frac{1}{e^{${n3(x)}}+1} = ${n3(1 / (exp(x) + 1))}$`]; },
   second: ($) => { const w = exp((-$.s * $.E * QE) / (KJ * $.T)); return { n: w / (1 + w) }; },
   sim: { scenario: 'metal', setup(s, $) { s.E = $.s * $.E; s.T = $.T; s.kind = 'fermi'; }, read: (x) => ({ n: x.n }) },
   cases: [['0.05 eV above at 300 K', { s: 1, E: 0.05, T: 300 }, { n: 0.1263 }]],
@@ -81,11 +84,11 @@ q('6', '7.2', 'fermi', 3, {
   text: (T, $) => `In ${T.m} there are ${$.n} × 10²² free electrons in a cm³. They fill the lowest states up to the Fermi energy, E = (ħc)²(3π²n)^(2/3)/(2mc²). Find it. Find the speed of the fastest electrons as a share of c. Use ħc = 197.3 eV nm and mc² = 511,000 eV. Then find kT at ${T.T} K as a percentage of the Fermi energy, with k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
     val('E', 'Fermi energy', 'eV', ($) => fermiOf($.n * 1e22), [[($) => fermiOf($.n * 1e22) * 2 ** (2 / 3), 'Each state of motion holds two electrons. The 3 in 3π² has that in it.']]),
-    val('b', 'highest speed', 'c', ($) => sqrt((2 * fermiOf($.n * 1e22)) / MEC2), [[($) => sqrt(fermiOf($.n * 1e22) / MEC2), 'K = mv²/2, so v² = 2K/m.']]),
-    val('p', 'kT against it', '%', ($) => (100 * KEV * $.T) / fermiOf($.n * 1e22), [[($) => (KEV * $.T) / fermiOf($.n * 1e22), 'That is the share. For a percentage, multiply by 100.']]),
+    val('b', 'highest speed', 'c', ($) => sqrt((2 * fermiOf($.n * 1e22)) / P.MEC2), [[($) => sqrt(fermiOf($.n * 1e22) / P.MEC2), 'K = mv²/2, so v² = 2K/m.']]),
+    val('p', 'kT against it', '%', ($) => (100 * P.KEV * $.T) / fermiOf($.n * 1e22), [[($) => (P.KEV * $.T) / fermiOf($.n * 1e22), 'That is the share. For a percentage, multiply by 100.']]),
   ],
   hints: ['1 cm³ is 10²¹ nm³. So n is tens of electrons in a nm³.', 'β = √(2E/mc²).'],
-  steps: ($) => { const d = $.n * 10; const kf = (3 * PI * PI * d) ** (1 / 3); const E = fermiOf($.n * 1e22); return [String.raw`$n = ${n3(d)}$ per nm³, so $(3\pi^2n)^{1/3} = ${n3(kf)}$ per nm`, String.raw`$E = \frac{(197.3\times${n3(kf)})^2}{2\times511{,}000} = ${n3(E)}$ eV`, String.raw`$v/c = \sqrt{2\times${n3(E)}/511{,}000} = ${n3(sqrt((2 * E) / MEC2))}$`, String.raw`$kT = ${n3(KEV * $.T)}$ eV, which is ${n3((100 * KEV * $.T) / E)}%`]; },
+  steps: ($) => { const d = $.n * 10; const kf = (3 * PI * PI * d) ** (1 / 3); const E = fermiOf($.n * 1e22); return [String.raw`$n = ${n3(d)}$ per nm³, so $(3\pi^2n)^{1/3} = ${n3(kf)}$ per nm`, String.raw`$E = \frac{(197.3\times${n3(kf)})^2}{2\times511{,}000} = ${n3(E)}$ eV`, String.raw`$v/c = \sqrt{2\times${n3(E)}/511{,}000} = ${n3(sqrt((2 * E) / P.MEC2))}$`, String.raw`$kT = ${n3(P.KEV * $.T)}$ eV, which is ${n3((100 * P.KEV * $.T) / E)}%`]; },
   second: ($) => { const hb = H / (2 * PI); const p = hb * (3 * PI * PI * $.n * 1e28) ** (1 / 3); const J = (p * p) / (2 * ME); return { E: J / QE, b: p / ME / CL, p: (100 * KJ * $.T) / J }; },
   cases: [['copper at 300 K', { m: 'copper', T: 300 }, { E: 7.03, b: 0.005246, p: 0.3676 }]],
 });
@@ -119,14 +122,14 @@ q('8', '7.2', 'bose', 1, {
 q('9', '7.2', 'bose', 2, {
   title: 'Photons in one state', varies: 'the light',
   vars: { w: choice(['star', 'the surface of a star'], ['spark', 'an electric spark'], ['arc', 'the middle of a welding arc']), T: range(4500, 9000, 100, 'K'), nm: choice([1000, '1000'], [1500, '1500'], [3000, '3000']) },
-  derive: ($) => ({ x: HC / $.nm / (KEV * $.T) }),
-  text: (T) => `Take ${T.w}, where it is ${T.T} K, and light of ${T.nm} nm. Photons have μ = 0. What is hf/kT? How many photons are there on average in one state? Use hc = 1240 eV nm and k = 8.617 × 10⁻⁵ eV/K.`,
+  derive: ($) => ({ x: P.HC / $.nm / (P.KEV * $.T) }),
+  text: (T) => `At ${T.w} it is ${T.T} K. Think of the light there at ${T.nm} nm. Photons have μ = 0. What is hf/kT? How many photons are there on average in one state? Use hc = 1240 eV nm and k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
     val('x', 'hf/kT', '', ($) => $.x, [[($) => 1 / $.x, 'Turn it over.']]),
     val('n', 'mean number', '', ($) => 1 / (exp($.x) - 1), [[($) => 1 / (exp($.x) + 1), 'Photons are bosons. The sign is minus.'], [($) => exp(-$.x), 'The classical rule is only right for large x.']], { tol: 0.03 }),
   ],
   hints: ['hf = 1240/λ in eV.', 'n = 1/(eˣ − 1).'],
-  steps: ($) => [String.raw`$hf = ${n3(HC / $.nm)}$ eV and $kT = ${n3(KEV * $.T)}$ eV`, String.raw`$x = ${n3($.x)}$`, String.raw`$n = \frac{1}{e^{${n3($.x)}}-1} = ${n3(1 / (exp($.x) - 1))}$. In a laser beam it can be many millions.`],
+  steps: ($) => [String.raw`$hf = ${n3(P.HC / $.nm)}$ eV and $kT = ${n3(P.KEV * $.T)}$ eV`, String.raw`$x = ${n3($.x)}$`, String.raw`$n = \frac{1}{e^{${n3($.x)}}-1} = ${n3(1 / (exp($.x) - 1))}$. In a laser beam it can be many millions.`],
   second: ($) => { const x = (H * CL) / ($.nm * 1e-9 * KJ * $.T); let s = 0; for (let k = 1; k < 400; k++) s += exp(-k * x); return { x, n: s }; },
   valid: ($) => $.x < 3,
   cases: [['1000 nm at 5800 K', { w: 'star', T: 5800, nm: 1000 }, { x: 2.481, n: 0.0913 }]],
@@ -134,21 +137,21 @@ q('9', '7.2', 'bose', 2, {
 q('10', '7.2', 'bose', 3, {
   title: 'Cold enough to merge', varies: 'the atoms',
   vars: { a: choice([86.91, 'rubidium-87 atoms (86.9 u)'], [22.99, 'sodium-23 atoms (23.0 u)']), nK: range(80, 600, 10, 'nK') },
-  derive: ($) => { const m = $.a * AMU; return { m, lam: H / sqrt(2 * PI * m * KJ * $.nK * 1e-9) }; },
+  derive: ($) => { const m = $.a * AMU; return { m, lam: P.H / sqrt(2 * PI * m * P.KJ * $.nK * 1e-9) }; },
   text: (T) => `A cloud of ${T.a} in a magnetic trap is cooled to ${T.nK} nK. Find the typical length of an atom’s wave, λ = h/√(2πmkT), in nm. The atoms fall into one state when there are 2.61 of them in a cube of side λ. How many atoms in a cm³ is that? Use h = 6.626 × 10⁻³⁴ J s, k = 1.381 × 10⁻²³ J/K and 1 u = 1.661 × 10⁻²⁷ kg.`,
   parts: [
     val('l', 'length of the wave', 'nm', ($) => $.lam * 1e9, [[($) => ($.lam * 1e9) / sqrt(1000), 'nK is 10⁻⁹ K.'], [($) => $.lam * 1e9 * sqrt(2 * PI), 'The 2π belongs under the root.']]),
     val('n', 'atoms in a cm³', '', ($) => (2.61 / $.lam ** 3) * 1e-6, [[($) => 2.61 / $.lam ** 3, 'That is for a m³.'], [($) => (1 / $.lam ** 3) * 1e-6, 'The number in the cube is 2.61.']], { tol: 0.04 }),
   ],
   hints: ['m = mass in u × 1.661 × 10⁻²⁷ kg.', 'n = 2.61/λ³. A m³ is 10⁶ cm³.'],
-  steps: ($) => [String.raw`$m = ${n3($.m)}$ kg and $kT = ${n3(KJ * $.nK * 1e-9)}$ J`, String.raw`$\lambda = ${n3($.lam * 1e9)}$ nm`, String.raw`$n = 2.61/\lambda^3 = ${n3((2.61 / $.lam ** 3) * 1e-6)}$ per cm³. That is a hundred thousand times thinner than air, or more.`],
+  steps: ($) => [String.raw`$m = ${n3($.m)}$ kg and $kT = ${n3(P.KJ * $.nK * 1e-9)}$ J`, String.raw`$\lambda = ${n3($.lam * 1e9)}$ nm`, String.raw`$n = 2.61/\lambda^3 = ${n3((2.61 / $.lam ** 3) * 1e-6)}$ per cm³. That is a hundred thousand times thinner than air, or more.`],
   second: ($) => { const T = $.nK * 1e-9; const mc2 = ($.a * 931494102.4); const l = HC / sqrt(2 * PI * mc2 * KEV * T); return { l, n: 2.61 / (l * 1e-7) ** 3 }; },
   cases: [['rubidium at 170 nK', { a: 86.91, nK: 170 }, { l: 454, n: 2.79e13 }]],
 });
 q('11', '7.3', 'laser', 1, {
   title: 'Why not with heat?', kind: 'conceptual', varies: 'the source',
   vars: { w: choice(['oven', 'put it in a very hot oven'], ['flame', 'hold it in a flame']) },
-  text: (T) => `To make a laser, someone takes a rod of atoms and wants to ${T.w}, to lift the atoms. Can this give more atoms in the upper level than in the lower?`,
+  text: (T) => `Someone wants to lift the atoms in a laser rod with heat alone, and plans to ${T.w}. Can this put more atoms in the upper level than in the lower?`,
   parts: [pick('a', 'the answer', [
     ['no', 'No. With heat the upper level always has fewer, at any temperature', 'The ratio is e^(−E/kT). It is less than one however large T is.'],
     ['hot', 'Yes, if it is hot enough', 'As T grows, the ratio comes close to one. It never passes it.'],
@@ -160,21 +163,21 @@ q('11', '7.3', 'laser', 1, {
 });
 q('12', '7.3', 'tail', 2, {
   title: 'Lifted by warmth alone', varies: 'the light',
-  vars: { nm: choice([694.3, 'The upper level of a ruby laser lies 694.3 nm of light above the ground'], [10600, 'The levels of a carbon dioxide laser differ by light of 10,600 nm'], [1064, 'The levels of a glass laser differ by light of 1064 nm']), T: range(290, 1500, 10, 'K') },
-  derive: ($) => ({ x: HC / $.nm / (KEV * $.T) }),
-  text: (T) => `${T.nm}. The rod or gas is at ${T.T} K, and nothing pumps it. How far apart are the two levels, in eV? For each atom in the lower level, how many are in the upper one? Use hc = 1240 eV nm and k = 8.617 × 10⁻⁵ eV/K.`,
+  vars: { nm: choice([694.3, 'A ruby laser gives light of 694.3 nm. Its atoms fall to the ground level'], [10600, 'A carbon dioxide laser gives light of 10,600 nm'], [1064, 'A glass laser gives light of 1064 nm']), T: range(290, 600, 10, 'K') },
+  derive: ($) => ({ x: P.HC / $.nm / (P.KEV * $.T) }),
+  text: (T) => `${T.nm}. Switch off the pump, and let all of it be at ${T.T} K. How far apart are the two levels of this light, in eV? For each atom in the lower level, how many are in the upper one? Use hc = 1240 eV nm and k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
-    val('E', 'distance of the levels', 'eV', ($) => HC / $.nm, [[($) => $.nm / HC, 'E = hc/λ.']]),
+    val('E', 'distance of the levels', 'eV', ($) => P.HC / $.nm, [[($) => $.nm / P.HC, 'E = hc/λ.']]),
     val('r', 'upper for each lower', '', ($) => exp(-$.x), [[($) => exp($.x), 'Warmth leaves the upper level emptier. The sign is minus.'], [($) => 1 / $.x, 'The ratio is an exponential.']], { tol: 0.06 }),
   ],
   hints: ['E = 1240/λ.', 'The ratio is e^(−E/kT).'],
-  steps: ($) => [String.raw`$E = 1240/${$.nm} = ${n3(HC / $.nm)}$ eV`, String.raw`$E/kT = ${n3($.x)}$`, String.raw`$e^{-${n3($.x)}} = ${n3(exp(-$.x))}$`],
+  steps: ($) => [String.raw`$E = 1240/${$.nm} = ${n3(P.HC / $.nm)}$ eV`, String.raw`$E/kT = ${n3($.x)}$`, String.raw`$e^{-${n3($.x)}} = ${n3(exp(-$.x))}$`],
   second: ($) => { const J = (H * CL) / ($.nm * 1e-9); return { E: J / QE, r: 10 ** (-J / (KJ * $.T) / Math.LN10) }; },
   cases: [['ruby at 300 K', { nm: 694.3, T: 300 }, { E: 1.786, r: 1e-30 }]],
 });
 q('13', '7.3', 'laser', 3, {
   title: 'When does it start?', varies: 'the rod',
-  vars: { c: choice(['r', 'A red laser rod'], ['g', 'A tube of glowing gas']), L: range(5, 40, 1, 'cm'), R: choice([50, '50'], [80, '80'], [90, '90'], [95, '95']), g: range(0.02, 0.12, 0.01, 'per cm') },
+  vars: { c: choice(['r', 'A red laser rod'], ['g', 'A cell of glowing dye']), L: range(5, 40, 1, 'cm'), R: choice([50, '50'], [80, '80'], [90, '90'], [95, '95']), g: range(0.02, 0.12, 0.01, 'per cm') },
   text: (T) => `${T.c} is ${T.L} cm long. One mirror sends back everything, the other ${T.R}%. Light grows by the factor e^(gL) in one pass. What g is needed for the light to hold steady? The pump gives g = ${T.g} per cm. By what factor does the light change in one round trip?`,
   parts: [
     val('g', 'g needed', '1/cm', ($) => log(100 / $.R) / (2 * $.L), [[($) => log(100 / $.R) / $.L, 'In a round trip the light goes through twice.'], [($) => log($.R) / (2 * $.L), 'R is a share: use R/100, and then 1/R.']]),
@@ -191,12 +194,12 @@ q('14', '7.3', 'laser', 2, {
   vars: { nm: choice([694.3, 'a ruby laser at 694.3 nm'], [1064, 'a laser at 1064 nm'], [532, 'a green laser at 532 nm']), mJ: range(10, 900, 10, 'mJ'), us: range(50, 900, 50, 'µs') },
   text: (T) => `One pulse of ${T.nm} carries ${T.mJ} mJ and lasts ${T.us} µs. How many photons are in it? What is the power during the pulse, in W? Use hc = 1240 eV nm and 1 eV = 1.602 × 10⁻¹⁹ J.`,
   parts: [
-    val('N', 'photons', '', ($) => ($.mJ * 1e-3) / ((HC / $.nm) * QE), [[($) => ($.mJ * 1e-3) / (HC / $.nm), 'Turn the photon’s energy into joules.']], { tol: 0.03 }),
+    val('N', 'photons', '', ($) => ($.mJ * 1e-3) / ((P.HC / $.nm) * P.QE), [[($) => ($.mJ * 1e-3) / (P.HC / $.nm), 'Turn the photon’s energy into joules.']], { tol: 0.03 }),
     val('P', 'power', 'W', ($) => ($.mJ * 1000) / $.us, [[($) => $.mJ / $.us, 'mJ over µs gives kW.'], [($) => $.mJ * $.us * 1e-9, 'Divide by the time.']]),
   ],
   valid: ($) => $.mJ !== 1000,
   hints: ['Energy of the pulse over energy of a photon.', 'P = E/t.'],
-  steps: ($) => [String.raw`One photon: $1240/${$.nm} = ${n3(HC / $.nm)}$ eV $= ${n3((HC / $.nm) * QE)}$ J`, String.raw`$N = ${n3(($.mJ * 1e-3) / ((HC / $.nm) * QE))}$`, String.raw`$P = \frac{${n3($.mJ / 1000)}}{${n3($.us * 1e-6)}} = ${n3(($.mJ * 1000) / $.us)}$ W`],
+  steps: ($) => [String.raw`One photon: $1240/${$.nm} = ${n3(P.HC / $.nm)}$ eV $= ${n3((P.HC / $.nm) * P.QE)}$ J`, String.raw`$N = ${n3(($.mJ * 1e-3) / ((P.HC / $.nm) * P.QE))}$`, String.raw`$P = \frac{${n3($.mJ / 1000)}}{${n3($.us * 1e-6)}} = ${n3(($.mJ * 1000) / $.us)}$ W`],
   second: ($) => ({ N: ($.mJ * 1e-3 * $.nm * 1e-9) / (H * CL), P: ($.mJ * 1e-3) / ($.us * 1e-6) }),
   cases: [['ruby, 100 mJ in 500 µs', { nm: 694.3, mJ: 100, us: 500 }, { N: 3.495e17, P: 200 }]],
 });
@@ -218,9 +221,9 @@ q('16', '7.4', 'gap', 1, {
   title: 'Color of an LED', varies: 'the crystal',
   vars: { E: choice([1.43, 'gallium arsenide, with a gap of 1.43 eV'], [2.26, 'gallium phosphide, with a gap of 2.26 eV'], [3.4, 'gallium nitride, with a gap of 3.4 eV'], [1.9, 'a mixed crystal with a gap of 1.9 eV']) },
   text: (T) => `An LED is made of ${T.E}. An electron falls across the gap and gives off one photon. What is its wavelength? Use hc = 1240 eV nm.`,
-  parts: [val('l', 'wavelength', 'nm', ($) => HC / $.E, [[($) => HC * $.E, 'Divide hc by the energy.'], [($) => HC / (2 * $.E), 'One photon takes the whole gap.']])],
+  parts: [val('l', 'wavelength', 'nm', ($) => P.HC / $.E, [[($) => P.HC * $.E, 'Divide hc by the energy.'], [($) => P.HC / (2 * $.E), 'One photon takes the whole gap.']])],
   hints: ['The photon’s energy is the gap.', 'λ = 1240/E.'],
-  steps: ($) => [String.raw`$\lambda = 1240/${$.E} = ${n3(HC / $.E)}$ nm${{ 1.43: ': infrared, as in a remote control', 2.26: ': green', 3.4: ': ultraviolet. Mixed with indium it gives blue', 1.9: ': red' }[$.E]}.`],
+  steps: ($) => [String.raw`$\lambda = 1240/${$.E} = ${n3(P.HC / $.E)}$ nm${{ 1.43: ': infrared, as in a remote control', 2.26: ': green', 3.4: ': ultraviolet. Mixed with indium it gives blue', 1.9: ': red' }[$.E]}.`],
   second: ($) => ({ l: ((H * CL) / ($.E * QE)) * 1e9 }),
   cases: [['gallium phosphide', { E: 2.26 }, { l: 548.6 }]],
 });
@@ -243,11 +246,11 @@ q('18', '7.4', 'carriers', 3, {
   derive: ($) => ({ b: $.a + $.d }),
   text: (T, $) => `The number of free electrons in a pure crystal goes as T^(3/2) e^(−gap/2kT). Take ${T.E}, and warm it from ${T.a} K to ${$.b} K, that is by ${T.d} K. By what factor does the exponential part alone grow? By what factor does the number of free electrons grow? Use k = 8.617 × 10⁻⁵ eV/K.`,
   parts: [
-    val('e', 'the exponential part', '', ($) => exp(($.E / 2 / KEV) * (1 / $.a - 1 / $.b)), [[($) => exp(($.E / KEV) * (1 / $.a - 1 / $.b)), 'Half the gap stands in the exponent, since each jump makes a pair.'], [($) => exp(-($.E / 2 / KEV) * (1 / $.a - 1 / $.b)), 'It grows with warmth. Check the sign.']], { tol: 0.03 }),
-    val('n', 'the number', '', ($) => ($.b / $.a) ** 1.5 * exp(($.E / 2 / KEV) * (1 / $.a - 1 / $.b)), [[($) => ($.b / $.a) * exp(($.E / KEV) * (1 / $.a - 1 / $.b)), 'The power is 3/2, and half the gap stands in the exponent.']], { tol: 0.03 }),
+    val('e', 'the exponential part', '', ($) => exp(($.E / 2 / P.KEV) * (1 / $.a - 1 / $.b)), [[($) => exp(($.E / P.KEV) * (1 / $.a - 1 / $.b)), 'Half the gap stands in the exponent, since each jump makes a pair.'], [($) => exp(-($.E / 2 / P.KEV) * (1 / $.a - 1 / $.b)), 'It grows with warmth. Check the sign.']], { tol: 0.03 }),
+    val('n', 'the number', '', ($) => ($.b / $.a) ** 1.5 * exp(($.E / 2 / P.KEV) * (1 / $.a - 1 / $.b)), [[($) => ($.b / $.a) * exp(($.E / P.KEV) * (1 / $.a - 1 / $.b)), 'The power is 3/2, and half the gap stands in the exponent.']], { tol: 0.03 }),
   ],
   hints: ['Work out gap/2kT at both temperatures.', 'Then multiply by (T₂/T₁)^1.5.'],
-  steps: ($) => { const x = $.E / 2 / KEV / $.a; const y = $.E / 2 / KEV / $.b; return [String.raw`Exponents: $${n3(x)}$ and $${n3(y)}$`, String.raw`$e^{${n3(x - y)}} = ${n3(exp(x - y))}$`, String.raw`$(${$.b}/${$.a})^{1.5} = ${n3(($.b / $.a) ** 1.5)}$, so the number grows ${n3(($.b / $.a) ** 1.5 * exp(x - y))} times`]; },
+  steps: ($) => { const x = $.E / 2 / P.KEV / $.a; const y = $.E / 2 / P.KEV / $.b; return [String.raw`Exponents: $${n3(x)}$ and $${n3(y)}$`, String.raw`$e^{${n3(x - y)}} = ${n3(exp(x - y))}$`, String.raw`$(${$.b}/${$.a})^{1.5} = ${n3(($.b / $.a) ** 1.5)}$, so the number grows ${n3(($.b / $.a) ** 1.5 * exp(x - y))} times`]; },
   second: ($) => { const f = (T) => exp((-$.E * QE) / (2 * KJ * T)); return { e: f($.b) / f($.a), n: sqrt((($.b ** 3 * f($.b) ** 2)) / ($.a ** 3 * f($.a) ** 2)) }; },
   cases: [['silicon from 300 to 350 K', { E: 1.14, a: 300, d: 50 }, { e: 23.3, n: 29.4 }]],
 });
@@ -271,9 +274,9 @@ q('20', '7.4', 'carriers', 1, {
   vars: { o: choice(['m', 'a copper wire'], ['s', 'a rod of pure silicon']) },
   text: (T) => `You warm ${T.o}. What happens to how well it conducts, and why?`,
   parts: [pick('a', 'what happens', [
-    ['worse', 'It conducts worse. The number of free electrons stays, and they bump into the shaking atoms more', 'So it is in a metal.'],
-    ['better', 'It conducts better. Warmth lifts many more electrons over the gap', 'So it is in a pure semiconductor. The extra carriers far outweigh the extra bumps.'],
-    ['same', 'Nothing changes', 'Both change, in opposite ways.'],
+    ['worse', 'It conducts worse. The number of free electrons stays, and they bump into the shaking atoms more', 'That is how a metal behaves.'],
+    ['better', 'It conducts better. Warmth lifts many more electrons over the gap', 'That is how a pure semiconductor behaves. The extra carriers far outweigh the extra bumps.'],
+    ['same', 'Nothing changes', 'Metals and semiconductors both change, in opposite ways.'],
   ], ($) => ($.o === 'm' ? 'worse' : 'better'))],
   hints: ['Is there a gap to cross?', 'Does warmth change the number of free charges, or only how freely they move?'],
   steps: ($) => [$.o === 'm' ? 'A metal has all its free electrons already. Warmth only adds bumps.' : 'In silicon 50 degrees more make about 30 times as many carriers.'],

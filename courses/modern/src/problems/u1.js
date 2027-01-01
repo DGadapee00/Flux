@@ -5,7 +5,7 @@ import { bank, choice, n3, pick, range, val } from './kit.js';
 const { list, q } = bank('u1');
 export const U1 = list;
 const { sqrt, abs } = Math;
-const c = 299792458;
+const c = 2.998e8;
 /** γ from its series, 1 + β²/2 + 3β⁴/8 + …, which never divides by a small root. */
 const series = (b) => { let [s, t] = [1, 1]; for (let n = 1; n < 20000; n++) { t *= ((2 * n - 1) / (2 * n)) * b * b; s += t; if (t < 1e-16) break; } return s; };
 const gammaStep = (b) => String.raw`$\gamma = 1/\sqrt{1-${n3(b)}^2} = ${n3(gammaOf(b))}$`;
@@ -55,11 +55,11 @@ q('5', '1.1', 'dilation', 3, {
   text: (T, $) => `A ${T.who} at rest lives ${$.life} µs on average. This one is made in a collision and flies off at ${T.b}c. Find its average life by our clocks. Then find how far it travels in that time, and how far it would have gone if time were the same for everyone. Light goes 299.8 m in 1 µs.`,
   parts: [
     val('t', 'life by our clocks', 'µs', ($) => gammaOf($.b) * $.life, [[($) => $.life / gammaOf($.b), 'Moving clocks run slow for us, so its life here is longer.']]),
-    val('d', 'distance it travels', 'm', ($) => gammaOf($.b) * $.life * $.b * 299.792458, [[($) => $.life * 299.792458, 'That is light speed times its own lifetime. Use our time and its speed.']]),
-    val('old', 'distance without relativity', 'm', ($) => $.life * $.b * 299.792458, [[($) => gammaOf($.b) * $.life * $.b * 299.792458, 'Leave γ out of this one.']]),
+    val('d', 'distance it travels', 'm', ($) => gammaOf($.b) * $.life * $.b * 299.8, [[($) => $.life * 299.8, 'That is light speed times its own lifetime. Use our time and its speed.']]),
+    val('old', 'distance without relativity', 'm', ($) => $.life * $.b * 299.8, [[($) => gammaOf($.b) * $.life * $.b * 299.8, 'Leave γ out of this one.']]),
   ],
   hints: ['Its own lifetime is the proper time.', 'Distance in our frame is speed times time in our frame. Do not mix frames.'],
-  steps: ($) => { const g = gammaOf($.b); return [gammaStep($.b), String.raw`$\Delta t = ${n3(g)}\times${$.life} = ${n3(g * $.life)}$ µs`, String.raw`$d = ${$.b}\times299.8\times${n3(g * $.life)} = ${n3(g * $.life * $.b * 299.792458)}$ m`, String.raw`Without γ it is $${n3($.life * $.b * 299.792458)}$ m. Detectors far from the collision see these particles, so γ is real.`]; },
+  steps: ($) => { const g = gammaOf($.b); return [gammaStep($.b), String.raw`$\Delta t = ${n3(g)}\times${$.life} = ${n3(g * $.life)}$ µs`, String.raw`$d = ${$.b}\times299.8\times${n3(g * $.life)} = ${n3(g * $.life * $.b * 299.8)}$ m`, String.raw`Without γ it is $${n3($.life * $.b * 299.8)}$ m. Detectors far from the collision see these particles, so γ is real.`]; },
   // From its own side the distance is shorter by γ, and it crosses that in one lifetime.
   second: ($) => { const own = $.b * c * $.life * 1e-6; return { t: (own * series($.b)) / ($.b * c) * 1e6, d: own * series($.b), old: own }; },
   cases: [['a muon at 0.98c', { who: 'muon', b: 0.98 }, { t: 11.04, d: 3244, old: 645.5 }]],
@@ -80,7 +80,7 @@ q('6', '1.1', 'postulate', 1, {
 q('7', '1.1', 'dilation', 2, {
   title: 'How fast to slow it down?', varies: 'the clock',
   vars: { who: choice(['ship', 'a ship’s clock'], ['part', 'an unstable particle']), k: choice([1.5, '1.5 times'], [2, 'twice'], [3, '3 times'], [5, '5 times'], [10, '10 times']) },
-  text: (T, $) => ($.who === 'ship' ? `How fast must a ship go for its clock to tick at one part in ${$.k} of our rate? Give the speed as a share of c.` : `A beam of unstable particles lives ${T.k} as long as the same particles at rest. What is the beam’s speed, as a share of c?`),
+  text: (T, $) => ($.who === 'ship' ? `How fast must a ship go for its clock to tick at 1/${$.k} of our rate? Give the speed as a share of c.` : `A beam of unstable particles lives ${T.k} as long as the same particles at rest. What is the beam’s speed, as a share of c?`),
   parts: [val('v', 'speed', 'c', ($) => sqrt(1 - 1 / $.k ** 2), [[($) => 1 - 1 / $.k ** 2, 'That is β². Take the root.'], [($) => 1 - 1 / $.k, 'Both γ and β come in as squares: β² = 1 − 1/γ².'], [($) => sqrt(1 - 1 / $.k), 'Square γ as well.']], { tol: 0.005 })],
   hints: ['The stretch in time is γ. So γ is given.', 'Solve γ = 1/√(1 − β²) for β.'],
   steps: ($) => [String.raw`$1-\beta^2 = 1/\gamma^2 = 1/${$.k}^2 = ${n3(1 / $.k ** 2)}$`, String.raw`$\beta = \sqrt{1-${n3(1 / $.k ** 2)}} = ${sqrt(1 - 1 / $.k ** 2).toFixed(4)}$`],
@@ -113,8 +113,8 @@ q('3.contracted', '1.2', 'contraction', 1, {
 });
 q('9', '1.2', 'contraction', 1, {
   title: 'Which way does it shrink?', kind: 'conceptual', varies: 'the dimension',
-  vars: { dim: choice(['long', 'length, along its motion'], ['high', 'height'], ['wide', 'width']) },
-  text: (T) => `A train passes the platform at half the speed of light. You compare its ${T.dim}, with the value its crew measures. What do you find?`,
+  vars: { dim: choice(['long', 'length along its motion'], ['high', 'height'], ['wide', 'width']) },
+  text: (T) => `A train passes the platform at half the speed of light. You compare its ${T.dim} with the value its crew measures. What do you find?`,
   parts: [pick('a', 'your value is', [
     ['less', 'Smaller', 'Only lengths along the motion shrink.'],
     ['same', 'The same', 'Lengths across the motion do not change. If they did, a train could both fit and not fit through one tunnel arch.'],
@@ -126,15 +126,15 @@ q('9', '1.2', 'contraction', 1, {
 });
 q('10', '1.2', 'contraction', 2, {
   title: 'The sky, as the muon sees it', varies: 'the place',
-  vars: { where: choice(['air', 'the top of the thick air', 15], ['mount', 'a cloud layer', 6], ['roof', 'a balloon', 30]), b: choice([0.99, '0.99'], [0.995, '0.995'], [0.999, '0.999']) },
+  vars: { where: choice(['air', 'the top of the thick air', 15], ['mount', 'a cloud layer', 6], ['roof', 'the height of a research balloon', 30]), b: choice([0.99, '0.99'], [0.995, '0.995'], [0.999, '0.999']) },
   derive: ($) => ({ H: { air: 15, mount: 6, roof: 30 }[$.where] }),
   text: (T, $) => `A muon is made at ${T.where}, ${$.H} km above the ground, and heads straight down at ${T.b}c. How thick is the layer of air below it, as the muon measures it? How long does it wait, by its own clock, for the ground to arrive? Light goes 299.8 m in 1 µs.`,
   parts: [
     val('L', 'thickness for the muon', 'km', ($) => $.H / gammaOf($.b), [[($) => $.H * gammaOf($.b), 'For the muon the air is moving, so the air is thinner.'], [($) => $.H, 'That is our distance. For the muon it is shorter.']]),
-    val('t', 'its own waiting time', 'µs', ($) => ($.H * 1000) / gammaOf($.b) / ($.b * 299.792458), [[($) => ($.H * 1000) / ($.b * 299.792458), 'That is the time by our clocks.']]),
+    val('t', 'its own waiting time', 'µs', ($) => ($.H * 1000) / gammaOf($.b) / ($.b * 299.8), [[($) => ($.H * 1000) / ($.b * 299.8), 'That is the time by our clocks.']]),
   ],
   hints: ['In the muon’s frame it stands still, and the air rushes up at it.', 'Use its own distance with its own time.'],
-  steps: ($) => { const g = gammaOf($.b); return [gammaStep($.b), String.raw`$L = ${$.H}/${n3(g)} = ${n3($.H / g)}$ km`, String.raw`$t = \frac{${n3(($.H * 1000) / g)}}{${$.b}\times299.8} = ${n3(($.H * 1000) / g / ($.b * 299.792458))}$ µs`, 'A muon lives 2.2 µs on average. We say its clock is slow. It says the air is thin. Both count the same muons at the ground.']; },
+  steps: ($) => { const g = gammaOf($.b); return [gammaStep($.b), String.raw`$L = ${$.H}/${n3(g)} = ${n3($.H / g)}$ km`, String.raw`$t = \frac{${n3(($.H * 1000) / g)}}{${$.b}\times299.8} = ${n3(($.H * 1000) / g / ($.b * 299.8))}$ µs`, 'A muon lives 2.2 µs on average. We say its clock is slow. It says the air is thin. Both count the same muons at the ground.']; },
   second: ($) => { const ours = ($.H * 1000) / ($.b * 299.792458); const own = sqrt(ours ** 2 - (($.H * 1000) / 299.792458) ** 2); return { t: own, L: (own * $.b * 299.792458) / 1000 }; },
   cases: [['15 km at 0.995c', { where: 'air', b: 0.995 }, { L: 1.498, t: 5.022 }]],
 });
@@ -170,7 +170,7 @@ q('13', '1.3', 'simultaneity', 2, {
   vars: { way: choice(['to', 'from signal A toward signal B'], ['from', 'from signal B toward signal A']), b: choice([0.3, '0.3'], [0.4, '0.4'], [0.5, '0.5'], [0.6, '0.6'], [0.8, '0.8']), L: range(300, 3000, 300, 'm') },
   text: (T) => `Two signals A and B stand ${T.L} m apart beside a track. They turn green at the same time in the ground frame. A train runs at ${T.b}c ${T.way}. In the train’s frame, how far apart in time are the two changes? Which comes first? c is 2.998 × $10^{8}$ m/s.`,
   parts: [
-    val('dt', 'time between them', 'µs', ($) => (gammaOf($.b) * $.b * $.L) / 299.792458, [[($) => ($.b * $.L) / 299.792458, 'The factor γ is missing.'], [($) => $.L / 299.792458, 'That is the time light needs between them. Multiply it by γβ.']]),
+    val('dt', 'time between them', 'µs', ($) => (gammaOf($.b) * $.b * $.L) / 299.8, [[($) => ($.b * $.L) / 299.8, 'The factor γ is missing.'], [($) => $.L / 299.8, 'That is the time light needs between them. Multiply it by γβ.']]),
     pick('first', 'first to change', [['A', 'Signal A', 'The one the train heads toward changes first.'], ['B', 'Signal B', 'The one the train heads toward changes first.']], ($) => ($.way === 'to' ? 'B' : 'A')),
   ],
   hints: ['Use t′ = γ(t − vx/c²) for each signal, with t = 0 for both.', 'The difference is γvL/c². The minus sign tells you which is earlier.'],

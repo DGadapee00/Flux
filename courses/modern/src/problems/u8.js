@@ -3,6 +3,7 @@ import { KE2 } from '@flux/subjects/physics/modern-atoms.js';
 import { CL, QE } from '@flux/subjects/physics/modern-light.js';
 import { AMU, ISO, MU, YEARS, bestZ, bindingOf, hadron } from '@flux/subjects/physics/modern-nuclei.js';
 import { bank, choice, n3, pick, range, val } from './kit.js';
+import * as P from './printed.js';
 
 const { list, q } = bank('u8');
 export const U8 = list;
@@ -26,7 +27,7 @@ q('1', '8.1', 'radius', 1, {
 q('2', '8.1', 'binding', 1, {
   title: 'What holds them together?', kind: 'conceptual', varies: 'the nucleus',
   vars: { w: choice(['he', 'helium'], ['fe', 'iron']) },
-  text: (T) => `The protons in a ${T.w} nucleus push each other apart with a huge electric force. What keeps the nucleus together?`,
+  text: (T) => `The protons in the nucleus of ${T.w} push each other apart with a huge electric force. What keeps the nucleus together?`,
   parts: [pick('a', 'the force', [
     ['strong', 'The strong force. It is far stronger at 1 or 2 fm, and it acts on protons and neutrons alike', 'It reaches only the nearest neighbors. That is why very large nuclei do not hold.'],
     ['grav', 'Gravity. The nucleus is so dense', 'Between two protons gravity is about 10³⁶ times weaker than the electric push.'],
@@ -44,26 +45,26 @@ q('3', '8.1', 'binding', 2, {
   text: (T) => `An atom of ${T.k} weighs less than its parts. A hydrogen atom has 1.007825 u and a neutron 1.008665 u. How much mass is missing, in u? What is the binding energy for each nucleon, in MeV? Use 931.5 MeV for 1 u.`,
   parts: [
     val('m', 'missing mass', 'u', ($) => $.dm, [[($) => $.dm * 931.5, 'That is in MeV.']], { tol: 0.01 }),
-    val('e', 'for each nucleon', 'MeV', ($) => ($.dm * AMU) / $.A, [[($) => $.dm * AMU, 'That is for the whole nucleus. Divide by the number of nucleons.'], [($) => ($.dm * AMU) / $.Z, 'Divide by all nucleons and not by the protons only.']]),
+    val('e', 'for each nucleon', 'MeV', ($) => ($.dm * P.AMU) / $.A, [[($) => $.dm * P.AMU, 'That is for the whole nucleus. Divide by the number of nucleons.'], [($) => ($.dm * P.AMU) / $.Z, 'Divide by all nucleons and not by the protons only.']]),
   ],
   hints: ['Add Z hydrogen atoms and A − Z neutrons. Take away the atom.', 'Keep all the digits until the last step.'],
-  steps: ($) => [String.raw`Parts: $${$.Z}\times1.007825+${$.A - $.Z}\times1.008665 = ${parts($.k).toFixed(6)}$ u`, String.raw`Missing: $${$.dm.toFixed(6)}$ u`, String.raw`$${n3($.dm)}\times931.5/${$.A} = ${n3(($.dm * AMU) / $.A)}$ MeV`],
+  steps: ($) => [String.raw`Parts: $${$.Z}\times1.007825+${$.A - $.Z}\times1.008665 = ${parts($.k).toFixed(6)}$ u`, String.raw`Missing: $${$.dm.toFixed(6)}$ u`, String.raw`$${n3($.dm)}\times931.5/${$.A} = ${n3(($.dm * P.AMU) / $.A)}$ MeV`],
   second: ($) => { const A = ATOM[$.k][0]; const m = $.Z * (MU.H1 - 1) + (A - $.Z) * (MU.n - 1) - (ATOM[$.k][3] - A); return { m, e: toMeV(m) / A }; },
   cases: [['helium', { k: 'He4' }, { m: 0.030377, e: 7.074 }]],
 });
 q('4', '8.1', 'radius', 2, {
   title: 'Nuclear matter by the spoon', varies: 'the nucleus',
-  vars: { A: choice([56, 'iron-56'], [197, 'gold-197'], [238, 'uranium-238']), s: range(0.5, 5, 0.5, 'cm³') },
-  derive: ($) => ({ rho: ($.A * UKG) / ((4 / 3) * PI * (1.2e-15 * cbrt($.A)) ** 3) }),
-  text: (T) => `How dense is a nucleus of ${T.A}? Use R = 1.2 fm × A^(1/3) and 1.661 × 10⁻²⁷ kg for each nucleon. What would ${T.s} cm³ of such matter weigh, in tonnes?`,
+  vars: { A: choice([56, 'iron-56'], [197, 'gold-197'], [238, 'uranium-238']), s: range(0.5, 5, 0.5, 'cm³'), w: choice([5.97e24, 'Earth (5.97 × 10²⁴ kg)'], [7.35e22, 'the Moon (7.35 × 10²² kg)'], [1.99e30, 'the Sun (1.99 × 10³⁰ kg)']) },
+  derive: ($) => ({ rho: ($.A * P.UKG) / ((4 / 3) * PI * (1.2e-15 * cbrt($.A)) ** 3) }),
+  text: (T) => `Take the density of a nucleus of ${T.A}, from R = 1.2 fm × A^(1/3) and 1.661 × 10⁻²⁷ kg for each nucleon. What is the mass of ${T.s} cm³ of such matter, in tonnes? And if all of ${T.w} were squeezed to this density, what would be the radius of the ball, in metres?`,
   parts: [
-    val('d', 'density', 'kg/m³', ($) => $.rho, [[($) => $.rho * cbrt($.A) ** 2, 'The volume goes as R³, and so as A. It cancels.'], [($) => $.rho / $.A, 'Count all nucleons.']]),
     val('t', 'mass', 'tonnes', ($) => ($.rho * $.s * 1e-6) / 1000, [[($) => $.rho * $.s * 1e-6, 'That is in kg.'], [($) => ($.rho * $.s * 1e-2) / 1000, '1 cm³ is 10⁻⁶ m³.']]),
+    val('r', 'radius of the ball', 'm', ($) => cbrt((3 * $.w) / (4 * PI * $.rho)), [[($) => cbrt($.w / $.rho), 'That is the side of a cube. A ball has a volume of 4πr³/3.'], [($) => Math.sqrt((3 * $.w) / (4 * PI * $.rho)), 'Take the cube root, and not the square root.']]),
   ],
-  hints: ['Mass is A × 1.661 × 10⁻²⁷ kg. Volume is 4πR³/3.', 'A cancels. So all nuclei have the same density.'],
-  steps: ($) => [String.raw`$R = ${n3(1.2 * cbrt($.A))}$ fm`, String.raw`$\rho = \frac{${n3($.A * UKG)}}{\tfrac43\pi(${n3(1.2e-15 * cbrt($.A))})^3} = ${n3($.rho)}$ kg/m³`, String.raw`$${n3($.rho)}\times${n3($.s * 1e-6)} = ${n3($.rho * $.s * 1e-6)}$ kg, or $${n3($.rho * $.s * 1e-9)}$ tonnes. A neutron star is made of such stuff.`],
-  second: ($) => { const d = UKG / ((4 / 3) * PI * 1.2e-15 ** 3); return { d, t: d * $.s * 1e-9 }; },
-  cases: [['iron, 1 cm³', { A: 56, s: 1 }, { d: 2.294e17, t: 2.294e8 }]],
+  hints: ['Mass is A × 1.661 × 10⁻²⁷ kg. Volume is 4πR³/3.', 'The density comes out the same for all nuclei, since A cancels. For the ball, solve M = ρ × 4πr³/3 for r.'],
+  steps: ($) => [String.raw`$R = ${n3(1.2 * cbrt($.A))}$ fm`, String.raw`$\rho = \frac{${n3($.A * P.UKG)}}{\tfrac43\pi(${n3(1.2e-15 * cbrt($.A))})^3} = ${n3($.rho)}$ kg/m³`, String.raw`$${n3($.rho)}\times${n3($.s * 1e-6)} = ${n3($.rho * $.s * 1e-6)}$ kg, or $${n3($.rho * $.s * 1e-9)}$ tonnes`, String.raw`$r = \left(\frac{3\times${n3($.w)}}{4\pi\times${n3($.rho)}}\right)^{1/3} = ${n3(cbrt((3 * $.w) / (4 * PI * $.rho)))}$ m`, $.w > 1e29 ? 'A neutron star has a little more mass than the Sun, and it is about this size.' : 'A neutron star is made of such stuff.'],
+  second: ($) => { const d = UKG / ((4 / 3) * PI * 1.2e-15 ** 3); return { t: d * $.s * 1e-9, r: 1.2e-15 * cbrt($.w / UKG) }; },
+  cases: [['iron, 1 cm³', { A: 56, s: 1, w: 5.97e24 }, { t: 2.294e8, r: 183.8 }]],
 });
 q('5', '8.1', 'binding', 2, {
   title: 'Where is energy to be had?', kind: 'conceptual', varies: 'the change',
@@ -121,7 +122,7 @@ q('8', '8.2', 'halflife', 2, {
 q('9', '8.2', 'halflife', 3, {
   title: 'Count the clicks', varies: 'the sample',
   vars: { iso: choice(['h3', 'tritium (3 g for 6.02 × 10²³ atoms, half-life 12.32 years)'], ['c14', 'carbon-14 (14 g for 6.02 × 10²³ atoms, half-life 5700 years)'], ['rn222', 'radon-222 (222 g for 6.02 × 10²³ atoms, half-life 3.82 days)']), ng: range(1, 50, 1, 'ng') },
-  derive: ($) => ({ N: ($.ng * 1e-9 * NA) / ISO[$.iso].A, lam: LN2 / ISO[$.iso].half }),
+  derive: ($) => ({ N: ($.ng * 1e-9 * P.NA) / ISO[$.iso].A, lam: LN2 / ISO[$.iso].half }),
   text: (T) => `You have ${T.ng} ng of ${T.iso}. How many atoms is that? How many decay in each second? A year has 3.156 × 10⁷ s and a day 86,400 s.`,
   parts: [
     val('N', 'atoms', '', ($) => $.N, [[($) => $.N * 1e9, 'ng is 10⁻⁹ g.']]),
@@ -162,26 +163,26 @@ q('11', '8.2', 'decaykind', 2, {
 q('12', '8.3', 'reaction', 3, {
   title: 'Who gets the energy?', varies: 'the reaction',
   vars: { s: choice(['ra', 'Radium-226 (226.025408 u) turns into radon-222 (222.017576 u) and a helium atom (4.002603 u)'], ['dt', 'Deuterium (2.014102 u) and tritium (3.016049 u) turn into helium-4 (4.002603 u) and a neutron (1.008665 u)'], ['dd', 'Two deuterium atoms (2.014102 u each) turn into tritium (3.016049 u) and hydrogen (1.007825 u)']), a: range(1, 30, 1, '') },
-  derive: ($) => { const [dm, m, M, name] = { ra: [MU.Ra226 - MU.Rn222 - MU.He4, 4, 222, 'the helium nucleus'], dt: [MU.H2 + MU.H3 - MU.He4 - MU.n, 1, 4, 'the neutron'], dd: [2 * MU.H2 - MU.H3 - MU.H1, 1, 3, 'the hydrogen nucleus'] }[$.s]; return { dm, m, M, name, Q: dm * AMU }; },
+  derive: ($) => { const [dm, m, M, name] = { ra: [MU.Ra226 - MU.Rn222 - MU.He4, 4, 222, 'the helium nucleus'], dt: [MU.H2 + MU.H3 - MU.He4 - MU.n, 1, 4, 'the neutron'], dd: [2 * MU.H2 - MU.H3 - MU.H1, 1, 3, 'the hydrogen nucleus'] }[$.s]; return { dm, m, M, name, Q: dm * P.AMU }; },
   text: (T, $) => `${T.s}. How much energy is set free, in MeV? The two products fly apart with equal momenta, from rest. Their masses are as ${$.m} to ${$.M}. What energy does the light one get, that is ${$.name}? How much power do ${T.a} × 10¹² such reactions in a second give, in W? Use 931.5 MeV for 1 u and 1 MeV = 1.602 × 10⁻¹³ J.`,
   parts: [
     val('Q', 'energy set free', 'MeV', ($) => $.Q, [[($) => $.dm, 'That is the mass in u. Multiply by 931.5.']]),
     val('K', 'energy of the light one', 'MeV', ($) => ($.Q * $.M) / ($.M + $.m), [[($) => ($.Q * $.m) / ($.M + $.m), 'The light one gets the larger share, since momenta are equal and K = p²/2m.']]),
-    val('P', 'power', 'W', ($) => $.a * 1e12 * $.Q * 1e6 * QE, [[($) => $.a * 1e12 * $.Q * QE, 'An MeV is a million eV.']]),
+    val('P', 'power', 'W', ($) => $.a * 1e12 * $.Q * 1e6 * P.QE, [[($) => $.a * 1e12 * $.Q * P.QE, 'An MeV is a million eV.']]),
   ],
   hints: ['Mass before minus mass after, times 931.5 MeV.', 'K = p²/2m. With equal p, the energies are as the other one’s masses.'],
-  steps: ($) => [String.raw`Missing mass: $${$.dm.toFixed(6)}$ u`, String.raw`$Q = ${n3($.dm)}\times931.5 = ${n3($.Q)}$ MeV`, String.raw`Light one: $${n3($.Q)}\times\frac{${$.M}}{${$.M + $.m}} = ${n3(($.Q * $.M) / ($.M + $.m))}$ MeV`, String.raw`$${$.a}\times10^{12}\times${n3($.Q)}\times1.602\times10^{-13} = ${n3($.a * 1e12 * $.Q * 1e6 * QE)}$ W`],
+  steps: ($) => [String.raw`Missing mass: $${$.dm.toFixed(6)}$ u`, String.raw`$Q = ${n3($.dm)}\times931.5 = ${n3($.Q)}$ MeV`, String.raw`Light one: $${n3($.Q)}\times\frac{${$.M}}{${$.M + $.m}} = ${n3(($.Q * $.M) / ($.M + $.m))}$ MeV`, String.raw`$${$.a}\times10^{12}\times${n3($.Q)}\times1.602\times10^{-13} = ${n3($.a * 1e12 * $.Q * 1e6 * P.QE)}$ W`],
   second: ($) => { const Q = toMeV($.dm); let [a, b] = [0, Q]; for (let i = 0; i < 60; i++) { const K = (a + b) / 2; if (K + (K * $.m) / $.M < Q) a = K; else b = K; } return { Q, K: a, P: $.a * 1e12 * $.dm * UKG * CL * CL }; },
   cases: [['radium', { s: 'ra', a: 1 }, { Q: 4.871, K: 4.785, P: 0.7804 }], ['deuterium and tritium', { s: 'dt', a: 1 }, { Q: 17.59, K: 14.07, P: 2.818 }]],
 });
 q('13', '8.3', 'reaction', 2, {
   title: 'The fuel of the Sun', varies: 'the amount',
   vars: { w: choice(['sun', 'the middle of the Sun'], ['star', 'a star like the Sun']), g: range(1, 20, 1, 'g') },
-  derive: ($) => ({ lost: ((4 * MU.H1 - MU.He4) / (4 * MU.H1)) * $.g * 1000, E: (4 * MU.H1 - MU.He4) / (4 * MU.H1) * $.g * 1e-3 * CL * CL }),
+  derive: ($) => ({ lost: ((4 * MU.H1 - MU.He4) / (4 * MU.H1)) * $.g * 1000, E: (4 * MU.H1 - MU.He4) / (4 * MU.H1) * $.g * 1e-3 * P.CL * P.CL }),
   text: (T) => `In ${T.w}, four hydrogen atoms (1.007825 u each) become one helium atom (4.002603 u). Start with ${T.g} g of hydrogen. How much mass is lost in all, in mg? How much energy does that give, in TJ? Use c = 2.998 × 10⁸ m/s.`,
   parts: [
     val('m', 'mass lost', 'mg', ($) => $.lost, [[($) => $.g * 1000 * (4 * MU.H1 - MU.He4), 'Divide by the mass of the four hydrogen atoms.'], [($) => $.lost / 1000, 'That is in g.']]),
-    val('E', 'energy', 'TJ', ($) => $.E / 1e12, [[($) => (4 * $.E) / 1e12, 'The share is lost only once for each group of four.'], [($) => $.g * 1e-3 * CL * CL / 1e12, 'Only 0.7% of the mass is turned into energy.']]),
+    val('E', 'energy', 'TJ', ($) => $.E / 1e12, [[($) => (4 * $.E) / 1e12, 'The share is lost only once for each group of four.'], [($) => $.g * 1e-3 * P.CL * P.CL / 1e12, 'Only 0.7% of the mass is turned into energy.']]),
   ],
   hints: ['Mass before minus mass after.', 'Divide by the mass before. That share of the hydrogen is lost. Then E = mc².'],
   steps: ($) => [String.raw`$4\times1.007825-4.002603 = 0.028697$ u, and $0.028697/4.0313 = 0.712\%$`, String.raw`$${$.g * 1000}\times0.00712 = ${n3($.lost)}$ mg`, String.raw`$E = ${n3($.E)}$ J $= ${n3($.E / 1e12)}$ TJ. That is the heat of about ${n3($.E / 3e10)} tonnes of coal.`],
@@ -191,29 +192,29 @@ q('13', '8.3', 'reaction', 2, {
 q('14', '8.3', 'reaction', 2, {
   title: 'Fission in a power plant', varies: 'the plant',
   vars: { w: choice(['plant', 'A power plant'], ['ship', 'The reactor of a large ship']), MW: range(200, 3000, 100, 'MW') },
-  derive: ($) => ({ n: ($.MW * 1e6) / (200e6 * QE) }),
+  derive: ($) => ({ n: ($.MW * 1e6) / (200e6 * P.QE) }),
   text: (T) => `${T.w} makes ${T.MW} MW of heat by fission of uranium-235. Each fission gives 200 MeV. How many nuclei split in each second? How much uranium-235 is used up in a day, in kg? One atom has 235 × 1.661 × 10⁻²⁷ kg, and 1 MeV = 1.602 × 10⁻¹³ J.`,
   parts: [
-    val('n', 'fissions in a second', '1/s', ($) => $.n, [[($) => ($.MW * 1e6) / (200 * QE), '200 MeV is 200 million eV.']]),
-    val('m', 'used in a day', 'kg', ($) => $.n * 86400 * 235 * UKG, [[($) => $.n * 235 * UKG * 3600, 'That is for an hour.'], [($) => $.n * 86400 * UKG, 'Each atom has 235 nucleons.']]),
+    val('n', 'fissions in a second', '1/s', ($) => $.n, [[($) => ($.MW * 1e6) / (200 * P.QE), '200 MeV is 200 million eV.']]),
+    val('m', 'used in a day', 'kg', ($) => $.n * 86400 * 235 * P.UKG, [[($) => $.n * 235 * P.UKG * 3600, 'That is for an hour.'], [($) => $.n * 86400 * P.UKG, 'Each atom has 235 nucleons.']]),
   ],
   hints: ['Power over the energy of one fission.', 'A day has 86,400 s.'],
-  steps: ($) => [String.raw`One fission: $200\times1.602\times10^{-13} = 3.204\times10^{-11}$ J`, String.raw`$\frac{${n3($.MW * 1e6)}}{3.204\times10^{-11}} = ${n3($.n)}$ per second`, String.raw`$${n3($.n)}\times86{,}400\times235\times1.661\times10^{-27} = ${n3($.n * 86400 * 235 * UKG)}$ kg. Coal for the same heat would fill many trains.`],
+  steps: ($) => [String.raw`One fission: $200\times1.602\times10^{-13} = 3.204\times10^{-11}$ J`, String.raw`$\frac{${n3($.MW * 1e6)}}{3.204\times10^{-11}} = ${n3($.n)}$ per second`, String.raw`$${n3($.n)}\times86{,}400\times235\times1.661\times10^{-27} = ${n3($.n * 86400 * 235 * P.UKG)}$ kg. Coal for the same heat would fill many trains.`],
   second: ($) => { const perKg = (200e6 * QE) / (235 * UKG); const m = ($.MW * 1e6 * 86400) / perKg; return { n: m / (235 * UKG) / 86400, m }; },
   cases: [['3000 MW', { w: 'plant', MW: 3000 }, { n: 9.36e19, m: 3.157 }]],
 });
 q('15', '8.3', 'reaction', 3, {
   title: 'Get them to touch', varies: 'the pair',
   vars: { s: choice(['dt', 'Deuterium (1 proton, 2 nucleons) and tritium (1 proton, 3 nucleons)'], ['pp', 'Two protons'], ['hh', 'Two nuclei of helium-3 (2 protons, 3 nucleons each)']) , f: range(1, 1.5, 0.1, '') },
-  derive: ($) => { const [z, a, b] = { dt: [1, 2, 3], pp: [1, 1, 1], hh: [4, 3, 3] }[$.s]; const r = 1.2 * (cbrt(a) + cbrt(b)) * $.f; return { z, r, E: (z * KE2) / r }; },
+  derive: ($) => { const [z, a, b] = { dt: [1, 2, 3], pp: [1, 1, 1], hh: [4, 3, 3] }[$.s]; const r = 1.2 * (cbrt(a) + cbrt(b)) * $.f; return { z, r, E: (z * P.KE2) / r }; },
   text: (T, $) => `${T.s} are to fuse. They must come within ${T.f} times the sum of their radii, which is ${n3($.r / $.f)} fm. How much energy does the electric push ask for, in MeV? At what temperature is 3kT/2 as large, in billions of K? Use ke² = 1.44 MeV fm and k = 8.617 × 10⁻¹¹ MeV/K.`,
   parts: [
-    val('E', 'energy to touch', 'MeV', ($) => $.E, [[($) => $.E * $.f, 'They need not come closer than the distance given.'], [($) => $.E / $.r, 'Energy goes as 1/r, not 1/r².']]),
-    val('T', 'temperature', '10⁹ K', ($) => $.E / (1.5 * 8.617333e-11) / 1e9, [[($) => $.E / 8.617333e-11 / 1e9, 'The average energy is 3kT/2.']]),
+    val('E', 'energy to get that close', 'MeV', ($) => $.E, [[($) => $.E * $.f, 'They need not come closer than the distance given.'], [($) => $.E / $.r, 'Energy goes as 1/r, not 1/r².']]),
+    val('T', 'temperature', '10⁹ K', ($) => $.E / (1.5 * 8.617e-11) / 1e9, [[($) => $.E / 8.617e-11 / 1e9, 'The average energy is 3kT/2.']]),
   ],
   valid: ($) => $.f > 1.05,
   hints: ['E = Z₁Z₂ ke²/r.', 'T = 2E/3k.'],
-  steps: ($) => [String.raw`$r = ${n3($.r)}$ fm`, String.raw`$E = \frac{${$.z}\times1.44}{${n3($.r)}} = ${n3($.E)}$ MeV`, String.raw`$T = \frac{2\times${n3($.E)}}{3\times8.617\times10^{-11}} = ${n3($.E / (1.5 * 8.617333e-11))}$ K`, 'The middle of the Sun has only 15 million K. Fusion runs there all the same: protons tunnel through the last stretch.'],
+  steps: ($) => [String.raw`$r = ${n3($.r)}$ fm`, String.raw`$E = \frac{${$.z}\times1.44}{${n3($.r)}} = ${n3($.E)}$ MeV`, String.raw`$T = \frac{2\times${n3($.E)}}{3\times8.617\times10^{-11}} = ${n3($.E / (1.5 * 8.617e-11))}$ K`, 'The middle of the Sun has only 15 million K. Fusion runs there all the same: protons tunnel through the last stretch.'],
   second: ($) => { const J = (8.9875517862e9 * $.z * QE * QE) / ($.r * 1e-15); return { E: J / QE / 1e6, T: (2 * J) / (3 * 1.380649e-23) / 1e9 }; },
   cases: [['deuterium and tritium at 1.2', { s: 'dt', f: 1.2 }, { E: 0.3704, T: 2.866 }]],
 });

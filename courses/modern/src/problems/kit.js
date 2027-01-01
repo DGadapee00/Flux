@@ -43,7 +43,10 @@ export const sym = (id, expr, vars, get, o = {}) => ({
 });
 
 /** A number for a worked step, in TeX: four figures, or a power of ten. */
-export const n3 = (x) => (Math.abs(x) < 1e-30 ? '0' : Math.abs(x) >= 1e6 || Math.abs(x) < 1e-3 ? String.raw`${(x / 10 ** Math.floor(Math.log10(Math.abs(x)))).toFixed(2)}\times10^{${Math.floor(Math.log10(Math.abs(x)))}}` : String(Number(x.toPrecision(4))));
+export const n3 = (x) => {
+  if (Math.abs(x) >= 1e6 || (x !== 0 && Math.abs(x) < 1e-3)) { const [m, e] = x.toExponential(3).split('e'); return String.raw`${Number(m)}\times10^{${Number(e)}}`; }
+  return String(Number(x.toPrecision(4)));
+};
 /** A number to find. `traps` are [value, what went wrong] for the usual slips. */
 export const val = (id, label, unit, get, traps = [], o = {}) => num(id, get, unit, { label, traps, abs: 0, ...o });
 /** One question with several answers, each with its reason. */

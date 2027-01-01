@@ -4,22 +4,22 @@ import { CL, H, HC, MEC2, QE } from '@flux/subjects/physics/modern-light.js';
 import { HBARC } from '@flux/subjects/physics/modern-waves.js';
 import { FREE, NAME, atom, barrier, radial } from '@flux/subjects/physics/modern-wells.js';
 import { bank, choice, n3, pick, range, val } from './kit.js';
+import * as P from './printed.js';
 
 const { list, q } = bank('u6');
 export const U6 = list;
 const { sqrt, PI, exp, log, sin } = Math;
 const ME = 9.1093837139e-31;
-const E1 = (L) => (HC * HC) / (8 * MEC2 * L * L);
+const E1 = (L) => (P.HC * P.HC) / (8 * P.MEC2 * L * L);
 const E1si = (L) => (H * H) / (8 * ME * (L * 1e-9) ** 2) / QE;
-const kappa = (phi) => sqrt(2 * MEC2 * phi) / HBARC;
+const kappa = (phi) => sqrt(2 * P.MEC2 * phi) / P.HBARC;
 const kappaSi = (phi) => (sqrt(2 * ME * phi * QE) / (H / (2 * PI))) * 1e-9;
-const MUB = 5.7883817982e-5;
 
 q('1', '6.1', 'box', 1, {
   title: 'The lowest energy in a box', lab: 'box', varies: 'the place that holds it',
   vars: { w: choice(['d', 'in a thin layer of a chip'], ['m', 'along a long molecule'], ['a', 'between two walls of atoms']), L: range(0.3, 2, 0.05, 'nm') },
   text: (T) => `An electron is shut ${T.w}. Treat it as a box of ${T.L} nm with hard walls. What is its lowest energy? Use hc = 1240 eV nm and mc² = 511,000 eV.`,
-  parts: [val('E', 'lowest energy', 'eV', ($) => E1($.L), [[($) => 4 * E1($.L), 'You fitted a whole wave into the box. In the lowest level half a wave fits, so λ = 2L.'], [($) => HC / (2 * $.L), 'That is the energy of a photon with this wavelength. An electron needs p²/2m.']])],
+  parts: [val('E', 'lowest energy', 'eV', ($) => E1($.L), [[($) => 4 * E1($.L), 'You fitted a whole wave into the box. In the lowest level half a wave fits, so λ = 2L.'], [($) => P.HC / (2 * $.L), 'That is the energy of a photon with this wavelength. An electron needs p²/2m.']])],
   hints: ['Half a wave fits: λ = 2L.', 'E = (hc)²/(8 mc² L²).'],
   steps: ($) => [String.raw`$\lambda = 2\times${$.L} = ${n3(2 * $.L)}$ nm`, String.raw`$E = \frac{(hc/\lambda)^2}{2mc^2} = \frac{${n3(1240 / (2 * $.L))}^2}{2\times511{,}000} = ${n3(E1($.L))}$ eV`],
   second: ($) => ({ E: E1si($.L) }),
@@ -32,10 +32,10 @@ q('2', '6.1', 'box', 2, {
   text: (T) => `An electron is in level ${T.n} of a box ${T.L} nm long. How much energy takes it to the next level up? Which wavelength of light gives that? Use hc = 1240 eV nm and mc² = 511,000 eV.`,
   parts: [
     val('E', 'energy of the step', 'eV', ($) => (2 * $.n + 1) * E1($.L), [[($) => E1($.L), 'Levels go as n². The steps are not all the same.'], [($) => ($.n + 1) ** 2 * E1($.L), 'That is the height of the upper level. Take the difference.']]),
-    val('l', 'wavelength', 'nm', ($) => HC / ((2 * $.n + 1) * E1($.L)), [[($) => (2 * $.L) / ($.n + 1), 'That is the wave of the electron. The question is about the light.']]),
+    val('l', 'wavelength', 'nm', ($) => P.HC / ((2 * $.n + 1) * E1($.L)), [[($) => (2 * $.L) / ($.n + 1), 'That is the wave of the electron. The question is about the light.']]),
   ],
   hints: ['The step is E₁ times (n+1)² − n².', 'For light, λ = hc/E.'],
-  steps: ($) => [String.raw`$E_1 = \frac{1240^2}{8\times511{,}000\times${$.L}^2} = ${n3(E1($.L))}$ eV`, String.raw`$(${$.n + 1}^2-${$.n}^2)\,E_1 = ${2 * $.n + 1}\times${n3(E1($.L))} = ${n3((2 * $.n + 1) * E1($.L))}$ eV`, String.raw`$\lambda = ${n3(HC / ((2 * $.n + 1) * E1($.L)))}$ nm`],
+  steps: ($) => [String.raw`$E_1 = \frac{1240^2}{8\times511{,}000\times${$.L}^2} = ${n3(E1($.L))}$ eV`, String.raw`$(${$.n + 1}^2-${$.n}^2)\,E_1 = ${2 * $.n + 1}\times${n3(E1($.L))} = ${n3((2 * $.n + 1) * E1($.L))}$ eV`, String.raw`$\lambda = ${n3(P.HC / ((2 * $.n + 1) * E1($.L)))}$ nm`],
   second: ($) => { const J = (($.n + 1) ** 2 - $.n ** 2) * E1si($.L) * QE; return { E: J / QE, l: ((H * CL) / J) * 1e9 }; },
   sim: { scenario: 'one', setup(s, $) { s.L = $.L; s.n = $.n; s.who = 'electron'; }, read: (x) => ({ E: x.up, l: x.nm }) },
   cases: [['from 1 to 2 in 1 nm', { n: 1, L: 1 }, { E: 1.128, l: 1099 }]],
@@ -76,10 +76,10 @@ q('5', '6.1', 'box', 3, {
   text: (T) => `In a long dye molecule ${T.N} electrons can run along a chain of ${T.L} nm. Treat it as a box. Each level holds two electrons, and they fill it from the bottom. Which level is the highest filled one? What wavelength lifts an electron from there to the next level? Use hc = 1240 eV nm and mc² = 511,000 eV.`,
   parts: [
     val('n', 'highest filled level', '', ($) => $.m, [[($) => $.N, 'Two electrons share a level.']], { tol: 0.001 }),
-    val('l', 'wavelength', 'nm', ($) => HC / (($.N + 1) * E1($.L)), [[($) => HC / (3 * E1($.L)), 'That is the step from level 1 to level 2. Level 2 is full.'], [($) => HC / ((2 * $.N + 1) * E1($.L)), 'Two electrons share a level, so the step starts at half that number.']]),
+    val('l', 'wavelength', 'nm', ($) => P.HC / (($.N + 1) * E1($.L)), [[($) => P.HC / (3 * E1($.L)), 'That is the step from level 1 to level 2. Level 2 is full.'], [($) => P.HC / ((2 * $.N + 1) * E1($.L)), 'Two electrons share a level, so the step starts at half that number.']]),
   ],
   hints: ['N electrons fill N/2 levels.', 'The step from n to n+1 is (2n+1) E₁, and 2n = N.'],
-  steps: ($) => [String.raw`${$.N} electrons fill ${$.m} levels.`, String.raw`$E_1 = ${n3(E1($.L))}$ eV`, String.raw`$(${$.m + 1}^2-${$.m}^2)E_1 = ${$.N + 1}\times${n3(E1($.L))} = ${n3(($.N + 1) * E1($.L))}$ eV`, String.raw`$\lambda = ${n3(HC / (($.N + 1) * E1($.L)))}$ nm. Longer chains take longer waves. That is why dyes of one family differ in color.`],
+  steps: ($) => [String.raw`${$.N} electrons fill ${$.m} levels.`, String.raw`$E_1 = ${n3(E1($.L))}$ eV`, String.raw`$(${$.m + 1}^2-${$.m}^2)E_1 = ${$.N + 1}\times${n3(E1($.L))} = ${n3(($.N + 1) * E1($.L))}$ eV`, String.raw`$\lambda = ${n3(P.HC / (($.N + 1) * E1($.L)))}$ nm. Longer chains take longer waves. That is why dyes of one family differ in color.`],
   second: ($) => ({ n: $.N / 2, l: ((8 * ME * CL * ($.L * 1e-9) ** 2) / (H * ($.N + 1))) * 1e9 }),
   cases: [['six electrons on 1 nm', { N: 6, L: 1 }, { n: 3, l: 471 }]],
 });
@@ -115,7 +115,7 @@ q('8', '6.2', 'fade', 2, {
   title: 'How far does it leak?', varies: 'the depth',
   vars: { U: range(3, 9, 0.5, 'eV'), E: range(0.3, 2, 0.1, 'eV') },
   derive: ($) => ({ k: kappa($.U - $.E) }),
-  text: (T) => `An electron with an energy of ${T.E} eV sits in a well ${T.U} eV deep. Outside, its wave fades as e^(−x/δ) with δ = ħ/√(2m(U − E)). Find δ. By what share has the <i>chance</i> ψ² dropped at 0.1 nm from the edge, compared with the edge? Use ħc = 197.3 eV nm and mc² = 511,000 eV.`,
+  text: (T) => `An electron with an energy of ${T.E} eV sits in a well ${T.U} eV deep. Outside, its wave fades as e^(−x/δ) with δ = ħ/√(2m(U − E)). Find δ. The <i>chance</i> ψ² fades too. At 0.1 nm from the edge, what percentage of its value at the edge is left? Use ħc = 197.3 eV nm and mc² = 511,000 eV.`,
   parts: [
     val('d', 'δ', 'nm', ($) => 1 / $.k, [[($) => 1 / kappa($.U), 'What counts is how much the electron lacks: U − E.'], [($) => 1 / kappa($.E), 'E gives the wave inside. Outside use U − E.']]),
     val('p', 'what is left of ψ², in percent', '%', ($) => 100 * exp(-0.2 * $.k), [[($) => 100 * exp(-0.1 * $.k), 'That is ψ. The chance goes as ψ², so the exponent doubles.']]),
@@ -177,9 +177,9 @@ q('12', '6.3', 'tunnel', 3, {
     val('t', 'average time', 's', ($) => 1e-15 * exp(2 * $.k * $.d), [[($) => 1e15 * exp(-2 * $.k * $.d), 'That is the number of escapes in a second. Turn it over.'], [($) => 1e-15 * exp($.k * $.d), 'Use the chance for ψ².']], { tol: 0.06 }),
   ],
   hints: ['κ = √(2 mc² φ)/ħc comes out per nm.', 'Hits per second times chance per hit gives escapes per second.'],
-  steps: ($) => [String.raw`$\kappa = ${n3($.k)}$ per nm, so $2\kappa d = ${n3(2 * $.k * $.d)}$`, String.raw`$T = e^{-${n3(2 * $.k * $.d)}} = ${n3(exp(-2 * $.k * $.d))}$`, String.raw`$t = \frac{1}{10^{15}\times${n3(exp(-2 * $.k * $.d))}} = ${n3(1e-15 * exp(2 * $.k * $.d))}$ s`, 'One nanometre more multiplies the time by tens of millions. So real memories use thicker layers.'],
+  steps: ($) => [String.raw`$\kappa = ${n3($.k)}$ per nm, so $2\kappa d = ${n3(2 * $.k * $.d)}$`, String.raw`$T = e^{-${n3(2 * $.k * $.d)}} = ${n3(exp(-2 * $.k * $.d))}$`, String.raw`$t = \frac{1}{10^{15}\times${n3(exp(-2 * $.k * $.d))}} = ${n3(1e-15 * exp(2 * $.k * $.d))}$ s`, 'One nanometre more multiplies the time by many millions. So real memories use thicker layers.'],
   second: ($) => { const k = kappaSi($.phi); return { T: 10 ** ((-2 * k * $.d) / Math.LN10), t: 10 ** (-15 + (2 * k * $.d) / Math.LN10) }; },
-  cases: [['2 nm and 3 eV', { d: 2, phi: 3 }, { T: 3.85e-16, t: 2.6 }]],
+  cases: [['2 nm and 3 eV', { d: 2, phi: 3 }, { T: 3.828e-16, t: 2.613 }]],
 });
 q('13', '6.4', 'numbers', 2, {
   title: 'Count the places', varies: 'the shell',
@@ -211,14 +211,14 @@ q('14', '6.4', 'numbers', 2, {
 });
 q('15', '6.4', 'cloud', 2, {
   title: 'How close to the nucleus?', varies: 'the distance',
-  vars: { q: choice([0.5, 'half the Bohr radius'], [1, 'one Bohr radius'], [2, 'twice the Bohr radius'], [3, 'three times the Bohr radius']), who: choice(['h', 'a hydrogen atom in its ground state'], ['m', 'hydrogen, left undisturbed']) },
+  vars: { q: choice([0.5, 'half the Bohr radius'], [1, 'one Bohr radius'], [2, 'twice the Bohr radius'], [3, 'three times the Bohr radius']), who: choice(['h', 'a hydrogen atom in its ground state'], ['m', 'hydrogen in its lowest level']) },
   text: (T) => `The electron of ${T.who} can be anywhere. The chance to find it within a distance r of the nucleus is 1 − e^(−2s)(1 + 2s + 2s²), with s = r/a₀. Find the chance for ${T.q}, in percent. What is that distance in nm? Use a₀ = 0.0529 nm.`,
   parts: [
     val('p', 'chance inside', '%', ($) => 100 * (1 - exp(-2 * $.q) * (1 + 2 * $.q + 2 * $.q ** 2)), [[($) => 100 * exp(-2 * $.q) * (1 + 2 * $.q + 2 * $.q ** 2), 'That is the chance to find it farther out.'], [($) => 100 * (1 - exp(-2 * $.q)), 'Do not drop the bracket.']]),
-    val('r', 'the distance', 'nm', ($) => $.q * A0, [[($) => 2 * $.q * A0 + A0, 'Multiply a₀ by the number given.']]),
+    val('r', 'the distance', 'nm', ($) => $.q * P.A0, [[($) => 2 * $.q * P.A0 + P.A0, 'Multiply a₀ by the number given.']]),
   ],
   hints: ['Put the number in for s.', 'r = s × a₀.'],
-  steps: ($) => [String.raw`$1-e^{-${2 * $.q}}(1+${2 * $.q}+${2 * $.q ** 2}) = ${n3(1 - exp(-2 * $.q) * (1 + 2 * $.q + 2 * $.q ** 2))}$`, String.raw`$r = ${n3($.q * A0)}$ nm`, 'Bohr put it at one exact radius. In truth that is only the most likely distance.'],
+  steps: ($) => [String.raw`$1-e^{-${2 * $.q}}(1+${2 * $.q}+${2 * $.q ** 2}) = ${n3(1 - exp(-2 * $.q) * (1 + 2 * $.q + 2 * $.q ** 2))}$`, String.raw`$r = ${n3($.q * P.A0)}$ nm`, 'Bohr put it at one exact radius. In truth that is only the most likely distance.'],
   second: ($) => { let s = 0; const N = 4000; const R = $.q * A0; for (let i = 0; i < N; i++) s += (radial['1s'](((i + 0.5) / N) * R, A0) * R) / N; return { p: 100 * s, r: R }; },
   cases: [['one Bohr radius', { q: 1, who: 'h' }, { p: 32.3, r: 0.0529 }]],
 });
@@ -227,11 +227,11 @@ q('16', '6.4', 'spin', 2, {
   vars: { w: choice(['lab', 'a laboratory magnet'], ['res', 'a spectrometer']), B: range(0.2, 3, 0.05, 'T') },
   text: (T) => `An electron sits in the field of ${T.w}, ${T.B} T. With its spin one way its energy is μB higher, and the other way μB lower. Here μ = 5.79 × 10⁻⁵ eV/T. What energy flips the spin? What frequency has a photon with that energy, in GHz? Use h = 4.136 × 10⁻¹⁵ eV s.`,
   parts: [
-    val('E', 'energy to flip', 'eV', ($) => 2 * MUB * $.B, [[($) => MUB * $.B, 'From μB below to μB above is 2μB.']]),
-    val('f', 'frequency', 'GHz', ($) => ((2 * MUB * $.B * QE) / H) / 1e9, [[($) => ((MUB * $.B * QE) / H) / 1e9, 'The step is 2μB.'], [($) => (2 * MUB * $.B * QE) / H, 'That is in Hz.']]),
+    val('E', 'energy to flip', 'eV', ($) => 2 * P.MUB * $.B, [[($) => P.MUB * $.B, 'From μB below to μB above is 2μB.']]),
+    val('f', 'frequency', 'GHz', ($) => ((2 * P.MUB * $.B * P.QE) / P.H) / 1e9, [[($) => ((P.MUB * $.B * P.QE) / P.H) / 1e9, 'The step is 2μB.'], [($) => (2 * P.MUB * $.B * P.QE) / P.H, 'That is in Hz.']]),
   ],
   hints: ['How far apart are the two energies?', 'f = E/h.'],
-  steps: ($) => [String.raw`$2\mu B = 2\times5.79\times10^{-5}\times${$.B} = ${n3(2 * MUB * $.B)}$ eV`, String.raw`$f = E/h = ${n3((2 * MUB * $.B * QE) / H / 1e9)}$ GHz. These are microwaves.`],
+  steps: ($) => [String.raw`$2\mu B = 2\times5.79\times10^{-5}\times${$.B} = ${n3(2 * P.MUB * $.B)}$ eV`, String.raw`$f = E/h = ${n3((2 * P.MUB * $.B * P.QE) / P.H / 1e9)}$ GHz. These are microwaves.`],
   second: ($) => { const mu = (QE * H) / (4 * PI * ME); return { E: (2 * mu * $.B) / QE, f: (2 * mu * $.B) / H / 1e9 }; },
   cases: [['1 T', { w: 'lab', B: 1 }, { E: 1.158e-4, f: 28 }]],
 });
@@ -255,11 +255,11 @@ q('18', '6.5', 'shells', 2, {
   derive: ($) => ({ I: Number(FREE[$.Z - 1].toPrecision(4)), n: atom({ Z: $.Z }).top }),
   text: (T, $) => `${T.Z} has its outer electron in shell ${$.n}. It takes ${$.I} eV to free it. Use E = 13.6 eV × Z_eff²/n². What charge does that electron feel? How many of the other electrons hide the nucleus, in effect?`,
   parts: [
-    val('z', 'charge it feels', '', ($) => $.n * sqrt($.I / RYD), [[($) => sqrt($.I / RYD), 'Its shell number n comes in too.'], [($) => ($.n * $.n * $.I) / RYD, 'Take the square root.']]),
-    val('s', 'charges hidden', '', ($) => $.Z - $.n * sqrt($.I / RYD), [[($) => $.Z - 1, 'That would hold if the others hid all but one charge. Use your first answer.']]),
+    val('z', 'charge it feels', '', ($) => $.n * sqrt($.I / P.RYD), [[($) => sqrt($.I / P.RYD), 'Its shell number n comes in too.'], [($) => ($.n * $.n * $.I) / P.RYD, 'Take the square root.']]),
+    val('s', 'charges hidden', '', ($) => $.Z - $.n * sqrt($.I / P.RYD), [[($) => $.Z - 1, 'That would hold if the others hid all but one charge. Use your first answer.']]),
   ],
   hints: ['Solve for Z_eff: n √(I/13.6).', 'Hidden = Z − Z_eff.'],
-  steps: ($) => { const z = $.n * sqrt($.I / RYD); return [String.raw`$Z_{\text{eff}} = ${$.n}\sqrt{${$.I}/13.6} = ${n3(z)}$`, String.raw`$${$.Z}-${n3(z)} = ${n3($.Z - z)}$, out of ${$.Z - 1} other electrons`]; },
+  steps: ($) => { const z = $.n * sqrt($.I / P.RYD); return [String.raw`$Z_{\text{eff}} = ${$.n}\sqrt{${$.I}/13.6} = ${n3(z)}$`, String.raw`$${$.Z}-${n3(z)} = ${n3($.Z - z)}$, out of ${$.Z - 1} other electrons`]; },
   second: ($) => { let [a, b] = [0, 40]; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if ((RYD * m * m) / $.n ** 2 < $.I) a = m; else b = m; } return { z: a, s: $.Z - a }; },
   cases: [['sodium', { Z: 11 }, { z: 1.844, s: 9.156 }]],
 });
