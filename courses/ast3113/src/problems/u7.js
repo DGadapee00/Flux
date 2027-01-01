@@ -126,15 +126,15 @@ export const U7 = [
   }),
   base('9', '7.2', 'melt', {
     title: 'Does a small world melt?', level: 2,
-    vars: { t: range(0, 3, 0.5, 'million years'), R: choice([100, 'a body 100 km in radius'], [250, 'a body 250 km in radius, like Vesta']) },
+    vars: { t: range(0.5, 3, 0.5, 'million years'), R: choice([100, 'a body 100 km in radius'], [250, 'a body 250 km in radius, like Vesta,']) },
     text: (T) => `The young Solar System held aluminium-26, and its heat halves every 0.717 million years. Rock that formed at the start would get 6.0 × $10^{6}$ J/kg from it in all. Now take ${T.R} that formed ${T.t} million years later. Such a body keeps nearly all of this heat while the atoms decay. How much heat does each kg get? It takes about 1.6 × $10^{6}$ J/kg to warm rock from cold and melt it. Does it melt?`,
     parts: [
-      num('q', ($) => 6 * 2 ** (-$.t / 0.717), '× 10⁶ J/kg', { label: 'heat', tol: 0.03, traps: [[($) => 6 * Math.exp(-$.t / 0.717) + ($.t ? 0 : 2), 'Use halves: 2 to the power −t/0.717.'], [($) => 6 / (1 + $.t / 0.717) + ($.t ? 0 : 3), 'It halves over and over. It does not fall in a straight line.']] }),
+      num('q', ($) => 6 * 2 ** (-$.t / 0.717), '× 10⁶ J/kg', { label: 'heat', tol: 0.03, traps: [[($) => 6 * Math.exp(-$.t / 0.717), 'Use halves: 2 to the power −t/0.717.'], [($) => 6 / (1 + $.t / 0.717), 'It halves over and over. It does not fall in a straight line.']] }),
       pick('m', 'the rock', [['yes', 'Melts', 'It gets more than 1.6 × 10⁶ J/kg.'], ['no', 'Stays solid', 'It gets less than it needs.']], ($) => (6 * 2 ** (-$.t / 0.717) > 1.6 ? 'yes' : 'no')),
     ],
     valid: ($) => Math.abs(6 * 2 ** (-$.t / 0.717) - 1.6) > 0.15,
     hints: ['How many half-lives went by?', 'Compare with 1.6 × 10⁶ J/kg.'],
-    steps: ($) => [String.raw`$${$.t}/0.717 = ${n3($.t / 0.717 || 0)}$ half-lives`.replace('NaN', '0'), String.raw`$6.0\times2^{-${n3($.t / 0.717 || 0)}} = ${n3(6 * 2 ** (-$.t / 0.717))}$, in units of $10^6$ J/kg.`, 'So birth dates matter. Early small worlds melted, and their iron sank. Late ones of the same size stayed a mix.'],
+    steps: ($) => [String.raw`$${$.t}/0.717 = ${n3($.t / 0.717)}$ half-lives`, String.raw`$6.0\times2^{-${n3($.t / 0.717)}} = ${n3(6 * 2 ** (-$.t / 0.717))}$, in units of $10^6$ J/kg.`, 'So birth dates matter. Early small worlds melted, and their iron sank. Late ones of the same size stayed a mix.'],
     second: ($) => { const k = Math.LN2 / 0.717; return { q: area((x) => 6 * k * Math.exp(-k * x), $.t, $.t + 30, 40000) }; },
     cases: [kase('two million years late', { t: 2, R: 250 }, { q: 0.8679, m: 'no' })],
   }),
