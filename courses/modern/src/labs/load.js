@@ -17,6 +17,10 @@ const loader = createLabLoader({
   rutherford: () => import('./rutherford.js'),
   hydrogen: () => import('./hydrogen.js'),
   'franck-hertz': () => import('./franck-hertz.js'),
+  box: () => import('./box.js'),
+  allowed: () => import('./allowed.js'),
+  stm: () => import('./stm.js'),
+  shells: () => import('./shells.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
