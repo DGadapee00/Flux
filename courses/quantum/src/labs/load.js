@@ -11,6 +11,9 @@ const loader = createLabLoader({
   tunnel: () => import('./tunnel.js'),
   hit: () => import('./hit.js'),
   stm: () => import('./stm.js'),
+  spin: () => import('./spin.js'),
+  bloch: () => import('./bloch.js'),
+  rabi: () => import('./rabi.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

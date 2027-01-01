@@ -16,4 +16,10 @@ export const PRINCIPLES = {
   echo: { name: 'Two echoes can cancel', statement: 'Nothing is turned back when qw = nπ: a whole number of half waves across.', cue: 'Full passage, or a chance that goes up and down with energy.', family: 'Barriers and scattering' },
   thick: { name: 'The exponent decides', statement: 'For a thick wall T goes as e^(−2κw).', cue: 'A tiny chance, a ratio of currents, or a tunnelling microscope.', family: 'Barriers and scattering' },
   share: { name: 'A packet averages over its waves', statement: 'Each wave in the packet passes with its own T. The total chance stays 1.', cue: 'One electron that arrives, and a question about where it may be found.', family: 'Barriers and scattering' },
+  half: { name: 'Cosine squared of half the angle', statement: 'Up along one direction goes up along another, θ away, with chance cos²(θ/2).', cue: 'Two magnets, or a spin and a direction.', family: 'Spin and the rules' },
+  ket: { name: 'Amplitudes first, then squares', statement: 'The chance of finding χ in ψ is |⟨χ|ψ⟩|². Write both in one basis.', cue: 'A state given by its two numbers.', family: 'Spin and the rules' },
+  operator: { name: 'The answers are eigenvalues', statement: 'An observable is a Hermitian table. It gives one of its eigenvalues, and the average is ⟨ψ|A|ψ⟩.', cue: 'A list of possible results, an average, or a commutator.', family: 'Spin and the rules' },
+  collapse: { name: 'A result is a new start', statement: 'After a result the state is the one that fits it. Add amplitudes for paths nobody can tell apart, and chances for paths on record.', cue: 'Measurements in a row.', family: 'Spin and the rules' },
+  precess: { name: 'It circles at gap over h', statement: 'In a steady field the arrow turns about the field at f = γB/2π, at a fixed angle.', cue: 'A spin in a magnetic field, and a time.', family: 'Spin and the rules' },
+  drive: { name: 'A drive turns it over and back', statement: 'P = f²/(f² + δ²) sin²(πf′t), with f′ = √(f² + δ²).', cue: 'A pulse, a resonance or a detuning.', family: 'Spin and the rules' },
 };
