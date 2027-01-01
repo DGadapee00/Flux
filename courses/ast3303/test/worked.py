@@ -92,4 +92,26 @@ W['u3.17'] = dict(d=230 / 8.2 - 20, t=.5 / (1 / lap(230, 8.2) - 1 / (lap(20, 1))
 W['u3.19'] = dict(v=230 - 25 * 5, d=(230 - 25 * 5) * 1e3 * 5e6 * YR / PC)
 W['u3.21'] = dict(M=.0088 * 4 / 3 * pi * 50 ** 3, p=100 * .0088 / (.0088 + .1))
 
+# Unit 4
+W['u4.2'] = dict(s=.01 * PC / AU, x=268000 / (.01 * PC / AU))
+def rho_hold(r):  # tide = own pull for a ball of any size: mean density of the cloud
+    return 2 * 4.3e6 * MS / (4 / 3 * pi * (r * PC) ** 3)
+W['u4.4'] = dict(d=rho_hold(.2) / MS * PC ** 3, n=rho_hold(.2) / (2.33 * mH) / 1e6)
+GMs = G * MS
+kep = lambda a, P: 4 * pi ** 2 * (a * AU) ** 3 / (P * YR) ** 2 / GMs
+W['u4.5'] = dict(M=kep(800, 11), n=800 * .4, v=sqrt(GMs * kep(800, 11) * (2 / (320 * AU) - 1 / (800 * AU))) / 1e3)
+a6 = .05 / 206264.806 * 2e6 * PC / AU
+W['u4.6'] = dict(a=a6 / 1000, M=kep(a6, 1e6))
+W['u4.8'] = dict(r=(1 + .8) / (1 - .8), v=600 * 9)
+W['u4.10'] = dict(d=1e7 / (4 / 3 * pi * (200 * AU / PC) ** 3))
+rs = lambda M: 2 * G * M * MS / c ** 2
+W['u4.11'] = dict(k=rs(1e8) / 1e3, a=rs(1e8) / AU, t=rs(1e8) / c / 60)
+W['u4.12'] = dict(a=c * 600 / AU, x=c * 600 / rs(4.3e6))
+W['u4.14'] = dict(a=rs(1e9) / AU, s=sqrt(27) * rs(1e9) / (1e7 * PC) * 206264.806e6)
+W['u4.15'] = dict(w=30e-6 * 2e7, M=30e-6 / 206264.806 * 2e7 * PC / sqrt(27) / rs(1))
+W['u4.17'] = dict(D=1.3e-3 / (40e-6 / 206264.806) / 1e3)
+rt = lambda M, m, R: R * 6.957e8 * (2 * M / m) ** (1 / 3)
+W['u4.19'] = dict(t=rt(1e7, 2, 2 ** .8) / AU, s=rs(1e7) / AU)
+W['u4.21'] = dict(x=3 ** (5 / 3), m=2.5 * (5 / 3) * log10(3))
+
 print(json.dumps({k: {a: float(f'{b:.6g}') for a, b in v.items()} for k, v in W.items()}, indent=1))

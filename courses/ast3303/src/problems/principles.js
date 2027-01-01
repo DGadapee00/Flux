@@ -15,4 +15,10 @@ export const PRINCIPLES = {
   dark: { name: 'Mass without light', statement: 'The pull needs more mass than the light shows. The rest is dark.', cue: 'A flat rotation curve, or speeds too high for the stars.', family: 'Dark matter' },
   radial: { name: 'Reading speed from inside', statement: 'v = V(R₀/R − 1) sin ℓ in a disc with one speed.', cue: 'A direction in the disc and a radio speed.', family: 'Motion' },
   winding: { name: 'Paint winds, waves last', statement: 'cot i = cot i₀ + Vt/R for paint. A pattern keeps step with stars where V/R = Ω_p.', cue: 'Arms, pitch or a pattern speed.', family: 'Motion' },
+  // Unit 4
+  crowd: { name: 'How far apart things are', statement: 'With n in each cubic parsec, neighbors are about n^(−1/3) parsecs apart.', cue: 'A number in a volume.', family: 'The center' },
+  kepler: { name: 'An orbit weighs the middle', statement: 'M = a³/P², in Suns, AU and years.', cue: 'A path and a time for one lap.', family: 'The center' },
+  horizon: { name: 'The size of a black hole', statement: 'r_s = 2GM/c², which is 2.95 km for each Sun.', cue: 'A mass with no light, or a limit on size.', family: 'The center' },
+  shadow: { name: 'Light caught by the hole', statement: 'The shadow is 2.6 times as wide as the horizon. Its angle is width over distance.', cue: 'A dark patch, a bright ring, or microarcseconds.', family: 'The center' },
+  tide: { name: 'Near side against far side', statement: 'A star is torn at r = R(2M/m)^(1/3).', cue: 'A small body close to a massive one.', family: 'The center' },
 };

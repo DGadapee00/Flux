@@ -35,7 +35,7 @@ body.plot-lab #hint-plane {
 }
 .nt-doc td:first-child { width: 30%; }
 
-/* One course in the group so far, so on a phone the course picker gives its row to the picture. */
+/* On a phone the row of course links gives its space to the picture. */
 @media (max-width: 720px) {
   #track-row {
     display: none;

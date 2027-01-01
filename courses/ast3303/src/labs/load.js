@@ -10,6 +10,9 @@ const loader = createLabLoader({
   spin: () => import('./spin.js'),
   sightline: () => import('./sightline.js'),
   arms: () => import('./arms.js'),
+  s2: () => import('./s2.js'),
+  shadow: () => import('./shadow.js'),
+  torn: () => import('./torn.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

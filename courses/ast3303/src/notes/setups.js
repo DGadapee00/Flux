@@ -47,6 +47,20 @@ export const SETUPS = {
       { tag: 'Where stars keep step', lab: 'arms', scenario: 'start', read: (c) => ({ co: [c.co, 9.2], between: [c.between, 1008] }) },
     ],
   },
+  u4: {
+    s2: [
+      { tag: 'Weighing with S2', lab: 's2', scenario: 'real', read: (c) => ({ M: [c.M / 1e6, 4.24] }) },
+      { tag: 'S2 at its closest', lab: 's2', scenario: 'pass', read: (c) => ({ near: [c.near, 118], v: [c.v, 7740] }) },
+    ],
+    s4: [
+      { tag: 'The shadow at our center', lab: 'shadow', scenario: 'milky', read: (c) => ({ size: [c.size, 53.8], au: [c.au, 0.0849] }) },
+      { tag: 'The heavy one far away', lab: 'shadow', scenario: 'm87', read: (c) => ({ size: [c.size, 40.7], au: [c.au, 128] }) },
+    ],
+    s5: [
+      { tag: 'The Sun at our own black hole', lab: 'torn', scenario: 'ours', read: (c) => ({ au: [c.au, 0.953], ratio: [c.ratio, 11.2] }) },
+      { tag: 'The Sun at a giant', lab: 'torn', scenario: 'giant', read: (c) => ({ au: [c.au, 5.86], rs: [c.rsau, 19.7] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

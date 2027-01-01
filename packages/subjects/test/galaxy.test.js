@@ -73,3 +73,22 @@ test('disc: painted arms wind by the slope of their own shape', async () => {
   for (const t of [0, 300, 3000]) assert.ok(g.arms({ t, op: 30, i0: 25 }).gap < 1e-5);
   near(g.arms({ t: 1000, op: 25, i0: 20 }).pitch, 1.82, 2e-3);
 });
+
+test('center: an orbit weighs the same by Kepler and by the bend of its path', async () => {
+  const g = await import('../src/physics/galaxy-center.js');
+  for (const s of [[1030, 0.885, 16.05, 0], [1030, 0.885, 16.05, 8], [500, 0, 9, 3], [900, 0.95, 20, 1]]) assert.ok(g.orbit({ a: s[0], e: s[1], P: s[2], t: s[3] }).gap < 1e-4);
+  near(g.horizon(1), 2.953, 1e-3);
+});
+
+test('center: light turns alike by steps and by a sum, and the edge is at 2.598', async () => {
+  const g = await import('../src/physics/galaxy-center.js');
+  for (const b of [2.65, 3.5, 7, 40]) near(g.ray(b).turn, g.turnBySum(b).turn, 1e-4);
+  near(g.turnBySum(2000).turn, 2 / 2000, 2e-3); // far off it is twice the horizon radius over the aim
+  near(bisect((b) => (g.ray(b, 0.01, 0).falls ? -1 : 1), 2, 4, 40), g.EDGE, 1e-3);
+});
+
+test('center: a star is torn where the tide matches its gravity', async () => {
+  const g = await import('../src/physics/galaxy-center.js');
+  for (const s of [[5, -1], [6.6, 0], [9, 1]]) assert.ok(g.torn({ logM: s[0], logm: s[1], x: 1 }).gap < 2e-3);
+  near(g.torn({ logM: 6, logm: 0, x: 1 }).limit, g.largest(1), 1e-6);
+});
