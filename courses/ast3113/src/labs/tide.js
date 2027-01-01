@@ -38,13 +38,13 @@ export default flatLab({
     const [left, right, slim] = halves(B.free, 0.52, 0.52);
     const W = left.x1 - left.x0;
     // Above: the planet, its breaking distance, and the moon, to scale.
-    const y = left.y0 + (slim ? 52 : 84);
+    const y = left.y0 + (slim ? 64 : 104);
     const far = max(3.9, 1.12 * c.d);
     const x0 = left.x0 + (slim ? 8 : 14);
     const k = (W - (slim ? 22 : 40)) / far;
     const mx = x0 + k * c.d;
     ctx.save();
-    ctx.beginPath(); ctx.rect(left.x0, left.y0, W, 2 * (y - left.y0)); ctx.clip();
+    ctx.beginPath(); ctx.rect(left.x0, y - (slim ? 42 : 76), W, slim ? 84 : 152); ctx.clip();
     world(ctx, x0, y, max(3, k), ROCK.saturn);
     if (!blind) { ctx.strokeStyle = alpha(C.red, 0.85); ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x0, y, k * c.liquid, -PI / 2, PI / 2); ctx.stroke(); }
     ctx.restore();
@@ -75,7 +75,7 @@ export default flatLab({
     line(P, Array.from({ length: 60 }, (_, i) => 80 ** (i / 59)).map((d) => [d, (2 * s.dense) / d ** 3]), { color: C.pink, width: 2.5 });
     const top = 1.5 * MU_MOST;
     trace(ctx, [[P.box.x0, P.Y(top)], [P.box.x1, P.Y(top)]], alpha(C.red, 0.8), 1.5, [4, 4]);
-    words(ctx, 'breaks above 14%', P.box.x1 - 2, P.Y(top) - 10, { color: C.red, align: 'right', edge: '#0e0f12' });
+    words(ctx, slim ? 'breaks' : 'breaks above 14%', P.box.x1 - 2, P.Y(top) - 10, { color: C.red, align: 'right', edge: '#0e0f12' });
     bead(ctx, P.X(c.d), P.Y(c.ratio));
     hold(P.X(c.d), P.Y(c.ratio), (st, px) => { st.logD = clamp(log10(P.X.invert(px)), ...RANGE); });
   },

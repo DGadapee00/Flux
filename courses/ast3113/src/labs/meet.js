@@ -56,7 +56,7 @@ export default flatLab({
     words(ctx, n ? `${n.name}, ${n.p - n.q === 1 ? 'one meeting place' : `${n.p - n.q} meeting places`}` : 'meetings all round', cx, left.y1 - 9, { bold: true, color: n ? C.red : C.text });
     const P = chart(B, right, { lo: RANGE[0], hi: RANGE[1], ticks: slim ? [2, 3, 4] : [2, 2.5, 3, 3.5, 4], label: slim ? 'AU' : 'Asteroid’s distance, AU' }, { lo: 0, hi: 400, ticks: [0, 90, 180, 360].map((v) => [v, `${v}°`]), label: slim ? 'Widest gap' : 'Widest empty stretch between meetings' });
     line(P, CURVE, { color: C.text, width: 1.6 });
-    for (const q of NAMED.filter((v) => ['3:1', '5:2', '2:1', '3:2'].includes(v.name))) words(ctx, q.name, P.X(q.a), P.Y(q.p - q.q === 1 ? 360 : 360 / (q.p - q.q)) - 10, { color: C.red, edge: '#0e0f12' });
+    for (const q of NAMED.filter((v) => v !== n && ['3:1', '5:2', '2:1', '3:2'].includes(v.name))) words(ctx, q.name, P.X(q.a), P.Y(q.p - q.q === 1 ? 360 : 360 / (q.p - q.q)) - 10, { color: C.red, edge: '#0e0f12' });
     bead(ctx, P.X(s.a), P.Y(c.widest));
     hold(P.X(s.a), P.Y(c.widest), (st, x) => { st.a = snap(P.X.invert(x)); });
   },

@@ -46,7 +46,7 @@ export const FIGURES = {
   },
   hill() {
     const cy = 78;
-    return svg(360, 160, 'A planet with its Hill sphere, a safe orbit at a quarter of it, and the balance points toward and away from the Sun', dot(-4, cy, 30, GOLD) + text(20, cy + 52, 'Sun', MUTED) + ring(214, cy, 60, BLUE, '4 4', 1.6) + ring(214, cy, 30, MUTED, '2 4') + ring(214, cy, 15.4, GREEN, '', 1.6) + dot(214, cy, 6, '#58a0dd') + dot(229.4, cy, 3, T) + dot(154, cy, 3, RED) + dot(274, cy, 3, RED) + text(132, cy - 10, 'balance', RED) + text(298, cy - 10, 'balance', RED) + text(214, cy - 66, 'Hill radius, 1.5 million km', BLUE) + text(290, cy + 54, 'Moon’s orbit', GREEN) + line([[262, cy + 46], [227, cy + 10]], GREEN, 1), 'Earth’s Hill sphere, to scale with the Moon’s orbit. The thin dotted circle is half the Hill radius, about where orbits stop being safe. The Sun is not to scale.');
+    return svg(360, 160, 'A planet with its Hill sphere, a safe orbit at a quarter of it, and the balance points toward and away from the Sun', dot(-4, cy, 30, GOLD) + text(20, cy + 52, 'Sun', MUTED) + ring(214, cy, 60, BLUE, '4 4', 1.6) + ring(214, cy, 30, MUTED, '2 4') + ring(214, cy, 15.4, GREEN, '', 1.6) + dot(214, cy, 6, '#58a0dd') + dot(229.4, cy, 3, T) + dot(154, cy, 3, RED) + dot(274, cy, 3, RED) + text(124, cy - 10, 'balance', RED) + text(304, cy - 10, 'balance', RED) + text(214, cy - 66, 'Hill radius, 1.5 million km', BLUE) + text(314, cy + 66, 'Moon’s orbit', GREEN) + line([[278, cy + 58], [227, cy + 10]], GREEN, 1), 'Earth’s Hill sphere, to scale with the Moon’s orbit. The thin dotted circle is half the Hill radius, about where orbits stop being safe. The Sun is not to scale.');
   },
 };
 
