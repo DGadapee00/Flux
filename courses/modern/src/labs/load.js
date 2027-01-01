@@ -25,6 +25,9 @@ const loader = createLabLoader({
   occupancy: () => import('./occupancy.js'),
   laser: () => import('./laser.js'),
   bands: () => import('./bands.js'),
+  binding: () => import('./binding.js'),
+  'decay-clock': () => import('./decay-clock.js'),
+  quarks: () => import('./quarks.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

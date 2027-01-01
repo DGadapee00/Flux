@@ -50,4 +50,11 @@ export const PRINCIPLES = {
   laser: P('More up than down', 'Light grows only if more atoms are in the upper level.', 'A laser.', 'Many particles'),
   gap: P('The gap decides', 'Light is taken in if hf is larger than the gap.', 'Light and a crystal.', 'Many particles'),
   carriers: P('Free electrons and holes', 'np = nᵢ², and nᵢ goes as e^(−gap/2kT).', 'Counting charges in a semiconductor.', 'Many particles'),
+  binding: P('Binding is missing mass', 'B = (parts − whole)c², at 931.5 MeV for each u.', 'A nucleus and its mass.', 'Nuclei and particles'),
+  reaction: P('Energy of a nuclear change', 'Q = (mass before − mass after)c².', 'Fission, fusion or a decay.', 'Nuclei and particles'),
+  radius: P('Size of a nucleus', 'R = 1.2 fm·A^(1/3), so all nuclei are equally dense.', 'How large or how dense.', 'Nuclei and particles'),
+  halflife: P('Half-life', 'N = N₀·2^(−t/t½), and the rate is λN with λ = ln 2/t½.', 'A radioactive sample.', 'Nuclei and particles'),
+  decaykind: P('What a decay changes', 'Alpha takes 2p and 2n. Beta turns n into p, or p into n. Gamma changes neither.', 'Which nucleus comes next.', 'Nuclei and particles'),
+  quarks: P('Quarks add up', 'Up +⅔, down and strange −⅓. Antiquarks have the reverse.', 'Charges of particles.', 'Nuclei and particles'),
+  conserve: P('What must stay the same', 'Charge, baryon number and lepton number, before and after.', 'Can this reaction happen?', 'Nuclei and particles'),
 };
