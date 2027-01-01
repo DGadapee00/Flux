@@ -117,7 +117,7 @@ export const U6 = [
   }),
   base('8', '6.2', 'glow', {
     title: 'Where a giant gets its heat', kind: 'conceptual',
-    vars: { q: choice(['why', 'Jupiter sends out about twice the heat it takes in from the Sun. Where does the rest come from?'], ['size', 'Earth has cooled inside far more than Jupiter has, for its size. Why does Jupiter stay hot so long?']) },
+    vars: { q: choice(['why', 'Jupiter sends out about twice the heat it takes in from the Sun. Where does the rest come from?'], ['size', 'Suppose a giant and a small planet are born equally hot, and both lose heat only through the surface. Why does the giant take longer to cool?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the answer', [
       ['fall', 'It is still settling inward, and falling gas warms up', 'Like a dropped stone, gas that moves inward gives up energy. Jupiter shrinks by about 1 mm a year.'],
@@ -146,15 +146,15 @@ export const U6 = [
   base('10', '6.3', 'sublime', {
     title: 'How many visits are left?',
     vars: { loss: range(1, 4, 0.5, '') },
-    text: (T) => `Halley’s Comet has a mass of about 2.2 × $10^{14}$ kg and comes back every 76 years. Suppose it loses ${T.loss} × $10^{11}$ kg at each visit. How many more visits could it make at that rate? How many years is that, in thousands?`,
+    text: (T) => `Halley’s Comet has a mass of about 2.2 × $10^{14}$ kg and comes back about every 75 years. Suppose it loses ${T.loss} × $10^{11}$ kg at each visit. How many more visits could it make at that rate? How many years is that, in thousands?`,
     parts: [
       num('n', ($) => 2200 / $.loss, 'visits', { label: 'visits', traps: [[($) => $.loss / 2200, 'Divide the whole by the loss.']] }),
-      num('y', ($) => (2200 / $.loss) * 0.076, 'thousand years', { label: 'time', traps: [[($) => (2200 / $.loss) * 76, 'That is in years.']] }),
+      num('y', ($) => (2200 / $.loss) * 0.075, 'thousand years', { label: 'time', traps: [[($) => (2200 / $.loss) * 75, 'That is in years.']] }),
     ],
-    hints: ['Divide the mass by the loss for one visit.', 'Then multiply by 76 years.'],
-    steps: ($) => [String.raw`$2.2\times10^{14}/${n3($.loss * 1e11)} = ${n3(2200 / $.loss)}$`, String.raw`$${n3(2200 / $.loss)}\times76 = ${n3((2200 / $.loss) * 76)}$ years`, 'The Solar System is 4.6 billion years old. So Halley has not been on this orbit for long. New comets must come in from far out.'],
-    second: ($) => { let m = 2200; let n = 0; const d = $.loss / 100; while (m > d / 2) { m -= d; n += 0.01; } return { n, y: n * 0.076 }; },
-    cases: [kase('mass from Wikipedia, Halley’s Comet', { loss: 2 }, { n: 1100, y: 83.6 })],
+    hints: ['Divide the mass by the loss for one visit.', 'Then multiply by 75 years.'],
+    steps: ($) => [String.raw`$2.2\times10^{14}/${n3($.loss * 1e11)} = ${n3(2200 / $.loss)}$`, String.raw`$${n3(2200 / $.loss)}\times75 = ${n3((2200 / $.loss) * 75)}$ years`, 'The Solar System is 4.6 billion years old. So Halley has not been on this orbit for long. New comets must come in from far out.'],
+    second: ($) => { let m = 2200; let n = 0; const d = $.loss / 100; while (m > d / 2) { m -= d; n += 0.01; } return { n, y: n * 0.075 }; },
+    cases: [kase('mass from Wikipedia, Halley’s Comet', { loss: 2 }, { n: 1100, y: 82.5 })],
   }),
   base('11', '6.3', 'sublime', {
     title: 'Which way does the tail point?', kind: 'conceptual', lab: 'comet',
@@ -221,7 +221,7 @@ export const U6 = [
       num('L', ($) => (1.5 * 10300) / Math.sin(($.b * PI) / 180) / ROCK[$.k][1], 'm', { label: 'width', traps: [[($) => 10300 / Math.sin(($.b * PI) / 180) / ROCK[$.k][1], 'That is for a cube. A ball has two thirds as much behind its front.']] }),
     ],
     hints: ['A slope makes the path longer by 1/sin(angle).', 'Set (2/3)ρL equal to the air in the way.'],
-    steps: ($) => { const w = 10300 / Math.sin(($.b * PI) / 180); return [String.raw`$10300/\sin${$.b}° = ${n3(w)}$ kg/m²`, String.raw`$L = \frac{3\times${n3(w)}}{2\times${ROCK[$.k][1]}} = ${n3((1.5 * w) / ROCK[$.k][1])}$ m`, 'Anything smaller is stopped for certain. Larger ones can be stopped too, because they break up and the pieces spread out.']; },
+    steps: ($) => { const w = 10300 / Math.sin(($.b * PI) / 180); return [String.raw`$10300/\sin${$.b}° = ${n3(w)}$ kg/m²`, String.raw`$L = \frac{3\times${n3(w)}}{2\times${ROCK[$.k][1]}} = ${n3((1.5 * w) / ROCK[$.k][1])}$ m`, 'A ball of this size loses about half its speed on the way, if it stays whole. Much smaller ones are stopped. Larger ones can be stopped too, because they break up and the pieces spread out.']; },
     second: ($) => { const s = Math.sin(($.b * PI) / 180); const w = area((z) => (10300 / 8000) * Math.exp(-z / 8000), 0, 320000, 20000) / s; return { w, L: root((L) => ((PI / 6) * ROCK[$.k][1] * L ** 3) / ((PI / 4) * L * L) - w, 0.01, 1000) }; },
     cases: [kase('stone at 45°', { k: 'stone', b: 45 }, { w: 14570, L: 6.621 })],
   }),

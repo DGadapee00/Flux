@@ -63,7 +63,7 @@ export default flatLab({
     line(P, [[0.2, (c.most * c.g) / 0.2], [25, (c.most * c.g) / 25]].map(([x, y]) => [x, y]), { color: alpha(C.red, 0.9), width: 2, dash: [5, 4] });
     for (const [name, gg, hh] of REAL) {
       ctx.fillStyle = C.teal; ctx.beginPath(); ctx.arc(P.X(gg), P.Y(hh), 3, 0, 7); ctx.fill();
-      if (!slim) words(ctx, name, P.X(gg) + (name === 'Everest' ? 0 : name === 'Olympus Mons' ? 9 : -9), P.Y(hh) + (name === 'Everest' ? 18 : name === 'Olympus Mons' ? -6 : 0), { color: C.teal, align: name === 'Everest' ? 'center' : name === 'Olympus Mons' ? 'left' : 'right', edge: '#0e0f12' });
+      if (!slim) words(ctx, name, P.X(gg) + (name === 'Everest' ? 0 : name === 'Olympus Mons' ? 16 : -16), P.Y(hh) + (name === 'Everest' ? 18 : name === 'Olympus Mons' ? -6 : 0), { color: C.teal, align: name === 'Everest' ? 'center' : name === 'Olympus Mons' ? 'left' : 'right', edge: '#0e0f12' });
     }
     bead(ctx, P.X(c.g), P.Y(c.h));
     hold(P.X(c.g), P.Y(c.h), (st, px, py) => { st.logG = clamp(log10(P.X.invert(px)), -0.7, 1.4); st.logH = log10(clamp(P.Y.invert(py), ...TALL)); });

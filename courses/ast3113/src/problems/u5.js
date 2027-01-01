@@ -54,11 +54,11 @@ export const U5 = [
   }),
   base('3', '5.1', 'balance', {
     title: 'What does the gas do?', kind: 'conceptual', lab: 'blanket',
-    vars: { q: choice(['how', 'How does carbon dioxide make the ground warmer?'], ['venus', 'Venus takes in less sunlight than Earth does. Why is it at 737 K?']) },
+    vars: { q: choice(['how', 'How does carbon dioxide make the ground warmer?'], ['venus', 'Venus takes in less sunlight than Earth does, and both have carbon dioxide in their air. Why is Venus 450 K hotter?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the reason', [
       ['stop', 'It lets sunlight in, soaks up infrared from the ground, and sends part of it back down', 'The ground then takes in sunlight and that as well. It warms until the same heat gets out.'],
-      ['thick', 'It has so much of this gas that infrared needs a hundred steps to get out', 'Each layer warms the one below. The ground at the bottom must be hottest.'],
+      ['thick', 'It has so much of the gas that infrared needs a hundred steps to get out', 'Each layer warms the one below. The ground at the bottom must be hottest.'],
       ['near', 'It is nearer to the Sun', 'It is nearer, but its bright clouds throw back 77% of the light. Bare, it would be colder than Earth is.'],
       ['ozone', 'It makes a hole that lets in more sunlight', 'That mixes up two things. The ozone hole lets in ultraviolet, and does not cause the warming.'],
     ], ($) => ($.q === 'how' ? 'stop' : 'thick'))],
@@ -99,7 +99,7 @@ export const U5 = [
     text: (T, $) => `Take a gas of ${GASES[$.g][0]}, at ${T.T} K. One molecule has a mass of ${GASES[$.g][1]} units of 1.661 × $10^{-27}$ kg, and k is 1.381 × $10^{-23}$ J/K. What is the usual speed, √(3kT/m)? What escape speed would a world need to keep this gas for billions of years?`,
     parts: [
       num('v', ($) => usual(GASES[$.g][1], $.T), 'km/s', { label: 'usual speed', traps: [[($) => usual(GASES[$.g][1], $.T) * 1000, 'That is in m/s.'], [($) => usual(1, $.T) * ($.g === 'h2' ? 2 : 1), 'Use the mass of the whole molecule.']] }),
-      num('e', ($) => 6 * usual(GASES[$.g][1], $.T), 'km/s', { label: 'escape speed needed', traps: [[($) => usual(GASES[$.g][1], $.T) * 1.0001, 'At that escape speed half of it would leave at once. The rule of thumb is six times.']] }),
+      num('e', ($) => 6 * usual(GASES[$.g][1], $.T), 'km/s', { label: 'escape speed needed', traps: [[($) => usual(GASES[$.g][1], $.T) * 1.0001, 'At that escape speed more than a third of it is fast enough to leave. The rule of thumb is six times.']] }),
     ],
     hints: ['Put the mass in kg.', 'The rule of thumb is six times the usual speed.'],
     steps: ($) => { const m = GASES[$.g][1]; const v = usual(m, $.T); return [String.raw`$m = ${m}\times1.661\times10^{-27} = ${n3(m * AMU)}$ kg`, String.raw`$\sqrt{\frac{3\times1.381\times10^{-23}\times${$.T}}{${n3(m * AMU)}}} = ${n3(v * 1000)}$ m/s`, String.raw`Six times that is ${n3(6 * v)} km/s.`]; },
@@ -264,7 +264,7 @@ export const U5 = [
       ['sink', 'The air has dropped its rain, and as it sinks it warms, so it dries the land', 'Sinking air is squeezed and warmed. Clouds cannot form in it.'],
       ['spin', 'Earth’s spin turns the air aside before it gets far', 'Earth turns fast, so air that moves toward a pole is bent into a wind that runs east.'],
       ['near', 'The Sun is nearest there', 'The Sun is overhead at most 23° from the equator, and the distance hardly changes.'],
-      ['thick', 'Its air is much thicker', 'That changes the heat it carries, but it is the slow spin that lets the loop run so far.'],
+      ['thick', 'Venus has much thicker air', 'That changes the heat it carries, but it is the slow spin that lets the loop run so far.'],
     ], ($) => ($.q === 'dry' ? 'sink' : 'spin'))],
     hints: ['What happens to air when it is pressed together?', 'What bends the path of moving air?'],
     steps: ($) => [$.q === 'dry' ? 'The loop is called the Hadley cell. Its rising side makes the rain forests, and its sinking side makes the Sahara.' : 'The fast spin cuts Earth’s flow into several belts. Jupiter spins faster still, and it has many.'],

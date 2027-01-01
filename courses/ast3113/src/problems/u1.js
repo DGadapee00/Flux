@@ -146,7 +146,7 @@ export const U1 = [
     title: 'Trade distance for speed',
     vars: { k: range(1.2, 6, 0.4, 'times'), v: range(20, 60, 2, 'km/s'), way: choice(['out', 'farthest'], ['in', 'closest']) },
     text: (T, $) => `An asteroid’s farthest point is ${T.k} times as far from the Sun as its closest. At its ${$.way === 'out' ? 'closest' : 'farthest'} point it moves at ${T.v} km/s. How fast does it move at its ${T.way}?`,
-    valid: ($) => ($.way === 'out' ? $.v >= 30 : $.v <= 24),
+    valid: ($) => ($.way === 'out' ? $.v >= 30 : $.v <= 24 && $.k <= 3),
     parts: [num('u', ($) => ($.way === 'out' ? $.v / $.k : $.v * $.k), 'km/s', { label: 'the other speed', traps: [[($) => ($.way === 'out' ? $.v * $.k : $.v / $.k), 'Farther from the Sun means slower.'], [($) => ($.way === 'out' ? $.v / sqrt($.k) : $.v * sqrt($.k)), 'The root belongs to circles of two sizes. On one orbit, distance times speed stays the same at the two ends.']] })],
     hints: ['At both ends the motion is straight across the line to the Sun.', 'There r times v is the same: angular momentum is kept.'],
     steps: ($) => [String.raw`$r_1v_1 = r_2v_2$`, $.way === 'out' ? String.raw`$${$.v}/${$.k} = ${n3($.v / $.k)}$ km/s` : String.raw`$${$.v}\times${$.k} = ${n3($.v * $.k)}$ km/s`],

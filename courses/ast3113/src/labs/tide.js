@@ -24,7 +24,7 @@ export default flatLab({
   scenarios: [
     { id: 'phobos', name: 'Phobos, Mars’s inner moon', logD: log10(2.76), dense: 2.123 },
     { id: 'rings', name: 'Ice at the edge of Saturn’s rings', logD: log10(2.267), dense: 0.749 },
-    { id: 'levy', name: 'Comet Shoemaker–Levy 9 at Jupiter', logD: log10(1.33), dense: 2.65 },
+    { id: 'levy', name: 'Comet Shoemaker–Levy 9 at Jupiter', logD: log10(1.6), dense: 2.65 },
     { id: 'moon', name: 'The Moon, far from Earth', logD: log10(60.3), dense: 1.649 },
   ],
   tiny: 'The shape is that of a liquid moon that keeps one face to its planet. The moon is drawn much enlarged.',

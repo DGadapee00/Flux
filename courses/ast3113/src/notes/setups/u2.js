@@ -2,7 +2,7 @@ export const U2 = {
   s1: [{ tag: 'How much does Earth stretch the Moon?', lab: 'tide', scenario: 'moon', read: (c) => ({ pct: [100 * c.ratio, 0.0015] }) }],
   s3: [
     { tag: 'The edge of Saturn’s rings', lab: 'tide', scenario: 'rings', read: (c) => ({ limit: [c.liquid, 2.22], share: [100 * c.ratio, 12.8] }) },
-    { tag: 'A comet torn by Jupiter', lab: 'tide', scenario: 'levy', read: (c) => ({ limit: [c.liquid, 3.38], share: [c.ratio, 2.25] }) },
+    { tag: 'A comet torn by Jupiter', lab: 'tide', scenario: 'levy', read: (c) => ({ limit: [c.liquid, 3.38], share: [c.ratio, 1.29] }) },
     { tag: 'Phobos on borrowed time', lab: 'tide', scenario: 'phobos', read: (c) => ({ limit: [c.liquid, 3.14], share: [100 * c.ratio, 20.2] }) },
   ],
   s4: [

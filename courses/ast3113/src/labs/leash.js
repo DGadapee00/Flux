@@ -49,7 +49,7 @@ export default flatLab({
     const start = [cx, cy - k * (blind ? 0.5 : s.f)];
     world(ctx, ...start, slim ? 5 : 6, ROCK.moon);
     shaft(ctx, left.x0 + 30, cy, left.x0 + 8, cy, C.gold, 2);
-    words(ctx, 'to the Sun', left.x0 + 6, cy + 16, { color: C.gold, align: 'left', edge: '#0e0f12' });
+    words(ctx, slim ? 'Sun' : 'to the Sun', left.x0 + 6, cy + 16, { color: C.gold, align: 'left', edge: '#0e0f12' });
     words(ctx, 'dashed: Hill sphere', cx, left.y0 + 10, { color: C.blue });
     if (blind) return;
     ring(ctx, ...start, slim ? 10 : 12, alpha(C.yellow, 0.75), [], 2);

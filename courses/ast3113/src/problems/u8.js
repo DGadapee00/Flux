@@ -20,7 +20,7 @@ const dense = ($) => (BODY[$.p][1] * EARTH) / ((4 / 3) * PI * (BODY[$.p][2] * 6.
 const AIRY = { wasp: ['WASP-39 b', 1170, 2.3, 4.3, 14.24, 0.94], light: ['a world like the Earth with a hydrogen sky, in front of a small red star', 255, 2.3, 9.81, 1, 0.1191], earth: ['a world like the Earth with air like ours, in front of a small red star', 255, 29, 9.81, 1, 0.1191] };
 const H = ($) => (8.314 * AIRY[$.p][1]) / ((AIRY[$.p][2] / 1000) * AIRY[$.p][3]) / 1000;
 const bit = ($) => (2 * AIRY[$.p][4] * 6371 * H($)) / (AIRY[$.p][5] * RSUN) ** 2;
-const GLOW = { sun: ['a star like the Sun', 1, 1], kep: ['Kepler-186, with 5% of the Sun’s light and 54% of its mass', 0.05, 0.54], trap: ['TRAPPIST-1, with 0.057% of the Sun’s light and 9.0% of its mass', 5.66e-4, 0.0898], white: ['a star with 5 times the Sun’s light and 1.5 times its mass', 5, 1.5] };
+const GLOW = { kep: ['Kepler-186, with 5% of the Sun’s light and 54% of its mass', 0.05, 0.54], trap: ['TRAPPIST-1, with 0.057% of the Sun’s light and 9.0% of its mass', 5.66e-4, 0.0898], white: ['a star with 5 times the Sun’s light and 1.5 times its mass', 5, 1.5] };
 
 export const U8 = [
   base('1', '8.1', 'dip', {
@@ -157,7 +157,7 @@ export const U8 = [
     parts: [pick('a', 'the answer', [
       ['dens', 'One gives the size and the other the mass. Together they tell what it is made of', 'A ball of gas and a ball of rock can have the same size, or the same mass, but not both.'],
       ['bias', 'No. Those are the ones that both methods find most easily', 'They move their stars most, and cross them most often.'],
-      ['most', 'Yes. We found them first because there are more of them', 'Only about one star in a hundred has one.'],
+      ['most', 'Yes. We found them first because there are more of them', 'They are rare. Planets smaller than Neptune are the most common kind we know.'],
       ['check', 'Only to be sure that the planet is there', 'It does help with that. But the two numbers say different things, and that is worth more.'],
     ], ($) => ($.q === 'both' ? 'dens' : 'bias'))],
     hints: ['What does each method measure?', 'Think of fishing with a net of wide holes.'],
@@ -210,8 +210,8 @@ export const U8 = [
     vars: { s: named(GLOW) },
     text: (T, $) => `One estimate says that water could be liquid on a planet of the Sun from 0.84 to 1.7 AU. Other stars have the same light at a distance that is the square root of their brightness times as far. Take ${GLOW[$.s][0]}. Its light is ${GLOW[$.s][1]} of the Sun’s. Where are the inner and outer edges of this zone?`,
     parts: [
-      num('i', ($) => 0.84 * sqrt(GLOW[$.s][1]), 'AU', { label: 'inner edge', traps: [[($) => 0.84 * GLOW[$.s][1] + ($.s === 'sun' ? 1 : 0), 'Light thins as the distance squared, so take the square root.']] }),
-      num('o', ($) => 1.7 * sqrt(GLOW[$.s][1]), 'AU', { label: 'outer edge', traps: [[($) => 1.7 * GLOW[$.s][1] + ($.s === 'sun' ? 1 : 0), 'Light thins as the distance squared, so take the square root.']] }),
+      num('i', ($) => 0.84 * sqrt(GLOW[$.s][1]), 'AU', { label: 'inner edge', traps: [[($) => 0.84 * GLOW[$.s][1], 'Light thins as the distance squared, so take the square root.']] }),
+      num('o', ($) => 1.7 * sqrt(GLOW[$.s][1]), 'AU', { label: 'outer edge', traps: [[($) => 1.7 * GLOW[$.s][1], 'Light thins as the distance squared, so take the square root.']] }),
     ],
     hints: ['Find the square root of the star’s light.', 'Multiply both edges by it.'],
     steps: ($) => { const q = sqrt(GLOW[$.s][1]); return [String.raw`$\sqrt{${GLOW[$.s][1]}} = ${n3(q)}$`, String.raw`$0.84\times${n3(q)} = ${n3(0.84 * q)}$ AU and $1.7\times${n3(q)} = ${n3(1.7 * q)}$ AU`]; },
@@ -221,9 +221,9 @@ export const U8 = [
   base('15', '8.4', 'warm', {
     title: 'A year in the warm zone', level: 3,
     vars: { s: named(GLOW) },
-    text: (T, $) => `A planet of ${GLOW[$.s][0]} gets exactly as much light as the Earth does. The star’s light is ${GLOW[$.s][1]} and its mass ${GLOW[$.s][2]}, in units of the Sun’s. How far from the star is the planet? How long is its year, in days? At 1 AU from the Sun it is 365.25 days, and it goes as √(a³/M).`,
+    text: (T, $) => `A planet goes round ${GLOW[$.s][0]}. It gets exactly as much light as the Earth does. The star’s light is ${GLOW[$.s][1]} and its mass ${GLOW[$.s][2]}, in units of the Sun’s. How far from the star is the planet? How long is its year, in days? At 1 AU from the Sun it is 365.25 days, and it goes as √(a³/M).`,
     parts: [
-      num('a', ($) => sqrt(GLOW[$.s][1]), 'AU', { label: 'distance', traps: [[($) => GLOW[$.s][1] + ($.s === 'sun' ? 1 : 0), 'Take the square root of the light.']] }),
+      num('a', ($) => sqrt(GLOW[$.s][1]), 'AU', { label: 'distance', traps: [[($) => GLOW[$.s][1], 'Take the square root of the light.']] }),
       num('P', ($) => 365.25 * sqrt(GLOW[$.s][1] ** 1.5 / GLOW[$.s][2]), 'days', { label: 'year', traps: [[($) => 365.25 * GLOW[$.s][1] ** 0.75 * ($.s === 'sun' ? 2 : 1), 'Put in the star’s own mass too. A lighter star pulls less, so the year is longer.']] }),
     ],
     hints: ['Equal light: L/a² = 1.', 'Then a^1.5 over the square root of the star’s mass.'],
@@ -247,11 +247,11 @@ export const U8 = [
   }),
   base('17', '8.4', 'see', {
     title: 'Who can be photographed?', kind: 'conceptual',
-    vars: { q: choice(['young', 'The four planets of HR 8799 were photographed. Why were they easier to see than Jupiter would be from there?'], ['infra', 'Why are such pictures taken in infrared and not in visible light?']) },
+    vars: { q: choice(['young', 'The four planets of HR 8799 were photographed. Why were they easier to see than Jupiter would be from there?'], ['infra', 'Pictures of such planets are taken in infrared. What does infrared do that visible light does not?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the reason', [
-      ['all', 'They are young and hot, heavy, and far from their star', 'They shine by their own heat, and their star’s glare is less out there.'],
-      ['ratio', 'A warm planet shines in infrared, where the star’s lead is smaller', 'In visible light the planet only throws back a little starlight.'],
+      ['all', 'They are young and still hot, and Jupiter is old and cold', 'They shine by their own heat. Jupiter has lost most of the heat of its birth.'],
+      ['ratio', 'It narrows the gap in brightness between star and planet', 'A warm planet glows in infrared. In visible light it only throws back a little starlight.'],
       ['near', 'They are the nearest planets to us', 'HR 8799 is over a hundred light-years away. Many stars with planets are nearer.'],
       ['big', 'They are as large as stars', 'They are about as wide as Jupiter.'],
     ], ($) => ($.q === 'young' ? 'all' : 'ratio'))],

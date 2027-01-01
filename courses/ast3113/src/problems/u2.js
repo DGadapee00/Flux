@@ -148,7 +148,7 @@ export const U2 = [
   }),
   base('10', '2.2', 'roche', {
     title: 'Ring or moon?', kind: 'conceptual',
-    vars: { d: choice(['in', '1.5 Saturn radii'], ['out', '5 Saturn radii']) },
+    vars: { d: choice(['in', '1.7 Saturn radii'], ['out', '5 Saturn radii']) },
     text: (T) => `A cloud of loose ice pieces circles Saturn at ${T.d} from its centre. They bump into each other gently for a long time. What do they become?`,
     parts: [pick('a', 'they become', [
       ['ring', 'A thin ring', 'Inside the Roche limit, near 2.2 radii, the tide pulls two touching pieces apart. They can only spread out.'],
@@ -156,7 +156,7 @@ export const U2 = [
       ['fall', 'Nothing. They fall into Saturn', 'They are in orbit. Nothing makes them fall at once.'],
     ], ($) => ($.d === 'in' ? 'ring' : 'moon'))],
     hints: ['For solid ice, Saturn’s Roche limit is about 2.2 radii.', 'Which wins there: the pull of the pieces on each other, or the tide?'],
-    steps: ($) => [$.d === 'in' ? 'At 1.5 radii the tide is stronger than the pieces’ pull on each other. This is where the B Ring is.' : 'At 5 radii the tide is twelve times weaker than at the limit. Saturn’s moon Enceladus is near 4 radii.'],
+    steps: ($) => [$.d === 'in' ? 'At 1.7 radii the tide is stronger than the pieces’ pull on each other. This is where the B Ring is.' : 'At 5 radii the tide is twelve times weaker than at the limit. Saturn’s moon Enceladus is near 4 radii.'],
     cases: [kase('the B Ring lies near 1.5 to 1.95 radii: OpenStax 12.5', { d: 'in' }, { a: 'ring' })],
   }),
   base('11', '2.2', 'tide', {
@@ -215,7 +215,7 @@ export const U2 = [
     cases: [kase('Earth, 1.5 million km: Wikipedia, Hill sphere', { p: 'earth' }, { h: 1.496, s: 25.7 }), kase('Neptune, 116 million km: the same page', { p: 'neptune' }, { h: 116, s: 4.75 })],
   }),
   base('15', '2.3', 'hill', {
-    title: 'The smaller giant has the longer reach', kind: 'conceptual', level: 2,
+    title: 'Why such a reach?', kind: 'conceptual', level: 2,
     vars: { q: choice(['nep', 'Jupiter has 19 times the mass of Neptune, yet Neptune’s Hill sphere is twice as large. Why?'], ['merc', 'Mercury has 4.5 times the mass of the Moon, yet no moon has been found round it. Its Hill sphere is small. Why?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the reason', [

@@ -58,15 +58,16 @@ export const U7 = [
   base('4', '7.1', 'ring', {
     title: 'How much is in a ring?', level: 2,
     vars: { r: range(0.5, 1.5, 0.1, 'AU'), w: range(0.05, 0.3, 0.05, 'AU') },
+    valid: ($) => Math.abs($.r - 1) > 0.05,
     text: (T) => `At r AU from the young Sun each square metre of the disc held 71 kg × r^(−1.5) of rock. A ring at ${T.r} AU is ${T.w} AU wide. One AU is 1.496 × $10^{11}$ m, and the Earth has 5.972 × $10^{24}$ kg. How much rock lay on each square metre? How much was in the whole ring, in Earth masses?`,
     parts: [
-      num('s', ($) => 71 * $.r ** -1.5, 'kg/m²', { label: 'on each m²', abs: 0, traps: [[($) => 71 * $.r ** 1.5 + ($.r === 1 ? 20 : 0), 'There is less farther out. Mind the minus sign.']] }),
+      num('s', ($) => 71 * $.r ** -1.5, 'kg/m²', { label: 'on each m²', abs: 0, traps: [[($) => 71 * $.r ** 1.5, 'There is less farther out. Mind the minus sign.']] }),
       num('M', ($) => (2 * PI * $.r * $.w * AU * AU * 71 * $.r ** -1.5) / EARTH, 'Earth masses', { label: 'in the ring', traps: [[($) => (PI * $.r * $.w * AU * AU * 71 * $.r ** -1.5) / EARTH, 'The way round is 2πr.']] }),
     ],
     hints: ['r^(−1.5) is 1/(r√r).', 'A thin ring has area 2πr times its width.'],
     steps: ($) => { const s = 71 * $.r ** -1.5; const A = 2 * PI * $.r * $.w * AU * AU; return [String.raw`$71\times${$.r}^{-1.5} = ${n3(s)}$ kg/m²`, String.raw`$2\pi\times${$.r}\times${$.w}\times(1.496\times10^{11})^2 = ${n3(A)}$ m²`, String.raw`$${n3(s * A)}$ kg, or ${n3((s * A) / EARTH)} Earth masses.`]; },
     second: ($) => ({ s: solids($.r), M: (solids($.r) * (area((x) => 2 * PI * x, $.r - $.w / 2, $.r + $.w / 2, 10)) * AU * AU) / EARTH }),
-    cases: [kase('at the Earth', { r: 1, w: 0.2 }, { s: 71, M: 0.3344 })],
+    cases: [kase('a little beyond the Earth, by hand', { r: 1.2, w: 0.2 }, { s: 54.01, M: 0.3052 })],
   }),
   base('5', '7.3', 'ring', {
     title: 'When the ring is empty', level: 3, lab: 'disc',
@@ -228,7 +229,7 @@ export const U7 = [
       num('P', ($) => 365.25 * $.a ** 1.5, 'days', { label: 'year', traps: [[($) => 365.25 * $.a, 'Kepler: the year goes as a to the power 1.5.']] }),
       pick('m', 'its birthplace', [['far', 'Farther out. It moved in later', 'The disc pulls on a planet and can carry it inward.'], ['here', 'Where it is now', 'At over 800 K there is no ice, and little solid to make a large core.']], 'far'),
     ],
-    hints: ['√0.05 is 0.224.', 'P = a^1.5 years.'],
+    hints: ['Take the square root of the distance first.', 'P = a^1.5 years.'],
     steps: ($) => [String.raw`$280/\sqrt{${$.a}} = ${n3(280 / sqrt($.a))}$ K`, String.raw`$365.25\times${$.a}^{1.5} = ${n3(365.25 * $.a ** 1.5)}$ days`, 'Such planets are called hot Jupiters. They were the first surprise when planets of other stars were found.'],
     second: ($) => ({ T: warmth($.a), P: (2 * PI * sqrt(($.a * AU) ** 3 / (G * SUN))) / 86400 }),
     cases: [kase('a hot Jupiter', { a: 0.05 }, { T: 1252, P: 4.084, m: 'far' })],
@@ -250,14 +251,14 @@ export const U7 = [
   base('18', '7.3', 'gather', {
     title: 'The blow that made the Moon', level: 3,
     vars: { m: range(0.1, 0.16, 0.02, 'Earth masses') },
-    text: (T) => `A body of ${T.m} Earth masses falls onto a young Earth of 0.9 Earth masses. When they touch, their centers are 9500 km apart. They fell together from rest far away, so v² = 2G(M + m)/d. G is 6.674 × $10^{-11}$ N·m²/kg² and the Earth has 5.972 × $10^{24}$ kg. How fast do they meet? Nearly all of ½mv² turns to heat and is shared by the whole mass M + m. Each kg needs 1000 J to warm by 1 K. How much warmer do they get on average?`,
+    text: (T) => `A body of ${T.m} Earth masses falls onto a young Earth of 0.9 Earth masses. When they touch, their centers are 9500 km apart. They fell together from rest far away, so v² = 2G(M + m)/d. G is 6.674 × $10^{-11}$ N·m²/kg² and the Earth has 5.972 × $10^{24}$ kg. How fast do they meet? The fall sets free GMm/d. Nearly all of it turns to heat and is shared by the whole mass M + m. Each kg needs 1000 J to warm by 1 K. How much warmer do they get on average?`,
     parts: [
       num('v', ($) => sqrt((2 * G * (0.9 + $.m) * EARTH) / 9.5e6) / 1000, 'km/s', { label: 'speed', traps: [[($) => sqrt((G * (0.9 + $.m) * EARTH) / 9.5e6) / 1000, 'Keep the 2.']] }),
-      num('T', ($) => (0.5 * $.m * (2 * G * (0.9 + $.m) * EARTH)) / 9.5e6 / (0.9 + $.m) / 1000, 'K', { label: 'warmer by', traps: [[($) => ((2 * G * (0.9 + $.m) * EARTH) / 9.5e6) / 2000, 'Only the smaller body brings that energy. It is shared by both.']] }),
+      num('T', ($) => (G * 0.9 * $.m * EARTH) / 9.5e6 / (0.9 + $.m) / 1000, 'K', { label: 'warmer by', traps: [[($) => (G * 0.9 * EARTH) / 9.5e6 / 1000, 'That warms the smaller body alone. Share the energy over both masses.']] }),
     ],
-    hints: ['Put the masses in kg and 9500 km in metres.', 'Divide ½mv² by M + m, then by 1000.'],
-    steps: ($) => { const v2 = (2 * G * (0.9 + $.m) * EARTH) / 9.5e6; const e = (0.5 * $.m * v2) / (0.9 + $.m); return [String.raw`$v = \sqrt{\frac{2\times6.674\times10^{-11}\times${n3((0.9 + $.m) * EARTH)}}{9.5\times10^6}} = ${n3(sqrt(v2))}$ m/s`, String.raw`For each kg: $${n3(e)}$ J`, `That is ${n3(e / 1000)} K, enough to melt rock all through. The young Earth had a sea of molten rock.`]; },
-    second: ($) => { const M = (0.9 + $.m) * EARTH; const w = area((u) => G * M, 0, 1 / 9.5e6, 4); return { v: sqrt(2 * w) / 1000, T: ($.m * EARTH * w) / M / 1000 }; },
-    cases: [kase('a body of 0.1 Earth', { m: 0.1 }, { v: 9.16, T: 4195 })],
+    hints: ['Put the masses in kg and 9500 km in metres.', 'Divide GMm/d by M + m, then by 1000.'],
+    steps: ($) => { const v2 = (2 * G * (0.9 + $.m) * EARTH) / 9.5e6; const e = (G * 0.9 * $.m * EARTH) / 9.5e6 / (0.9 + $.m); return [String.raw`$v = \sqrt{\frac{2\times6.674\times10^{-11}\times${n3((0.9 + $.m) * EARTH)}}{9.5\times10^6}} = ${n3(sqrt(v2))}$ m/s`, String.raw`For each kg: $\frac{GMm}{d(M+m)} = ${n3(e)}$ J`, `That is ${n3(e / 1000)} K, enough to melt rock all through. The young Earth had a sea of molten rock.`]; },
+    second: ($) => { const M = (0.9 + $.m) * EARTH; const w = area((u) => G * M, 0, 1 / 9.5e6, 4); return { v: sqrt(2 * w) / 1000, T: (0.5 * ((0.9 * $.m) / (0.9 + $.m)) * EARTH * 2 * w) / M / 1000 }; },
+    cases: [kase('a body of 0.1 Earth', { m: 0.1 }, { v: 9.16, T: 3776 })],
   }),
 ];

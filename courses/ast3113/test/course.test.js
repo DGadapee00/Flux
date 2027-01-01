@@ -232,3 +232,25 @@ test('a picture drawn for an open problem does not write the answer', async () =
     }
   }
 });
+
+test('no problem prints its own answer, and the blow that made the Moon cannot give more heat than the fall sets free', () => {
+  // A first step at one unit, by name: a quarter share, straight down, and the Earth's own place.
+  const plain = new Set(['u3.8 t', 'u6.15 w', 'u7.1 T']);
+  for (const p of PROBLEMS) {
+    for (let seed = 0; seed < 40; seed++) {
+      const inst = instance(p, seed);
+      const given = (render(inst).text.replace(/(?<=\d),(?=\d{3})/g, '').match(/\d+(\.\d+)?/g) || []).map(Number);
+      for (const part of p.parts.filter((x) => x.kind === 'numeric' && !plain.has(`${p.id} ${x.id}`))) {
+        const want = part.get(inst.$);
+        assert.ok(!given.some((n) => Math.abs(n - want) <= 1e-9 * Math.abs(want)), `${p.id} ${part.id} = ${want} stands in the question`);
+      }
+    }
+  }
+  const blow = PROBLEMS.find((p) => p.id === 'u7.18');
+  for (const m of [0.1, 0.16]) {
+    const { $ } = build(blow, { m });
+    const [v, T] = blow.parts.map((x) => x.get($));
+    // In the frame of the centre of mass the energy is half of the reduced mass times the speed squared.
+    near(T * 1000, (0.5 * (0.9 * m) * (v * 1000) ** 2) / (0.9 + m) ** 2, 1e-6, 'heat of the blow');
+  }
+});

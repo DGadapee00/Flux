@@ -89,8 +89,8 @@ export const U3 = [
   }),
   base('6', '3.1', 'craters', {
     title: 'Where are Earth’s craters?', level: 3,
-    vars: { T: range(0.2, 2, 0.1, 'billion years'), on: choice([1, 'the whole Earth'], [0.29, 'dry land, which is 29% of Earth']) },
-    text: (T) => `About 190 impact craters are known on Earth. Take the Moon’s steady rate: 8.4 × $10^{-4}$ craters at least 1 km wide on each km² in a billion years. Earth’s radius is 6371 km. How many should ${T.on}, have gained in ${T.T} billion years? What percentage of them do 190 craters make up?`.replace('Earth, have', 'Earth have').replace('the whole Earth have', 'the whole Earth have'),
+    vars: { T: range(0.2, 2, 0.1, 'billion years'), on: choice([1, 'the whole Earth'], [0.29, 'the dry land, 29% of Earth,']) },
+    text: (T) => `About 190 impact craters are known on Earth. Take the Moon’s steady rate: 8.4 × $10^{-4}$ craters at least 1 km wide on each km² in a billion years. Earth’s radius is 6371 km. How many should ${T.on} have gained in ${T.T} billion years? What percentage of them do 190 craters make up?`,
     parts: [
       num('n', ($) => 8.4e-4 * 4 * PI * 6371 ** 2 * $.on * $.T, 'craters', { label: 'expected', traps: [[($) => 8.4e-4 * PI * 6371 ** 2 * $.on * $.T, 'A ball’s surface is 4πR².']] }),
       num('p', ($) => 19000 / (8.4e-4 * 4 * PI * 6371 ** 2 * $.on * $.T), '%', { label: 'known share', tol: 0.03, traps: [[($) => 190 / (8.4e-4 * 4 * PI * 6371 ** 2 * $.on * $.T), 'That is a share of one. Multiply by 100.']] }),
@@ -176,7 +176,7 @@ export const U3 = [
     parts: [pick('a', 'the atom', [
       ['c14', 'Carbon-14, half-life 5,730 years', 'It works for things thousands of years old that were once alive. After some 60,000 years too little is left.'],
       ['u238', 'Uranium-238, half-life 4.47 billion years', 'It suits times of billions of years. In a few thousand years almost nothing changes.'],
-      ['al26', 'Aluminium-26, half-life 0.72 million years', 'It is all gone now. What it left behind shows which grains formed first, over a few million years.'],
+      ['al26', 'Aluminium-26, half-life 0.717 million years', 'It is all gone now. What it left behind shows which grains formed first, over a few million years.'],
     ], ($) => ({ bone: 'c14', moon: 'u238', seed: 'al26' })[$.q])],
     hints: ['A good clock has a half-life not far from the time you want to measure.', 'If the half-life is far too long, nothing has changed. If it is far too short, nothing is left.'],
     steps: ($) => [{ bone: '8,000 years is 1.4 half-lives of carbon-14, and 38% is left.', moon: 'It is 0.8 of a half-life of uranium-238. Parent and daughter are both easy to measure.', seed: 'Three million years is about four half-lives, so the amount changed a lot from first to last.' }[$.q]],
@@ -276,7 +276,7 @@ export const U3 = [
     cases: [kase('Mars, 0.05 km³ a year', { V: 'mars', Q: 0.05 }, { v: 2064000, t: 41.3 })],
   }),
   base('20', '3.1', 'craters', {
-    title: 'Half the ground', kind: 'conceptual', level: 2,
+    title: 'When the count misleads', kind: 'conceptual', level: 2,
     vars: { q: choice(['full', 'An old surface is so full of craters that each new one wipes out an old one. What can the count tell you?'], ['second', 'One large impact throws out blocks that make hundreds of small craters in a day. What does this do to an age found from small craters?']) },
     text: (T) => T.q,
     parts: [pick('a', 'the best answer', [
