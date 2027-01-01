@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What is inside</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 4</div>
+  <h1>What is inside</h1>
+  <p class="lede">The deepest hole ever drilled goes 12 km down. The centre of Earth is at 6371 km. Yet we know the size of Earth’s core to a few kilometres. This unit is about how, and about why some worlds are still hot inside and others are dead.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Weigh it and spin it</a>
+    <a href="#s2"><span>2</span>Listening to quakes</a>
+    <a href="#s3"><span>3</span>Where the heat comes from</a>
+    <a href="#s4"><span>4</span>Why small worlds go cold</a>
+    <a href="#s5"><span>5</span>Magnetic fields</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Weigh it and spin it</h2>
+<p class="lead-in">Nobody has dug into the Moon or flown through Mars. How can you tell from outside that one has a large core and the other almost none?</p>
+<p>Start with the weight. A spacecraft that falls past a world tells you its mass, and a camera tells you its size. Divide, and you have the <b>mean density</b>. Water has 1 g/cm³, surface rock about 3, and iron about 8. Earth has 5.51. So there must be something much heavier than rock inside.</p>
+<p>But the mean does not say where the heavy part is. For that you need to know how hard the world is to turn. Mass far from the axis is hard to turn, and mass near it is easy. You can measure this from the way a planet’s axis wobbles, and from the shape its spin gives it.</p>
+<div class="box key"><span class="tag">Key idea · Two numbers from outside</span>
+\[
+\bar\rho=\frac{M}{\tfrac43\pi R^3},\qquad k=\frac{C}{MR^2}
+\]
+<p>\(C\) is the moment of inertia. A ball that is the same all through has \(k=0.4\). Any core makes it smaller.</p>
+</div>
+
+<div class="box why"><span class="tag">Derivation · A core and a shell</span>
+<p>Let the core reach out to a share \(x\) of the radius, with density \(\rho_c\). Around it is rock of density \(\rho_r\). Volume goes as the cube, so</p>
+\[
+\bar\rho=\rho_c x^3+\rho_r(1-x^3).
+\]
+<p>A ball has \(C=\tfrac25MR^2=\tfrac{8}{15}\pi\rho R^5\). That goes as the fifth power. Add a full ball of rock and the extra of the core:</p>
+\[
+k=\frac{0.4}{\bar\rho}\left[\rho_c x^5+\rho_r(1-x^5)\right].
+\]
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Earth from two numbers</span>
+<p>Earth has \(\bar\rho=5.514\) g/cm³ and \(k=0.3307\). Take a core of 11 g/cm³. How large is it?</p>
+<ol>
+<li><b>Guess</b> \(x=0.597\).</li>
+<li><b>The rock.</b> \(\dfrac{5.514-11\times0.597^3}{1-0.597^3}=4.03\) g/cm³.</li>
+<li><b>The spin factor.</b> \(\dfrac{0.4}{5.514}\,[11\times0.0758+4.03\times0.924]=0.3308\). That matches.</li>
+<li><b>The size.</b> \(0.597\times6371=3800\) km.</li>
+</ol>
+<p>Earthquakes give 3480 km. So two numbers taken from outside get within a tenth. The rest comes from the squeeze: deep rock is pressed tighter, and the model leaves that out.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · The Moon is nearly all rock</span>
+<p>The Moon has \(k=0.3929\), close to 0.4. Take a core of 7 g/cm³.</p>
+<ol>
+<li><b>The lab gives</b> \(x=0.258\), or 448 km.</li>
+<li><b>Its share of the mass.</b> \(7\times0.258^3/3.344=3.6\%\).</li>
+</ol>
+<p>Moonquakes and the Moon’s wobble put the core at about 330 to 350 km. So our two-layer model makes it somewhat too large, as it did for Earth. Either way it is small: Earth keeps a third of its mass in its core. The Moon has little iron. That is one of the clues that it formed from rock knocked off the outside of a larger body.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Ganymede under its ice</span>
+<p>Ganymede has \(\bar\rho=1.936\) and \(k=0.3115\), the lowest of any solid world measured. Take rock and iron together at 5.5 g/cm³.</p>
+<ol>
+<li><b>The core</b> comes out at \(x=0.521\), or 1372 km.</li>
+<li><b>Around it</b> the density is 1.35 g/cm³. That is more than ice and far less than rock.</li>
+<li><b>So</b> it is a ball of rock and iron inside a deep shell of ice and water, pressed tight.</li>
+</ol>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · A high mean density proves a large iron core</span>
+<p>Pressure packs rock too. Earth’s mean is higher than Mercury’s, 5.51 against 5.43. But Mercury is small and not much squeezed, so it must hold more iron for its size than Earth does.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Listening to quakes</h2>
+<p class="lead-in">After a large earthquake, stations all over the world feel it. But there is a ring of places where the first wave never comes. What is in the way?</p>
+<p>A quake sends two kinds of wave through the ground.</p>
+<ul>
+<li><b>P waves</b> push and pull along their path, like sound. They go through solid and liquid.</li>
+<li><b>S waves</b> shake from side to side. A liquid does not spring back, so they stop there.</li>
+</ul>
+<p>P waves are faster. The gap between the two tells you how far away the quake was.</p>
+<figure class="fig"><!-- fig:shadow --><svg viewBox="0 0 360 236" role="img" aria-label="A globe with waves spreading from a quake at the top; rays that miss the core reach 104 degrees, rays through the core land beyond 140 degrees, and a shadow lies between"><circle cx="172" cy="118" r="92" fill="#3a332e"/><circle cx="172" cy="118" r="50" fill="#a8592c"/><path d="M 172 26 Q 205 60.84232335022705 251.67433714816835 72" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-dasharray=""/><path d="M 172 26 Q 139 60.84232335022705 92.32566285183165 72" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-dasharray=""/><path d="M 172 26 Q 200.368387129842 95.8361868882763 261.2672068173917 140.25681439516944" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-dasharray=""/><path d="M 172 26 Q 143.631612870158 95.8361868882763 82.73279318260832 140.25681439516944" fill="none" stroke="var(--blue)" stroke-width="1.7" stroke-dasharray=""/><polyline points="172,26 192.3,72.3 195.5,162.1 191.1,208" fill="none" stroke="var(--blue)" stroke-width="1.7"/><polyline points="172,26 151.7,72.3 148.5,162.1 152.9,208" fill="none" stroke="var(--blue)" stroke-width="1.7"/><path d="M 266.11868544877166 141.46642387316777 A 97 97 0 0 1 234.35039813959432 192.30631098254085" fill="none" stroke="var(--red)" stroke-width="5"/><path d="M 77.88131455122834 141.46642387316777 A 97 97 0 0 0 109.64960186040568 192.30631098254085" fill="none" stroke="var(--red)" stroke-width="5"/><circle cx="172" cy="26" r="5" fill="var(--gold)"/><text x="172" y="14" fill="var(--gold)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">quake</text><text x="172" y="124" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">liquid core</text><text x="316" y="190" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">shadow</text><text x="308" y="66" fill="var(--blue)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">P waves</text></svg><figcaption>P waves from a quake, drawn by hand. They bend at the core, so no direct ones land between 104° and 140°.</figcaption><!-- /fig --></figure>
+<p>S waves do not arrive anywhere beyond 104° around the globe. So part of the core is liquid. P waves do go through it, but they slow down and bend, as light bends in a glass ball. That leaves a shadow between 104° and 140°.</p>
+<div class="box ex"><span class="tag">Worked example · The size of the shadow</span>
+<p>Suppose waves went straight. The last one to miss the core comes up at 104°. How large would the core be?</p>
+<ol>
+<li><b>Draw the chord.</b> Its nearest point to the centre is half way, at 52°.</li>
+<li><b>The distance.</b> \(6371\times\cos52°=3920\) km.</li>
+<li><b>Correct it.</b> Waves go faster in deep rock, so their paths dip deeper than a straight line. The ray that came up at 104° went down to 3480 km.</li>
+</ol>
+</div>
+<p>The InSight lander put one seismometer on Mars in 2018. Waves from marsquakes came back from the edge of the core. They put its radius at about 1650 to 1675 km. Most or all of it is liquid, and it holds light elements such as sulfur along with the iron. A study of 2025 found signs of a solid ball some 600 km in radius at its centre.</p>
+<div class="box fix"><span class="tag">Common mistake · The whole core is liquid</span>
+<p>Only Earth’s outer core is. At the centre the pressure is so high that iron is solid, though it is hotter there.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Where the heat comes from</h2>
+<p class="lead-in">It is hot in a deep mine, and hotter the deeper you go. Earth has had 4.5 billion years to cool. Why is it still hot?</p>
+<p>There are three main sources.</p>
+<ol>
+<li><b>Falling together.</b> A planet forms from pieces that fall onto it. Each lands with a lot of energy. For Earth that comes to enough to melt it many times over.</li>
+<li><b>Iron sinking.</b> In a molten world iron falls to the middle, and that frees more.</li>
+<li><b>Atoms decaying.</b> Uranium, thorium and potassium in the rock give off heat for billions of years.</li>
+</ol>
+<p>The first two came at the start. The third goes on.</p>
+<table>
+<thead><tr><th>In each kg of mantle rock</th><th>Today, 10⁻¹² W</th><th>Half-life, billion years</th></tr></thead>
+<tbody>
+<tr><td>Uranium-238</td><td>2.91</td><td>4.47</td></tr>
+<tr><td>Uranium-235</td><td>0.125</td><td>0.704</td></tr>
+<tr><td>Thorium-232</td><td>3.27</td><td>14.0</td></tr>
+<tr><td>Potassium-40</td><td>1.08</td><td>1.25</td></tr>
+</tbody>
+</table>
+<p>Together that is \(7.4\times10^{-12}\) W for each kilogram. A tonne of rock gives 7 billionths of a watt. It sounds like nothing, and Earth has a lot of rock: the mantle alone gives about 30 TW. Earth loses 47 TW through its surface. The rest is old heat still on its way out.</p>
+<p>When Earth was new, those atoms gave 4.5 times as much.</p>
+<div class="box ex"><span class="tag">Worked example · A cold start</span>
+<p>Make a ball 1000 km in radius, and start it cold, at 300 K. How hot is its middle after 4.5 billion years?</p>
+<ol>
+<li><b>The heating now.</b> \(7.4\times10^{-12}\) W/kg.</li>
+<li><b>Use the history.</b> It was 4.5 times as strong at the start. The lab adds up the whole of it, less what leaks out.</li>
+<li><b>The result.</b> The middle reaches about 1720 K. That is more than enough to soften rock.</li>
+</ol>
+<p>So a large world melts inside even if it starts cold.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · Earth is hot inside because of the pressure</span>
+<p>Squeezing does warm a thing while it is being squeezed. But it does not keep it warm. Without heat made in the rock, and without rock to slow its escape, the heat would be gone.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Why small worlds go cold</h2>
+<p class="lead-in">The Moon formed about when Earth did, from much the same rock. It had seas of lava once. Why is it quiet now, when Earth is not?</p>
+<p>Heat is made in the volume and lost through the surface. Volume goes as \(R^3\) and surface as \(R^2\). So a small world has more surface for each kilogram. Its heat also has less far to go.</p>
+<div class="box why"><span class="tag">Derivation · Cooling time</span>
+<p>Let the heat have to cross a distance \(R\). The heat stored in a ball is about \(\rho c\,\Delta T\,R^3\). The flow out is about \(k\,(\Delta T/R)\,R^2\). Divide:</p>
+\[
+\text{time}\approx\frac{\rho c R^2}{k}=\frac{R^2}{\kappa},\qquad \kappa=\frac{k}{\rho c}.
+\]
+<p>For a ball the exact sum puts \(\pi^2\) below the line.</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · The cooling time of a ball</span>
+\[
+t\approx\frac{R^2}{\pi^2\kappa}
+\]
+<p>For rock \(\kappa\) is about \(10^{-6}\) m²/s. Twice the size takes four times as long.</p>
+</div>
+<figure class="fig"><!-- fig:lid --><svg viewBox="0 0 360 176" role="img" aria-label="Three balls of the same age: a small one cold all through, a middle one with a small hot centre, and a large one hot under a thin lid"><circle cx="40" cy="84" r="14" fill="#5a4a44"/><circle cx="128" cy="84" r="38" fill="#5a4a44"/><circle cx="128" cy="84" r="15" fill="#e8722f"/><circle cx="270" cy="84" r="70" fill="#5a4a44"/><circle cx="270" cy="84" r="56" fill="#e8722f"/><text x="40" y="118" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">asteroid</text><text x="128" y="142" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Moon</text><text x="270" y="170" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Earth</text></svg><figcaption>All three are equally old. The lid is about as thick in each, so the small one is all lid. Not to scale.</figcaption><!-- /fig --></figure>
+<div class="box ex"><span class="tag">Worked example · An asteroid 100 km in radius</span>
+<p>It starts at 1500 K all through. How long does it stay hot?</p>
+<ol>
+<li><b>Square the radius.</b> \((10^5)^2=10^{10}\) m².</li>
+<li><b>Divide.</b> \(10^{10}/(9.87\times10^{-6})=1.01\times10^{15}\) s.</li>
+<li><b>In years.</b> \(1.01\times10^{15}/3.156\times10^7=32\) million years.</li>
+</ol>
+<p>After 50 million years the lab has its middle at 809 K. It has been dead rock for more than four billion years.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · A ball as large as the Moon</span>
+<p>Take a radius of 1737 km, again from 1500 K.</p>
+<ol>
+<li><b>Cooling time.</b> \((1737/100)^2\times32.1=9700\) million years, or 9.7 billion.</li>
+<li><b>Compare.</b> That is twice the age of the Solar System. So the middle has hardly lost its first heat.</li>
+<li><b>The lid.</b> The cold has worked down 262 km. Lava from below can no longer get through easily.</li>
+</ol>
+<p>That fits what we see. The Moon’s lava plains are old, and its inside is still warm.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · Once hot rock forms, it loses heat only by conduction</span>
+<p>Rock that is near melting creeps. Hot rock rises and cool rock sinks, a few centimetres a year. This <b>convection</b> carries heat far better than conduction. It keeps the inside of a large world near the point where rock begins to flow. So the extreme temperatures in the lab are a sign that the rock would be moving.</p>
+</div>
+<p>Small bodies had one more chance. In the first few million years, rock held aluminium-26, which has a half-life of 0.717 million years. It gave enough heat to melt bodies far too small to melt in any other way. Some of them sank their iron into cores, and were broken up later. Iron meteorites are pieces of those cores.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Magnetic fields</h2>
+<p class="lead-in">A compass works on Earth. It would be nearly useless on Mars. Why?</p>
+<p>A planet’s field is not a bar magnet. Iron loses its magnetism when it is hot, and the core is far too hot. The field has to be made all the time.</p>
+<div class="box key"><span class="tag">Key idea · What a dynamo needs</span>
+<ol>
+<li>A <b>liquid that conducts</b> electricity.</li>
+<li>Something that <b>stirs</b> it. Heat from below will do, or stuff that sinks and rises.</li>
+<li>A body that <b>turns</b>, so that the flow is twisted in an orderly way.</li>
+</ol>
+<p>Moving liquid in a field makes currents. The currents make more field. This keeps going as long as the liquid is stirred.</p>
+</div>
+<table>
+<thead><tr><th>World</th><th>Its own field?</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Earth</td><td>yes</td><td>liquid iron, stirred as the core cools</td></tr>
+<tr><td>Mercury</td><td>yes, about 1% as strong</td><td>part of a large core is still liquid</td></tr>
+<tr><td>Venus</td><td>no</td><td>its core may not be churning</td></tr>
+<tr><td>Mars</td><td>not now</td><td>its old crust is magnetic, so it had one once</td></tr>
+<tr><td>Ganymede</td><td>yes, the only moon known to</td><td>moving liquid iron in its core</td></tr>
+</tbody>
+</table>
+<p>The field also falls off with distance, as one over the cube. Far enough out, the wind of gas from the Sun takes over.</p>
+<div class="box ex"><span class="tag">Worked example · How old is the quiet?</span>
+<p>The old highlands of southern Mars are magnetic in places. The large impact basins and the young plains are not. When did the dynamo stop?</p>
+<ol>
+<li><b>What rock records.</b> Hot rock takes on the field around it as it cools.</li>
+<li><b>The highlands</b> formed when there was a field.</li>
+<li><b>The basins</b> were melted by impacts later, and cooled with no field.</li>
+<li><b>So</b> the strong field was gone when those basins cooled, about four billion years ago.</li>
+</ol>
+<p>The end may not have been so clean. Some younger rock is magnetic too, and a weak field may have lasted until about 3.8 billion years ago.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · A planet with a liquid core always has a field</span>
+<p>Mars’s core is liquid, and it has no field now. The liquid must be <b>stirred</b>. If heat leaves the core too slowly, it lies still.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Squeezing.</b> The core lab gives each layer one density. In a large planet the density rises all the way down. So its cores come out somewhat too large.</li>
+<li><b>Two numbers, three unknowns.</b> You must choose the density of the core. A lighter, larger core can fit as well as a denser, smaller one. Only waves can settle it.</li>
+<li><b>Flow.</b> The heat lab lets rock stay still at any temperature. Real hot rock flows and would hold the middle near 1500 to 2000 K in a world of this size.</li>
+<li><b>A crust that gathers the heat makers.</b> On Earth and the Moon much of the uranium moved into the crust. That changes where the heat is made.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Moment_of_inertia_factor" target="_blank" rel="noopener">Wikipedia, Moment of inertia factor</a>: the measured factors.</li>
+<li><a href="https://en.wikipedia.org/wiki/Internal_structure_of_Earth" target="_blank" rel="noopener">Wikipedia, Internal structure of Earth</a>: the layers.</li>
+<li><a href="https://en.wikipedia.org/wiki/Shadow_zone" target="_blank" rel="noopener">Wikipedia, Shadow zone</a>: where the waves are missing, and why.</li>
+<li><a href="https://en.wikipedia.org/wiki/InSight" target="_blank" rel="noopener">Wikipedia, InSight</a>: the seismometer on Mars.</li>
+<li><a href="https://en.wikipedia.org/wiki/Mars" target="_blank" rel="noopener">Wikipedia, Mars</a>: the size of its core.</li>
+<li><a href="https://en.wikipedia.org/wiki/Internal_structure_of_the_Moon" target="_blank" rel="noopener">Wikipedia, Internal structure of the Moon</a>: its small core.</li>
+<li><a href="https://en.wikipedia.org/wiki/Earth%27s_internal_heat_budget" target="_blank" rel="noopener">Wikipedia, Earth's internal heat budget</a>: the heat makers, and the 47 TW.</li>
+<li><a href="https://en.wikipedia.org/wiki/Aluminium-26" target="_blank" rel="noopener">Wikipedia, Aluminium-26</a>: its half-life, and early melting.</li>
+<li><a href="https://en.wikipedia.org/wiki/Dynamo_theory" target="_blank" rel="noopener">Wikipedia, Dynamo theory</a>: what a field needs.</li>
+<li><a href="https://en.wikipedia.org/wiki/Magnetic_field_of_Mars" target="_blank" rel="noopener">Wikipedia, Magnetic field of Mars</a>: which ground is magnetic, and how old it is.</li>
+<li><a href="https://en.wikipedia.org/wiki/Giant-impact_hypothesis" target="_blank" rel="noopener">Wikipedia, Giant-impact hypothesis</a>: why the Moon has so little iron.</li>
+<li><a href="https://en.wikipedia.org/wiki/Mercury%27s_magnetic_field" target="_blank" rel="noopener">Wikipedia, Mercury's magnetic field</a>: how weak it is.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ganymede_%28moon%29" target="_blank" rel="noopener">Wikipedia, Ganymede</a>: a moon with its own field.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

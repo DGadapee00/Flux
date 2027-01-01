@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Air</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 5</div>
+  <h1>Air</h1>
+  <p class="lede">Earth, Venus and Mars are made of much the same stuff and lie next to each other. One has seas. One is hot enough to melt lead. One is a cold desert under a thin sky. The Moon has no sky at all. The difference is air: how much there is, what it is, and whether it stays.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Sunlight in, heat out</a>
+    <a href="#s2"><span>2</span>Who keeps their air?</a>
+    <a href="#s3"><span>3</span>Up through the air</a>
+    <a href="#s4"><span>4</span>Winds on a turning world</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Sunlight in, heat out</h2>
+<p class="lead-in">Venus takes in less sunlight than Earth does. Yet its ground is at 737 K. Where does the heat come from?</p>
+<p>A planet warms until it gives off as much as it takes in. Work that out first for a bare ball.</p>
+<div class="box why"><span class="tag">Derivation · The bare temperature</span>
+<p>Sunlight of strength \(S\) falls on a planet of radius \(R\). The planet catches what would fall on a disc, \(\pi R^2\). It throws back a share \(A\), called the <b>albedo</b>. It gives off \(\sigma T^4\) from each square metre of its whole surface, \(4\pi R^2\). In balance,</p>
+\[
+S(1-A)\,\pi R^2=4\pi R^2\,\sigma T_0^4.
+\]
+<p>The size cancels:</p>
+\[
+T_0=\left[\frac{S(1-A)}{4\sigma}\right]^{1/4}.
+\]
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Earth with no such gas</span>
+<p>At Earth \(S=1361\) W/m² and \(A=0.30\). How warm is a bare Earth?</p>
+<ol>
+<li><b>Taken in, all round.</b> \(1361\times0.70/4=238\) W/m².</li>
+<li><b>The temperature.</b> \(T_0=(238/5.67\times10^{-8})^{1/4}=255\) K.</li>
+<li><b>Compare.</b> That is −18 °C. The real mean is 288 K, or 15 °C.</li>
+</ol>
+<p>So something adds 33 K.</p>
+</div>
+<p>Sunlight is mostly visible light, and air lets it through. Warm ground gives off infrared, and some gases stop that: water vapor, carbon dioxide, methane. The gas warms, and it gives off infrared both ways. Half goes up and half comes back down. So the ground takes in sunlight <b>and</b> the heat sent back. It must get warmer until the same 238 W/m² gets out at the top.</p>
+<figure class="fig"><!-- fig:blanket --><svg viewBox="0 0 360 196" role="img" aria-label="Sunlight of one unit reaches the ground; the ground sends up two units of infrared; a layer of gas takes both and sends one unit up and one down"><rect x="10" y="150" width="340" height="16" fill="#5d6e4c"/><rect x="10" y="66" width="340" height="24" fill="#b98a52" opacity="0.55"/><polyline points="60,18 60,141" fill="none" stroke="var(--gold)" stroke-width="3"/><polygon points="60,147 56.4,139 63.6,139" fill="var(--gold)"/><polyline points="160,147 160,99" fill="none" stroke="var(--red)" stroke-width="5"/><polygon points="160,93 163.6,101 156.4,101" fill="var(--red)"/><polyline points="236,92 236,141" fill="none" stroke="var(--red)" stroke-width="3"/><polygon points="236,147 232.4,139 239.6,139" fill="var(--red)"/><polyline points="292,64 292,24" fill="none" stroke="var(--red)" stroke-width="3"/><polygon points="292,18 295.6,26 288.4,26" fill="var(--red)"/><text x="60" y="12" fill="var(--gold)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">sunlight 1</text><text x="160" y="82" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">gas</text><text x="292" y="12" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">infrared 1</text><text x="128" y="124" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">2</text><text x="256" y="124" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">1</text><text x="180" y="186" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">ground: takes in 1 + 1, gives off 2</text></svg><figcaption>One full blanket. What goes out at the top must equal the sunlight that comes in.</figcaption><!-- /fig --></figure>
+<div class="box why"><span class="tag">Derivation · One full blanket, then many</span>
+<p>Let one layer of gas stop all the infrared. Seen from space only the layer shines, so it must give off \(\sigma T_0^4\) upward. It gives off the same downward. Now the ground takes in \(\sigma T_0^4\) of sunlight and \(\sigma T_0^4\) from the layer:</p>
+\[
+\sigma T^4=2\,\sigma T_0^4.
+\]
+<p>Put a second layer on, and the count goes to 3. With \(n\) blankets,</p>
+\[
+T=T_0\,(1+n)^{1/4}.
+\]
+<p>The same holds for a leaky blanket, with \(n\) less than one.</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · The ground under a blanket</span>
+\[
+T=\left[\frac{S(1-A)}{4\sigma}\right]^{1/4}(1+n)^{1/4}
+\]
+</div>
+
+<div class="box ex"><span class="tag">Worked example · How much gas does Earth need?</span>
+<p>How many blankets lift 254.6 K to 288 K?</p>
+<ol>
+<li><b>The ratio.</b> \(288/254.6=1.131\).</li>
+<li><b>To the fourth power.</b> \(1.131^4=1.637\).</li>
+<li><b>Take away 1.</b> \(n=0.637\). Less than one full blanket keeps our seas from freezing.</li>
+</ol>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Venus under a hundred blankets</span>
+<p>Venus is at 0.723 AU and throws back 77% of the light. Its ground is at 737 K.</p>
+<ol>
+<li><b>Sunlight there.</b> \(1361/0.723^2=2600\) W/m².</li>
+<li><b>Bare.</b> \((2600\times0.23/4\sigma)^{1/4}=227\) K. That is colder than bare Earth.</li>
+<li><b>Blankets.</b> \((737/226.7)^4-1=111\).</li>
+</ol>
+<p>Its air presses on the ground about 92 times as hard as ours and is nearly all carbon dioxide.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · The gas makes heat</span>
+<p>It makes none. It slows the way out. The heat all comes from the Sun, and in the end all of it leaves.</p>
+</div>
+<p>Two things make the balance delicate. <b>Ice</b> throws back light, so a colder planet can get colder still. Rocks show that Earth froze nearly all over about 700 million years ago. <b>Steam</b> is a strong blanket, so a hot planet whose seas go into the air gets hotter still. Something like that may have happened to Venus.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Who keeps their air?</h2>
+<p class="lead-in">Titan and our Moon pull about equally hard. Titan has more air than Earth. The Moon has none. Why?</p>
+<p>Air is molecules flying about. In one gas they have all speeds, some slow and a few fast. High up the air is so thin that a molecule going up meets nothing. If it is faster than the escape speed, it is gone.</p>
+<div class="box why"><span class="tag">Derivation · The usual speed</span>
+<p>At temperature \(T\) each molecule has an average energy of motion of \(\tfrac32kT\). Set that equal to \(\tfrac12mv^2\):</p>
+\[
+v_{\text{usual}}=\sqrt{\frac{3kT}{m}}.
+\]
+<p>Hot gas is fast. Light gas is fast.</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · The rule of six</span>
+<p>A world keeps a gas for billions of years if its escape speed is more than about six times the usual speed.</p>
+</div>
+<p>Why six? The share of molecules beyond a speed falls off faster and faster as you go up. At three times the usual speed it is about one in 170,000. That sounds small. But the top is filled again from below, over and over, so the gas drains away. At six times it is less than one in \(10^{22}\). Then even the age of the Solar System is too short.</p>
+<div class="box ex"><span class="tag">Worked example · Hydrogen leaves Earth</span>
+<p>The thin top of Earth’s air is at about 1000 K, and the escape speed there is 10.8 km/s. Take hydrogen atoms. Each is close to one mass unit, \(1.661\times10^{-27}\) kg.</p>
+<ol>
+<li><b>Usual speed.</b> \(\sqrt{3\times1.381\times10^{-23}\times1000/1.661\times10^{-27}}=4990\) m/s.</li>
+<li><b>The ratio.</b> \(10.8/4.99=2.16\). Far below six.</li>
+<li><b>The share fast enough.</b> 0.29% at any moment.</li>
+</ol>
+<p>Earth loses about 3 kg of hydrogen each second, by this and other ways.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Nitrogen stays</span>
+<p>A nitrogen molecule is 28 times as heavy as a hydrogen atom.</p>
+<ol>
+<li><b>Usual speed.</b> \(4.99/\sqrt{28}=0.944\) km/s.</li>
+<li><b>The ratio.</b> \(10.8/0.944=11.4\). Well above six.</li>
+</ol>
+<p>So nitrogen has stayed. The same holds for oxygen and carbon dioxide.</p>
+</div>
+<p>Now Titan. Its escape speed is 2.6 km/s, hardly more than the Moon’s 2.4. But it is ten times as far from the Sun, and its air is cold. Its molecules are slow, and it keeps them. Jupiter pulls so hard that it kept everything, hydrogen too. That is why it is still mostly hydrogen.</p>
+<div class="box fix"><span class="tag">Common mistake · Light gas floats away</span>
+<p>Floating takes a gas up, and no farther than the top of the air. To leave for good a molecule needs <b>speed</b>.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Up through the air</h2>
+<p class="lead-in">Climbers on Everest carry oxygen. The air there is the same mix as at the beach. What is missing?</p>
+<p>There is less of it in each breath. Air is pressed together by the weight of the air above it. Climb, and less is above you.</p>
+<div class="box why"><span class="tag">Derivation · Each step takes its share</span>
+<p>A thin slice of air of height \(dz\) weighs \(\rho g\,dz\) on each square metre, so \(dP=-\rho g\,dz\). For a gas \(\rho=PM/RT\). Put that in:</p>
+\[
+\frac{dP}{P}=-\frac{Mg}{RT}\,dz.
+\]
+<p>Each step takes away the same <b>share</b> of what is left. If \(T\) stays the same,</p>
+\[
+P=P_0\,e^{-z/H},\qquad H=\frac{RT}{Mg}.
+\]
+</div>
+
+<div class="box key"><span class="tag">Key idea · The scale height</span>
+<p>\(H\) is the height in which the pressure falls to \(1/e\), or 37%. It is 8.4 km on Earth at 288 K. Warm air, light molecules and weak gravity make it larger.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Above half the air</span>
+<p>How high must you go to be above half of Earth’s air?</p>
+<ol>
+<li><b>Scale height.</b> \(H=\dfrac{8.314\times288}{0.02897\times9.81}=8430\) m.</li>
+<li><b>Half.</b> \(H\ln2=5.8\) km, if the air were the same temperature all the way.</li>
+<li><b>With the cold.</b> Air gets colder by about 6.5 K for each km. At 5.5 km it is 252 K, and the lab gives 49.8% of the ground’s pressure.</li>
+</ol>
+</div>
+<p>Why is it colder higher up? Air that rises comes into lower pressure and swells. Swelling takes work, and the work comes from its own warmth. Dry air cools by \(g/c_p\), which is 9.8 K for each km on Earth. Wet air cools less, because its water turns to cloud and gives off heat.</p>
+<div class="box ex"><span class="tag">Worked example · A mild place on Venus</span>
+<p>The ground of Venus is at 737 K and 92 bar. Each km up is 7.7 K colder. What is it like at 50 km?</p>
+<ol>
+<li><b>Temperature.</b> \(737-7.7\times50=352\) K, or 79 °C.</li>
+<li><b>Pressure.</b> The lab climbs in small steps, and finds 1.08 bar.</li>
+<li><b>So</b> the pressure is that of a beach on Earth. In 1985 two Soviet Vega craft let balloons drift in these clouds.</li>
+</ol>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · The sky has a top</span>
+<p>It has no edge. It gets thinner by the same share for each step, and it has no last molecule at any certain height. Satellites 400 km up still feel a little drag.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Winds on a turning world</h2>
+<p class="lead-in">Earth’s storms turn. In the north they go against the clock, and in the south with it. What makes the difference?</p>
+<p>The Sun heats the equator more than the poles. Warm air rises there, and flows toward the poles high up. If Earth did not turn, that would be all.</p>
+<p>But the ground at the equator moves east at 465 m/s, and nearer the poles it moves more slowly. Air that flows toward a pole keeps its eastward speed and runs ahead of the ground below. To someone standing there, the wind bends. In the north all moving things are pushed to their right. In the south they are pushed to their left.</p>
+<div class="box key"><span class="tag">Key idea · The sideways push</span>
+\[
+a=2\,\Omega\,v\sin(\text{latitude})
+\]
+<p>\(\Omega\) is \(2\pi\) over the time of one turn. The push is called the <b>Coriolis</b> effect. It is zero at the equator and largest at the poles.</p>
+</div>
+<figure class="fig"><!-- fig:storm --><svg viewBox="0 0 360 184" role="img" aria-label="Air flows in toward a low and is turned aside: against the clock in the north, with the clock in the south"><path d="M 155.05220828229 103.50433363964841 Q 135.964804693083 82.2404692957881 107.83959550123957 65.96927027663298" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="114.9,70 113,69" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="107.8,66 116.6,66.9 113,73.1" fill="var(--blue)"/><path d="M 72.49566636035159 147.05220828229 Q 93.75953070421191 127.96480469308302 110.03072972336702 99.83959550123957" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="106,106.9 107,105" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="110,99.8 109.1,108.6 102.9,105" fill="var(--blue)"/><path d="M 28.947791717709997 64.4956663603516 Q 48.035195306916975 85.75953070421191 76.16040449876043 102.03072972336703" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="69.1,98 71,99" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="76.2,102 67.4,101.1 71,94.9" fill="var(--blue)"/><path d="M 111.5043336396484 20.947791717709997 Q 90.24046929578809 40.035195306916975 73.96927027663297 68.16040449876043" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="78,61.1 77,63" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="74,68.2 74.9,59.4 81.1,63" fill="var(--blue)"/><path d="M 331.05220828229 103.50433363964841 Q 303.29221334690885 110.27659941994526 270.8920664648168 107.82511178490212" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="279,108.4 276.9,108.3" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="270.9,107.8 279.1,104.8 278.6,112" fill="var(--blue)"/><path d="M 248.49566636035158 147.05220828229 Q 241.72340058005474 119.29221334690888 244.17488821509787 86.89206646481679" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="243.6,95 243.7,92.9" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="244.2,86.9 247.2,95.1 240,94.6" fill="var(--blue)"/><path d="M 204.94779171771 64.4956663603516 Q 232.70778665309112 57.723400580054765 265.1079335351832 60.17488821509788" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="257,59.6 259.1,59.7" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="265.1,60.2 256.9,63.2 257.4,56" fill="var(--blue)"/><path d="M 287.5043336396484 20.947791717709997 Q 294.2765994199452 48.70778665309111 291.8251117849021 81.10793353518318" fill="none" stroke="var(--blue)" stroke-width="2"/><polyline points="292.4,73 292.3,75.1" fill="none" stroke="var(--blue)" stroke-width="2"/><polygon points="291.8,81.1 288.8,72.9 296,73.4" fill="var(--blue)"/><text x="92" y="88" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">low</text><text x="268" y="88" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">low</text><text x="92" y="176" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">north</text><text x="268" y="176" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">south</text></svg><figcaption>Air heads for the low from all sides. In the north each stream is bent to its right, and in the south to its left.</figcaption><!-- /fig --></figure>
+<p>So air does not run straight into a low. It is turned aside, and goes round it. The push matters when the flow is large and slow compared with the spin. Compare \(v\) with \(2\Omega L\sin(\text{latitude})\), for a flow of size \(L\). The ratio is the <b>Rossby number</b>. Far below 1, the spin rules.</p>
+<div class="box ex"><span class="tag">Worked example · A storm and a sink</span>
+<p>Take a storm 1000 km across with winds of 15 m/s, at 40° north. Take a sink 0.3 m across with water at 0.1 m/s.</p>
+<ol>
+<li><b>Spin.</b> \(2\Omega\sin40°=2\times7.29\times10^{-5}\times0.643=9.4\times10^{-5}\) per second.</li>
+<li><b>Storm.</b> \(15/(9.4\times10^{-5}\times10^6)=0.16\). The spin rules.</li>
+<li><b>Sink.</b> \(0.1/(9.4\times10^{-5}\times0.3)=3500\). The spin does not matter at all.</li>
+</ol>
+</div>
+<p>The air that rises at the equator comes down near 30° north and south. It has dropped its rain, and as it sinks it warms. So it is dry, and that is where the great deserts lie. Fast spin cuts the flow into more belts. Jupiter turns in under ten hours and has many. Venus turns once in 243 days and has one large loop in each half.</p>
+<div class="box fix"><span class="tag">Common mistake · The water in the sink turns one way in the north and the other way in the south</span>
+<p>It goes the way it was stirred when you filled it. Over the few seconds it takes to drain, the spin of the Earth does next to nothing.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>One number for a whole globe.</b> The balance gives a mean. Mercury has one side at 700 K and the other at 100 K.</li>
+<li><b>Colors.</b> Real gases stop some colors of infrared and let others through. One number \(n\) hides that.</li>
+<li><b>Rising air.</b> On Earth the lower air is stirred, and that carries heat up as well as light does.</li>
+<li><b>Other ways to lose air.</b> The wind of gas from the Sun strips air from worlds with no magnetic field. Large impacts blow some away. Sunlight splits water, and its hydrogen leaves. Mars has lost much of its air, and heat alone does not explain it.</li>
+<li><b>Winds of the real world.</b> Mountains, seas and seasons all steer them.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Planetary_equilibrium_temperature" target="_blank" rel="noopener">Wikipedia, Planetary equilibrium temperature</a>: the balance for a bare planet.</li>
+<li><a href="https://en.wikipedia.org/wiki/Idealized_greenhouse_model" target="_blank" rel="noopener">Wikipedia, Idealized greenhouse model</a>: one leaky layer worked out.</li>
+<li><a href="https://en.wikipedia.org/wiki/Atmosphere_of_Venus" target="_blank" rel="noopener">Wikipedia, Atmosphere of Venus</a>: what it is made of, and its pressure and mass.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ice%E2%80%93albedo_feedback" target="_blank" rel="noopener">Wikipedia, Ice–albedo feedback</a>: how a white Earth stays cold.</li>
+<li><a href="https://en.wikipedia.org/wiki/Atmospheric_escape" target="_blank" rel="noopener">Wikipedia, Atmospheric escape</a>: the ways air is lost, and the rates.</li>
+<li><a href="https://en.wikipedia.org/wiki/Titan_%28moon%29" target="_blank" rel="noopener">Wikipedia, Titan</a>: its air and its cold.</li>
+<li><a href="https://en.wikipedia.org/wiki/Lapse_rate" target="_blank" rel="noopener">Wikipedia, Lapse rate</a>: dry air and wet air.</li>
+<li><a href="https://en.wikipedia.org/wiki/Vega_program" target="_blank" rel="noopener">Wikipedia, Vega program</a>: the balloons on Venus.</li>
+<li><a href="https://en.wikipedia.org/wiki/Coriolis_force" target="_blank" rel="noopener">Wikipedia, Coriolis force</a> and <a href="https://en.wikipedia.org/wiki/Rossby_number" target="_blank" rel="noopener">Rossby number</a>: when the spin matters.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hadley_cell" target="_blank" rel="noopener">Wikipedia, Hadley cell</a>: air up at the equator and down near 30°.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

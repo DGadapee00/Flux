@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Making planets</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 7</div>
+  <h1>Making planets</h1>
+  <p class="lede">The Sun was born in a cloud of gas and dust. What did not fall into it became a turning disc. In some hundred million years the disc turned into eight planets and a crowd of leftovers. We can see such discs round young stars today.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A disc with a snow line</a>
+    <a href="#s2"><span>2</span>From dust to small worlds</a>
+    <a href="#s3"><span>3</span>Growing by gravity</a>
+    <a href="#s4"><span>4</span>Giants, and planets that move</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A disc with a snow line</h2>
+<p class="lead-in">Why are the inner planets small and rocky, and the outer ones huge?</p>
+<p>The cloud turned slowly. As it fell in, it turned faster, and it flattened. So all that formed from it goes round the same way in nearly one plane.</p>
+<p>The young Sun warmed the disc. At a distance of \(r\) AU,</p>
+\[
+T\approx\frac{280\ \text{K}}{\sqrt r}.
+\]
+<p>That is the heat balance of Unit 5 for a dark grain. In the thin gas of the disc, water freezes at about 170 K. Inside that place only rock and metal can be solid. Outside there is ice too, and there is much more ice than rock.</p>
+<div class="box key"><span class="tag">Key idea · The snow line</span>
+\[
+r_{\text{snow}}=\left(\frac{280}{170}\right)^2\sqrt L=2.7\ \text{AU}
+\]
+<p>for a star as bright as the Sun, with \(L=1\). Beyond it there is about four times as much solid.</p>
+</div>
+<figure class="fig"><!-- fig:disc --><svg viewBox="0 0 360 190" role="img" aria-label="The disc from the side, with rock inside the snow line at 2.7 AU and rock with ice beyond it. Planets are marked at their distances"><polygon points="40,77 178,63.2 178,104.8 40,91" fill="#a8764a" opacity="0.5"/><polygon points="178,63.2 340,47 340,121 178,104.8" fill="#8fb6d4" opacity="0.5"/><circle cx="20" cy="84" r="12" fill="var(--gold)"/><polyline points="178,34 178,134" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="5 4"/><text x="178" y="24" fill="var(--blue)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">snow line, 2.7 AU</text><text x="100" y="88" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">rock</text><text x="264" y="88" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">rock and ice</text><circle cx="56.4" cy="140" r="3" fill="var(--text)"/><text x="56.4" y="160" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Mercury</text><circle cx="115.4" cy="140" r="3" fill="var(--text)"/><text x="115.4" y="176" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Earth</text><circle cx="141.7" cy="140" r="3" fill="var(--text)"/><text x="141.7" y="160" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Mars</text><circle cx="218.8" cy="140" r="5.5" fill="var(--text)"/><text x="218.8" y="176" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Jupiter</text><circle cx="257" cy="140" r="5.5" fill="var(--text)"/><text x="257" y="160" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Saturn</text><circle cx="328.8" cy="140" r="5.5" fill="var(--text)"/><text x="328.8" y="176" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Neptune</text></svg><figcaption>The disc from the side. Each step to the right is the same factor in distance.</figcaption><!-- /fig --></figure>
+<div class="box ex"><span class="tag">Worked example · Ice at Jupiter, none at Earth</span>
+<p>How much solid lies on each square metre at Jupiter’s place, 5.2 AU?</p>
+<ol>
+<li><b>Temperature.</b> \(280/\sqrt{5.2}=123\) K. Below 170 K, so there is ice.</li>
+<li><b>Rock alone.</b> The disc held about 71 kg/m² at 1 AU, falling as \(r^{-1.5}\). At 5.2 AU that is 6.0 kg/m².</li>
+<li><b>With ice.</b> 4.2 times as much: 25 kg/m².</li>
+</ol>
+<p>There is less on each square metre than at the Earth. But out there a ring is far longer and wider, so it holds much more in all.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · Heavy things sank toward the Sun</span>
+<p>In orbit, lead and ice go round at the same speed. Nothing sinks for being heavy. Heat did the sorting: near the Sun, ice could not exist.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>From dust to small worlds</h2>
+<p class="lead-in">Dust sticks to dust. Mountains pull on mountains. What gets a lump from one size to the other?</p>
+<p>Grains hit softly and stick, as dust does under a bed. They build lumps of a few cm. Then comes trouble.</p>
+<p>The gas is pressed outward a little by its own pressure, so it needs less speed to stay in orbit. It goes round some 50 m/s slower than a free body. Dust is carried along with the gas. A mountain ignores it. A lump about a metre wide feels a steady headwind. It loses its orbit, and drifts in.</p>
+<div class="box ex"><span class="tag">Worked example · A boulder in a headwind</span>
+<p>A lump at 1 AU drifts in at 55 m/s. How long does it last?</p>
+<ol>
+<li><b>Distance.</b> \(1.496\times10^{11}\) m.</li>
+<li><b>Time.</b> \(1.496\times10^{11}/55=2.7\times10^9\) s.</li>
+<li><b>In years.</b> About 86. A planet needs a million or more.</li>
+</ol>
+</div>
+<p>So lumps must pass this size fast. One idea is that they crowd together into swarms so dense that their own gravity pulls them into bodies many km wide. This is still being studied.</p>
+<p>Small worlds that formed early were then cooked from inside. The disc held <b>aluminium-26</b>, which decays with a half-life of 0.717 million years.</p>
+<div class="box ex"><span class="tag">Worked example · Cooked, or not</span>
+<p>Rock that forms at the start gets \(6.0\times10^6\) J/kg from it in all. To warm and melt rock takes about \(1.6\times10^6\).</p>
+<ol>
+<li><b>At the start.</b> Nearly four times what is needed. It melts, and its iron sinks.</li>
+<li><b>Two million years late.</b> \(6.0\times2^{-2/0.717}=0.87\), in units of \(10^6\) J/kg. It stays solid.</li>
+<li><b>The limit.</b> \(0.717\times\log_2(6.0/1.6)=1.4\) million years.</li>
+</ol>
+</div>
+<p>That is how there came to be iron meteorites. They are bits of the cores of small worlds that melted, cooled, and were broken up.</p>
+<div class="box fix"><span class="tag">Common mistake · Small worlds cannot have melted, since they cool fast</span>
+<p>They cool fast next to the Earth. But 100 km of rock still holds its heat for tens of millions of years. Aluminium-26 gives its heat in two or three.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Growing by gravity</h2>
+<p class="lead-in">A body 500 km in radius sits in a crowd of slow rocks. It catches over ten times as many as you would think from its size. How?</p>
+<p>It pulls them in.</p>
+<div class="box why"><span class="tag">Derivation · How wide is the target?</span>
+<p>A rock comes from far off at speed \(v\), aimed \(b\) to the side of the center. Suppose it skims the ground at speed \(v_{\text{hit}}\).</p>
+<p>Its <b>turning</b> is kept: \(bv=Rv_{\text{hit}}\). Its <b>energy</b> is kept: \(v_{\text{hit}}^2=v^2+v_{\text{esc}}^2\). Put one into the other:</p>
+\[
+b=R\sqrt{1+\frac{v_{\text{esc}}^2}{v^2}}.
+\]
+<p>Every rock aimed closer than that hits. The lab checks this by stepping a rock along its path.</p>
+</div>
+<figure class="fig"><!-- fig:focus --><svg viewBox="0 0 360 226" role="img" aria-label="Rocks come from the left. Those aimed within 3.4 radii are bent onto the body, and those farther out are bent past it"><polyline points="14.2,179.9 36.7,178.6 55.8,177.3 72.1,176 86.2,174.8 98.6,173.7 109.5,172.5 119.2,171.4 127.9,170.3 135.7,169.2 142.7,168.2 149.2,167.2 155,166.2 160.4,165.2 165.4,164.2 169.9,163.3 174.2,162.4 178.1,161.4 181.8,160.5 185.2,159.7 188.4,158.8 191.4,157.9 194.3,157.1 196.9,156.3 199.5,155.4 201.9,154.6 204.1,153.8 206.3,153 208.3,152.3 210.3,151.5 212.1,150.7 213.9,150 215.6,149.2 217.2,148.5 218.8,147.7 220.3,147 221.7,146.3 223.1,145.5 224.4,144.8 225.7,144.1 227,143.4 228.1,142.7 229.3,141.9 230.4,141.2 231.5,140.5 232.5,139.8 233.6,139.1 234.5,138.4 235.5,137.7 236.4,137 237.3,136.3 238.2,135.6 239.1,134.9 239.9,134.2 240.7,133.5 241.5,132.8 242.3,132.1 243,131.4 243.7,130.7 244.5,129.9 245.2,129.2 245.9,128.5 246.5,127.8 247.2,127 247.8,126.3 248.5,125.5 249.1,124.8 249.7,124 250.3,123.3 250.9,122.5 251.4,121.7 252,120.9 252.6,120.1 253.1,119.3 253.6,118.5 254.2,117.7 254.7,116.8 255.2,116 255.7,115.1 256.2,114.2 256.6,113.3 257.1,112.4 257.6,111.5 258,110.6 258.5,109.6 258.9,108.6 259.4,107.6 259.8,106.6 260.2,105.5 260.6,104.5 261,103.4 261.4,102.3 261.8,101.1 262.2,100 262.6,98.8 262.9,97.5 263.3,96.2 263.6,94.9 264,93.6 264.3,92.2 264.6,90.8 264.9,89.3 265.2,87.8 265.5,86.2 265.8,84.5 266.1,82.8 266.3,81 266.5,79.2 266.8,77.3 267,75.3 267.1,73.2 267.3,71 267.4,68.7 267.6,66.3 267.6,63.8 267.7,61.1 267.7,58.3 267.7,55.4 267.7,52.2 267.6,48.9 267.4,45.4 267.2,41.6 267,37.6 266.6,33.2 266.2,28.6 265.7,23.6 265.1,18.1 264.4,12.2 263.5,5.8" fill="none" stroke="var(--text-muted)" stroke-width="1.6"/><polyline points="30.3,169.1 53,167.8 71.8,166.5 87.7,165.3 101.3,164.1 113.1,163 123.4,161.9 132.5,160.8 140.5,159.7 147.7,158.7 154.1,157.7 159.9,156.8 165.2,155.8 170.1,154.9 174.5,154 178.5,153.1 182.3,152.3 185.7,151.4 188.9,150.6 191.9,149.8 194.7,149 197.3,148.2 199.7,147.5 202,146.7 204.2,146 206.2,145.2 208.1,144.5 210,143.8 211.7,143.1 213.3,142.4 214.9,141.7 216.3,141.1 217.8,140.4 219.1,139.7 220.4,139.1 221.6,138.4 222.8,137.8 223.9,137.2 225,136.5 226.1,135.9 227.1,135.3 228,134.7 229,134.1 229.9,133.5 230.7,132.8 231.6,132.2 232.4,131.6 233.2,131 233.9,130.4 234.6,129.8 235.4,129.2 236,128.6 236.7,128.1 237.4,127.5 238,126.9 238.6,126.3 239.2,125.7 239.8,125.1 240.4,124.5 240.9,123.9 241.4,123.3 242,122.7 242.5,122.1 243,121.4 243.5,120.8 243.9,120.2 244.4,119.6 244.9,119 245.3,118.3 245.7,117.7 246.2,117 246.6,116.4 247,115.7 247.4,115.1 247.8,114.4 248.1,113.7 248.5,113 248.9,112.3 249.2,111.6 249.6,110.9 249.9,110.2 250.2,109.4 250.6,108.7 250.9,107.9 251.2,107.2 251.5,106.4 251.8,105.6 252.1,104.7 252.3,103.9 252.6,103 252.9,102.2 253.1,101.3 253.4,100.4 253.6,99.4 253.8,98.5 254,97.5 254.2,96.5 254.4,95.4 254.6,94.4 254.8,93.3 255,92.1 255.1,91 255.3,89.8 255.4,88.5 255.5,87.2 255.6,85.9 255.7,84.5 255.8,83 255.8,81.5 255.8,80 255.8,78.4 255.8,76.7 255.8,74.9 255.7,73 255.6,71.1 255.5,69 255.3,66.9 255.1,64.6 254.8,62.2 254.5,59.7 254.2,57 253.8,54.1 253.3,51.1 252.7,47.8 252.1,44.3 251.3,40.5 250.4,36.5 249.5,32.1 248.3,27.3 247,22.1 245.5,16.4 243.8,10.1" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="37.1,149.7 66.4,148.4 89.1,147.1 107.1,145.9 121.8,144.8 133.9,143.7 144,142.7 152.7,141.7 160.1,140.7 166.6,139.8 172.2,139 177.2,138.1 181.6,137.3 185.6,136.5 189.2,135.8 192.4,135.1 195.3,134.4 198,133.7 200.4,133 202.6,132.4 204.7,131.7 206.6,131.1 208.3,130.5 209.9,130 211.5,129.4 212.9,128.9 214.2,128.3 215.4,127.8 216.6,127.3 217.7,126.8" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="14.4,127.2 77.4,125.8 114.4,124.6 138.5,123.5 155.3,122.5 167.6,121.5 176.9,120.7 184.2,120 190,119.3 194.8,118.6 198.7,118 202,117.5 204.7,116.9" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="14.4,80.8 77.4,82.2 114.4,83.4 138.5,84.5 155.3,85.5 167.6,86.5 176.9,87.3 184.2,88 190,88.7 194.8,89.4 198.7,90 202,90.5 204.7,91.1" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="37.1,58.3 66.4,59.6 89.1,60.9 107.1,62.1 121.8,63.2 133.9,64.3 144,65.3 152.7,66.3 160.1,67.3 166.6,68.2 172.2,69 177.2,69.9 181.6,70.7 185.6,71.5 189.2,72.2 192.4,72.9 195.3,73.6 198,74.3 200.4,75 202.6,75.6 204.7,76.3 206.6,76.9 208.3,77.5 209.9,78 211.5,78.6 212.9,79.1 214.2,79.7 215.4,80.2 216.6,80.7 217.7,81.2" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="30.3,38.9 53,40.2 71.8,41.5 87.7,42.7 101.3,43.9 113.1,45 123.4,46.1 132.5,47.2 140.5,48.3 147.7,49.3 154.1,50.3 159.9,51.2 165.2,52.2 170.1,53.1 174.5,54 178.5,54.9 182.3,55.7 185.7,56.6 188.9,57.4 191.9,58.2 194.7,59 197.3,59.8 199.7,60.5 202,61.3 204.2,62 206.2,62.8 208.1,63.5 210,64.2 211.7,64.9 213.3,65.6 214.9,66.3 216.3,66.9 217.8,67.6 219.1,68.3 220.4,68.9 221.6,69.6 222.8,70.2 223.9,70.8 225,71.5 226.1,72.1 227.1,72.7 228,73.3 229,73.9 229.9,74.5 230.7,75.2 231.6,75.8 232.4,76.4 233.2,77 233.9,77.6 234.6,78.2 235.4,78.8 236,79.4 236.7,79.9 237.4,80.5 238,81.1 238.6,81.7 239.2,82.3 239.8,82.9 240.4,83.5 240.9,84.1 241.4,84.7 242,85.3 242.5,85.9 243,86.6 243.5,87.2 243.9,87.8 244.4,88.4 244.9,89 245.3,89.7 245.7,90.3 246.2,91 246.6,91.6 247,92.3 247.4,92.9 247.8,93.6 248.1,94.3 248.5,95 248.9,95.7 249.2,96.4 249.6,97.1 249.9,97.8 250.2,98.6 250.6,99.3 250.9,100.1 251.2,100.8 251.5,101.6 251.8,102.4 252.1,103.3 252.3,104.1 252.6,105 252.9,105.8 253.1,106.7 253.4,107.6 253.6,108.6 253.8,109.5 254,110.5 254.2,111.5 254.4,112.6 254.6,113.6 254.8,114.7 255,115.9 255.1,117 255.3,118.2 255.4,119.5 255.5,120.8 255.6,122.1 255.7,123.5 255.8,125 255.8,126.5 255.8,128 255.8,129.6 255.8,131.3 255.8,133.1 255.7,135 255.6,136.9 255.5,139 255.3,141.1 255.1,143.4 254.8,145.8 254.5,148.3 254.2,151 253.8,153.9 253.3,156.9 252.7,160.2 252.1,163.7 251.3,167.5 250.4,171.5 249.5,175.9 248.3,180.7 247,185.9 245.5,191.6 243.8,197.9" fill="none" stroke="var(--red)" stroke-width="1.6"/><polyline points="14.2,28.1 36.7,29.4 55.8,30.7 72.1,32 86.2,33.2 98.6,34.3 109.5,35.5 119.2,36.6 127.9,37.7 135.7,38.8 142.7,39.8 149.2,40.8 155,41.8 160.4,42.8 165.4,43.8 169.9,44.7 174.2,45.6 178.1,46.6 181.8,47.5 185.2,48.3 188.4,49.2 191.4,50.1 194.3,50.9 196.9,51.7 199.5,52.6 201.9,53.4 204.1,54.2 206.3,55 208.3,55.7 210.3,56.5 212.1,57.3 213.9,58 215.6,58.8 217.2,59.5 218.8,60.3 220.3,61 221.7,61.7 223.1,62.5 224.4,63.2 225.7,63.9 227,64.6 228.1,65.3 229.3,66.1 230.4,66.8 231.5,67.5 232.5,68.2 233.6,68.9 234.5,69.6 235.5,70.3 236.4,71 237.3,71.7 238.2,72.4 239.1,73.1 239.9,73.8 240.7,74.5 241.5,75.2 242.3,75.9 243,76.6 243.7,77.3 244.5,78.1 245.2,78.8 245.9,79.5 246.5,80.2 247.2,81 247.8,81.7 248.5,82.5 249.1,83.2 249.7,84 250.3,84.7 250.9,85.5 251.4,86.3 252,87.1 252.6,87.9 253.1,88.7 253.6,89.5 254.2,90.3 254.7,91.2 255.2,92 255.7,92.9 256.2,93.8 256.6,94.7 257.1,95.6 257.6,96.5 258,97.4 258.5,98.4 258.9,99.4 259.4,100.4 259.8,101.4 260.2,102.5 260.6,103.5 261,104.6 261.4,105.7 261.8,106.9 262.2,108 262.6,109.2 262.9,110.5 263.3,111.8 263.6,113.1 264,114.4 264.3,115.8 264.6,117.2 264.9,118.7 265.2,120.2 265.5,121.8 265.8,123.5 266.1,125.2 266.3,127 266.5,128.8 266.8,130.7 267,132.7 267.1,134.8 267.3,137 267.4,139.3 267.6,141.7 267.6,144.2 267.7,146.9 267.7,149.7 267.7,152.6 267.7,155.8 267.6,159.1 267.4,162.6 267.2,166.4 267,170.4 266.6,174.8 266.2,179.4 265.7,184.4 265.1,189.9 264.4,195.8 263.5,202.2" fill="none" stroke="var(--text-muted)" stroke-width="1.6"/><circle cx="226" cy="104" r="24" fill="#a88c74"/><text x="226" y="108" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">body</text><text x="8" y="220" fill="var(--text-muted)" text-anchor="start" paint-order="stroke" stroke="#0e0f12" stroke-width="3">red: hits. gray: misses.</text></svg><figcaption>Rocks at 200 m/s meet a body 500 km in radius. The pull bends in all that are aimed within 3.4 radii.</figcaption><!-- /fig --></figure>
+<div class="box ex"><span class="tag">Worked example · A rock aimed wide</span>
+<p>The body has \(R=500\) km and 3000 kg/m³. Rocks come at 200 m/s.</p>
+<ol>
+<li><b>Escape speed.</b> \(R\sqrt{8\pi G\rho/3}=648\) m/s.</li>
+<li><b>Ratio.</b> \(648/200=3.24\).</li>
+<li><b>How wide.</b> \(\sqrt{1+3.24^2}=3.39\) radii.</li>
+<li><b>Area.</b> \(3.39^2=11.5\) times its own disc.</li>
+</ol>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · An asteroid and the Earth</span>
+<p>An asteroid comes at 15 km/s. Earth’s escape speed is 11.2 km/s.</p>
+<ol>
+<li><b>Ratio.</b> \(11.2/15=0.746\).</li>
+<li><b>How wide.</b> \(\sqrt{1+0.746^2}=1.25\) radii.</li>
+</ol>
+<p>Earth’s pull makes it a 56% larger target than its disc. Fast rocks are harder to gather.</p>
+</div>
+<p>Look at what this does in a crowd. When rocks are slow, \(b\) goes as \(R^2\), and the catching area as \(R^4\). The largest body grows fastest, and it leaves the others behind. This is <b>runaway growth</b>. It makes bodies like the Moon or Mars in some hundred thousand years.</p>
+<p>Then it stops, for the ring is empty.</p>
+<div class="box why"><span class="tag">Derivation · When the ring runs out</span>
+<p>A body of mass \(M\) draws in what passes within about 3.5 Hill radii on each side. The Hill radius is \(r(M/3M_\odot)^{1/3}\), as in Unit 2. The ring holds</p>
+\[
+M=2\pi r\,\Sigma\times2\times3.5\,r\left(\frac{M}{3M_\odot}\right)^{1/3}.
+\]
+<p>Solve for \(M\):</p>
+\[
+M=\frac{(4\pi\times3.5\,r^2\Sigma)^{3/2}}{(3M_\odot)^{1/2}}.
+\]
+</div>
+
+<div class="box ex"><span class="tag">Worked example · A seed at 1 AU</span>
+<p>Take \(\Sigma=71\) kg/m² at 1 AU.</p>
+<ol>
+<li><b>Inside the brackets.</b> \(4\pi\times3.46\times(1.496\times10^{11})^2\times71=6.9\times10^{25}\) kg.</li>
+<li><b>Mass.</b> \((6.9\times10^{25})^{1.5}/(5.97\times10^{30})^{0.5}=2.35\times10^{23}\) kg.</li>
+<li><b>In Earths.</b> 0.039. That is between the Moon and Mars.</li>
+</ol>
+</div>
+<p>So near 1 AU there were dozens of seeds, each in its own ring. Over the next hundred million years they pulled each other onto crossing paths and struck. About two dozen made one Earth. One late blow, by a body near the size of Mars, threw out the rock that became the Moon. That was some 20 to 100 million years after the start.</p>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Giants, and planets that move</h2>
+<p class="lead-in">Jupiter is mostly hydrogen. Why did it get the gas, and the Earth none?</p>
+<p>Gravity must be strong enough to hold gas in a warm disc, and that takes a core of five to ten Earths. And there is a deadline. Young stars lose their discs in some millions of years.</p>
+<div class="box ex"><span class="tag">Worked example · Is this core large enough?</span>
+<p>Our lab disc gives a core of only 1.2 Earths at 5.2 AU. Take a disc with five times as much solid.</p>
+<ol>
+<li><b>Solid there.</b> \(5\times25.3=126\) kg/m².</li>
+<li><b>Growth.</b> Mass goes as \(\Sigma^{3/2}\), so \(5^{1.5}=11.2\) times.</li>
+<li><b>Core.</b> \(1.18\times11.2=13\) Earths. That is enough to draw in gas.</li>
+</ol>
+<p>So either the disc was richer than the least we can work out from today’s planets, or pebbles drifting in from outside fed the core.</p>
+</div>
+<p>Once gas starts to fall in, the planet pulls harder and gas falls faster. Most of Jupiter may have come in some ten thousand years. Uranus and Neptune grew slowly so far out. By the time their cores were ready, the gas was nearly gone.</p>
+<div class="box ex"><span class="tag">Worked example · A disc round a small red star</span>
+<p>The star gives 1% of the Sun’s light. Where is its snow line?</p>
+<ol>
+<li><b>From the formula.</b> \(2.71\times\sqrt{0.01}=0.27\) AU.</li>
+<li><b>So</b> ice can gather closer in than Mercury is to the Sun.</li>
+</ol>
+</div>
+<p>Planets also move. A planet stirs waves in the disc, and the waves pull back on it. Most often it slides inward. That explains giants found at 0.05 AU from their stars. The disc there was at 1250 K, so no icy core could have formed.</p>
+<div class="box fix"><span class="tag">Common mistake · The planets formed where they are now</span>
+<p>Perhaps the Earth did, more or less. Giants can move a long way while the disc lasts, and they can push each other about for long after it is gone.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The disc changes.</b> It cools, thins and drains onto the star. The snow line moves with it.</li>
+<li><b>How rocks break.</b> Fast blows smash bodies as well as build them.</li>
+<li><b>Pebbles.</b> We let a seed eat only what its ring holds. Pebbles that drift in from farther out may have fed the giants.</li>
+<li><b>Gas.</b> The labs have no gas in them, and no moving planets.</li>
+<li><b>Our disc is the least it could be.</b> It holds what today’s planets hold, spread out smoothly. Spread the Earth over the ring from 0.86 to 1.26 AU, half way to Venus and half way to Mars, and you get about 100 kg/m². So 71 is the right size. Real discs differ by ten times and more.</li>
+<li><b>How much ice?</b> The factor of 4.2 is an old round number. Newer estimates are smaller. It moves the numbers and not the idea.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Nebular_hypothesis" target="_blank" rel="noopener">Wikipedia, Nebular hypothesis</a>: the stages from disc to planets, with times and masses.</li>
+<li><a href="https://en.wikipedia.org/wiki/Protoplanetary_disk" target="_blank" rel="noopener">Wikipedia, Protoplanetary disk</a>: discs that we can see, and how long they last.</li>
+<li><a href="https://en.wikipedia.org/wiki/Frost_line_%28astrophysics%29" target="_blank" rel="noopener">Wikipedia, Frost line</a>: 170 K at 2.7 AU, and other estimates.</li>
+<li><a href="https://en.wikipedia.org/wiki/Planetesimal" target="_blank" rel="noopener">Wikipedia, Planetesimal</a>: where gravity takes over from sticking.</li>
+<li><a href="https://en.wikipedia.org/wiki/Aluminium-26" target="_blank" rel="noopener">Wikipedia, Aluminium-26</a>: its half-life, and how it melted small worlds.</li>
+<li><a href="https://en.wikipedia.org/wiki/Giant-impact_hypothesis" target="_blank" rel="noopener">Wikipedia, Giant-impact hypothesis</a>: the blow that made the Moon, and when.</li>
+</ul>
+<p>The round numbers for the solids in the disc are those of Chushiro Hayashi, from 1981. We know them at second hand and have not read the paper, so no link is given.</p>
+</section>
+
+</main>
+</body>
+</html>

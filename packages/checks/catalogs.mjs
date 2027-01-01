@@ -36,6 +36,7 @@ import * as quantum from '../../courses/quantum/src/data/catalog.js';
 import * as nuclear from '../../courses/nuclear/src/data/catalog.js';
 import * as ast3204 from '../../courses/ast3204/src/data/catalog.js';
 import * as ast3303 from '../../courses/ast3303/src/data/catalog.js';
+import * as ast3113 from '../../courses/ast3113/src/data/catalog.js';
 import * as ast3414 from '../../courses/ast3414/src/data/catalog.js';
 
 /** @param {Record<string, { exam: string, title?: string }>} meta */
@@ -80,6 +81,7 @@ export const LAB_CATALOGS = {
   nuclear: fromMeta(nuclear.LAB_META),
   ast3204: fromMeta(ast3204.LAB_META),
   ast3303: fromMeta(ast3303.LAB_META),
+  ast3113: fromMeta(ast3113.LAB_META),
   ast3414: fromMeta(ast3414.LAB_META),
   egn3321: fromMeta(egn3321.LAB_META),
   egn3331: fromMeta(egn3331.LAB_META),
