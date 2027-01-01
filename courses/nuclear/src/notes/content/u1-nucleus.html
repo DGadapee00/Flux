@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The nucleus</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Nuclear Physics · Unit 1</div>
+  <h1>The nucleus</h1>
+  <p class="lede">Nearly all of your mass is in specks a hundred thousand times smaller than an atom. This unit measures one, counts what is in it, weighs it, and finds that it weighs less than its own parts.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Size and shape</a>
+    <a href="#s2"><span>2</span>What is in it</a>
+    <a href="#s3"><span>3</span>Mass and binding energy</a>
+    <a href="#s4"><span>4</span>Taking one out</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Size and shape</h2>
+<p class="lead-in">Nothing you can build in a laboratory is small enough to hold up against a nucleus. So how do you measure one?</p>
+<p>Throw something at it and watch where the pieces go. Electrons are best. They do not feel the strong force, so they see only the electric charge.</p>
+<p>An electron is also a wave. Waves that pass round a small ball spread out and make rings, bright and dark. The rings of light round a pinhead are wide, and those round a coin are narrow. So the angle of the first dark ring tells you the size of the ball.</p>
+<div class="box key"><span class="tag">Key idea · A wave measures a ball</span>
+\[
+q = \frac{2E}{\hbar c}\,\sin\frac{\theta}{2},
+\]
+\[
+qR = 4.49 \ \text{ at the first dark ring.}
+\]
+<p>Here \(E\) is the electron’s energy, \(\theta\) is the angle it turns through, and \(\hbar c = 197.3\) MeV·fm. The 4.49 is for a ball with a sharp edge.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Where 4.49 comes from</span>
+<p>Add up the waves from every part of a uniform ball. Each shell of radius \(r\) sends a wave that goes as \(\sin(qr)/(qr)\). The sum over the ball is</p>
+\[
+F = \frac{3}{x^3}\,(\sin x - x\cos x),
+\]
+<p>with \(x = qR\). The count of electrons goes as \(F^2\). It is zero when \(\sin x = x\cos x\), or \(\tan x = x\). The first answer past zero is \(x = 4.49\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Lead’s dark ring</span>
+<p>Electrons of 250 MeV strike lead-208. The first dark ring is at 28.9°. How large is the nucleus?</p>
+<ol>
+<li><b>Find q.</b> \(q = 2(250)\sin(14.45^\circ)/197.3 = 0.632\) fm⁻¹.</li>
+<li><b>Find R.</b> \(R = 4.49/0.632 = 7.11\) fm.</li>
+<li><b>Check the wave.</b> The electron’s wavelength is \(1240/250 = 4.96\) fm. That is shorter than the nucleus is wide, so it can show the shape.</li>
+</ol>
+</div>
+<p>Do this for many nuclei and a pattern appears. The radius goes as the cube root of the number of nucleons.</p>
+<div class="box key"><span class="tag">Key idea · Every nucleus has the same density</span>
+\[
+R = (1.2\ \text{fm})\,A^{1/3}
+\]
+<p>Volume goes as \(R^3\), so volume goes as \(A\). Nucleons pack side by side like marbles in a bag. Adding more makes the bag larger and no tighter.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A smaller target</span>
+<p>What should calcium-40 show at 400 MeV?</p>
+<ol>
+<li><b>Radius.</b> \(R = 1.2\times40^{1/3} = 4.10\) fm.</li>
+<li><b>q at the dark ring.</b> \(4.49/4.10 = 1.095\) fm⁻¹.</li>
+<li><b>Angle.</b> \(\sin(\theta/2) = 1.095\times197.3/800 = 0.270\), so \(\theta = 31.3^\circ\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Doubling A does not double the radius</span>
+<p>Twice the nucleons fill twice the volume. The radius grows by \(2^{1/3} = 1.26\). Lead-208 has 208 times a proton’s volume and is only 5.9 times as wide.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>What is in it</h2>
+<p class="lead-in">Uranium-235 and uranium-238 are the same element. What is different?</p>
+<p>A nucleus holds \(Z\) protons and \(N\) neutrons. Together they are called <b>nucleons</b>, and \(A = Z + N\). The number of protons sets the charge, so it sets how many electrons the atom has, and so its chemistry. It names the element.</p>
+<table>
+<thead><tr><th>Word</th><th>Same</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Isotopes</td><td>Protons</td><td>Carbon-12 and carbon-14</td></tr>
+<tr><td>Isobars</td><td>Nucleons</td><td>Carbon-14 and nitrogen-14</td></tr>
+<tr><td>Isotones</td><td>Neutrons</td><td>Carbon-14 and oxygen-16</td></tr>
+</tbody>
+</table>
+<div class="box ex"><span class="tag">Worked example · The mix in a pinch of salt</span>
+<p>Chlorine has two stable isotopes, 34.97 u and 36.97 u. The table of elements gives 35.45 u. How much of it is chlorine-35?</p>
+<ol>
+<li><b>Call its share x.</b> The average is \(34.97x + 36.97(1-x) = 35.45\).</li>
+<li><b>Solve.</b> \(x = (36.97 - 35.45)/2.00 = 0.76\).</li>
+<li><b>Check.</b> The average is nearer 35 than 37, so there should be more of the lighter one. There is.</li>
+</ol>
+</div>
+<h3>What holds it together</h3>
+<p>Two protons 2 fm apart push on each other with an energy of \(1.44/2 = 0.72\) MeV. That is a force of about 58 N, the weight of a small dog, on a speck of \(10^{-27}\) kg. Something stronger must pull.</p>
+<p>It is the <b>strong force</b>. It pulls protons and neutrons alike. It is strong at 1 to 2 fm, and by 3 fm it has almost gone. At less than half a femtometre it pushes instead, which is why nucleons do not fall into each other.</p>
+<figure class="fig"><svg viewBox="0 0 360 150" role="img" aria-label="Two drawings of a nucleus. On the left, a proton is pushed by every other proton. On the right, a nucleon is pulled only by the ones touching it"><circle cx="90.0" cy="66.0" r="7.6" fill="var(--red)"/><circle cx="106.7" cy="69.4" r="7.6" fill="var(--blue)"/><circle cx="95.4" cy="82.1" r="7.6" fill="var(--red)"/><circle cx="78.7" cy="78.7" r="7.6" fill="var(--blue)"/><circle cx="73.3" cy="62.6" r="7.6" fill="var(--red)"/><circle cx="84.6" cy="49.9" r="7.6" fill="var(--blue)"/><circle cx="101.3" cy="53.3" r="7.6" fill="var(--red)"/><circle cx="123.3" cy="72.8" r="7.6" fill="var(--blue)"/><circle cx="115.5" cy="88.5" r="7.6" fill="var(--red)"/><circle cx="100.8" cy="98.2" r="7.6" fill="var(--blue)"/><circle cx="83.2" cy="99.3" r="7.6" fill="var(--red)"/><circle cx="67.5" cy="91.5" r="7.6" fill="var(--blue)"/><circle cx="57.8" cy="76.8" r="7.6" fill="var(--red)"/><circle cx="56.7" cy="59.2" r="7.6" fill="var(--blue)"/><circle cx="64.5" cy="43.5" r="7.6" fill="var(--red)"/><circle cx="79.2" cy="33.8" r="7.6" fill="var(--blue)"/><circle cx="96.8" cy="32.7" r="7.6" fill="var(--red)"/><circle cx="112.5" cy="40.5" r="7.6" fill="var(--blue)"/><circle cx="122.2" cy="55.2" r="7.6" fill="var(--red)"/><circle cx="123.3" cy="72.8" r="10" fill="none" stroke="var(--yellow)" stroke-width="2"/><line x1="90.0" y1="66.0" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="95.4" y1="82.1" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="73.3" y1="62.6" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="101.3" y1="53.3" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="115.5" y1="88.5" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="83.2" y1="99.3" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="57.8" y1="76.8" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="64.5" y1="43.5" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="96.8" y1="32.7" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><line x1="122.2" y1="55.2" x2="123.3" y2="72.8" stroke="var(--red)" stroke-width="0.9" stroke-dasharray="3 3"/><circle cx="270.0" cy="66.0" r="7.6" fill="var(--red)"/><circle cx="286.7" cy="69.4" r="7.6" fill="var(--blue)"/><circle cx="275.4" cy="82.1" r="7.6" fill="var(--red)"/><circle cx="258.7" cy="78.7" r="7.6" fill="var(--blue)"/><circle cx="253.3" cy="62.6" r="7.6" fill="var(--red)"/><circle cx="264.6" cy="49.9" r="7.6" fill="var(--blue)"/><circle cx="281.3" cy="53.3" r="7.6" fill="var(--red)"/><circle cx="303.3" cy="72.8" r="7.6" fill="var(--blue)"/><circle cx="295.5" cy="88.5" r="7.6" fill="var(--red)"/><circle cx="280.8" cy="98.2" r="7.6" fill="var(--blue)"/><circle cx="263.2" cy="99.3" r="7.6" fill="var(--red)"/><circle cx="247.5" cy="91.5" r="7.6" fill="var(--blue)"/><circle cx="237.8" cy="76.8" r="7.6" fill="var(--red)"/><circle cx="236.7" cy="59.2" r="7.6" fill="var(--blue)"/><circle cx="244.5" cy="43.5" r="7.6" fill="var(--red)"/><circle cx="259.2" cy="33.8" r="7.6" fill="var(--blue)"/><circle cx="276.8" cy="32.7" r="7.6" fill="var(--red)"/><circle cx="292.5" cy="40.5" r="7.6" fill="var(--blue)"/><circle cx="302.2" cy="55.2" r="7.6" fill="var(--red)"/><circle cx="303.3" cy="72.8" r="10" fill="none" stroke="var(--yellow)" stroke-width="2"/><line x1="286.7" y1="69.4" x2="303.3" y2="72.8" stroke="var(--green)" stroke-width="3"/><line x1="295.5" y1="88.5" x2="303.3" y2="72.8" stroke="var(--green)" stroke-width="3"/><line x1="302.2" y1="55.2" x2="303.3" y2="72.8" stroke="var(--green)" stroke-width="3"/><text x="90.0" y="128.0" fill="var(--red)" text-anchor="middle" font-size="12">electric push: every proton</text><text x="270.0" y="128.0" fill="var(--green)" text-anchor="middle" font-size="12">strong pull: touching only</text></svg><figcaption>Left: the ringed proton is pushed by every other proton. Right: the ringed nucleon is pulled only by the ones it touches.</figcaption></figure>
+<p>So the push adds up across the whole nucleus, and the pull does not. In a small nucleus that hardly matters, and the best mix is half and half. In a large one the push grows faster. Extra neutrons add pull and no push. Lead-208 needs 126 neutrons for its 82 protons. Past bismuth, with 83 protons, no mix holds forever.</p>
+<div class="box mistake"><span class="tag">Common mistake · Neutrons do not cancel charge</span>
+<p>A neutron has no charge, so it cannot cancel one. It helps because it pulls on its neighbors, and because it spaces the protons out.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Mass and binding energy</h2>
+<p class="lead-in">Take a helium atom apart into two protons, two neutrons and two electrons. Weigh the pieces. They weigh more than the atom did. Where did the extra come from?</p>
+<p>You put it in. Pulling the pieces apart took energy, and energy has mass: \(E = mc^2\).</p>
+<div class="box key"><span class="tag">Key idea · Binding energy</span>
+\[
+\Delta m = Z m_{\text{H}} + N m_n - M,
+\]
+\[
+B = \Delta m\,c^2, \qquad 1\ \text{u} \to 931.5\ \text{MeV}.
+\]
+<p>\(M\) is the mass of the whole atom and \(m_{\text{H}} = 1.007825\) u is a whole hydrogen atom. That way the electrons are on both sides and cancel. The neutron is \(m_n = 1.008665\) u.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Helium-4</span>
+<p>The atom has a mass of 4.002603 u.</p>
+<ol>
+<li><b>Pieces.</b> \(2(1.007825) + 2(1.008665) = 4.032980\) u.</li>
+<li><b>Missing.</b> \(4.032980 - 4.002603 = 0.030377\) u. That is 0.75%.</li>
+<li><b>Energy.</b> \(0.030377\times931.5 = 28.3\) MeV.</li>
+<li><b>For each nucleon.</b> \(28.3/4 = 7.07\) MeV. To free hydrogen’s electron takes 13.6 eV, half a million times less.</li>
+</ol>
+</div>
+<p>Divide by \(A\) and you can compare nuclei of any size. Plot it and you get the most useful curve in this course. It climbs fast, peaks at nickel-62 with 8.79 MeV, and then falls slowly.</p>
+<ul>
+<li><b>On the left</b>, a nucleon at the surface has few neighbors. Small nuclei are nearly all surface. Joining two small ones gives energy out. That is <b>fusion</b>.</li>
+<li><b>On the right</b>, the push between protons grows and wins back some of the binding. Splitting a large one gives energy out. That is <b>fission</b>.</li>
+<li><b>At the top</b>, nothing is left to gain. This is why old stars end up with cores of iron.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · Uranium-235</span>
+<p>The atom has a mass of 235.04393 u. What would splitting it give?</p>
+<ol>
+<li><b>Missing mass.</b> \(92(1.007825) + 143(1.008665) - 235.04393 = 1.91506\) u.</li>
+<li><b>Binding.</b> \(1.91506\times931.5 = 1784\) MeV, which is 7.59 MeV per nucleon.</li>
+<li><b>Split it in two.</b> Nuclei near \(A = 115\) have about 8.5 MeV per nucleon.</li>
+<li><b>Gain.</b> \((8.5 - 7.6)\times235 \approx 210\) MeV. Burning one carbon atom gives 4 eV.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · More binding energy means less mass</span>
+<p>Binding energy is not stored in the nucleus. It has already left. The more tightly bound a nucleus is, the less it weighs, and the more you must pay to take it apart.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Taking one out</h2>
+<p class="lead-in">The average nucleon in calcium-40 is bound by 8.6 MeV. Does the last neutron cost 8.6 MeV to remove?</p>
+<p>No. It costs nearly twice that. An average hides what each level holds. To find the cost of one neutron, weigh the nucleus before and after.</p>
+<div class="box key"><span class="tag">Key idea · Separation energy</span>
+\[
+S_n = \left[M(A-1) + m_n - M(A)\right]c^2
+\]
+<p>The same sum with a hydrogen atom in place of the neutron gives the cost of a proton.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Calcium-40, then one more</span>
+<p>Calcium-39 is 38.970711 u, calcium-40 is 39.962591 u and calcium-41 is 40.962278 u.</p>
+<ol>
+<li><b>From calcium-40.</b> \(38.970711 + 1.008665 - 39.962591 = 0.016785\) u, or 15.64 MeV.</li>
+<li><b>From calcium-41.</b> \(39.962591 + 1.008665 - 40.962278 = 0.008978\) u, or 8.36 MeV.</li>
+<li><b>Compare.</b> One neutron more, and the price of a neutron falls by half. Neutron number 21 must sit on a new, higher level.</li>
+</ol>
+</div>
+<p>That drop comes after 8, 20, 28, 50, 82 and 126 neutrons. These are the <b>magic numbers</b>. They are the nuclear version of the noble gases, and Unit 5 explains them.</p>
+<div class="box ex"><span class="tag">Worked example · The odd one in tin</span>
+<p>Tin-120 gives up a neutron for 9.10 MeV. What about tin-119?</p>
+<ol>
+<li><b>Weigh.</b> Tin-118 and a neutron outweigh tin-119 by 0.006961 u.</li>
+<li><b>Convert.</b> \(0.006961\times931.5 = 6.48\) MeV.</li>
+<li><b>Why less?</b> Tin-119 has 69 neutrons, an odd number. The last one has no partner, and a pair is worth about 2.6 MeV here.</li>
+</ol>
+</div>
+<p>This sawtooth matters in a reactor. Uranium-235 has an odd number of neutrons. When it catches one more, the new pair gives 6.5 MeV. Uranium-238 gets only 4.8 MeV. That is the difference between a nucleus that splits for a slow neutron and one that does not. Unit 7 uses it.</p>
+<div class="box mistake"><span class="tag">Common mistake · The average is not the last one</span>
+<p>\(B/A\) says how much it costs per nucleon to take the whole nucleus apart. \(S_n\) is the price of the first neutron out. They are close in middling nuclei and far apart near a magic number.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The edge.</b> A real nucleus fades out over about 2 fm. So real dark rings are not fully dark, and \(R = 1.2A^{1/3}\) is a rule of thumb. The lightest nuclei are looser than it says.</li>
+<li><b>The shape.</b> Many nuclei are not round. Uranium is a little longer than it is wide.</li>
+<li><b>The electrons’ own binding.</b> Atomic masses include it. It is about 1 keV in carbon and near 700 keV in uranium. Nearly all of it cancels when the electrons stay put.</li>
+<li><b>The well in the lab.</b> The top level is at the measured energy. The levels under it are evenly spaced for show. Unit 5 finds real ones.</li>
+<li><b>The force itself.</b> “A short pull” is a summary. Unit 8 says where it comes from.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei" target="_blank" rel="noopener">OpenStax University Physics 3, 10.1</a>: the 1.2 fm rule, and why heavy nuclei need neutrons.</li>
+<li><a href="https://openstax.org/books/university-physics-volume-3/pages/10-2-nuclear-binding-energy" target="_blank" rel="noopener">OpenStax University Physics 3, 10.2</a>: mass defect and the binding curve.</li>
+<li><a href="https://en.wikipedia.org/wiki/Nuclear_binding_energy" target="_blank" rel="noopener">Wikipedia, Nuclear binding energy</a>: nickel-62 at the top of the curve.</li>
+<li><a href="https://en.wikipedia.org/wiki/Charge_radius" target="_blank" rel="noopener">Wikipedia, Charge radius</a>: how electrons measure a nucleus.</li>
+<li><a href="https://en.wikipedia.org/wiki/Isotopes_of_calcium" target="_blank" rel="noopener">Wikipedia, Isotopes of calcium</a>, and the same page for each other element used: the masses, from the 2020 evaluation.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
