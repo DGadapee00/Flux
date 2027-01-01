@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gas and dust</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3303 · Galactic Astronomy · Unit 2</div>
+  <h1>Gas and dust</h1>
+  <p class="lede">The space between the stars is not empty. It holds thin gas and a little dust. This unit follows that gas from the glow round a hot star to the radio hiss of cold hydrogen, and on to the clouds that fall together and make new stars.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Shadows and sunsets</a>
+    <a href="#s2"><span>2</span>The glow round a hot star</a>
+    <a href="#s3"><span>3</span>The whisper of cold hydrogen</a>
+    <a href="#s4"><span>4</span>Cold, warm and hot</a>
+    <a href="#s5"><span>5</span>Clouds that fall</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Shadows and sunsets</h2>
+<p class="lead-in">Some stars have the spectral lines of hot blue stars and look red. What has happened to their light?</p>
+<p>The gas between the stars is clear, much like air. Mixed into it is a little <b>dust</b>: solid grains of rock and carbon, far too small to see one by one. By mass the dust is about a hundredth of the gas. It does most of the blocking.</p>
+<p>A grain stops waves that are about its own size or shorter. Blue light loses more than red. So a star behind dust looks fainter and redder, as the Sun does when it sets through a long stretch of air. The blue light is not all lost. Much of it bounces off to the side. A cloud lit from the side glows blue, and we call it a reflection nebula.</p>
+<h3>Measuring the dust</h3>
+<p>Astronomers measure a star through a blue filter, \(B\), near 440 nm, and a yellow-green one, \(V\), near 550 nm. The difference \(B-V\) is its color. A larger \(B-V\) is redder. The star’s spectral lines tell you what the color ought to be. The extra is the <b>color excess</b>:</p>
+\[
+E(B-V) = (B-V)_{\text{seen}} - (B-V)_{\text{true}}
+\]
+<div class="box key"><span class="tag">Key idea · The color tells you the dimming</span>
+\[
+A_V = 3.1\,E(B-V)
+\]
+<p>The 3.1 is an average for dust near us. It lets you turn a color, which you can measure, into the magnitudes lost, which you cannot see directly.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A hot star turned yellow</span>
+<p>A hot star has a true color of \(-0.20\). Through the edge of a cloud you see \(0.316\). How much light has the cloud taken?</p>
+<ol>
+<li><b>The excess.</b> \(E(B-V) = 0.316-(-0.20) = 0.516\).</li>
+<li><b>The dimming.</b> \(A_V = 3.1\times0.516 = 1.60\) magnitudes.</li>
+<li><b>The light left.</b> \(10^{-0.4\times1.60} = 0.23\), or 23%.</li>
+</ol>
+<p>If you left out the dust, you would put the star \(10^{1.60/5} = 2.1\) times too far away.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A dark cloud in two kinds of light</span>
+<p>A dark cloud takes 10 magnitudes at 550 nm. The dust takes 0.176 times as many magnitudes at 2200 nm, in the infrared. How much light comes through at each?</p>
+<ol>
+<li><b>Visible.</b> \(10^{-0.4\times10} = 10^{-4}\). One part in ten thousand.</li>
+<li><b>Infrared, in magnitudes.</b> \(0.176\times10 = 1.76\).</li>
+<li><b>Infrared, as light.</b> \(10^{-0.4\times1.76} = 0.20\). A fifth.</li>
+</ol>
+<p>In visible light the cloud looks like a hole in the sky. In the infrared you see the stars behind it.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A dark patch is a gap in the stars</span>
+<p>It is a cloud in front of them. Look in the infrared and the stars are there.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The glow round a hot star</h2>
+<p class="lead-in">Why does the Orion Nebula shine pink, when the stars inside it are blue?</p>
+<p>A hydrogen atom holds its electron with 13.6 electronvolts (eV). A photon with more energy than that can knock the electron loose. Such a photon has a wavelength under 91.2 nm, far in the ultraviolet. Only hot stars, of types O and B, give off many of them.</p>
+<p>A loose electron is later caught by a proton. It drops down through the atom’s levels and gives off light as it goes. One of those steps gives red light at 656 nm. That mixed with some blue makes the pink. The star’s ultraviolet has been turned into visible light.</p>
+<p>Gas with its electrons knocked loose is <b>ionized</b>. Ionized hydrogen is called H II (“H two”). The glowing cloud is an H II region, at about 10,000 K.</p>
+<div class="box why"><span class="tag">Derivation · How far the glow reaches</span>
+<p>Once the cloud settles, every photon that frees an electron is matched by one catch. Let the star give \(Q\) such photons each second. In each cubic centimetre, \(n\) protons meet \(n\) electrons, so the catches each second are \(n^2\alpha\). At 10,000 K, \(\alpha = 2.6\times10^{-13}\) cm³/s. Over a ball of radius \(R\):</p>
+\[
+Q = \tfrac43\pi R^3\,n^2\alpha
+\]
+\[
+R = \left(\frac{3Q}{4\pi n^2\alpha}\right)^{1/3}
+\]
+<p>Bengt Strömgren worked this out, and \(R\) carries his name.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A hot star in a cloud</span>
+<p>A hot O star gives \(10^{49}\) ionizing photons a second. The gas round it has 100 atoms per cm³. How big is the glow?</p>
+<ol>
+<li><b>Top line.</b> \(3Q = 3\times10^{49}\).</li>
+<li><b>Bottom line.</b> \(4\pi\times100^2\times2.6\times10^{-13} = 3.27\times10^{-8}\).</li>
+<li><b>Divide.</b> \(R^3 = 9.18\times10^{56}\) cm³.</li>
+<li><b>Cube root.</b> \(R = 9.72\times10^{18}\) cm. A parsec is \(3.086\times10^{18}\) cm, so \(R = 3.15\) pc.</li>
+</ol>
+<p>That ball is 20 light-years across. The Orion Nebula is about 25 light-years across.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same star in thicker gas</span>
+<p>Now let the gas have 1000 atoms per cm³, ten times as many.</p>
+<ol>
+<li><b>How \(R\) depends on \(n\).</b> \(R\propto n^{-2/3}\).</li>
+<li><b>The change.</b> \(10^{-2/3} = 0.215\).</li>
+<li><b>The size.</b> \(0.215\times3.15 = 0.68\) pc.</li>
+</ol>
+<p>The star is the same. In crowded gas its photons are used up sooner.</p>
+</div>
+<p>How long does it take? A free electron waits \(1/(n\alpha)\) to be caught. At 100 atoms per cm³ that is \(1/(100\times2.6\times10^{-13}) = 3.8\times10^{10}\) seconds, or 1200 years. The glow reaches nearly full size in a few such times. The star lives millions of years.</p>
+<div class="box fix"><span class="tag">Common mistake · The nebula reflects its star’s light</span>
+<p>A reflection nebula does that, and it is blue. An H II region makes its own light, one catch at a time. Its spectrum shows bright lines.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The whisper of cold hydrogen</h2>
+<p class="lead-in">Cold hydrogen gives off no visible light and blocks none. How did anyone map it?</p>
+<p>An electron and a proton each act like a tiny magnet. In a cold atom the two can point the same way or opposite ways. The same way has a little more energy. When the electron flips, a photon carries the difference away. It has a wavelength of 21.1 cm and a frequency of 1420.4 MHz. That is radio.</p>
+<p>The flip is rare. An atom left alone waits about 11 million years. There are so many atoms that we hear a steady hiss. In 1951 Harold Ewen and Edward Purcell at Harvard were the first to pick it up.</p>
+<div class="box key"><span class="tag">Key idea · Why the 21 cm line matters</span>
+<p>Radio waves pass through dust as if it were not there. The line also has one exact frequency, so its Doppler shift gives the speed of the gas. Position and speed across the whole disc: that is how we learned how the Galaxy turns.</p>
+</div>
+<figure class="fig"><svg viewBox="0 0 400 150" role="img" aria-label="Two hydrogen atoms. In the first the proton and electron magnets point the same way. In the second they point opposite ways. A 21 cm wave leaves between the two.">
+<g fill="none" stroke="var(--text-muted)" stroke-dasharray="3 4"><circle cx="85" cy="70" r="46"/><circle cx="315" cy="70" r="46"/></g>
+<g stroke-width="3" stroke="var(--copper)"><path d="M85 84V56"/><path d="M315 84V56"/></g><g fill="var(--copper)"><path d="M78 60h14l-7-12z"/><path d="M308 60h14l-7-12z"/><circle cx="85" cy="72" r="7"/><circle cx="315" cy="72" r="7"/></g>
+<g stroke-width="3" stroke="var(--blue)"><path d="M131 84V56"/><path d="M361 56V84"/></g><g fill="var(--blue)"><path d="M124 60h14l-7-12z"/><path d="M354 80h14l-7 12z"/><circle cx="131" cy="72" r="5"/><circle cx="361" cy="68" r="5"/></g>
+<path d="M165 70q10 -22 20 0t20 0t20 0" fill="none" stroke="var(--yellow)" stroke-width="2"/><path d="M225 65l12 5l-12 5z" fill="var(--yellow)"/>
+<g fill="var(--text)" font-size="13" text-anchor="middle"><text x="200" y="40">21 cm</text><text x="85" y="140">a little more energy</text><text x="315" y="140">a little less</text></g>
+</svg><figcaption>The flip that makes the line. Orange is the proton, blue the electron.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · How fast is that cloud?</span>
+<p>A cloud’s line arrives at 1420.0 MHz. At rest it is 1420.406 MHz. How does the cloud move?</p>
+<ol>
+<li><b>The shift.</b> \(1420.406-1420.0 = 0.406\) MHz lower.</li>
+<li><b>The share.</b> \(0.406/1420.406 = 2.86\times10^{-4}\).</li>
+<li><b>The speed.</b> Times 299,792 km/s: 86 km/s.</li>
+</ol>
+<p>A lower frequency is a longer wave, so the cloud moves away from us.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · How loud is a cloud?</span>
+<p>A cloud holds \(10^5\) Suns of hydrogen atoms. Three quarters of them are in the upper state at any time. Each of those has a chance of \(2.9\times10^{-15}\) per second to flip. What power does the cloud give in the line?</p>
+<ol>
+<li><b>Count the atoms.</b> \(10^5\times1.99\times10^{30}/(1.67\times10^{-27}) = 1.19\times10^{62}\).</li>
+<li><b>Flips each second.</b> \(0.75\times1.19\times10^{62}\times2.9\times10^{-15} = 2.6\times10^{47}\).</li>
+<li><b>Energy of one photon.</b> \(hf = 6.63\times10^{-34}\times1.42\times10^9 = 9.4\times10^{-25}\) J.</li>
+<li><b>Power.</b> \(2.4\times10^{23}\) W.</li>
+</ol>
+<p>That is less than a thousandth of the Sun’s light, from a hundred thousand Suns of gas. Radio dishes can still hear it, because the sky is quiet there.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Cold, warm and hot</h2>
+<p class="lead-in">One cloud is at 10 K. The gas beside it is at a million. Why do they not mix at once?</p>
+<p>The gas comes in several kinds, called <b>phases</b>.</p>
+<table>
+<thead><tr><th>Phase</th><th>Temperature (K)</th><th>Particles per cm³</th><th>How we see it</th></tr></thead>
+<tbody>
+<tr><td>Molecular clouds</td><td>10 to 20</td><td>100 to a million</td><td>Radio lines of carbon monoxide</td></tr>
+<tr><td>Cold atomic gas</td><td>50 to 100</td><td>20 to 50</td><td>21 cm, as a dark line</td></tr>
+<tr><td>Warm atomic gas</td><td>6000 to 10,000</td><td>0.2 to 0.5</td><td>21 cm, as a bright line</td></tr>
+<tr><td>Ionized round hot stars</td><td>about 10,000</td><td>100 to 10,000</td><td>Red light at 656 nm</td></tr>
+<tr><td>Hot gas</td><td>A million to ten million</td><td>0.0001 to 0.01</td><td>X-rays</td></tr>
+</tbody>
+</table>
+<p>Look at the numbers. Where the gas is hot it is thin. Where it is cold it is dense.</p>
+<div class="box why"><span class="tag">Derivation · Balance between phases</span>
+<p>A gas pushes with pressure \(P = nkT\). Put two gases side by side. If one pushes harder, it swells and thins out until the push is equal. So for gases at rest next to each other:</p>
+\[
+n_1T_1 = n_2T_2
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Cold next to warm</span>
+<p>Cold gas at 80 K has 40 atoms per cm³. It sits in warm gas at 8000 K. How dense is the warm gas, if they balance? How dense would gas at a million kelvin be?</p>
+<ol>
+<li><b>The product.</b> \(nT = 40\times80 = 3200\).</li>
+<li><b>Warm.</b> \(n = 3200/8000 = 0.4\) per cm³.</li>
+<li><b>Hot.</b> \(n = 3200/10^6 = 0.0032\) per cm³.</li>
+</ol>
+<p>Both fall within the table. The phases do share about the same pressure.</p>
+</div>
+<p>What heats the hot gas? Exploding stars. Each supernova drives a shock that sweeps up gas and heats it to millions of degrees. Gas so thin cools slowly, so it stays hot until the next one comes.</p>
+<p>Two kinds stand outside the balance. The glowing gas round a new hot star pushes harder than its surroundings, and it swells. The densest molecular clouds are held in by their own gravity.</p>
+<div class="box fix"><span class="tag">Common mistake · A million degrees means a lot of heat</span>
+<p>Temperature tells you how fast the particles go. Heat also depends on how many there are. In a thimble of hot gas between the stars there may be no particle at all.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Clouds that fall</h2>
+<p class="lead-in">A cloud of gas has gravity pulling it in and warmth pushing it out. What decides which wins?</p>
+<p>Molecular clouds are cold and dense, so they are where stars form. Giant ones hold ten thousand to ten million Suns of gas. But most of a cloud is not falling in. Here is the test.</p>
+<div class="box why"><span class="tag">Derivation · The Jeans mass</span>
+<p>A cloud held up by its warmth has twice its heat energy equal to the size of its gravity energy. This is the virial theorem. For an even ball of mass \(M\) and radius \(R\), made of particles of mass \(\mu m_H\):</p>
+\[
+2K = \frac{3MkT}{\mu m_H},\quad |U| = \frac{3GM^2}{5R}
+\]
+<p>It falls if \(|U|>2K\). Replace \(R\) using the density, \(M=\tfrac43\pi R^3\rho\), and solve for \(M\):</p>
+\[
+M_J = \left(\frac{5kT}{G\mu m_H}\right)^{3/2}\left(\frac{3}{4\pi\rho}\right)^{1/2}
+\]
+<p>Here \(m_H\) is the mass of a hydrogen atom. Cold molecular gas with its helium has \(\mu = 2.33\).</p>
+</div>
+<div class="box key"><span class="tag">Key idea · In numbers you can use</span>
+\[
+M_J = 17\ \text{Suns}\left(\frac{T}{10\ \text{K}}\right)^{3/2}\left(\frac{1000}{n}\right)^{1/2}
+\]
+<p>\(n\) is in particles per cm³. Heavier than this and the cloud falls. Cold and dense gas has the smallest limit.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A small cloud holds</span>
+<p>A cloud of 5 Suns is at 10 K, with 1000 particles per cm³. Does it fall?</p>
+<ol>
+<li><b>The limit.</b> \(M_J = 17\) Suns.</li>
+<li><b>Compare.</b> \(5<17\), so its warmth holds it up.</li>
+</ol>
+<p>Its gravity energy is 0.44 of what would balance. If you squeezed it, it would spring back.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A dense core falls</span>
+<p>Now take 3 Suns at 10 K with 100,000 particles per cm³.</p>
+<ol>
+<li><b>The limit.</b> \(17\times(1000/100{,}000)^{1/2} = 1.7\) Suns.</li>
+<li><b>Compare.</b> \(3>1.7\). It falls.</li>
+</ol>
+<p>This cloud is lighter than the last one. It falls because it is packed 100 times as densely.</p>
+</div>
+<h3>How long it takes</h3>
+<p>With nothing to hold it, a cloud of density \(\rho\) falls in a time</p>
+\[
+t = \sqrt{\frac{3\pi}{32G\rho}} = 1.07\ \text{Myr}\left(\frac{1000}{n}\right)^{1/2}
+\]
+<p>Myr is a million years. The mass of the cloud does not appear.</p>
+<div class="box ex"><span class="tag">Worked example · A hundred Suns let go</span>
+<p>A cloud of 100 Suns is at 10 K with 1000 particles per cm³. What happens?</p>
+<ol>
+<li><b>The limit.</b> 17 Suns, so it falls.</li>
+<li><b>The time.</b> 1.07 million years.</li>
+<li><b>How many pieces.</b> \(100/17 = 5.9\). It holds about six times its limit.</li>
+</ol>
+<p>As it falls it gets denser. While it can still shed its heat, \(M_J\) drops, so smaller and smaller pieces can fall alone. That is why stars are born in clusters.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A cloud twice as heavy falls twice as fast</span>
+<p>Two clouds of the same density fall in the same time, whatever they weigh. Two stones dropped from one height do the same.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Lumps.</b> Every lab here uses an even cloud. Real clouds are threads and knots, and most of the mass is in the thin parts.</li>
+<li><b>Moving gas.</b> An H II region is hotter than the gas round it. After the first few thousand years it swells. The lab’s gas stays still.</li>
+<li><b>Dust in the glow.</b> Dust takes some of the star’s ultraviolet, so real glows are a little smaller.</li>
+<li><b>Turning, swirling and magnetism.</b> All three hold clouds up against gravity. Only a small part of a cloud becomes stars in each fall time.</li>
+<li><b>One dust rule.</b> The 3.1 changes from place to place. It depends on the average size of the grains.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own. The star that gives \(10^{49}\) photons a second is a round example.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Interstellar_medium" target="_blank" rel="noopener">Wikipedia, Interstellar medium</a>: the table of phases, their balance of pressure, and heating by supernovae.</li>
+<li><a href="https://en.wikipedia.org/wiki/Extinction_(astronomy)" target="_blank" rel="noopener">Wikipedia, Extinction</a>: color excess and the ratio 3.1.</li>
+<li><a href="https://en.wikipedia.org/wiki/H_II_region" target="_blank" rel="noopener">Wikipedia, H II region</a>: their temperature, color and size.</li>
+<li><a href="https://en.wikipedia.org/wiki/Orion_Nebula" target="_blank" rel="noopener">Wikipedia, Orion Nebula</a>: its size and its hot stars.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hydrogen_line" target="_blank" rel="noopener">Wikipedia, Hydrogen line</a>: the frequency, the wait and the first detection.</li>
+<li><a href="https://en.wikipedia.org/wiki/Molecular_cloud" target="_blank" rel="noopener">Wikipedia, Molecular cloud</a>: the masses of giant clouds and cores.</li>
+<li><a href="https://en.wikipedia.org/wiki/Jeans_instability" target="_blank" rel="noopener">Wikipedia, Jeans instability</a>: the same test for a falling cloud.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

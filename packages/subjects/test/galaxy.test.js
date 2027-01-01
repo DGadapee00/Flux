@@ -33,3 +33,23 @@ test('inside: proper motion, parallax and the track on the sky agree', () => {
   near(c.mu, 10.39, 1e-3);
   assert.ok(c.gap < 3e-3);
 });
+
+test('gas: the dust law gives 3.1, and a cloud dims most through its middle', async () => {
+  const g = await import('../src/physics/galaxy-gas.js');
+  near(1 / (g.dustLaw(440) - 1), 3.1, 1e-9);
+  for (const off of [0, 0.5, 0.9, 1.3]) assert.ok(g.through({ T: 9000, off, thick: 5, lam: 550 }).gap < 1e-9);
+  assert.ok(g.through({ T: 9000, off: 0, thick: 5, lam: 550 }).looks < 9000);
+});
+
+test('gas: the glow, the Jeans mass and the fall agree with shells, search and quadrature', async () => {
+  const g = await import('../src/physics/galaxy-gas.js');
+  near(g.stromgren(1e49, 100), 3.15, 1e-3);
+  near(g.jeansMass(10, 1000), 17, 1e-3);
+  near(g.fallTime(1000), 1.066, 1e-3);
+  near(g.LINE_CM, 21.106, 1e-4);
+  near(g.LINE_WAIT, 1.09e7, 0.01);
+  near(g.shrunk(0), 1, 1e-9);
+  assert.ok(g.shrunk(0.999) < 0.02);
+  for (const s of [[1, 10, 3], [3, 40, 5], [-1, 5, 6]]) assert.ok(g.collapse({ logM: s[0], T: s[1], logn: s[2] }).gap < 1e-5);
+  for (const s of [[49, 2, 6], [47.5, 4, 0.2]]) assert.ok(g.bubble({ logQ: s[0], logn: s[1], age: s[2] }).gap < 1e-6);
+});

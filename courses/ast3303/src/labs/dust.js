@@ -38,7 +38,7 @@ export default makeLab({
     const [ex, sx] = [left.x0 + 24, left.x1 - 30];
     const R = Math.min(0.28 * (left.y1 - left.y0) / 1.1, 0.24 * (sx - ex));
     const cx = (ex + sx) / 2;
-    const cy = y - (blind ? 1.35 : s.off) * R;
+    const cy = blind ? Math.max(left.y0 + 1.1 * R, y - 1.35 * R) : y - s.off * R;
     const star = starColor(s.T);
     const seen = blind ? star : seenColor(s.T, c.A);
     const dim = blind ? 1 : clamp(c.leftV ** 0.4, 0.06, 1);
@@ -75,8 +75,8 @@ export default makeLab({
     ];
   },
   law: () => [String.raw`A_V = 3.1\,E(B-V)`, String.raw`\frac{F}{F_0} = 10^{-0.4A}`],
-  liveRows: (s, c) => kv('Dust at 550 nm', mags(c.A)) + kv('Reddening, blue less yellow', mags(c.E)) + kv(`Dust at ${s.lam} nm`, mags(c.here)) + kv('The star’s temperature', `${amount(s.T)} K`) + kv('Its color now fits', `${amount(c.looks)} K`) + kv('It seems farther by', `${amount(c.far)} times`),
-  readout: (s, c) => cells([['Dust at 550 nm', `${amount(c.A)} mag`], ['Reddening', `${amount(c.E)} mag`], [`Dust at ${s.lam} nm`, `${amount(c.here)} mag`], ['Gets through', percent(c.left)]]),
+  liveRows: (s, c) => kv('Dust at 550 nm', mags(c.A)) + kv('Reddening, blue less yellow', mags(c.E)) + (s.lam === 550 ? '' : kv(`Dust at ${s.lam} nm`, mags(c.here))) + kv('The star’s temperature', `${amount(s.T)} K`) + kv('Its color now fits', `${amount(c.looks)} K`) + kv('It seems farther by', `${amount(c.far)} times`),
+  readout: (s, c) => cells([['Dust at 550 nm', `${amount(c.A)} mag`], ['Reddening', `${amount(c.E)} mag`], ['Color fits', `${amount(c.looks)} K`], ['Gets through', percent(c.left)]]),
   coach(s, c) {
     if (c.A < 0.05) return { title: 'A clear line', body: 'The cloud is out of the way. You see the star’s own color.' };
     if (s.lam > 1500) return { title: 'Infrared slips past', body: `At ${s.lam} nm the dust takes only ${percent(dustLaw(s.lam))} of the magnitudes it takes at 550 nm. Infrared telescopes look into clouds and through the disc.` };

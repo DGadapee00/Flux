@@ -33,4 +33,30 @@ W['u1.17'] = dict(q=best[0] / PC, y=best[1] * 1e9 / YR / 1000)
 W['u1.20'] = dict(V=pi * 15000 ** 2 * 600, N=.1 * pi * 15000 ** 2 * 600 / 1e9)
 W['u1.21'] = dict(m=5 * log10(2) + 2, x=4 * 100 ** (2 / 5))
 
+# Unit 2. Gas constants in SI; clouds as balls of hydrogen and helium.
+W['u2.2'] = dict(e=.6, A=1.86, x=sqrt(flux(1.86)))
+half = sqrt(1 - .8 ** 2)
+W['u2.4'] = dict(A=4 * half, f=1 / flux(4 * half), E=4 * half / 3.1)
+d5 = 10 * sqrt(flux(11 + 2 - 1.55))
+W['u2.5'] = dict(d=d5, a=1.55 / d5 * 1000)
+# Count catches in m^3 and seconds: alpha = 2.6e-19 m^3/s.
+al = 2.6e-19
+W['u2.6'] = dict(R=(3e48 / (al * 3e8 ** 2) / (4 / 3 * pi)) ** (1 / 3) / PC, t=1 / (al * 3e8) / YR)
+need = 4 / 3 * pi * (20 * PC) ** 3 * (2e7) ** 2 * al
+W['u2.8'] = dict(Q=need, N=need / 1e49)
+h, eV, mH, mu = 6.62607015e-34, 1.602176634e-19, 1.6735e-27, 2.33
+W['u2.9'] = dict(E=h * c / 75e-9 / eV)
+W['u2.11'] = dict(v=.5 / 1420.406 * c / 1000)
+atoms = 5e23 / (h * 1.420406e9) / (.75 * 2.9e-15)
+W['u2.13'] = dict(N=atoms, M=atoms * mH / MS)
+W['u2.15'] = dict(n=30 * 80 / 1e6, x=1e6 / 80)
+W['u2.17'] = dict(h=sqrt(3 * kB * 8000 / mH) / 1000, o=sqrt(3 * kB * 8000 / 16 / mH) / 1000)
+def jeans(T, n):  # the mass at which 3MkT/(mu mH) = (3/5)GM^2/R
+    rho = mu * mH * n * 1e6
+    return solve(lambda lm: .6 * G * 10 ** lm / (10 ** lm / (4 / 3 * pi * rho)) ** (1 / 3) - 3 * kB * T / (mu * mH), 25, 38)
+freefall = lambda n: sqrt(3 * pi / (32 * G * mu * mH * n * 1e6)) / YR / 1e6
+W['u2.18'] = dict(m=10 ** jeans(20, 3000) / MS, t=freefall(3000))
+W['u2.19'] = dict(t=2.1 * freefall(9000) / freefall(1000), x=10 ** (jeans(10, 1000) - jeans(10, 9000)))
+W['u2.21'] = dict(t=freefall(200), R=1e9 / freefall(200) / 1e6, p=2 / (1e9 / freefall(200) / 1e6) * 100)
+
 print(json.dumps({k: {a: float(f'{b:.6g}') for a, b in v.items()} for k, v in W.items()}, indent=1))

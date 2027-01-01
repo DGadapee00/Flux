@@ -8,8 +8,8 @@ import { amount, bead, calm, clamp, disc, fits, graph, halves, inside, middle, p
 const u = seeded(11);
 const ATOMS = Array.from({ length: 420 }, () => [2 * u() - 1, 2 * u() - 1]);
 const pc = (x) => `${amount(x)} pc`;
-/** Pixels per parsec: a window that holds the full ball in steps of √10, so the picture does not slide as you drag. */
-const windowFor = (full) => 10 ** (Math.ceil(2 * Math.log10(full * 1.15)) / 2);
+/** Pixels per parsec: a window that holds the full ball in steps of two, and a drag keeps the one it began with. */
+const windowFor = (full) => 2 ** Math.ceil(Math.log2(full * 1.15));
 
 export default makeLab({
   id: 'bubble', exam: 'u2', title: 'The glow round a hot star',
@@ -45,7 +45,7 @@ export default makeLab({
     const { ctx, free } = B;
     const [left, right] = blind ? [free, free] : halves(free, 0.54, 0.55);
     const mid = middle(left);
-    const W = windowFor(c.full);
+    const W = s.win && c.full <= 1.2 * s.win && c.full > s.win / 6 ? s.win : windowFor(c.full);
     const k = fits(left, 12) / W;
     const r = blind ? 0 : c.R * k;
     const half = [(left.x1 - left.x0) / 2, (left.y1 - left.y0) / 2];
@@ -75,7 +75,7 @@ export default makeLab({
     line(P, [[1, stromgren(c.Q, 1)], [1e4, stromgren(c.Q, 1e4)]], { color: '#ff8fa3', width: 2.5 });
     dot(P, c.n, c.full, { color: C.yellow, r: 7, ring: alpha(C.yellow, 0.5) });
     return [
-      { id: 'rim', x: mid[0] + r, y: mid[1], r: 34, far: (x, y) => Math.min(Math.hypot(x - mid[0] - r, y - mid[1]), Math.abs(Math.hypot(x - mid[0], y - mid[1]) - r) + 12), move(st, x, y) { const R = Math.max(3, Math.hypot(x - mid[0], y - mid[1])) / k; st.logQ = clamp(st.logQ + 3 * Math.log10(R / c.R), 47, 50.5); c.R = bubble(st).R; } },
+      { id: 'rim', x: mid[0] + r, y: mid[1], r: 34, far: (x, y) => Math.min(Math.hypot(x - mid[0] - r, y - mid[1]), Math.abs(Math.hypot(x - mid[0], y - mid[1]) - r) + 12), move(st, x, y) { const R = clamp(Math.hypot(x - mid[0], y - mid[1]) / k, W / 5.5, W * 1.05); st.win = W; st.logQ = clamp(st.logQ + 3 * Math.log10(R / c.R), 47, 50.5); c.R = bubble(st).R; } },
       { id: 'gas', x: P.X(c.n), y: P.Y(c.full), r: 32, move(st, x) { st.logn = clamp(4 * (x - P.box.x0) / (P.box.x1 - P.box.x0), 0, 4); } },
     ];
   },

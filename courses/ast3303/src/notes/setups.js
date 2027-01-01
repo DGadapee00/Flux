@@ -16,6 +16,21 @@ export const SETUPS = {
     ],
     s5: [{ tag: 'A visitor from the halo', lab: 'motion', scenario: 'halo', read: (c) => ({ v: [c.v, 233], mu: [c.mu, 0.844] }) }],
   },
+  u2: {
+    s1: [
+      { tag: 'A hot star turned yellow', lab: 'dust', scenario: 'blue', read: (c) => ({ E: [c.E, 0.516], A: [c.A, 1.6], left: [c.leftV, 0.23], far: [c.far, 2.09] }) },
+      { tag: 'A dark cloud in two kinds of light', lab: 'dust', scenario: 'infrared', read: (c) => ({ V: [c.leftV, 1e-4], A: [c.here, 1.76], left: [c.left, 0.198] }) },
+    ],
+    s2: [
+      { tag: 'A hot star in a cloud', lab: 'bubble', scenario: 'hot', read: (c) => ({ R: [c.full, 3.15], t: [c.trec, 1219] }) },
+      { tag: 'The same star in thicker gas', lab: 'bubble', scenario: 'dense', read: (c) => ({ R: [c.full, 0.679] }) },
+    ],
+    s5: [
+      { tag: 'A small cloud holds', lab: 'collapse', scenario: 'small', read: (c) => ({ MJ: [c.MJ, 17], ratio: [c.ratio, 0.442] }) },
+      { tag: 'A dense core falls', lab: 'collapse', scenario: 'core', read: (c) => ({ MJ: [c.MJ, 1.7] }) },
+      { tag: 'A hundred Suns let go', lab: 'collapse', scenario: 'cloud', read: (c) => ({ MJ: [c.MJ, 17], fall: [c.fall, 1.066], cores: [c.cores, 5.88] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

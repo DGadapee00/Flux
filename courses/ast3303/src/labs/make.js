@@ -14,7 +14,7 @@ export function makeLab({ sliders: list, scenarios, tiny, play = null, draw, ...
     gapLimit: 1e-3,
     defaultState: () => ({ ...(play ? { anim: false } : {}), ...set(scenarios[0]) }),
     scenarios: scenarios.map(({ id, name }) => ({ id, name })),
-    applyScenario(id, s) { if (play) s.anim = false; Object.assign(s, set(scenarios.find((x) => x.id === id))); },
+    applyScenario(id, s) { if (play) s.anim = false; delete s.win; Object.assign(s, set(scenarios.find((x) => x.id === id))); },
     controls: () => `${sliders(list, scenarios[0])}${play ? playButton(play) : ''}<p class="tiny">${tiny}</p>`,
     bind(api) { bindSliders(list, api); if (play) bindPlay(api); },
     syncControls(s) { syncSliders(list, s); if (play) syncPlay(s, play); },

@@ -196,6 +196,6 @@ test('a problem that opens a lab does not ask for what the lab shows on a slider
     const s = lab.defaultState();
     lab.applyScenario(p.sim.scenario, s);
     p.sim.setup(s, inst.$);
-    for (const part of p.parts) if (part.kind === 'numeric') for (const [key] of slidersOf(lab)) for (const v of [s[key], 10 ** s[key]]) assert.ok(Math.abs(part.get(inst.$) - v) > 1e-6 * Math.abs(v), `${p.id} ${part.id} is on the ${key} slider`);
+    for (const part of p.parts) if (part.kind === 'numeric') for (const [key] of slidersOf(lab)) for (const v of [s[key], 10 ** Math.min(s[key], 60)]) assert.ok(Math.abs(part.get(inst.$) - v) > 1e-6 * Math.abs(v), `${p.id} ${part.id} is on the ${key} slider`);
   }
 });

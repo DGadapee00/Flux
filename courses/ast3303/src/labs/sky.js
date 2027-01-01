@@ -124,7 +124,8 @@ export function graph(B, rect, x, y, { xLabel, yLabel, xFmt, yFmt, pad = {} } = 
   axes(P, { xLabel, yLabel, ...(xFmt ? { xFmt } : {}), ...(yFmt ? { yFmt } : {}) });
   return P;
 }
-export const tenths = (v) => power(Math.round(Math.log10(v)));
+/** Labels for a log axis: whole powers of ten only. */
+export const tenths = (v) => { const e = Math.log10(v); return Math.abs(e - Math.round(e)) < 0.02 ? power(Math.round(e)) : ''; };
 
 /**
  * Things to pick up. `draw` lists them as { id, x, y, r, move(s, x, y) } each time it paints. The one in hand is

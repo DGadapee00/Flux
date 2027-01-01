@@ -1,10 +1,11 @@
 /** The unit banks. Original problems. */
 import { CHAPTER_TITLES } from '../data/catalog.js';
 import { U1 } from './u1.js';
+import { U2 } from './u2.js';
 
 export { CHAPTER_TITLES };
 export const CHAPTER_ORDER = Object.keys(CHAPTER_TITLES).sort();
-export const PROBLEMS = [...U1];
+export const PROBLEMS = [...U1, ...U2];
 
 export const problemById = (id) => PROBLEMS.find((p) => p.id === id) || null;
 export const problemsForExam = (id) => PROBLEMS.filter((p) => p.exam === id);
