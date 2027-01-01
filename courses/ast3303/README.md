@@ -20,7 +20,7 @@ The library files are in `packages/subjects/src/physics/`, with shared constants
 - `src/labs/`: one file a lab. `make.js` builds a lab from its sliders, its picture and its predictions. `sky.js` holds the drawing helpers.
 - `src/notes/content/`: the notes, one page a unit. `src/notes/setups.js` opens a worked example in its lab.
 - `src/problems/`: one bank a unit. `twins.js` gives 30 problems a second question, and mixes the order of the answers.
-- `test/worked.py`: works each problem's first version by another route. It writes `test/worked.json`.
+- `test/worked.py`: works each problem's first version by another route. Its output is kept in `test/worked.json`.
 
 ## How the numbers are checked
 
@@ -28,4 +28,4 @@ Each lab finds its main number twice, and `npm test -w @flux/ast3303` compares t
 Each problem has a `second` route, and a third by hand in `worked.py`. The tests also check that named mistakes are
 marked wrong, that the notes' examples match the labs, and that no label on a picture overlaps another.
 
-After a change to a problem's first version, run `python3 test/worked.py` and then the tests.
+After a change to a problem's first version, run `python3 test/worked.py > test/worked.json` and then the tests.
