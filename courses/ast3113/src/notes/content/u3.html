@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reading a surface</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 3</div>
+  <h1>Reading a surface</h1>
+  <p class="lede">You cannot ask a planet how old it is. But its face keeps a record. Craters count the years, crystals hold clocks, and the height of a mountain tells you about the rock that carries it.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Craters as a clock</a>
+    <a href="#s2"><span>2</span>Dating a rock</a>
+    <a href="#s3"><span>3</span>How high can a mountain be?</a>
+    <a href="#s4"><span>4</span>Young faces</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Craters as a clock</h2>
+<p class="lead-in">Look at the Moon through a small telescope. The bright hills are crowded with craters. The dark plains have few. The same rocks fell on both. So what is different?</p>
+<p>The plains are lava. When the lava ran, it covered every old crater and made a clean floor. Since then the floor has collected new ones. The hills never had such a fresh start. So fewer craters means a younger surface.</p>
+<figure class="fig"><!-- fig:layers --><svg viewBox="0 0 360 168" role="img" aria-label="A cut through the ground: old hills with many craters on the left, and a lava plain with one crater that has buried older craters on the right"><rect x="6" y="92" width="170" height="52" fill="#4d4842"/><rect x="176" y="114" width="178" height="30" fill="#4d4842"/><rect x="176" y="92" width="178" height="24" fill="#8c4a35"/><path d="M 12 91 Q 17 85 19 92 Q 28 101.9 37 92 Q 39 85 44 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><path d="M 42 91 Q 47 85 49 92 Q 62 105.5 75 92 Q 77 85 82 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><path d="M 83 91 Q 88 85 90 92 Q 96 99.2 102 92 Q 104 85 109 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><path d="M 105 91 Q 110 85 112 92 Q 122 102.8 132 92 Q 134 85 139 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><path d="M 142 91 Q 147 85 149 92 Q 156 100.1 163 92 Q 165 85 170 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><path d="M 195 115 Q 206 131.5 217 115" fill="#8c4a35"/><path d="M 237 115 Q 250 134.5 263 115" fill="#8c4a35"/><path d="M 312 115 Q 322 130 332 115" fill="#8c4a35"/><path d="M 270 91 Q 275 85 277 92 Q 284 100.1 291 92 Q 293 85 298 91" fill="#0e0f12" stroke="var(--text-muted)" stroke-width="1.6"/><text x="90" y="64" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">old hills</text><text x="266" y="64" fill="var(--text)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">lava plain</text><text x="266" y="162" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">older craters, buried</text><polyline points="250,150 250,130" fill="none" stroke="var(--text-muted)" stroke-width="1"/></svg><figcaption>Lava covers the craters that were there before. The new floor starts again from none.</figcaption><!-- /fig --></figure>
+<p>That puts surfaces in order. To get years, you need the rate. Apollo and Luna craft brought rocks home from a few places on the Moon. The rocks were dated in a laboratory, and the craters at those places were counted. Together they fix a curve that turns any count into an age.</p>
+<div class="box key"><span class="tag">Key idea · The Moon’s crater curve</span>
+<p>On each 10,000 km² of old lava, about 8.4 craters at least 1 km wide have formed in each billion years. That has held for about three billion years.</p>
+\[
+N\approx 8.4\,T
+\]
+<p>Before that, rocks fell much faster. At 3.6 billion years ago the rate was some 30 times today’s, and at 3.9 it was more than 200 times.</p>
+</div>
+<p>Small craters are far more common than large ones. The lab uses a rule close to what is seen: the number wider than \(D\) goes as \(1/D^2\).</p>
+<div class="box ex"><span class="tag">Worked example · Where Apollo 11 landed</span>
+<p>The Sea of Tranquility is 3.6 billion years old at the landing place. How many craters at least 1 km wide should a square 100 km on a side have?</p>
+<ol>
+<li><b>The steady part.</b> \(8.4\times3.6=30\).</li>
+<li><b>The early part.</b> The lava is old enough to have caught the end of the storm. That adds 37.</li>
+<li><b>Add.</b> \(30+37=67\) craters.</li>
+</ol>
+<p>More than half of them came in the plain’s first few hundred million years.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Old hills beside the lava</span>
+<p>Hills 4.1 billion years old have 136 craters at least 3 km wide on the same area. How many are at least 1 km wide, and how does that compare with the plain?</p>
+<ol>
+<li><b>Change the size.</b> \(136\times3^2\approx1220\) craters at least 1 km wide.</li>
+<li><b>Compare.</b> The plain has 67, so the hills have 18 times as many.</li>
+<li><b>The ages.</b> The hills are only 1.14 times as old. The storm made the difference.</li>
+</ol>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · Twice the craters means twice the age</span>
+<p>That is true for ground younger than about three billion years. Near 3.8 billion years the count doubles in about a hundred million years.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · More craters always means a better age</span>
+<p>A surface can fill up. Then each new crater wipes out an old one, and the count stops. It tells you only the least age.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Dating a rock</h2>
+<p class="lead-in">Craters need a curve, and the curve needs rocks of known age. How do you find the age of a rock?</p>
+<p>Some atoms change into others at a steady pace. Half of the uranium-238 in a crystal turns into lead in 4.47 billion years. Nothing you can do to a rock changes that pace. So the amounts tell the time.</p>
+<div class="box why"><span class="tag">Derivation · Age from a ratio</span>
+<p>Let \(P\) be the parent atoms left and \(D\) the daughters they made. The crystal began with \(P+D\) parents, and no daughters. After \(t/t_{1/2}\) half-lives,</p>
+\[
+P=(P+D)\,2^{-t/t_{1/2}}.
+\]
+<p>So</p>
+\[
+t=t_{1/2}\,\log_2\!\left(1+\frac DP\right).
+\]
+</div>
+<p>Zircon is a good crystal for this. It takes in uranium when it grows, and it pushes lead out. So its lead is all from decay. Zircons from the Jack Hills in Australia are up to 4.4 billion years old. They are the oldest pieces of Earth yet found.</p>
+<p>But most minerals do have some daughter atoms at the start. Then you need more than one mineral.</p>
+<div class="box why"><span class="tag">Derivation · A line instead of a guess</span>
+<p>Rubidium-87 turns into strontium-87. Another kind, strontium-86, never changes, so use it as a ruler. Write \(x\) for rubidium-87 over strontium-86, and \(y\) for strontium-87 over strontium-86, both as they are today.</p>
+<p>In the melt, all the strontium was mixed. So every mineral started at the same \(y_0\). Since then each gained strontium-87 in step with its rubidium:</p>
+\[
+y=y_0+x\left(e^{\lambda t}-1\right).
+\]
+<p>This is a straight line. The minerals of one rock are points on it. The slope gives \(t\), and the place where it meets the axis gives \(y_0\). This line is an <b>isochron</b>. The word means "same time".</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · The isochron</span>
+\[
+t=\frac{\ln(1+\text{slope})}{\lambda},\qquad \lambda=\frac{\ln 2}{t_{1/2}}
+\]
+<p>For rubidium-87 the half-life is 49.23 billion years, so \(\lambda=0.01408\) per billion years.</p>
+</div>
+<figure class="fig"><!-- fig:isochron --><svg viewBox="0 0 360 186" role="img" aria-label="Two lines on a graph of strontium against rubidium: flat when the rock is new, tilted when it is old"><polyline points="64,142 308,142" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/><polygon points="314,142 306,145.6 306,138.4" fill="var(--text-muted)"/><polyline points="64,142 64,20" fill="none" stroke="var(--text-muted)" stroke-width="1.4"/><polygon points="64,14 67.6,22 60.4,22" fill="var(--text-muted)"/><polyline points="64,116 296,116" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="4 4"/><polyline points="64,116 296,33.7" fill="none" stroke="var(--gold)" stroke-width="2"/><circle cx="90.4" cy="116" r="4" fill="var(--blue)"/><circle cx="152" cy="116" r="4" fill="var(--blue)"/><circle cx="218" cy="116" r="4" fill="var(--blue)"/><circle cx="284" cy="116" r="4" fill="var(--blue)"/><circle cx="90.4" cy="106.6" r="4" fill="var(--gold)"/><circle cx="152" cy="84.8" r="4" fill="var(--gold)"/><circle cx="218" cy="61.4" r="4" fill="var(--gold)"/><circle cx="284" cy="38" r="4" fill="var(--gold)"/><polyline points="152,110 152,97.8" fill="none" stroke="#d147bd" stroke-width="1.4"/><polygon points="152,91.8 155.6,99.8 148.4,99.8" fill="#d147bd"/><polyline points="218,110 218,74.4" fill="none" stroke="#d147bd" stroke-width="1.4"/><polygon points="218,68.4 221.6,76.4 214.4,76.4" fill="#d147bd"/><polyline points="284,110 284,51" fill="none" stroke="#d147bd" stroke-width="1.4"/><polygon points="284,45 287.6,53 280.4,53" fill="#d147bd"/><text x="174" y="164" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">rubidium-87 ÷ strontium-86</text><text x="160" y="24" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">strontium-87 ÷ strontium-86</text><text x="322" y="118" fill="var(--blue)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">new</text><text x="322" y="36" fill="var(--gold)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">old</text></svg><figcaption>Each mineral gains strontium-87 in step with its rubidium. So the flat line of the new rock tilts, and stays straight.</figcaption><!-- /fig --></figure>
+<div class="box ex"><span class="tag">Worked example · The age of the Solar System</span>
+<p>The minerals of a stony meteorite lie on a line of slope 0.0662. How old is it?</p>
+<ol>
+<li><b>One plus the slope.</b> 1.0662.</li>
+<li><b>Its logarithm.</b> \(\ln 1.0662=0.0641\).</li>
+<li><b>Divide by \(\lambda\).</b> \(0.0641/0.01408=4.55\) billion years.</li>
+</ol>
+<p>Meteorites are leftovers from the birth of the planets. Nearly all of them give ages close to this.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · A granite with little time</span>
+<p>A granite is 300 million years old. What is the slope of its line?</p>
+<ol>
+<li><b>\(\lambda t\).</b> \(0.01408\times0.300=0.00422\).</li>
+<li><b>The slope.</b> \(e^{0.00422}-1=0.00423\).</li>
+<li><b>Can you see it?</b> One mineral here has \(x=12\). It has gained \(12\times0.00423=0.051\) on a start of 0.708. That is easy to measure.</li>
+</ol>
+<p>A young rock can be dated this way if it holds a mineral rich in rubidium.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · The age is when the atoms were made</span>
+<p>The clock starts when the minerals close. If a rock melts again, the strontium mixes, the line goes flat, and the clock starts from zero. The atoms themselves are older than the Sun.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>How high can a mountain be?</h2>
+<p class="lead-in">Everest is 8.8 km high. Olympus Mons on Mars is 21.9 km. Earth is larger and far more active. Why is its mountain smaller?</p>
+<p>Push a mountain up. The rock at the bottom carries all the rock above. In the end it cannot bear the load. It cracks and flows, and the mountain sinks.</p>
+<div class="box why"><span class="tag">Derivation · The ceiling</span>
+<p>Take a column of rock of height \(h\) and density \(\rho\). On each square metre of its base it presses with \(\rho gh\). Let \(Y\) be the largest load the rock can bear. Then</p>
+\[
+\rho g h_{\text{most}}=Y.
+\]
+</div>
+
+<div class="box key"><span class="tag">Key idea · The highest mountain</span>
+\[
+h_{\text{most}}=\frac{Y}{\rho g}
+\]
+<p>Granite can bear 200 MPa or more. That is a load of 200 million newtons on each square metre. The lab uses 250.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Everest</span>
+<p>Take rock of 2700 kg/m³ and \(Y=250\) MPa. How high could it stand on Earth?</p>
+<ol>
+<li><b>The limit.</b> \(\dfrac{250\times10^6}{2700\times9.81}=9440\) m, or 9.44 km.</li>
+<li><b>The load under Everest.</b> \(2700\times9.81\times8850=234\) MPa. That is 94% of the limit.</li>
+</ol>
+<p>So Everest is about as high as this rock allows. A mountain is not a free column, so the match is a rough one.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Olympus Mons</span>
+<p>On Mars \(g=3.71\) m/s². Take lava rock of 2900 kg/m³.</p>
+<ol>
+<li><b>The limit.</b> \(\dfrac{250\times10^6}{2900\times3.71}=23.2\) km.</li>
+<li><b>The load.</b> \(2900\times3.71\times21{,}900=236\) MPa.</li>
+<li><b>Compare.</b> Almost the same load as under Everest, at 2.5 times the height.</li>
+</ol>
+<p>The rocks are much alike. The weight is what differs.</p>
+</div>
+<p>The limit grows as a world gets smaller, because its gravity is weaker. Go small enough and the limit is as high as the world is wide. Such a body need not be round. For rock that happens at a radius of about 350 km. So asteroids can look like potatoes, and planets cannot.</p>
+<div class="box fix"><span class="tag">Common mistake · Every world builds up to its limit</span>
+<p>The limit is a ceiling. The Moon could hold peaks of 50 km. Its highest are about 7 km from foot to top, because nothing pushed them up.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Young faces</h2>
+<p class="lead-in">Callisto is covered with craters from edge to edge. Io goes round the same planet, and not one crater has been found on it. Where did Io’s craters go?</p>
+<p>Rocks hit both. On Io, lava and sulfur from hundreds of volcanoes bury each crater soon after it forms. A face with few craters tells you that something wipes it clean. That something needs energy, and the energy comes from inside. So a young face is a sign of a warm inside.</p>
+<table>
+<thead><tr><th>World</th><th>Its face</th><th>What renews it</th></tr></thead>
+<tbody>
+<tr><td>Callisto</td><td>the most cratered known</td><td>nothing</td></tr>
+<tr><td>The Moon’s plains</td><td>3 to 4 billion years old</td><td>lava, long ago</td></tr>
+<tr><td>Venus</td><td>300 to 600 million years</td><td>lava</td></tr>
+<tr><td>Europa</td><td>young, with few craters</td><td>moving ice</td></tr>
+<tr><td>Io</td><td>no craters seen</td><td>volcanoes, now</td></tr>
+</tbody>
+</table>
+<div class="box ex"><span class="tag">Worked example · A face half a billion years old</span>
+<p>Suppose a plain on an airless world is 0.5 billion years old, with the Moon’s rate. How many craters at least 1 km wide are on 10,000 km²?</p>
+<ol>
+<li><b>Steady rain.</b> \(8.4\times0.5=4.2\) craters.</li>
+<li><b>The doubt.</b> Rocks fall at random. A count of 4 could easily have been 2 or 6, so the age is poor to about half.</li>
+<li><b>What helps.</b> Map a hundred times the area. Then you expect 420, and the doubt falls to 5%.</li>
+</ol>
+<p>Venus has this problem in reverse. Its thick air stops small rocks, so only large craters form there. But the whole planet has been mapped, and it has nearly a thousand.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · A world with few craters was hit less</span>
+<p>Look at its neighbours. If they are covered with craters, the rocks were there. Something has cleaned this face.</p>
+</div>
+<p>Unit 4 asks what keeps the inside of a world warm.</p>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>Other worlds have other rates.</b> The curve is the Moon’s. For Mars it must be changed for more asteroids nearby and a different speed of impact. So ages there are less sure.</li>
+<li><b>The early storm.</b> Some think the rocks came in one burst about 3.9 billion years ago, and others think the rate only fell. Few old surfaces have been dated, so the curve above 3.9 is weak.</li>
+<li><b>Craters from craters.</b> Blocks thrown out by one impact make many small craters. They do not mark time.</li>
+<li><b>Mountains that float.</b> Earth’s wide ranges rest on deep roots of light rock, as ice floats in water. That helps to hold them up. One of the problems works it out.</li>
+<li><b>Warm rock is weak.</b> The lab treats all rock as cold.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Crater_counting" target="_blank" rel="noopener">Wikipedia, Crater counting</a>: how dated rocks fix the scale, and the trouble with secondary craters.</li>
+<li><a href="https://en.wikipedia.org/wiki/Lunar_mare" target="_blank" rel="noopener">Wikipedia, Lunar mare</a>: the ages of the dark plains.</li>
+<li><a href="https://en.wikipedia.org/wiki/Late_Heavy_Bombardment" target="_blank" rel="noopener">Wikipedia, Late Heavy Bombardment</a>: the case for an early storm, and the doubts.</li>
+<li><a href="https://en.wikipedia.org/wiki/Isochron_dating" target="_blank" rel="noopener">Wikipedia, Isochron dating</a>: why the slope is the age.</li>
+<li><a href="https://en.wikipedia.org/wiki/Rubidium%E2%80%93strontium_dating" target="_blank" rel="noopener">Wikipedia, Rubidium–strontium dating</a>: the half-life used here.</li>
+<li><a href="https://en.wikipedia.org/wiki/Uranium%E2%80%93lead_dating" target="_blank" rel="noopener">Wikipedia, Uranium–lead dating</a>: zircons, and two clocks in one crystal.</li>
+<li><a href="https://en.wikipedia.org/wiki/Jack_Hills" target="_blank" rel="noopener">Wikipedia, Jack Hills</a>: the oldest crystals.</li>
+<li><a href="https://en.wikipedia.org/wiki/Granite" target="_blank" rel="noopener">Wikipedia, Granite</a>: its strength and density.</li>
+<li><a href="https://en.wikipedia.org/wiki/Olympus_Mons" target="_blank" rel="noopener">Wikipedia, Olympus Mons</a>: its height and its lava.</li>
+<li><a href="https://en.wikipedia.org/wiki/List_of_tallest_mountains_in_the_Solar_System" target="_blank" rel="noopener">Wikipedia, List of tallest mountains in the Solar System</a>: heights from foot to top.</li>
+<li><a href="https://en.wikipedia.org/wiki/Venus" target="_blank" rel="noopener">Wikipedia, Venus</a>: its craters and the age of its surface.</li>
+</ul>
+<p>The formula for the Moon’s crater curve is the published fit of Gerhard Neukum and others. We know it at second hand and have not read the paper, so no link is given.</p>
+</section>
+
+</main>
+</body>
+</html>

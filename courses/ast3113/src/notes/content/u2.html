@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gravity pulls things apart</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3113 · Planetary Astronomy · Unit 2</div>
+  <h1>Gravity pulls things apart</h1>
+  <p class="lede">Unit 1 treated every planet as a point. A real world has two sides, and gravity pulls them by different amounts. That small difference raises the sea, breaks moons into rings, steals moons, and sweeps lanes in the asteroid belt.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Tides</a>
+    <a href="#s2"><span>2</span>How tides move moons</a>
+    <a href="#s3"><span>3</span>The Roche limit</a>
+    <a href="#s4"><span>4</span>Keeping a moon</a>
+    <a href="#s5"><span>5</span>Resonance</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Tides</h2>
+<p class="lead-in">The Moon pulls on the sea, so the water under the Moon rises. But it also rises on the far side of Earth, away from the Moon. Why are there two high tides?</p>
+<p>The pull of the Moon falls with distance. So it pulls the near side of Earth harder than the middle, and the middle harder than the far side. Earth as a whole falls toward the Moon. The near water is ahead of that fall, and the far water is behind it. So both ends bulge.</p>
+<figure class="fig"><!-- fig:tide --><svg viewBox="0 0 360 166" role="img" aria-label="Arrows show the Moon pulling the near side of Earth hardest and the far side least, and the bulges that result"><ellipse cx="150" cy="76" rx="53" ry="36" fill="none" stroke="var(--blue)" stroke-width="1.8"/><circle cx="150" cy="76" r="32" fill="#3b5f86"/><polyline points="88,76 104,76" fill="none" stroke="var(--red)" stroke-width="2.4"/><polygon points="110,76 102,79.6 102,72.4" fill="var(--red)"/><polyline points="136,76 162,76" fill="none" stroke="var(--red)" stroke-width="2.4"/><polygon points="168,76 160,79.6 160,72.4" fill="var(--red)"/><polyline points="186,76 226,76" fill="none" stroke="var(--red)" stroke-width="2.4"/><polygon points="232,76 224,79.6 224,72.4" fill="var(--red)"/><circle cx="326" cy="76" r="11" fill="var(--text-muted)"/><text x="326" y="104" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Moon</text><text x="150" y="136" fill="var(--blue)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">water</text><text x="64" y="32" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">least</text><text x="150" y="26" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">middling</text><text x="228" y="52" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">most</text></svg><figcaption>The red arrows are the Moon’s pull on the far side, the middle and the near side. Take away the middle one, and what is left points outward on both sides.</figcaption><!-- /fig --></figure>
+<div class="box why"><span class="tag">Derivation · How strong is the difference?</span>
+<p>The pull on each kilogram at distance \(d\) is \(GM/d^2\). Go a small step \(r\) closer. The pull grows by the step times the slope:</p>
+\[
+\Delta g=\frac{GM}{(d-r)^2}-\frac{GM}{d^2}\approx\frac{2GMr}{d^3}.
+\]
+<p>On the far side the pull is smaller by the same amount.</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · A tide goes as one over the cube</span>
+\[
+\text{tide}=\frac{2GMr}{d^3}
+\]
+<p>\(M\) is the mass that pulls, \(d\) is its distance, and \(r\) is the radius of the body that is stretched. Half the distance gives 8 times the tide.</p>
+</div>
+<p>The Sun pulls on Earth 179 times as hard as the Moon does. But the Sun is 389 times farther away, and the tide loses by the cube. So its tide is only 0.46 of the Moon’s. At new and full moon the two add, and you get <b>spring tides</b>. At the quarters they partly cancel, and you get <b>neap tides</b>.</p>
+<div class="box ex"><span class="tag">Worked example · How much does Earth stretch the Moon?</span>
+<p>Compare the tide on the Moon with the Moon’s own gravity. Earth is 60.3 Earth radii away and 1.65 times as dense as the Moon.</p>
+<ol>
+<li><b>The Moon’s gravity.</b> For a ball of density \(\rho_m\), \(g=\tfrac43\pi G\rho_m r\).</li>
+<li><b>Earth’s mass.</b> \(M=\tfrac43\pi\rho_p R^3\).</li>
+<li><b>Divide the tide by the gravity.</b> Almost everything cancels: \(2\,\frac{\rho_p}{\rho_m}\left(\frac Rd\right)^3\).</li>
+<li><b>Put in numbers.</b> \(2\times1.65/60.3^3 = 1.5\times10^{-5}\), or 0.0015%.</li>
+</ol>
+<p>That is tiny, and over billions of years it was still enough to stop the Moon’s spin.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · The Moon’s pull is what makes the tide</span>
+<p>A pull that is the same everywhere makes no tide. Everything falls together. Only the <b>difference</b> across Earth counts.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>How tides move moons</h2>
+<p class="lead-in">The Moon always shows us the same face. It did not start that way. What stopped it?</p>
+<p>A moon that spins turns its bulge away from the line to its planet. The planet pulls the bulge back. That slows the spin, and friction inside the moon turns the lost energy to heat. It ends when the moon turns once each time it goes round. Then the bulge stays in line, and nothing changes any more. This is <b>tidal locking</b>.</p>
+<p>The same thing happens to the planet, more slowly. Earth’s spin carries its bulge ahead of the Moon. The Moon pulls it back, and our day grows by about 0.002 s each century. The bulge pulls the Moon forward. That gives the Moon energy, so it moves <b>outward</b>, by 3.8 cm a year. Angular momentum is kept: what Earth loses, the Moon gains.</p>
+<div class="box ex"><span class="tag">Worked example · Inside the line, everything turns round</span>
+<p>Phobos goes round Mars in 7.7 hours. Mars turns once in 24.6 hours. What does the tide do to Phobos?</p>
+<ol>
+<li><b>Who is faster?</b> Phobos goes round faster than Mars turns.</li>
+<li><b>Where is the bulge?</b> It falls behind Phobos.</li>
+<li><b>So</b> the bulge pulls Phobos back. Phobos loses energy and sinks, by about 2 cm a year.</li>
+<li><b>Where is the line?</b> A moon keeps pace with Mars when its period is 24.6 hours. From \(r^3=GMP^2/4\pi^2\) that is at 20,400 km. Phobos is at 9,400 km, far inside.</li>
+</ol>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · The Moon is falling toward us</span>
+<p>It moves away. Only a moon that circles faster than its planet turns is dragged inward.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The Roche limit</h2>
+<p class="lead-in">Saturn has rings of ice close in, and moons of ice farther out. Why did the ice near Saturn never gather into a moon?</p>
+<p>A moon is held together by its own gravity. The tide tries to pull it apart. Bring the moon closer. Its own gravity stays the same, and the tide grows as the cube. At some distance the tide must win.</p>
+<div class="box why"><span class="tag">Derivation · Where a loose stone lifts off</span>
+<p>Take a stiff ball that does not spin, and a stone on its near side. The stone lifts off when the tide equals the ball’s gravity:</p>
+\[
+2\,\frac{\rho_p}{\rho_m}\left(\frac Rd\right)^3=1.
+\]
+<p>So</p>
+\[
+d=1.26\,R\left(\frac{\rho_p}{\rho_m}\right)^{1/3}.
+\]
+<p>A liquid moon does worse. It stretches, and a longer moon is pulled harder at its ends, so it stretches more. It also turns as it goes round, which helps to throw it apart. Édouard Roche worked out its shape in 1848. Past a certain tide no shape can hold.</p>
+</div>
+
+<div class="box key"><span class="tag">Key idea · The Roche limit</span>
+\[
+d=2.44\,R\left(\frac{\rho_p}{\rho_m}\right)^{1/3}
+\]
+<p>\(R\) is the planet’s radius, and \(d\) is from its centre. It is where the tide reaches about 14% of the moon’s own gravity. Inside it, pieces that touch cannot stay together.</p>
+</div>
+<p>The lab works out the shape itself. It adds up the pull of the stretched moon on its own surface and looks for a balance. The last shape that balances is at 2.455, a little past the usual 2.44.</p>
+<div class="box ex"><span class="tag">Worked example · The edge of Saturn’s rings</span>
+<p>Saturn’s density is 0.687 g/cm³, and solid ice is 0.917. Where should ice break, and where do the main rings end?</p>
+<ol>
+<li><b>Density ratio.</b> \(0.687/0.917 = 0.749\), and its cube root is 0.908.</li>
+<li><b>The limit.</b> \(2.44\times0.908 = 2.22\) Saturn radii.</li>
+<li><b>Compare.</b> The A Ring ends at 2.27 radii. The tide there is 12.8% of an ice ball’s gravity, close to the 14% that breaks it.</li>
+</ol>
+<p>The rings fill the space where ice cannot gather. The moons start outside it.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · A comet torn by Jupiter</span>
+<p>In July 1992 Comet Shoemaker–Levy 9 passed some 40,000 km above Jupiter’s clouds. That is about 1.6 Jupiter radii from the centre. Take a loose comet of 0.5 g/cm³. Jupiter is 1.326 g/cm³.</p>
+<ol>
+<li><b>The limit.</b> \(2.44\times(1.326/0.5)^{1/3} = 3.38\) Jupiter radii. The comet went far inside.</li>
+<li><b>The tide.</b> \(2\times2.65/1.6^3 = 1.29\) times its own gravity.</li>
+<li><b>The result.</b> It came apart into a string of pieces. Two years later they hit Jupiter one by one.</li>
+</ol>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · Phobos on borrowed time</span>
+<p>Phobos is at 2.76 Mars radii. Mars is 2.12 times as dense. Is Phobos safe?</p>
+<ol>
+<li><b>The limit.</b> \(2.44\times2.12^{1/3} = 3.14\) Mars radii. Phobos is already inside.</li>
+<li><b>The tide.</b> \(2\times2.12/2.76^3 = 20\%\) of its own gravity. A liquid moon would be gone.</li>
+<li><b>What holds it?</b> Rock has some strength, and Phobos is small, 22 km across.</li>
+<li><b>For how long?</b> It sinks closer each year. It is expected to break at about 2.1 radii, in some tens of millions of years, and become a ring.</li>
+</ol>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · You should be torn apart too</span>
+<p>You are far inside Earth’s Roche limit. But you are not held together by your own gravity. Chemical bonds hold you, and the tide across your body is far too weak to matter. The limit is for bodies hundreds of kilometres across, and for loose heaps.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Keeping a moon</h2>
+<p class="lead-in">The Sun pulls on the Moon more than twice as hard as Earth does. So why does the Moon stay with us?</p>
+<p>The Sun pulls on Earth too, by almost the same amount. Both fall round the Sun together. Only the <b>difference</b> can part them, and that is the Sun’s tide. A moon is safe while its planet’s pull is stronger than that.</p>
+<div class="box why"><span class="tag">Derivation · The Hill radius</span>
+<p>Put the moon at distance \(r\) from a planet of mass \(m\), which is at \(a\) from a star of mass \(M\). The star’s tide stretches the pair with \(2GMr/a^3\). The moon must also turn with the planet once a year, and that adds another \(GMr/a^3\). Set the sum equal to the planet’s pull:</p>
+\[
+\frac{3GMr}{a^3}=\frac{Gm}{r^2}.
+\]
+<p>So</p>
+\[
+r_H=a\left(\frac{m}{3M}\right)^{1/3}.
+\]
+</div>
+<figure class="fig"><!-- fig:hill --><svg viewBox="0 0 360 160" role="img" aria-label="A planet with its Hill sphere, a safe orbit at a quarter of it, and the balance points toward and away from the Sun"><circle cx="-4" cy="78" r="30" fill="var(--gold)"/><text x="20" y="130" fill="var(--text-muted)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Sun</text><circle cx="214" cy="78" r="60" fill="none" stroke="var(--blue)" stroke-width="1.6" stroke-dasharray="4 4"/><circle cx="214" cy="78" r="30" fill="none" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="2 4"/><circle cx="214" cy="78" r="15.4" fill="none" stroke="var(--green)" stroke-width="1.6"/><circle cx="214" cy="78" r="6" fill="#58a0dd"/><circle cx="229.4" cy="78" r="3" fill="var(--text)"/><circle cx="154" cy="78" r="3" fill="var(--red)"/><circle cx="274" cy="78" r="3" fill="var(--red)"/><text x="124" y="68" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">balance</text><text x="304" y="68" fill="var(--red)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">balance</text><text x="214" y="12" fill="var(--blue)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Hill radius, 1.5 million km</text><text x="314" y="144" fill="var(--green)" text-anchor="middle" paint-order="stroke" stroke="#0e0f12" stroke-width="3">Moon’s orbit</text><polyline points="278,136 227,88" fill="none" stroke="var(--green)" stroke-width="1"/></svg><figcaption>Earth’s Hill sphere, to scale with the Moon’s orbit. The thin dotted circle is half the Hill radius, about where orbits stop being safe. The Sun is not to scale.</figcaption><!-- /fig --></figure>
+<div class="box ex"><span class="tag">Worked example · Earth’s leash</span>
+<p>Earth is \(3.00\times10^{-6}\) of the Sun’s mass, at 149.6 million km. How far out can it hold a moon?</p>
+<ol>
+<li><b>Under the root.</b> \(3.00\times10^{-6}/3=1.00\times10^{-6}\). Its cube root is 0.0100.</li>
+<li><b>The Hill radius.</b> \(0.0100\times149.6 = 1.5\) million km.</li>
+<li><b>The Moon.</b> It is at 0.384 million km, or 0.257 of that.</li>
+</ol>
+<p>The lab follows it for 12 years. The path wobbles, and the Moon stays.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · The Moon at twice its distance</span>
+<p>Put the Moon at 769,000 km. That is half of the Hill radius. Is it still ours?</p>
+<ol>
+<li><b>Its month.</b> It would take 78 days to go round, a good part of a year.</li>
+<li><b>The Sun’s tugs.</b> In one month the Sun has moved far round the sky. The tugs on each side of the orbit no longer balance.</li>
+<li><b>The run.</b> In the lab it is lost within a year.</li>
+</ol>
+<p>A moon that goes the usual way is safe out to a little less than half of the Hill radius. One that goes backward is safe to about 0.7 in the lab. Most of Jupiter’s far moons go backward.</p>
+</div>
+
+<div class="box fix"><span class="tag">Common mistake · A heavier planet always reaches farther</span>
+<p>The mass is under a cube root. The distance from the star is not. Neptune has 1/19 of Jupiter’s mass, and its Hill sphere is twice as large, because it is so far from the Sun.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Resonance</h2>
+<p class="lead-in">Count the asteroids by the size of their orbits. Near 2.50, 2.82 and 3.28 AU there are almost none. Jupiter is far away. What does it do there?</p>
+<p>Each time an asteroid passes Jupiter it gets a small tug. Most asteroids meet Jupiter at a different place each time. The tugs point in all directions and cancel.</p>
+<p>Now choose an orbit with a year of exactly half of Jupiter’s. Each time Jupiter comes round, the asteroid is at the same place. The tugs all come at the same point, like pushes on a swing. This is a <b>resonance</b>.</p>
+<div class="box key"><span class="tag">Key idea · Where the resonances are</span>
+<p>An asteroid that goes round \(p\) times while Jupiter goes round \(q\) times has</p>
+\[
+a=a_J\left(\frac qp\right)^{2/3}.
+\]
+<p>It meets Jupiter at \(p-q\) places, over and over.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · The gap at 2.5 AU</span>
+<p>Which orbit goes round three times for each turn of Jupiter, at 5.204 AU?</p>
+<ol>
+<li><b>Its year.</b> \(11.87/3=3.96\) years.</li>
+<li><b>Its size.</b> \(5.204\times(1/3)^{2/3}=2.50\) AU.</li>
+<li><b>The meetings.</b> It gains \(3-1=2\) turns on Jupiter in each Jupiter year. So they meet every 5.94 years, and Jupiter moves half a turn between meetings.</li>
+<li><b>The result.</b> There are two meeting places, on opposite sides. Over millions of years such orbits grow long and thin until they cross the path of Mars or Earth.</li>
+</ol>
+<p>Daniel Kirkwood found these gaps in 1866.</p>
+</div>
+
+<div class="box ex"><span class="tag">Worked example · An ordinary asteroid</span>
+<p>An asteroid is at 2.70 AU. Where does it meet Jupiter?</p>
+<ol>
+<li><b>Its year.</b> \(2.70^{1.5}=4.44\) years.</li>
+<li><b>Between meetings.</b> \(1/S=1/4.44-1/11.87\), so \(S=7.08\) years.</li>
+<li><b>The place.</b> Jupiter moves \(360°\times7.08/11.87 = 215°\) each time. The meetings fall all round the orbit.</li>
+</ol>
+</div>
+<p>Saturn’s rings do the same on a smaller scale. Ring pieces that go round twice for each turn of the moon Mimas lie 117,000 km out. That is where the B Ring ends and the Cassini Division begins.</p>
+<p>Resonance can also protect. The Hilda asteroids go round three times for Jupiter’s two. They meet Jupiter only when they are close to the Sun, so they never come near it. And three moons of Jupiter, Io, Europa and Ganymede, keep each other’s orbits out of round. Unit 6 shows what that does to Io.</p>
+<div class="box fix"><span class="tag">Common mistake · The gaps are empty space</span>
+<p>If you flew through the belt at 2.5 AU you would pass as many asteroids as anywhere else. Their orbits are ellipses, so they cross that distance all the time. What is missing is orbits of that <b>average</b> size.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Strength.</b> The Roche limit here is for a liquid. Rock and ice have some strength, and small bodies can use it. Phobos does.</li>
+<li><b>Real tides in real seas.</b> The shape of the coast matters more than the Moon’s pull for the height you see at a beach.</li>
+<li><b>A moon’s own oval orbit.</b> The leash lab starts each moon on a circle, seen from above. Other starts move the line between kept and lost by a few hundredths.</li>
+<li><b>What a resonance does next.</b> The lab shows where the meetings fall. It does not follow the orbit as it stretches. That takes millions of years, and Saturn’s pull helps to do it.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/4-6-ocean-tides-and-the-moon" target="_blank" rel="noopener">OpenStax Astronomy 2e, 4.6</a>: two bulges, spring and neap tides, and the slowing Earth.</li>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/12-5-planetary-rings-and-enceladus" target="_blank" rel="noopener">OpenStax Astronomy 2e, 12.5</a>: the sizes of Saturn's rings, and what Mimas does to them.</li>
+<li><a href="https://en.wikipedia.org/wiki/Roche_limit" target="_blank" rel="noopener">Wikipedia, Roche limit</a>: stiff and liquid moons, and the broken comet.</li>
+<li><a href="https://en.wikipedia.org/wiki/Phobos_%28moon%29" target="_blank" rel="noopener">Wikipedia, Phobos</a>: its density, and how it will end.</li>
+<li><a href="https://en.wikipedia.org/wiki/Hill_sphere" target="_blank" rel="noopener">Wikipedia, Hill sphere</a>: the formula, and the values for Earth, Jupiter and Neptune.</li>
+<li><a href="https://en.wikipedia.org/wiki/Kirkwood_gap" target="_blank" rel="noopener">Wikipedia, Kirkwood gap</a>: the distances of the gaps, and who found them.</li>
+<li><a href="https://en.wikipedia.org/wiki/Orbital_resonance" target="_blank" rel="noopener">Wikipedia, Orbital resonance</a>: Janus, Mimas and the edges of the rings.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
