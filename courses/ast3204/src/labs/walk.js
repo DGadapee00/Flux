@@ -18,9 +18,9 @@ export default makeLab({
   gapLimit: 0.13,
   sliders: SLIDERS,
   scenarios: [
-    { id: 'ten', name: 'Ten steps across', n: 10, seed: 3, t: 0 },
-    { id: 'five', name: 'Five steps across', n: 5, seed: 7, t: 0 },
-    { id: 'thirty', name: 'Thirty steps across', n: 30, seed: 2, t: 0 },
+    { id: 'ten', name: 'Ten steps to the edge', n: 10, seed: 3, t: 0 },
+    { id: 'five', name: 'Five steps to the edge', n: 5, seed: 7, t: 0 },
+    { id: 'thirty', name: 'Thirty steps to the edge', n: 30, seed: 2, t: 0 },
   ],
   slow: true,
   tip: 'Each step is one mean free path. The walk is in space. You see it from one side.',

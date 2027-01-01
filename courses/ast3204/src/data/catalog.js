@@ -8,7 +8,8 @@ export const EXAMS = [
   unit('u2', 2, 'Reading the spectrum', '2.1–2.4', ['lines', 'orbit']),
   unit('u5', 3, 'Light through a star’s gas', '3.1–3.4', ['fog', 'walk', 'growth']),
   unit('u3', 4, 'Why a star shines', '4.1–4.3', ['balance', 'cluster']),
-  unit('u4', 5, 'How stars end', '5.1–5.3', ['dwarf', 'squeeze']),
+  unit('u6', 5, 'Inside a star', '5.1–5.4', ['layers', 'chains', 'boil']),
+  unit('u4', 9, 'How stars end', '9.1–9.3', ['dwarf', 'squeeze']),
 ];
 export const LAB_META = {
   color: { id: 'color', exam: 'u1', title: 'A star’s color' },
@@ -20,6 +21,9 @@ export const LAB_META = {
   growth: { id: 'growth', exam: 'u5', title: 'A line fills up' },
   balance: { id: 'balance', exam: 'u3', title: 'Heat against gravity' },
   cluster: { id: 'cluster', exam: 'u3', title: 'Age of a cluster' },
+  layers: { id: 'layers', exam: 'u6', title: 'Down into a star' },
+  chains: { id: 'chains', exam: 'u6', title: 'Two ways to make helium' },
+  boil: { id: 'boil', exam: 'u6', title: 'When a layer boils' },
   dwarf: { id: 'dwarf', exam: 'u4', title: 'Earth-sized star' },
   squeeze: { id: 'squeeze', exam: 'u4', title: 'Down to a black hole' },
 };
@@ -28,7 +32,8 @@ export const CHAPTER_TITLES = {
   2.1: 'Dark lines', 2.2: 'Motion', 2.3: 'Mass', 2.4: 'Distance',
   3.1: 'Optical depth', 3.2: 'Opacity', 3.3: 'The walk out', 3.4: 'How many atoms',
   4.1: 'Balance', 4.2: 'Fuel', 4.3: 'Lifetimes and ages',
-  5.1: 'White dwarfs', 5.2: 'Collapse', 5.3: 'Black holes',
+  5.1: 'Holding up the weight', 5.2: 'Heat in the middle', 5.3: 'Two ways to fuse', 5.4: 'How the heat gets out',
+  9.1: 'White dwarfs', 9.2: 'Collapse', 9.3: 'Black holes',
 };
 export const examById = (id) => EXAMS.find((e) => e.id === id) || EXAMS[0];
 export const examForLab = (id) => examById(LAB_META[id]?.exam);

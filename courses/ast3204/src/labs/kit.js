@@ -69,3 +69,23 @@ export const curve = (f, lo, hi, n = 90, log = false) => Array.from({ length: n 
 /** A number from 0 to 1 that looks random and is the same every time. */
 export const hash = (i) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
 export const trace = line;
+const UP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+/** Three figures, or a power of ten when the number is far from everyday size. */
+export const sci = (x) => {
+  if (!x) return '0';
+  const a = Math.abs(x);
+  if (a < 1e6 && a >= 1e-3) return a >= 1000 ? Number(x.toPrecision(3)).toLocaleString('en-US') : String(Number(x.toPrecision(3)));
+  const [m, e] = x.toExponential(2).split('e');
+  return `${Number(m)} × 10${e < 0 ? '⁻' : ''}${[...String(Math.abs(e))].map((d) => UP[d]).join('')}`;
+};
+/** A button that sets something on the lab's state. */
+export const press = (id, text) => `<button type="button" class="btn" id="${id}">${text}</button> `;
+export const onPress = (api, id, act) => document.getElementById(id)?.addEventListener('click', () => { act(api.slice()); api.bump(); });
+export const quiet = still;
+/** A name beside a line, kept inside a box. */
+export function tag(ctx, box, t, x, y, color, align = 'left') {
+  ctx.save(); ctx.font = "12px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif"; const w = ctx.measureText(t).width; ctx.restore();
+  const left = align === 'left' ? x : align === 'right' ? x - w : x - w / 2;
+  const at = Math.min(Math.max(left, box.x0 + 3), box.x1 - w - 3);
+  words(ctx, t, at, Math.min(Math.max(y, box.y0 + 8), box.y1 - 8), { color, align: 'left', edge: EDGE });
+}

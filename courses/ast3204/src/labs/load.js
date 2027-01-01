@@ -10,6 +10,9 @@ const loader = createLabLoader({
   growth: () => import('./growth.js'),
   balance: () => import('./balance.js'),
   cluster: () => import('./cluster.js'),
+  layers: () => import('./layers.js'),
+  chains: () => import('./chains.js'),
+  boil: () => import('./boil.js'),
   dwarf: () => import('./dwarf.js'),
   squeeze: () => import('./squeeze.js'),
 });
