@@ -24,7 +24,7 @@ function paper(w, h) {
 const SIZES = { phone: [372, 222], desktop: [536, 640], beside: [440, 640] };
 const only = process.env.LAB;
 
-const BUILT = ['u1'];
+const BUILT = ['u1', 'u2'];
 for (const id of Object.keys(LAB_META)) {
   if (!BUILT.includes(LAB_META[id].exam)) continue;
   if (only && !only.split(',').includes(id)) continue;

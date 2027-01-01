@@ -1,71 +1,32 @@
+/** Gate: the force of a still liquid on a flat gate, and where it acts. Slices of the gate check the closed form. */
+import { LIQUIDS, gateForce, gateForceSlices } from '@flux/subjects/mechanics/pressure-fields.js';
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
-import { C, alpha, arrow, begin, dot, label, poly, sceneIn, seg } from './diagram.js';
-import { defineLab } from './legacy-define.js';
-import { bindSlider, slider } from './legacy-widgets.js';
-import { LIQUIDS, gateForce, gateForceSlices } from '@flux/subjects/mechanics/pressure-fields.js';
+import { defineLab } from './define2d.js';
+import { C, INK, alpha, arrow, chart, dot, line, measure, range, scene, shape, surface } from './pic.js';
 
-/**
- * Gate: a flat rectangular gate in the wall of a tank, hinged at its top edge.
- *
- * Shows that the pressure force acts below the gate's centroid, at y_c + I/(y_c A), and that the
- * gap closes as the gate goes deeper, because the pressure across it grows more even. The closed
- * form is in packages/subjects/src/mechanics/pressure-fields.js. The second method sums slices
- * along the gate; `gap` is the larger of the two disagreements, in force and in position.
- */
-const SCENARIOS = [
-  { id: 'surface', name: 'Vertical gate at the surface', fluid: 'water', d: 0, L: 2, b: 1, theta: 90 },
-  { id: 'deep', name: 'The same gate 8 m down', fluid: 'water', d: 8, L: 2, b: 1, theta: 90 },
-  { id: 'sloped', name: 'Sloped gate, 45°', fluid: 'water', d: 1, L: 2, b: 1, theta: 45 },
-  { id: 'lock', name: 'Seawater lock gate', fluid: 'seawater', d: 0, L: 4, b: 3, theta: 90 },
-];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, fluid: sc.fluid, d: sc.d, L: sc.L, b: sc.b, theta: sc.theta });
-}
+const { PI, atan2, cos, hypot, sin } = Math;
 
 export default defineLab({
   id: 'gate',
   exam: 'u2',
   title: 'Gate',
-  hint: 'Lower the gate: the force grows, and its line of action closes in on the centroid. Tilt it back: the same gate feels less.',
+  hint: 'Drag the top of the gate up or down. Drag its foot to tilt it.',
   gapLimit: 1e-6,
-  scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('surface', s);
-    return s;
-  },
-  applyScenario: apply,
+  knobs: [
+    { key: 'fluid', label: 'Liquid', options: Object.entries(LIQUIDS).map(([id, f]) => [id, f.name]) },
+    { key: 'd', label: 'Depth of the top edge (m)', min: 0, max: 10, step: 0.1 },
+    { key: 'L', label: 'Length of the gate (m)', min: 0.5, max: 5, step: 0.1 },
+    { key: 'theta', label: 'Angle from level (°)', min: 20, max: 90, step: 1 },
+    { key: 'b', label: 'Width (m)', min: 0.5, max: 5, step: 0.1 },
+  ],
+  scenarios: [
+    { id: 'surface', name: 'Vertical gate at the surface', fluid: 'water', d: 0, L: 2, b: 1, theta: 90 },
+    { id: 'deep', name: 'The same gate 8 m down', fluid: 'water', d: 8, L: 2, b: 1, theta: 90 },
+    { id: 'sloped', name: 'Sloped gate, 45°', fluid: 'water', d: 1, L: 2, b: 1, theta: 45 },
+    { id: 'lock', name: 'Seawater lock gate', fluid: 'seawater', d: 0, L: 4, b: 3, theta: 90 },
+  ],
   sweep: () => ({ key: 'd', lo: 0, hi: 10 }),
-  controls() {
-    return `
-      <label class="field"><span>Liquid</span><select id="ga-fluid">${Object.values(LIQUIDS).map((f) => `<option value="${f.id}">${f.name}</option>`).join('')}</select></label>
-      ${slider('ga-d', 'depth of the top edge d (m)', 0, 0, 10, 0.1)}
-      ${slider('ga-L', 'gate length L (m)', 2, 0.5, 5, 0.1)}
-      ${slider('ga-b', 'gate width b (m)', 1, 0.5, 4, 0.1)}
-      ${slider('ga-t', 'tilt from horizontal θ (°)', 90, 20, 90, 1)}
-      <p class="tiny">Gauge pressure: the air pushes on both sides. Hinged at the top edge.</p>`;
-  },
-  bind(api) {
-    document.getElementById('ga-fluid')?.addEventListener('change', (e) => {
-      api.slice().fluid = e.target.value;
-      api.bump();
-    });
-    bindSlider('ga-d', (s, v) => { s.d = v; }, api);
-    bindSlider('ga-L', (s, v) => { s.L = v; }, api);
-    bindSlider('ga-b', (s, v) => { s.b = v; }, api);
-    bindSlider('ga-t', (s, v) => { s.theta = v; }, api);
-  },
-  syncControls(state) {
-    const sel = document.getElementById('ga-fluid');
-    if (sel) sel.value = state.fluid;
-    for (const [id, val] of [['ga-d', state.d], ['ga-L', state.L], ['ga-b', state.b], ['ga-t', state.theta]]) {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    }
-  },
   compute(state) {
     const f = LIQUIDS[state.fluid] || LIQUIDS.water;
     const spec = { rho: f.rho, d: state.d, L: state.L, b: state.b, theta: state.theta };
@@ -76,40 +37,50 @@ export default defineLab({
     const pBot = f.rho * 9.81 * (state.d + state.L * g.s);
     return { fluid: f, rho: f.rho, ...g, pTop, pBot, depthC: g.hc, depthCp: g.hcp, Fnum: n.F, gap };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const th = (state.theta * Math.PI) / 180;
-    const T = [0, -state.d];
-    const Bt = [state.L * Math.cos(th), -state.d - state.L * Math.sin(th)];
-    const zB = Bt[1];
-    const span = state.d + state.L;
-    const xR = Math.max(Bt[0], 0) + 0.7 * span;
-    const P = sceneIn(B, B.free, { x0: -0.45 * span, x1: xR, y0: zB - 0.08 * span, y1: 0.12 * span }, 26);
-    poly(P, [[0, 0], T, Bt, [xR, zB], [xR, 0]], { fill: alpha(C.blue, 0.16), stroke: null });
-    seg(P, [0, 0.08 * span], T, { color: C.muted, width: 3 });
-    seg(P, Bt, [xR, zB], { color: C.muted, width: 3 });
-    seg(P, [0, 0], [xR, 0], { color: alpha(C.blue, 0.7), width: 1.5 });
-    label(P, 'free surface', [xR, 0], { color: alpha(C.blue, 0.9), align: 'right', dy: -9 });
-    seg(P, T, Bt, { color: C.gold, width: 5 });
-    // Pressure on the gate, pushing from the water side.
-    const ang = Math.atan2(-Math.cos(th), -Math.sin(th));
-    const scale = 90 / c.pBot;
-    for (let i = 0; i <= 10; i++) {
-      const s = (i / 10) * state.L;
-      const at = [T[0] + s * Math.cos(th), T[1] - s * Math.sin(th)];
-      const p = c.rho * 9.81 * (state.d + s * Math.sin(th));
-      if (p * scale > 6) arrow(P, at, ang, p * scale, { color: alpha(C.teal, 0.85), width: 1.5, head: 7, tail: true });
+  paint(B, s, c) {
+    const [a, b] = B.split(0.58, 0.6);
+    const th = (s.theta * PI) / 180;
+    const T = [0, -s.d];
+    const F = [s.L * cos(th), -s.d - s.L * sin(th)];
+    // The view is as deep as the gate needs, in steps, so it holds still during a drag.
+    const deep = [3.2, 5.5, 8.5, 12, 15.5].find((v) => v >= s.d + s.L * 1.02) ?? 15.5;
+    const wide = deep * 1.15;
+    const S = scene(B, a, { x0: -0.42 * deep, x1: wide - 0.42 * deep, y0: -deep * 1.06, y1: deep * 0.1 });
+    const right = S.x(a.x1 - 4);
+    const floor = S.y(a.y1 - 4);
+    shape(S, [[0, 0], T, F, [F[0], floor], [right, floor], [right, 0]], INK.water);
+    shape(S, [T, F, [F[0], floor], [S.x(a.x0 + 4), floor], [S.x(a.x0 + 4), deep * 0.08], [0, deep * 0.08]], INK.earth);
+    shape(S, [T, F, [F[0] - deep * 0.4, F[1]], [-deep * 0.4, T[1]]], '#17181c');
+    surface(S, 0, right, 0, { mark: right * 0.75 });
+    line(S, [T, F], { color: C.gold, width: 6 });
+    const into = atan2(-cos(th), -sin(th));
+    const long = B.small ? 46 : 84;
+    const along = (y) => [(y - c.yTop) * cos(th), T[1] - (y - c.yTop) * sin(th)];
+    measure(S, [right * 0.93, 0], [right * 0.93, T[1]], s.d > deep * 0.08 ? `${fig(s.d)} m` : '', { side: 'l' });
+    B.say(S, `${fig(s.L)} m long`, [F[0] / 2, (T[1] + F[1]) / 2], { color: C.gold, side: 'l', d: 12 });
+    if (!B.blind) {
+      for (const u of range(0, 1, 9)) {
+        const p = s.d + u * s.L * sin(th);
+        arrow(S, [u * F[0], T[1] + u * (F[1] - T[1])], into, (long * p) / (s.d + s.L * sin(th)), alpha(C.teal, 0.8), { width: 1.5, into: true });
+      }
+      const end = arrow(S, along(c.ycp), into, long * 1.15, C.red, { width: 3.5, into: true });
+      dot(S, along(c.yc), { color: C.text });
+      B.text(`${fig(c.F / 1000)} kN`, end[2], end[3], { color: C.red, side: 'r', bold: true, within: a });
+      B.say(S, 'centroid', along(c.yc), { color: C.text, side: 'l', d: 10, opt: true });
     }
-    const along = (y) => [T[0] + (y - c.yTop) * Math.cos(th), T[1] - (y - c.yTop) * Math.sin(th)];
-    const cp = along(c.ycp);
-    const cg = along(c.yc);
-    arrow(P, cp, ang, 90, { color: C.pink, width: 3, tail: true });
-    dot(P, cg[0], cg[1], { color: C.text, r: 4 });
-    label(P, 'centroid', cg, { color: C.text, dx: -10, align: 'right' });
-    dot(P, cp[0], cp[1], { color: C.pink, r: 5 });
-    label(P, 'F acts here', cp, { color: C.pink, dx: -10, dy: 12, align: 'right' });
-    dot(P, T[0], T[1], { color: C.yellow, r: 5, ring: C.bg });
-    label(P, 'hinge', T, { color: C.yellow, dx: -10, align: 'right' });
+    B.bead(S.X(0), S.Y(T[1]), (x, y, st) => { st.d = -S.y(y); });
+    B.bead(S.X(F[0]), S.Y(F[1]), (x, y, st) => {
+      const [dx, dy] = [S.x(x), -S.y(y) - st.d];
+      st.theta = (atan2(Math.max(dy, 0.01), Math.max(dx, 0)) * 180) / PI;
+      st.L = hypot(dx, dy);
+    });
+
+    const at = (d) => gateForce({ rho: c.rho, d, L: s.L, b: s.b, theta: s.theta }).offset * 100;
+    const P = chart(B, b, { lo: 0, hi: 10, label: 'depth of the top edge (m)' }, { lo: 0, hi: (s.L * 100) / 6 * 1.15, label: 'force below centroid (cm)' });
+    if (B.blind) return;
+    line(P, range(0, 10, 80).map((d) => [d, at(d)]), { color: C.red, width: 2.5 });
+    dot(P, [s.d, c.offset * 100]);
+    B.say(P, `${fig(c.offset * 100)} cm`, [s.d, c.offset * 100], { color: C.pink, side: 'tr', bold: true });
   },
   law: () => [String.raw`F = \rho g\,h_c A`, String.raw`y_{cp} = y_c + \frac{I_{xc}}{y_c A},\quad I_{xc} = \frac{bL^3}{12}`],
   liveRows(state, c) {
@@ -132,7 +103,7 @@ export default defineLab({
     ]);
   },
   coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> The liquid is still and its density uniform. The gate's own weight, the hinge's friction and the seals are not counted, and the air pushes equally on both faces.`;
+    const leavesOut = String.raw`<b>What the model leaves out.</b> The liquid is still and its density uniform. The gate's own weight, the hinge's friction and the seals are not counted, and the air pushes equally on both faces.`;
     let title = 'The force acts below the centroid';
     let body = String.raw`The pressure grows with depth, so the lower half of the gate carries more of the load. The resultant ${fig(c.F / 1000)} kN acts ${fig(c.offset * 100)} cm below the centroid, measured along the gate.`;
     if (state.d === 0 && state.theta === 90) {
@@ -147,5 +118,4 @@ export default defineLab({
     }
     return { title, body: `${body} ${leavesOut}` };
   },
-  app: false,
 });

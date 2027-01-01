@@ -16,10 +16,10 @@ export const EXAMS = [
   {
     id: 'u2',
     n: 2,
-    title: 'Pressure on walls and in moving tanks',
+    title: 'Fluids at rest',
     chapters: '2',
     date: 'Unit 2',
-    labs: ['gate', 'rigid-tank', 'float'],
+    labs: ['manometer', 'gate', 'round-wall', 'float', 'rigid-tank'],
     coming: [],
   },
   {
@@ -36,8 +36,10 @@ export const EXAMS = [
 export const LAB_META = {
   viscosity: { id: 'viscosity', exam: 'u1', title: 'Viscosity' },
   viscometer: { id: 'viscometer', exam: 'u1', title: 'Viscometer' },
+  manometer: { id: 'manometer', exam: 'u2', title: 'Manometer' },
+  'round-wall': { id: 'round-wall', exam: 'u2', title: 'Curved wall' },
   gate: { id: 'gate', exam: 'u2', title: 'Gate' },
-  'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Accelerating tank' },
+  'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Moving tank' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
   bend: { id: 'bend', exam: 'u3', title: 'Bend' },
   continuity: { id: 'continuity', exam: 'u3', title: 'Continuity' },

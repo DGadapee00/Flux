@@ -7,7 +7,7 @@ import { SETUPS } from '../src/notes/setups.js';
 import { instance, render } from '../src/problems/engine.js';
 import { PROBLEMS } from '../src/problems/index.js';
 
-const BUILT = ['u1'];
+const BUILT = ['u1', 'u2'];
 const DONE = EXAMS.filter((e) => BUILT.includes(e.id));
 
 test('a prompt prints every quantity with its unit, and no TeX outside dollars', () => {
