@@ -1,4 +1,24 @@
-export const SETUPS={u1:{s2:[{tag:'starting setup',lab:'binding',scenario:'base',read:c=>({"energy":[c.energy,27.944823111599998],"perNucleon":[c.perNucleon,6.9862057778999995],"massKg":[c.massKg,4.98161720676e-29]})}]},u2:{s2:[{tag:'starting setup',lab:'decay',scenario:'base',read:c=>({"remaining":[c.remaining,250],"activity":[c.activity,17.328679513998633],"lambda":[c.lambda,0.06931471805599453],"fraction":[c.fraction,0.25]})}]},u3:{s2:[{tag:'starting setup',lab:'attenuation',scenario:'base',read:c=>({"fraction":[c.fraction,0.36787944117144233],"transmitted":[c.transmitted,367.87944117144235],"halfValue":[c.halfValue,3.465735902799726]})}]},u4:{s2:[{tag:'starting setup',lab:'counting',scenario:'base',read:c=>({"rate":[c.rate,10],"sigma":[c.sigma,1.1832159566199232]})}]}};
+/**
+ * Worked examples the labs can show, by unit and section. `tag` matches the text after "Worked example · " in the
+ * notes. `read` gives each number of the example as [the lab's, the notes'], and the tests compare them.
+ */
+export const SETUPS = {
+  u1: {
+    s1: [
+      { tag: 'Lead’s dark ring', lab: 'probe', scenario: 'lead', setup(s) { s.angle = 29; }, read: (c) => ({ dark: [c.dark, 28.9], R: [c.R, 7.11] }) },
+      { tag: 'A smaller target', lab: 'probe', scenario: 'calcium', setup(s) { s.angle = 31.5; }, read: (c) => ({ dark: [c.dark, 31.3], R: [c.R, 4.1] }) },
+    ],
+    s3: [
+      { tag: 'Helium-4', lab: 'binding', scenario: 'helium', read: (c) => ({ d: [c.defect, 0.030377], B: [c.B, 28.3], per: [c.per, 7.07] }) },
+      { tag: 'Uranium-235', lab: 'binding', scenario: 'uranium', read: (c) => ({ d: [c.defect, 1.91506], B: [c.B, 1784], per: [c.per, 7.59] }) },
+    ],
+    s4: [
+      { tag: 'Calcium-40, then one more', lab: 'pull', scenario: 'after', read: (c) => ({ S: [c.S, 8.36] }) },
+      { tag: 'The odd one in tin', lab: 'pull', scenario: 'tin', setup(s) { s.A = 119; }, read: (c) => ({ S: [c.S, 6.48] }) },
+    ],
+  },
+};
+
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {
   return tagText.replace(/^\s*Worked examples?\s*(·\s*)?/, '').trim();
