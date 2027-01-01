@@ -152,6 +152,7 @@ export const U1 = [
   }),
   base('13', '1.3', 'census', {
     title: 'Is the lean real?', level: 2,
+    variety: 'Some leans are real and some are luck.',
     vars: { N: choice([64, '64'], [100, '100'], [144, '144']), f: choice([0.56, 'a'], [0.625, 'b'], [0.75, 'c'], [0.875, 'd']) },
     derive: ($) => ({ n: Math.round($.N * $.f) }), at: { N: 100, f: 0.75 },
     text: (T, $) => `You map ${$.N} clusters. ${$.n} of them lie in the half of the sky round Sagittarius. If each cluster were equally likely to be on either side, the count would be ${$.N / 2}, give or take √N/2. How big is that give or take? How many times that is the real count away from even?`,

@@ -133,7 +133,7 @@ export const U7 = [
     second: ($) => { const M = bisect((lm) => LIMIT_SUNS * 10 ** lm - $.L, 4, 12, 80); return { M: 10 ** M * (LIMIT_SUNS / LIM), a: (horizon(10 ** M) / 1.495978707e8) * (LIMIT_SUNS / LIM) }; },
   }),
   base('10', '7.3', 'limit', {
-    title: 'No safe distance', kind: 'conceptual', level: 2,
+    title: 'Past the limit', kind: 'conceptual', level: 2,
     text: () => 'A black hole shines at twice its limit, and the gas near it is blown out. Could gas ten times farther away fall in all the same?',
     parts: [pick('a', 'far gas', [
       ['no', 'No. Push and pull both fall as the square of the distance, so the push wins everywhere', 'The distance drops out of the comparison.'],
@@ -145,6 +145,7 @@ export const U7 = [
   }),
   base('11', '7.3', 'limit', {
     title: 'Fast food', level: 3,
+    variety: 'Some holes have the time to grow and some do not.',
     vars: { a: choice([100, '100'], [1000, '1000'], [1e5, '100,000']), M: choice([2e8, '200 million'], [1e9, 'a billion'], [1e10, '10 billion']), f: choice([0.5, 'half'], [0.8, 'four fifths'], [0.25, 'a quarter']) }, at: { a: 1000, M: 2e8, f: 0.5 },
     valid: ($) => abs((log($.M / $.a) * 50) / $.f / 700 - 1) > 0.12,
     text: (T) => `A black hole is born with ${T.a} Suns. It shines at ${T.f} of its limit all the time. At the full limit it grows by a factor of 2.72 every 50 million years, and at a lower share it takes longer in step. How many such factors does it need to reach ${T.M} Suns? How many million years is that? A quasar with such a hole is seen 700 million years after the first stars. Did it have the time?`,

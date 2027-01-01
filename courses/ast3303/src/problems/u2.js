@@ -13,7 +13,7 @@ const fall = (n) => 1.07 * sqrt(1000 / n);
 
 export const U2 = [
   base('1', '2.1', 'reddening', {
-    title: 'A red star with a hot star’s lines', kind: 'conceptual',
+    title: 'Red, or reddened?', kind: 'conceptual',
     text: () => 'A star looks red. Its spectrum has the lines of a star at 25,000 K. What is the best explanation?',
     parts: [pick('a', 'the explanation', [
       ['dust', 'Dust on the way has taken more blue light than red', 'The lines are set at the star and survive the trip. The color is changed on the way.'],
@@ -92,7 +92,7 @@ export const U2 = [
     second: ($) => { const c = bubble({ logQ: log10($.Q), logn: log10($.n), age: 1 }); return { R: bisect((r) => simpson((x) => 4 * PI * x * x * $.n ** 2 * ALPHA * PC ** 3, 0, r, 20) - $.Q, 0, 200), t: c.years }; },
   }),
   base('7', '2.2', 'stromgren', {
-    title: 'The same star in richer gas', kind: 'conceptual', level: 2,
+    title: 'Fit the glow', kind: 'conceptual', level: 2,
     text: () => 'Two stars are alike. One lit up in gas twice as dense as the other. Both glows have settled. Which statement is right?',
     parts: [pick('a', 'the glow in denser gas', [
       ['small', 'is smaller and holds less ionized gas', 'Catches go as density squared. So the volume is a quarter, and a quarter of the volume at twice the density is half the gas.'],
@@ -117,6 +117,7 @@ export const U2 = [
   }),
   base('9', '2.2', 'stromgren', {
     title: 'Can this photon free an electron?', level: 2,
+    variety: 'Some photons can free an electron and some cannot.',
     vars: { lam: choice([60, '60'], [75, '75'], [85, '85'], [50, '50'], [105, '105'], [122, '122'], [150, '150']) }, at: { lam: 75 },
     text: (T) => `A photon has a wavelength of ${T.lam} nm. Its energy in eV is 1240 divided by the wavelength in nm. Hydrogen holds its electron with 13.6 eV. What is the photon’s energy? Can it ionize hydrogen from its lowest level?`,
     parts: [
@@ -177,7 +178,7 @@ export const U2 = [
     second: ($) => { const perSun = (1.99e30 / 1.67e-27) * 0.75 * 2.9e-15 * 9.41e-25; const M = ($.P * 10 ** $.e) / perSun; return { M, N: M * (1.99e30 / 1.67e-27) }; },
   }),
   base('14', '2.3', 'line21', {
-    title: 'Mapping the far side', kind: 'conceptual',
+    title: 'What the 21 cm line shows', kind: 'conceptual',
     text: () => 'Why did astronomers use the 21 cm line, and not visible light, to trace the disc beyond the center of the Galaxy?',
     parts: [pick('a', 'the reason', [
       ['dust', 'Radio waves pass the dust, and the line also gives the speed of the gas', 'The grains are far smaller than 21 cm. And one sharp line makes a good speedometer.'],
@@ -227,6 +228,7 @@ export const U2 = [
   }),
   base('18', '2.5', 'jeans', {
     title: 'Hold or fall?', level: 2, lab: 'collapse',
+    variety: 'Some clouds hold and some fall.',
     vars: { M: choice([2, '2'], [8, '8'], [40, '40'], [200, '200'], [1000, '1000']), T: choice([8, '8'], [15, '15'], [20, '20'], [40, '40']), n: choice([300, '300'], [3000, '3000'], [30000, '30,000']) },
     valid: ($) => Math.abs(log10($.M / limit($.T, $.n))) > 0.15, at: { M: 40, T: 20, n: 3000 },
     text: (T) => `A cloud holds ${T.M} Suns of gas at ${T.T} K, with ${T.n} particles per cm³. Warmth can hold up 17 Suns at 10 K and 1000 per cm³. What is the limit for this cloud, in Suns? Does it fall? If nothing holds it, how long does the fall take? It takes 1.07 million years at 1000 per cm³.`,

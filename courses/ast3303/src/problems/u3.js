@@ -167,7 +167,7 @@ export const U3 = [
     second: ($) => { const c = 8.2 * cos($.l * RAD); const f = (d) => radiusAt($.l, d) - $.R; return { n: bisect(f, 0, c, 80), f: bisect(f, c, 30, 80) }; },
   }),
   base('13', '3.3', 'radial', {
-    title: 'The blind direction', kind: 'conceptual',
+    title: 'Down one line of sight', kind: 'conceptual',
     text: () => 'You point a radio dish straight at the center of the Galaxy. Clouds lie at many distances along that line, all on circles. What do their speeds tell you about where they are?',
     parts: [pick('a', 'the speeds', [
       ['none', 'Nothing, because all of them read zero', 'Every cloud on that line crosses it at a right angle.'],
@@ -205,6 +205,7 @@ export const U3 = [
   }),
   base('16', '3.4', 'winding', {
     title: 'Keeping step', level: 2,
+    variety: 'Inside the matching circle the star is faster. Outside it the arm is.',
     vars: { V: range(180, 260, 20, 'km/s'), op: choice([20, '20'], [25, '25'], [40, '40'], [50, '50']), at: choice([0.5, 'half'], [2, 'twice'], [0.7, '0.7 times'], [1.5, 'one and a half times']) }, at: { V: 220, op: 20, at: 0.5 },
     text: (T) => `A spiral has a flat rotation curve at ${T.V} km/s. Its pattern turns at ${T.op} km/s for each kpc. At what radius do stars keep step with the arms? A star orbits at ${T.at} that radius. Does it overtake the arms, or do they overtake it?`,
     parts: [

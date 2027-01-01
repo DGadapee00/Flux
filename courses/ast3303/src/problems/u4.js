@@ -91,7 +91,7 @@ export const U4 = [
     second: ($) => { const a = Math.tan(($.th / 3600) * (PI / 180)) * $.D * 1e6 * PCAU; const v = (2 * PI * a) / ($.P * 1000); return { a: a / 1000, M: (v * v * a) / (4 * PI * PI) }; },
   }),
   base('7', '4.2', 'kepler', {
-    title: 'If the center were farther', kind: 'conceptual', level: 2,
+    title: 'A small correction', kind: 'conceptual', level: 2,
     text: () => 'You know S2’s path as an angle on the sky, and its lap in years. Someone finds that the center is 2% farther than you thought. How does your mass for the black hole change?',
     parts: [pick('a', 'the mass', [
       ['six', 'It goes up by about 6%', 'The size goes up by 2%, and the mass goes as the cube of the size.'],
@@ -217,6 +217,7 @@ export const U4 = [
   }),
   base('17', '4.4', 'shadow', {
     title: 'How wide a telescope?', level: 2,
+    variety: 'Some of these can be seen from the ground and some cannot.',
     vars: { th: choice([10, '10'], [20, '20'], [40, '40'], [5, '5']), lam: choice([1.3, '1.3 mm'], [0.87, '0.87 mm'], [3.5, '3.5 mm']) }, at: { th: 40, lam: 1.3 },
     text: (T) => `You want to see details of ${T.th} µas with radio waves of ${T.lam}. The finest angle, in radians, is about the wavelength over the width of the telescope. One radian is $2.06\\times10^{11}$ µas. How wide must your telescope be, in km? Earth is 12,700 km across. Can you do it from the ground?`,
     parts: [
@@ -229,7 +230,7 @@ export const U4 = [
     second: ($) => ({ D: bisect((km) => ($.lam * 1e-3) / (km * 1e3) * 206264.806e6 - $.th, 10, 1e7, 100) }),
   }),
   base('18', '4.4', 'shadow', {
-    title: 'Two that look alike', kind: 'conceptual', level: 2,
+    title: 'Two shadows', kind: 'conceptual', level: 2,
     text: () => 'Two black holes have shadows of the same width on the sky. One is a thousand times as far away as the other. How do their masses compare?',
     parts: [pick('a', 'the far one is', [
       ['k', 'A thousand times as heavy', 'Width on the sky is size over distance, and size goes in step with mass.'],

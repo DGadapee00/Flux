@@ -137,6 +137,9 @@ test('each unit has enough practice, of enough kinds', () => {
   assert.equal(new Set(PROBLEMS.map((p) => p.id)).size, PROBLEMS.length);
 });
 
+/** What a part offers in this version. */
+const choicesOf = (part, $) => (typeof part.options === 'function' ? part.options($) : part.options || []);
+
 test('each answer is found a second way, and right and wrong answers are told apart', async () => {
   for (const p of PROBLEMS) {
     assert.ok(sectionForProblem(p).section, p.id);
@@ -150,7 +153,7 @@ test('each answer is found a second way, and right and wrong answers are told ap
       const inst = instance(p, seed);
       const view = render(inst);
       const text = JSON.stringify(view);
-      const said = [view.text, ...p.hints, ...p.steps(inst.$), ...p.parts.flatMap((x) => (x.options || []).map((o) => `${o.label} ${o.why}`))].join(' ');
+      const said = [view.text, ...view.hints, ...p.steps(inst.$), ...p.parts.flatMap((x) => choicesOf(x, inst.$).map((o) => `${o.label} ${o.why}`))].join(' ');
       assert.doesNotMatch(said.replace(/\$[^$]+\$/g, ''), /\\times|\\text|\^\{|\\frac|\$/, `${p.id} has TeX outside dollars`);
       assert.doesNotMatch(said, /—|(?<![\d.,])1 (Suns|times|stars|days|years)\b/, `${p.id}: ${said}`);
       assert.doesNotMatch(text + said, /undefined|NaN|\[object|Infinity/, p.id);
@@ -160,8 +163,8 @@ test('each answer is found a second way, and right and wrong answers are told ap
       for (const part of p.parts) {
         if (part.kind === 'choice') {
           const right = part.correct(inst.$);
-          assert.ok(part.options.some((o) => o.value === right), `${p.id} ${right}`);
-          for (const o of part.options) {
+          assert.ok(choicesOf(part, inst.$).some((o) => o.value === right), `${p.id} ${right}`);
+          for (const o of choicesOf(part, inst.$)) {
             assert.ok(o.why, `${p.id} ${o.value}`);
             assert.equal(grade(part, inst.$, o.value).correct, o.value === right, `${p.id} ${o.value}`);
           }

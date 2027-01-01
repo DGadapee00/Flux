@@ -40,7 +40,7 @@ export const U5 = [
     second: ($) => ({ n: (10 * ($.a - $.b)) / $.a }),
   }),
   base('3', '5.1', 'sort', {
-    title: 'The gas runs out', kind: 'conceptual', level: 2,
+    title: 'Colors change', kind: 'conceptual', level: 2,
     text: () => 'A blue spiral falls into a crowd of galaxies and loses all its cold gas. It keeps its stars. How will its color change over the next few billion years?',
     parts: [pick('a', 'the color', [
       ['red', 'It turns yellow, then red', 'The blue stars die in some tens of millions of years, and no new ones are born.'],
@@ -53,6 +53,7 @@ export const U5 = [
   }),
   base('4', '5.1', 'sort', {
     title: 'How long can it go on?', level: 2,
+    variety: 'Some galaxies have gas to last and some do not.',
     vars: { g: choice([3e9, '3'], [6e9, '6'], [9e9, '9'], [20e9, '20']), s: choice([2, '2'], [3, '3'], [10, '10'], [100, '100']) }, at: { g: 9e9, s: 3 },
     text: (T) => `A spiral holds ${T.g} billion Suns of cold gas. It turns ${T.s} Suns of gas into stars each year. If nothing else came in or out, how many years would the gas last? The galaxy is ten billion years old. What does that suggest?`,
     valid: ($) => abs($.g / $.s / 1e10 - 1) > 0.15,
@@ -105,6 +106,7 @@ export const U5 = [
   }),
   base('8', '5.2', 'profile', {
     title: 'A computer sorts', level: 2,
+    variety: 'The sorter sees a disc, a mixture or an elliptical.',
     vars: { a: range(1, 3, 0.5, 'kpc'), k: choice([3.6, 'a'], [4, 'b'], [6, 'c'], [10, 'd'], [11, 'e']) }, derive: ($) => ({ b: $.a * $.k }), at: { a: 2, k: 6 },
     valid: ($) => $.k !== 6 || $.a === 2,
     text: (T, $) => `In one galaxy 20% of the light lies within ${T.a} kpc and 80% within ${n3($.b)} kpc. Work out $C = 5\\log_{10}(R_{80}/R_{20})$. A pure disc gives 2.8 and a large elliptical 5.3. What does this one look like?`,
@@ -145,7 +147,7 @@ export const U5 = [
     second: ($) => { const V = $.W / 2 / cos((90 - $.i) * RAD); const L = fromSpin(V); return { V, M: magnitude(L), d: 10 ** bisect((lD) => width({ V, i: $.i, logD: lD }).m - $.m, -2, 5, 80) }; },
   }),
   base('11', '5.3', 'tully', {
-    title: 'The galaxy with no width', kind: 'conceptual', level: 2,
+    title: 'What the width hides', kind: 'conceptual', level: 2,
     text: () => 'A perfectly round-looking spiral with fine open arms gives a 21 cm line only 30 km/s wide. Your friend says it hardly turns. What do you say?',
     parts: [pick('a', 'you say', [
       ['face', 'We see it face on, so its motion is across our line of sight', 'Only motion toward us or away shifts the line.'],
@@ -196,7 +198,7 @@ export const U5 = [
     second: ($) => { const c = cepheid({ logP: log10($.P), m: $.m, A: 0 }); return { M: magnitude(c.L), d: 1e-5 * sqrt(c.L * 10 ** (($.m - 4.8) / 2.5)) }; },
   }),
   base('15', '5.4', 'cepheid', {
-    title: 'Leavitt’s good choice', kind: 'conceptual', level: 2,
+    title: 'The Cepheid rule', kind: 'conceptual', level: 2,
     text: () => 'Henrietta Leavitt found the link between beat and brightness in the Small Magellanic Cloud. She could have used Cepheids scattered over our own Galaxy. Why was the Cloud the better place?',
     parts: [pick('a', 'because', [
       ['same', 'Its stars are all about equally far, so the ones that look brighter are brighter', 'Nobody knew the distance. It was enough that it was the same for all.'],

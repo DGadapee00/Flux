@@ -27,6 +27,7 @@ export const U6 = [
   }),
   base('2', '6.1', 'crossing', {
     title: 'Time to cross', level: 2,
+    variety: 'Some have had time to settle and some have not.',
     vars: { D: choice([1000, '1'], [2000, '2'], [3000, '3'], [5000, '5']), v: choice([300, '300'], [800, '800'], [1200, '1200'], [1500, '1500']) }, at: { D: 2000, v: 1200 },
     valid: ($) => abs(13 / (($.D * 0.978) / $.v) / 3 - 1) > 0.15,
     text: (T) => `A cluster of galaxies is ${T.D} million parsecs across. Its galaxies move at about ${T.v} km/s. ${KSAY} How many billion years does one need to cross it? How many crossings fit in 13 billion years? A cluster needs about three to settle. Has this one had the time?`,
@@ -78,7 +79,7 @@ export const U6 = [
     second: ($) => { const part = $.M / 100; return { s: part, g: $.M - 90 * part - part, n: part / 6e10 }; },
   }),
   base('6', '6.2', 'virial', {
-    title: 'Too fast to stay', kind: 'conceptual', level: 2,
+    title: 'Held or not?', kind: 'conceptual', level: 2,
     text: () => 'The galaxies of a cluster move so fast that their own stars and gas could not hold them. How do we know that the cluster is not flying apart this very moment?',
     parts: [pick('a', 'because', [
       ['time', 'It would have scattered within a few billion years, yet we see many clusters, and old ones', 'So something must hold them. The masses from lenses agree.'],
@@ -155,7 +156,7 @@ export const U6 = [
     second: ($) => { const E = bisect((e) => images($.a - $.c, e)[0] - $.a, 0.01, 50, 90); return { E, b: bisect((b) => images(b, E)[0] + images(b, E)[1] - ($.a - $.c), 0, 50, 90) }; },
   }),
   base('12', '6.3', 'lens', {
-    title: 'When the line-up slips', kind: 'conceptual',
+    title: 'The ring changes', kind: 'conceptual',
     text: () => 'A far galaxy sits exactly behind a massive one, and you see a ring. Now imagine that it slides slowly sideways. What do you see?',
     parts: [pick('a', 'you see', [
       ['two', 'The ring breaks into two arcs, one of which fades as it moves in', 'The outer image tends to the galaxy’s true place. The inner one shrinks away.'],
@@ -196,7 +197,7 @@ export const U6 = [
     second: ($) => { const M = simpson((r) => 230 ** 2 / G_KPC + 0 * r, 0, $.R, 10); return { M, r: bisect((r) => $.m / r ** 3 - (2 * M) / $.R ** 3, 1e-3, 1e3, 100) }; },
   }),
   base('15', '6.4', 'tide', {
-    title: 'Two tails', kind: 'conceptual', level: 2,
+    title: 'Reading a stream', kind: 'conceptual', level: 2,
     text: () => 'A dwarf galaxy is being stripped. You find not one stream of lost stars but two: one ahead of it along its orbit and one behind. Why two?',
     parts: [pick('a', 'the reason', [
       ['two', 'Stars leave from the near side and from the far side, and the near ones go round faster', 'The near ones run ahead. The far ones fall behind.'],
