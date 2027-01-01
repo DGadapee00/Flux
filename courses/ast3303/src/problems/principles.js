@@ -1,16 +1,7 @@
 export const PRINCIPLES = {
-  wien: { name: 'Wien’s law', statement: 'The peak wavelength of a glowing body times its temperature is a constant.', cue: 'A color, or the wavelength where a spectrum peaks.', family: 'Light' },
-  stefan: { name: 'The Stefan–Boltzmann law', statement: 'Each square metre of a glowing surface gives power σT⁴.', cue: 'Two temperatures to compare, or a power per square metre.', family: 'Light' },
-  'light-area': { name: 'Total light is area times light per area', statement: 'L = 4πR²σT⁴.', cue: 'Two of size, temperature and luminosity, and the third is asked for.', family: 'Light' },
-  lines: { name: 'Lines need atoms in the right state', statement: 'A line is strong only when many atoms have an electron at its starting level.', cue: 'A line that is strong, weak or missing.', family: 'Light' },
-  doppler: { name: 'The Doppler shift', statement: 'Δλ/λ = v/c. Away is redder, toward is bluer.', cue: 'A line that is not where the laboratory says.', family: 'Motion' },
-  kepler: { name: 'Kepler’s law weighs', statement: 'a³ = (m₁ + m₂)P² in AU, Suns and years, and m₁v₁ = m₂v₂.', cue: 'Two bodies in orbit and a mass to find.', family: 'Motion' },
-  distance: { name: 'Distance from a triangle', statement: 'd = 1/p, in parsecs and arcseconds.', cue: 'A parallax, or a distance needed.', family: 'Distance' },
-  magnitude: { name: 'Five magnitudes are 100 times', statement: 'A ratio of brightness is 10^(0.4 Δm). Smaller magnitudes are brighter.', cue: 'Magnitudes to compare.', family: 'Distance' },
-  thermostat: { name: 'Pressure balances gravity', statement: 'Core temperature goes as M/R. A star that loses energy shrinks and heats up.', cue: 'A star squeezed, stretched or out of fuel.', family: 'Inside a star' },
-  fuel: { name: 'Mass becomes light', statement: 'E = mc², and 0.71% of the hydrogen that fuses leaves as energy.', cue: 'A power and a mass of fuel.', family: 'Inside a star' },
-  lifetime: { name: 'Life is fuel over spending', statement: 'L ≈ M³·⁵, so a lifetime goes as M⁻²·⁵.', cue: 'A mass and a time, or the age of a cluster.', family: 'Inside a star' },
-  degenerate: { name: 'Packed electrons hold a star up', statement: 'More mass means a smaller star, up to 1.4 Suns.', cue: 'A white dwarf.', family: 'Endings' },
-  spin: { name: 'Spin is kept', statement: 'When a body shrinks, its period goes as the radius squared.', cue: 'A core that collapses, or a pulsar.', family: 'Endings' },
-  escape: { name: 'Escape speed', statement: 'v = √(2GM/R). At R = 2GM/c² it is the speed of light.', cue: 'A mass inside a small radius.', family: 'Endings' },
+  // Unit 1
+  modulus: { name: 'Magnitude, distance and dust', statement: 'm − M = 5 log₁₀(d/10 pc) + A. Five magnitudes are 100 times the light.', cue: 'A magnitude seen, one known, and a distance.', family: 'Mapping' },
+  census: { name: 'The middle of a crowd', statement: 'The average position of things that circle the center is the center.', cue: 'A count that leans to one side of the sky.', family: 'Mapping' },
+  proper: { name: 'Drift, distance and speed', statement: 'v across = 4.74 μd. With the speed along the line of sight it makes a right triangle.', cue: 'An angle per year, or a star that moves.', family: 'Motion' },
+  populations: { name: 'Age, orbit and makeup go together', statement: 'Old stars have few heavy elements and tilted orbits. Young ones lie in the disc.', cue: 'Where a star lives, how it moves or what it is made of.', family: 'Mapping' },
 };

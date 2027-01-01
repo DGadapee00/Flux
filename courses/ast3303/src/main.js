@@ -37,7 +37,7 @@ const ctx = { scene, camera, controls, pool, grid, clock, renderer };
 
 const app = {
   examId: 'u1',
-  labId: 'color',
+  labId: 'reach',
   lab: null,
   handles: {},
   slices: {},
