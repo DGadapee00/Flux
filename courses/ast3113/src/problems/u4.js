@@ -105,7 +105,7 @@ export const U4 = [
       ['air', 'They were lost in the air', 'The waves travel through the ground.'],
     ], ($) => ($.q === 's' ? 'liquid' : 'bend'))],
     hints: ['S waves shake from side to side. What can carry such a shake?', 'What does light do when it enters glass?'],
-    steps: ($) => [$.q === 's' ? 'So Earth has a liquid outer core. This was worked out from records like these early in the 20th century.' : 'Rays that just miss the core come up at 104°. Rays that enter it are bent inward, and come up at 140° or more. Between them lies a shadow.'],
+    steps: ($) => [$.q === 's' ? 'So Earth has a liquid outer core. This was worked out from records like these early in the 20th century.' : 'Rays that barely miss the core come up at 104°. Rays that enter it are bent inward, and come up at 140° or more. Between them lies a shadow.'],
     cases: [kase('Wikipedia, Shadow zone', { q: 's' }, { a: 'liquid' })],
   }),
   base('7', '4.2', 'waves', {

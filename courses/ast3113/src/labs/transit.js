@@ -12,7 +12,7 @@ const far = (P) => (P > 800 ? `${amount(P / 365.25)} years` : `${amount(P)} days
 export default flatLab({
   id: 'transit',
   exam: 'u8',
-  title: 'A star dims',
+  title: 'Planet across a star',
   hint: 'Drag the planet across the star, or up and down.',
   gapLimit: 1e-4,
   sliders: [

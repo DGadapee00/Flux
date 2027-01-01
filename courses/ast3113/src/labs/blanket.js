@@ -83,7 +83,7 @@ export default flatLab({
   readout: (s, c) => cells([['Distance', `${amount(c.d)} AU`], ['Bare', `${round(c.cold)} K`], ['With gas', `${round(c.T)} K`], ['Warmed by', `${round(c.lift)} K`]]),
   coach(s, c) {
     if (c.n < 0.01) return { title: 'No blanket', body: 'The ground sends its heat straight out to space. Earth like this would be at 255 K, or −18 °C. The seas would be frozen over.' };
-    if (c.n > 20) return { title: 'Under a hundred blankets', body: 'Each layer warms the one below it. Infrared has to work its way out step by step, and the ground must be very hot to push it through.'.replace('very ', '') };
+    if (c.n > 20) return { title: 'Under a hundred blankets', body: 'Each layer warms the one below it. Infrared has to work its way out step by step, and the ground must be hot to push it through.'.replace('very ', '') };
     if (c.T >= 273 && c.T < 373) return { title: 'Warm enough for seas', body: 'The gas sends part of the heat back, so the ground takes in sunlight and that as well. It warms until the same heat gets out at the top as comes in.' };
     return c.T < 273 ? { title: 'Too cold', body: 'Too little light, or too little gas. Both can be made up for: more gas would warm this planet.' } : { title: 'Too hot', body: 'No seas can last here. Steam is a strong blanket too, so a planet that loses its seas to the air grows hotter still.' };
   },

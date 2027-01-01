@@ -15,7 +15,7 @@ const STAR = { sun: ['a star just like the Sun', 1, 1], orange: ['an orange star
 const of = ($) => STAR[$.s];
 const orbit = (P, M) => cbrt((G * M * SUN * (P * DAY) ** 2) / (4 * PI * PI));
 /** Name, mass in Earths, radius in Earths, what it is. */
-const BODY = { e: ['TRAPPIST-1 e', 0.692, 0.92, 'rock'], hd: ['HD 209458 b', 217, 15.2, 'gas'], wasp: ['WASP-39 b', 87.4, 14.2, 'gas'], nep: ['Neptune, as a test', 17.1, 3.86, 'ice'] };
+const BODY = { e: ['TRAPPIST-1 e', 0.692, 0.92, 'rock'], hd: ['HD 209458 b', 217, 15.2, 'gas'], wasp: ['WASP-39 b', 87.4, 14.2, 'gas'], nep: ['Neptune', 17.1, 3.86, 'ice'] };
 const dense = ($) => (BODY[$.p][1] * EARTH) / ((4 / 3) * PI * (BODY[$.p][2] * 6.371e6) ** 3);
 const AIRY = { wasp: ['WASP-39 b', 1170, 2.3, 4.3, 14.24, 0.94], light: ['a world like the Earth with a hydrogen sky, in front of a small red star', 255, 2.3, 9.81, 1, 0.1191], earth: ['a world like the Earth with air like ours, in front of a small red star', 255, 29, 9.81, 1, 0.1191] };
 const H = ($) => (8.314 * AIRY[$.p][1]) / ((AIRY[$.p][2] / 1000) * AIRY[$.p][3]) / 1000;
@@ -136,7 +136,7 @@ export const U8 = [
   base('9', '8.2', 'bulk', {
     title: 'What the density says', level: 2,
     vars: { p: named(BODY) },
-    text: (T, $) => `A wobble or a tug gives ${BODY[$.p][0]} a mass of ${BODY[$.p][1]} Earth masses. A dip or a picture gives it a radius of ${BODY[$.p][2]} Earth radii. The Earth has 5.972 × $10^{24}$ kg, a radius of 6371 km and a mean density of 5513 kg/m³. What is the planet’s mean density? What is it mostly made of?`,
+    text: (T, $) => `${BODY[$.p][0]} has a mass of ${BODY[$.p][1]} Earth masses and a radius of ${BODY[$.p][2]} Earth radii. The Earth has 5.972 × $10^{24}$ kg, a radius of 6371 km and a mean density of 5513 kg/m³. What is the planet’s mean density? What is it mostly made of?`,
     parts: [
       num('d', dense, 'kg/m³', { label: 'density', traps: [[($) => (BODY[$.p][1] / BODY[$.p][2] ** 2) * 5513, 'Bulk goes as the cube of the radius.'], [($) => (BODY[$.p][1] / BODY[$.p][2]) * 5513, 'Bulk goes as the cube of the radius.']] }),
       pick('m', 'mostly', [

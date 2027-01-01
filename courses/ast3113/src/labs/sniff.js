@@ -15,7 +15,7 @@ const where = (s) => { const near = [[0.589, 0.03, 'sodium', 'sodium'], [1.4, 0.
 export default flatLab({
   id: 'sniff',
   exam: 'u8',
-  title: 'The air of another world',
+  title: 'Air of another world',
   hint: 'Drag the pointer along the strip of colors.',
   gapLimit: 1e-4,
   sliders: [
@@ -64,15 +64,16 @@ export default flatLab({
     trace(ctx, [[X(s.lam), yS - 5], [X(s.lam), yS + strip + 5]], C.yellow, 2.5);
     bead(ctx, X(s.lam), yS + strip / 2, slim ? 6 : 7);
     hold(X(s.lam), yS + strip / 2, (st, x) => { st.lam = clamp(SEE[0] + ((x - X(0.4)) / (X(5) - X(0.4))) * (SEE[1] - SEE[0]), ...SEE); }, 44);
-    const gas = s.cloud > 0 ? 'clouds block it' : where(s);
-    words(ctx, `${amount(s.lam)} µm${gas ? (s.cloud > 0 ? (slim ? ': clouds' : ': clouds block the light') : slim ? `: ${gas === 'carbon dioxide' ? 'CO₂' : gas}` : `: ${gas} blocks the light`) : slim ? ': clear' : ': the air is clearer here'}`, left.x0 + W / 2, left.y1 - 9, { bold: true });
+    const gas = look(s, { cloud: 0 }).z > look(s, { gases: [] }).z + 0.3 * c.H ? where(s) : null;
+    const veiled = s.cloud > 0 && c.z < look(s, { gases: [] }).z + 0.05 * c.H;
+    words(ctx, `${amount(s.lam)} µm${veiled ? (slim ? ': clouds' : ': clouds block the light') : gas ? (slim ? `: ${gas === 'carbon dioxide' ? 'CO₂' : gas}` : `: ${gas} blocks the light`) : slim ? ': clear' : ': the air is clearer here'}`, left.x0 + W / 2, left.y1 - 9, { bold: true });
     const all = Array.from({ length: 231 }, (_, i) => SEE[0] + (i * (SEE[1] - SEE[0])) / 230).concat([0.589]).sort((a, b) => a - b).map((l) => [l, look(s, { lam: l }).depth * 100]);
     const lo = c.base * 100; const hi = max(...all.map((q) => q[1]), (c.base + 6 * c.one) * 100);
     const pad = (hi - lo) * 0.14;
     const places = max(0, Math.ceil(-log10(hi - lo)) + 1);
     const P = chart(B, right, { lo: SEE[0], hi: SEE[1], ticks: [1, 2, 3, 4, 5], label: slim ? 'µm' : 'Wavelength, µm' }, { lo, hi: hi + pad, ticks: [lo + (hi - lo) * 0.1, lo + (hi - lo) * 0.9].map((v) => [v, v.toFixed(places)]), label: slim ? 'Dip, %' : 'Depth of the dip, %' });
     line(P, all, { color: C.teal, width: 2 });
-    if (!s.cloud) { const mark = (l, t, color2, align = 'center') => words(ctx, t, P.X(l), P.Y(look(s, { lam: l }).depth * 100) - 9, { color: color2, align }); mark(1.9, slim ? 'H₂O' : 'water', C.blue); mark(4.3, slim ? 'CO₂' : 'carbon dioxide', C.gold); }
+    if (!s.cloud) { const mark = (l, t, color2, align = 'center') => Math.abs(l - s.lam) > 0.45 && words(ctx, t, P.X(l), P.Y(look(s, { lam: l }).depth * 100) - 9, { color: color2, align }); mark(1.9, slim ? 'H₂O' : 'water', C.blue); mark(4.3, slim ? 'CO₂' : 'carbon dioxide', C.gold); }
     bead(ctx, P.X(s.lam), P.Y(c.depth * 100));
     hold(P.X(s.lam), P.Y(c.depth * 100), (st, x) => { st.lam = clamp(P.X.invert(x), ...SEE); });
   },
@@ -80,7 +81,7 @@ export default flatLab({
   liveRows: (s, c) => kv('Dip from the planet alone', ppm(c.base)) + kv('Scale height of its air', `${amount(c.H)} km`) + kv('Looks larger by', `${amount(c.z)} km`) + kv('That is', `${amount(c.steps, 2)} scale heights`) + kv('Extra dip for each one', ppm(c.one)) + kv('Extra dip here', ppm(c.extra)),
   readout: (s, c) => cells([['Scale height', `${amount(c.H)} km`], ['Dip', `${amount(100 * c.depth, 4)}%`], ['Extra, here', ppm(c.extra)], ['For each H', ppm(c.one)]]),
   coach(s, c) {
-    if (s.cloud > 0) return { title: 'A flat line', body: 'High clouds block all colors alike, so the planet has one size whatever you look in. A flat line can also mean heavy air, or none. It does not say which.' };
+    if (s.cloud > 0) return { title: 'Nearly a flat line', body: 'High clouds block all colors alike. Only the strongest bands stand out above them, and with higher clouds the line would be flat. A flat line can also mean heavy air, or none. It does not say which.' };
     if (c.one < 5e-5) return { title: 'A whisper', body: 'The signal is some tens of parts in a million at most. It needs a small star, a large telescope, and many dips added together.' };
     return { title: 'A planet with two sizes', body: 'Where a gas blocks the light, the planet looks larger, and the dip is deeper. So the list of depths, color by color, tells which gases are there.' };
   },

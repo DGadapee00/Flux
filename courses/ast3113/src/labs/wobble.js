@@ -9,13 +9,14 @@ import { place } from '@flux/subjects/physics/planets/orbits.js';
 const { PI, log10, max, cos, sin, hypot } = Math;
 const TAU = 2 * PI;
 const pace = (v) => (v < 1 ? `${amount(v * 100)} cm/s` : `${amount(v)} m/s`);
-const heavy = (m) => (m < 0.2 ? `${amount(m * 317.8)} Earths` : `${amount(m)} Jupiters`);
+const one = (v, n) => `${amount(v)} ${n}${amount(v) === '1' ? '' : 's'}`;
+const heavy = (m) => (m < 0.2 ? one(m * 317.8, 'Earth') : one(m, 'Jupiter'));
 const turn = (P) => (P > 800 ? `${amount(P / 365.25)} years` : `${amount(P)} days`);
 
 export default flatLab({
   id: 'wobble',
   exam: 'u8',
-  title: 'A star wobbles',
+  title: 'Wobbling star',
   hint: 'Drag the planet round its orbit.',
   gapLimit: 1e-4,
   sliders: [
