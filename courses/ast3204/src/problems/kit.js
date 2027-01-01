@@ -78,3 +78,14 @@ export const say = (x, n = 3) => {
   if (a >= 1e6) return `${Number((x / 1e6).toPrecision(n))} million`;
   return Number(x.toPrecision(n)).toLocaleString('en-US');
 };
+
+/**
+ * The same order every time, but one that gives nothing away: each answer goes where a hash of its words puts it.
+ * The banks often write the right answer first. A choice of two keeps its order.
+ */
+const spot = (s) => [...s].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261) % 9973;
+const order = (id, list) => (list.length < 3 ? list : [...list].sort((a, b) => spot(id + a.label) - spot(id + b.label)));
+export const mixed = (p) => ({
+  ...p,
+  parts: p.parts.map((x) => (x.kind !== 'choice' ? x : { ...x, options: typeof x.options === 'function' ? ($) => order(p.id, x.options($)) : order(p.id, x.options) })),
+});

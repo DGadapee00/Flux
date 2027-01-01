@@ -225,3 +225,19 @@ test('the number a problem prints is the number it uses', () => {
     near(P.parts[0].get(q.$) * Math.sqrt(q.$.ok), shown, 0.001, 'c/H₀');
   }
 });
+
+test('the right answer is not always the first one listed', () => {
+  let [first, all] = [0, 0];
+  for (const p of PROBLEMS) {
+    for (const seed of [1, 2, 3, 4]) {
+      const inst = instance(p, seed);
+      for (const part of p.parts.filter((x) => x.kind === 'choice')) {
+        const options = typeof part.options === 'function' ? part.options(inst.$) : part.options;
+        if (options.length < 3) continue;
+        all += 1;
+        first += options[0].value === part.correct(inst.$) ? 1 : 0;
+      }
+    }
+  }
+  assert.ok(all > 100 && first / all < 0.45, `${first} of ${all} right answers come first`);
+});

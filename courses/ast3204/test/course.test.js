@@ -184,3 +184,19 @@ test('the units point to the next one by its place, and give one limit for a sta
   for (const [i, { id, n }] of EXAMS.entries()) if (EXAMS[i + 1]) assert.ok(read(NOTES[id]).includes(`Next is Unit ${n + 1}:`), `${id} does not lead on to Unit ${n + 1}`);
   for (const id of ['u5', 'u8']) assert.match(read(NOTES[id]), /about 38,000 Suns of light for each Sun of mass/, id);
 });
+
+test('the right answer is not always the first one listed', () => {
+  let [first, all] = [0, 0];
+  for (const p of PROBLEMS) {
+    for (const seed of [1, 2, 3, 4]) {
+      const inst = instance(p, seed);
+      for (const part of p.parts.filter((x) => x.kind === 'choice')) {
+        const options = typeof part.options === 'function' ? part.options(inst.$) : part.options;
+        if (options.length < 3) continue;
+        all += 1;
+        first += options[0].value === part.correct(inst.$) ? 1 : 0;
+      }
+    }
+  }
+  assert.ok(all > 100 && first / all < 0.45, `${first} of ${all} right answers come first`);
+});
