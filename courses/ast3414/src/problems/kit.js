@@ -65,3 +65,8 @@ export function problem(spec) {
 }
 
 export const kase = (src, v, want, o = {}) => ({ src, v, want, note: o.note ?? null });
+
+/** A first version with fixed numbers and the answer worked by hand. `want` is checked by the tests. */
+export const known = (v, want) => [kase('Flux, worked by hand', v, want)];
+/** Three figures for words and labels outside TeX. */
+export const r3 = (x) => String(Number(Number(x).toPrecision(3)));
