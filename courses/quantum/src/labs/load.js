@@ -14,6 +14,9 @@ const loader = createLabLoader({
   spin: () => import('./spin.js'),
   bloch: () => import('./bloch.js'),
   rabi: () => import('./rabi.js'),
+  box3: () => import('./box3.js'),
+  angular: () => import('./angular.js'),
+  orbital: () => import('./orbital.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;

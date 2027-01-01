@@ -22,4 +22,9 @@ export const PRINCIPLES = {
   collapse: { name: 'A result is a new start', statement: 'After a result the state is the one that fits it. Add amplitudes for paths nobody can tell apart, and chances for paths on record.', cue: 'Measurements in a row.', family: 'Spin and the rules' },
   precess: { name: 'It circles at gap over h', statement: 'In a steady field the arrow turns about the field at f = γB/2π, at a fixed angle.', cue: 'A spin in a magnetic field, and a time.', family: 'Spin and the rules' },
   drive: { name: 'A drive turns it over and back', statement: 'P = f²/(f² + δ²) sin²(πf′t), with f′ = √(f² + δ²).', cue: 'A pulse, a resonance or a detuning.', family: 'Spin and the rules' },
+  separate: { name: 'Each direction pays its own part', statement: 'In a box the energies add: E = (π²ħ²/2m)(nx²/a² + ny²/b² + nz²/c²).', cue: 'A box, a dot, or a count of states at one energy.', family: 'Three dimensions' },
+  turning: { name: 'Length and one part', statement: 'L = √(ℓ(ℓ+1)) ħ and Lz = mħ, with m from −ℓ to ℓ. The other two parts are not sharp.', cue: 'Angular momentum, a rotor, or a count of m values.', family: 'Three dimensions' },
+  harmonic: { name: 'Add |Y|² over the solid angle', statement: 'A ring at θ has solid angle 2π sin θ dθ. |Y|² times that is a chance.', cue: 'A direction, a cone, a pole or an equator.', family: 'Three dimensions' },
+  hydrogen: { name: 'Z² over n²', statement: 'One electron and a charge Z: E = −13.6 eV Z²/n². Each level holds n² states, or 2n² with spin.', cue: 'One electron and one nucleus, and an energy or a color.', family: 'Three dimensions' },
+  shells: { name: 'Distance counts whole shells', statement: 'The chance at a distance is P(r) = r²R². The average distance is (a₀/2Z)(3n² − ℓ(ℓ+1)).', cue: 'How far out, or inside what radius.', family: 'Three dimensions' },
 };

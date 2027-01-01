@@ -123,7 +123,8 @@ export function heat(ctx, box, f, paint, grain = 3) {
   for (let i = 0; i < nx; i++) {
     for (let j = 0; j < ny; j++) {
       ctx.fillStyle = paint(f((i + 0.5) / nx, 1 - (j + 0.5) / ny));
-      ctx.fillRect(box.x0 + (i * w) / nx, box.y0 + (j * h) / ny, w / nx + 0.6, h / ny + 0.6);
+      const [x, y] = [Math.round(box.x0 + (i * w) / nx), Math.round(box.y0 + (j * h) / ny)];
+      ctx.fillRect(x, y, Math.round(box.x0 + ((i + 1) * w) / nx) - x, Math.round(box.y0 + ((j + 1) * h) / ny) - y);
     }
   }
 }

@@ -9,6 +9,8 @@ const UNITS = [
     ['Current and steps', 'The barrier', 'Echoes and resonance', 'Thick barriers', 'Packets that collide']),
   unit(4, 'Spin and the rules', { spin: 'Magnets in a row', bloch: 'A spin that circles', rabi: 'Flip a spin' },
     ['Two outcomes', 'States and bases', 'Operators', 'Measurement', 'A spin in a field', 'Driven flips']),
+  unit(5, 'Three dimensions', { box3: 'A box with three sides', angular: 'How an electron turns', orbital: 'Inside hydrogen' },
+    ['A box with three sides', 'Angular momentum', 'Spherical harmonics', 'The energies of hydrogen', 'Where the electron is']),
 ];
 
 export const EXAMS = UNITS.map(({ id, n, title, labs, titles }) => ({ id, n, title, chapters: `${titles[0][0]}–${titles.at(-1)[0]}`, date: `Unit ${n}`, labs: Object.keys(labs), coming: [] }));
