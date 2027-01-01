@@ -123,8 +123,9 @@ test('each unit has enough practice, of every kind', () => {
   }
 });
 
-test('each answer is found a second way, and right and wrong answers are told apart', async () => {
-  for (const p of PROBLEMS) {
+// Each answer is found a second way, and right and wrong answers are told apart.
+for (const p of PROBLEMS) {
+  test(`problem ${p.id}`, async () => {
     assert.ok(sectionForProblem(p)?.section, p.id);
     assert.ok(PRINCIPLES[p.principles[0]], `${p.id} principle`);
     assert.ok(p.hints.length >= 2, p.id);
@@ -162,7 +163,7 @@ test('each answer is found a second way, and right and wrong answers are told ap
         }
         const want = part.get(inst.$);
         assert.ok(other && part.id in other, `${p.id} ${part.id} has no second method`);
-        near(want, other[part.id], 2e-3, `${p.id} ${part.id}`);
+        near(want, other[part.id], p.loose?.[part.id] ?? 2e-3, `${p.id} ${part.id}`);
         assert.equal(grade(part, inst.$, String(want)).correct, true, `${p.id} ${part.id}`);
         assert.equal(grade(part, inst.$, sig(want)).correct, true, `${p.id} ${part.id} rounded to ${sig(want)}`);
         assert.equal(grade(part, inst.$, String(want * 1.3)).correct, false, p.id);
@@ -186,8 +187,8 @@ test('each answer is found a second way, and right and wrong answers are told ap
         for (const part of numeric) { const a = sig(part.get(inst.$)); if (a.replace(/\D/g, '').length >= 3) assert.ok(!said.includes(a), `${p.id} shows its answer ${a}: ${said}`); }
       }
     }
-  }
-});
+  });
+}
 
 test('a problem that asks for what a lab shows on a slider opens no lab', () => {
   for (const p of PROBLEMS) if (p.lab) assert.ok(!p.parts.some((x) => GIVEN[p.lab]?.includes(x.id)), p.id);

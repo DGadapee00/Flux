@@ -12,6 +12,22 @@ export const SETUPS = {
       { tag: 'The deep forest', lab: 'night', scenario: 'deep', read: (c) => ({ l: [c.free, 55.6], b: [c.share, 0.961] }) },
     ],
   },
+  u2: {
+    s1: [
+      { tag: 'Light from 3C 273', lab: 'stretch', scenario: 'quasar', read: (c) => ({ a: [c.sent, 0.864], t: [c.travel, 2.04] }) },
+      { tag: 'The galaxy record', lab: 'stretch', scenario: 'far', read: (c) => ({ a: [c.sent, 0.0653], t: [c.age, 0.287] }) },
+    ],
+    s2: [
+      { tag: 'Three distances at z = 1', lab: 'stretch', scenario: 'one', read: (c) => ({ now: [c.now, 11.1], then: [c.then, 5.54], t: [c.travel, 7.94] }) },
+      { tag: 'Faster than light?', lab: 'stretch', scenario: 'far', read: (c) => ({ v: [c.speedNow, 2.34], then: [c.then, 2.21] }) },
+    ],
+    s3: [
+      { tag: 'An eighth of a ball', lab: 'triangle', scenario: 'eighth', read: (c) => ({ sum: [c.sum, 270], A: [c.area, 1.571] }) },
+      { tag: 'Three cities', lab: 'triangle', scenario: 'ball', setup(s) { s.s = 0.2; }, read: (c) => ({ extra: [c.sum, 180.99] }) },
+      { tag: 'A thin triangle', lab: 'triangle', scenario: 'saddle', read: (c) => ({ sum: [c.sum, 136.3], each: [c.angle, 45.4], A: [c.area, 0.763] }) },
+    ],
+    s4: [{ tag: 'Once round a circle', lab: 'triangle', scenario: 'ball', setup(s) { s.s = 1; }, read: (c) => ({ round: [c.round, 5.29], flat: [c.plainRound, 6.28] }) }],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */
