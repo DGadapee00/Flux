@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The turning disc</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3303 · Galactic Astronomy · Unit 3</div>
+  <h1>The turning disc</h1>
+  <p class="lede">You are moving round the center of the Galaxy at about 230 km/s. This unit asks how we know, what that speed weighs, and why the answer does not match the stars we can count. It ends with the arms, which ought to have wound up long ago.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Going round</a>
+    <a href="#s2"><span>2</span>The curve that would not fall</a>
+    <a href="#s3"><span>3</span>Reading the disc from inside</a>
+    <a href="#s4"><span>4</span>Why there are arms</a>
+    <a href="#s5"><span>5</span>What is the dark matter?</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Going round</h2>
+<p class="lead-in">The Sun has gone round the Galaxy about twenty times. How can you weigh the Galaxy from that?</p>
+<p>Most stars near us go round the center on near-circles. The Sun is 8.2 kpc out and goes at about 230 km/s. We use these round values all through the course.</p>
+<div class="box why"><span class="tag">Derivation · Speed weighs what is inside</span>
+<p>To stay on a circle of radius \(R\) at speed \(V\), a star needs an inward pull of \(V^2/R\) for each kilogram. Gravity has to give it. Treat the Galaxy as round. Then only the mass inside the orbit, \(M(R)\), counts. The pulls of a round shell outside it cancel.</p>
+\[
+\frac{V^2}{R} = \frac{GM(R)}{R^2}
+\]
+\[
+M(R) = \frac{V^2R}{G}
+\]
+<p>In units that suit galaxies, \(G = 4.30\times10^{-6}\) kpc (km/s)² per Sun.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Weighing everything inside our orbit</span>
+<p>The Sun is at 8.2 kpc and goes at 230 km/s. How much mass is inside its orbit? How long is one lap?</p>
+<ol>
+<li><b>The mass.</b> \(M = 230^2\times8.2/(4.30\times10^{-6}) = 1.01\times10^{11}\) Suns.</li>
+<li><b>The way round.</b> \(2\pi\times8.2 = 51.5\) kpc.</li>
+<li><b>The time.</b> One kpc at 1 km/s takes 978 million years. So \(51.5\times978/230 = 219\) million years.</li>
+</ol>
+<p>One lap ago, the dinosaurs were new. In 4.6 billion years the Sun has done 21 laps.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · A curve of speeds is a map of mass</span>
+<p>Measure \(V\) at many distances and you get the <b>rotation curve</b>. Each point tells you the mass inside that circle.</p>
+</div>
+<p>If nearly all the mass sat in the middle, as in the Solar System, \(M(R)\) would not change and \(V\) would fall as \(1/\sqrt R\). Keep that in mind.</p>
+<div class="box fix"><span class="tag">Common mistake · The mass outside our orbit pulls us outward</span>
+<p>In a round galaxy it does not pull at all, on balance. The near side is close and small. The far side is distant and large. They cancel.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The curve that would not fall</h2>
+<p class="lead-in">Past the edge of the starlight there is nothing left to add mass. So why do the clouds out there not slow down?</p>
+<p>The light of a spiral fades fast as you go out. Beyond the last stars the speed should fall as \(1/\sqrt R\). In the late 1960s Vera Rubin and Kent Ford began to measure spirals with a new spectrograph. The speeds did not fall. They stayed nearly flat, as far out as anyone could measure.</p>
+<div class="box why"><span class="tag">Derivation · What a flat curve means</span>
+<p>Put a constant \(V\) into \(M = V^2R/G\). The mass inside \(R\) grows in step with \(R\). Each extra kiloparsec holds as much mass as the last one. Spread over a shell of area \(4\pi R^2\), the density is</p>
+\[
+\rho = \frac{V^2}{4\pi GR^2}
+\]
+<p>It falls off as \(1/R^2\). That is far slower than starlight, which fades to nothing.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The speed that should be</span>
+<p>Our model of the Milky Way has 54.8 billion Suns of stars and gas within 20 kpc. How fast would a star at 20 kpc go if that were all?</p>
+<ol>
+<li><b>The formula.</b> \(V = \sqrt{GM/R}\).</li>
+<li><b>Inside the root.</b> \(4.30\times10^{-6}\times5.48\times10^{10}/20 = 11{,}800\).</li>
+<li><b>The speed.</b> \(V = 109\) km/s.</li>
+</ol>
+<p>The measured speeds are more than twice that. At 230 km/s the star would leave, unless something else holds it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · How much of it is dark?</span>
+<p>In the model the speed at 20 kpc is 228 km/s. What share of the mass inside is unseen?</p>
+<ol>
+<li><b>All the mass.</b> \(228^2\times20/(4.30\times10^{-6}) = 2.42\times10^{11}\) Suns.</li>
+<li><b>What we see.</b> \(0.548\times10^{11}\) Suns.</li>
+<li><b>The rest.</b> \(1.87\times10^{11}\) Suns, or 77%.</li>
+</ol>
+<p>Inside the Sun’s orbit it is about half. The farther out you go, the darker it gets.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Dark matter</span>
+<p>Something with mass, and no light, fills a large round <b>halo</b> about the disc. We call it <b>dark matter</b>. We know it by its pull.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · A flat curve means a star’s lap takes the same time everywhere</span>
+<p>The speed is the same. The way round is longer. A star twice as far out takes twice as long.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Reading the disc from inside</h2>
+<p class="lead-in">We sit in the disc and turn with it. How do you measure the turning of something you are riding?</p>
+<p>You point a radio dish along the disc and look for the 21 cm line. Its Doppler shift gives the speed of the gas along your line of sight. The Sun is moving too, so you read the difference.</p>
+<figure class="fig"><svg viewBox="0 0 400 250" role="img" aria-label="The disc from above. The Sun is at the bottom of its circle. A line of sight leaves it at an angle and passes a cloud closer to the center.">
+<circle cx="200" cy="110" r="100" fill="none" stroke="var(--text-muted)" stroke-dasharray="3 5"/><circle cx="200" cy="110" r="62" fill="none" stroke="var(--text-muted)" stroke-dasharray="3 5"/>
+<path d="M200 210V110" stroke="var(--text-muted)" stroke-width="1.5"/><path d="M200 210L292 50" stroke="var(--yellow)" stroke-dasharray="6 4" stroke-width="1.5"/><path d="M200 110L236 148" stroke="var(--text-muted)" stroke-width="1.5"/>
+<path d="M200 210h46M236 148l38 -36" stroke="var(--ok)" stroke-width="2.5"/><path d="M254 210l-10 -5v10zM280 106l-11 4 7 7z" fill="var(--ok)"/>
+<circle cx="200" cy="110" r="5" fill="var(--gold)"/><circle cx="200" cy="210" r="6" fill="var(--yellow)"/><circle cx="236" cy="148" r="7" fill="var(--blue)"/>
+<path d="M200 180a30 30 0 0 1 15 4" fill="none" stroke="var(--text)"/>
+<g fill="var(--text)" font-size="13"><text x="188" y="102" text-anchor="end">center</text><text x="188" y="228" text-anchor="end">Sun</text><text x="246" y="164">cloud</text><text x="205" y="174">ℓ</text><text x="192" y="165" text-anchor="end">R₀</text><text x="206" y="138">R</text><text x="262" y="214">V</text><text x="284" y="106">V</text></g>
+</svg><figcaption>Looking along the disc from above. The angle ℓ is measured from the center.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation · What the dish reads</span>
+<p>The line of sight makes an angle \(\ell\) with the direction to the center. Our own motion along it is \(V\sin\ell\). The cloud’s motion along it is \(V\sin\alpha\), where \(\alpha\) is the angle of the triangle at the cloud. The law of sines gives \(\sin\alpha = (R_0/R)\sin\ell\). Take one from the other:</p>
+\[
+v = V\left(\frac{R_0}{R}-1\right)\sin\ell
+\]
+<p>Here \(V\) is the same at every radius. \(R\) is the cloud’s distance from the center. From the triangle,</p>
+\[
+R^2 = R_0^2+d^2-2R_0d\cos\ell
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · Reading one cloud</span>
+<p>A cloud lies in direction \(\ell = 30°\), 4 kpc from us. What speed does the dish read?</p>
+<ol>
+<li><b>Its distance from the center.</b> \(R^2 = 8.2^2+4^2-2\times8.2\times4\times0.866 = 26.4\), so \(R = 5.14\) kpc.</li>
+<li><b>The bracket.</b> \(8.2/5.14-1 = 0.595\).</li>
+<li><b>The speed.</b> \(230\times0.595\times0.5 = 68\) km/s, away from us.</li>
+</ol>
+<p>There is a catch. A cloud 10.2 kpc away on the same line is also 5.14 kpc from the center. It reads the same.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The fastest gas on the line</span>
+<p>On the line at \(\ell = 30°\), which gas reads the highest speed?</p>
+<ol>
+<li><b>Where.</b> The smallest \(R\) gives the largest speed. That is where the line passes closest to the center: \(R = 8.2\sin30° = 4.1\) kpc.</li>
+<li><b>How far away.</b> \(8.2\cos30° = 7.1\) kpc.</li>
+<li><b>The speed.</b> \(230\times(8.2/4.1-1)\times0.5 = 115\) km/s.</li>
+</ol>
+<p>At that corner the gas moves straight along our line. So the highest speed you see, plus our own \(V\sin\ell\), is the full speed of the disc at 4.1 kpc: \(115+115 = 230\) km/s.</p>
+</div>
+<p>That is how the inner rotation curve was measured. Take one direction after another, and read off the highest speed in each.</p>
+<div class="box fix"><span class="tag">Common mistake · Gas toward the center reads the highest speed</span>
+<p>It reads zero. Everything in that direction moves across your line of sight.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Why there are arms</h2>
+<p class="lead-in">The inside of the disc turns faster than the outside. So why have the arms not wound up like string on a reel?</p>
+<p>With the same speed everywhere, a star at 4 kpc laps in a third of the time of a star at 12 kpc. Paint an arm across the disc and it must wind.</p>
+<div class="box why"><span class="tag">Derivation · How fast paint winds up</span>
+<p>A star at \(R\) has turned through the angle \(Vt/R\). The <b>pitch</b> \(i\) is the angle between the arm and a circle. A tight arm has a small pitch. Along an arm, \(\cot i\) is how much the angle changes as \(R\) changes by its own size. Winding adds \(Vt/R\) to it:</p>
+\[
+\cot i = \cot i_0+\frac{Vt}{R}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · One lap later</span>
+<p>Painted arms start with a pitch of 20°. What is it at the Sun’s distance one lap later?</p>
+<ol>
+<li><b>At the start.</b> \(\cot20° = 2.75\).</li>
+<li><b>One lap.</b> \(Vt/R = 2\pi = 6.28\).</li>
+<li><b>Together.</b> \(\cot i = 9.03\), so \(i = 6.3°\).</li>
+</ol>
+<p>One lap in, the arms are far tighter.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A billion years later</span>
+<p>Now wait \(10^9\) years.</p>
+<ol>
+<li><b>The angle turned.</b> \(Vt/R = 230\times1000/(978\times8.2) = 28.7\).</li>
+<li><b>Together.</b> \(\cot i = 2.75+28.7 = 31.4\).</li>
+<li><b>The pitch.</b> \(i = 1.8°\).</li>
+</ol>
+<p>Between 4 and 12 kpc the arm is now wound nearly seven times. The disc is some ten billion years old, and open arms are common. So arms are not paint.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Arms are a traffic jam</span>
+<p>In the 1960s C. C. Lin and Frank Shu proposed that an arm is a <b>density wave</b>: a crowded place that moves through the disc. Stars and gas catch up with it, slow down in the crowd and leave on the other side. Gas is squeezed there and forms stars. The brightest of them are blue and live a few million years, so they die before they get far. They light up the arm.</p>
+</div>
+<p>The pattern turns as one piece, at a rate \(\Omega_p\). Stars turn at \(\Omega = V/R\). At one radius the two match. Inside it stars overtake the arms. Outside it the arms overtake the stars.</p>
+<div class="box ex"><span class="tag">Worked example · Where stars keep step</span>
+<p>Suppose the Milky Way’s pattern turns at 25 km/s for each kpc. Where do stars keep step with it?</p>
+<ol>
+<li><b>Match the rates.</b> \(V/R = \Omega_p\).</li>
+<li><b>Solve.</b> \(R = 230/25 = 9.2\) kpc.</li>
+</ol>
+<p>The Sun, at 8.2 kpc, is a little inside. It gains on the pattern by \(230/8.2-25 = 3.0\) km/s per kpc. With two arms it passes one about every billion years.</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake · There are few stars between the arms</span>
+<p>There are nearly as many. The arms stand out because the short-lived bright ones are there.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What is the dark matter?</h2>
+<p class="lead-in">It has mass and gives no light. What could it be?</p>
+<p>It is not dust or cool gas. We would see them block light or glow in the radio or infrared. Hot gas would shine in X-rays. Most astronomers think it is a kind of particle we have not met, which hardly touches ordinary matter. Experiments deep underground look for it. So far none has found it. Small black holes from the first moments of the universe are another idea.</p>
+<p>Could the law of gravity be wrong instead? Some people have worked that out with care. A change in the law can fit many rotation curves. It has more trouble with the <b>Bullet Cluster</b>. There two clusters of galaxies have passed through each other. The hot gas, which is most of the ordinary matter, was slowed and stayed behind in the middle. Yet the bending of light shows most of the mass off to the sides, where the galaxies went.</p>
+<div class="box ex"><span class="tag">Worked example · Is there dark matter in this room?</span>
+<p>Near the Sun there is about 0.0088 Suns of dark matter in each cubic parsec. How much is inside Neptune’s orbit, which has a radius of 30 AU?</p>
+<ol>
+<li><b>The radius.</b> One parsec is 206,265 AU, so 30 AU is \(1.45\times10^{-4}\) pc.</li>
+<li><b>The volume.</b> \(\frac43\pi r^3 = 1.29\times10^{-11}\) pc³.</li>
+<li><b>The mass.</b> \(0.0088\times1.29\times10^{-11} = 1.1\times10^{-13}\) Suns, or \(2.3\times10^{17}\) kg.</li>
+</ol>
+<p>That is one asteroid some 60 km wide, spread through the whole Solar System. The planets do not notice. It wins in the Galaxy because space is large, and dark matter is everywhere in it.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>A flat disc is not a ball.</b> Our model works out the disc’s pull as if it were round. A real disc pulls a little harder in its own plane near 6 kpc, and less close in.</li>
+<li><b>One speed.</b> The sightline lab uses 230 km/s at every radius. The real curve has bumps, and the gas is pushed about by the bar.</li>
+<li><b>Stars wander.</b> Real stars do not keep to circles. They swing in and out, and up and down.</li>
+<li><b>The shape of the halo.</b> We take it as round, with a soft middle. What it is like near the center is still argued over.</li>
+<li><b>How waves begin and last.</b> Some arms may come and go in a few laps. The pattern speed of 25 is a round example.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own. The mass model is ours: round numbers, set to give 230 km/s at the Sun.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Milky_Way" target="_blank" rel="noopener">Wikipedia, Milky Way</a>: the Sun’s lap, listed as 212 million years, and the density of dark matter here.</li>
+<li><a href="https://en.wikipedia.org/wiki/Galaxy_rotation_curve" target="_blank" rel="noopener">Wikipedia, Galaxy rotation curve</a>: Rubin’s work and the flat curves.</li>
+<li><a href="https://en.wikipedia.org/wiki/Dark_matter" target="_blank" rel="noopener">Wikipedia, Dark matter</a>: the candidates and the Bullet Cluster.</li>
+<li><a href="https://en.wikipedia.org/wiki/Density_wave_theory" target="_blank" rel="noopener">Wikipedia, Density wave theory</a>: Lin and Shu, and the pattern speed.</li>
+<li><a href="https://en.wikipedia.org/wiki/Spiral_galaxy" target="_blank" rel="noopener">Wikipedia, Spiral galaxy</a>: young stars in the arms.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
