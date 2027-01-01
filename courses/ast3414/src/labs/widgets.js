@@ -2,7 +2,7 @@
  * Sliders from a list of `{ key, label, min, max, step, log }`. The shell adds a number box to each. With `log` the
  * slider moves by powers of ten and the box shows the value itself.
  */
-export const sliders = (list, s) => list.map(({ key, label, min, max, step, log }) => `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="cosmo-${key}" min="${min}" max="${max}" step="${step}" value="${s[key]}"${log ? ' data-log="1"' : ''} /></div></label>`).join('');
+export const sliders = (list, s) => list.map(({ key, label, min, max, step, log, unit }) => `<label class="field"><span>${label}</span><div class="slider-row"><input type="range" id="cosmo-${key}" min="${min}" max="${max}" step="${step}" value="${s[key]}"${log ? ` data-log="${unit || 1}"` : ''} /></div></label>`).join('');
 
 /** The box accepts any number. The lab keeps to the slider's own range. */
 export function bindSliders(list, api) {

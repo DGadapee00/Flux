@@ -8,7 +8,7 @@ export const power = (e) => (e === 0 ? '1' : `10${e < 0 ? '⁻' : ''}${String(Ma
 export const decade = (v) => power(Math.round(Math.log10(v)));
 export const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 export const kelvin = (T) => `${Math.round(T).toLocaleString('en-US')} K`;
-/** A phone leaves a short, narrow space. There the star and the graph share it another way. */
+/** A phone leaves a short, narrow space. There the picture and the graph share it another way. */
 export const roomy = ({ x0, x1, y0, y1 }) => x1 - x0 > 560 || y1 - y0 > 440;
 export const css = ([r, g, b], a = 1) => `rgba(${r}, ${g}, ${b}, ${a})`;
 

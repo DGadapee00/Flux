@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The first minutes</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">AST 3414 · Cosmology · Unit 6</div>
+  <h1>The first minutes</h1>
+  <p class="lede">Almost all the hydrogen and helium in the universe is older than any star. It was made before the universe was half an hour old. This unit follows the neutrons through those minutes, works out how much helium they leave, and uses the answer to weigh all the atoms there are.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A hot bath of particles</a>
+    <a href="#s2"><span>2</span>Neutrons left over</a>
+    <a href="#s3"><span>3</span>The first elements</a>
+    <a href="#s4"><span>4</span>Weighing all the atoms</a>
+    <a href="#s5"><span>5</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A hot bath of particles</h2>
+<p class="lead-in">How can anyone talk about the first second? Nobody was there, and the light from it is lost in fog.</p>
+<p>We know how hot it was. Light cools as \(1/a\), and the equations of Unit 3 give \(a\) at any time. We also know what matter does at such temperatures, since machines on Earth reach far more. So we can work out what must have come out, and then look whether it is there.</p>
+<p>In the first seconds light and other fast particles held nearly all the energy. Then \(a\) grows as \(\sqrt t\), and the temperature falls as \(1/\sqrt t\).</p>
+<div class="box key"><span class="tag">Key idea · A clock made of temperature</span>
+\[
+T \approx 10^{10}\ \text{K}\,\sqrt{\frac{1\ \text{s}}{t}}
+\]
+<p>In energy, \(10^{10}\) K is \(kT = 0.86\) MeV. Later, when the electrons' partners are gone, the same temperature is reached a bit later: put 1.8 s in place of 1 s.</p>
+</div>
+<p>One MeV is a million electron volts, the scale of forces inside a nucleus. At such temperatures pairs of particles appear out of light and vanish again. An electron and its partner, the positron, need \(2\times0.511\) MeV. So during the first second they were as common as photons. Neutrinos were as common too.</p>
+<div class="box ex"><span class="tag">Worked example · One second</span>
+<p>Let the lab run to one second.</p>
+<ol>
+<li><b>Temperature.</b> 10 billion K, \(kT = 0.865\) MeV. The center of the Sun has 15 million K.</li>
+<li><b>What is there.</b> Light, electrons, positrons and three kinds of neutrino. For each proton or neutron there are more than a billion of each.</li>
+<li><b>Weight.</b> The rate of growth is \(H = 0.50\) per second. The critical density \(3H^2/(8\pi G)\) is then \(4.5\times10^{8}\) kg/m³. That is 450,000 times denser than water, and nearly all of it is light, electrons, positrons and neutrinos.</li>
+</ol>
+</div>
+<p>Neutrinos hardly touch anything. At about one second they stopped meeting other particles often enough to matter. They have flown freely ever since. There should be a background of them, slightly colder than the light. Nobody has caught one directly. Their pull on the early universe is seen.</p>
+<div class="box mistake"><span class="tag">Common mistake · Hot and dense does not mean small</span>
+<p>The part of the universe we can see was small then. The whole of it may have been endless at every moment. Each place was hot and dense.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Neutrons left over</h2>
+<p class="lead-in">All helium needs neutrons. Yet a neutron on its own dies within minutes. So why is there any helium?</p>
+<p>Because the neutrons were caught in time. Their story has three parts. Drag the bead through them.</p>
+<h3>Part one: swapping</h3>
+<p>Neutrons and protons kept turning into each other by meeting neutrinos and electrons. A neutron is heavier by \(Q = 1.293\) MeV, so it costs more to make.</p>
+<div class="box key"><span class="tag">Key idea · The balance of neutrons and protons</span>
+\[
+\frac{n}{p} = e^{-Q/kT}
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · A hundredth of a second</span>
+<p>Here \(kT = 8.59\) MeV.</p>
+<ol>
+<li><b>Ratio.</b> \(e^{-1.293/8.59} = e^{-0.1505} = 0.860\).</li>
+<li><b>Share of neutrons.</b> \(0.860/1.860 = 46\%\).</li>
+</ol>
+<p>When \(kT\) is this large, the difference in weight hardly matters.</p>
+</div>
+<h3>Part two: the swapping stops</h3>
+<div class="box why"><span class="tag">Derivation · A race between two rates</span>
+<p>The swaps need neutrinos that hit something. Their rate falls steeply, about as \(T^5\). The rate at which space grows falls only as \(T^2\). So the swapping wins at first and loses later. They are even when \(kT\) is about 0.7 MeV, after 1.5 seconds.</p>
+<p>From there on the balance no longer holds. The share of neutrons comes off the dashed curve and levels out near 1 in 6. The name for this is <b>freeze-out</b>.</p>
+</div>
+<h3>Part three: decay</h3>
+<p>A free neutron lives 878 seconds on average. Those left over die with that clock until something binds them.</p>
+<div class="box ex"><span class="tag">Worked example · Waiting for fusion</span>
+<p>At 23 s the share of neutrons is 0.160. Fusion starts at 223 s. How many are left?</p>
+<ol>
+<li><b>Wait.</b> 200 s.</li>
+<li><b>Left.</b> \(0.160\times e^{-200/878} = 0.160\times0.796 = 0.127\).</li>
+<li><b>Compare.</b> The lab gives 0.125. A few last swaps took the rest. That is one neutron for 7 protons.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Not a half-life</span>
+<p>The life of 878 s is the time after which a share \(1/e = 37\%\) is left. Half are left after \(878\ln2 = 609\) s.</p>
+</div>
+<p>How long the neutron lives is measured in two ways. Neutrons kept in a bottle give 878 s. Neutrons counted in a beam give about 888 s. The two do not agree within their errors, and nobody knows why. For helium the difference is small.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The first elements</h2>
+<p class="lead-in">Protons and neutrons stick together as soon as they touch. Why did it take nearly four minutes?</p>
+<p>The first step is <b>deuterium</b>: one proton and one neutron. It is bound by only 2.22 MeV. And there were 1.6 billion photons for each proton or neutron. As long as a few of them were strong enough, they broke each pair apart as soon as it formed. It is the story of the fog of Unit 5, with a nucleus in place of an atom.</p>
+<p>When the temperature had fallen to about 0.9 billion K, deuterium lasted. Then everything went fast. Nearly all neutrons ended in <b>helium-4</b>, two protons and two neutrons, the most tightly bound of the light nuclei. The whole story is called <b>Big Bang nucleosynthesis</b>.</p>
+<div class="box key"><span class="tag">Key idea · Helium from a ratio</span>
+<p>If all neutrons end in helium, its share of the weight is</p>
+\[
+Y = \frac{2\,(n/p)}{1+n/p} .
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · One in seven</span>
+<p>There is one neutron for 7 protons. How much helium is made?</p>
+<ol>
+<li><b>Take 16 particles:</b> 2 neutrons and 14 protons.</li>
+<li><b>Bind them.</b> 2 neutrons and 2 protons make one helium nucleus. 12 protons are left.</li>
+<li><b>By weight.</b> \(4/16 = 25\%\) helium and 75% hydrogen.</li>
+<li><b>By number.</b> One helium nucleus for 12 of hydrogen.</li>
+</ol>
+</div>
+<p>This is what we see. Even the oldest and cleanest gas clouds have about a quarter of helium. None has been found with much less. Stars make helium too, but they also make carbon and oxygen, and these clouds have almost none.</p>
+<div class="box ex"><span class="tag">Worked example · When does deuterium last?</span>
+<p>Use the quick estimate of Unit 5: photons too few when \(1.6\times10^{9}\,e^{-B/kT}\) falls to 1, with \(B = 2.22\) MeV.</p>
+<ol>
+<li><b>Logarithm.</b> \(\ln(1.6\times10^9) = 21.2\).</li>
+<li><b>Temperature.</b> \(kT = 2.22/21.2 = 0.105\) MeV, or 1.2 billion K.</li>
+<li><b>The full balance</b> also counts how seldom protons and neutrons meet. It gives 0.076 MeV, 0.88 billion K, after 223 s in the lab.</li>
+</ol>
+</div>
+<h3>Why it stopped there</h3>
+<p>No nucleus with 5 or 8 particles lasts. Helium and a proton do not stick, and nor do two heliums. Dense stars get across this gap with three heliums at once. The young universe was already too thin. After about 20 minutes it was over. A trace of deuterium and helium-3 was left unburned, and a tiny bit of lithium was made.</p>
+<div class="box mistake"><span class="tag">Common mistake · We are not all stardust</span>
+<p>The carbon, oxygen and iron in you come from stars. The hydrogen does not. It makes up about 10% of your weight and most of your atoms, and it is 13.8 billion years old.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Weighing all the atoms</h2>
+<p class="lead-in">How would you count all the atoms in the universe, also those too cold and dark to see?</p>
+<p>Look at what the first minutes left behind. More atoms for each photon means more meetings, so more deuterium burns and less is left. Helium hardly changes. Deuterium changes a lot: ten times more atoms leave about 40 times less.</p>
+<p>Deuterium is measured in old gas clouds in front of quasars. It gives about \(6\times10^{-10}\) atoms for each photon.</p>
+<div class="box ex"><span class="tag">Worked example · From photons to atoms</span>
+<p>Turn that ratio into a density. There are 411 million photons in a cubic metre today.</p>
+<ol>
+<li><b>Atoms.</b> \(6.14\times10^{-10}\times4.11\times10^{8} = 0.252\) protons and neutrons in a cubic metre.</li>
+<li><b>Against the critical density</b> of 5.15: \(0.252/5.15 = 4.9\%\).</li>
+</ol>
+</div>
+<div class="box key"><span class="tag">Key idea · Ordinary matter is the small part</span>
+<p>All atoms together make up about 5% of the critical density. All matter makes up about 31%. So five sixths of the matter is not made of atoms.</p>
+</div>
+<p>Two witnesses agree here who know nothing of each other. Deuterium speaks of the fourth minute. The spots on the microwave sky speak of the year 370,000. Both say 5%.</p>
+<div class="box ex"><span class="tag">Worked example · A fourth kind of neutrino</span>
+<p>Suppose there were four kinds. What would helium say?</p>
+<ol>
+<li><b>Faster growth.</b> More particles in the bath mean more pull at a given temperature, so a larger \(H\). The swapping stops earlier.</li>
+<li><b>More neutrons.</b> The lab gives a share of 0.131 in place of 0.125.</li>
+<li><b>Helium.</b> 26.2% in place of 24.9%.</li>
+</ol>
+<p>Old gas clouds fit three kinds. Experiments on Earth find three as well.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Six times fewer atoms</span>
+<p>Let there be \(10^{-10}\) atoms for each photon.</p>
+<ol>
+<li><b>Fusion starts later,</b> at 256 s in place of 223 s.</li>
+<li><b>Helium.</b> 24.0% in place of 24.9%.</li>
+</ol>
+<p>A helium measurement would have to be extremely good to tell the two apart. Deuterium would differ by a factor of about 20.</p>
+</div>
+<h3>What does not fit</h3>
+<p>Lithium. The calculation gives two to four times more than is seen in old stars. Stars may have destroyed some of it. Or the nuclear rates are off, or something is missing. This is the <b>lithium problem</b>, and it is open.</p>
+<div class="box mistake"><span class="tag">Common mistake · "Dark matter could be cold gas and dark stars"</span>
+<p>Those are made of atoms. They would count in the 5%. Deuterium says that there are not enough atoms, lit or dark.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What the model leaves out</h2>
+<ul>
+<li><b>The moment of fusion.</b> The helium lab starts fusion at one temperature, set by hand so that our own mix gives what full calculations find. Real codes follow about a dozen reactions. How helium changes with the sliders comes from the lab's own sums.</li>
+<li><b>The traces.</b> Deuterium, helium-3 and lithium are told and not computed.</li>
+<li><b>Small corrections</b> to the swapping rates, of a percent or so, are left out.</li>
+<li><b>Where the atoms come from.</b> The ratio of atoms to photons is put in. Why there is any matter left at all is a question for Unit 8.</li>
+</ul>
+<p>Next is Unit 7: how a smooth gas turned into galaxies.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://openstax.org/books/astronomy-2e/pages/29-3-the-beginning-of-the-universe" target="_blank" rel="noopener">OpenStax Astronomy 2e, 29.3</a>: the first minutes in order.</li>
+<li><a href="https://en.wikipedia.org/wiki/Big_Bang_nucleosynthesis" target="_blank" rel="noopener">Wikipedia, Big Bang nucleosynthesis</a>: the ratio of neutrons to protons, deuterium as a scale, and the lithium problem.</li>
+<li><a href="https://en.wikipedia.org/wiki/Free_neutron_decay" target="_blank" rel="noopener">Wikipedia, Free neutron decay</a>: the life of the neutron, by bottle and by beam.</li>
+<li><a href="https://en.wikipedia.org/wiki/Radiation-dominated_era" target="_blank" rel="noopener">Wikipedia, Radiation-dominated era</a>: how size grows with time when light rules.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

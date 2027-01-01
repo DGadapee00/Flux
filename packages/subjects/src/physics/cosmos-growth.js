@@ -58,18 +58,17 @@ export function growCheck(a, M = STANDARD, n = 1600) {
   for (let i = 0; i < n; i++) y = rk4(f, i * h, y, h);
   return y[0];
 }
-/** A ripple that starts at `delta` when light and matter part. With dark matter it has grown since A_EVEN; gas alone starts at A_CLEAR. */
+/** A ripple counts as fallen together once this simple growth would have made it so strong. */
 export const CRITICAL = 1.686;
-export function ripple({ logD, dark = true, a = 1 }) {
+/** A ripple in all matter with the strength 10^logD when the fog cleared, grown to size a. `done` is the size at which it falls together. */
+export function ripple({ logD, a = 1 }) {
   const start = 10 ** logD;
   const since = grow(A_CLEAR);
-  const size = (x) => (start * grow(x)) / since;
-  // Light drags the gas until the fog clears. Ordinary matter alone has only its own smaller pull after that.
-  const own = (x) => (dark ? size(x) : x <= A_CLEAR ? start : start * (x / A_CLEAR));
-  const now = own(a);
+  const at = (x) => (start * grow(x)) / since;
+  const today = at(1);
   let done = null;
-  if (own(1) >= CRITICAL) { let [lo, hi] = [log(A_CLEAR), 0]; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (own(exp(m)) >= CRITICAL) hi = m; else lo = m; } done = exp(hi); }
-  return { start, now, today: own(1), done, own };
+  if (today >= CRITICAL) { let [lo, hi] = [log(A_CLEAR), 0]; for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (at(exp(m)) >= CRITICAL) hi = m; else lo = m; } done = exp(hi); }
+  return { start, now: at(a), today, done, times: grow(a) / since, at };
 }
 
 /* ---- Pressure against gravity ---- */
@@ -138,6 +137,22 @@ export function flatten({ start, N }) {
   const logNow = log10(abs(before)) - (2 * N) / Math.LN10 - 2 * log10(A_END) + log10(STANDARD.r);
   return { before, end, now, omegaNow, logNow, gap: Math.abs(log10(abs(now)) - logNow) };
 }
+/** How much |1/Ω − 1| grows from the end of inflation until now: a closed form, and the sum of its slopes over ln a. */
+export const LATER = STANDARD.r / A_END ** 2;
+export function laterCheck(M = STANDARD) {
+  const slope = (u) => { const x = exp(u); return (4 * M.r / x ** 4 + 3 * M.m / x ** 3) / E2(x, M) - 2; };
+  return exp(simpson(slope, log(A_END), 0, 4000));
+}
+/** What a patch of space looked like through inflation and after: log10 |1/Ω − 1| against log10 of the growth in size. */
+export function flatTrack({ start, N }) {
+  const top = N / Math.LN10;
+  const first = log10(abs(1 / start - 1));
+  const end = first - 2 * top;
+  const pts = [[0, first], [top, end]];
+  const span = -log10(A_END);
+  for (let i = 1; i <= 40; i++) { const a = A_END * 10 ** ((span * i) / 40); pts.push([top + (span * i) / 40, end + log10(1 / (E2(a, STANDARD) * a * a)) + log10(LATER)]); }
+  return pts;
+}
 /** |Ω − 1| against the scale factor in a universe of matter and light, no dark energy, from its value `dev` at `a0`. */
 export function drift(dev, a0, a) {
   const M = STANDARD;
@@ -153,4 +168,4 @@ export function driftCheck(dev, a0, a, n = 4000) {
   for (let i = 0; i < n; i++) y = rk4((u, [d]) => { const x = a0 * exp(u); const light = M.r / (M.r + M.m * x); return [(1 + light) * (1 + d) * d]; }, i * h, y, h);
   return y[0];
 }
-export { asinh, hubbleTime };
+export { hubbleTime, off };

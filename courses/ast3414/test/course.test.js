@@ -193,3 +193,35 @@ for (const p of PROBLEMS) {
 test('a problem that asks for what a lab shows on a slider opens no lab', () => {
   for (const p of PROBLEMS) if (p.lab) assert.ok(!p.parts.some((x) => GIVEN[p.lab]?.includes(x.id)), p.id);
 });
+
+test('words that mislead stay out', () => {
+  const dir = new URL('../src/', import.meta.url);
+  const files = ['notes/content', 'problems', 'labs'].flatMap((d) => fs.readdirSync(new URL(`${d}/`, dir)).map((f) => `${d}/${f}`));
+  // Heat is what flows. The thing a thermometer reads is a temperature.
+  const heat = /\b(same|such|given|one|this|that|lower|higher|known|end|its) heat\b(?! up)|\bheat (was|had|fell|falls|goes|of your)\b/i;
+  for (const f of files) {
+    const text = fs.readFileSync(new URL(f, dir), 'utf8');
+    const hit = heat.exec(text);
+    assert.ok(!hit, `${f}: "${hit?.[0]}" should be a temperature`);
+    assert.ok(!/square equation/.test(text), `${f}: say quadratic equation`);
+  }
+});
+
+test('a lab says things that fit the moment shown', async () => {
+  const lab = await loadLab('glow');
+  for (const id of lab.scenarios.map((x) => x.id)) {
+    const s = lab.defaultState();
+    lab.applyScenario(id, s);
+    const c = lab.compute(s);
+    if (/411/.test(lab.coach(s, c).body)) near(c.cc, 411, 0.1, `glow ${id}: photons in 1 cm³`);
+  }
+});
+
+test('the number a problem prints is the number it uses', () => {
+  const P = PROBLEMS.find((p) => p.title === 'The smallest allowed ball');
+  for (let k = 0; k < 12; k++) {
+    const q = instance(P, k);
+    const shown = Number(/Hubble distance c\/\D+([\d.]+) billion/.exec(render(q).text)[1]);
+    near(P.parts[0].get(q.$) * Math.sqrt(q.$.ok), shown, 0.001, 'c/H₀');
+  }
+});

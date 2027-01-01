@@ -9,7 +9,7 @@ export const course = defineCourse({
   track: 'astronomy',
   order: 1,
   term: '',
-  text: 'Original Flux material. Four units, in our own order. There is no syllabus yet.',
+  text: 'Original Flux material, in our own order. There is no syllabus yet.',
   units: EXAMS.map((e) => ({ id: e.id, title: e.title, chapters: Object.keys(CHAPTER_TITLES).filter((c) => c.startsWith(`${e.n}.`)), date: e.date, labs: e.labs })),
   chapters: {},
   standard: false,
