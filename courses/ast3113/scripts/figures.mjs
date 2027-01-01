@@ -6,6 +6,8 @@
 import fs from 'node:fs';
 import { EARTH, MARS, TAU, crossing, place, transfer, where } from '@flux/subjects/physics/planets/orbits.js';
 
+import { pass } from '@flux/subjects/physics/planets/making.js';
+
 const f1 = (x) => Number(x.toFixed(1));
 const T = 'var(--text)';
 const MUTED = 'var(--text-muted)';
@@ -93,6 +95,17 @@ export const FIGURES = {
       d += `<path d="M ${f1(x)} ${f1(y)} Q ${f1(x + 26 * u)} ${f1(y + 26 * v)} ${f1(x + 42 * u - 22 * a)} ${f1(y + 42 * v - 22 * b)}" fill="none" stroke="${GOLD}" stroke-width="5" opacity="0.75"/>` + line([[x, y], [x + 50 * u, y + 50 * v]], BLUE, 2.2) + dot(x, y, 5);
     }
     return svg(360, 256, 'A comet at three places on its path round the Sun. At each place a straight gas tail points away from the Sun and a dust tail curves beside it', line(Array.from({ length: 61 }, (_, i) => at(-2 + (4 * i) / 60)), MUTED, 1.2, '3 4') + dot(sx, sy, 13, GOLD) + d + text(sx + 20, sy + 4, 'the Sun', T, 'start') + text(300, 118, 'blue: gas', BLUE) + text(300, 136, 'gold: dust', GOLD) + text(176, 224, 'coming in', MUTED, 'start') + text(176, 40, 'going out', MUTED, 'start'), 'The comet comes in at the bottom and goes out at the top. Its tails point away from the Sun all the way.');
+  },
+  disc() {
+    const X = (r) => 40 + (300 * Math.log10(r / 0.3)) / Math.log10(120); const snow = X(2.713);
+    const wedge = (a, b, c) => { const h = (x) => 7 + 30 * ((x - 40) / 300); return `<polygon points="${f1(a)},${f1(84 - h(a))} ${f1(b)},${f1(84 - h(b))} ${f1(b)},${f1(84 + h(b))} ${f1(a)},${f1(84 + h(a))}" fill="${c}" opacity="0.5"/>`; };
+    const names = [['Mercury', 0.39], ['Earth', 1], ['Mars', 1.52], ['Jupiter', 5.2], ['Saturn', 9.58], ['Neptune', 30.1]];
+    return svg(360, 190, 'The disc from the side, with rock inside the snow line at 2.7 AU and rock with ice beyond it. Planets are marked at their distances', wedge(40, snow, '#a8764a') + wedge(snow, 340, '#8fb6d4') + dot(20, 84, 12, GOLD) + line([[snow, 34], [snow, 134]], BLUE, 1.6, '5 4') + text(snow, 24, 'snow line, 2.7 AU', BLUE) + text(100, 88, 'rock', T) + text(264, 88, 'rock and ice', T) + names.map(([n, r], i) => dot(X(r), 140, r > 5 ? 5.5 : 3) + text(X(r), i % 2 ? 176 : 160, n)).join(''), 'The disc from the side. Each step to the right is the same factor in distance.');
+  },
+  focus() {
+    const [cx, cy, R] = [226, 104, 24]; let d = '';
+    for (const b of [-3.9, -3.39, -2.4, -1.2, 1.2, 2.4, 3.39, 3.9]) { const q = pass(b, 0.3088, 14); const pts = q.pts.map(([x, y]) => [cx + R * x, cy - R * y]).filter(([x, y]) => x > 4 && x < 356 && y > 4 && y < 204); d += line(pts, q.hit || Math.abs(b) === 3.39 ? RED : MUTED, 1.6); }
+    return svg(360, 226, 'Rocks come from the left. Those aimed within 3.4 radii are bent onto the body, and those farther out are bent past it', d + dot(cx, cy, R, '#a88c74') + text(cx, cy + 4, 'body', T) + text(8, 220, 'red: hits. gray: misses.', MUTED, 'start'), 'Rocks at 200 m/s meet a body 500 km in radius. The pull bends in all that are aimed within 3.4 radii.');
   },
 };
 

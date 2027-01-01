@@ -124,7 +124,7 @@ export const U4 = [
   base('8', '4.2', 'waves', {
     title: 'Measure a core with a shadow', level: 3,
     vars: { a: range(96, 120, 2, '°'), R: choice([6371, 'Earth, 6371 km in radius,'], [3390, 'Mars, 3390 km in radius,']) },
-    text: (T) => `On ${T.R} suppose the direct waves vanish at ${T.a} around the globe from a quake. Take the waves to go in straight lines through the rock. The last one grazes the core. What is the radius of the core? For a real world the waves curve, with their paths dipping deeper than a straight line. Is your answer too large or too small?`.replace(/(\d+) around/, '$1° around'),
+    text: (T) => `On ${T.R} suppose the direct waves vanish at ${T.a}° around the globe from a quake. Take the waves to go in straight lines through the rock. The last one grazes the core. What is the radius of the core? For a real world the waves curve, with their paths dipping deeper than a straight line. Is your answer too large or too small?`.replace(/(\d+) around/, '$1° around'),
     parts: [
       num('c', ($) => $.R * cos(($.a * RAD) / 2), 'km', { label: 'core radius', traps: [[($) => $.R * cos($.a * RAD) * -1, 'Use half the angle. The nearest point is half way.'], [($) => $.R * Math.sin(($.a * RAD) / 2), 'That is half the length of the path. You want its distance from the centre.']] }),
       pick('s', 'the straight-line answer is', [['big', 'Too large', 'The real ray that comes up there went deeper than the straight one. So the core it grazed is smaller.'], ['small', 'Too small', 'A curved path dips deeper than the straight line between the same two places.']], 'big'),

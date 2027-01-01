@@ -32,4 +32,10 @@ export const PRINCIPLES = {
   sublime: { name: 'Sunlight makes gas out of ice', statement: 'S(1 − A)/4r² = σT⁴ + LZ. Near the Sun most goes into gas, and far away nearly none.', cue: 'A comet.', family: 'Small and icy worlds' },
   strike: { name: 'Energy goes as speed squared', statement: 'E = ½mv². A rock that meets its own mass of air does not get through whole.', cue: 'A rock that falls.', family: 'Small and icy worlds' },
   nudge: { name: 'A small push, early', statement: 'A change of speed moves an orbit, and the change of place grows with time.', cue: 'Turning an asteroid aside.', family: 'Small and icy worlds' },
+  disc: { name: 'Cooler farther out', statement: 'The disc was at about 280 K/√r. Ice forms beyond the snow line, at 170 K.', cue: 'What a planet is made of, or where it formed.', family: 'Making planets' },
+  ring: { name: 'A body eats its ring', statement: 'It sweeps up what is within about 3.5 Hill radii on each side, and then stops.', cue: 'How large can it grow?', family: 'Making planets' },
+  drag: { name: 'Gas holds small bodies back', statement: 'Gas goes round a little slower than free bodies. Lumps about a metre wide feel it most and drift inward.', cue: 'Dust, pebbles and boulders in a disc.', family: 'Making planets' },
+  melt: { name: 'Early heat from aluminium-26', statement: 'Its heat halves every 0.717 million years.', cue: 'Did a small world melt?', family: 'Making planets' },
+  gather: { name: 'Gravity widens the target', statement: 'All that aim within R√(1 + v_esc²/v²) hit.', cue: 'A growing body and a crowd of slow rocks.', family: 'Making planets' },
+  giant: { name: 'Gas, if there is time', statement: 'A core near ten Earths can pull in gas. The gas is gone in some millions of years.', cue: 'Why giants are far out.', family: 'Making planets' },
 };

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MARS_YEAR, days, mars, miss, path, transfer } from '../src/physics/planets/orbits.js';
+import { alHeat, feeding, gather, snowLine } from '../src/physics/planets/making.js';
 import { comet, fall, kneaded, warmIce } from '../src/physics/planets/small.js';
 import { SKIES, blanket, column, keeping, scaleHeight } from '../src/physics/planets/air.js';
 import { WORLDS, ball, core, heatAt } from '../src/physics/planets/inside.js';
@@ -80,4 +81,12 @@ test('small worlds: kneaded moons, comets and falling rocks agree by two routes'
   const rock = fall({ L: 20, v: 18, angle: 45, rho: 2600, strength: 2 });
   assert.ok(rock.burst > 18 && rock.burst < 26, 'the published table has 22.4 km');
   for (const L of [1, 30, 300, 9000]) assert.ok(fall({ L, v: 20, angle: 30, rho: 3000, strength: 3 }).gap < 0.02, `${L} m`);
+});
+
+test('making planets: the eaten ring and the bent path agree by two routes', () => {
+  near(snowLine(), 2.713, 1e-3);
+  for (const r of [0.4, 1, 5.2, 30]) assert.ok(feeding({ r, rich: 2 }).gap < 1e-9);
+  near(feeding({ r: 1 }).mass, 0.0394, 3e-3);
+  for (const v of [0.05, 0.2, 1, 5]) assert.ok(gather({ R: 500, v }).gap < 1e-4, `${v} km/s`);
+  near(alHeat(0) / alHeat(0.717), 2, 1e-9);
 });
