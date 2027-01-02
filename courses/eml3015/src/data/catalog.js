@@ -67,6 +67,15 @@ export const EXAMS = [
     labs: ['layer', 'drag', 'airfoil'],
     coming: [],
   },
+  {
+    id: 'u8',
+    n: 8,
+    title: 'Open-channel and compressible flow',
+    chapters: '8.1–8.2',
+    date: 'Unit 8',
+    labs: ['channel', 'choked'],
+    coming: [],
+  },
 ];
 
 export const LAB_META = {
@@ -93,6 +102,8 @@ export const LAB_META = {
   float: { id: 'float', exam: 'u2', title: 'Floating' },
   drag: { id: 'drag', exam: 'u7', title: 'Drag' },
   airfoil: { id: 'airfoil', exam: 'u7', title: 'Airfoil & lift' },
+  channel: { id: 'channel', exam: 'u8', title: 'Open channel' },
+  choked: { id: 'choked', exam: 'u8', title: 'CD nozzle & shocks' },
 };
 
 export const CHAPTER_TITLES = {
@@ -120,9 +131,8 @@ export const CHAPTER_TITLES = {
   7.1: 'Flat-plate boundary layers',
   7.2: 'Bluff-body drag and the drag crisis',
   7.3: 'Airfoil lift, induced drag, and stall',
-  4: 'Effects of pressure',
-  5: 'Effects of shear',
-  6: 'Prediction of fluid flows',
+  8.1: 'Open-channel flow and hydraulic jumps',
+  8.2: 'Isentropic flow, choking, and normal shocks',
 };
 
 export function examById(id) {

@@ -26,6 +26,8 @@ const loaders = {
   float: () => import('./float.js'),
   drag: () => import('./drag.js'),
   airfoil: () => import('./airfoil.js'),
+  channel: () => import('./channel.js'),
+  choked: () => import('./choked.js'),
 };
 
 const labs = createLabLoader(loaders);

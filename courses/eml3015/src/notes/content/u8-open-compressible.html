@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open-channel and compressible flow</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EML 3015 · Fluids · Unit 8 · Free-surface waves and gas dynamics</div>
+  <h1>Open-channel and compressible flow</h1>
+  <p class="lede">Why a shallow fast spillway stream suddenly leaps upward into a churning hydraulic jump, and why lowering exhaust pressure behind a rocket nozzle cannot push more gas past a sonic throat.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Gravity-driven open channels</h3>
+    <a href="#s1"><span>1</span>Open-channel flow and hydraulic jumps</a>
+    <h3>Part II · High-speed gases</h3>
+    <a href="#s2"><span>2</span>Isentropic flow, choking, and normal shocks</a>
+    <h3>Reference</h3>
+    <a href="#s3"><span>3</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Gravity-driven open channels</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Open-channel flow and hydraulic jumps</h2>
+<p class="lead-in">Why do shallow fast rivers behave mathematically like supersonic jets, complete with their own version of a shock wave?</p>
+<p>In an open channel, surface gravity waves travel at celerity \(c = \sqrt{gy}\). The <b>Froude number</b> \(\mathrm{Fr} = V/\sqrt{gy}\) plays the exact role Mach number plays in gas dynamics: below 1 flow is calm and <b>subcritical</b>; above 1 flow is fast and <b>supercritical</b>.</p>
+<figure class="fig"><svg viewBox="0 0 360 130" role="img" aria-label="Specific energy curve E(y) showing minimum energy at critical depth y_c separating subcritical upper branch and supercritical lower branch.">
+  <line x1="48" y1="108" x2="334" y2="108" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="48" y1="14" x2="48" y2="108" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="48" y1="108" x2="142" y2="14" stroke="var(--text-muted, #9aa3b2)" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M 310 92 Q 112 88 112 68 Q 112 46 210 18" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2.3"/>
+  <circle cx="112" cy="68" r="4" fill="var(--gold, #e5b84b)"/>
+  <text x="122" y="72" fill="var(--gold, #e5b84b)" font-size="9">y_c, E_c (Fr = 1)</text>
+  <text x="235" y="28" fill="var(--teal, #39b9a6)" font-size="9">subcritical (Fr &lt; 1)</text>
+  <text x="215" y="100" fill="var(--red, #e0635d)" font-size="9">supercritical (Fr &gt; 1)</text>
+  <text x="190" y="123" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">specific energy E (m)</text>
+</svg><figcaption>Minimum specific energy occurs at critical depth \(y_c\) where \(\mathrm{Fr} = 1\).</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>For a rectangular channel carrying unit discharge \(q = Q/b\), <b>specific energy</b> is</p>
+\[
+E(y) = y + \frac{q^2}{2gy^2}.
+\]
+<p>Setting \(dE/dy = 0\) gives critical depth \(y_c = (q^2/g)^{1/3}\) and minimum energy \(E_c = \tfrac32 y_c\). For uniform steady flow down bed slope \(S_0\) with Manning roughness \(n\) and hydraulic radius \(R_h = A/P\):</p>
+\[
+Q = \frac{1}{n} A R_h^{2/3} S_0^{1/2}.
+\]
+<p>When supercritical flow (\(\mathrm{Fr}_1 > 1\)) abruptly slows to subcritical depth \(y_2\), specific energy is <em>lost</em> in turbulence, while momentum flux (specific force) \(M = \tfrac12 y^2 + q^2/(gy)\) is conserved. Equating \(M_1 = M_2\) gives the <b>Belanger equation</b>:</p>
+\[
+\frac{y_2}{y_1} = \frac{1}{2}\!\left(\sqrt{1 + 8\mathrm{Fr}_1^2} - 1\right), \qquad \Delta E = E_1 - E_2 = \frac{(y_2 - y_1)^3}{4y_1 y_2}.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · supercritical spillway flow</span>
+<p>Water flows at \(q = 2.5\) m²/s and depth \(y_1 = 0.40\) m down a rectangular spillway.</p>
+<ol>
+<li><b>Critical depth and Froude number.</b> \(y_c = (2.5^2/9.81)^{1/3} = 0.861\) m, \(V_1 = 6.25\) m/s, \(\mathrm{Fr}_1 = 3.16 > 1\).</li>
+<li><b>Sequent depth.</b> Belanger gives \(y_2 = 1.596\) m, dissipating \(\Delta E = 0.670\) m.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · critical minimum energy</span>
+<p>Keep \(q = 2.5\) m²/s and raise depth to \(y = y_c = 0.861\) m.</p>
+<ol>
+<li><b>Verify Fr = 1.</b> \(V = 2.90\) m/s, \(\sqrt{gy} = 2.90\) m/s, so \(\mathrm{Fr} = 1.0\).</li>
+<li><b>Minimum energy.</b> \(E_c = 1.5(0.861) = 1.291\) m.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · strong hydraulic jump</span>
+<p>Raise discharge to \(q = 3.5\) m²/s at \(y_1 = 0.45\) m (\(\mathrm{Fr}_1 = 3.70\)).</p>
+<ol>
+<li><b>Jump height.</b> \(y_2 = 2.142\) m (nearly five times upstream depth).</li>
+<li><b>Energy dissipated.</b> \(\Delta E = 1.256\) m turned into churning turbulence and heat.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Applying Bernoulli (\(E_1 = E_2\)) across a hydraulic jump. Hydraulic jumps dissipate significant energy; momentum flux \(M_1 = M_2\) is conserved instead.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>High-speed gases</h2>
+</div>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Isentropic flow, choking, and normal shocks</h2>
+<p class="lead-in">Why does reducing exhaust pressure below a critical ratio stop increasing the mass flow rate through a nozzle?</p>
+<p>Pressure changes travel at the speed of sound \(a = \sqrt{\gamma R T}\). Once the narrowest throat hits Mach \(M = 1\), downstream pressure drops can no longer swim upstream against the sonic flow, so mass flow rate freezes: the nozzle is <b>choked</b>.</p>
+<figure class="fig"><svg viewBox="0 0 360 120" role="img" aria-label="Converging-diverging nozzle with throat at M=1 and mass flow curve flattening out once choked.">
+  <polygon points="36,30 130,48 290,26 290,88 130,66 36,84" fill="var(--blue, #5b9cf6)" fill-opacity="0.16" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <line x1="130" y1="22" x2="130" y2="96" stroke="var(--gold, #e5b84b)" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <line x1="226" y1="35" x2="226" y2="79" stroke="var(--red, #e0635d)" stroke-width="2.4"/>
+  <text x="130" y="18" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="9">throat (M = 1)</text>
+  <text x="226" y="100" fill="var(--red, #e0635d)" text-anchor="middle" font-size="9">normal shock</text>
+  <text x="80" y="61" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="9">M &lt; 1</text>
+  <text x="178" y="61" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="9">M &gt; 1</text>
+  <text x="258" y="61" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="9">M &lt; 1</text>
+</svg><figcaption>A converging-diverging nozzle accelerates gas to \(M = 1\) at the throat, then supersonic (\(M > 1\)) downstream. A normal shock jumps supersonic flow abruptly back to subsonic.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>For an ideal gas (\(\gamma = 1.4\) for air) in steady, adiabatic, reversible (isentropic) 1D flow:</p>
+\[
+\frac{T}{T_0} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{-1}, \qquad \frac{p}{p_0} = \left(1 + \frac{\gamma-1}{2}M^2\right)^{-\frac{\gamma}{\gamma-1}}.
+\]
+<p>At the sonic throat (\(M = 1\)), air hits \(T^*/T_0 = 0.8333\) and \(p^*/p_0 = 0.5283\). The area-Mach relation links local area \(A\) to sonic throat area \(A^*\):</p>
+\[
+\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1 + \frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}.
+\]
+<p>Across a stationary <b>normal shock</b> (\(M_1 > 1\)), static pressure, density, and temperature jump up, Mach drops to subsonic \(M_2 < 1\), and stagnation pressure \(p_0\) irreversibly decreases (entropy increases).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · subsonic unchoked nozzle</span>
+<p>Air flows through a CD nozzle (\(A_e/A_t = 2.0\)) at back-pressure ratio \(p_b/p_0 = 0.96\).</p>
+<ol>
+<li><b>Compare with choke ratio.</b> Critical unchoked limit is \(p_{\text{sub}}/p_0 = 0.937\).</li>
+<li><b>Result.</b> Flow remains subsonic everywhere with exit \(M_e = 0.242\) and is not choked.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · shock inside diverging nozzle</span>
+<p>Lower back pressure to \(p_b/p_0 = 0.72\) for the same \(A_e/A_t = 2.0\) nozzle.</p>
+<ol>
+<li><b>Between limits.</b> \(0.513 < 0.72 < 0.937\), so the throat chokes at \(M = 1\) and a normal shock stands inside the diverging section.</li>
+<li><b>Exit state.</b> Flow leaves subsonically; an exit-plane shock yields \(M_e = 0.547\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · design supersonic expansion</span>
+<p>Drop back pressure further to the design ratio \(p_b/p_0 = 0.094\).</p>
+<ol>
+<li><b>No shock inside.</b> Air accelerates shock-free to supersonic exit \(M_e = 2.197\).</li>
+<li><b>Mass flow stays frozen.</b> \(\dot{m}/\dot{m}^* = 1.0\) exactly as at \(p_b/p_0 = 0.72\).</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Assuming stagnation pressure \(p_0\) stays constant across a normal shock. Stagnation <em>temperature</em> \(T_0\) stays constant (adiabatic), while \(p_0\) drops permanently due to entropy production.</p>
+</div>
+<div class="box ok"><span class="tag">What the model leaves out</span>
+<p>Real nozzles experience wall boundary layers, oblique shocks when overexpanded, and Prandtl-Meyer expansion fans when underexpanded outside the exit plane.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Formula sheet</h2>
+<table>
+  <tr><th>Relation</th><th>Expression</th><th>Notes</th></tr>
+  <tr><td>Specific energy</td><td>\(E = y + q^2/(2gy^2)\)</td><td>Minimum at \(y_c = (q^2/g)^{1/3}\)</td></tr>
+  <tr><td>Manning uniform flow</td><td>\(Q = (1/n) A R_h^{2/3} S_0^{1/2}\)</td><td>SI units</td></tr>
+  <tr><td>Belanger hydraulic jump</td><td>\(y_2/y_1 = \tfrac12(\sqrt{1 + 8\mathrm{Fr}_1^2} - 1)\)</td><td>\(\mathrm{Fr}_1 > 1\), \(M_1 = M_2\)</td></tr>
+  <tr><td>Speed of sound</td><td>\(a = \sqrt{\gamma R T}\)</td><td>Air: \(\gamma = 1.4, R = 287\) J/(kg·K)</td></tr>
+  <tr><td>Critical ratio (air)</td><td>\(p^*/p_0 = 0.5283\), \(T^*/T_0 = 0.8333\)</td><td>At \(M = 1\)</td></tr>
+  <tr><td>Normal shock \(M_2\)</td><td>\(\sqrt{[1 + \tfrac{\gamma-1}{2}M_1^2]/[\gamma M_1^2 - \tfrac{\gamma-1}{2}]}\)</td><td>\(M_1 > 1 \implies M_2 < 1\)</td></tr>
+</table>
+<p class="tiny">Sources opened and read: NASA Glenn <a href="https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html">Isentropic Flow & Normal Shocks</a>; USGS <a href="https://water.usgs.gov/edu/">Water Science School</a> (open-channel discharge concepts).</p>
+</section>
+
+</main>
+</body>
+</html>
