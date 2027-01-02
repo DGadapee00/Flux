@@ -18,7 +18,7 @@ export const problemById = (id) => byIdMap.get(id) || null;
 export const problemsForExam = (examId) => PROBLEMS.filter((p) => p.exam === examId);
 export const problemsForLab = (labId) => PROBLEMS.filter((p) => p.lab === labId);
 
-export const CHAPTER_ORDER = ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '4', '5', '6'];
+export const CHAPTER_ORDER = ['1.1', '1.2', '1.3', '1.4', '2.1', '2.2', '2.3', '2.4', '3.1', '3.2', '3.3', '3.4', '4', '5', '6'];
 
 export const CHAPTER_TITLES = {
   '1.1': 'Viscosity and shear stress',
@@ -29,6 +29,10 @@ export const CHAPTER_TITLES = {
   '2.2': 'Forces on submerged gates',
   '2.3': 'Buoyancy and stability',
   '2.4': 'Rigid-body acceleration and spin',
+  '3.1': 'Acceleration following a particle',
+  '3.2': 'Mass conservation on a CV',
+  '3.3': 'Reynolds transport theorem',
+  '3.4': 'Linear momentum and moving vanes',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',

@@ -1,19 +1,12 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
-import { C, alpha, arrow, begin, label, poly, sceneIn } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
+import { C, alpha, arrow, label, poly, sceneIn } from './diagram.js';
+import { drawHandle, flatLab } from './flat.js';
+import { clamp } from './widgets.js';
 import { FIELDS, cvClosed, cvNumeric } from '@flux/subjects/mechanics/continuity.js';
 
 /**
- * Continuity: a small square control volume you move about a two-dimensional flow, with the mass
- * crossing each side.
- *
- * Shows the mass balance behind the continuity equation. In an incompressible flow what comes in
- * goes out, wherever the square sits, even where the flow speeds up or turns. Where the gas is being
- * squeezed or heated, more comes in than goes out, or less, and the density inside changes to match.
- * The net outflow by ρ(∇·v)A is checked against Simpson's rule round the square's sides
- * (packages/subjects/src/mechanics/continuity.js).
+ * Continuity: drag the square control volume anywhere in a 2D flow field.
  */
 const SCENARIOS = [
   { id: 'corner', name: 'Water into a corner', field: 'corner', a: 2, x0: 0.6, y0: 0.6, h: 0.3 },
@@ -22,117 +15,97 @@ const SCENARIOS = [
   { id: 'heated', name: 'Air expanding as it heats', field: 'heated', a: 0.5, x0: 0.5, y0: 0.5, h: 0.3 },
 ];
 
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, field: sc.field, a: sc.a, x0: sc.x0, y0: sc.y0, h: sc.h });
-}
-
-export default defineLab({
+export default flatLab({
   id: 'continuity',
   exam: 'u3',
   title: 'Continuity',
-  hint: 'Drag the square anywhere in the corner flow: in always equals out. Switch to air being squeezed: more comes in than leaves, and the density rises.',
+  hint: 'Drag the gold box anywhere in the flow: for incompressible water, mass in always equals mass out.',
   gapLimit: 1e-9,
   scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('corner', s);
-    return s;
-  },
-  applyScenario: apply,
+  selects: [
+    { key: 'field', label: 'Flow', options: Object.entries(FIELDS).map(([id, f]) => [id, f.name]) },
+  ],
+  sliders: [
+    { key: 'a', label: 'strength a (1/s)', min: 0.2, max: 5, step: 0.1 },
+    { key: 'x0', label: 'box centre x (m)', min: -0.8, max: 0.8, step: 0.01 },
+    { key: 'y0', label: 'box centre y (m)', min: -0.8, max: 0.8, step: 0.01 },
+    { key: 'h', label: 'box side h (m)', min: 0.05, max: 0.6, step: 0.01 },
+  ],
+  tiny: 'Per metre of depth. Water 1000 kg/m³, air 1.2 kg/m³. Drag the square control volume.',
   sweep: () => ({ key: 'x0', lo: -0.8, hi: 0.8 }),
-  controls() {
-    return `
-      <label class="field"><span>Flow</span><select id="co-field">${Object.entries(FIELDS).map(([id, f]) => `<option value="${id}">${f.name}</option>`).join('')}</select></label>
-      ${slider('co-a', 'strength a (1/s)', 2, 0.2, 5, 0.1)}
-      ${slider('co-x', 'square centre x (m)', 0.6, -0.8, 0.8, 0.01)}
-      ${slider('co-y', 'square centre y (m)', 0.6, -0.8, 0.8, 0.01)}
-      ${slider('co-h', 'square side h (m)', 0.3, 0.05, 0.6, 0.01)}
-      <p class="tiny">Per metre of depth. Water 1000 kg/m³, air 1.2 kg/m³ at this instant.</p>`;
-  },
-  bind(api) {
-    document.getElementById('co-field')?.addEventListener('change', (e) => {
-      api.slice().field = e.target.value;
-      api.bump();
-    });
-    bindSlider('co-a', (s, v) => { s.a = v; }, api);
-    bindSlider('co-x', (s, v) => { s.x0 = v; }, api);
-    bindSlider('co-y', (s, v) => { s.y0 = v; }, api);
-    bindSlider('co-h', (s, v) => { s.h = v; }, api);
-  },
-  syncControls(state) {
-    const sel = document.getElementById('co-field');
-    if (sel) sel.value = state.field;
-    for (const [id, val] of [['co-a', state.a], ['co-x', state.x0], ['co-y', state.y0], ['co-h', state.h]]) {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    }
-  },
   compute(state) {
     const a = cvClosed(state);
     const n = cvNumeric(state);
     const scale = Math.max(n.in + n.out, 1e-12);
     return { ...n, closedNet: a.net, dRhoDt: a.dRhoDt, rho: FIELDS[state.field].rho, gap: Math.abs(n.net - a.net) / scale };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
+  draw(B, state, c, { blind, hold }) {
     const P = sceneIn(B, B.free, { x0: -1.1, x1: 1.1, y0: -1.1, y1: 1.1 }, 16);
     const f = FIELDS[state.field];
     let vmax = 1e-9;
     const pts = [];
-    for (let i = -5; i <= 5; i++) for (let j = -5; j <= 5; j++) {
-      const x = i * 0.2;
-      const y = j * 0.2;
-      const [u, v] = f.v(x, y, state.a);
-      vmax = Math.max(vmax, Math.hypot(u, v));
-      pts.push([x, y, u, v]);
+    for (let i = -4; i <= 4; i++) {
+      for (let j = -4; j <= 4; j++) {
+        const x = i * 0.24;
+        const y = j * 0.24;
+        const v = f.v(x, y, state.a);
+        vmax = Math.max(vmax, Math.hypot(v[0], v[1]));
+        pts.push([x, y, v]);
+      }
     }
-    for (const [x, y, u, v] of pts) {
-      const s = Math.hypot(u, v);
-      if (s > 1e-9) arrow(P, [x, y], Math.atan2(v, u), 4 + 18 * (s / vmax), { color: alpha(C.blue, 0.55), width: 1.2, head: 5 });
+    for (const [x, y, v] of pts) {
+      const m = Math.hypot(v[0], v[1]);
+      if (m < 1e-6) continue;
+      const s = 0.17 / vmax;
+      arrow(P, [x, y], [x + v[0] * s, y + v[1] * s], { color: alpha(C.teal, 0.45), width: 1.1 });
     }
-    const { x0, y0, h } = state;
-    poly(P, [[x0 - h / 2, y0 - h / 2], [x0 + h / 2, y0 - h / 2], [x0 + h / 2, y0 + h / 2], [x0 - h / 2, y0 + h / 2]], { fill: alpha(C.gold, 0.15), stroke: C.gold, width: 2 });
-    const mids = [[x0 + h / 2, y0, 10, 0, 'left'], [x0 - h / 2, y0, -10, 0, 'right'], [x0, y0 + h / 2, 0, -10, 'center'], [x0, y0 - h / 2, 0, 14, 'center']];
-    c.per.forEach((q, k) => {
-      const [x, y, dx, dy, align] = mids[k];
-      const text = Math.abs(q) < 1e-12 ? '0' : `${q > 0 ? 'out' : 'in'} ${fig(Math.abs(q))}`;
-      label(P, text, [x, y], { color: Math.abs(q) < 1e-12 ? C.muted : q > 0 ? C.pink : C.teal, dx, dy, align });
-    });
+    const r = state.h / 2;
+    const x0 = state.x0;
+    const y0 = state.y0;
+    poly(P, [[x0 - r, y0 - r], [x0 + r, y0 - r], [x0 + r, y0 + r], [x0 - r, y0 + r]], { fill: alpha(C.gold, 0.14), stroke: C.gold, width: 2 });
+    if (!blind) {
+      const hx = P.X(x0);
+      const hy = P.Y(y0);
+      drawHandle(P.ctx, hx, hy, C.gold, 7);
+      hold(hx, hy, (st, px, py) => {
+        st.x0 = Math.round(clamp(P.X.invert(px), -0.8, 0.8) / 0.01) * 0.01;
+        st.y0 = Math.round(clamp(P.Y.invert(py), -0.8, 0.8) / 0.01) * 0.01;
+      });
+      const ly = y0 > 0.6 ? y0 - r - 0.12 : y0 + r + 0.1;
+      label(P, `net = ${fig(c.net)} kg/(s·m)`, [clamp(x0, -0.5, 0.5), clamp(ly, -0.95, 0.95)], { color: C.gold });
+    } else {
+      label(P, 'CV box', [x0, y0], { color: alpha(C.gold, 0.8) });
+    }
   },
-  law: () => [String.raw`\frac{\partial \rho}{\partial t} + \nabla\cdot(\rho\mathbf v) = 0`, String.raw`\oint \rho\,\mathbf v\cdot\mathbf n\,ds = \iint \nabla\cdot(\rho\mathbf v)\,dA = -\frac{\partial \rho}{\partial t}\,A`],
-  liveRows(state, c) {
-    return [
-      kv('mass in, per metre depth', `${fig(c.in)} kg/s`),
-      kv('mass out', `${fig(c.out)} kg/s`),
-      kv('net out', `${fig(c.net)} kg/s`),
-      kv('density change $\\partial\\rho/\\partial t$', `${fig(c.dRhoDt)} kg/m³ per s`),
-      kv('ρ(∇·v)A against the boundary sum', `${fig(c.gap * 100)}%`),
-    ].join('');
+  law() {
+    return [String.raw`\frac{\partial \rho}{\partial t} + \nabla\cdot(\rho \mathbf{v}) = 0`];
   },
-  readout(state, c) {
+  liveRows(s, c) {
     return cells([
-      ['in', `${fig(c.in)} kg/s`],
-      ['out', `${fig(c.out)} kg/s`],
-      ['net out', `${fig(c.net)} kg/s`],
-      ['∂ρ/∂t', `${fig(c.dRhoDt)} kg/m³/s`],
+      ['in', `${fig(c.in)} kg/(s·m)`],
+      ['out', `${fig(c.out)} kg/(s·m)`],
+      ['net out', `${fig(c.net)} kg/(s·m)`],
+      ['dρ/dt', `${fig(c.dRhoDt)} kg/(m³·s)`],
+      ['ρ', `${fig(c.rho)} kg/m³`],
+      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> Two dimensions and a density the same everywhere at each instant. In a real compressor or heated duct the density varies in space too, and ∇·(ρv) has a term for that.`;
-    let title = 'What comes in goes out';
-    let body = String.raw`The water speeds up and turns, but its density cannot change, so ${fig(c.in)} kg/s in means ${fig(c.out)} kg/s out, wherever the square sits: ∇·v = 0.`;
-    if (state.field === 'piston') {
-      title = 'More comes in than leaves';
-      body = String.raw`The piston squeezes the gas: ${fig(c.in)} kg/s enters the square and ${fig(c.out)} kg/s leaves. The rest stays, and the density rises at ${fig(c.dRhoDt)} kg/m³ each second.`;
-    } else if (state.field === 'heated') {
-      title = 'More leaves than enters';
-      body = String.raw`The gas expands as it heats: ${fig(c.out)} kg/s leaves and ${fig(c.in)} kg/s enters. The density inside falls at ${fig(-c.dRhoDt)} kg/m³ each second to make up the difference.`;
-    } else if (state.field === 'shear') {
-      title = 'Sliding layers carry mass straight through';
-      body = String.raw`In shear each layer moves along itself, so mass enters one side and leaves the opposite side at the same rate: ${fig(c.in)} kg/s each way.`;
-    }
-    return { title, body: `${body} ${leavesOut}` };
+  readout(s, c) {
+    return [
+      kv('Mass flow in', `${fig(c.in)} kg/(s·m)`),
+      kv('Mass flow out', `${fig(c.out)} kg/(s·m)`),
+      kv('Net mass outflow', `${fig(c.net)} kg/(s·m)`),
+      kv('Density rate ∂ρ/∂t', `${fig(c.dRhoDt)} kg/(m³·s)`),
+      kv('Divergence vs face integral gap', `${fig(c.gap)}`),
+    ].join('');
   },
-  app: false,
+  coach(s, c) {
+    const inc = Math.abs(c.dRhoDt) < 1e-6;
+    return {
+      title: inc ? 'Incompressible: mass in equals mass out' : 'Compressible: density changes inside',
+      body: inc
+        ? 'Even though fluid speeds up and turns, ∇·v = 0 so the net outflow stays zero wherever you drag the box.'
+        : `Net outflow is ${fig(c.net)} kg/(s·m), so density inside changes at ${fig(c.dRhoDt)} kg/(m³·s).`,
+    };
+  },
 });

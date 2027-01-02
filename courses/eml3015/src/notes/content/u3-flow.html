@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Following the flow</title>
+<title>Flow kinematics and control volumes</title>
 </head>
 <body>
 <header class="top">
   <div class="eyebrow">EML 3015 · Fluids · Unit 3 · Cleynen, Fluid Dynamics for Engineers, ch. 6</div>
-  <h1>Following the flow</h1>
-  <p class="lede">How to find the acceleration of a fluid particle from a flow field, and what that acceleration asks of the pressure, along a stream and across it.</p>
+  <h1>Flow kinematics and control volumes</h1>
+  <p class="lede">How a particle accelerates even inside a steady flow, why mass conservation ties net outflow to density change, how the Reynolds transport theorem bridges moving systems and fixed boxes, and how turning a jet creates force and shaft power.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,329 +16,209 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · Particles</h3>
+    <h3>Part I · Kinematics</h3>
     <a href="#s1"><span>1</span>Acceleration following a particle</a>
-    <a href="#s2"><span>2</span>Time along a path</a>
-    <h3>Part II · Pressure</h3>
-    <a href="#s3"><span>3</span>Euler's equation across a bend</a>
-    <a href="#s4"><span>4</span>Mass in, mass out</a>
-    <h3>Part III · Pipes and control volumes</h3>
-    <a href="#s5"><span>5</span>Pressure-driven flow in a pipe</a>
-    <a href="#s6"><span>6</span>Models and similitude</a>
-    <a href="#s7"><span>7</span>Boundary layers</a>
-    <a href="#s8"><span>8</span>A system passing through a box</a>
-    <a href="#s9"><span>9</span>Momentum on a control volume</a>
-    <a href="#s10"><span>10</span>Head loss in pipes</a>
-    <a href="#s12"><span>11</span>Pipe networks and pumps</a>
-    <h3>Part IV · Bodies in a stream</h3>
-    <a href="#s13"><span>12</span>Drag and the drag crisis</a>
+    <h3>Part II · Mass and transport</h3>
+    <a href="#s2"><span>2</span>Mass conservation on a control volume</a>
+    <a href="#s3"><span>3</span>The Reynolds transport theorem</a>
+    <h3>Part III · Momentum</h3>
+    <a href="#s4"><span>4</span>Linear momentum and moving vanes</a>
     <h3>Reference</h3>
-    <a href="#s11"><span>13</span>Formula sheet</a>
+    <a href="#s5"><span>5</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
   <div class="eyebrow">Part I</div>
-  <h2>Particles</h2>
+  <h2>Kinematics</h2>
 </div>
 
 <section class="topic" id="s1">
 <h2><span class="n">1</span>Acceleration following a particle</h2>
-<p>A flow field gives the velocity at each point and time, \(\mathbf v(x, y, z, t)\). Newton's law is about a particle, which moves through that field. Its velocity changes for two reasons: the field changes in time where the particle is, and the particle moves to a place where the field is different.</p>
+<p class="lead-in">Hold the pump flow completely steady so every gauge stays frozen. Can a drop of water inside a narrowing nozzle still be accelerating?</p>
+<p>Yes. In the <b>Eulerian</b> view you measure velocity \(\mathbf{v}(x, y, z, t)\) at fixed points in space. In the <b>Lagrangian</b> view you ride on a single fluid particle. Even when \(\partial \mathbf{v}/\partial t = 0\) everywhere (steady flow), a particle moving from the wide inlet into the narrow exit changes speed because it enters a faster region.</p>
+<p>Three curves help describe motion: <b>streamlines</b> are everywhere tangent to the instantaneous velocity field; <b>pathlines</b> trace where one particle travels over time; <b>streaklines</b> connect particles released sequentially from one dye nozzle. In steady flow, all three coincide.</p>
+<figure class="fig"><svg viewBox="0 0 360 155" role="img" aria-label="A converging nozzle with particles released at equal time intervals spreading farther apart as they accelerate.">
+  <polygon points="36,34 324,62 324,98 36,126" fill="var(--blue, #5b9cf6)" fill-opacity="0.14" stroke="var(--text, #e8eaf0)" stroke-width="2"/>
+  <circle cx="52" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="72" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="96" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="128" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="170" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="226" cy="80" r="4" fill="var(--teal, #39b9a6)"/>
+  <circle cx="298" cy="80" r="5" fill="var(--gold, #e5b84b)"/>
+  <text x="58" y="24" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">inlet u₀</text>
+  <text x="298" y="48" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="10">exit u = CR·u₀</text>
+  <text x="180" y="144" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">equal time steps Δt: gaps widen as u ∂u/∂x &gt; 0</text>
+</svg><figcaption>Snapshots at equal time intervals spread farther apart downstream, proving each particle accelerates even in steady flow.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Along the particle's path \(x(t)\), the chain rule gives, in one dimension,</p>
+<p>Applying the chain rule to \(u(x(t), t)\) along a particle path \(dx/dt = u\) gives the 1D <b>material derivative</b>:</p>
 \[
-\frac{Du}{Dt} = \frac{\partial u}{\partial t} + \frac{\partial u}{\partial x}\frac{dx}{dt} = \frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x},
+a_x = \frac{Du}{Dt} = \underbrace{\frac{\partial u}{\partial t}}_{\text{local}} + \underbrace{u\,\frac{\partial u}{\partial x}}_{\text{convective}}.
 \]
-<p>and in three, \(D\mathbf v/Dt = \partial\mathbf v/\partial t + (\mathbf v\cdot\nabla)\mathbf v\). The first term is the local part, the second the convective part.</p>
+<p>For a nozzle whose area falls linearly with \(c = 1 - A_{\text{exit}}/A_{\text{in}}\), \(u(x,t) = u_0(1 + rt)/(1 - c x/L)\). Transit time at \(r = 0\) comes from integrating \(dt = dx/u\):</p>
+\[
+T = \int_0^L \frac{1 - c x/L}{u_0}\,dx = \frac{L}{u_0}\left(1 - \frac{c}{2}\right).
+\]
 </div>
 <div class="box ex"><span class="tag">Worked example · a particle leaving the nozzle</span>
-<p>Water enters a nozzle 0.5 m long at a steady 1 m/s, and the area falls in a straight line to a quarter. Then \(u = 1/(1 - 0.75\,x/0.5)\). At the exit \(u = 4\) m/s and \(\partial u/\partial x = u \times 0.75/(0.5 \times 0.25) = 24\) s⁻¹, so the particle accelerates at \(4 \times 24 = 96\) m/s², nearly ten g.</p>
+<p>A steady 4:1 nozzle (\(L = 0.5\) m, \(u_0 = 1\) m/s) has \(c = 1 - 1/4 = 0.75\).</p>
+<ol>
+<li><b>Exit speed.</b> \(u(L) = 1/(1 - 0.75) = 4.0\text{ m/s}\).</li>
+<li><b>Spatial gradient at exit.</b> \(\partial u/\partial x = u c / [L(1 - c)] = 4(0.75)/(0.5\times 0.25) = 24\text{ s}^{-1}\).</li>
+<li><b>Convective acceleration.</b> \(a = u\,\partial u/\partial x = 4\times 24 = 96\text{ m/s}^2\), nearly 10 g.</li>
+<li><b>Transit time.</b> \(T = (0.5/1)(1 - 0.375) = 0.313\text{ s}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · ramping inflow in the nozzle</span>
+<p>Now let the inflow ramp upward at \(r = 0.4\text{ s}^{-1}\) in the same nozzle.</p>
+<ol>
+<li><b>Exit speed grows.</b> By the time a particle reaches \(x = L\) (\(t = 0.295\) s), \(u = 4.47\text{ m/s}\).</li>
+<li><b>Local acceleration at exit.</b> \(\partial u/\partial t = u_0 r / (1 - c) = 1(0.4)/0.25 = 1.60\text{ m/s}^2\).</li>
+<li><b>Total material acceleration.</b> Convective (\(120.0\)) plus local (\(1.6\)) gives \(121.6\text{ m/s}^2\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking steady flow to mean no acceleration. Steady means nothing changes at a fixed point. Every particle in a steady nozzle still speeds up, because it moves into the narrow end.</p>
-</div>
-<div class="box key"><span class="tag">Key idea</span>
-<p>Double the speed and the convective acceleration goes up four times: both \(u\) and \(\partial u/\partial x\) double.</p>
-</div>
-</section>
-
-<section class="topic" id="s2">
-<h2><span class="n">2</span>Time along a path</h2>
-<p>To follow a particle, integrate its speed along the path. Where the flow is fast the particle covers ground quickly; dots placed at equal times spread out.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>From \(dt = dx/u\) with \(u = u_0/(1 - c\,x/L)\),</p>
-\[
-T = \int_0^L \frac{1 - c\,x/L}{u_0}\,dx = \frac{L}{u_0}\left(1 - \frac{c}{2}\right).
-\]
-<p>If the inflow ramps up as \(u_0(1 + rt)\), the path separates the same way: \(x - c\,x^2/(2L) = u_0(t + r t^2/2)\).</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · crossing the nozzle</span>
-<p>For the same nozzle, \(c = 0.75\), so \(T = (0.5/1)(1 - 0.375) = 0.313\) s.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Averaging the inlet and exit speeds. The particle spends most of its time near the slow inlet, so the time is longer than \(L\) over the average speed.</p>
+<p>Assuming steady flow means zero acceleration, or forgetting to multiply \(\partial u/\partial x\) by the local speed \(u\).</p>
 </div>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part II</div>
-  <h2>Pressure</h2>
+  <h2>Mass and transport</h2>
 </div>
 
-<section class="topic" id="s3">
-<h2><span class="n">3</span>Euler's equation across a bend</h2>
-<p>With friction left out, the only forces on a particle are pressure and weight. Newton's law with the material derivative is Euler's equation. Across curved streamlines it says how much the pressure must rise to turn the flow.</p>
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Mass conservation on a control volume</h2>
+<p class="lead-in">If more mass enters a fixed box than leaves it each second, what must happen inside the box?</p>
+<p>Matter cannot appear or vanish. Any mismatch between inflow and outflow across the control surface must change the density inside the box. For a liquid like water whose density \(\rho\) stays constant, net outflow is zero everywhere.</p>
 <div class="box why"><span class="tag">Derivation</span>
+<p>Balancing mass across a fixed control volume \(CV\) with outward unit normal \(\mathbf{n}\) and applying the divergence theorem gives</p>
 \[
-\rho\,\frac{D\mathbf v}{Dt} = -\nabla p + \rho\,\mathbf g.
+\frac{\partial}{\partial t}\int_{CV}\rho\,dV + \int_{CS}\rho(\mathbf{v}\cdot\mathbf{n})\,dA = 0 \implies \frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{v}) = 0.
 \]
-<p>A particle on a streamline of radius \(r\) accelerates toward the centre at \(u^2/r\). In the horizontal plane, the normal part of Euler's equation is \(\partial p/\partial r = \rho u^2/r\). For a free vortex, \(u = K/r\), with \(K\) set by the flow rate \(Vw = K\ln(r_2/r_1)\):</p>
-\[
-p_2 - p_1 = \frac{\rho K^2}{2}\left(\frac{1}{r_1^2} - \frac{1}{r_2^2}\right).
-\]
-</div>
-<div class="box ex"><span class="tag">Worked example · a water elbow</span>
-<p>Water at a mean 2 m/s turns through a bend 0.2 m wide with centre-line radius 0.3 m, so \(r_1 = 0.2\) and \(r_2 = 0.4\) m. Then \(K = 0.4/\ln 2 = 0.577\) m²/s, the inner wall moves at \(K/r_1 = 2.89\) m/s, and the outer wall carries \(\tfrac{998}{2}(0.577)^2(25 - 6.25) = 3.12\) kPa more than the inner.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking the pressure as even across a stream. That holds only where the streamlines are straight. A flow that turns needs a pressure that rises toward the outside of the turn.</p>
-</div>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>Friction. In a real pipe bend the slow fluid near the walls cannot resist the same pressure difference, so it drifts inward and sets up a pair of swirls downstream of the bend.</p>
-</div>
-</section>
-
-<section class="topic" id="s4">
-<h2><span class="n">4</span>Mass in, mass out</h2>
-<p>Mass is neither made nor lost. For any fixed region of a flow, the mass flowing out through its sides each second must equal the rate the mass inside falls.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>For a region of area \(A\) and boundary \(s\), and then by the divergence theorem for a vanishing region,</p>
-\[
-\oint \rho\,\mathbf v\cdot\mathbf n\,ds = -\frac{d}{dt}\iint \rho\,dA \quad\Longrightarrow\quad \frac{\partial \rho}{\partial t} + \nabla\cdot(\rho\mathbf v) = 0.
-\]
-<p>Where the density cannot change, as in water at ordinary speeds, this says \(\nabla\cdot\mathbf v = 0\): what flows in flows out.</p>
+<p>For uniform density inside a square of side \(h\) (per metre depth), net mass outflow is \(\rho(\nabla\cdot\mathbf{v})h^2 = -h^2(\partial\rho/\partial t)\).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · air squeezed by a piston</span>
-<p>Air at 1.2 kg/m³ moves as \(u = -2x\) s⁻¹ toward a closed end. A square 0.3 m on a side takes in 0.468 kg/s per metre of depth and lets out 0.252: a net 0.216 kg/s stays. The density inside rises at \(0.216/0.09 = 2.4\) kg/m³ each second.</p>
+<p>Air (\(\rho = 1.2\) kg/m³) flows in \(u = -ax, v = 0\) with \(a = 2\text{ s}^{-1}\). A 0.3 m square sits centered at \((0.5, 0)\) m.</p>
+<ol>
+<li><b>Divergence.</b> \(\nabla\cdot\mathbf{v} = \partial u/\partial x + 0 = -2\text{ s}^{-1}\).</li>
+<li><b>Net outflow.</b> \(\dot m_{\text{net}} = 1.2(-2)(0.3)^2 = -0.216\text{ kg/(s}\cdot\text{m)}\) (in exceeds out: 0.468 in, 0.252 out).</li>
+<li><b>Density rise rate.</b> \(\partial\rho/\partial t = -\rho(\nabla\cdot\mathbf{v}) = +2.4\text{ kg/(m}^3\cdot\text{s)}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · air expanding as it heats</span>
+<p>Heated air (\(\rho = 1.2\) kg/m³) expands with \(u = ax, v = ay\) and \(a = 0.5\text{ s}^{-1}\) over a 0.3 m square.</p>
+<ol>
+<li><b>Divergence.</b> \(\nabla\cdot\mathbf{v} = a + a = 1.0\text{ s}^{-1}\).</li>
+<li><b>Net outflow and density drop.</b> \(\dot m_{\text{net}} = 1.2(1.0)(0.09) = +0.108\text{ kg/(s}\cdot\text{m)}\), so \(\partial\rho/\partial t = -1.2\text{ kg/(m}^3\cdot\text{s)}\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Reading a speeding-up flow as one that gains or loses mass. Water entering a corner speeds up in one direction and slows in the other; in and out still balance.</p>
+<p>Thinking curved or accelerating water must have net mass leaving a box. As long as \(\nabla\cdot\mathbf{v} = 0\), inflow and outflow cancel identically everywhere.</p>
 </div>
 </section>
 
-<section class="topic" id="s5">
-<h2><span class="n">5</span>Pressure-driven flow in a pipe</h2>
-<p>Push a liquid down a long straight pipe and, far from the inlet, every particle moves straight along at its own steady speed. Nothing accelerates, so Navier–Stokes keeps only two terms: the pressure gradient and viscous shear.</p>
+<section class="topic" id="s3">
+<h2><span class="n">3</span>The Reynolds transport theorem</h2>
+<p class="lead-in">Newton's laws are written for a fixed chunk of matter (a system), yet pumps and pipes are easier to analyze as a fixed region in space (a control volume). How do you convert between them?</p>
+<figure class="fig"><svg viewBox="0 0 360 155" role="img" aria-label="A fixed dashed control volume inside a tapering duct, with the fluid system shifting downstream over dt.">
+  <polygon points="36,34 324,60 324,100 36,126" fill="var(--blue, #5b9cf6)" fill-opacity="0.14" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <rect x="120" y="38" width="96" height="84" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2" stroke-dasharray="5 3"/>
+  <rect x="148" y="42" width="102" height="76" fill="var(--gold, #e5b84b)" fill-opacity="0.22" stroke="var(--gold, #e5b84b)" stroke-width="1.6"/>
+  <text x="168" y="28" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="10">fixed CV</text>
+  <text x="200" y="138" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="10">system at t + Δt</text>
+  <text x="134" y="84" fill="var(--field, #56a8f5)" text-anchor="middle" font-size="9">in</text>
+  <text x="233" y="84" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="9">out</text>
+</svg><figcaption>Over a short time \(\Delta t\), the rate a system changes \(B\) equals the storage rate inside the fixed CV plus net flux out across its boundary.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>With \(\mathbf v = u(r)\,\hat{\mathbf x}\), continuity holds and \((\mathbf v\cdot\nabla)\mathbf v = 0\). The axial part of Navier–Stokes, with \(G = \Delta p/L\), is</p>
+<p>For any extensive property \(B\) (mass, momentum, energy) with specific value \(b = dB/dm\):</p>
 \[
-0 = G + \frac{\mu}{r}\frac{d}{dr}\Big(r\frac{du}{dr}\Big).
+\frac{dB_{\text{sys}}}{dt} = \frac{\partial}{\partial t}\int_{CV}\rho b\,dV + \int_{CS}\rho b(\mathbf{v}\cdot\mathbf{n})\,dA.
 \]
-<p>Integrate twice. Keep \(u\) finite on the axis and set \(u(R) = 0\) at the wall (no slip):</p>
-\[
-u = \frac{G}{4\mu}\,(R^2 - r^2), \qquad Q = \int_0^R u\,2\pi r\,dr = \frac{\pi R^4 G}{8\mu}, \qquad \tau_\text{wall} = \frac{GR}{2}.
-\]
-<p>The profile is a parabola. Its peak grows as \(R^2\), and the area it fills grows as \(R^2\), so the flow grows as \(R^4\). Between two plates a gap \(h\) apart the same steps give \(q = Gh^3/(12\mu)\) per unit width.</p>
+<p>Setting \(B = m\mathbf{v}\) (\(b = \mathbf{v}\)) turns Newton's second law \(\sum\mathbf{F} = d(m\mathbf{v})_{\text{sys}}/dt\) directly into the control-volume momentum equation.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · olive oil in a 4 mm tube</span>
-<p>Olive oil (\(\mu = 0.0562\) Pa·s, \(\rho = 920\) kg/m³) flows down a tube of radius 2 mm under 10 kPa per metre:</p>
-\[
-Q = \frac{\pi(0.002)^4(10^4)}{8(0.0562)} = 1.12\times10^{-6}\ \text{m}^3/\text{s} = 1.12\ \text{mL/s}.
-\]
-<p>The mean speed is \(Q/\pi R^2 = 0.089\) m/s, so \(Re = \rho V D/\mu = 5.8\): well inside laminar flow. A tube of twice the radius carries 16 times as much, 17.9 mL/s.</p>
+<div class="box ex"><span class="tag">Worked example · a steady nozzle box</span>
+<p>Water (\(\rho = 1000\) kg/m³) flows steadily at \(Q = 10\) L/s through a 2 m nozzle tapering linearly from 0.02 m² to 0.005 m². A 0.5 m CV starts at \(x = 0.75\) m.</p>
+<ol>
+<li><b>Storage term is zero.</b> Flow is steady, so \(\partial/\partial t = 0\).</li>
+<li><b>Face speeds.</b> \(u_{\text{in}} = 0.01/0.014375 = 0.696\) m/s; \(u_{\text{out}} = 0.01/0.010625 = 0.941\) m/s.</li>
+<li><b>Net momentum flux.</b> \(F = \rho Q(u_{\text{out}} - u_{\text{in}}) = 10(0.941 - 0.696) = 2.46\text{ N}\).</li>
+</ol>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the formula without checking the Reynolds number. Water under 1 kPa per metre in a 1 cm pipe would, by the formula, move at 3.1 m/s, with \(Re \approx 31{,}000\). Above about 2300 the flow is turbulent and carries far less.</p>
-</div>
-</section>
-
-<section class="topic" id="s6">
-<h2><span class="n">6</span>Models and similitude</h2>
-<p>A law of physics cannot depend on the units it is written in. That one fact says which combinations of the variables can matter, and when a small model behaves like the full-size thing.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>A ship's drag depends on \(V\), \(L\), \(\rho\), \(\mu\) and \(g\): five variables in three base dimensions, mass, length and time. The dimension matrix has rank 3, so the drag coefficient can depend on only \(5 - 3 = 2\) independent groups:</p>
-\[
-\mathrm{Re} = \frac{VL}{\nu}, \qquad \mathrm{Fr} = \frac{V}{\sqrt{gL}}.
-\]
-<p>Re compares inertia with viscous force, Fr inertia with gravity. A model at scale \(\lambda = L_m/L_p\) matches Fr when \(V_m = V_p\sqrt\lambda\). Its Reynolds number is then</p>
-\[
-\frac{\mathrm{Re}_m}{\mathrm{Re}_p} = \lambda^{3/2}\,\frac{\nu_p}{\nu_m},
-\]
-<p>so matching both needs \(\nu_m = \lambda^{3/2}\nu_p\).</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · a 1/25 ship model</span>
-<p>A 100 m ship at 10 m/s, tested with a 4 m model. Matching Fr gives \(V_m = 10\sqrt{1/25} = 2\) m/s. In water the model's Reynolds number is \((1/25)^{3/2} = 1/125\) of the ship's: \(8.0\times10^6\) against \(1.0\times10^9\). Matching both would need \(\nu_m = 1.0\times10^{-6}/125 = 8.0\times10^{-9}\) m²/s, fourteen times thinner than mercury.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Running the model at the ship's own speed. Its waves then match a ship five times faster: the Froude number is \(\sqrt{25}\) times too big.</p>
-</div>
-</section>
-
-<section class="topic" id="s7">
-<h2><span class="n">7</span>Boundary layers</h2>
-<p>A stream sliding along a plate sticks to it at the surface and keeps its full speed a little way off. Between the two is a thin layer where viscosity matters. Outside it, the flow behaves as if it had none.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>In the layer, Navier–Stokes simplifies because it is thin: changes across it are far faster than changes along it. Prandtl's boundary-layer equations follow, and on a flat plate they have a solution of one shape, stretched as the layer grows. With \(u/U = f'(\eta)\) and \(\eta = y\sqrt{U/\nu x}\),</p>
-\[
-f''' + \tfrac12 f f'' = 0, \qquad f(0) = f'(0) = 0, \quad f'(\infty) = 1.
-\]
-<p>Solved numerically, it gives \(f'' = 0.332\) at the wall and \(f' = 0.99\) at \(\eta = 4.91\). So</p>
-\[
-\delta = \frac{4.91\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \tau_w = \frac{0.332\,\rho U^2}{\sqrt{\mathrm{Re}_x}}, \qquad \mathrm{Re}_x = \frac{Ux}{\nu}.
-\]
-<p>The layer grows as \(\sqrt x\) and thins as \(1/\sqrt U\). It stays laminar to about \(\mathrm{Re}_x = 5\times10^5\) on a smooth plate.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · air along a 1 m plate</span>
-<p>Air at 5 m/s, \(\nu = 1.54\times10^{-5}\) m²/s. At the trailing edge \(\mathrm{Re}_L = 5(1)/1.54\times10^{-5} = 3.25\times10^5\), still laminar, and</p>
-\[
-\delta = \frac{4.91(1)}{\sqrt{3.25\times10^5}} = 8.6\ \text{mm}.
-\]
-<p>Halfway along it is \(8.6/\sqrt2 = 6.1\) mm. At 10 m/s the layer turns turbulent at \(x = 5\times10^5\nu/U = 0.77\) m.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Scaling the layer with distance or speed directly. It goes as \(\sqrt{x}\) and \(1/\sqrt{U}\): twice the speed thins it by \(\sqrt2\), not by half.</p>
-</div>
-</section>
-
-<section class="topic" id="s8">
-<h2><span class="n">8</span>A system passing through a box</h2>
-<p>Newton's laws are written for a fixed lump of matter, a system. In a pump or a nozzle the matter keeps moving, so it is easier to watch a fixed region, a control volume. The Reynolds transport theorem turns a law for the system into one for the box.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Take the system to be the water in the box at time \(t\). A moment \(dt\) later it has moved on: it has left a sliver at the inlet face and filled a sliver past the outlet face. So its property \(B\) is what the box holds then, minus the inlet sliver, plus the outlet sliver. For one-dimensional flow with \(b\) per kilogram, each sliver holds \(\rho b\,uA\,dt\), and</p>
-\[
-\frac{dB_\text{sys}}{dt} = \frac{d}{dt}\int_\text{box}\rho b\,dV + \big(\rho b\,uA\big)_\text{out} - \big(\rho b\,uA\big)_\text{in}.
-\]
-<p>With \(b = 1\) it is the mass balance. With \(b = u\) the left side is the net force on the water, by Newton's second law. In three dimensions the flux term becomes \(\int_\text{CS}\rho b\,(\mathbf v\cdot\mathbf n)\,dA\).</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · a steady nozzle</span>
-<p>Water at 10 L/s flows steadily through a duct whose area falls from 0.02 m² to 0.005 m² over 2 m. A box holds the duct from 0.75 m to 1.25 m, where the areas are 0.014375 m² and 0.010625 m². The speeds are \(u = Q/A = 0.696\) m/s in and 0.941 m/s out. Nothing in the box changes, so with \(b = u\)</p>
-\[
-F = \rho Q\,(u_\text{out} - u_\text{in}) = 1000(0.01)(0.941 - 0.696) = 2.46\ \text{N}.
-\]
-<p>The walls and the pressure push the water in the box forward with 2.46 N, though the flow is steady.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Treating the box as the system. In steady flow nothing in the box changes, yet the water passing through it speeds up and needs a force. And when dye drifts into the box, the box gains dye while the water, which carries its dye with it, gains none.</p>
-</div>
-</section>
-
-<section class="topic" id="s9">
-<h2><span class="n">9</span>Momentum on a control volume</h2>
-<p>With momentum for the property in the transport theorem, the force on whatever is inside a control volume is the momentum flux out minus the momentum flux in. A jet turned by a vane is the plainest case.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Ride with a vane moving away at \(U\). The flow is steady, the water arrives at \(w = V - U\) and, with no friction and the same pressure all round, leaves at \(w\) turned through \(\theta\). Each second \(\dot m = \rho A w\) passes, so the force on the water is</p>
-\[
-\mathbf F_\text{water} = \dot m\,(\mathbf w_\text{out} - \mathbf w_\text{in}) = \rho A w^2\,(\cos\theta - 1,\ \sin\theta),
-\]
-<p>and the vane feels the opposite: \(F_x = \rho A w^2(1 - \cos\theta)\) along the jet. The relative speed enters twice, so half of it is a quarter of the force.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · a jet on a turning vane</span>
-<p>A 2 cm jet at 20 m/s: \(A = 3.14\times10^{-4}\) m² and \(\dot m = 998(3.14\times10^{-4})(20) = 6.27\) kg/s. A fixed vane turning it 180° feels</p>
-\[
-F_x = 6.27(20)(1 - \cos 180^\circ) = 250.8\ \text{N},
-\]
-<p>twice what a 90° vane feels. Running away at 10 m/s, it feels a quarter: 62.7 N.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the jet's own speed for a moving vane. The water meets the vane at \(V - U\), and only that much arrives each second: the force goes as \((V - U)^2\).</p>
-</div>
-</section>
-
-<section class="topic" id="s10">
-<h2><span class="n">10</span>Head loss in pipes</h2>
-<p>Friction at the wall turns some of a pipe flow's pressure into heat. As a height of fluid, that is the head loss, and it decides the pump a system needs.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Dimensional analysis says the pressure drop over a length \(L\) depends on \(L/D\), \(\mathrm{Re}\) and the wall's relative roughness \(\varepsilon/D\). Darcy–Weisbach puts it as</p>
-\[
-h_L = f\,\frac{L}{D}\,\frac{V^2}{2g}.
-\]
-<p>In laminar flow the Poiseuille profile gives \(f = 64/\mathrm{Re}\) exactly, so \(h_L \propto V\) and roughness does not enter. In turbulent flow Colebrook's equation, \(1/\sqrt f = -2\log_{10}\big(\varepsilon/3.7D + 2.51/(\mathrm{Re}\sqrt f)\big)\), gives an \(f\) that changes slowly with \(\mathrm{Re}\) and levels off in a rough pipe, so \(h_L\) grows nearly as \(V^2\). The Moody chart plots it.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · water in 5 cm steel</span>
-<p>2 L/s of water (\(\nu = 1.0\times10^{-6}\) m²/s) through 10 m of 5 cm commercial steel, \(\varepsilon = 0.045\) mm. \(V = 1.02\) m/s and \(\mathrm{Re} = 50{,}930\): turbulent. Colebrook gives \(f = 0.0237\), so</p>
-\[
-h_L = 0.0237\times\frac{10}{0.05}\times\frac{1.02^2}{2(9.81)} = 0.2505\ \text{m}.
-\]
-<p>At twice the flow the loss is 3.68 times as much; in a 1 mm-rough pipe, 3.97 times.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the Fanning friction factor in Darcy's equation. Fanning's is a quarter of Darcy's: laminar Fanning is \(16/\mathrm{Re}\). Check which a chart or formula gives.</p>
-</div>
-</section>
-
-<section class="topic" id="s12">
-<h2><span class="n">11</span>Pipe networks and pumps</h2>
-<p>A real system strings pipes together: in series, in parallel, branching to several outlets, with a pump to drive it all. Two rules and two curves settle it.</p>
-<div class="box why"><span class="tag">Derivation</span>
-<p>Pipes in series carry one flow and add their losses. Pipes in parallel run between the same two points, so they lose the same head, and their flows add:</p>
-\[
-h_{L,A}(Q_A) = h_{L,B}(Q_B), \qquad Q_A + Q_B = Q.
-\]
-<p>Each \(h_L = f(L/D)V^2/2g\) grows roughly as \(Q^2 L/D^5\), so a short or wide pipe takes more than its share of area suggests. The system needs a head that rises with flow, the lift plus every loss; a pump gives a head that falls with flow. They run where the two curves cross.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · two pipes to one shower</span>
-<p>A pump lifts water through a 20 mm trunk to a junction, then through a 15 mm pipe 10 m long (A) and a 10 mm bypass 2 m long (B) in parallel to a shower 6 m up. Both lose the same 4.56 m, which splits the flow 0.429 L/s through A and 0.355 L/s through B: 55% through A, not the 69% its area would give. The pump runs at 0.784 L/s and 32.7 m.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · the tap opens</span>
-<p>Open a downstairs tap at the junction halfway. The pump slides down its curve to 1.08 L/s, and the trunk's loss climbs to 11.9 m. The junction's head falls to 9.85 m, and the shower, which must still climb 6 m, gets only 0.327 L/s.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Splitting parallel flows evenly or by area. The split is whatever makes the losses equal; work it from \(h_L\), and remember every branch shares the trunk upstream.</p>
+<div class="box ex"><span class="tag">Worked example · a surging nozzle</span>
+<p>Same nozzle box at \(t = 1\) s, but now \(Q(t) = 0.01(1 + 0.5t)\) m³/s (\(Q = 15\) L/s, \(Q' = 5\) L/s²).</p>
+<ol>
+<li><b>Box storage term.</b> \(\rho Q' w = 1000(0.005)(0.5) = 2.50\text{ N}\).</li>
+<li><b>Convective flux term.</b> \(\rho Q^2(1/A_{\text{out}} - 1/A_{\text{in}}) = 5.52\text{ N}\).</li>
+<li><b>Sum (net force on water in box).</b> \(F = 2.50 + 5.52 = 8.02\text{ N}\).</li>
+</ol>
 </div>
 </section>
 
 <div class="part">
-  <div class="eyebrow">Part IV</div>
-  <h2>Bodies in a stream</h2>
+  <div class="eyebrow">Part III</div>
+  <h2>Momentum</h2>
 </div>
 
-<section class="topic" id="s13">
-<h2><span class="n">12</span>Drag and the drag crisis</h2>
-<p>A body in a stream feels a force along the flow, drag, and across it, lift. Both scale with the dynamic pressure \(\tfrac12\rho V^2\) and an area.</p>
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Linear momentum and moving vanes</h2>
+<p class="lead-in">Why does bouncing a water jet backward off a 180° cup push twice as hard as deflecting it sideways at 90°, and why does a single moving turbine bucket peak at one-third of the jet's speed?</p>
+<figure class="fig"><svg viewBox="0 0 360 155" role="img" aria-label="A water jet at speed V striking a curved vane moving at U and leaving turned through angle theta.">
+  <line x1="32" y1="108" x2="146" y2="108" stroke="var(--blue, #5b9cf6)" stroke-width="5"/>
+  <polygon points="154,108 140,101 140,115" fill="var(--blue, #5b9cf6)"/>
+  <path d="M 154 110 C 218 110 218 44 154 44" fill="none" stroke="var(--gold, #e5b84b)" stroke-width="5"/>
+  <line x1="154" y1="44" x2="80" y2="44" stroke="var(--blue, #5b9cf6)" stroke-width="5"/>
+  <polygon points="72,44 86,37 86,51" fill="var(--blue, #5b9cf6)"/>
+  <line x1="210" y1="76" x2="262" y2="76" stroke="var(--teal, #39b9a6)" stroke-width="2.2"/>
+  <polygon points="268,76 258,71 258,81" fill="var(--teal, #39b9a6)"/>
+  <text x="84" y="128" fill="var(--blue, #5b9cf6)" text-anchor="middle" font-size="10">jet in, V</text>
+  <text x="116" y="30" fill="var(--blue, #5b9cf6)" text-anchor="middle" font-size="10">turned 180°</text>
+  <text x="242" y="66" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="10">vane U</text>
+  <text x="275" y="120" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">w = V − U</text>
+</svg><figcaption>In the vane's frame, water enters at relative speed \(w = V - U\) and exits at the same speed turned through \(\theta\).</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Dimensional analysis leaves the force divided by \(\tfrac12\rho V^2A\) a function of the Reynolds number alone, for a given shape:</p>
+<p>In steady flow around a frictionless vane moving at \(U\) along the jet, water arrives at relative speed \(w = V - U\). The mass striking a single vane per second is \(\dot m = \rho A w\). Momentum along \(x\) changes by \(w\cos\theta - w\):</p>
 \[
-F_D = \tfrac12\,C_D(\text{Re})\,\rho V^2 A, \qquad F_L = \tfrac12\,C_L\,\rho V^2 A.
+F_x = \rho A (V - U)^2 (1 - \cos\theta).
 \]
-<p>For a sphere \(C_D\) is near 0.4 to 0.5 over \(10^3 < \text{Re} < 2 \times 10^5\). Near \(3 \times 10^5\) the boundary layer turns turbulent, clings longer to the back, and the wake narrows: \(C_D\) drops to about 0.1. Roughness brings that crisis to lower Re.</p>
+<p>The shaft power delivered to the moving vane is \(P = F_x U = \rho A (1 - \cos\theta) U(V - U)^2\). Setting \(dP/dU = 0\) gives peak single-vane power at \(U = V/3\).</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a football at 15 m/s</span>
-<p>A 220 mm ball at 15 m/s: \(\text{Re} = 15 \times 0.22/1.5 \times 10^{-5} = 2.2 \times 10^5\), \(C_D = 0.38\), \(A = 0.038\) m². So \(F_D = \tfrac12 \times 0.38 \times 1.2 \times 225 \times 0.038 = 2.0\) N. At 25 m/s, past the crisis, it is 1.5 N.</p>
+<div class="box ex"><span class="tag">Worked example · a fixed 180° turning vane</span>
+<p>A 2 cm water jet (\(\rho = 998\) kg/m³) at 20 m/s hits a fixed 180° cup.</p>
+<ol>
+<li><b>Mass flow.</b> \(A = \pi(0.02)^2/4 = 3.142\times 10^{-4}\text{ m}^2\), \(\dot m = 998 A(20) = 6.27\text{ kg/s}\).</li>
+<li><b>Force.</b> \(F_x = \dot m (20)(1 - (-1)) = 6.27\times 40 = 250.8\text{ N}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · peak power on a moving vane</span>
+<p>Let that same 180° vane move away at the single-vane optimum \(U = V/3 = 6.67\) m/s.</p>
+<ol>
+<li><b>Relative speed.</b> \(w = 20 - 6.67 = 13.33\) m/s (two-thirds of \(V\)).</li>
+<li><b>Force scales as \(w^2\).</b> \(F_x = 250.8\times (2/3)^2 = 111.5\text{ N}\).</li>
+<li><b>Power.</b> \(P = 111.5\times 6.67 = 743.2\text{ W}\), compared to 627 W at \(U = V/2\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Assuming drag always rises with speed. Across the drag crisis \(C_D\) falls faster than \(V^2\) rises. Dimples on a golf ball cause the crisis at its own speeds, which is why it flies further than a smooth one.</p>
+<p>Using \(V\) instead of \(V - U\), or assuming a single vane peaks at \(U = V/2\). Half the jet speed maximizes power only for a continuous wheel of blades where \(\dot m = \rho A V\) stays fixed (as in a Pelton turbine).</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Assumes atmospheric pressure around the entire free jet, uniform 1D velocity profiles, and zero skin friction on the vane surface.</p>
 </div>
 </section>
 
-<section class="topic" id="s11">
-<h2><span class="n">13</span>Formula sheet</h2>
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Formula sheet</h2>
 \[
-\frac{D\mathbf v}{Dt} = \frac{\partial\mathbf v}{\partial t} + (\mathbf v\cdot\nabla)\mathbf v, \qquad T = \int \frac{dx}{u}, \qquad \rho\,\frac{D\mathbf v}{Dt} = -\nabla p + \rho\,\mathbf g,
+a_x = \frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x}, \qquad \frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf{v}) = 0.
 \]
 \[
-\frac{\partial p}{\partial r} = \rho\,\frac{u^2}{r}, \qquad Vw = K\ln\frac{r_2}{r_1}, \qquad p_2 - p_1 = \frac{\rho K^2}{2}\left(\frac{1}{r_1^2} - \frac{1}{r_2^2}\right).
+\frac{dB_{\text{sys}}}{dt} = \frac{\partial}{\partial t}\int_{CV}\rho b\,dV + \int_{CS}\rho b(\mathbf{v}\cdot\mathbf{n})\,dA.
 \]
 \[
-u = \frac{\Delta p}{4\mu L}(R^2 - r^2), \qquad Q = \frac{\pi R^4\,\Delta p}{8\mu L}, \qquad q_\text{slot} = \frac{\Delta p\,h^3}{12\mu L}, \qquad Re = \frac{\rho V D}{\mu}.
+F_x = \rho A(V - U)^2(1 - \cos\theta), \qquad P = F_x U \quad (\text{single vane peak at } U = V/3).
 \]
-\[
-\#\Pi = n - r, \qquad \mathrm{Fr} = \frac{V}{\sqrt{gL}}, \qquad V_m = V_p\sqrt\lambda, \qquad \frac{\mathrm{Re}_m}{\mathrm{Re}_p} = \lambda^{3/2}\frac{\nu_p}{\nu_m}.
-\]
-\[
-\delta = \frac{4.91\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \tau_w = \frac{0.332\rho U^2}{\sqrt{\mathrm{Re}_x}}, \qquad C_f = \frac{1.328}{\sqrt{\mathrm{Re}_L}}.
-\]
-\[
-\frac{dB_\text{sys}}{dt} = \frac{d}{dt}\int_\text{CV}\rho b\,dV + \int_\text{CS}\rho b\,(\mathbf v\cdot\mathbf n)\,dA, \qquad F = \rho Q\,(u_\text{out} - u_\text{in})\ \text{(steady, one-dimensional)}.
-\]
-\[
-\sum\mathbf F = \sum_\text{out}\dot m\,\mathbf w - \sum_\text{in}\dot m\,\mathbf w, \qquad F_x = \rho A (V - U)^2(1 - \cos\theta)\ \text{(one vane)}.
-\]
-\[
-h_L = f\frac{L}{D}\frac{V^2}{2g}, \qquad f_\text{lam} = \frac{64}{\mathrm{Re}}, \qquad \frac{1}{\sqrt f} = -2\log_{10}\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\mathrm{Re}\sqrt f}\right).
-\]
-\[ F_D = \tfrac12 C_D\rho V^2 A, \qquad F_L = \tfrac12 C_L\rho V^2 A, \qquad \text{Re} = \frac{VD}{\nu}. \]
 </section>
 
 </main>
