@@ -32,7 +32,7 @@ export default makeLab({
   gapLimit: 2e-4,
   grip,
   predictions: [
-    { id: 'tunnel-width', scenario: 'thick', ask: 'The chance to pass is about 1 in 13,000. Make the barrier half as thick. What happens to the chance?', apply(s) { s.width = 0.25; }, watch: [{ id: 'T', label: 'The chance, times', get: (c) => c.T }], mode: 'dir', expect: { T: 'bigger' }, why: 'The chance falls as e^(−2κw). Half the width is the square root of that factor: about 230 times better, and not twice.' },
+    { id: 'tunnel-width', scenario: 'thick', ask: 'Electrons of 5 eV meet a wall 9.5 eV high and 0.5 nm thick. About 1 in 13,000 passes. Make the wall half as thick. What happens to the chance?', apply(s) { s.width = 0.25; }, watch: [{ id: 'T', label: 'The chance', get: (c) => c.T }], mode: 'dir', expect: { T: 'bigger' }, why: 'The chance falls as e^(−2κw). Half the width is the square root of that factor: about 230 times better, and not twice.' },
     { id: 'tunnel-over', scenario: 'over', ask: 'The electrons have more energy than the top. Does every one get past?', apply(s) { s.barrier = 7; }, watch: [{ id: 'R', label: 'Raise the top to 7 eV: the share turned back', get: (c) => c.R }], mode: 'dir', expect: { R: 'bigger' }, why: 'No. A wave is partly turned back wherever its wavelength changes. The change is bigger at the higher barrier.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {

@@ -24,7 +24,7 @@ export default makeLab({
   verify(s, c) { const e = turnBySteps([[0, 0], [1, 0]], [2 * Math.PI * s.f, 0, 2 * Math.PI * s.d], s.t, 3000); return Math.max(Math.abs(size2(e[0]) - c.flip), ...arrowOf(e).map((x, i) => Math.abs(x - c.arrow[i]))); },
   grip,
   predictions: [
-    { id: 'rabi-strong', scenario: 'pi', ask: 'This pulse flips the spin fully. Keep its length and make the drive twice as strong. What happens to the chance of finding it flipped?', apply(s) { s.f = 1; }, watch: [{ id: 'p', label: 'The chance of a flip', get: (c) => c.flip }], mode: 'dir', expect: { p: 'smaller' }, why: 'Twice the drive turns it twice as fast, so it goes up and comes all the way back down.' },
+    { id: 'rabi-strong', scenario: 'pi', ask: 'On resonance, a pulse of 1 µs flips the spin fully. Keep its length and make the drive twice as strong. What happens to the chance of finding it flipped?', apply(s) { s.f = 1; }, watch: [{ id: 'p', label: 'The chance of a flip', get: (c) => c.flip }], mode: 'dir', expect: { p: 'smaller' }, why: 'Twice the drive turns it twice as fast, so it goes up and comes all the way back down.' },
     { id: 'rabi-detune', scenario: 'base', ask: 'Detune the drive by 1 MHz, twice its strength. What happens to the highest chance it ever reaches?', apply(s) { s.d = 1; }, watch: [{ id: 'm', label: 'The highest chance', get: (c) => c.top }], mode: 'dir', expect: { m: 'smaller' }, why: 'The arrow now turns about a tilted axis, so it never reaches the top. The best is f²/(f² + δ²), here one in five.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {

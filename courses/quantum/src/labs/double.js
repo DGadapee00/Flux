@@ -69,7 +69,7 @@ export default makeLab({
   live: (s, c) => [['Lower level E₊', `${f3(c.lo.E)} eV`], ['Upper level E₋', `${f3(c.hi.E)} eV`], ['Gap', `${f3(c.micro)} meV`], ['Period', fs(c.period)], ['In the left well now', pc(c.now)]],
   coach(s, c) {
     if (c.micro < 5) return { title: 'Nearly cut off', body: 'The gap is tiny and the slosh takes long. In ammonia the nitrogen passes through the plane of its hydrogens this way, there and back 24 billion times a second.' };
-    if (s.Vb < 2 && s.w < 0.1) return { title: 'Hardly a barrier', body: 'The two levels are far apart, close to levels 1 and 2 of one wide box.' };
+    if (s.Vb < 2 && s.w < 0.1) return { title: 'Hardly a barrier', body: 'The two levels are far apart, as in one wide box. The low barrier lifts the lower one and hardly touches the upper one, which is zero in the middle.' };
     return { title: 'Two energies make a clock', body: 'Each level alone stands still. Together their phases drift apart at the rate gap/ħ, and the electron swings from side to side.' };
   },
 });

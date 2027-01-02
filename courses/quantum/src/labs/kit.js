@@ -24,7 +24,7 @@ export function f3(x) {
   return `${sign}${Number((a / 10 ** e).toPrecision(3))} × ${raise(e)}`;
 }
 /** A probability as a percentage. */
-export const pc = (p) => (p < 1e-4 && p > 1e-14 ? f3(p) : p > 0.99995 && p < 1 - 1e-9 ? '> 99.99%' : `${Number((100 * p).toFixed(p < 0.01 ? 2 : 1))}%`);
+export const pc = (p) => (p < 1e-4 && p > 1e-14 ? f3(p) : p > 0.9995 && p < 1 - 1e-9 ? (p > 0.9999 ? '> 99.99%' : '> 99.9%') : `${Number((100 * p).toFixed(p < 0.01 ? 2 : 1))}%`);
 
 /** Words at a point in pixels. */
 export function words(ctx, text, x, y, { color = C.muted, align = 'center', bold = false, edge = true, size = 12 } = {}) {
@@ -133,7 +133,7 @@ export const samples = (f, a, b, n = 240) => Array.from({ length: n + 1 }, (_, i
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Makes a lab. `sliders` and `scenarios` are data: each scenario holds a value forevery key. `clock`
+ * Makes a lab. `sliders` and `scenarios` are data: each scenario holds a value for every key. `clock`
  * gives a lab that moves its time key, end and rate. `live` and `read` return [name, value] rows.
  * `verify(state)` is the second method: the largest relative gap it finds. The tests run it.
  */

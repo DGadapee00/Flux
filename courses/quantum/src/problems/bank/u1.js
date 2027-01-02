@@ -23,7 +23,7 @@ export default [
   }),
   base('6', '1.1', 'born', {
     title: 'Could this be a wave function?', kind: 'conceptual', level: 2,
-    vars: { f: choice(['edge', 'zero for x below 0, and then e^(−x/d) from x = 0 on, with a jump at 0'], ['grow', 'e^(+x/d) forevery x, growing to the right'], ['bell', 'e^(−x²/d²) forevery x'], ['plane', 'e^(ikx) forevery x']) },
+    vars: { f: choice(['edge', 'zero for x below 0, and then e^(−x/d) from x = 0 on, with a jump at 0'], ['grow', 'e^(+x/d) for every x, growing to the right'], ['bell', 'e^(−x²/d²) for every x'], ['plane', 'e^(ikx) for every x']) },
     text: (T) => `A friend proposes this ψ for a free electron, up to a constant in front: ${T.f}. The length d is 0.3 nm. Is it allowed?`,
     parts: [pick('a', 'the verdict', [
       ['yes', 'Allowed: it has no jump, and its total area under |ψ|² is finite', 'That is the bell. A constant in front can then make the area 1.'],

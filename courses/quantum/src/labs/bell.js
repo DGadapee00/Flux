@@ -77,7 +77,7 @@ export default makeLab({
   law: () => [String.raw`E(a,b)=-\cos(a-b)`, String.raw`S=|E(a,b)-E(a,b')+E(a',b)+E(a',b')|`],
   live: (s, c) => [['S', f3(c.S)], ['Most a plan can reach', '2'], ['E(a, b)', f3(c.E.ab)], ['Same result at a and b', pc(c.same)], ['Most the spins can reach', '2.83']],
   coach(s, c) {
-    if (c.S > 2.001) return { title: 'No list could do this', body: 'If each spin carried a list of answers forevery angle, S would be 2 at most. The spins pass it. They are in one state, and neither has an answer of its own until it is measured.' };
+    if (c.S > 2.001) return { title: 'No list could do this', body: 'If each spin carried a list of answers for every angle, S would be 2 at most. The spins pass it. They are in one state, and neither has an answer of its own until it is measured.' };
     return { title: 'A plan could do this', body: 'S is 2 or less here, so these settings prove nothing. Set b and b′ halfway between a and a′, on both sides.' };
   },
 });

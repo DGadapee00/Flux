@@ -74,7 +74,7 @@ export default makeLab({
     const k = Math.min((Q.y1 - Q.y0) / 9.2, (Q.x1 - Q.x0) / 5.6);
     const [ox, oy] = [(Q.x0 + Q.x1) / 2 - 2.1 * k, (Q.y0 + Q.y1) / 2];
     shaft(ctx, ox, oy + 4.5 * k, ox, oy - 4.6 * k, alpha(C.text, 0.6), 1.3);
-    words(ctx, small ? 'Lz, ħ' : 'Lz, in ħ', ox + 8, oy - 4.5 * k, { align: 'left', color: C.text });
+    words(ctx, small ? 'Lz, ħ' : 'Lz, in ħ', ox + 8, oy - 4.5 * k - 8, { align: 'left', color: C.text });
     for (let m = -s.l; m <= s.l; m++) {
       stroke(ctx, [[ox, oy - m * k], [ox + Math.sqrt(Math.max(0, c.L2 - m * m)) * k, oy - m * k]], alpha(C.text, 0.35), { width: 1, dash: [3, 3] });
       words(ctx, signed(m), ox - 6, oy - m * k, { align: 'right', color: m === s.m ? C.yellow : C.muted });

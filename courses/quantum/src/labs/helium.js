@@ -63,7 +63,7 @@ export default makeLab({
     const p = [Q.X(s.z), Q.Y(c.E)];
     bead(ctx, ...p);
     grip.list.push({ x: p[0], y: p[1], r: 40, move: (st, x) => set(st, Q.X.invert(x)) });
-    words(ctx, small ? `real ${c.real}` : `measured: ${c.real.toFixed(1).replace('-', '−')} eV`, Q.box.x1, Q.Y(c.real) + 12, { color: C.pink, align: 'right' });
+    words(ctx, small ? `real −${Math.abs(c.real).toFixed(1)}` : `measured: ${c.real.toFixed(1).replace('-', '−')} eV`, Q.box.x1, Q.Y(c.real) + 12, { color: C.pink, align: 'right' });
     words(ctx, `${f3(c.E)} eV`, Q.box.x1, Q.box.y0 - 12, { color: C.yellow, align: 'right', bold: true });
   },
   law: () => [String.raw`E(z)=13.6\left(2z^2-4Zz+\tfrac54z\right)\ \mathrm{eV}`, String.raw`z_\text{best}=Z-\tfrac5{16}`],

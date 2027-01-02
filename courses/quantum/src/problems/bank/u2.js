@@ -63,7 +63,7 @@ export default [
       ['2', 'They become about 200 times smaller', 'Right for the muon. The waves that fit are the same, and E = ħ²k²/2m has the mass below.'],
     ], ($) => ({ half: '1', mass: '2', lift: '0' })[$.q])],
     hints: ['Does the change alter the waves that fit, the mass, or only where you count energy from?', 'E = (ħ²/2m)(nπ/L)² above the floor.'],
-    steps: ($) => [{ half: 'L is halved, so 1/L² is four times as large, forevery level and every step.', mass: 'The wavelengths are fixed by the walls. The energy goes as 1/m.', lift: 'Counted from the floor nothing has changed. Only steps give light, so the colors are the same.' }[$.q]],
+    steps: ($) => [{ half: 'L is halved, so 1/L² is four times as large, for every level and every step.', mass: 'The wavelengths are fixed by the walls. The energy goes as 1/m.', lift: 'Counted from the floor nothing has changed. Only steps give light, so the colors are the same.' }[$.q]],
   }),
   base('5', '2.1', 'box', {
     title: 'The size of a box from its color', lab: 'well', level: 2,
@@ -108,7 +108,7 @@ export default [
       ['free', 'Every energy is allowed, and the wave waves on both sides', 'Above the rim there is no growing part to avoid. The electron is free to leave.'],
     ], ($) => ({ between: 'one', edge: 'long', deeper: 'up', above: 'free' })[$.q])],
     hints: ['Outside the well, compare E with V₀. Is the solution a wave or an exponential?', 'For an exponential, ask how fast it falls: κ = √(2m(V₀ − E))/ħ.'],
-    steps: ($) => [{ between: 'Up at one energy and down at the next: in between the wave does neither.', edge: 'V₀ − E is nearly zero, so κ is nearly zero. The tail is long.', deeper: 'The arcsine term in kL = nπ − 2 arcsin(k/k₀) shrinks as k₀ grows. So k grows toward nπ/L.', above: 'With E > V₀ the equation outside is ψ″ = −q²ψ. Its solutions are waves forevery E.' }[$.q]],
+    steps: ($) => [{ between: 'Up at one energy and down at the next: in between the wave does neither.', edge: 'V₀ − E is nearly zero, so κ is nearly zero. The tail is long.', deeper: 'The arcsine term in kL = nπ − 2 arcsin(k/k₀) shrinks as k₀ grows. So k grows toward nπ/L.', above: 'With E > V₀ the equation outside is ψ″ = −q²ψ. Its solutions are waves for every E.' }[$.q]],
   }),
   base('8', '2.2', 'wall', {
     title: 'Depth from two clues', lab: 'finite', level: 3,

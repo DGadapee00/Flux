@@ -78,6 +78,7 @@ export default makeLab({
   live: (s, c) => [['Half-life', span(c.logT)], ['Chance at each try', `${f3(10 ** (c.logP - Math.floor(c.logP)))} × ${raise(Math.floor(c.logP))}`], ['Exponent G', f3(c.G)], ['Tries each second', f3(c.tries)], ['Wall ends at b', `${f3(c.far)} fm`]],
   coach(s, c) {
     if (c.G < 40) return { title: 'Gone in a blink', body: 'A higher level meets a thinner wall. The particle still fails to get out most of the time, but it tries about 10²¹ times each second.' };
+    if (s.Zd === 82 && s.Q < 5.7) return { title: 'A miss', body: 'The diamonds stand above the curve. Polonium-210 lives about 40 times longer than the model says. The model takes the alpha particle as ready made, and here it forms less easily.' };
     return { title: 'A long wait', body: 'The particle strikes the wall about 10²¹ times each second and almost always fails. The thickness of the wall sits in an exponent, and so does its height.' };
   },
 });
