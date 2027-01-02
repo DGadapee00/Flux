@@ -126,6 +126,8 @@ export function sceneIn(B, rect, bounds, pad = 18) {
   const my = (bounds.y0 + bounds.y1) / 2;
   const X = (v) => cx + (v - mx) * k;
   const Y = (v) => cy - (v - my) * k;
+  X.invert = (p) => mx + (p - cx) / (k || 1);
+  Y.invert = (p) => my - (p - cy) / (k || 1);
   return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, k };
 }
 
@@ -366,3 +368,25 @@ export function note(P, text, x, y, { color = C.muted, dx = 6, dy = -6, align = 
   const py = Math.min(Math.max(Y(y) + dy, box.y0 + 10), box.y1 - 4);
   ctx.fillText(text, px, py);
 }
+
+/** Circle in scene coordinates (centered at [cx, cy], radius r in model units). */
+export function circle(P, [cx, cy], r, { fill = null, stroke = C.text, width = 1.5, dash = null } = {}) {
+  const { ctx, X, Y } = P;
+  const rx = Math.abs(X(cx + r) - X(cx));
+  const ry = Math.abs(Y(cy + r) - Y(cy));
+  ctx.save();
+  ctx.beginPath();
+  ctx.ellipse(X(cx), Y(cy), rx, ry, 0, 0, Math.PI * 2);
+  if (fill) {
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    if (dash) ctx.setLineDash(dash);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+

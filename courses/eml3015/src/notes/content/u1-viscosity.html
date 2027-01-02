@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Viscosity and shear</title>
+<title>Fluid properties, viscosity, and surface tension</title>
 </head>
 <body>
 <header class="top">
   <div class="eyebrow">EML 3015 · Fluids · Unit 1 · Cleynen, Fluid Dynamics for Engineers, ch. 5</div>
-  <h1>Viscosity and shear</h1>
-  <p class="lede">What makes a fluid resist being sheared, why that is not the same as being heavy, and how a moving wall drags the fluid next to it into motion.</p>
+  <h1>Fluid properties, viscosity, and surface tension</h1>
+  <p class="lede">Why a fluid resists being sheared even though it cannot hold a shape at rest, how fast a moving wall sets the gap in motion, how rotating viscometers measure non-Newtonian fluids, and why liquid climbs a thin glass tube.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,95 +16,263 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · Shear</h3>
+    <h3>Part I · Shear and diffusion</h3>
     <a href="#s1"><span>1</span>Viscosity: stress from a velocity gradient</a>
     <a href="#s2"><span>2</span>Momentum spreads in from the wall</a>
-    <h3>Part II · Surfaces</h3>
-    <a href="#s4"><span>3</span>Surface tension and capillary rise</a>
+    <h3>Part II · Rotating gaps and rheology</h3>
+    <a href="#s3"><span>3</span>Rotating viscometers and rheology</a>
+    <h3>Part III · Curved interfaces</h3>
+    <a href="#s4"><span>4</span>Surface tension and capillary rise</a>
     <h3>Reference</h3>
-    <a href="#s3"><span>4</span>Formula sheet</a>
+    <a href="#s5"><span>5</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
   <div class="eyebrow">Part I</div>
-  <h2>Shear</h2>
+  <h2>Shear and diffusion</h2>
 </div>
 
 <section class="topic" id="s1">
 <h2><span class="n">1</span>Viscosity: stress from a velocity gradient</h2>
-<p>A fluid sticks to every surface it touches. Drag a plate at speed \(U\) over a thin layer of thickness \(h\), with a still wall below, and the fluid's speed runs from 0 at the wall to \(U\) at the plate. Each layer slides over the one beneath it.</p>
-<p>Sliding layers rub. The stress between them is proportional to how fast the speed changes across the layer, and the constant is the viscosity \(\mu\).</p>
+<p class="lead-in">Why does dragging a flat plate across a puddle take force, even though the water can never stop the plate permanently?</p>
+<p>A fluid sticks to every solid wall it touches: the <b>no-slip condition</b>. Drag a plate at speed \(U\) over a thin layer of thickness \(h\), with a still floor underneath. The fluid at the floor stays at rest; the fluid touching the plate moves at \(U\). Every thin sheet in between slides over the one below it.</p>
+<p>A solid resists strain (how far you deform it). A fluid resists strain rate (how fast neighboring layers slide past each other). The proportionality constant between shear stress and velocity gradient is the dynamic viscosity \(\mu\), measured in Pa·s.</p>
+<figure class="fig"><svg viewBox="0 0 360 175" role="img" aria-label="Plane Couette flow: a still floor at y=0, a moving plate at y=h traveling at speed U, and a linear velocity profile between them.">
+  <rect x="44" y="42" width="272" height="88" fill="var(--blue, #5b9cf6)" fill-opacity="0.14"/>
+  <line x1="36" y1="130" x2="324" y2="130" stroke="var(--text, #e8eaf0)" stroke-width="2.5"/>
+  <line x1="36" y1="42" x2="324" y2="42" stroke="var(--gold, #e5b84b)" stroke-width="3.5"/>
+  <line x1="90" y1="130" x2="90" y2="34" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="90" y1="130" x2="210" y2="42" stroke="var(--teal, #39b9a6)" stroke-width="2.2"/>
+  <line x1="90" y1="108" x2="120" y2="108" stroke="var(--field, #56a8f5)" stroke-width="1.5"/>
+  <line x1="90" y1="86" x2="150" y2="86" stroke="var(--field, #56a8f5)" stroke-width="1.5"/>
+  <line x1="90" y1="64" x2="180" y2="64" stroke="var(--field, #56a8f5)" stroke-width="1.5"/>
+  <line x1="210" y1="28" x2="270" y2="28" stroke="var(--gold, #e5b84b)" stroke-width="2"/>
+  <polygon points="274,28 264,23 264,33" fill="var(--gold, #e5b84b)"/>
+  <text x="242" y="20" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="11">U</text>
+  <text x="150" y="148" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="11">still floor, u = 0</text>
+  <text x="24" y="88" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="11">h</text>
+  <line x1="30" y1="44" x2="30" y2="128" stroke="var(--text-muted, #9aa3b2)" stroke-width="1"/>
+  <text x="220" y="96" fill="var(--teal, #39b9a6)" text-anchor="start" font-size="11">u(y) = U y/h</text>
+  <text x="90" y="164" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">τ = μ du/dy</text>
+</svg><figcaption>Steady laminar flow between a still floor and a moving plate. Velocity increases linearly across the gap \(h\).</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
+<p>In a Newtonian fluid, shear stress scales linearly with the local velocity gradient:</p>
 \[
-\tau = \mu\,\frac{du}{dy}, \qquad \text{and with a straight-line profile } \frac{du}{dy} = \frac{U}{h}, \text{ so } \tau = \mu\,\frac{U}{h}.
+\tau = \mu\,\frac{du}{dy}.
 \]
-<p>The force on a plate of area \(A\) is \(\tau A\).</p>
+<p>For steady flow with no pressure gradient along the gap, forces on each thin sheet balance, so \(\tau\) is constant across \(y\). That makes \(du/dy\) constant, so the profile is a straight line \(u(y) = U y/h\):</p>
+\[
+\tau = \mu\,\frac{U}{h}, \qquad F = \tau A = \mu A\,\frac{U}{h}.
+\]
 </div>
 <div class="box ex"><span class="tag">Worked example · water under a plate</span>
-<p>A plate moves at 0.5 m/s over a 2 mm layer of water, with \(\mu = 1.0016\times10^{-3}\) Pa·s. The stress is \(1.0016\times10^{-3} \times 0.5/0.002 = 0.250\) Pa. On a 0.1 m² plate that is a force of 0.025 N.</p>
+<p>A 0.1 m² plate moves at 0.5 m/s over a 2 mm layer of water at 20 °C (\(\mu = 1.0016\times10^{-3}\) Pa·s). Find the stress and drag force.</p>
+<ol>
+<li><b>Convert the gap to metres.</b> \(h = 2\text{ mm} = 0.002\text{ m}\).</li>
+<li><b>Compute the velocity gradient.</b> \(\dot\gamma = U/h = 0.5/0.002 = 250\text{ s}^{-1}\).</li>
+<li><b>Multiply by \(\mu\).</b> \(\tau = 1.0016\times10^{-3}\times 250 = 0.2504\text{ Pa}\).</li>
+<li><b>Multiply by area.</b> \(F = 0.2504\times 0.1 = 0.02504\text{ N}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · mercury under the same plate</span>
+<p>Replace water with mercury (\(\rho = 13534\) kg/m³, \(\mu = 1.526\times10^{-3}\) Pa·s) under the exact same plate, speed, and gap.</p>
+<ol>
+<li><b>Ignore density for steady shear.</b> Steady Couette stress depends only on \(\mu\), \(U\), and \(h\).</li>
+<li><b>Apply Newton's law of viscosity.</b> \(\tau = 1.526\times10^{-3}\times 0.5/0.002 = 0.3815\text{ Pa}\).</li>
+<li><b>Compare with water.</b> Mercury is 13.5 times denser, yet its stress is only \(1.526/1.0016 = 1.52\) times larger.</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking viscosity as how heavy a fluid is. Mercury is 13.5 times denser than water, but its viscosity is only 1.5 times bigger, so under the same plate the stress is only 1.5 times bigger: 0.38 Pa.</p>
+<p>Equating "heavy" with "thick". Density \(\rho\) measures mass per unit volume; dynamic viscosity \(\mu\) measures resistance to sliding shear. Mercury is far denser than olive oil, yet olive oil is almost 37 times more viscous than mercury.</p>
 </div>
 <div class="box key"><span class="tag">Key idea</span>
-<p>The stress depends on the gradient \(U/h\), not on the speed alone. Halve the gap and the stress doubles.</p>
+<p>Shear stress follows the gradient \(U/h\), not the speed \(U\) alone. Halving the gap doubles the drag force.</p>
 </div>
 </section>
 
 <section class="topic" id="s2">
 <h2><span class="n">2</span>Momentum spreads in from the wall</h2>
-<p>Start the plate from rest. At first only the fluid touching it moves. The moving layer drags the next, and motion spreads into the gap. This is diffusion of momentum, and it obeys the same equation as heat spreading through a rod.</p>
+<p class="lead-in">If you yank a plate from rest, why does the fluid near the floor not jump immediately, and why does thick glycerol settle faster than runny water?</p>
+<p>At the instant the plate starts moving, only the molecular layer touching it has speed \(U\). Viscous stress pulls the next sheet forward, accelerating its mass. Motion diffuses downward from the moving plate into the gap, governed by the same diffusion equation as heat in a slab.</p>
 <div class="box why"><span class="tag">Derivation</span>
+<p>Applying Newton's second law to a thin horizontal fluid sheet of thickness \(dy\) and density \(\rho\):</p>
 \[
-\frac{\partial u}{\partial t} = \nu\,\frac{\partial^2 u}{\partial y^2}, \qquad \nu = \frac{\mu}{\rho}.
+\rho\,\frac{\partial u}{\partial t} = \frac{\partial \tau}{\partial y} = \mu\,\frac{\partial^2 u}{\partial y^2}.
 \]
-<p>The kinematic viscosity \(\nu\) sets how fast motion spreads. Across a gap \(h\) the slowest part of the start-up dies away on a time \(h^2/(\pi^2\nu)\). The profile is within 1% of its straight line after \(t_1 = \dfrac{h^2}{\pi^2\nu}\ln\dfrac{200}{\pi}\).</p>
+<p>Dividing by \(\rho\) defines the <b>kinematic viscosity</b> \(\nu = \mu/\rho\) (units m²/s):</p>
+\[
+\frac{\partial u}{\partial t} = \nu\,\frac{\partial^2 u}{\partial y^2}.
+\]
+<p>The slowest Fourier sine mode across gap \(h\) decays as \(\exp(-\pi^2 \nu t / h^2)\). Its amplitude drops below 1% of the steady profile after</p>
+\[
+t_1 = \frac{h^2}{\pi^2 \nu}\ln\!\left(\frac{200}{\pi}\right).
+\]
 </div>
 <div class="box ex"><span class="tag">Worked example · water settles</span>
-<p>For water, \(\nu = 1.002\times10^{-6}\) m²/s. Across a 2 mm gap, \(t_1 = \dfrac{(0.002)^2}{\pi^2 \times 1.002\times10^{-6}}\ln\dfrac{200}{\pi} = 1.68\) s.</p>
+<p>Find how long a 2 mm layer of water (\(\nu = 1.004\times10^{-6}\) m²/s) takes to reach within 1% of a straight-line profile.</p>
+<ol>
+<li><b>Square the gap.</b> \(h^2 = (0.002)^2 = 4.0\times10^{-6}\text{ m}^2\).</li>
+<li><b>Compute the decay constant.</b> \(h^2/(\pi^2\nu) = 4.0\times10^{-6}/(9.8696\times 1.004\times10^{-6}) = 0.404\text{ s}\).</li>
+<li><b>Multiply by the 1% factor.</b> \(\ln(200/\pi) = 4.154\), so \(t_1 = 0.404\times 4.154 = 1.68\text{ s}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · glycerol settles fast</span>
+<p>Repeat for glycerol (\(\mu = 1.412\) Pa·s, \(\rho = 1261\) kg/m³) across the same 2 mm gap.</p>
+<ol>
+<li><b>Find kinematic viscosity.</b> \(\nu = 1.412/1261 = 1.120\times10^{-3}\text{ m}^2/\text{s}\).</li>
+<li><b>Compare with water.</b> Glycerol diffuses momentum about 1,116 times faster than water.</li>
+<li><b>Compute settling time.</b> \(t_1 = 1.68 / 1116 = 0.00150\text{ s} = 1.50\text{ ms}\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Expecting a thick fluid to respond slowly. Glycerol is 1,400 times more viscous than water and only 26% denser, so its \(\nu\) is about 1,100 times bigger. The same gap settles in 1.5 ms, where water takes 1.7 s.</p>
+<p>Using \(\mu\) instead of \(\nu\) in the diffusion time. A fluid with high \(\mu\) passes force strongly relative to its inertia \(\rho\), so the whole gap locks into the steady linear profile much sooner.</p>
 </div>
 <div class="box out"><span class="tag">What the model leaves out</span>
-<p>The fluid is Newtonian and the flow laminar, with no edges or end walls. Honey, paint and blood change viscosity as they are sheared.</p>
+<p>This startup solution assumes laminar, one-dimensional flow with no side walls, no viscous heating, and constant fluid properties. At high speeds or wide gaps, inertia destabilizes the laminar layers.</p>
 </div>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part II</div>
-  <h2>Surfaces</h2>
+  <h2>Rotating gaps and rheology</h2>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Rotating viscometers and rheology</h2>
+<p class="lead-in">Flat plates run out of room fast. How do engineers measure viscosity continuously in a compact benchtop instrument, and what if \(\mu\) changes as you stir faster?</p>
+<p>A <b>concentric-cylinder viscometer</b> traps fluid inside the annular gap between a fixed outer cup of radius \(R_2\) and a spinning inner cylinder of radius \(R_1\) and wetted length \(L\). Torque \(T\) on the inner spindle reveals the shear stress without ever running out of track length.</p>
+<figure class="fig"><svg viewBox="0 0 360 175" role="img" aria-label="Cross-section of a concentric-cylinder viscometer on the left, and Newtonian versus shear-thinning and shear-thickening flow curves on the right.">
+  <circle cx="92" cy="88" r="58" fill="var(--blue, #5b9cf6)" fill-opacity="0.16" stroke="var(--text, #e8eaf0)" stroke-width="2"/>
+  <circle cx="92" cy="88" r="42" fill="var(--gold, #e5b84b)" fill-opacity="0.24" stroke="var(--gold, #e5b84b)" stroke-width="2"/>
+  <line x1="92" y1="88" x2="128" y2="68" stroke="var(--gold, #e5b84b)" stroke-width="1.5"/>
+  <text x="92" y="92" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="11">R₁, ω</text>
+  <text x="92" y="160" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">outer cup R₂ (fixed)</text>
+  <line x1="196" y1="138" x2="340" y2="138" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="196" y1="138" x2="196" y2="24" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="196" y1="138" x2="328" y2="42" stroke="var(--teal, #39b9a6)" stroke-width="2"/>
+  <path d="M 196 138 Q 230 72 328 60" fill="none" stroke="var(--field, #56a8f5)" stroke-width="2"/>
+  <path d="M 196 138 Q 275 130 328 28" fill="none" stroke="var(--copper, #d97b4c)" stroke-width="2"/>
+  <text x="330" y="152" fill="var(--text-muted, #9aa3b2)" text-anchor="end" font-size="10">γ̇</text>
+  <text x="188" y="32" fill="var(--text-muted, #9aa3b2)" text-anchor="end" font-size="10">τ</text>
+  <text x="276" y="30" fill="var(--copper, #d97b4c)" text-anchor="middle" font-size="9">n &gt; 1</text>
+  <text x="315" y="75" fill="var(--field, #56a8f5)" text-anchor="middle" font-size="9">n &lt; 1</text>
+  <text x="242" y="88" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="9">n = 1</text>
+</svg><figcaption>Left: fluid fills the gap \(h = R_2 - R_1\). Right: shear-thinning (\(n &lt; 1\)), Newtonian (\(n = 1\)), and shear-thickening (\(n &gt; 1\)) curves.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>With no azimuthal pressure gradient, steady torque \(T\) must be the same on every cylindrical fluid shell of radius \(r\), so \(\tau(r) = T/(2\pi r^2 L)\). In a Newtonian fluid the shear rate is \(\dot\gamma = -r\,d(\omega)/dr\), giving</p>
+\[
+\frac{d\omega}{dr} = -\frac{T}{2\pi \mu L r^3}.
+\]
+<p>Integrating from \(\omega = \omega_1\) at \(r = R_1\) to \(\omega = 0\) at \(r = R_2\):</p>
+\[
+T = \frac{4\pi\mu\omega_1 L R_1^2 R_2^2}{R_2^2 - R_1^2}.
+\]
+<p>When the gap \(h = R_2 - R_1 \ll R_1\), this approaches the flat-plate approximation \(T_{\text{approx}} = \mu(\omega_1 R_1/h)(2\pi R_1 L)R_1\). For non-Newtonian fluids, the <b>Herschel-Bulkley model</b> writes</p>
+\[
+\tau = \tau_0 + K\,\dot\gamma^{\,n}, \qquad \mu_{\text{app}} = \frac{\tau}{\dot\gamma}.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · oil in a 4 mm viscometer gap</span>
+<p>Motor oil (\(\mu = 0.24\) Pa·s) fills a cup with \(R_2 = 50\) mm, \(R_1 = 46\) mm, and \(L = 0.12\) m. The inner cylinder spins at \(\omega = 12\) rad/s. Compare exact torque with the narrow-gap formula.</p>
+<ol>
+<li><b>Exact torque.</b> \(R_1^2 R_2^2/(R_2^2 - R_1^2) = (0.046^2 \times 0.050^2)/(0.050^2 - 0.046^2) = 0.01378\text{ m}^2\). Multiplying by \(4\pi(0.24)(12)(0.12)\) gives \(T = 0.05983\text{ N}\cdot\text{m} = 59.83\text{ mN}\cdot\text{m}\).</li>
+<li><b>Narrow-gap estimate.</b> \(T_{\text{approx}} = (0.24)(12\times 0.046/0.004)(2\pi\times 0.046\times 0.12)(0.046) = 52.84\text{ mN}\cdot\text{m}\).</li>
+<li><b>Check the error.</b> Even with an 8.7% gap ratio, the flat-plate formula underestimates torque by 11.7%.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · paint thins as speed doubles</span>
+<p>Latex paint follows a power law with \(K = 3.2\) Pa·s\(^{0.55}\), \(n = 0.55\), \(\tau_0 = 0\). In the same 4 mm gap, the inner speed doubles from 12 rad/s to 24 rad/s.</p>
+<ol>
+<li><b>Shear rate at 12 rad/s.</b> \(\dot\gamma \approx \omega R_1/h = 12(0.046)/0.004 = 138\text{ s}^{-1}\). Then \(\tau = 3.2(138)^{0.55} = 48.09\text{ Pa}\) and \(\mu_{\text{app}} = 48.09/138 = 0.349\text{ Pa}\cdot\text{s}\).</li>
+<li><b>Shear rate at 24 rad/s.</b> \(\dot\gamma = 276\text{ s}^{-1}\), \(\tau = 3.2(276)^{0.55} = 70.41\text{ Pa}\).</li>
+<li><b>Apparent viscosity drops.</b> \(\mu_{\text{app}} = 70.41/276 = 0.255\text{ Pa}\cdot\text{s}\), down by \(2^{-0.45} = 0.732\).</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using the flat-plate formula on a wide annulus. Because shear stress falls as \(1/r^2\) outward, evaluating velocity gradient only at \(R_1\) misses curvature and introduces large torque error when \(h/R_1\) exceeds a few percent. Also check the Taylor number \(Ta = \rho^2\omega^2 R_1 h^3/\mu^2\); above 1,700, Taylor vortices invalidate laminar Couette flow.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>End effects on the flat bottom of the spindle add extra drag unless a recessed cavity traps an air bubble. Viscous dissipation also warms thin oil gaps, lowering \(\mu\) over time.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>Curved interfaces</h2>
 </div>
 
 <section class="topic" id="s4">
-<h2><span class="n">3</span>Surface tension and capillary rise</h2>
-<p>A liquid surface pulls along itself with a force \(\sigma\) per unit length. Curved, it holds a pressure jump across it.</p>
+<h2><span class="n">4</span>Surface tension and capillary rise</h2>
+<p class="lead-in">Why does water creep upward inside a narrow drinking straw while mercury dips below the surface of its dish?</p>
+<p>Molecules in the bulk liquid pull on neighbors in every direction equally. Molecules at the surface have fewer liquid neighbors above them, so the surface behaves like a stretched elastic film carrying tension \(\sigma\) (N/m). Whenever that film curves, it holds a pressure jump \(\Delta p\) across itself.</p>
+<figure class="fig"><svg viewBox="0 0 360 175" role="img" aria-label="Comparison of a wetting liquid rising inside a narrow glass tube with concave meniscus and mercury depressing with convex meniscus.">
+  <rect x="20" y="96" width="140" height="58" fill="var(--blue, #5b9cf6)" fill-opacity="0.16"/>
+  <rect x="200" y="96" width="140" height="58" fill="var(--copper, #d97b4c)" fill-opacity="0.18"/>
+  <line x1="20" y1="96" x2="160" y2="96" stroke="var(--blue, #5b9cf6)" stroke-width="1.4"/>
+  <line x1="200" y1="96" x2="340" y2="96" stroke="var(--copper, #d97b4c)" stroke-width="1.4"/>
+  <rect x="78" y="38" width="24" height="58" fill="var(--blue, #5b9cf6)" fill-opacity="0.45"/>
+  <path d="M 78 36 Q 90 48 102 36" fill="none" stroke="var(--blue, #5b9cf6)" stroke-width="2"/>
+  <line x1="78" y1="22" x2="78" y2="146" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <line x1="102" y1="22" x2="102" y2="146" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <text x="90" y="166" fill="var(--blue, #5b9cf6)" text-anchor="middle" font-size="10">water, θ &lt; 90° (rises)</text>
+  <text x="128" y="68" fill="var(--text, #e8eaf0)" text-anchor="start" font-size="10">h &gt; 0</text>
+  <rect x="258" y="122" width="24" height="32" fill="var(--copper, #d97b4c)" fill-opacity="0.48"/>
+  <rect x="258" y="96" width="24" height="26" fill="var(--bg, #0e0f12)"/>
+  <path d="M 258 124 Q 270 112 282 124" fill="none" stroke="var(--copper, #d97b4c)" stroke-width="2"/>
+  <line x1="258" y1="22" x2="258" y2="146" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <line x1="282" y1="22" x2="282" y2="146" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <text x="270" y="166" fill="var(--copper, #d97b4c)" text-anchor="middle" font-size="10">mercury, θ &gt; 90° (sinks)</text>
+  <text x="308" y="114" fill="var(--text, #e8eaf0)" text-anchor="start" font-size="10">h &lt; 0</text>
+</svg><figcaption>Wetting liquids form a concave meniscus that lifts the column. Non-wetting liquids like mercury curve downward and drop below the outside level.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Across a surface with principal radii \(R_1\), \(R_2\), \(\Delta p = \sigma(1/R_1 + 1/R_2)\). In a tube of radius \(r\), where the liquid meets the wall at contact angle \(\theta\), the wall pulls the column up with \(2\pi r\sigma\cos\theta\); the column's weight is \(\rho g\pi r^2h\). Equal when</p>
+<p>Balancing surface pull around an element with principal radii of curvature \(R_1\) and \(R_2\) gives the Young-Laplace jump:</p>
+\[
+\Delta p = \sigma\!\left(\frac{1}{R_1} + \frac{1}{R_2}\right).
+\]
+<p>For a liquid drop of radius \(R\) (one surface), \(\Delta p = 2\sigma/R\). For a soap bubble (two surfaces, inner and outer), \(\Delta p = 4\sigma/R\). Inside a glass tube of radius \(r\) with contact angle \(\theta\), the upward rim force \(2\pi r\sigma\cos\theta\) balances column weight \(\rho g \pi r^2 h\):</p>
 \[
 h = \frac{2\sigma\cos\theta}{\rho g r}.
 \]
-<p>For \(\theta > 90^\circ\), \(\cos\theta < 0\) and the column sinks.</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · water in a 0.5 mm tube</span>
-<p>With \(\sigma = 0.0728\) N/m, \(\theta = 0\) and \(\rho = 998\) kg/m³: \(h = 2 \times 0.0728/(998 \times 9.81 \times 0.0005) = 29.7\) mm. In a 0.1 mm tube, 149 mm.</p>
+<p>A clean glass tube of radius \(r = 0.5\) mm stands in water (\(\sigma = 0.0728\) N/m, \(\theta = 0^\circ\), \(\rho = 998\) kg/m³).</p>
+<ol>
+<li><b>Convert radius to metres.</b> \(r = 0.0005\) m.</li>
+<li><b>Apply Jurin's law.</b> \(h = 2(0.0728)(1)/(998\times 9.81\times 0.0005) = 0.02974\text{ m} = 29.7\text{ mm}\).</li>
+<li><b>Check scaling.</b> In a 0.1 mm tube, five times narrower, water climbs five times higher: 149 mm.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · mercury in a 0.5 mm tube</span>
+<p>Dip the same 0.5 mm glass tube into mercury (\(\sigma = 0.485\) N/m, \(\theta = 140^\circ\), \(\rho = 13534\) kg/m³).</p>
+<ol>
+<li><b>Evaluate \(\cos 140^\circ\).</b> \(\cos 140^\circ = -0.7660\), negative because mercury avoids wetting glass.</li>
+<li><b>Apply Jurin's law.</b> \(h = 2(0.485)(-0.7660)/(13534\times 9.81\times 0.0005) = -0.01119\text{ m} = -11.2\text{ mm}\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Expecting a wider tube to draw more liquid higher. The pull grows with the circumference, \(r\), but the weight with the area, \(r^2\): the rise goes as \(1/r\). Mercury in glass sinks instead, by 11 mm in a 0.5 mm tube.</p>
+<p>Substituting tube diameter \(D\) where radius \(r\) belongs, which halves the answer. Also confusing drops (\(2\sigma/R\)) with soap bubbles (\(4\sigma/R\)): a bubble has both an inside air film and an outside air film.</p>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Jurin's formula treats the meniscus as a spherical cap and ignores the small volume of liquid tucked inside the curved rim. Contamination, grease, or glass roughness shifts the contact angle dramatically (advancing vs receding hysteresis).</p>
 </div>
 </section>
 
-<section class="topic" id="s3">
-<h2><span class="n">4</span>Formula sheet</h2>
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Formula sheet</h2>
 \[
-\tau = \mu\,\frac{du}{dy}, \qquad \tau = \mu\,\frac{U}{h}, \qquad F = \tau A, \qquad \nu = \frac{\mu}{\rho}, \qquad t_1 = \frac{h^2}{\pi^2\nu}\ln\frac{200}{\pi}.
+\tau = \mu\,\frac{du}{dy}, \qquad \tau = \mu\,\frac{U}{h}, \qquad F = \tau A, \qquad \nu = \frac{\mu}{\rho}, \qquad t_1 = \frac{h^2}{\pi^2\nu}\ln\!\left(\frac{200}{\pi}\right).
 \]
-\[ \Delta p = \sigma\left(\frac1{R_1} + \frac1{R_2}\right), \qquad h = \frac{2\sigma\cos\theta}{\rho g r}. \]
+\[
+T = \frac{4\pi\mu\omega L R_1^2 R_2^2}{R_2^2 - R_1^2}, \qquad \tau = \tau_0 + K\,\dot\gamma^{\,n}, \qquad \mu_{\text{app}} = \frac{\tau}{\dot\gamma}.
+\]
+\[
+\Delta p = \sigma\!\left(\frac{1}{R_1} + \frac{1}{R_2}\right), \qquad \Delta p_{\text{drop}} = \frac{2\sigma}{R}, \qquad \Delta p_{\text{bubble}} = \frac{4\sigma}{R}, \qquad h = \frac{2\sigma\cos\theta}{\rho g r}.
+\]
 </section>
 
 </main>
-<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 5 (Effects of shear). Viscosities from Wikipedia's List of viscosities and densities from its Density article, as of 6 November 2026.</footer>
+<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 5 (Effects of shear). Reference values verified against standard engineering property tables (Wikipedia: List of viscosities, Density, Surface tension; NASA Glenn).</footer>
 </body>
 </html>

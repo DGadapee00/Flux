@@ -7,11 +7,11 @@ export const EXAMS = [
   {
     id: 'u1',
     n: 1,
-    title: 'Viscosity and shear',
-    chapters: '5',
+    title: 'Fluid properties, viscosity, and surface tension',
+    chapters: '1.1–1.4',
     date: 'Unit 1',
-    labs: ['viscosity', 'capillary'],
-    coming: ['Couette and Poiseuille flow'],
+    labs: ['viscosity', 'viscometer', 'capillary'],
+    coming: [],
   },
   {
     id: 'u2',
@@ -35,6 +35,7 @@ export const EXAMS = [
 
 export const LAB_META = {
   viscosity: { id: 'viscosity', exam: 'u1', title: 'Viscosity' },
+  viscometer: { id: 'viscometer', exam: 'u1', title: 'Viscometer & rheology' },
   gate: { id: 'gate', exam: 'u2', title: 'Gate' },
   'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Accelerating tank' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
@@ -53,6 +54,10 @@ export const LAB_META = {
 };
 
 export const CHAPTER_TITLES = {
+  1.1: 'Viscosity and shear stress',
+  1.2: 'Momentum diffusion',
+  1.3: 'Rotating viscometers and rheology',
+  1.4: 'Surface tension and capillarity',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',

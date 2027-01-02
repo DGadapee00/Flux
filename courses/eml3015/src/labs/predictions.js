@@ -36,7 +36,40 @@ export const PREDICTIONS = {
       expect: { t1: 'smaller' },
       why: 'Momentum spreads at ν = μ/ρ. Glycerol’s ν is about 1,100 times water’s, so it settles in 1.5 ms instead of 1.7 s.',
     },
-  ],  gate: [
+  ],
+  viscometer: [
+    {
+      id: 'vm-thin',
+      scenario: 'paint',
+      ask: 'Double the spindle speed in latex paint (shear-thinning, n = 0.55), from 12 to 24 rad/s. Does its apparent viscosity rise or fall?',
+      apply(s) { s.omega = 24; },
+      watch: [{ id: 'muApp', label: 'apparent viscosity', get: (c) => c.rheo.muApp }],
+      mode: 'dir',
+      expect: { muApp: 'smaller' },
+      why: 'With n < 1, μ_app = K γ̇^(n − 1) falls as shear rate rises. Paint brushes smoothly and clings on a wall.',
+    },
+    {
+      id: 'vm-thick',
+      scenario: 'starch',
+      ask: 'Double the spindle speed in the starch suspension (shear-thickening, n = 1.45), from 12 to 24 rad/s. Does its apparent viscosity rise or fall?',
+      apply(s) { s.omega = 24; },
+      watch: [{ id: 'muApp', label: 'apparent viscosity', get: (c) => c.rheo.muApp }],
+      mode: 'dir',
+      expect: { muApp: 'bigger' },
+      why: 'With n > 1, shear stiffens the suspension rapidly so μ_app climbs with speed.',
+    },
+    {
+      id: 'vm-gap',
+      scenario: 'oil',
+      ask: 'Halve the oil gap from 4 mm to 2 mm at 12 rad/s. Does the exact torque grow or shrink?',
+      apply(s) { s.gapMm = 2; },
+      watch: [{ id: 'T', label: 'exact torque', get: (c) => c.torqueExact }],
+      mode: 'dir',
+      expect: { T: 'bigger' },
+      why: 'A narrower gap steepens the velocity gradient across the annulus, raising both wall shear stress and torque.',
+    },
+  ],
+  gate: [
     {
       id: 'ga-deeper',
       scenario: 'surface',
