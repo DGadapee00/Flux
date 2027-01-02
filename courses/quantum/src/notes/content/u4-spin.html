@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spin and the rules</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 4</div>
+  <h1>Spin and the rules</h1>
+  <p class="lede">Position can be anywhere. Some things in nature have two answers and no more. With only two, the rules of quantum mechanics stand out clearly, and they hold for everything else too.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Two outcomes</a>
+    <a href="#s2"><span>2</span>States and bases</a>
+    <a href="#s3"><span>3</span>Operators</a>
+    <a href="#s4"><span>4</span>Measurement</a>
+    <a href="#s5"><span>5</span>A spin in a field</a>
+    <a href="#s6"><span>6</span>Driven flips</a>
+    <a href="#s7"><span>7</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Two outcomes</h2>
+<p class="lead-in">In 1922 Stern and Gerlach sent silver atoms through an uneven magnet. Little magnets that point every way should smear out into a line. They saw two spots. What does that say?</p>
+<p>A silver atom is a tiny magnet, and an uneven field pushes it up or down by an amount that depends on how it points. Two spots mean two answers. Measured along any direction you choose, the <b>spin</b> of an electron is \(+\hbar/2\) or \(-\hbar/2\). Here the outer electron of the silver atom does the work.</p>
+<figure class="fig"><!-- fig:gerlach --><svg viewBox="0 0 360 170" role="img" aria-label="An oven on the left, a magnet in the middle, and a screen on the right with two spots and a faint line between them."><rect x="14" y="62" width="44" height="46" fill="var(--gold)" opacity="0.5"/><text x="36" y="128" fill="var(--text)" text-anchor="middle">oven</text><path d="M58,85L130,85" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linejoin="round"/><polygon points="130,30 230,30 230,58 180,74 130,58" fill="var(--gold)" opacity="0.45"/><rect x="130" y="104" width="100" height="30" fill="var(--gold)" opacity="0.45"/><text x="180" y="154" fill="var(--text)" text-anchor="middle">uneven magnet</text><path d="M130,85L180,84L230,72L312,44" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M130,85L180,86L230,98L312,126" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><rect x="314" y="20" width="6" height="130" fill="var(--text)" opacity="0.4"/><path d="M325,44L325,126" stroke="var(--text-muted)" stroke-width="3" fill="none" stroke-dasharray="2 4" stroke-linejoin="round"/><circle cx="317" cy="44" r="6" fill="var(--green)"/><circle cx="317" cy="126" r="6" fill="var(--pink, #d147bd)"/><text x="332" y="32" fill="var(--green)" text-anchor="middle">+½ħ</text><text x="332" y="150" fill="var(--pink, #d147bd)" text-anchor="middle">−½ħ</text></svg><!-- /fig --><figcaption>Silver atoms leave an oven, pass an uneven magnet and land in two spots. Old physics expected the line between.</figcaption></figure>
+<p>Now put two magnets in a row. The first stands upright. Keep only its upper beam. Turn the second by an angle \(\theta\).</p>
+<div class="box key"><span class="tag">Key idea · The half-angle rule</span>
+<p>Atoms prepared up along one direction come out up along another, \(\theta\) away, with chance</p>
+\[
+P(+)=\cos^2\frac\theta2,\qquad P(-)=\sin^2\frac\theta2
+\]
+<p>The average of many results is \(\langle S\rangle=\tfrac\hbar2\cos\theta\).</p>
+</div>
+<p>The average is what a classical arrow would give. The single results are not. Each one is \(\pm\hbar/2\) in full.</p>
+<div class="box ex"><span class="tag">Worked example · Sixty degrees</span>
+<p>A thousand atoms are up along 0°. The second magnet stands at 60°. How many go up, and what is the average spin?</p>
+<ol>
+<li><b>Half the angle.</b> 30°.</li>
+<li><b>Chance.</b> \(\cos^230°=0.75\). About 750 go up and 250 go down.</li>
+<li><b>Average.</b> \(0.75\times\tfrac\hbar2-0.25\times\tfrac\hbar2=0.25\,\hbar\). This is \(\tfrac\hbar2\cos60°\).</li>
+</ol>
+</div>
+<p>The same sum at other angles:</p>
+<table>
+<tr><th>Angle \(\theta\)</th><th>Chance of \(+\)</th><th>Average, in \(\hbar\)</th></tr>
+<tr><td>0°</td><td>1</td><td>0.5</td></tr>
+<tr><td>30°</td><td>0.933</td><td>0.433</td></tr>
+<tr><td>60°</td><td>0.75</td><td>0.25</td></tr>
+<tr><td>90°</td><td>0.5</td><td>0</td></tr>
+<tr><td>120°</td><td>0.25</td><td>−0.25</td></tr>
+<tr><td>180°</td><td>0</td><td>−0.5</td></tr>
+</table>
+<p>Section 3 shows where the half comes from.</p>
+<div class="box mistake"><span class="tag">Common mistake · The whole angle</span>
+<p>\(\cos^2\theta\) would say that at 90° no atom goes up. In truth half of them do. Only at 180° do none go up. Spin needs the half angle. Light through polarizers needs the whole one.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>States and bases</h2>
+<p class="lead-in">An atom that is up along \(z\) goes up or down along \(x\) with equal chance. What kind of object is its state?</p>
+<p>The state is a vector, written \(|\psi\rangle\) and called a <b>ket</b>. Two kets are enough to build every state of a spin: up and down along \(z\).</p>
+<div class="box key"><span class="tag">Key idea · A state and its amplitudes</span>
+\[
+|\psi\rangle=a\,|+\rangle+b\,|-\rangle,\qquad |a|^2+|b|^2=1
+\]
+<p>\(a\) and \(b\) are complex numbers. \(|a|^2\) is the chance of \(+\), and \(|b|^2\) the chance of \(-\).</p>
+<p>The state that is up along the direction \((\theta,\phi)\) has</p>
+\[
+a=\cos\frac\theta2,\qquad b=e^{i\phi}\sin\frac\theta2
+\]
+</div>
+<p>Turn a ket around and take complex conjugates, and you have a <b>bra</b>, \(\langle\chi|\). If \(\chi\) has the amplitudes \(c\) and \(d\), together they make the number \(\langle\chi|\psi\rangle=c^*a+d^*b\). It is the amplitude to find \(\chi\) when the state is \(\psi\). Its size squared is the chance.</p>
+<div class="box key"><span class="tag">Key idea · Any two opposite directions will do</span>
+<p>Up and down along \(x\) are as good a pair as up and down along \(z\):</p>
+\[
+|{\pm}x\rangle=\frac{|+\rangle\pm|-\rangle}{\sqrt2}
+\]
+<p>A pair like this is a <b>basis</b>. The state is one thing. Its amplitudes depend on the basis you write it in.</p>
+</div>
+<p>This is the wave function again. \(\psi(x)=\langle x|\psi\rangle\) is the list of amplitudes in the basis of positions. A spin has a list of two.</p>
+<figure class="fig"><!-- fig:sphere --><svg viewBox="0 0 360 214" role="img" aria-label="A sphere with an arrow from its center to a point on it. Up along z is at the top and down at the bottom."><circle cx="180" cy="105" r="80" stroke="var(--text-muted)" stroke-width="1.4" fill="none"/><path d="M134.1,125.3L140,126.4L146.2,127.4L152.6,128.2L159.3,128.9L166.1,129.3L173,129.6L180,129.7L187,129.6L193.9,129.3L200.7,128.9L207.4,128.2L213.8,127.4L220,126.4L225.9,125.3L231.4,123.9L236.6,122.5L241.3,120.9L245.5,119.2L249.3,117.4L252.5,115.4L255.2,113.5L257.3,111.4L258.8,109.3L259.7,107.2L260,105L259.7,102.8L258.8,100.7L257.3,98.6L255.2,96.5L252.5,94.6L249.3,92.6L245.5,90.8L241.3,89.1L236.6,87.5L231.4,86.1L225.9,84.7L220,83.6L213.8,82.6L207.4,81.8L200.7,81.1L193.9,80.7L187,80.4L180,80.3L173,80.4L166.1,80.7L159.3,81.1L152.6,81.8L146.2,82.6L140,83.6L134.1,84.7L128.6,86.1L123.4,87.5L118.7,89.1L114.5,90.8L110.7,92.6L107.5,94.6L104.8,96.5L102.7,98.6L101.2,100.7L100.3,102.8L100,105L100.3,107.2L101.2,109.3L102.7,111.4L104.8,113.5L107.5,115.4L110.7,117.4L114.5,119.2L118.7,120.9L123.4,122.5L128.6,123.9L134.1,125.3" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M180,181.1L180,28.9" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M180,105L134.1,125.3" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M180,105L245.5,119.2" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M180,105L194.4,89.2" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linejoin="round"/><polygon points="199.2,83.8 196.1,93.2 190.1,87.8" fill="var(--blue)"/><text x="180" y="16" fill="var(--text)" text-anchor="middle">|+⟩</text><text x="180" y="204" fill="var(--text)" text-anchor="middle">|−⟩</text><text x="127.7" y="133.1" fill="var(--text)" text-anchor="middle">x</text><text x="254.7" y="126.2" fill="var(--text)" text-anchor="middle">y</text><text x="211.2" y="77.8" fill="var(--blue)" text-anchor="start">|ψ⟩</text></svg><!-- /fig --><figcaption>The Bloch sphere. Each point is one state. Opposite points are the two outcomes of one magnet.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Read a state</span>
+<p>A spin is in the state \(\tfrac15(3|+\rangle+4|-\rangle)\). What are the chances along \(z\)? Along which direction is it surely up?</p>
+<ol>
+<li><b>Check the norm.</b> \((9+16)/25=1\).</li>
+<li><b>Chances.</b> \(P(+)=9/25=0.36\) and \(P(-)=0.64\).</li>
+<li><b>Direction.</b> \(\tan(\theta/2)=4/3\), so \(\theta/2=53.1°\) and \(\theta=106°\). Both numbers are real and positive, so \(\phi=0\). It points 106° from \(z\), toward \(x\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same state along x</span>
+<p>For that state, what is the chance of \(+\) along \(x\)?</p>
+<ol>
+<li><b>Amplitude.</b> \(\langle{+}x|\psi\rangle=\dfrac{1}{\sqrt2}\cdot\dfrac{3+4}{5}=0.990\).</li>
+<li><b>Chance.</b> \(0.990^2=0.98\).</li>
+<li><b>Check with the angle.</b> From 106.3° to 90° is 16.3°, and \(\cos^2(8.13°)=0.98\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · A sum is not a mixture</span>
+<p>\(\tfrac1{\sqrt2}(|+\rangle+|-\rangle)\) is up along \(x\) every time. A box of atoms, half of them up along \(z\) and half down, gives up along \(x\) only half the time. Along \(z\) you cannot tell the two apart. Along \(x\) you can.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Operators</h2>
+<p class="lead-in">Every measurement has a list of possible answers. Where does the theory keep that list?</p>
+<p>In an operator. For a spin it is a 2 by 2 table of numbers.</p>
+<div class="box key"><span class="tag">Key idea · The rules in three lines</span>
+<p>An observable is a Hermitian operator \(\hat A\): flip its table over the diagonal, conjugate, and it is unchanged.</p>
+<p>The answers it can give are its eigenvalues: \(\hat A|n\rangle=a_n|n\rangle\). They are real, and states with different answers are at right angles, \(\langle m|n\rangle=0\).</p>
+<p>The chance of \(a_n\) is \(|\langle n|\psi\rangle|^2\), and the average is \(\langle\psi|\hat A|\psi\rangle\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Why Hermitian</span>
+<p>Hermitian means \(\langle\chi|\hat A\psi\rangle=\langle\hat A\chi|\psi\rangle\). Put in an eigenstate on both sides: \(a\langle n|n\rangle=a^*\langle n|n\rangle\). So \(a\) is real, as a meter reading must be. Put in two different eigenstates: \((a_n-a_m)\langle m|n\rangle=0\). So they are at right angles, and a system that surely gives \(a_n\) never gives \(a_m\).</p>
+</div>
+<p>For a spin, \(\hat S_i=\tfrac\hbar2\sigma_i\) with the three Pauli tables:</p>
+\[
+\sigma_x=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}\quad
+\sigma_y=\begin{pmatrix}0&amp;-i\\i&amp;0\end{pmatrix}
+\]
+\[
+\sigma_z=\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}
+\]
+<div class="box why"><span class="tag">Derivation · Where the half angle comes from</span>
+<p>The spin along a direction \(\theta\) from \(z\), toward \(x\), is the mix \(\cos\theta\,\sigma_z+\sin\theta\,\sigma_x\) times \(\hbar/2\). Up along that direction means this table gives the state back unchanged. Its first row says</p>
+\[
+a\cos\theta+b\sin\theta=a
+\]
+<p>So \(\tfrac ba=\tfrac{1-\cos\theta}{\sin\theta}=\tan\tfrac\theta2\). With \(a^2+b^2=1\) that is \(a=\cos\frac\theta2\) and \(b=\sin\frac\theta2\). The chance of \(+\) along \(z\) is \(a^2=\cos^2\frac\theta2\), the rule of section 1.</p>
+</div>
+<p>Each has eigenvalues \(+1\) and \(-1\). So a spin gives \(\pm\hbar/2\) along every axis. \(\hat p\) and \(\hat H\) from Units 1 and 2 are operators of the same kind, with longer lists.</p>
+<div class="box ex"><span class="tag">Worked example · Average and spread</span>
+<p>A spin is up along 60° from \(z\), toward \(x\). Find \(\langle S_z\rangle\) and \(\Delta S_z\).</p>
+<ol>
+<li><b>Amplitudes.</b> \(a=\cos30°=0.866\) and \(b=0.5\).</li>
+<li><b>Average.</b> \(\tfrac\hbar2(0.75-0.25)=0.25\,\hbar\).</li>
+<li><b>Average of the square.</b> \(\hat S_z^2=\hbar^2/4\) times one, always. So it is \(0.25\,\hbar^2\).</li>
+<li><b>Spread.</b> \(\sqrt{0.25-0.0625}\,\hbar=0.433\,\hbar\), which is \(\tfrac\hbar2\sin60°\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The operator does not act when you measure</span>
+<p>\(\hat S_z|\psi\rangle\) is not the state after a measurement. The operator is a list of answers and their states. A measurement picks one of those states, with its chance.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Measurement</h2>
+<p class="lead-in">Two magnets, one upright and one upside down, let nothing through. Slip a third between them, sideways, and atoms come out. How can adding a filter let more through?</p>
+<p>Because a measurement does more than read. It leaves the atom in the state that fits the result.</p>
+<div class="box key"><span class="tag">Key idea · After the result</span>
+<p>Find \(a_n\) and the state becomes \(|n\rangle\). A second look at once gives \(a_n\) again. What the atom was before is gone.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Three magnets</span>
+<p>Atoms are up along 0°. A magnet at 90° passes only its upper beam. The last stands at 180°. What share of the atoms goes up at the end?</p>
+<ol>
+<li><b>First pass.</b> \(\cos^245°=0.5\).</li>
+<li><b>They are now up along 90°.</b> From there to 180° is 90° again: another 0.5.</li>
+<li><b>Both.</b> 0.25. With the middle magnet taken out it is zero.</li>
+</ol>
+</div>
+<p>Now join the two beams of the middle magnet again, with no record of which atom went where. Nothing comes out at 180°, as if the magnet were not there. Keep a record, and half come out. When the paths cannot be told apart, add the amplitudes and then square. When they can, add the chances.</p>
+<figure class="fig"><!-- fig:paths --><svg viewBox="0 0 360 190" role="img" aria-label="Two rows of three magnets. In the upper row the two beams join and none of the atoms goes up. In the lower row the path is recorded and half go up."><circle cx="50" cy="36" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M50,48L50,29.2" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="50,22 54,31 46,31" fill="var(--gold)"/><circle cx="170" cy="36" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M158,36L176.8,36" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="184,36 175,40 175,31.9" fill="var(--gold)"/><circle cx="290" cy="36" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M290,24L290,42.8" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="290,50 285.9,41 294.1,41" fill="var(--gold)"/><path d="M68,36L152,36" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M188,32L230,20L272,32" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M188,40L230,52L272,40" stroke="var(--pink, #d147bd)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="170" y="78" fill="var(--text)" text-anchor="middle">joined, unseen</text><text x="332" y="30" fill="var(--green)" text-anchor="middle">0</text><text x="332" y="52" fill="var(--pink, #d147bd)" text-anchor="middle">all</text><circle cx="50" cy="132" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M50,144L50,125.2" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="50,118 54,127 46,127" fill="var(--gold)"/><circle cx="170" cy="132" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M158,132L176.8,132" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="184,132 175,136.1 175,128" fill="var(--gold)"/><circle cx="290" cy="132" r="18" stroke="var(--gold)" stroke-width="1.5" fill="none"/><path d="M290,120L290,138.8" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="290,146 285.9,137 294.1,137" fill="var(--gold)"/><path d="M68,132L152,132" stroke="var(--blue)" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M188,128L230,116L272,128" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M188,136L230,148L272,136" stroke="var(--pink, #d147bd)" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="230" cy="116" r="5" fill="var(--yellow)"/><circle cx="230" cy="148" r="5" fill="var(--yellow)"/><text x="170" y="174" fill="var(--text)" text-anchor="middle">recorded</text><text x="332" y="126" fill="var(--green)" text-anchor="middle">½</text><text x="332" y="148" fill="var(--pink, #d147bd)" text-anchor="middle">½</text></svg><!-- /fig --><figcaption>Two ways to the same end. Joined unseen, the amplitudes cancel. Recorded, the chances add.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Led by small steps</span>
+<p>Six magnets, each turned 30° more than the last, each pass only their upper beam. They lead a spin from 0° to 180°. What share arrives?</p>
+<ol>
+<li><b>Each step.</b> \(\cos^215°=0.933\).</li>
+<li><b>Six of them.</b> \(0.933^6=0.66\).</li>
+</ol>
+<p>With sixty magnets 3° apart it is 0.96. Look often enough and the spin follows the magnets. Look often at a spin that should not move, and it is held in place. This is the <b>quantum Zeno effect</b>.</p>
+</div>
+<h3>Which pairs can both be sharp?</h3>
+<p>If two operators share a full set of eigenstates, both answers can be sure at once. That happens when the order does not matter: \([\hat A,\hat B]=\hat A\hat B-\hat B\hat A=0\). For spin it does matter: \([\hat S_x,\hat S_y]=i\hbar\hat S_z\).</p>
+<div class="box key"><span class="tag">Key idea · The uncertainty principle for any pair</span>
+\[
+\Delta A\,\Delta B\ge\tfrac12\left|\langle[\hat A,\hat B]\rangle\right|
+\]
+<p>With \([\hat x,\hat p]=i\hbar\) this is \(\Delta x\,\Delta p\ge\hbar/2\), the rule of Unit 1.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The magnet does not merely disturb</span>
+<p>A clumsy magnet that knocks spins about would not help. The best possible one gives the same result. There is no state that is up along \(z\) and also up along \(x\). There is nothing there for a better tool to find.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>A spin in a field</h2>
+<p class="lead-in">Lie in a hospital scanner and the protons in your body sing one note together. What sets the pitch?</p>
+<p>A spin in a steady field \(B\) has two energies, one for each way along the field. Take \(z\) along \(B\). Then each amplitude turns its phase at its own rate, as in Unit 2.</p>
+<div class="box key"><span class="tag">Key idea · It circles the field</span>
+\[
+|\psi(t)\rangle=a\,e^{-iE_+t/\hbar}|+\rangle+b\,e^{-iE_-t/\hbar}|-\rangle
+\]
+<p>Only the phase between the two counts, and it grows as \((E_+-E_-)t/\hbar\). So \(\phi\) turns steadily and \(\theta\) stays:</p>
+\[
+f=\frac{|E_+-E_-|}{h}=\frac{\gamma}{2\pi}B
+\]
+<p>For an electron \(\gamma/2\pi\) is 28.02 GHz for each tesla. For a proton it is 42.58 MHz.</p>
+</div>
+<p>This turning is called <b>Larmor precession</b>. The chance of \(+\) along \(x\) swings as \(\tfrac12(1+\sin\theta\cos2\pi ft)\). The chance along the field never changes.</p>
+<div class="box ex"><span class="tag">Worked example · An electron in one tesla</span>
+<p>Find the rate, the time for a turn and the gap between the levels.</p>
+<ol>
+<li><b>Rate.</b> 28.02 GHz.</li>
+<li><b>Time.</b> \(1/28.02=0.0357\) ns, or 35.7 ps.</li>
+<li><b>Gap.</b> \(hf=4.136\times10^{-15}\times2.802\times10^{10}=1.16\times10^{-4}\) eV, or 116 µeV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · The note of a scanner</span>
+<p>A scanner has a field of 1.5 T. At what frequency do the protons turn?</p>
+<ol>
+<li><b>Rate.</b> \(42.58\times1.5=63.9\) MHz. That is a radio frequency.</li>
+<li><b>Place.</b> Make the field 1% stronger at one end and the note there is 1% higher. So the pitch tells the scanner where the protons are.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Tipped to forty degrees</span>
+<p>An electron starts 40° from the field, toward \(x\). What is the chance of \(+\) along \(x\) at the start, and half a turn later?</p>
+<ol>
+<li><b>Start.</b> \(\tfrac12(1+\sin40°)=0.821\).</li>
+<li><b>Half a turn.</b> The cosine is \(-1\): \(\tfrac12(1-0.643)=0.179\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The spin does not fall into line</span>
+<p>A compass needle settles along the field because friction takes its energy. A spin alone has no friction. It circles at the same angle forever. In matter it does settle slowly, by giving energy to its neighbors.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>Driven flips</h2>
+<p class="lead-in">A spin is down. The gap to the upper level is known. How do you lift it there for sure, and not half the time?</p>
+<p>Shine a field that swings at frequency \(f_0\), equal to gap over \(h\). Watch from a frame that turns with the spin. There the strong steady field is gone, and the small drive stands still. The spin circles the drive, from bottom to top and down again.</p>
+<div class="box key"><span class="tag">Key idea · Rabi's formula</span>
+<p>With drive strength \(f\) and detuning \(\delta\) (drive frequency minus \(f_0\)), a spin that starts low is found high with chance</p>
+\[
+P=\frac{f^2}{f^2+\delta^2}\,\sin^2\left(\pi f't\right)
+\]
+\[
+f'=\sqrt{f^2+\delta^2}
+\]
+</div>
+<p>On resonance, \(\delta=0\), it reaches 1 at \(t=1/2f\). This is a <b>π pulse</b>. Half of it, a π/2 pulse, leaves an equal mix.</p>
+<div class="box why"><span class="tag">Derivation · From the last section</span>
+<p>In the turning frame the spin feels a field with two parts: the drive, along \(x\), which alone would turn it at \(f\), and a leftover along \(z\), which alone would turn it at \(\delta\). Together they make one tilted field of strength \(f'\). It leans from the \(z\) axis by an angle \(\beta\) with \(\sin\beta=f/f'\). An arrow that starts at the bottom and turns about this axis gets as far as \(2\beta\) from the bottom, and no farther. By the half-angle rule its chance of being high there is \(\sin^2\beta=f^2/f'^2\). That is the front factor. Half a turn takes \(t=1/2f'\), which fixes the sine.</p>
+</div>
+<figure class="fig"><!-- fig:drive --><svg viewBox="0 0 360 190" role="img" aria-label="Two spheres. On the left the path runs from the bottom through the top. On the right it is a small circle near the bottom."><circle cx="90" cy="90" r="66" stroke="var(--text-muted)" stroke-width="1.4" fill="none"/><path d="M52.1,106.7L57,107.7L62.1,108.5L67.4,109.2L72.9,109.7L78.5,110.1L84.2,110.3L90,110.4L95.8,110.3L101.5,110.1L107.1,109.7L112.6,109.2L117.9,108.5L123,107.7L127.9,106.7L132.4,105.6L136.7,104.4L140.6,103.1L144.1,101.7L147.2,100.2L149.8,98.6L152,97L153.8,95.3L155,93.5L155.7,91.8L156,90L155.7,88.2L155,86.5L153.8,84.7L152,83L149.8,81.4L147.2,79.8L144.1,78.3L140.6,76.9L136.7,75.6L132.4,74.4L127.9,73.3L123,72.3L117.9,71.5L112.6,70.8L107.1,70.3L101.5,69.9L95.8,69.7L90,69.6L84.2,69.7L78.5,69.9L72.9,70.3L67.4,70.8L62.1,71.5L57,72.3L52.1,73.3L47.6,74.4L43.3,75.6L39.4,76.9L35.9,78.3L32.8,79.8L30.2,81.4L28,83L26.2,84.7L25,86.5L24.3,88.2L24,90L24.3,91.8L25,93.5L26.2,95.3L28,97L30.2,98.6L32.8,100.2L35.9,101.7L39.4,103.1L43.3,104.4L47.6,105.6L52.1,106.7" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M90,152.8L90,27.2" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M90,152.8L94.2,153.5L98.5,153.8L102.6,153.8L106.7,153.3L110.7,152.5L114.5,151.2L118.2,149.6L121.8,147.7L125.1,145.3L128.2,142.7L131.1,139.7L133.7,136.4L136.1,132.8L138.2,128.9L139.9,124.8L141.4,120.5L142.6,116L143.4,111.4L143.9,106.6L144.1,101.7L143.9,96.7L143.4,91.7L142.6,86.7L141.4,81.7L139.9,76.8L138.2,71.9L136.1,67.2L133.7,62.6L131.1,58.1L128.2,53.9L125.1,49.9L121.8,46.1L118.2,42.6L114.5,39.4L110.7,36.5L106.7,33.9L102.6,31.7L98.5,29.8L94.2,28.3L90,27.2L85.8,26.5L81.5,26.2L77.4,26.2L73.3,26.7L69.3,27.5L65.5,28.8L61.8,30.4L58.2,32.3L54.9,34.7L51.8,37.3L48.9,40.3L46.3,43.6L43.9,47.2L41.8,51.1L40.1,55.2L38.6,59.5L37.4,64L36.6,68.6L36.1,73.4L35.9,78.3L36.1,83.3L36.6,88.3L37.4,93.3L38.6,98.3L40.1,103.2L41.8,108.1L43.9,112.8L46.3,117.4L48.9,121.9L51.8,126.1L54.9,130.1L58.2,133.9L61.8,137.4L65.5,140.6L69.3,143.5L73.3,146.1L77.4,148.3L81.5,150.2L85.8,151.7L90,152.8" stroke="var(--green)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M90,90L64.4,101.3" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><polygon points="57.8,104.2 64.4,96.9 67.7,104.3" fill="var(--gold)"/><text x="90" y="180" fill="var(--text)" text-anchor="middle">on resonance</text><circle cx="270" cy="90" r="66" stroke="var(--text-muted)" stroke-width="1.4" fill="none"/><path d="M232.1,106.7L237,107.7L242.1,108.5L247.4,109.2L252.9,109.7L258.5,110.1L264.2,110.3L270,110.4L275.8,110.3L281.5,110.1L287.1,109.7L292.6,109.2L297.9,108.5L303,107.7L307.9,106.7L312.4,105.6L316.7,104.4L320.6,103.1L324.1,101.7L327.2,100.2L329.8,98.6L332,97L333.8,95.3L335,93.5L335.7,91.8L336,90L335.7,88.2L335,86.5L333.8,84.7L332,83L329.8,81.4L327.2,79.8L324.1,78.3L320.6,76.9L316.7,75.6L312.4,74.4L307.9,73.3L303,72.3L297.9,71.5L292.6,70.8L287.1,70.3L281.5,69.9L275.8,69.7L270,69.6L264.2,69.7L258.5,69.9L252.9,70.3L247.4,70.8L242.1,71.5L237,72.3L232.1,73.3L227.6,74.4L223.3,75.6L219.4,76.9L215.9,78.3L212.8,79.8L210.2,81.4L208,83L206.2,84.7L205,86.5L204.3,88.2L204,90L204.3,91.8L205,93.5L206.2,95.3L208,97L210.2,98.6L212.8,100.2L215.9,101.7L219.4,103.1L223.3,104.4L227.6,105.6L232.1,106.7" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M270,152.8L270,27.2" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M270,152.8L272.3,153.2L274.7,153.4L277.2,153.5L279.7,153.5L282.3,153.2L284.9,152.8L287.5,152.3L290.1,151.6L292.7,150.8L295.2,149.8L297.8,148.7L300.2,147.4L302.6,146.1L304.8,144.6L307,143L309,141.3L310.9,139.5L312.7,137.7L314.2,135.8L315.7,133.8L316.9,131.8L318,129.8L318.8,127.8L319.5,125.8L320,123.7L320.3,121.7L320.3,119.8L320.2,117.9L319.9,116L319.3,114.2L318.6,112.5L317.6,110.9L316.5,109.4L315.2,108L313.7,106.8L312,105.6L310.2,104.6L308.3,103.8L306.2,103.1L304,102.5L301.7,102.1L299.3,101.8L296.9,101.7L294.3,101.8L291.8,102L289.2,102.4L286.5,103L283.9,103.6L281.3,104.5L278.8,105.5L276.3,106.6L273.8,107.8L271.5,109.2L269.2,110.7L267.1,112.3L265,114L263.1,115.7L261.4,117.6L259.8,119.5L258.4,121.4L257.1,123.4L256.1,125.4L255.2,127.5L254.5,129.5L254,131.5L253.8,133.5L253.7,135.5L253.8,137.4L254.2,139.2L254.7,141L255.5,142.7L256.4,144.3L257.5,145.8L258.8,147.2L260.3,148.5L262,149.6L263.8,150.6L265.7,151.5L267.8,152.2L270,152.8" stroke="var(--green)" stroke-width="2.2" fill="none" stroke-linejoin="round"/><path d="M270,90L255.9,58.8" stroke="var(--gold)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><polygon points="252.9,52.3 260.3,58.8 253,62.2" fill="var(--gold)"/><text x="270" y="180" fill="var(--text)" text-anchor="middle">detuned</text></svg><!-- /fig --><figcaption>On resonance the arrow goes over the top. Detuned, it circles a tilted axis and falls short.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · A full flip</span>
+<p>A drive turns a spin at 0.5 MHz on resonance. How long is the pulse that flips it?</p>
+<ol>
+<li><b>Half a turn.</b> \(t=1/(2\times0.5)=1.0\) µs.</li>
+<li><b>Too long.</b> At 2.0 µs the spin is back down. The pulse must stop on time.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Out of tune</span>
+<p>The same drive is off by 0.8 MHz. How high can the chance get, and when is it there first?</p>
+<ol>
+<li><b>Turning rate.</b> \(f'=\sqrt{0.25+0.64}=0.943\) MHz.</li>
+<li><b>Top.</b> \(0.25/0.89=0.281\).</li>
+<li><b>Time.</b> \(1/(2\times0.943)=0.53\) µs.</li>
+</ol>
+<p>So a weak drive picks out one frequency and leaves the others alone. That is how a clock or a scanner finds its line.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · More light is not always more flips</span>
+<p>Twice the strength with the same pulse length turns a full flip into a full circle. The spin ends where it began.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">7</span>What the model leaves out</h2>
+<ul>
+<li><b>Two states only.</b> Most atoms have many levels. The formulas hold when the drive is in tune with one pair.</li>
+<li><b>Neighbors.</b> A real spin feels small stray fields. Its phase slips, and after a while the swing dies out.</li>
+<li><b>A drive that turns.</b> A real drive swings to and fro. Half of it turns with the spin and the other half against it. We dropped the second half, which is fine when \(f\) is far below \(f_0\).</li>
+<li><b>What counts as a record.</b> We used “recorded” as if it were clear. An atom or a photon that carries off the answer is enough. Nobody has to look.</li>
+</ul>
+<p>Next is Unit 5. An electron moves in all three directions, and one of its motions is a kind of turning.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Stern%E2%80%93Gerlach_experiment" target="_blank" rel="noopener">Wikipedia, Stern–Gerlach experiment</a>: the 1922 experiment with silver atoms.</li>
+<li><a href="https://en.wikipedia.org/wiki/Gyromagnetic_ratio" target="_blank" rel="noopener">Wikipedia, Gyromagnetic ratio</a>: the rates for the electron and the proton.</li>
+<li><a href="https://en.wikipedia.org/wiki/Rabi_cycle" target="_blank" rel="noopener">Wikipedia, Rabi cycle</a>: the driven two-level system and its detuning.</li>
+<li><a href="https://en.wikipedia.org/wiki/Uncertainty_principle" target="_blank" rel="noopener">Wikipedia, Uncertainty principle</a>: the form for any two operators.</li>
+<li><a href="https://en.wikipedia.org/wiki/Quantum_Zeno_effect" target="_blank" rel="noopener">Wikipedia, Quantum Zeno effect</a>: frequent measurements that hold a state still.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

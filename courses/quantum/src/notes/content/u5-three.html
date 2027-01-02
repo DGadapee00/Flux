@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three dimensions</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 5</div>
+  <h1>Three dimensions</h1>
+  <p class="lede">A real electron is not on a line. Give it all three directions and new things appear: levels that share an energy, motion that turns, and the hydrogen atom.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>A box with three sides</a>
+    <a href="#s2"><span>2</span>Angular momentum</a>
+    <a href="#s3"><span>3</span>Spherical harmonics</a>
+    <a href="#s4"><span>4</span>The energies of hydrogen</a>
+    <a href="#s5"><span>5</span>Where the electron is</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>A box with three sides</h2>
+<p class="lead-in">A speck of crystal a few nanometres wide can hold one electron. Why do specks of one material shine in different colors?</p>
+<p>Schrödinger’s equation in three dimensions adds the kinetic energy of each direction:</p>
+\[
+-\frac{\hbar^2}{2m}\left(\frac{\partial^2\psi}{\partial x^2}+\frac{\partial^2\psi}{\partial y^2}+\frac{\partial^2\psi}{\partial z^2}\right)+V\psi=E\psi
+\]
+<div class="box why"><span class="tag">Derivation · One problem becomes three</span>
+<p>Inside a box with hard walls \(V=0\). Try a product, \(\psi=X(x)\,Y(y)\,Z(z)\), and divide the equation by \(\psi\). It becomes a sum of three terms:</p>
+\[
+-\frac{\hbar^2}{2m}\left(\frac{X''}{X}+\frac{Y''}{Y}+\frac{Z''}{Z}\right)=E
+\]
+<p>The first term depends on \(x\) alone, the next on \(y\), the last on \(z\). Their sum stays the same wherever you go, so each one must be a constant. Each is the box of Unit 2. The energies add.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Three counts of half waves</span>
+<p>For a box with sides \(a\), \(a\) and \(c\):</p>
+\[
+E=\frac{\pi^2\hbar^2}{2m}\left(\frac{n_x^2+n_y^2}{a^2}+\frac{n_z^2}{c^2}\right)
+\]
+<p>For an electron, \(\pi^2\hbar^2/2m=0.376\ \mathrm{eV\,nm^2}\). Each count starts at 1.</p>
+</div>
+<figure class="fig"><!-- fig:levels --><svg viewBox="0 0 360 220" role="img" aria-label="Two ladders of levels. In the cube the second level has three dashes in a row. In the stretched box one of the three has dropped below the other two."><path d="M24,192L24,20" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M32,147.7L70,147.7" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M32,105.4L70,105.4" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M76,105.4L114,105.4" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M120,105.4L158,105.4" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M32,63.1L70,63.1" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M76,63.1L114,63.1" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M120,63.1L158,63.1" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M32,34.9L70,34.9" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M76,34.9L114,34.9" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M120,34.9L158,34.9" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><text x="96" y="210" fill="var(--text)" text-anchor="middle">cube</text><path d="M204,192L204,20" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M212,152.8L250,152.8" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,125.7L250,125.7" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,110.5L250,110.5" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M256,110.5L294,110.5" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,83.4L250,83.4" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M256,83.4L294,83.4" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,80.6L250,80.6" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,68.2L250,68.2" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,41.1L250,41.1" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,40L250,40" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M256,40L294,40" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M212,38.3L250,38.3" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><path d="M256,38.3L294,38.3" stroke="var(--blue)" stroke-width="2.5" fill="none" stroke-linejoin="round"/><text x="276" y="210" fill="var(--text)" text-anchor="middle">one side stretched</text></svg><!-- /fig --><figcaption>The levels of a cube. Each dash is one state. Stretch one side, on the right, and the groups come apart.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The lowest level of a cube</span>
+<p>A cube has sides of 2 nm. Find the lowest energy and the next.</p>
+<ol>
+<li><b>One direction.</b> \(0.376/2^2=0.0940\) eV for each unit of \(n^2\).</li>
+<li><b>Lowest.</b> \((1,1,1)\): \(3\times0.0940=0.282\) eV.</li>
+<li><b>Next.</b> \((1,1,2)\): \(6\times0.0940=0.564\) eV.</li>
+<li><b>How many?</b> \((1,1,2)\), \((1,2,1)\) and \((2,1,1)\) all give 6. Three states share this level. It is <b>degenerate</b>.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Stretch one side</span>
+<p>Stretch the height to 2.5 nm. What becomes of the level that three states shared?</p>
+<ol>
+<li><b>Along z.</b> \(0.376/2.5^2=0.0602\) eV for each unit of \(n_z^2\).</li>
+<li><b>Two half waves along z.</b> \(2\times0.0940+4\times0.0602=0.429\) eV.</li>
+<li><b>Two along x, or two along y.</b> \(5\times0.0940+0.0602=0.530\) eV.</li>
+</ol>
+<p>One state drops away alone. The other two still share, because \(x\) and \(y\) are still alike.</p>
+</div>
+<p>Equal energies are seldom an accident. They come from a symmetry. Break it, and they part.</p>
+<div class="box mistake"><span class="tag">Common mistake · Zero half waves</span>
+<p>\((1,1,0)\) is not a state. With \(n_z=0\) the wave is zero everywhere, and there is no electron.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Angular momentum</h2>
+<p class="lead-in">A planet can circle with any amount of turning. An electron cannot. What does it have to choose from?</p>
+<p>Turning is measured by \(\vec L=\vec r\times\vec p\). Put in the operators of Unit 1 and you get three, one for each axis. They do not commute:</p>
+\[
+[\hat L_x,\hat L_y]=i\hbar\hat L_z
+\]
+<p>So no state has all three sharp, apart from one with no turning at all. But \(\hat L^2=\hat L_x^2+\hat L_y^2+\hat L_z^2\) commutes with each of them. So the length and one part can be sharp at once. We pick \(z\).</p>
+<div class="box key"><span class="tag">Key idea · Two whole numbers</span>
+\[
+L=\sqrt{\ell(\ell+1)}\,\hbar,\qquad L_z=m\hbar
+\]
+<p>\(\ell=0,1,2,\dots\) and \(m\) runs in steps of one from \(-\ell\) to \(\ell\). That is \(2\ell+1\) values.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Why m is a whole number</span>
+<p>In terms of the angle \(\phi\) about the axis, \(\hat L_z=-i\hbar\,\partial/\partial\phi\). Its states are \(e^{im\phi}\), with \(L_z=m\hbar\). Go once round, \(\phi\to\phi+2\pi\), and the wave must meet itself: \(e^{2\pi im}=1\). So \(m\) is whole.</p>
+<p>Spin follows the same commutators with \(\tfrac12\) in place of \(\ell\). It is not a wave in space, so it need not meet itself.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Why the length is a little more</span>
+<p>Take the state with \(m=\ell\), the most upright one. The two sideways parts average to zero but do not commute. By the uncertainty principle for any pair, \(\Delta L_x\,\Delta L_y\ge\tfrac12\hbar|\langle L_z\rangle|=\tfrac12\ell\hbar^2\). They are alike, so each square is at least \(\tfrac12\ell\hbar^2\). At the limit \(L^2=\ell^2\hbar^2+\ell\hbar^2=\ell(\ell+1)\hbar^2\).</p>
+</div>
+<figure class="fig"><!-- fig:cones --><svg viewBox="0 0 360 224" role="img" aria-label="A vertical axis with five marks from minus 2 to plus 2. Five arrows of the same length reach those heights."><path d="M140,216L140,17.2" stroke="var(--text-muted)" stroke-width="1.4" fill="none" stroke-linejoin="round"/><polygon points="140,10 144.1,19 135.9,19" fill="var(--text-muted)"/><text x="150" y="16" fill="var(--text)" text-anchor="start">Lz, in ħ</text><path d="M140,23.8L144.6,23.9L149.2,24.3L153.8,24.9L158.3,25.7L162.8,26.8L167.2,28.1L171.6,29.7L175.9,31.4L180,33.4L184.1,35.6L188,38L191.8,40.7L195.5,43.5L199,46.5L202.4,49.6L205.5,53L208.5,56.5L211.3,60.2L214,64L216.4,67.9L218.6,72L220.6,76.1L222.3,80.4L223.9,84.8L225.2,89.2L226.3,93.7L227.1,98.2L227.7,102.8L228.1,107.4L228.2,112L228.1,116.6L227.7,121.2L227.1,125.8L226.3,130.3L225.2,134.8L223.9,139.2L222.3,143.6L220.6,147.9L218.6,152L216.4,156.1L214,160L211.3,163.8L208.5,167.5L205.5,171L202.4,174.4L199,177.5L195.5,180.5L191.8,183.3L188,186L184.1,188.4L180,190.6L175.9,192.6L171.6,194.3L167.2,195.9L162.8,197.2L158.3,198.3L153.8,199.1L149.2,199.7L144.6,200.1L140,200.2" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M140,112L186.8,45.9" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><polygon points="190.9,40 189,49.7 182.4,45" fill="var(--blue)"/><text x="130" y="45" fill="var(--text)" text-anchor="end">+2</text><path d="M140,112L213.9,78.9" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><polygon points="220.5,76 213.9,83.4 210.6,76" fill="var(--blue)"/><text x="130" y="81" fill="var(--text)" text-anchor="end">+1</text><path d="M140,112L221,112" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><polygon points="228.2,112 219.2,116 219.2,108" fill="var(--blue)"/><text x="130" y="117" fill="var(--text)" text-anchor="end">0</text><path d="M140,112L213.9,145.1" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><polygon points="220.5,148 210.6,148 213.9,140.6" fill="var(--blue)"/><text x="130" y="153" fill="var(--text)" text-anchor="end">−1</text><path d="M140,112L186.8,178.1" stroke="var(--blue)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><polygon points="190.9,184 182.4,179 189,174.3" fill="var(--blue)"/><text x="130" y="189" fill="var(--text)" text-anchor="end">−2</text><text x="240" y="62" fill="var(--blue)" text-anchor="start">length √6 ħ</text></svg><!-- /fig --><figcaption>The five values of Lz for ℓ = 2. The length is √6 ħ every time. The arrow can lie anywhere on its cone.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Length and lean</span>
+<p>A state has \(\ell=2\) and \(m=1\). Find the length of \(\vec L\), its part along \(z\), and the angle between them.</p>
+<ol>
+<li><b>Length.</b> \(\sqrt{2\times3}=2.45\,\hbar\).</li>
+<li><b>Along z.</b> \(1\,\hbar\).</li>
+<li><b>Angle.</b> \(\cos\theta=1/2.45=0.408\), so \(\theta=65.9°\).</li>
+</ol>
+</div>
+<p>A rotor that turns freely, such as a molecule with moment of inertia \(I\), has energy \(L^2/2I\):</p>
+\[
+E_\ell=\frac{\hbar^2}{2I}\,\ell(\ell+1)
+\]
+<p>Each level holds \(2\ell+1\) states.</p>
+<div class="box mistake"><span class="tag">Common mistake · An arrow along z</span>
+<p>It is tempting to draw \(\vec L\) straight up when \(m=\ell\). Then \(L_x\) and \(L_y\) would both be zero and sharp. Unit 4 rules that out. The arrow always leans, a little less as \(\ell\) grows.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Spherical harmonics</h2>
+<p class="lead-in">You know how much an electron turns. In which direction will you find it?</p>
+<p>The angles have their own wave functions, \(Y_{\ell m}(\theta,\phi)\). They are the states of \(\hat L^2\) and \(\hat L_z\). \(|Y|^2\) is a chance per unit of solid angle. Add it over the whole sphere and you get 1.</p>
+<table><thead><tr><th>State</th><th>\(Y\)</th><th>Where it is found</th></tr></thead><tbody><tr><td>\(\ell=0\)</td><td>\(\dfrac{1}{\sqrt{4\pi}}\)</td><td>everywhere alike</td></tr><tr><td>\(\ell=1,\ m=0\)</td><td>\(\sqrt{\dfrac{3}{4\pi}}\cos\theta\)</td><td>near the poles</td></tr><tr><td>\(\ell=1,\ m=\pm1\)</td><td>\(\sqrt{\dfrac{3}{8\pi}}\sin\theta\,e^{\pm i\phi}\)</td><td>near the equator</td></tr></tbody></table>
+<p>We leave out an overall sign. It changes no chance.</p>
+<div class="box key"><span class="tag">Key idea · Reading the shape</span>
+<p>The chance does not depend on \(\phi\): \(|e^{im\phi}|=1\). The more of the turning is about \(z\), the closer the electron keeps to the equator.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Inside two cones</span>
+<p>For \(\ell=1\), \(m=0\), what is the chance of finding the electron within 45° of the \(z\) axis, up or down?</p>
+<ol>
+<li><b>Set it up.</b> The ring at \(\theta\) has solid angle \(2\pi\sin\theta\,d\theta\). So \(P=2\times\int_0^{45°}\frac{3}{4\pi}\cos^2\theta\;2\pi\sin\theta\,d\theta\).</li>
+<li><b>Do the integral.</b> With \(u=\cos\theta\) it is \(3\int_{0.707}^{1}u^2\,du=1-0.707^3\).</li>
+<li><b>Number.</b> \(0.646\).</li>
+</ol>
+<p>If all directions were equal it would be \(1-\cos45°=0.293\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The same cones, more turning</span>
+<p>Now take \(m=1\). What is the chance?</p>
+<ol>
+<li><b>Set it up.</b> \(P=2\times\int_0^{45°}\frac{3}{8\pi}\sin^2\theta\;2\pi\sin\theta\,d\theta=\tfrac32\int_{0.707}^{1}(1-u^2)\,du\).</li>
+<li><b>Number.</b> \(\tfrac32(1-0.707)-\tfrac12(1-0.354)=0.116\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The shape is not a surface</span>
+<p>A drawing of an orbital shows where the chance is large. The electron does not slide along that surface, and it can be found outside it.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>The energies of hydrogen</h2>
+<p class="lead-in">Hydrogen glows in a few sharp colors. One electron and one proton make them all. Where do the energies come from?</p>
+<p>The pull depends on distance alone, so the equation splits again: \(\psi=R(r)\,Y_{\ell m}(\theta,\phi)\). Write \(u=rR\). What is left is a problem on a line:</p>
+\[
+-\frac{\hbar^2}{2m_e}u''+\left[\frac{\hbar^2\ell(\ell+1)}{2m_er^2}-\frac{e^2}{4\pi\epsilon_0r}\right]u=Eu
+\]
+<p>The first term in the bracket acts like a push away from the center. It keeps a turning electron off the nucleus.</p>
+<div class="box key"><span class="tag">Key idea · The levels</span>
+<p>For a nucleus of charge \(Z\) and one electron:</p>
+\[
+E_n=-\frac{Z^2\,(13.6\ \mathrm{eV})}{n^2},\qquad a_0=0.0529\ \mathrm{nm}
+\]
+<p>\(n=1,2,3,\dots\) and \(\ell\) runs from 0 to \(n-1\). The letters s, p, d and f stand for \(\ell=0,1,2,3\).</p>
+<p>Each level holds \(n^2\) states. Spin makes it \(2n^2\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · The lowest state</span>
+<p>Try \(u=r\,e^{-r/a}\) with \(\ell=0\). Then \(u''=\left(-\frac2a+\frac{r}{a^2}\right)e^{-r/a}\). Put it in and sort by powers of \(r\).</p>
+<p>The terms without \(r\) must cancel: \(\frac{\hbar^2}{m_ea}=\frac{e^2}{4\pi\epsilon_0}\). This fixes \(a=a_0=0.0529\) nm.</p>
+<p>The terms with \(r\) give the energy: \(E=-\hbar^2/2m_ea_0^2=-13.6\) eV.</p>
+</div>
+<p>This also answers Unit 1. Pressed closer, the electron would pay more in motion than it gains from the pull. That balance sets the size of atoms.</p>
+<figure class="fig"><!-- fig:hydrogen --><svg viewBox="0 0 360 224" role="img" aria-label="Energy levels of hydrogen in columns s, p, d and f. Level 1 has one column, level 2 two, level 3 three and level 4 four."><text x="104" y="18" fill="var(--text)" text-anchor="middle">s</text><text x="168" y="18" fill="var(--text)" text-anchor="middle">p</text><text x="232" y="18" fill="var(--text)" text-anchor="middle">d</text><text x="296" y="18" fill="var(--text)" text-anchor="middle">f</text><text x="62" y="195" fill="var(--text)" text-anchor="end">n = 1</text><path d="M80,190L128,190" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><text x="62" y="97" fill="var(--text)" text-anchor="end">n = 2</text><path d="M80,92L128,92" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M144,92L192,92" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><text x="62" y="67" fill="var(--text)" text-anchor="end">n = 3</text><path d="M80,62L128,62" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M144,62L192,62" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M208,62L256,62" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><text x="62" y="49" fill="var(--text)" text-anchor="end">n = 4</text><path d="M80,44L128,44" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M144,44L192,44" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M208,44L256,44" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M272,44L320,44" stroke="var(--blue)" stroke-width="2.6" fill="none" stroke-linejoin="round"/><text x="140" y="195" fill="var(--gold)" text-anchor="start">−13.6 eV</text><text x="204" y="97" fill="var(--gold)" text-anchor="start">−3.40 eV</text><text x="268" y="67" fill="var(--gold)" text-anchor="start">−1.51 eV</text></svg><!-- /fig --><figcaption>The levels of hydrogen. States in one row share an energy, whatever their turning.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Take the electron away</span>
+<p>How much energy does it take to remove the electron from hydrogen in its lowest state? And from a helium ion that has one electron left?</p>
+<ol>
+<li><b>Hydrogen.</b> \(13.6\) eV.</li>
+<li><b>Helium ion.</b> \(Z=2\): \(2^2\times13.6=54.4\) eV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A red line</span>
+<p>Hydrogen drops from \(n=3\) to \(n=2\). What light comes out?</p>
+<ol>
+<li><b>Energies.</b> \(-13.6/9=-1.51\) eV and \(-13.6/4=-3.40\) eV.</li>
+<li><b>Photon.</b> \(1.89\) eV.</li>
+<li><b>Wavelength.</b> \(1240/1.89=656\) nm. Red.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · The energy knows only n</span>
+<p>This holds for a bare \(1/r\) pull. In an atom with more electrons the inner ones hide part of the nucleus. An s electron gets inside that screen more than a p electron does, so its energy is lower.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Where the electron is</h2>
+<p class="lead-in">The density of the lowest state is greatest at the nucleus itself. So is that where you would most likely find the electron?</p>
+<p>No. Ask for a distance, and you add up a whole shell. A shell of radius \(r\) has area \(4\pi r^2\), and near the nucleus that is almost nothing.</p>
+<div class="box key"><span class="tag">Key idea · The chance at a distance</span>
+\[
+P(r)=r^2R(r)^2
+\]
+<p>It is a chance for each nanometre of distance. For the lowest state</p>
+\[
+P(r)=\frac{4r^2}{a_0^3}\,e^{-2r/a_0}
+\]
+<p>The average distance is \(\langle r\rangle=\dfrac{a_0}{2Z}\left[3n^2-\ell(\ell+1)\right]\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The likeliest distance</span>
+<p>Where does \(P(r)\) peak in the lowest state of hydrogen?</p>
+<ol>
+<li><b>Slope zero.</b> \(\frac{d}{dr}\left(r^2e^{-2r/a_0}\right)=\left(2r-\frac{2r^2}{a_0}\right)e^{-2r/a_0}=0\).</li>
+<li><b>Solve.</b> \(r=a_0=0.0529\) nm. This is the radius of Bohr’s orbit, now as the top of a broad hump.</li>
+<li><b>Average.</b> \(\tfrac32a_0=0.0794\) nm. The long tail pulls it out.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Inside one Bohr radius</span>
+<p>What is the chance of finding the electron closer than \(a_0\)?</p>
+<ol>
+<li><b>Integrate.</b> From 0 to \(r\), with \(s=r/a_0\): \(P=1-e^{-2s}(1+2s+2s^2)\).</li>
+<li><b>Number.</b> At \(s=1\): \(1-5e^{-2}=0.323\).</li>
+</ol>
+<p>Two times in three it is farther out.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Empty shells</span>
+<p>\(R\) crosses zero \(n-\ell-1\) times. Each crossing is a sphere where the electron is never found. The 2s state has one, at \(2a_0=0.106\) nm.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · The ring of 3d</span>
+<p>Find the likeliest and the average distance for \(n=3\), \(\ell=2\).</p>
+<ol>
+<li><b>Empty shells.</b> \(3-2-1=0\). So there is one hump. For \(\ell=n-1\) it peaks at \(n^2a_0\).</li>
+<li><b>Likeliest.</b> \(9\times0.0529=0.476\) nm.</li>
+<li><b>Average.</b> \(\tfrac{a_0}{2}(27-6)=10.5\,a_0=0.556\) nm.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Two kinds of chance</span>
+<p>\(|\psi|^2\) is a chance for each bit of volume. \(P(r)\) is a chance for each bit of distance. The first peaks at the nucleus for 1s. The second is zero there.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>A nucleus that moves.</b> Electron and nucleus circle their common center. Use \(m_eM/(m_e+M)\) for the mass. For hydrogen the energies shrink by 0.05%.</li>
+<li><b>Spin and speed.</b> The electron’s own magnetism and relativity split the levels by parts in \(10^5\). Unit 7 works this out.</li>
+<li><b>A second electron.</b> Nothing here tells two electrons how to share an atom. That is Unit 6.</li>
+<li><b>Soft walls.</b> A real quantum dot has walls of finite height, and its electron acts as if it had another mass. The \(1/L^2\) trend stays.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Hydrogen_atom" target="_blank" rel="noopener">Wikipedia, Hydrogen atom</a>: the energy levels, the states that share them and the mass of the nucleus.</li>
+<li><a href="https://en.wikipedia.org/wiki/Spherical_harmonics" target="_blank" rel="noopener">Wikipedia, Spherical harmonics</a>: the norm and the choice of sign.</li>
+<li><a href="https://en.wikipedia.org/wiki/Quantum_dot" target="_blank" rel="noopener">Wikipedia, Quantum dot</a>: the color that changes with size.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

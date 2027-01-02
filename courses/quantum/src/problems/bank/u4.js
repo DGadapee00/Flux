@@ -1,0 +1,291 @@
+/** Unit 4 bank: spin and the rules. `second` finds each number another way. */
+import { bisect } from '@flux/subjects/physics/qm-core.js';
+import { GAMMA, arrowOf, chain, chainByAmplitudes, overlap, precess, rabi, size2, spinor, turnBySteps } from '@flux/subjects/physics/qm-spin.js';
+import { byHand, choice, inUnit, n3, num, pick, range, ticks } from '../kit.js';
+
+const base = inUnit('u4');
+const { PI, sqrt, sin, cos, atan2, acos, abs } = Math;
+const R = PI / 180;
+const c2 = (d) => cos((d * R) / 2) ** 2;
+const E_RATE = 'An electron turns at 28.02 GHz for each tesla.';
+const P_RATE = 'A proton turns at 42.58 MHz for each tesla.';
+/** Chance of + along angle b for a spin up along angle a, from amplitudes. */
+const byAmp = (a, b) => size2(overlap(spinor(b * R), spinor(a * R)));
+
+export default [
+  base('1.plus', '4.1', 'half', {
+    title: 'How many go up?', lab: 'spin',
+    vars: { th: range(10, 170, 5, '°'), who: choice(['ag', 'Silver atoms'], ['n', 'Neutrons']) },
+    text: (T) => `${T.who} with spin ½ leave a magnet up along 0°. A second magnet stands at ${T.th}°. What is the chance that one of them goes up there?`,
+    valid: ($) => abs($.th - 90) > 8,
+    parts: [
+      num('value', ($) => c2($.th), '', { label: 'chance of +', traps: [[($) => cos($.th * R) ** 2, 'Use half the angle between the magnets.'], [($) => 1 - c2($.th), 'That is the chance of −.']] }),
+    ],
+    hints: ['P(+) = cos²(θ/2).', 'Halve the angle first, then take the cosine, then square.'],
+    steps: ($) => [String.raw`$\theta/2 = ${$.th / 2}°$`, String.raw`$P = \cos^2(${$.th / 2}°) = ${n3(c2($.th))}$`],
+    sim: { scenario: 'base', setup(s, $) { s.theta = 0; s.analyzer = $.th; }, read: (c) => ({ value: c.plus }) },
+    second: ($) => ({ value: byAmp(0, $.th) }),
+    cases: byHand({ th: 60, who: 'ag' }, { value: 0.75 }),
+  }),
+  base('2.minus', '4.1', 'half', {
+    title: 'The angle from the counts', lab: 'spin',
+    vars: { f: range(20, 380, 20), which: choice(['up', 'go up'], ['down', 'go down']) },
+    text: (T) => `Atoms leave a magnet up along some direction. At a second magnet ${T.f} of 400 ${T.which}. What is the chance of − there, and what is the angle between the two magnets?`,
+    valid: ($) => $.f !== 200,
+    derive: ($) => { const m = $.which === 'up' ? 1 - $.f / 400 : $.f / 400; return { m, th: (2 * Math.asin(sqrt(m))) / R }; },
+    parts: [
+      num('value', ($) => $.m, '', { label: 'chance of −', traps: [[($) => 1 - $.m, 'That is the chance of +. The two add to 1.'], [($) => 100 * $.m, 'Give it as a number from 0 to 1.']] }),
+      num('th', ($) => $.th, '°', { label: 'angle', traps: [[($) => $.th / 2, 'That is half the angle.'], [($) => 180 - $.th, 'You swapped + and −.']] }),
+    ],
+    hints: ['P(+) + P(−) = 1.', 'P(−) = sin²(θ/2). Take the root, then the inverse sine, then double.'],
+    steps: ($) => [String.raw`$P(-) = ${$.which === 'up' ? 400 - $.f : $.f}/400 = ${n3($.m)}$`, String.raw`$\sin(\theta/2) = \sqrt{${n3($.m)}} = ${n3(sqrt($.m))}$, so $\theta/2 = ${n3($.th / 2)}°$`, String.raw`$\theta = ${n3($.th)}°$`],
+    second: ($) => ({ value: $.m, th: bisect((a) => 1 - byAmp(0, a) - $.m, 0, 180, 60) }),
+    cases: byHand({ f: 100, which: 'down' }, { value: 0.25, th: 60 }),
+  }),
+  base('3.projection', '4.1', 'half', {
+    title: 'The average of two answers', lab: 'spin',
+    vars: { th: range(15, 165, 5, '°'), q: choice(['along', 'the second magnet is turned by that angle'], ['field', 'the spin was tipped by that angle before the measurement']) },
+    valid: ($) => abs($.th - 90) > 4,
+    text: (T) => `A beam of spin-½ atoms and a magnet are ${T.th}° apart: ${T.q}. What is the average of many results, in units of ħ? Of 400 atoms measured there, about how many give a result above that average?`,
+    parts: [
+      num('value', ($) => cos($.th * R) / 2, 'ħ', { label: 'average', traps: [[($) => cos($.th * R), 'Each result is ±½ħ, not ±ħ.'], [($) => c2($.th) / 2, 'Subtract the − results: ½ (P₊ − P₋).']] }),
+      num('up', ($) => 400 * c2($.th), 'atoms', { label: 'above the average', abs: 0.51, traps: [[($) => 400 * (1 - c2($.th)), 'Those give −½ħ, which is below the average.'], [() => 200, 'Half are above only at 90°. The results are +½ħ and −½ħ, and nothing between.']] }),
+    ],
+    hints: ['The two results are +½ħ and −½ħ, at any angle.', 'Average: ½P₊ − ½P₋.', 'Which of the two results lies above the average?'],
+    steps: ($) => [String.raw`$P_+ = ${n3(c2($.th))}$ and $P_- = ${n3(1 - c2($.th))}$`, String.raw`$\tfrac12(${n3(c2($.th))} - ${n3(1 - c2($.th))}) = ${n3(cos($.th * R) / 2)}$, which is $\tfrac12\cos${$.th}°$.`, String.raw`Every single atom gives +½ħ or −½ħ, and only +½ħ is above the average: $400\times${n3(c2($.th))} = ${n3(400 * c2($.th))}$ atoms.`],
+    second: ($) => { const z = arrowOf(spinor($.th * R))[2]; return { value: z / 2, up: 200 * (1 + z) }; },
+    cases: byHand({ th: 60, q: 'along' }, { value: 0.25, up: 300 }),
+  }),
+  base('5', '4.1', 'half', {
+    title: 'Two spots', kind: 'conceptual', lab: 'spin',
+    vars: { q: choice(['oven', 'Atoms come straight from the oven, and the magnet is upright. What lands on the screen?'], ['turn', 'Atoms straight from the oven meet a magnet turned by 30° in place of an upright one. What changes?'], ['again', 'Atoms that went up at one magnet meet a second one that stands the same way. What lands on the screen?']) },
+    text: (T) => `Silver atoms are sent through an uneven magnet. ${T.q}`,
+    parts: [pick('a', 'the screen', [
+      ['two', 'Two spots of equal strength', 'The oven has no favorite direction. Each atom still gives one of two answers.'],
+      ['same', 'The two equal spots now lie along the new direction', 'The magnet sets the line. The oven beam is the same seen from any side.'],
+      ['one', 'One spot, the upper one', 'They are up along this direction already, and a second look agrees.'],
+      ['smear', 'A smooth line from top to bottom', 'This is what little classical magnets would do. It is not what was seen.'],
+    ], ($) => ({ oven: 'two', turn: 'same', again: 'one' })[$.q])],
+    hints: ['How many answers can a spin of ½ give?', 'Has anything in the beam picked out a direction?'],
+    steps: ($) => [{ oven: 'Two answers, and no direction preferred: half and half.', turn: 'Turn the magnet and the pattern turns with it.', again: 'The angle between them is zero, and cos² 0 = 1.' }[$.q]],
+  }),
+  base('concept', '4.2', 'ket', {
+    title: 'A sum and a mixture', kind: 'conceptual', lab: 'spin',
+    vars: { q: choice(['sum', 'Every atom is in the state (|+⟩ + |−⟩)/√2. You measure along x'], ['mix', 'Each atom was made up or down along z by the toss of a coin. You measure along x'], ['z', 'Every atom is in the state (|+⟩ + |−⟩)/√2. You measure along z']) },
+    text: (T) => `|+⟩ and |−⟩ are up and down along z. ${T.q}. What do you find?`,
+    parts: [pick('choice', 'choose the true statement', [
+      ['0', 'Always +', 'This state is up along x. The two parts add for +x and cancel for −x.'],
+      ['1', '+ or −, half the time each, and no other magnet would do better', 'A coin toss leaves no phase between the two parts. Every direction gives half and half.'],
+      ['2', '+ or −, half the time each, though another magnet would give one sure answer', 'Along z the two amplitudes have equal size. Along x this same state is sure.'],
+      ['3', 'Zero, since up and down cancel', 'A spin never gives zero. Each atom gives +½ħ or −½ħ.'],
+    ], ($) => ({ sum: '0', mix: '1', z: '2' })[$.q])],
+    hints: ['For a sum, add amplitudes, then square.', 'For a mixture, work out each kind of atom alone and average the chances.'],
+    steps: ($) => [{ sum: '⟨+x|ψ⟩ = ½ + ½ = 1.', mix: 'Up along z gives ½, and down along z gives ½. The average is ½. The same holds along any axis.', z: '|1/√2|² = ½ for each. The state is pure, and along x it always gives +.' }[$.q]],
+  }),
+  base('6', '4.2', 'ket', {
+    title: 'Normalize and read', lab: 'spin', level: 2,
+    vars: { a: range(1, 9, 1), b: range(1, 9, 1), sign: choice(['plus', '+'], ['minus', '−']) },
+    valid: ($) => $.a !== $.b,
+    text: (T) => `A spin is in the state A(${T.a}|+⟩ ${T.sign} ${T.b}|−⟩), where |+⟩ and |−⟩ are up and down along z. Find A > 0. Then find the chance of + along z and the chance of + along x.`,
+    derive: ($) => { const n = $.a ** 2 + $.b ** 2; const s = $.sign === 'plus' ? 1 : -1; return { n, s, px: ($.a + s * $.b) ** 2 / (2 * n) }; },
+    parts: [
+      num('A', ($) => 1 / sqrt($.n), '', { label: 'A', traps: [[($) => 1 / $.n, 'That is A². Take the root.'], [($) => 1 / ($.a + $.b), 'Add the squares, not the numbers.']] }),
+      num('z', ($) => $.a ** 2 / $.n, '', { label: 'P(+) along z', traps: [[($) => $.a / ($.a + $.b), 'Square the amplitudes.'], [($) => $.b ** 2 / $.n, 'That is the chance of −.']] }),
+      num('x', ($) => $.px, '', { label: 'P(+) along x', traps: [[() => 0.5, 'It is one half only when one amplitude is zero. Here the two parts interfere.'], [($) => 1 - $.px, 'Watch the sign between the two parts.']] }),
+    ],
+    hints: ['A²(a² + b²) = 1.', 'Up along x is (|+⟩ + |−⟩)/√2. Its overlap with the state is A(a ± b)/√2.'],
+    steps: ($) => [String.raw`$A = 1/\sqrt{${$.a ** 2}+${$.b ** 2}} = ${n3(1 / sqrt($.n))}$`, String.raw`$P(+) = ${$.a ** 2}/${$.n} = ${n3($.a ** 2 / $.n)}$`, String.raw`$P(+x) = \frac{(${$.a} ${$.s > 0 ? '+' : '-'} ${$.b})^2}{2\times${$.n}} = ${n3($.px)}$`],
+    // Through the angle on the sphere.
+    second: ($) => { const th = 2 * atan2($.b, $.a); const s = spinor(th, $.s > 0 ? 0 : PI); return { A: cos(th / 2) / $.a, z: size2(s[0]), x: (1 + arrowOf(s)[0]) / 2 }; },
+    cases: byHand({ a: 3, b: 4, sign: 'plus' }, { A: 0.2, z: 0.36, x: 0.98 }),
+  }),
+  base('7', '4.2', 'ket', {
+    title: 'Where is it surely up?', lab: 'spin', level: 2,
+    vars: { p: range(10, 90, 5, '%'), phase: choice(['0', 'real and positive'], ['i', 'i times a positive number']) },
+    valid: ($) => $.p !== 50,
+    text: (T) => `In a state a|+⟩ + b|−⟩, a is real and positive and b is ${T.phase}. Along z the chance of + is ${T.p}%. At what angle from z is the spin surely up? And what is the chance of + along x?`,
+    derive: ($) => { const th = 2 * acos(sqrt($.p / 100)); return { th: th / R, x: $.phase === '0' ? (1 + sin(th)) / 2 : 0.5 }; },
+    parts: [
+      num('th', ($) => $.th, '°', { label: 'angle from z', traps: [[($) => $.th / 2, 'a is cos(θ/2). Double your angle.'], [($) => 180 - $.th, 'You used b in place of a.']] }),
+      num('x', ($) => $.x, '', { label: 'P(+) along x', traps: [[($) => ($.phase === '0' ? 0.5 : (1 + sin($.th * R)) / 2), 'Look at the phase of b. Real means toward x. i means toward y.'], [($) => $.p / 100, 'That is the chance along z.']] }),
+    ],
+    hints: ['a = cos(θ/2) and b = e^(iφ) sin(θ/2).', 'φ = 0 points toward x, and φ = 90° toward y.', 'P(+x) = ½(1 + sin θ cos φ).'],
+    steps: ($) => [String.raw`$\cos(\theta/2) = \sqrt{${$.p / 100}} = ${n3(sqrt($.p / 100))}$, so $\theta = ${n3($.th)}°$`, $.phase === '0' ? String.raw`$\phi = 0$, so $P(+x) = \tfrac12(1+\sin ${n3($.th)}°) = ${n3($.x)}$` : String.raw`$\phi = 90°$: the arrow leans toward $y$, at right angles to $x$. So $P(+x) = 0.5$.`],
+    second: ($) => { const th = bisect((a) => byAmp(0, a) - $.p / 100, 0, 180, 60); const s = spinor(th * R, $.phase === '0' ? 0 : PI / 2); return { th, x: size2(overlap(spinor(PI / 2, 0), s)) }; },
+    cases: byHand({ p: 75, phase: '0' }, { th: 60, x: 0.933 }),
+  }),
+  base('8', '4.3', 'operator', {
+    title: 'Average and spread of a spin', level: 2,
+    vars: { th: range(10, 170, 5, '°'), ax: choice(['z', 'z'], ['x', 'x']) },
+    valid: ($) => abs($.th - 90) > 9,
+    text: (T) => `A spin is up along a direction ${T.th}° from z, tipped toward x. Find the average of the spin along ${T.ax} and its spread ΔS, both in units of ħ.`,
+    derive: ($) => { const c = $.ax === 'z' ? cos($.th * R) : sin($.th * R); return { c, d: sqrt(1 - c * c) }; },
+    parts: [
+      num('m', ($) => $.c / 2, 'ħ', { label: 'average', traps: [[($) => $.c, 'S is ½ħ times the Pauli table.'], [($) => $.d / 2, 'That is the other axis.']] }),
+      num('s', ($) => $.d / 2, 'ħ', { label: 'spread', traps: [[($) => $.d ** 2 / 4, 'Take the root.'], [() => 0.5, 'Subtract the square of the average first.']] }),
+    ],
+    hints: ['The average is ½ cos of the angle between the arrow and the axis.', 'S² is always ¼ħ². So ΔS = √(¼ − ⟨S⟩²).'],
+    steps: ($) => [String.raw`The angle to the ${$.ax} axis is ${$.ax === 'z' ? $.th : abs(90 - $.th)}°, so $\langle S\rangle = \tfrac12\cos = ${n3($.c / 2)}\,\hbar$`, String.raw`$\Delta S = \sqrt{0.25 - ${n3($.c ** 2 / 4)}} = ${n3($.d / 2)}\,\hbar$`],
+    second: ($) => { const p = byAmp($.th, $.ax === 'z' ? 0 : 90); const m = (p - (1 - p)) / 2; return { m, s: sqrt(p * (0.5 - m) ** 2 + (1 - p) * (-0.5 - m) ** 2) }; },
+    cases: byHand({ th: 60, ax: 'z' }, { m: 0.25, s: 0.433 }),
+  }),
+  base('9', '4.3', 'operator', {
+    title: 'What a meter can read', level: 3,
+    vars: { a: range(1, 6, 1), b: range(1, 6, 1), sign: choice(['same', 'the same'], ['opp', 'opposite']) },
+    text: (T, $) => `An observable of a two-state system has the table [[${$.a}, ${$.b}], [${$.b}, ${$.sign === 'same' ? $.a : `−${$.a}`}]], in electron volts: its two diagonal numbers are ${T.sign} in sign. Find the two values a meter can read. Then find the average reading in the state (2|+⟩ − |−⟩)/√5, where |+⟩ is the first basis state.`,
+    derive: ($) => { const D = $.sign === 'same' ? $.a : -$.a; const r = sqrt($.a ** 2 + $.b ** 2); return { ...($.sign === 'same' ? { hi: $.a + $.b, lo: $.a - $.b } : { hi: r, lo: -r }), D, m: 0.8 * $.a + 0.2 * D - 0.8 * $.b }; },
+    parts: [
+      num('hi', ($) => $.hi, 'eV', { label: 'higher value', traps: [[($) => $.a, 'The diagonal gives the values only when the other two numbers are zero.'], [($) => $.a ** 2 + $.b ** 2, 'Solve (A − λ)(D − λ) = b².']] }),
+      num('lo', ($) => $.lo, 'eV', { label: 'lower value', traps: [[($) => ($.sign === 'same' ? $.a : -$.a), 'That is a diagonal number, not an eigenvalue.'], [($) => -$.hi - 1, 'The two values add up to the sum of the diagonal.']] }),
+      num('m', ($) => $.m, 'eV', { label: 'average in that state', traps: [[($) => 0.8 * $.a + 0.2 * $.D, 'The numbers off the diagonal count too. Each brings the product of the two amplitudes.'], [($) => 0.8 * $.a + 0.2 * $.D + 0.8 * $.b, 'The amplitudes have opposite signs, so their product is negative.']] }),
+    ],
+    hints: ['λ is an eigenvalue when (A − λ)(D − λ) − b² = 0.', 'The sum of the two values equals the sum of the diagonal. Use it as a check.', 'With amplitudes a and b the average is a²A + b²D + 2ab × (the number off the diagonal).'],
+    steps: ($) => [$.sign === 'same' ? String.raw`$(${$.a}-\lambda)^2 = ${$.b}^2$, so $\lambda = ${$.a}\pm${$.b}$` : String.raw`$-(${$.a}^2-\lambda^2) = ${$.b}^2$, so $\lambda = \pm\sqrt{${$.a ** 2}+${$.b ** 2}} = \pm${n3($.hi)}$`, String.raw`The values are $${n3($.hi)}$ and $${n3($.lo)}$ eV.`, String.raw`Chances 0.8 and 0.2, and twice the product of the amplitudes is $-0.8$. So $0.8\times${$.a} + 0.2\times(${$.D}) - 0.8\times${$.b} = ${n3($.m)}$ eV.`],
+    // Turn through every real state: the average is greatest and least at the eigenvalues.
+    second: ($) => { const D = $.sign === 'same' ? $.a : -$.a; const f = (g) => $.a * cos(g) ** 2 + D * sin(g) ** 2 + 2 * $.b * sin(g) * cos(g); let [hi, lo] = [-1e9, 1e9]; for (let i = 0; i < 20000; i++) { const v = f((i / 20000) * PI); hi = Math.max(hi, v); lo = Math.min(lo, v); } return { hi, lo: abs(lo) < 1e-6 ? 0 : lo, m: f(-Math.atan(0.5)) }; },
+    valid: ($) => ($.sign === 'opp' || $.a !== $.b) && abs($.m) > 0.1,
+    cases: byHand({ a: 3, b: 4, sign: 'opp' }, { hi: 5, lo: -5, m: -1.4 }),
+  }),
+  base('10', '4.3', 'operator', {
+    title: 'Operators that can share', kind: 'conceptual', level: 2,
+    vars: { q: choice(['sxsz', 'the spin along x and the spin along z of one electron'], ['free', 'the momentum and the energy of a free particle'], ['xh', 'the position and the energy of a particle in a box'], ['two', 'the spin along z of one electron and the spin along x of another']) },
+    text: (T) => `Consider ${T.q}. Can one state have sure values of both?`,
+    parts: [pick('a', 'the answer and the reason', [
+      ['never', 'No state does. Each sure value along one axis leaves the other wide open', 'The two tables do not commute, and they share no eigenstate at all.'],
+      ['yes', 'Yes. One is made from the other, so the order cannot matter', 'H = p²/2m. Every wave e^(ikx) has both sharp.'],
+      ['move', 'No. An energy state has a spread in position, and a sharp position is a mix of many energies', 'The commutator of x with p²/2m is not zero.'],
+      ['apart', 'Yes. They belong to different particles, so their operators pass each other', 'Operators on different particles always commute.'],
+    ], ($) => ({ sxsz: 'never', free: 'yes', xh: 'move', two: 'apart' })[$.q])],
+    hints: ['Ask whether the order of the two operators matters.', 'Is one a function of the other? Do they act on the same particle?'],
+    steps: ($) => [{ sxsz: '[Sx, Sz] = −iħSy, and Sy turns no state into zero. So one of the pair always has a spread.', free: '[p, p²] = 0.', xh: 'The states of the box are spread out over it.', two: 'Each operator touches only its own particle.' }[$.q]],
+  }),
+  base('11', '4.4', 'collapse', {
+    title: 'Three magnets', lab: 'spin', level: 2,
+    vars: { m: range(20, 160, 5, '°'), l: range(30, 180, 10, '°'), open: choice(['plus', 'passes only its upper beam'], ['seen', 'lets both beams on, and a detector writes down which one each atom took']) },
+    valid: ($) => abs($.m - $.l) > 10 && abs(chain({ theta: 0, middle: $.m * R, analyzer: $.l * R, open: $.open }).out - c2($.l)) > 0.02,
+    text: (T) => `Atoms are up along 0°. A middle magnet at ${T.m}° ${T.open}. The last magnet stands at ${T.l}°. What share of the atoms that left the first magnet goes up at the last one? What would the share be with the middle magnet taken out?`,
+    derive: ($) => chain({ theta: 0, middle: $.m * R, analyzer: $.l * R, open: $.open }),
+    parts: [
+      num('o', ($) => $.out, '', { label: 'share with the middle magnet', traps: [[($) => c2($.l), 'The middle magnet makes a new state. Start again from it.'], [($) => c2($.m - $.l), 'Count the first passage too, with its own chance.']] }),
+      num('d', ($) => c2($.l), '', { label: 'share without it', tol: 0.02, traps: [[($) => c2($.m), 'Use the angle from the first magnet to the last.'], [($) => 1 - c2($.l), 'That is the share that goes down.']] }),
+    ],
+    hints: ['Each passage has chance cos² of half the angle between one direction and the next.', 'If both beams go on and are recorded, add the chances of the two ways.'],
+    steps: ($) => { const [p, q] = [c2($.m), c2($.m - $.l)]; return [String.raw`At the middle: $\cos^2(${n3($.m / 2)}°) = ${n3(p)}$ go up.`, String.raw`From there to the last: $\cos^2(${n3(abs($.m - $.l) / 2)}°) = ${n3(q)}$`, $.open === 'plus' ? String.raw`$${n3(p)}\times${n3(q)} = ${n3($.out)}$` : String.raw`Both ways: $${n3(p)}\times${n3(q)} + ${n3(1 - p)}\times${n3(1 - q)} = ${n3($.out)}$`, String.raw`Without the middle magnet: $\cos^2(${n3($.l / 2)}°) = ${n3(c2($.l) < 1e-12 ? 0 : c2($.l))}$`]; },
+    sim: { scenario: 'plus', setup(s, $) { Object.assign(s, { theta: 0, middle: $.m, analyzer: $.l, open: $.open }); }, read: (c) => ({ o: c.out }) },
+    second: ($) => ({ o: chainByAmplitudes({ theta: 0, middle: $.m * R, analyzer: $.l * R, open: $.open }).out, d: $.l === 180 ? c2(180) : byAmp(0, $.l) }),
+    cases: byHand({ m: 60, l: 120, open: 'plus' }, { o: 0.5625, d: 0.25 }),
+  }),
+  base('12', '4.4', 'collapse', {
+    title: 'Which result comes next?', kind: 'conceptual', lab: 'spin', level: 2,
+    vars: { q: choice(['zz', 'z, then z'], ['zxz', 'z, then x, then z again'], ['join', 'z, then an x magnet whose two beams are joined with no record, then z again']) },
+    text: (T) => `One atom is measured several times in a row: ${T.q}. The first result is +. What does the last one give?`,
+    parts: [pick('a', 'the last result', [
+      ['same', '+ for sure, since nothing was measured in between', 'The state is still up along z. Two looks along one axis agree.'],
+      ['half', '+ or −, half the time each', 'The x result left the atom up or down along x. Each of those is an even mix along z.'],
+      ['join', '+ for sure, since the paths cannot be told apart and the amplitudes add back up', 'Up along z was split into two parts and put together again. No record, no new state.'],
+      ['minus', '− for sure, since the results must balance', 'Results do not take turns. Each depends only on the state.'],
+    ], ($) => ({ zz: 'same', zxz: 'half', join: 'join' })[$.q])],
+    hints: ['After each recorded result, write down the new state.', 'Is there any record of what the x magnet did?'],
+    steps: ($) => [{ zz: 'After + along z the state is |+⟩. Measure z again and it is + with chance 1.', zxz: 'After the x result the state is |±x⟩, and |⟨+|±x⟩|² = ½.', join: 'The two amplitudes, ½ and ½, add to 1.' }[$.q]],
+  }),
+  base('13', '4.4', 'collapse', {
+    title: 'Lead it round by small steps', level: 3,
+    vars: { n: range(2, 30, 1), total: range(60, 180, 30, '°'), q: choice(['all', 'upper beam']) },
+    text: (T) => `Spins start up along 0°. ${T.n} magnets follow, each turned a little more than the last by the same amount, and the last stands at ${T.total}°. Each passes only its ${T.q}. What share gets through them all? About how large is the loss at each magnet, in per cent?`,
+    derive: ($) => { const p = c2($.total / $.n); return { p, out: p ** $.n }; },
+    parts: [
+      num('o', ($) => $.out, '', { label: 'share that gets through', traps: [[($) => $.p, 'That is one magnet. Multiply the chances of all of them.'], [($) => cos(($.total / $.n) * R) ** (2 * $.n), 'Use half the angle at each step.']] }),
+      num('l', ($) => 100 * (1 - $.p), '%', { label: 'loss at each', traps: [[($) => (100 * (1 - $.out)) / $.n, 'The losses multiply. Work out one step alone.'], [($) => 1 - $.p, 'Give it in per cent.']] }),
+    ],
+    hints: ['Each step turns by the whole angle over the number of magnets.', 'One step passes cos² of half that step.', 'Raise it to the number of magnets.'],
+    steps: ($) => [String.raw`Each step is $${$.total}/${$.n} = ${n3($.total / $.n)}°$`, String.raw`One magnet passes $\cos^2(${n3($.total / $.n / 2)}°) = ${n3($.p)}$, a loss of $${n3(100 * (1 - $.p))}$%.`.replace('%.', ' per cent.'), String.raw`All of them: $${n3($.p)}^{${$.n}} = ${n3($.out)}$`],
+    second: ($) => { let p = 1; for (let i = 0; i < $.n; i++) p *= byAmp((i * $.total) / $.n, ((i + 1) * $.total) / $.n); return { o: p, l: 100 * (1 - byAmp(0, $.total / $.n)) }; },
+    variety: 'the number of steps and the whole turn change what dominates',
+    cases: byHand({ n: 6, total: 180, q: 'all' }, { o: 0.6597, l: 6.699 }),
+  }),
+  base('14', '4.5', 'precess', {
+    title: 'How fast does it turn?', lab: 'bloch',
+    vars: { B: range(0.2, 3, 0.1, 'T'), who: choice(['e', 'electron'], ['p', 'proton']) },
+    text: (T, $) => `The spin of a free ${T.who} is tipped away from a steady field of ${T.B} T. Find how often it goes round each second, and the time for one turn. ${$.who === 'e' ? E_RATE : P_RATE}`,
+    derive: ($) => ({ f: GAMMA[$.who] * $.B }),
+    parts: [
+      num('f', ($) => $.f * ($.who === 'e' ? 1e9 : 1e6), 'Hz', { label: 'frequency', traps: [[($) => $.f * ($.who === 'e' ? 1e9 : 1e6) * 2 * PI, 'The rate given is already in turns per second.'], [($) => (GAMMA[$.who] / $.B) * ($.who === 'e' ? 1e9 : 1e6), 'A stronger field turns it faster. Multiply.']] }),
+      num('t', ($) => ($.who === 'e' ? 1 : 1000) / $.f, 'ns', { label: 'time for one turn', traps: [[($) => ($.who === 'e' ? 1 : 1000) / $.f / 2, 'Half a turn brings it to the far side, not back.'], [($) => $.f, 'One over the frequency. Then mind the prefixes.']] }),
+    ],
+    hints: ['Multiply the rate for one tesla by the field.', 'The time is one over the frequency. 1/GHz is 1 ns, and 1/MHz is 1000 ns.'],
+    steps: ($) => [String.raw`$f = ${n3($.who === 'e' ? 28.02 : 42.58)}\times${$.B} = ${n3($.f)}$ ${$.who === 'e' ? 'GHz' : 'MHz'}`, String.raw`$1/f = ${n3(($.who === 'e' ? 1 : 1000) / $.f)}$ ns`],
+    sim: { scenario: 'base', setup(s, $) { Object.assign(s, { B: $.B, who: $.who }); }, read: (c, s) => ({ t: c.period * (s.who === 'e' ? 1 : 1000) }) },
+    // g μ B / h from SI constants.
+    second: ($) => { const mu = $.who === 'e' ? 2.00231930436 * 9.2740100657e-24 : 5.5856946893 * 5.0507837393e-27; const f = (mu * $.B) / 6.62607015e-34; return { f, t: 1e9 / f }; },
+    cases: byHand({ B: 1.5, who: 'p' }, { f: 63.87e6, t: 15.66 }),
+  }),
+  base('15', '4.5', 'precess', {
+    title: 'Catch it on the way round', lab: 'bloch', level: 2,
+    vars: { th: range(20, 160, 10, '°'), B: range(0.2, 2, 0.1, 'T'), t: range(5, 60, 5, 'ps'), ax: choice(['x', 'x, the side it was tipped toward'], ['z', 'z, the direction of the field']) },
+    text: (T) => `An electron’s spin is tipped ${T.th}° from a field of ${T.B} T, toward x. You wait ${T.t} ps. Through what angle has it turned about the field? What is the chance of + if you now measure along ${T.ax}? ${E_RATE}`,
+    derive: ($) => { const f = GAMMA.e * $.B; const turn = (360 * f * $.t) / 1000; const p = precess({ theta: $.th * R, phi: 0, f, t: $.t / 1000 }); return { f, turn, P: $.ax === 'x' ? p.plusX : p.plusZ }; },
+    parts: [
+      num('a', ($) => $.turn, '°', { label: 'angle turned', traps: [[($) => $.turn * R, 'That is in radians.'], [($) => $.turn / 2, 'The arrow turns through the full 2πft. Half angles belong to the amplitudes.']] }),
+      num('P', ($) => $.P, '', { label: 'chance of +', traps: [[($) => ($.ax === 'x' ? (1 + sin($.th * R)) / 2 : (1 + cos($.th * R) * cos($.turn * R)) / 2), 'The turn changes what you find at the side, and nothing along the field.'], [($) => 1 - $.P, 'That is the chance of −.']] }),
+    ],
+    hints: ['Turns: f × t. 1 GHz × 1 ps is a thousandth of a turn.', 'Along x: ½(1 + sin θ cos(angle turned)). Along z: cos²(θ/2), at any time.'],
+    steps: ($) => [String.raw`$f = 28.02\times${$.B} = ${n3($.f)}$ GHz, and in ${$.t} ps it makes $${n3(($.f * $.t) / 1000)}$ turns: $${n3($.turn)}°$`, $.ax === 'x' ? String.raw`$P = \tfrac12(1+\sin${$.th}°\cos${n3($.turn)}°) = ${n3($.P)}$` : String.raw`Along the field nothing changes: $\cos^2(${$.th / 2}°) = ${n3($.P)}$`],
+    second: ($) => { const e = turnBySteps(spinor($.th * R), [0, 0, 2 * PI * $.f], $.t / 1000, 3000); const a = arrowOf(e); let ang = atan2(a[1], a[0]) / R; while (ang < $.turn - 180) ang += 360; return { a: ang, P: (1 + ($.ax === 'x' ? a[0] : a[2])) / 2 }; },
+    cases: byHand({ th: 90, B: 1, t: 10, ax: 'x' }, { a: 100.9, P: 0.4056 }),
+  }),
+  base('16', '4.5', 'precess', {
+    title: 'Around the field', kind: 'conceptual', lab: 'bloch',
+    vars: {},
+    text: () => 'A single electron spin stands at 50° to a steady magnetic field, with nothing else near. Tick every true statement.',
+    parts: [ticks('a', 'true statements', [
+      ['angle', 'Its angle to the field stays 50°', 'True. The sizes of the two amplitudes never change.'],
+      ['rate', 'A spin at 20° would go round in the same time', 'True. The rate is set by the gap between the two levels.'],
+      ['still', 'A spin along the field would not change at all', 'True. It is in one energy state.'],
+      ['line', 'After a while it lines up with the field', 'False. That needs something to take the energy away.'],
+      ['double', 'In twice the field it goes round in twice the time', 'False. Twice the gap is twice the rate, and half the time.'],
+    ], ['angle', 'rate', 'still'])],
+    hints: ['Write the state as a|+⟩ + b|−⟩ along the field. What does time do to a and b?', 'Only the phase between them changes.'],
+    steps: () => ['Time multiplies each amplitude by a phase. The sizes stay, so the angle stays.', 'The phase between them grows at gap/ħ, whatever the angle.', 'With one amplitude zero there is no phase between, and nothing moves.'],
+  }),
+  base('17', '4.6', 'drive', {
+    title: 'The right length of pulse', lab: 'rabi',
+    vars: { f: range(0.1, 1.5, 0.05, 'MHz'), want: choice(['full', 'flip it for sure'], ['half', 'leave it in an equal mix of the two levels']) },
+    text: (T) => `A spin starts in its lower level. A drive in tune with the gap turns it at ${T.f} MHz. How long is the shortest pulse that will ${T.want}? If the pulse is made three times as long as that, what is the chance of finding the spin in the upper level?`,
+    derive: ($) => { const t = ($.want === 'full' ? 0.5 : 0.25) / $.f; return { t, P: rabi({ f: $.f, t: 3 * t }).flip }; },
+    parts: [
+      num('t', ($) => $.t, 'µs', { label: 'length of the pulse', traps: [[($) => 1 / $.f, 'In 1/f it goes up and comes back. Stop earlier.'], [($) => ($.want === 'full' ? $.t / 2 : $.t * 2), 'A full flip is half a turn. An equal mix is a quarter of a turn.']] }),
+      num('P', ($) => $.P, '', { label: 'chance after three times as long', traps: [[() => 0, 'Count the quarter turns.'], [() => 0.75, 'The chance does not grow in step with time. It follows sin².']] }),
+    ],
+    hints: ['On resonance P = sin²(πft).', 'A full flip needs πft = π/2. An equal mix needs πft = π/4.'],
+    steps: ($) => [String.raw`$\pi ft = \pi/${$.want === 'full' ? 2 : 4}$, so $t = \frac{1}{${$.want === 'full' ? 2 : 4}\times${$.f}} = ${n3($.t)}$ µs`, $.want === 'full' ? 'Three times as long is one and a half turns. It ends at the top again: P = 1.' : 'Three times as long is three quarters of a turn, back at the side of the sphere: P = 0.5.'],
+    second: ($) => { const g = (t) => size2(turnBySteps([[0, 0], [1, 0]], [2 * PI * $.f, 0, 0], t, 600)[0]); const t = $.want === 'full' ? (() => { let [lo, hi] = [0, 0.9 / $.f]; for (let i = 0; i < 60; i++) { const [a, b] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3]; if (g(a) < g(b)) lo = a; else hi = b; } return (lo + hi) / 2; })() : bisect((x) => g(x) - 0.5, 0, 0.45 / $.f, 40); return { t, P: g(3 * t) }; },
+    cases: byHand({ f: 0.5, want: 'full' }, { t: 1, P: 1 }),
+  }),
+  base('18', '4.6', 'drive', {
+    title: 'How far off can the drive be?', lab: 'rabi', level: 3,
+    vars: { f: range(0.1, 1.2, 0.05, 'MHz'), top: range(10, 90, 10, '%'), q: choice(['clock', 'In an atomic clock, a'], ['lab', 'In a magnet, a']) },
+    text: (T) => `${T.q} drive of strength f = ${T.f} MHz is slightly out of tune. The chance of a flip never gets above ${T.top}%. By how much is it detuned? And how long after the start does the chance first reach that top?`,
+    derive: ($) => { const d = $.f * sqrt(100 / $.top - 1); return { d, t: 1 / (2 * Math.hypot($.f, d)) }; },
+    parts: [
+      num('d', ($) => $.d, 'MHz', { label: 'detuning', traps: [[($) => $.f * (100 / $.top - 1), 'f²/(f² + δ²) has squares in it. Take the root.'], [($) => $.f * sqrt($.top / 100), 'Solve f²/(f² + δ²) = top for δ.']] }),
+      num('t', ($) => $.t, 'µs', { label: 'time to the top', traps: [[($) => 1 / (2 * $.f), 'That is the time in tune. Out of tune it turns faster, at √(f² + δ²).'], [($) => 2 * $.t, 'That is a whole circle, back to the bottom.']] }),
+    ],
+    hints: ['The top of the swing is f²/(f² + δ²).', 'Turn it over: 1 + (δ/f)² = 1/top.', 'The top comes at t = 1/(2f′), with f′ = √(f² + δ²).'],
+    steps: ($) => [String.raw`$(\delta/f)^2 = 1/${$.top / 100} - 1 = ${n3(100 / $.top - 1)}$`, String.raw`$\delta = ${$.f}\times${n3(sqrt(100 / $.top - 1))} = ${n3($.d)}$ MHz`, String.raw`$f' = \sqrt{${n3($.f ** 2)}+${n3($.d ** 2)}} = ${n3(Math.hypot($.f, $.d))}$ MHz, so $t = ${n3($.t)}$ µs`],
+    second: ($) => { const d = bisect((x) => $.f ** 2 / ($.f ** 2 + x * x) - $.top / 100, 1e-9, 50, 80); const g = (t) => size2(turnBySteps([[0, 0], [1, 0]], [2 * PI * $.f, 0, 2 * PI * d], t, 300)[0]); let [lo, hi] = [0, 0.95 / Math.hypot($.f, d)]; for (let i = 0; i < 50; i++) { const [a, b] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3]; if (g(a) < g(b)) lo = a; else hi = b; } return { d, t: lo }; },
+    cases: byHand({ f: 0.5, top: 20, q: 'lab' }, { d: 1, t: 0.447 }),
+  }),
+  base('19', '4.6', 'drive', {
+    title: 'Two short pulses', level: 3, kind: 'conceptual', lab: 'rabi',
+    vars: { q: choice(['add', 'The second pulse follows at once'], ['flip', 'The second pulse follows at once, with the drive reversed in sign'], ['look', 'Between the two, a measurement records which level the spin is in']) },
+    text: (T) => `A spin starts low. A pulse in tune with the gap gives it a quarter turn, which makes an equal mix. Then comes a second pulse, of the same length. ${T.q}. What is the chance of finding the spin in the upper level?`,
+    parts: [pick('a', 'the chance', [
+      ['one', 'One: the two quarter turns make a half turn', 'The amplitudes of the two pulses add in step.'],
+      ['zero', 'Zero: the second quarter turn undoes the first', 'The same axis, the other way round. The arrow goes back down.'],
+      ['half', 'One half: the second pulse starts afresh from one level or the other', 'The record leaves the spin high or low. A quarter turn from either gives an equal mix.'],
+      ['quarter', 'One quarter: half the chance at each pulse', 'Chances multiply only along one recorded path. Here there are two ways to end up high.'],
+    ], ($) => ({ add: 'one', flip: 'zero', look: 'half' })[$.q])],
+    hints: ['Follow the arrow on the sphere: where is it after the first pulse, and about which axis does it go on?', 'What does a recorded result do to the arrow?'],
+    steps: ($) => [{ add: 'Quarter and quarter about one axis: from the bottom to the side to the top.', flip: 'From the bottom to the side, and back along the same path.', look: 'After the record the arrow is at the top or the bottom. The next quarter turn ends at the side: ½.' }[$.q]],
+  }),
+];

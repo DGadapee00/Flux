@@ -1,4 +1,14 @@
-export const SETUPS={u1:{s2:[{tag:'starting setup',lab:'packet',scenario:'base',read:c=>({"dk":[c.dk,1],"dp":[c.dp,1.0545718176461564e-25],"meanMomentum":[c.meanMomentum,5.272859088230783e-25],"norm":[c.norm,0.9999999999999996],"uncertainty":[c.uncertainty,0.5]})}]},u2:{s2:[{tag:'starting setup',lab:'well',scenario:'base',read:c=>({"energy":[c.energy,0.37603016210487256],"nodes":[c.nodes,0],"norm":[c.norm,0.9999999999999994],"numericEnergy":[c.numericEnergy,0.37603008836858925]})}]},u3:{s2:[{tag:'starting setup',lab:'tunnel',scenario:'base',read:c=>({"transmission":[c.transmission,0.044467432341893424],"reflection":[c.reflection,0.9555325676581066],"kappa":[c.kappa,8.873585926187875],"numericTransmission":[c.numericTransmission,0.04446743234189344]})}]},u4:{s2:[{tag:'starting setup',lab:'spin',scenario:'base',read:c=>({"plus":[c.plus,0.7500000000000001],"minus":[c.minus,0.2499999999999999],"projection":[c.projection,0.5000000000000002]})}]}};
+/** Worked examples the labs can show. `tag` matches the text after "Worked example · ". One file per unit. */
+import u1 from './setups/u1.js';
+import u2 from './setups/u2.js';
+import u3 from './setups/u3.js';
+import u4 from './setups/u4.js';
+import u5 from './setups/u5.js';
+import u6 from './setups/u6.js';
+import u7 from './setups/u7.js';
+
+export const SETUPS = { u1, u2, u3, u4, u5, u6, u7 };
+
 /** An example's tag as the notes write it, without "Worked example · ". */
 export function exampleTag(tagText) {
   return tagText.replace(/^\s*Worked examples?\s*(·\s*)?/, '').trim();
@@ -24,6 +34,7 @@ export function applyExample(lab, slice, ex) {
   const list = typeof lab.scenarios === 'function' ? lab.scenarios() : lab.scenarios || [];
   const id = ex.scenario ?? list[0]?.id;
   if (id != null && lab.applyScenario) lab.applyScenario(id, slice);
+  if (slice.show) slice.show.play = false;
   ex.setup?.(slice);
   slice.dirty = true;
 }

@@ -8,7 +8,8 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4201 --strictPort",
-    "test": "node scripts/tex-check.mjs && node --test test/*.test.js",
+    "figures": "node scripts/figures.mjs",
+    "test": "node scripts/tex-check.mjs && node scripts/figures.mjs --check && node --test test/*.test.js",
     "deploy": "node -e \"console.error('This copy ships with the hub. From the repo root: npm run deploy'); process.exit(1)\""
   },
   "dependencies": {
