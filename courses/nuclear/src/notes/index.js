@@ -4,6 +4,7 @@ import { CHAPTER_TITLES, EXAMS } from '../data/catalog.js';
 const FILES = {
   u2: { file: 'u2-decay.html', load: () => import('./content/u2-decay.html?raw'), labs: ['decay', 'chain', 'alpha', 'beta', null, 'decay'] },
   u3: { file: 'u3-matter.html', load: () => import('./content/u3-matter.html?raw'), labs: ['range', null, 'compton', 'attenuation', null] },
+  u4: { file: 'u4-counting.html', load: () => import('./content/u4-counting.html?raw'), labs: ['counting', 'deadtime', 'dose', 'dose', null] },
   u1: { file: 'u1-nucleus.html', load: () => import('./content/u1-nucleus.html?raw'), labs: ['probe', null, 'binding', 'pull'] },
 };
 const first = (labs, i) => labs[i] && labs.indexOf(labs[i]) === i;

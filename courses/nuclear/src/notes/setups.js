@@ -55,6 +55,20 @@ export const SETUPS = {
       { tag: 'A wall for cobalt', lab: 'attenuation', scenario: 'bunker', read: (c) => ({ mu: [c.mu, 0.1336], through: [c.through, 0.0692] }) },
     ],
   },
+  u4: {
+    s1: [
+      { tag: 'A weak source on a bench', lab: 'counting', scenario: 'base', read: (c) => ({ G: [c.G, 900], K: [c.K, 1260], rate: [c.rate, 2], sigma: [c.sigma, 0.187] }) },
+      { tag: 'Is this salt radioactive?', lab: 'counting', scenario: 'salt', read: (c) => ({ rate: [c.rate, 0.1], sigma: [c.sigma, 0.0606], sure: [c.sure, 1.65] }) },
+    ],
+    s2: [
+      { tag: 'A Geiger counter near a hot source', lab: 'deadtime', scenario: 'geiger', read: (c) => ({ m: [c.m, 2308], lost: [c.lost, 0.2308] }) },
+      { tag: 'A counter that chokes', lab: 'deadtime', scenario: 'choke', read: (c) => ({ m: [c.m, 3347], x: [c.x, 1.5] }) },
+    ],
+    s4: [
+      { tag: 'Beside a patient after a bone scan', lab: 'dose', scenario: 'scan', read: (c) => ({ rate: [c.rate, 9.37] }) },
+      { tag: 'A cobalt source that X-rays welds', lab: 'dose', scenario: 'weld', read: (c) => ({ open: [c.open, 37800], rate: [c.rate, 2630], dose: [c.dose, 263] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

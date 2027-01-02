@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Counting and dose</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Nuclear Physics · Unit 4</div>
+  <h1>Counting and dose</h1>
+  <p class="lede">Radiation comes as single clicks, and each click is chance. How do you get a sure answer from them? And once you know how much radiation there is, how do you say what it does to a person?</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Counts scatter</a>
+    <a href="#s2"><span>2</span>What a detector misses</a>
+    <a href="#s3"><span>3</span>Dose</a>
+    <a href="#s4"><span>4</span>Time, distance, lead</a>
+    <a href="#s5"><span>5</span>What a dose does</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Counts scatter</h2>
+<p class="lead-in">You count a source for a minute and get 100. You count again and get 91. Did the source change? Did you make a mistake?</p>
+<p>Most likely neither. Each nucleus decays by chance, so the count scatters. What you need to know is how much scatter is normal.</p>
+<div class="box key"><span class="tag">Key idea · The square-root rule</span>
+<p>A count \(N\) scatters by about \(\sqrt N\).</p>
+\[
+\sigma = \sqrt N, \qquad \frac{\sigma}{N} = \frac{1}{\sqrt N}
+\]
+<p>About two thirds of repeats land within one \(\sigma\) of the mean, and about 95% within two.</p>
+</div>
+<div class="box why"><span class="tag">Derivation · From many small chances</span>
+<p>Cut the minute into \(n\) tiny slices. In each there is a small chance \(p\) of one count, so the mean is \(np = m\).</p>
+<p>In one slice, the count is 1 with chance \(p\) and 0 if not. Its mean is \(p\) and its mean square is also \(p\). So its variance is \(p - p^2\).</p>
+<p>The slices do not know about each other, so variances add:</p>
+\[
+\sigma^2 = n(p - p^2) = m(1-p).
+\]
+<p>Make the slices so thin that \(p\) goes to zero. Then \(\sigma^2 = m\). This is the <b>Poisson distribution</b>.</p>
+</div>
+<p>So 100 scatters by 10, and 91 is no surprise. To halve the uncertainty as a share, you must count four times as many.</p>
+<p>Every detector also counts when the source is away. Rock, air and the sky see to that. This is the <b>background</b>. Measure it with an empty bench, and take it away as a rate.</p>
+\[
+r = \frac{G}{t_G} - \frac{K}{t_K}
+\]
+\[
+\sigma_r = \sqrt{\frac{G}{t_G^2} + \frac{K}{t_K^2}}
+\]
+<p>\(G\) is the count with the source there, over a time \(t_G\). \(K\) is the count on the empty bench over \(t_K\).</p>
+<figure class="fig"><svg viewBox="0 0 360 170" role="img" aria-label="Two bell curves over a net-rate axis. A tall narrow one stands far from zero. A low wide one overlaps zero"><polyline points="199.5,136.9 200.5,136.7 201.5,136.5 202.4,136.3 203.4,136.0 204.4,135.7 205.3,135.4 206.3,135.0 207.3,134.6 208.3,134.1 209.2,133.6 210.2,133.0 211.2,132.4 212.2,131.7 213.2,130.9 214.1,130.0 215.1,129.1 216.1,128.1 217.0,127.0 218.0,125.8 219.0,124.5 220.0,123.1 221.0,121.6 221.9,119.9 222.9,118.2 223.9,116.4 224.8,114.4 225.8,112.4 226.8,110.2 227.8,107.9 228.8,105.5 229.7,103.0 230.7,100.5 231.7,97.8 232.7,95.0 233.6,92.2 234.6,89.3 235.6,86.4 236.5,83.4 237.5,80.4 238.5,77.3 239.5,74.3 240.5,71.3 241.4,68.3 242.4,65.4 243.4,62.5 244.3,59.7 245.3,57.0 246.3,54.5 247.3,52.0 248.2,49.8 249.2,47.6 250.2,45.7 251.2,43.9 252.2,42.4 253.1,41.1 254.1,40.0 255.1,39.1 256.0,38.5 257.0,38.1 258.0,38.0 259.0,38.1 259.9,38.5 260.9,39.1 261.9,40.0 262.9,41.1 263.9,42.4 264.8,43.9 265.8,45.7 266.8,47.6 267.8,49.8 268.7,52.0 269.7,54.5 270.7,57.0 271.6,59.7 272.6,62.5 273.6,65.4 274.6,68.3 275.6,71.3 276.5,74.3 277.5,77.3 278.5,80.4 279.4,83.4 280.4,86.4 281.4,89.3 282.4,92.2 283.4,95.0 284.3,97.8 285.3,100.5 286.3,103.0 287.2,105.5 288.2,107.9 289.2,110.2 290.2,112.4 291.1,114.4 292.1,116.4 293.1,118.2 294.1,119.9 295.1,121.6 296.0,123.1 297.0,124.5 298.0,125.8 298.9,127.0 299.9,128.1 300.9,129.1 301.9,130.0 302.9,130.9 303.8,131.7 304.8,132.4 305.8,133.0 306.8,133.6 307.7,134.1 308.7,134.6 309.7,135.0 310.7,135.4 311.6,135.7 312.6,136.0 313.6,136.3 314.6,136.5 315.5,136.7 316.5,136.9" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linejoin="round"/><polyline points="9.7,137.3 11.2,137.2 12.7,137.1 14.2,136.9 15.7,136.8 17.2,136.6 18.7,136.4 20.2,136.1 21.7,135.9 23.2,135.6 24.6,135.3 26.1,134.9 27.6,134.5 29.1,134.1 30.6,133.6 32.1,133.1 33.6,132.5 35.1,131.9 36.6,131.2 38.1,130.4 39.6,129.6 41.1,128.7 42.6,127.8 44.1,126.8 45.6,125.7 47.1,124.6 48.6,123.4 50.1,122.1 51.6,120.8 53.1,119.3 54.5,117.9 56.0,116.3 57.5,114.7 59.0,113.1 60.5,111.4 62.0,109.6 63.5,107.8 65.0,106.0 66.5,104.1 68.0,102.3 69.5,100.4 71.0,98.5 72.5,96.6 74.0,94.8 75.5,93.0 77.0,91.2 78.5,89.5 80.0,87.8 81.5,86.2 83.0,84.7 84.4,83.3 85.9,82.0 87.4,80.8 88.9,79.7 90.4,78.7 91.9,77.9 93.4,77.2 94.9,76.7 96.4,76.3 97.9,76.1 99.4,76.0 100.9,76.1 102.4,76.3 103.9,76.7 105.4,77.2 106.9,77.9 108.4,78.7 109.9,79.7 111.4,80.8 112.9,82.0 114.3,83.3 115.8,84.7 117.3,86.2 118.8,87.8 120.3,89.5 121.8,91.2 123.3,93.0 124.8,94.8 126.3,96.6 127.8,98.5 129.3,100.4 130.8,102.3 132.3,104.1 133.8,106.0 135.3,107.8 136.8,109.6 138.3,111.4 139.8,113.1 141.3,114.7 142.8,116.3 144.2,117.9 145.7,119.3 147.2,120.8 148.7,122.1 150.2,123.4 151.7,124.6 153.2,125.7 154.7,126.8 156.2,127.8 157.7,128.7 159.2,129.6 160.7,130.4 162.2,131.2 163.7,131.9 165.2,132.5 166.7,133.1 168.2,133.6 169.7,134.1 171.2,134.5 172.7,134.9 174.2,135.3 175.6,135.6 177.1,135.9 178.6,136.1 180.1,136.4 181.6,136.6 183.1,136.8 184.6,136.9 186.1,137.1 187.6,137.2 189.1,137.3" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linejoin="round"/><line x1="20.0" y1="138.0" x2="345.0" y2="138.0" stroke="var(--text-muted)" stroke-width="1.2"/><line x1="50.0" y1="22.0" x2="50.0" y2="138.0" stroke="var(--red)" stroke-width="1.4" stroke-dasharray="4 4"/><text x="46.0" y="16.0" fill="var(--red)" text-anchor="middle" font-size="12">nothing there</text><text x="258.0" y="28.0" fill="var(--teal)" text-anchor="middle" font-size="12">found</text><text x="138.4" y="90.0" fill="var(--gold)" text-anchor="start" font-size="12">not yet</text><text x="50.0" y="154.0" fill="var(--text-muted)" text-anchor="middle" font-size="12">0</text><text x="205.0" y="160.0" fill="var(--text-muted)" text-anchor="middle" font-size="12">net counts a second →</text></svg><figcaption>Repeats of two measurements of the net rate. The narrow one is far from zero. The wide one could be nothing at all.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · A weak source on a bench</span>
+<p>A detector counts 900 in 180 s with a source there, and 1,260 in 420 s without it.</p>
+<ol>
+<li><b>Rates.</b> \(900/180 = 5.00\) and \(1260/420 = 3.00\) a second.</li>
+<li><b>Net rate.</b> 2.00 a second.</li>
+<li><b>Uncertainty.</b> \(\sqrt{900}/180 = 0.167\) and \(\sqrt{1260}/420 = 0.085\). Together \(\sqrt{0.167^2 + 0.085^2} = 0.187\).</li>
+<li><b>Is it there?</b> \(2.00/0.187 = 10.7\). The source is there beyond doubt.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Is this salt radioactive?</span>
+<p>A jar of salt with much potassium gives 180 counts in 300 s. The empty bench gives 150 in 300 s.</p>
+<ol>
+<li><b>Net rate.</b> \(0.60 - 0.50 = 0.10\) a second.</li>
+<li><b>Uncertainty.</b> \(\sqrt{180 + 150}/300 = 0.061\) a second.</li>
+<li><b>Is it there?</b> \(0.10/0.061 = 1.65\). You cannot say yet.</li>
+<li><b>What to do.</b> Count four times as long. If the rate holds, it will stand at 3.3.</li>
+</ol>
+</div>
+<p>A common rule asks for three uncertainties before you say that you found something. Chance alone goes that far above zero about once in 700 tries.</p>
+<div class="box mistake"><span class="tag">Common mistake · Taking away the background does not take away its scatter</span>
+<p>The mean of the background can be subtracted. Its scatter cannot. Two uncertainties never cancel. Add their squares.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>What a detector misses</h2>
+<p class="lead-in">A worker walks toward a strong source with a Geiger counter. The clicks run together, the needle climbs, and then it falls back to zero. Is the danger over?</p>
+<p>No. It may be far worse. To see why, look at how a detector works.</p>
+<table>
+<thead><tr><th>Detector</th><th>What happens inside</th><th>Good for</th></tr></thead>
+<tbody>
+<tr><td>Geiger tube</td><td>One ion starts an avalanche in a gas</td><td>Is anything there?</td></tr>
+<tr><td>Ionization chamber</td><td>A field collects all the charge that is set free</td><td>Dose, and strong sources</td></tr>
+<tr><td>Crystal that glows</td><td>A gamma makes a flash, and a light sensor sees it</td><td>Energy of a gamma, fast counting</td></tr>
+<tr><td>Pure germanium</td><td>A gamma frees charge in a cold crystal</td><td>Sharp energy lines</td></tr>
+</tbody>
+</table>
+<p>After each avalanche a Geiger tube needs 50 to 100 µs to clear. In that time it is blind. This is the <b>dead time</b> \(\tau\).</p>
+<div class="box why"><span class="tag">Derivation · How many get through</span>
+<p>Arrivals come at a true rate \(n\), and the counter shows \(m\). In each second it has been blind for \(m\tau\). In the rest it counts everything:</p>
+\[
+m = n(1 - m\tau).
+\]
+<p>Solve for either one:</p>
+\[
+m = \frac{n}{1 + n\tau}, \qquad n = \frac{m}{1 - m\tau}.
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · A counter has a ceiling</span>
+<p>However strong the source, this counter cannot show more than \(1/\tau\). For 100 µs that is 10,000 a second.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A Geiger counter near a hot source</span>
+<p>Gammas that the tube can catch come at 3,000 a second. The dead time is 100 µs.</p>
+<ol>
+<li><b>Blind time.</b> \(n\tau = 3000\times10^{-4} = 0.30\).</li>
+<li><b>Shown.</b> \(3000/1.30 = 2308\) a second.</li>
+<li><b>Missed.</b> \(1 - 1/1.30 = 23\%\).</li>
+<li><b>Put them back.</b> \(2308/(1 - 0.2308) = 3000\) a second.</li>
+</ol>
+</div>
+<p>Some counters are worse. Each arrival starts the blind time again, even if it is not counted. Then only an arrival with a free gap before it counts:</p>
+\[
+m = n\,e^{-n\tau}.
+\]
+<p>This has a peak at \(n\tau = 1\). Past it, more radiation gives a lower reading.</p>
+<div class="box ex"><span class="tag">Worked example · A counter that chokes</span>
+<p>Arrivals come at 15,000 a second, and each one restarts a blind time of 100 µs.</p>
+<ol>
+<li><b>Blind time.</b> \(n\tau = 1.5\).</li>
+<li><b>Shown.</b> \(15{,}000\,e^{-1.5} = 3347\) a second.</li>
+<li><b>Same reading, other rate.</b> About 5,800 a second also gives this number. The dial cannot tell you which.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · A low reading is not always a low dose</span>
+<p>Turn the meter on before you walk in, and watch it as you go. If it climbed and then fell, step back. Use an ionization chamber near a strong source.</p>
+</div>
+<p>A detector also misses what flies past it. A disk of radius \(a\) at a distance \(d\) catches this share of what a small source gives off:</p>
+\[
+f = \tfrac12\left(1 - \frac{d}{\sqrt{d^2 + a^2}}\right)
+\]
+<p>Of those that hit, some go through. The share that is caught is the detector’s <b>efficiency</b>. So counts a second are activity × gammas for each decay × \(f\) × efficiency.</p>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Dose</h2>
+<p class="lead-in">A dose that kills a person warms them by about a thousandth of a degree. So what is it that we should measure?</p>
+<p>Start with the energy, all the same. <b>Absorbed dose</b> is the energy left in each kilogram. Its unit is the gray.</p>
+\[
+1\ \text{Gy} = 1\ \text{J/kg}
+\]
+<p>The harm is not heat. It comes from where the energy lands. One ion pair in a strand of DNA can break it. Alphas pack their ion pairs so close that they break both strands at once, and a cell mends that badly. So each kind of radiation gets a weight \(w\).</p>
+<div class="box key"><span class="tag">Key idea · Equivalent dose</span>
+\[
+H = \sum w\,D
+\]
+<p>The unit is the sievert. Gammas and betas have \(w = 1\). Protons have 2. Alphas have 20. Neutrons have from 2.5 to about 20, depending on their energy.</p>
+</div>
+<table>
+<thead><tr><th>Question</th><th>Quantity</th><th>Unit</th></tr></thead>
+<tbody>
+<tr><td>How many decays?</td><td>Activity</td><td>Bq, one a second</td></tr>
+<tr><td>How much energy in the flesh?</td><td>Absorbed dose</td><td>Gy, J/kg</td></tr>
+<tr><td>How much harm?</td><td>Equivalent dose</td><td>Sv, weighted J/kg</td></tr>
+</tbody>
+</table>
+<p>Organs do not all suffer alike. Regulators also weight each organ and add them up. That sum is the <b>effective dose</b>, and it is in sieverts too.</p>
+<div class="box ex"><span class="tag">Worked example · Iodine in a thyroid</span>
+<p>A thyroid of 20 g holds 100 kBq of iodine-131. Each decay leaves 0.19 MeV of beta energy there. One MeV is \(1.602\times10^{-13}\) J.</p>
+<ol>
+<li><b>Energy each second.</b> \(10^5\times0.19\times1.602\times10^{-13} = 3.04\times10^{-9}\) J.</li>
+<li><b>Dose rate.</b> \(3.04\times10^{-9}/0.020 = 1.52\times10^{-7}\) Gy a second, or 0.548 mGy an hour.</li>
+<li><b>In all.</b> It falls by half every 7.5 days. The mean life is \(180/0.693 = 260\) hours. So the dose is \(0.548\times260 = 142\) mGy.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Activity is not dose</span>
+<p>A banana has about 15 Bq, and so might a speck of plutonium. What matters is the energy of each decay, how far it travels, and where the source sits.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Time, distance, lead</h2>
+<p class="lead-in">You must work near a source. You can work faster, stand farther away, or carry lead. Which one pays most?</p>
+<p>Distance, nearly always. A small source sends its photons out evenly. At a distance \(r\) they are spread over a sphere of area \(4\pi r^2\).</p>
+<div class="box why"><span class="tag">Derivation · From becquerels to dose</span>
+<p>A source of activity \(A\) sends out \(yA\) photons a second, each with an energy \(E\). Through each square meter at a distance \(r\) go</p>
+\[
+\phi = \frac{yA}{4\pi r^2}.
+\]
+<p>Tissue takes energy from them in proportion to its energy-absorption coefficient \(\mu_{en}/\rho\):</p>
+\[
+\dot D = \phi\,E\,\frac{\mu_{en}}{\rho} = \frac{\Gamma A}{r^2}.
+\]
+<p>Everything about the source goes into one number \(\Gamma\), the <b>dose constant</b>.</p>
+<p>For cesium-137, \(y = 0.85\), \(E = 662\) keV and \(\mu_{en}/\rho = 0.00327\) m²/kg. One MBq at one meter gives 0.0845 µSv an hour.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Dose near a small source</span>
+\[
+D = \frac{\Gamma A}{r^2}\,e^{-\mu x}\,t
+\]
+<p>Time counts once. Distance counts squared. Each half-layer of shield halves.</p>
+</div>
+<table>
+<thead><tr><th>Source</th><th>Dose at 1 m from 1 MBq</th><th>Half-layer of lead</th></tr></thead>
+<tbody>
+<tr><td>Cobalt-60</td><td>0.340 µSv an hour</td><td>1.04 cm</td></tr>
+<tr><td>Cesium-137</td><td>0.0845 µSv an hour</td><td>0.55 cm</td></tr>
+<tr><td>Iodine-131</td><td>0.0440 µSv an hour</td><td>0.22 cm</td></tr>
+<tr><td>Technetium-99m</td><td>0.0156 µSv an hour</td><td>0.26 mm</td></tr>
+</tbody>
+</table>
+<div class="box ex"><span class="tag">Worked example · Beside a patient after a bone scan</span>
+<p>A patient has just been given 600 MBq of technetium-99m.</p>
+<ol>
+<li><b>At 1 m.</b> \(0.0156\times600 = 9.4\) µSv an hour.</li>
+<li><b>At 2 m.</b> A quarter of it, 2.3 µSv an hour.</li>
+<li><b>Next to nature.</b> Background is about 0.27 µSv an hour. By the next day, four half-lives on, the patient is down to a sixteenth.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A cobalt source that X-rays welds</span>
+<p>A source of 1 TBq is used at a building site. A worker stands 3 m away behind 4 cm of lead for 6 minutes.</p>
+<ol>
+<li><b>No lead.</b> \(0.340\times10^6/3^2 = 3.78\times10^4\) µSv, or 38 mSv, an hour.</li>
+<li><b>With lead.</b> \(4/1.04 = 3.85\) half-layers. \(2^{-3.85} = 0.0696\). So 2.63 mSv an hour.</li>
+<li><b>In 6 minutes.</b> 0.263 mSv.</li>
+</ol>
+</div>
+<figure class="fig"><svg viewBox="0 0 360 180" role="img" aria-label="Rays leave a small source and cross a square of one patch, then four patches, then nine"><line x1="100.0" y1="82.1" x2="109.7" y2="78.8" stroke="var(--teal)" stroke-width="1.4"/><line x1="100.0" y1="82.1" x2="100.0" y2="105.1" stroke="var(--teal)" stroke-width="1.4"/><line x1="100.0" y1="105.1" x2="109.7" y2="101.8" stroke="var(--teal)" stroke-width="1.4"/><line x1="109.7" y1="78.8" x2="109.7" y2="101.8" stroke="var(--teal)" stroke-width="1.4"/><text x="104.8" y="172.0" fill="var(--text-muted)" text-anchor="middle" font-size="12">1 m</text><text x="104.8" y="72.6" fill="var(--teal)" text-anchor="middle" font-size="12">1</text><line x1="182.0" y1="72.3" x2="201.3" y2="65.5" stroke="var(--teal)" stroke-width="1.4"/><line x1="182.0" y1="72.3" x2="182.0" y2="118.3" stroke="var(--teal)" stroke-width="1.4"/><line x1="182.0" y1="95.3" x2="201.3" y2="88.5" stroke="var(--teal)" stroke-width="1.4"/><line x1="191.7" y1="68.9" x2="191.7" y2="114.9" stroke="var(--teal)" stroke-width="1.4"/><line x1="182.0" y1="118.3" x2="201.3" y2="111.5" stroke="var(--teal)" stroke-width="1.4"/><line x1="201.3" y1="65.5" x2="201.3" y2="111.5" stroke="var(--teal)" stroke-width="1.4"/><text x="191.7" y="172.0" fill="var(--text-muted)" text-anchor="middle" font-size="12">2 m</text><text x="191.7" y="59.1" fill="var(--teal)" text-anchor="middle" font-size="12">4</text><line x1="264.0" y1="62.4" x2="293.0" y2="52.3" stroke="var(--teal)" stroke-width="1.4"/><line x1="264.0" y1="62.4" x2="264.0" y2="131.4" stroke="var(--teal)" stroke-width="1.4"/><line x1="264.0" y1="85.4" x2="293.0" y2="75.3" stroke="var(--teal)" stroke-width="1.4"/><line x1="273.7" y1="59.0" x2="273.7" y2="128.0" stroke="var(--teal)" stroke-width="1.4"/><line x1="264.0" y1="108.4" x2="293.0" y2="98.3" stroke="var(--teal)" stroke-width="1.4"/><line x1="283.3" y1="55.7" x2="283.3" y2="124.7" stroke="var(--teal)" stroke-width="1.4"/><line x1="264.0" y1="131.4" x2="293.0" y2="121.3" stroke="var(--teal)" stroke-width="1.4"/><line x1="293.0" y1="52.3" x2="293.0" y2="121.3" stroke="var(--teal)" stroke-width="1.4"/><text x="278.5" y="172.0" fill="var(--text-muted)" text-anchor="middle" font-size="12">3 m</text><text x="278.5" y="45.7" fill="var(--teal)" text-anchor="middle" font-size="12">9</text><line x1="18.0" y1="92.0" x2="264.0" y2="62.4" stroke="var(--yellow)" stroke-width="0.8"/><line x1="18.0" y1="92.0" x2="264.0" y2="131.4" stroke="var(--yellow)" stroke-width="0.8"/><line x1="18.0" y1="92.0" x2="293.0" y2="52.3" stroke="var(--yellow)" stroke-width="0.8"/><line x1="18.0" y1="92.0" x2="293.0" y2="121.3" stroke="var(--yellow)" stroke-width="0.8"/><circle cx="18.0" cy="92.0" r="6" fill="var(--red)"/></svg><figcaption>The same rays cross one patch at one meter, four at two and nine at three.</figcaption></figure>
+<div class="box mistake"><span class="tag">Common mistake · The inverse square law needs a small source</span>
+<p>It fails up close, where the source is as large as the distance. It also fails for a wide floor of spilled activity. There the rate falls slowly as you back away.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>What a dose does</h2>
+<p class="lead-in">Everyone gets radiation all their life. When does it start to matter?</p>
+<table>
+<thead><tr><th>Dose</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td>0.27 µSv</td><td>One hour of natural background</td></tr>
+<tr><td>27 µSv</td><td>Ten hours in an airliner</td></tr>
+<tr><td>1 mSv</td><td>Limit for the public in a year, above nature and medicine</td></tr>
+<tr><td>2.4 mSv</td><td>A year of natural background, world average</td></tr>
+<tr><td>10 to 30 mSv</td><td>A full-body CT scan</td></tr>
+<tr><td>20 mSv</td><td>Limit for a worker in a year, averaged over five</td></tr>
+<tr><td>1 Gy at once</td><td>Blood counts fall. Some people vomit</td></tr>
+<tr><td>4 to 5 Gy at once</td><td>Half die if they get no care</td></tr>
+</tbody>
+</table>
+<p>Half of the natural dose is radon in the air you breathe. The rest comes from rock, from space and from the potassium in your own body.</p>
+<p>There are two kinds of harm, and they follow different rules.</p>
+<ul>
+<li><b>Sickness.</b> A large dose at once kills so many cells that an organ fails. There is a threshold, near 1 Gy. Above it, more dose means worse illness.</li>
+<li><b>Cancer.</b> One damaged cell may live and grow years later. More dose does not make the cancer worse. It makes it more likely.</li>
+</ul>
+<div class="box key"><span class="tag">Key idea · The straight line</span>
+<p>Regulators assume that risk goes as dose, all the way down:</p>
+\[
+\text{added risk} = 5.5\%\ \text{for each sievert}
+\]
+<p>This is called the linear no-threshold model. Well above 100 mSv it rests on data. Below that it is a careful guess, and people still argue about it.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A CT scan</span>
+<p>A scan gives 10 mSv.</p>
+<ol>
+<li><b>Added risk.</b> \(5.5\%\times0.010 = 0.055\%\), or about 1 in 1,800.</li>
+<li><b>Set beside it.</b> Cancer is common in any case. No one could pick this one case out from the rest.</li>
+<li><b>So</b> take the scan that answers a question, and skip the one that does not.</li>
+</ol>
+</div>
+<p>This gives three rules for any use of radiation. It must do more good than harm. The dose must be kept as low as is reasonable. No one may pass the limit.</p>
+<p>Time matters too. Cells mend much of the damage in hours. A tumor is given 60 Gy in small daily steps, so that healthy tissue near it can keep up.</p>
+<div class="box mistake"><span class="tag">Common mistake · Being exposed does not make you radioactive</span>
+<p>Gammas and X-rays leave nothing behind. A person becomes a source only if the material itself gets on them or in them. That is contamination, and much of it can be washed off.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Small counts.</b> With fewer than about 20 counts, \(\pm\sqrt N\) is a poor guide. The scatter is lopsided, and a count of zero does not mean a rate of zero.</li>
+<li><b>Real dead time.</b> Most detectors are between the two kinds here.</li>
+<li><b>Photons that bounce.</b> The dose behind a thick shield is larger than the formula gives. Unit 3 says why.</li>
+<li><b>The patient’s own body.</b> It stops some of its gammas, so real dose rates next to a patient are lower than the lab’s.</li>
+<li><b>One weight for all alphas.</b> The 20 is a round number for setting limits. It is not for working out what will happen to one person.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 2 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Dead_time" target="_blank" rel="noopener">Wikipedia, Dead time</a>: the two kinds of blind detector.</li>
+<li><a href="https://en.wikipedia.org/wiki/Geiger%E2%80%93M%C3%BCller_tube" target="_blank" rel="noopener">Wikipedia, Geiger–Müller tube</a>: how long a tube is blind.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ionization_chamber" target="_blank" rel="noopener">Wikipedia, Ionization chamber</a>: the meter for strong sources.</li>
+<li><a href="https://en.wikipedia.org/wiki/Sievert" target="_blank" rel="noopener">Wikipedia, Sievert</a>: weights, limits and a table of doses.</li>
+<li><a href="https://en.wikipedia.org/wiki/Background_radiation" target="_blank" rel="noopener">Wikipedia, Background radiation</a>: what nature gives, and from where.</li>
+<li><a href="https://en.wikipedia.org/wiki/Banana_equivalent_dose" target="_blank" rel="noopener">Wikipedia, Banana equivalent dose</a>: the activity of a banana.</li>
+<li><a href="https://en.wikipedia.org/wiki/Radiation_protection" target="_blank" rel="noopener">Wikipedia, Radiation protection</a>: limits, and the rules for keeping under them.</li>
+<li><a href="https://en.wikipedia.org/wiki/Acute_radiation_syndrome" target="_blank" rel="noopener">Wikipedia, Acute radiation syndrome</a>: what large doses do.</li>
+<li><a href="https://en.wikipedia.org/wiki/Linear_no-threshold_model" target="_blank" rel="noopener">Wikipedia, Linear no-threshold model</a>: the straight line, and the case against it.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
