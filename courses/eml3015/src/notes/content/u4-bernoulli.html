@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bernoulli, energy line, and flow measurement</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EML 3015 · Fluids · Unit 4 · Cleynen, Fluid Dynamics for Engineers, ch. 6</div>
+  <h1>Bernoulli, energy line, and flow measurement</h1>
+  <p class="lede">How curved streamlines build pressure toward the outer wall of a bend, how Bernoulli trades elevation, pressure, and speed along a streamline without friction, why rapid flow can boil water at room temperature, and how Venturi meters, orifice plates, and Pitot probes measure flow rate.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Across streamlines</h3>
+    <a href="#s1"><span>1</span>Euler’s equation across a bend</a>
+    <h3>Part II · Along a streamline</h3>
+    <a href="#s2"><span>2</span>Bernoulli, EGL/HGL, and cavitation</a>
+    <h3>Part III · Meters</h3>
+    <a href="#s3"><span>3</span>Flow measurement: Venturi, orifice, and Pitot</a>
+    <h3>Reference</h3>
+    <a href="#s4"><span>4</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Across streamlines</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Euler’s equation across a bend</h2>
+<p class="lead-in">In a flat pipe bend with no friction, is the pressure higher on the inside wall or the outside wall?</p>
+<p>Turning fluid around a curve requires centripetal acceleration \(u^2/r\) pointing toward the center of curvature. The only force available without viscosity or gravity is a pressure gradient pushing inward, so pressure always climbs toward the outer wall.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Across curved streamlines of radius \(r\), Euler's normal equation gives</p>
+\[
+\frac{\partial p}{\partial r} = \frac{\rho u^2}{r}.
+\]
+<p>In a frictionless <b>free vortex</b>, total head is uniform so \(u(r) = K/r\) (faster on the inside wall, slower on the outside). Integrating across width \(w\) from \(r_1 = R - w/2\) to \(r_2 = R + w/2\):</p>
+\[
+\Delta p = \frac{\rho K^2}{2}\left(\frac{1}{r_1^2} - \frac{1}{r_2^2}\right), \qquad K = \frac{V w}{\ln(r_2/r_1)}.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · a water elbow</span>
+<p>Water (\(\rho = 998\) kg/m³) rounds an elbow (\(R = 0.3\) m, \(w = 0.2\) m) at mean speed \(V = 2\) m/s as a free vortex.</p>
+<ol>
+<li><b>Wall radii.</b> \(r_1 = 0.2\) m, \(r_2 = 0.4\) m.</li>
+<li><b>Vortex strength and inner speed.</b> \(K = 2(0.2)/\ln 2 = 0.577\text{ m}^2/\text{s}\), so \(u_{\text{in}} = K/0.2 = 2.89\text{ m/s}\).</li>
+<li><b>Pressure rise across bend.</b> \(\Delta p = \tfrac12(998)(0.577)^2(1/0.04 - 1/0.16) = 3.12\text{ kPa}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · tight bend doubles the push</span>
+<p>Tighten the centerline radius from \(R = 0.3\) m to \(R = 0.15\) m with the same 0.2 m channel and 2 m/s mean speed.</p>
+<ol>
+<li><b>Inner radius shrinks.</b> \(r_1 = 0.05\) m, \(r_2 = 0.25\) m.</li>
+<li><b>Pressure difference spikes.</b> \(\Delta p = 11.8\text{ kPa}\), nearly four times higher because \(1/r_1^2\) blows up on tight bends.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Assuming the higher-speed inner wall has higher pressure. Faster fluid inside a free vortex goes with <em>lower</em> pressure on the inside wall and <em>higher</em> pressure on the outside wall.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Along a streamline</h2>
+</div>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Bernoulli, EGL/HGL, and cavitation</h2>
+<p class="lead-in">Why can a fast jet of cold water suddenly boil into vapor bubbles inside a narrow constriction?</p>
+<figure class="fig"><svg viewBox="0 0 360 165" role="img" aria-label="A contracting pipe with horizontal dashed EGL above a dipping HGL line that drops toward the throat.">
+  <line x1="36" y1="30" x2="324" y2="30" stroke="var(--gold, #e5b84b)" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="180" y="21" fill="var(--gold, #e5b84b)" text-anchor="middle" font-size="10">EGL = z + p/ρg + v²/2g (constant)</text>
+  <polyline points="36,52 110,52 180,92 250,52 324,52" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2.2"/>
+  <text x="72" y="45" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="10">HGL</text>
+  <line x1="180" y1="30" x2="180" y2="92" stroke="var(--red, #e0635d)" stroke-width="1.4"/>
+  <text x="188" y="64" fill="var(--red, #e0635d)" text-anchor="start" font-size="9">v₂²/2g</text>
+  <polygon points="36,108 124,108 158,122 202,122 236,108 324,108 324,142 236,142 202,128 158,128 124,142 36,142" fill="var(--blue, #5b9cf6)" fill-opacity="0.16" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <text x="180" y="156" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">narrow throat speeds flow up, pulling HGL down</text>
+</svg><figcaption>The energy grade line (EGL) stays flat in frictionless flow. The gap between EGL and HGL is the velocity head \(v^2/(2g)\).</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Integrating Euler's equation along a streamline for steady, incompressible, frictionless flow yields <b>Bernoulli's equation</b> in head form (units: metres):</p>
+\[
+z + \frac{p}{\rho g} + \frac{v^2}{2g} = \text{EGL} = \text{const}.
+\]
+<p>The sum \(z + p/(\rho g)\) is the <b>hydraulic grade line (HGL)</b>, the height liquid rises in a side piezometer tube. When absolute pressure \(p_{\text{abs}}\) drops to the liquid's vapor pressure \(p_v\) (2.34 kPa for 20 °C water), bubbles form and collapse violently: <b>cavitation</b>.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · safe throat constriction</span>
+<p>Water flows at 30 L/s through a 12 cm pipe (\(z_1 = 0\), \(p_1 = 180\) kPa abs) into a 6 cm throat raised to \(z_2 = 1.5\) m.</p>
+<ol>
+<li><b>Inlet speed and EGL.</b> \(v_1 = 2.65\text{ m/s}\), \(v_1^2/2g = 0.359\text{ m}\), \(p_1/\rho g = 18.39\text{ m}\), so \(\text{EGL} = 18.74\text{ m}\).</li>
+<li><b>Throat speed and head.</b> \(v_2 = 4 v_1 = 10.61\text{ m/s}\), \(v_2^2/2g = 5.74\text{ m}\).</li>
+<li><b>Throat pressure.</b> \(p_2/\rho g = 18.74 - 1.50 - 5.74 = 11.51\text{ m} \implies p_2 = 112.6\text{ kPa abs}\) (safe, well above 2.34 kPa).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · throat drops into cavitation</span>
+<p>Raise the flow to 45 L/s and shrink the throat to 4.5 cm at \(z_2 = 2.0\) m with \(p_1 = 120\) kPa abs.</p>
+<ol>
+<li><b>Throat speed.</b> \(v_2 = 28.3\text{ m/s}\), demanding velocity head \(40.8\text{ m}\).</li>
+<li><b>Check pressure.</b> Available EGL is only 13.1 m, so ideal Bernoulli predicts negative absolute pressure, meaning water flashes into vapor (cavitation) long before reaching that speed.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Checking cavitation with gauge pressure instead of absolute pressure, or applying Bernoulli across a pump, turbine, or hydraulic jump where energy is added or dissipated.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part III</div>
+  <h2>Meters</h2>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Flow measurement: Venturi, orifice, and Pitot</h2>
+<p class="lead-in">Why do industrial plants buy cheap orifice plates for spot checks, yet pay more for smooth Venturi meters on main water lines running 24/7?</p>
+<figure class="fig"><svg viewBox="0 0 360 155" role="img" aria-label="Comparison of streamlined Venturi tube versus sharp-edged orifice plate showing recirculation eddies.">
+  <polygon points="24,42 74,42 104,58 122,58 158,42 170,42 170,98 158,98 122,82 104,82 74,98 24,98" fill="var(--teal, #39b9a6)" fill-opacity="0.16" stroke="var(--teal, #39b9a6)" stroke-width="1.8"/>
+  <text x="97" y="122" fill="var(--teal, #39b9a6)" text-anchor="middle" font-size="10">Venturi: ~12% loss</text>
+  <rect x="196" y="42" width="140" height="56" fill="var(--blue, #5b9cf6)" fill-opacity="0.14" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <line x1="246" y1="42" x2="246" y2="59" stroke="var(--gold, #e5b84b)" stroke-width="4"/>
+  <line x1="246" y1="81" x2="246" y2="98" stroke="var(--gold, #e5b84b)" stroke-width="4"/>
+  <circle cx="272" cy="52" r="5" fill="none" stroke="var(--red, #e0635d)" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <circle cx="272" cy="88" r="5" fill="none" stroke="var(--red, #e0635d)" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="266" y="122" fill="var(--red, #e0635d)" text-anchor="middle" font-size="10">Orifice: ~75% loss</text>
+  <text x="180" y="144" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">permanent head loss costs pumping power every hour</text>
+</svg><figcaption>Smooth diffuser walls in a Venturi recover pressure efficiently. Sudden separation behind an orifice plate turns energy into heat.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Combining continuity (\(v_1 = \beta^2 v_2\) with \(\beta = d/D\)) and Bernoulli across a constriction gives the ideal flow rate. Multiplying by an empirical <b>discharge coefficient</b> \(C_d\) accounts for friction and jet contraction:</p>
+\[
+Q = C_d A_2 \sqrt{\frac{2\Delta p}{\rho(1 - \beta^4)}}.
+\]
+<p>Typical values: Venturi \(C_d \approx 0.98\), sharp orifice \(C_d \approx 0.62\). A <b>Pitot-static probe</b> reads local speed at one point from stagnation minus static pressure: \(V = C_d\sqrt{2\Delta p/\rho}\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Venturi meter at 15 L/s</span>
+<p>A Venturi meter (\(\beta = 0.5\), \(C_d = 0.98\)) sits in a 10 cm water pipe at \(Q = 15\) L/s.</p>
+<ol>
+<li><b>Pressure drop.</b> \(\Delta p = 28.4\text{ kPa}\).</li>
+<li><b>Permanent head loss.</b> About 12% of \(\Delta p/(\rho g)\): \(0.348\text{ m}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · orifice plate at the same flow</span>
+<p>Replace the Venturi with an orifice plate (\(\beta = 0.5\), \(C_d = 0.62\)) at the same 15 L/s.</p>
+<ol>
+<li><b>Pressure drop jumps.</b> Lower \(C_d\) raises \(\Delta p\) to \(71.0\text{ kPa}\).</li>
+<li><b>Permanent loss dominates.</b> Losing \(1 - \beta^2 = 75\%\) of differential head wastes \(5.44\text{ m}\), over 15 times the Venturi loss.</li>
+</ol>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Assumes steady incompressible flow, fully developed velocity profile upstream (long straight pipe run), and constant \(C_d\) independent of Reynolds number.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Formula sheet</h2>
+\[
+\frac{\partial p}{\partial r} = \frac{\rho u^2}{r}, \qquad z + \frac{p}{\rho g} + \frac{v^2}{2g} = \text{EGL}, \qquad \text{HGL} = z + \frac{p}{\rho g}.
+\]
+\[
+Q = C_d A_2\sqrt{\frac{2\Delta p}{\rho(1 - \beta^4)}}, \qquad V_{\text{pitot}} = C_d\sqrt{\frac{2\Delta p}{\rho}}.
+\]
+</section>
+
+</main>
+<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 6, and NASA Glenn Beginner's Guide to Aeronautics (Bernoulli and Pitot-static equations).</footer>
+</body>
+</html>

@@ -234,7 +234,52 @@ export const PREDICTIONS = {
       expect: { dp: 0.0012 },
       why: 'The speeds are the same, so only the density changes. Air is 830 times lighter than water.',
     },
-  ],  continuity: [
+  ],
+  bernoulli: [
+    {
+      id: 'bn-narrow',
+      scenario: 'normal',
+      ask: 'Shrink the throat diameter from 6 cm to 4.5 cm at the same 30 L/s flow. Does the throat pressure drop below atmospheric?',
+      apply(s) { s.d2Cm = 4.5; },
+      watch: [{ id: 'p2', label: 'throat abs pressure', get: (c) => c.stations[1].pAbs }],
+      mode: 'dir',
+      expect: { p2: 'smaller' },
+      why: 'Halving throat area quadruples velocity head v²/2g, pulling static pressure sharply down along the constant EGL.',
+    },
+    {
+      id: 'bn-cav',
+      scenario: 'normal',
+      ask: 'Raise flow from 30 L/s to 45 L/s and narrow the throat to 4.5 cm. Does the throat cavitate?',
+      apply(s) { s.QLs = 45; s.d2Cm = 4.5; },
+      watch: [{ id: 'cav', label: 'cavitates?', get: (c) => c.cavitating, mode: 'bool' }],
+      mode: 'bool',
+      expect: { cav: true },
+      why: 'Throat speed jumps to 28.3 m/s, pulling absolute pressure below water’s 2.34 kPa vapor pressure.',
+    },
+  ],
+  flowmeter: [
+    {
+      id: 'fm-beta',
+      scenario: 'venturi',
+      ask: 'Shrink β from 0.5 to 0.35 on the Venturi meter at 15 L/s. Does the pressure drop Δp grow or shrink?',
+      apply(s) { s.beta = 0.35; },
+      watch: [{ id: 'dp', label: 'pressure drop Δp', get: (c) => c.dp }],
+      mode: 'dir',
+      expect: { dp: 'bigger' },
+      why: 'A smaller throat forces higher jet speed v₂, so Δp climbs roughly as 1/β⁴.',
+    },
+    {
+      id: 'fm-loss',
+      scenario: 'venturi',
+      ask: 'Swap the Venturi meter for an orifice plate with the same β = 0.5 and 15 L/s flow. Does permanent head loss grow or shrink?',
+      apply(s) { s.type = 'orifice'; },
+      watch: [{ id: 'loss', label: 'permanent head loss', get: (c) => c.lossPermanent }],
+      mode: 'dir',
+      expect: { loss: 'bigger' },
+      why: 'Orifice eddies dissipate ~75% of Δp/(ρg) permanently (5.4 m here) vs 12% for a streamlined Venturi (0.35 m).',
+    },
+  ],
+  continuity: [
     {
       id: 'co-move',
       scenario: 'corner',

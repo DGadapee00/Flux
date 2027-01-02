@@ -31,6 +31,15 @@ export const EXAMS = [
     labs: ['nozzle', 'continuity', 'transport', 'vane'],
     coming: [],
   },
+  {
+    id: 'u4',
+    n: 4,
+    title: 'Bernoulli, energy line, and flow measurement',
+    chapters: '4.1–4.3',
+    date: 'Unit 4',
+    labs: ['bend', 'bernoulli', 'flowmeter'],
+    coming: [],
+  },
 ];
 
 export const LAB_META = {
@@ -40,7 +49,9 @@ export const LAB_META = {
   gate: { id: 'gate', exam: 'u2', title: 'Gate' },
   'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Accelerating tank' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
-  bend: { id: 'bend', exam: 'u3', title: 'Bend' },
+  bend: { id: 'bend', exam: 'u4', title: 'Bend' },
+  bernoulli: { id: 'bernoulli', exam: 'u4', title: 'Bernoulli & EGL/HGL' },
+  flowmeter: { id: 'flowmeter', exam: 'u4', title: 'Flow meters' },
   continuity: { id: 'continuity', exam: 'u3', title: 'Continuity' },
   transport: { id: 'transport', exam: 'u3', title: 'Transport' },
   vane: { id: 'vane', exam: 'u3', title: 'Vane' },
@@ -67,6 +78,9 @@ export const CHAPTER_TITLES = {
   3.2: 'Mass conservation on a CV',
   3.3: 'Reynolds transport theorem',
   3.4: 'Linear momentum and moving vanes',
+  4.1: 'Euler across curved streamlines',
+  4.2: 'Bernoulli, EGL/HGL, and cavitation',
+  4.3: 'Flow measurement',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',

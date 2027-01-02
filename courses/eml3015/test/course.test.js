@@ -6,7 +6,7 @@ import { flatLab } from '../src/labs/flat.js';
 import { clashes, recorder } from './canvas.js';
 
 /** Labs upgraded to flatLab with direct dragging, blind mode, and label-clash checks. */
-const UPGRADED_LABS = ['viscosity', 'viscometer', 'capillary', 'manometer', 'gate', 'float', 'rigid-tank', 'nozzle', 'continuity', 'transport', 'vane'];
+const UPGRADED_LABS = ['viscosity', 'viscometer', 'capillary', 'manometer', 'gate', 'float', 'rigid-tank', 'nozzle', 'continuity', 'transport', 'vane', 'bend', 'bernoulli', 'flowmeter'];
 const SCREENS = { phone: [376, 262], laptop: [590, 690] };
 
 test('sectionForProblem scopes strictly to the problem exam', () => {
