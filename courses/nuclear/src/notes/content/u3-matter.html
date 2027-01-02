@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Radiation in matter</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Nuclear Physics · Unit 3</div>
+  <h1>Radiation in matter</h1>
+  <p class="lede">A nucleus lets something go. What happens when that something meets you, a wall or a detector? Charged particles wear down and stop. Photons are taken out one at a time. Everything about shields and scans follows from that difference.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Particles that stop</a>
+    <a href="#s2"><span>2</span>Three ways to catch a photon</a>
+    <a href="#s3"><span>3</span>A photon bounces</a>
+    <a href="#s4"><span>4</span>Layer by layer</a>
+    <a href="#s5"><span>5</span>Choosing a shield</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Particles that stop</h2>
+<p class="lead-in">A beam of protons can kill a tumor 16 cm inside the body and leave the far side untouched. An X-ray beam cannot. Why not?</p>
+<p>A proton carries charge. It pulls at every electron it passes, and tears some of them off their atoms. Each pull costs it a few tens of electronvolts. After a million or so it has nothing left, and it stops.</p>
+<div class="box why"><span class="tag">Derivation · How much it loses</span>
+<p>A particle of charge \(ze\) and speed \(v\) passes an electron at a distance \(b\). The pull is about \(ze^2k/b^2\), and it lasts for about \(2b/v\). So the electron gets a sideways kick</p>
+\[
+\Delta p \approx \frac{2zke^2}{b\,v}.
+\]
+<p>The energy it takes is \(\Delta p^2/2m\), which goes as \(z^2/(b^2v^2)\). Add up all the electrons in the way, near and far, with \(n_e\) in each cubic meter:</p>
+\[
+-\frac{dE}{dx} = \frac{4\pi (ke^2)^2 z^2 n_e}{m v^2}\,L.
+\]
+<p>\(L\) is a logarithm, between about 2 and 10. Hans Bethe worked it out properly with quantum mechanics and relativity. The labs use his formula.</p>
+</div>
+<div class="box key"><span class="tag">Key idea · Charge squared over speed squared</span>
+\[
+-\frac{dE}{dx} \propto \frac{z^2}{v^2}\,n_e
+\]
+<p>Twice the charge, four times the loss. Half the speed, about four times the loss. The mass of the particle is not in it.</p>
+</div>
+<p>So the particle loses more and more as it slows. Most of the energy is left in the last stretch. This is the <b>Bragg peak</b>. Past it there is nothing. Each particle makes so many small pulls that chance evens out, and all of them stop at nearly the same depth, the <b>range</b>.</p>
+<div class="box ex"><span class="tag">Worked example · A tumor 16 cm deep</span>
+<p>Protons of 150 MeV go into the body, which stops them as water does.</p>
+<ol>
+<li><b>Speed.</b> \(\gamma = 1 + 150/938 = 1.160\), so \(v = 0.507c\).</li>
+<li><b>At the skin</b> they lose 0.545 MeV in each millimeter.</li>
+<li><b>Range.</b> Adding up \(dE/(-dE/dx)\) from 150 MeV to rest gives 15.8 cm.</li>
+<li><b>A rule.</b> From 70 to 230 MeV, \(R = 0.00235\,E^{1.757}\) cm is good to 1%. It gives 15.7 cm.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · An alpha on skin</span>
+<p>An alpha of 5.49 MeV meets skin.</p>
+<ol>
+<li><b>Speed.</b> It is four times as heavy as a proton, so it does only \(0.054c\).</li>
+<li><b>Loss.</b> It has twice the charge and a tenth of that proton’s speed. It loses 86 MeV in a millimeter at that rate.</li>
+<li><b>Range.</b> 37 µm. The dead outer layer of skin stops it, and so does a sheet of paper. In air it goes about 4 cm.</li>
+</ol>
+</div>
+<p>Electrons stop too. They are light, so each pull turns them, and they wander. A beta of 1 MeV goes a few millimeters in water. When a beta swerves close to a heavy nucleus it also sends out X-rays. These are called <b>bremsstrahlung</b>, German for braking radiation.</p>
+<div class="box mistake"><span class="tag">Common mistake · More energy does not mean more harm at the skin</span>
+<p>A faster proton loses less in each millimeter. Raising the energy moves the peak deeper and lowers the dose on the way in.</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Three ways to catch a photon</h2>
+<p class="lead-in">A photon has no charge. So what can it do to an atom, and the atom to it?</p>
+<p>It can pass by untouched, and mostly it does. But once in a while one of three things happens.</p>
+<table>
+<thead><tr><th>Way</th><th>What is left</th><th>Wins when</th></tr></thead>
+<tbody>
+<tr><td>Photoelectric</td><td>The photon is gone. One electron flies out with \(E - B\)</td><td>Low energy, heavy atoms</td></tr>
+<tr><td>Compton</td><td>The photon goes on with less energy. An electron takes the rest</td><td>Middle energies</td></tr>
+<tr><td>Pair production</td><td>The photon is gone. An electron and a positron are made</td><td>Several MeV, heavy atoms</td></tr>
+</tbody>
+</table>
+<p>\(B\) is the energy that held the electron. It is 88 keV for the innermost electrons of lead and about half a keV in water.</p>
+<figure class="fig"><svg viewBox="0 0 360 216" role="img" aria-label="Energy across from 10 keV to 100 MeV, protons in the atom up. Photoelectric wins at the upper left, Compton in the middle, pair production at the upper right"><polygon points="44.0,16.0 44.0,182.0 52.5,178.7 73.8,170.4 96.4,160.4 119.0,145.5 141.6,118.9 159.8,85.7 171.4,55.8 181.4,16.0" fill="var(--red)" fill-opacity=".16"/><polygon points="304.8,177.0 294.7,170.4 282.2,158.8 270.6,138.8 259.6,107.3 249.5,65.8 243.7,16.0 344.0,16.0 344.0,182.0 304.8,182.0" fill="var(--blue)" fill-opacity=".18"/><polyline points="52.5,178.7 73.8,170.4 96.4,160.4 119.0,145.5 141.6,118.9 159.8,85.7 171.4,55.8 181.4,16.0" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round"/><polyline points="304.8,177.0 294.7,170.4 282.2,158.8 270.6,138.8 259.6,107.3 249.5,65.8 243.7,16.0" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linejoin="round"/><line x1="44.0" y1="16.0" x2="44.0" y2="182.0" stroke="var(--text-muted)" stroke-width="1"/><line x1="44.0" y1="182.0" x2="344.0" y2="182.0" stroke="var(--text-muted)" stroke-width="1"/><text x="92.0" y="62.0" fill="var(--red)" text-anchor="middle" font-size="12">photo-</text><text x="92.0" y="77.0" fill="var(--red)" text-anchor="middle" font-size="12">electric</text><text x="205.0" y="110.0" fill="var(--gold)" text-anchor="middle" font-size="12">Compton</text><text x="300.0" y="70.0" fill="var(--blue)" text-anchor="middle" font-size="12">pair</text><line x1="44.0" y1="182.0" x2="44.0" y2="186.0" stroke="var(--text-muted)" stroke-width="1"/><text x="52.0" y="199.0" fill="var(--text-muted)" text-anchor="middle" font-size="11">10 keV</text><line x1="119.0" y1="182.0" x2="119.0" y2="186.0" stroke="var(--text-muted)" stroke-width="1"/><text x="119.0" y="199.0" fill="var(--text-muted)" text-anchor="middle" font-size="11">100 keV</text><line x1="194.0" y1="182.0" x2="194.0" y2="186.0" stroke="var(--text-muted)" stroke-width="1"/><text x="194.0" y="199.0" fill="var(--text-muted)" text-anchor="middle" font-size="11">1 MeV</text><line x1="269.0" y1="182.0" x2="269.0" y2="186.0" stroke="var(--text-muted)" stroke-width="1"/><text x="269.0" y="199.0" fill="var(--text-muted)" text-anchor="middle" font-size="11">10 MeV</text><line x1="40.0" y1="168.7" x2="44.0" y2="168.7" stroke="var(--text-muted)" stroke-width="1"/><text x="36.0" y="172.7" fill="var(--text-muted)" text-anchor="end" font-size="11">O</text><line x1="40.0" y1="138.8" x2="44.0" y2="138.8" stroke="var(--text-muted)" stroke-width="1"/><text x="36.0" y="142.8" fill="var(--text-muted)" text-anchor="end" font-size="11">Fe</text><line x1="40.0" y1="45.9" x2="44.0" y2="45.9" stroke="var(--text-muted)" stroke-width="1"/><text x="36.0" y="49.9" fill="var(--text-muted)" text-anchor="end" font-size="11">Pb</text></svg><figcaption>Which of the three is most likely, for each energy and each element. Along a line, two of them are equal.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · An X-ray in tungsten</span>
+<p>A photon of 120 keV is swallowed by an innermost electron of tungsten, held by 69.5 keV. How fast does the electron leave?</p>
+<ol>
+<li><b>Energy.</b> \(120 - 69.5 = 50.5\) keV.</li>
+<li><b>Speed.</b> \(\gamma = 1 + 50.5/511 = 1.099\), so \(v = 0.41c\).</li>
+<li><b>After that</b> another electron drops into the hole, and the atom sends out an X-ray of its own.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · Making a pair</span>
+<p>A photon of 2.6 MeV turns into an electron and a positron near a nucleus.</p>
+<ol>
+<li><b>Pay for the masses.</b> \(2\times0.511 = 1.022\) MeV.</li>
+<li><b>Share the rest.</b> \(2.600 - 1.022 = 1.578\) MeV of motion between the two.</li>
+<li><b>The end.</b> The positron stops and meets an electron. The two vanish, and two photons of 0.511 MeV fly off.</li>
+</ol>
+</div>
+<p>A pair cannot be made in empty space. There the energy and the momentum could not both balance. The nucleus nearby takes up the difference.</p>
+<div class="box mistake"><span class="tag">Common mistake · Photons do not wear down</span>
+<p>A photon that came through a wall untouched has all of its energy. It did not slow down and it did not weaken. There are fewer of them, that is all.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>A photon bounces</h2>
+<p class="lead-in">If light is a wave, it should come off an electron with the same wavelength it had. In 1923 Arthur Compton found that X-rays come off with a longer one. What does that say about light?</p>
+<p>It says that a photon carries momentum \(E/c\), and bounces as a ball does.</p>
+<div class="box key"><span class="tag">Key idea · Compton’s rule</span>
+\[
+\frac{1}{E'} - \frac{1}{E} = \frac{1 - \cos\theta}{511\ \text{keV}}
+\]
+<p>\(E\) is the photon’s energy before, and \(E'\) after it turns through \(\theta\). The electron gets \(T = E - E'\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · From two balances</span>
+<p>Write \(m\) for the electron’s rest energy, 511 keV, and measure momentum in energy units. The electron’s momentum is what the photon lost:</p>
+\[
+p^2 = E^2 + E'^2 - 2EE'\cos\theta.
+\]
+<p>Its energy is \(E - E' + m\), and energy squared is \(p^2 + m^2\):</p>
+\[
+(E - E' + m)^2 = p^2 + m^2.
+\]
+<p>Multiply out and cancel. What is left is</p>
+\[
+m(E - E') = EE'(1-\cos\theta).
+\]
+<p>Divide by \(EE'm\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A cesium gamma at 60°</span>
+<p>A photon of 662 keV turns through 60°.</p>
+<ol>
+<li><b>Angle.</b> \(1 - \cos60^\circ = 0.5\).</li>
+<li><b>Photon.</b> \(E' = \frac{662}{1 + (662/511)(0.5)} = 401.8\) keV.</li>
+<li><b>Electron.</b> \(662 - 401.8 = 260.2\) keV. It goes off at 37° on the other side.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A PET photon at 90°</span>
+<p>A photon of 511 keV turns through 90° in a patient.</p>
+<ol>
+<li><b>Photon.</b> \(E' = \frac{511}{1 + 1} = 255.5\) keV.</li>
+<li><b>Electron.</b> It gets the other half, 255.5 keV.</li>
+<li><b>Use.</b> The scanner knows this photon has bounced, because it no longer has 511 keV. So it throws it out.</li>
+</ol>
+</div>
+<p>The photon loses the most when it is sent straight back. However large \(E\) is, \(E'\) is then under 256 keV. In a detector this shows as a shelf with a sharp end, the <b>Compton edge</b>.</p>
+<div class="box mistake"><span class="tag">Common mistake · A soft photon does not lose half</span>
+<p>The share lost depends on \(E/511\). At 30 keV and 90° the electron gets only 5.5%. To such a photon the electron is a heavy wall.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Layer by layer</h2>
+<p class="lead-in">One centimeter of lead lets through 28% of the gammas from cesium. What do two centimeters let through?</p>
+<p>The second centimeter does not know about the first. It takes the same fraction of whatever reaches it. So 28% of 28%, or 8%.</p>
+<div class="box why"><span class="tag">Derivation · The law of a thin layer</span>
+<p>In a layer \(dx\), each photon has a chance \(\mu\,dx\) to be taken. So \(dI = -\mu I\,dx\). This is the decay law with depth in place of time:</p>
+\[
+I = I_0\,e^{-\mu x}
+\]
+\[
+x_{1/2} = \frac{\ln 2}{\mu}.
+\]
+</div>
+<div class="box key"><span class="tag">Key idea · Use the mass coefficient</span>
+\[
+\mu = \left(\frac{\mu}{\rho}\right)\rho
+\]
+<p>Tables give \(\mu/\rho\) in cm²/g. Multiply by the density. Near 1 MeV photons mostly bounce off electrons, and a gram of anything has about the same number of those. So \(\mu/\rho\) is near 0.07 cm²/g for nearly everything.</p>
+</div>
+<table>
+<thead><tr><th>Half-layer</th><th>60 keV</th><th>662 keV</th><th>1,250 keV</th></tr></thead>
+<tbody>
+<tr><td>Water</td><td>3.4 cm</td><td>8.1 cm</td><td>11 cm</td></tr>
+<tr><td>Concrete</td><td>1.1 cm</td><td>3.8 cm</td><td>5.2 cm</td></tr>
+<tr><td>Iron</td><td>0.73 mm</td><td>1.2 cm</td><td>1.6 cm</td></tr>
+<tr><td>Lead</td><td>0.12 mm</td><td>0.55 cm</td><td>1.0 cm</td></tr>
+</tbody>
+</table>
+<div class="box ex"><span class="tag">Worked example · Cesium gammas and lead</span>
+<p>Lead has \(\mu/\rho = 0.111\) cm²/g at 662 keV, and 11.34 g/cm³.</p>
+<ol>
+<li><b>Coefficient.</b> \(\mu = 0.111\times11.34 = 1.26\) per cm.</li>
+<li><b>Through 1 cm.</b> \(e^{-1.26} = 0.284\), or 28.4%.</li>
+<li><b>Half-layer.</b> \(0.6931/1.26 = 0.55\) cm.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · A lead apron</span>
+<p>An X-ray apron has 0.5 mm of lead. At 60 keV, \(\mu/\rho = 5.02\) cm²/g.</p>
+<ol>
+<li><b>Coefficient.</b> \(5.02\times11.34 = 56.9\) per cm.</li>
+<li><b>Through.</b> \(e^{-56.9\times0.05} = 0.058\). It stops 94%.</li>
+<li><b>Against cesium</b> the same apron stops 6%. It is the wrong tool there.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Two half-layers are not a whole one</span>
+<p>Two half-layers leave a quarter. Ten leave a thousandth. There is no thickness that stops all.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Choosing a shield</h2>
+<p class="lead-in">You have lead, plastic and a tank of water. A source gives off betas. Most people reach for the lead. Should you?</p>
+<p>No. Start with what comes out.</p>
+<ul>
+<li><b>Alphas</b> stop in paper. Keep the material in its bottle and off your hands. Inside the lung it is another matter. There every alpha leaves its energy in living cells.</li>
+<li><b>Betas</b> stop in a centimeter of plastic. In lead they swerve hard and make X-rays, which are more trouble than the betas. Use light atoms first.</li>
+<li><b>Gammas</b> need mass. Lead saves room, concrete saves money.</li>
+<li><b>Neutrons</b> have no charge, so they pass the electrons by. They must hit a nucleus. A ball that hits a much heavier ball bounces off with all its speed. One that hits its equal can stop dead. So use hydrogen: water, wax or plastic. Unit 6 works this out.</li>
+</ul>
+<div class="box ex"><span class="tag">Worked example · A wall for cobalt</span>
+<p>A treatment room holds cobalt-60, with photons near 1,250 keV. What does 20 cm of concrete do?</p>
+<ol>
+<li><b>Coefficient.</b> \(0.0581\times2.3 = 0.1336\) per cm.</li>
+<li><b>Through.</b> \(e^{-2.67} = 0.069\), or 6.9%.</li>
+<li><b>Enough?</b> To get down to a millionth takes \(13.8/0.1336 = 103\) cm. Real rooms have walls a meter or more thick, and a bent corridor for a door.</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Lead is not magic</span>
+<p>At 1 MeV a wall of lead and a wall of concrete that stop the same share have nearly the same mass. Lead wins by a lot only at low energy, where its electrons swallow photons whole.</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Photons that bounce and still get through.</b> The law is for a narrow beam. Behind a thick, wide wall the true number can be several times larger. Engineers multiply by a build-up factor.</li>
+<li><b>The last few microns.</b> Bethe’s formula fails when a particle is as slow as the electrons it passes. It makes alpha ranges in air about a tenth too short.</li>
+<li><b>Nuclear hits.</b> About one proton in a hundred hits a nucleus in each centimeter of water. It leaves the beam and does not reach the peak.</li>
+<li><b>The coefficients</b> in the lab are joined by straight lines between tabled energies.</li>
+<li><b>Electrons are not free.</b> In Compton’s rule they are at rest and loose. In real atoms they move, so the edges are a little blurred.</li>
+</ul>
+<h3>Sources</h3>
+<p>All read on 1 and 2 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Bethe_formula" target="_blank" rel="noopener">Wikipedia, Bethe formula</a>: the energy lost by a charged particle.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bragg_peak" target="_blank" rel="noopener">Wikipedia, Bragg peak</a>: why the dose is at the end of the track.</li>
+<li><a href="https://en.wikipedia.org/wiki/Proton_therapy" target="_blank" rel="noopener">Wikipedia, Proton therapy</a>: beams of 70 to 250 MeV, and what they treat.</li>
+<li><a href="https://en.wikipedia.org/wiki/Compton_scattering" target="_blank" rel="noopener">Wikipedia, Compton scattering</a>: the 1923 experiment.</li>
+<li><a href="https://en.wikipedia.org/wiki/Gamma_ray" target="_blank" rel="noopener">Wikipedia, Gamma ray</a>: the three ways a photon is caught, and shields.</li>
+<li><a href="https://en.wikipedia.org/wiki/Pair_production" target="_blank" rel="noopener">Wikipedia, Pair production</a>: why it needs a nucleus and 1.022 MeV.</li>
+<li><a href="https://en.wikipedia.org/wiki/Bremsstrahlung" target="_blank" rel="noopener">Wikipedia, Bremsstrahlung</a>: why betas are stopped with plastic.</li>
+<li><a href="https://en.wikipedia.org/wiki/Half-value_layer" target="_blank" rel="noopener">Wikipedia, Half-value layer</a>: layers that halve a beam.</li>
+<li><a href="https://en.wikipedia.org/wiki/Smoke_detector" target="_blank" rel="noopener">Wikipedia, Smoke detector</a>: alphas in a household device.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>

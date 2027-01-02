@@ -38,6 +38,23 @@ export const SETUPS = {
       { tag: 'The boat', lab: 'decay', scenario: 'old', setup(s) { s.x = 2930 / 5700; }, read: (c) => ({ left: [c.left, 0.7], t: [c.t / 3.15576e7, 2930] }) },
     ],
   },
+  u3: {
+    s1: [
+      { tag: 'A tumor 16 cm deep', lab: 'range', scenario: 'tumor', setup(s) { s.logE = Math.log10(150); }, read: (c) => ({ v: [c.speed, 0.507], loss: [c.loss, 5.45], R: [c.R, 15.8] }) },
+      { tag: 'An alpha on skin', lab: 'range', scenario: 'skin', read: (c) => ({ v: [c.speed, 0.0542], loss: [c.loss, 856], R: [c.R, 0.00372] }) },
+    ],
+    s3: [
+      { tag: 'A cesium gamma at 60°', lab: 'compton', scenario: 'cesium', read: (c) => ({ out: [c.Eout, 401.8], T: [c.T, 260.2], angle: [c.electron, 37] }) },
+      { tag: 'A PET photon at 90°', lab: 'compton', scenario: 'pet', read: (c) => ({ out: [c.Eout, 255.5], T: [c.T, 255.5] }) },
+    ],
+    s4: [
+      { tag: 'Cesium gammas and lead', lab: 'attenuation', scenario: 'base', read: (c) => ({ mu: [c.mu, 1.26], through: [c.through, 0.284], half: [c.half, 0.55] }) },
+      { tag: 'A lead apron', lab: 'attenuation', scenario: 'apron', read: (c) => ({ mu: [c.mu, 56.9], through: [c.through, 0.058] }) },
+    ],
+    s5: [
+      { tag: 'A wall for cobalt', lab: 'attenuation', scenario: 'bunker', read: (c) => ({ mu: [c.mu, 0.1336], through: [c.through, 0.0692] }) },
+    ],
+  },
 };
 
 /** An example's tag as the notes write it, without "Worked example · ". */

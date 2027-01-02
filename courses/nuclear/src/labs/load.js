@@ -8,6 +8,9 @@ const loader = createLabLoader({
   chain: () => import('./chain.js'),
   alpha: () => import('./alpha.js'),
   beta: () => import('./beta.js'),
+  range: () => import('./range.js'),
+  compton: () => import('./compton.js'),
+  attenuation: () => import('./attenuation.js'),
 });
 export const hasLab = loader.hasLab;
 export const loadLab = loader.loadLab;
