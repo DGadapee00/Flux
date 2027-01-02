@@ -22,6 +22,7 @@ export const PRINCIPLES = {
   transport: { name: 'Follow the matter, count at the box', statement: 'A system’s rate of change is the build-up inside a fixed box plus the net outflow through the box’s faces.', cue: 'A law written for matter, applied to a fixed region that flow passes through.', family: 'Motion' },
   continuity: { name: 'Mass is conserved', statement: 'The net mass leaving a region each second equals the rate its mass falls: ∂ρ/∂t + ∇·(ρv) = 0, and ∇·v = 0 where ρ cannot change.', cue: 'Any flow, compressible or not.', family: 'Motion' },
   rheology: { name: 'Apparent viscosity shifts with shear rate', statement: 'In a power-law or Herschel-Bulkley fluid, τ = τ₀ + K γ̇ⁿ; shear-thinning (n < 1) drops its apparent viscosity as shear rises, while shear-thickening (n > 1) stiffens. Below τ₀ a Bingham fluid holds still.', cue: 'Paint, blood, starch suspensions, pastes, or rotating concentric-cylinder viscometers.', family: 'Shear' },
+  manometer: { name: 'Step down adds ρgh, step up subtracts ρgh', statement: 'In any still continuous fluid, pressure varies only with depth: p₂ = p₁ + ρgh downward. Across a U-tube you step through each fluid leg to balance pressure; tilting the open leg stretches reading length L = h/sin θ.', cue: 'U-tubes, inclined manometers, barometers, or layered tanks.', family: 'Pressure' },
 };
 
 /** Tags for templates that do not carry their own `principles`. */

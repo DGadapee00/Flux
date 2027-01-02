@@ -69,6 +69,38 @@ export const PREDICTIONS = {
       why: 'A narrower gap steepens the velocity gradient across the annulus, raising both wall shear stress and torque.',
     },
   ],
+  manometer: [
+    {
+      id: 'mn-tilt',
+      scenario: 'air-oil',
+      ask: 'Keep the air duct at 0.8 kPa and tilt the oil tube from 30° down to 15°. Does the slant reading L₂ grow or shrink?',
+      apply(s) { s.theta = 15; },
+      watch: [{ id: 'L2', label: 'slant length L₂', get: (c) => c.L2 }],
+      mode: 'dir',
+      expect: { L2: 'bigger' },
+      why: 'The vertical height h₂ stays fixed by ρ₂gh₂, so L₂ = h₂/sin θ nearly doubles from 19 cm to 37 cm.',
+    },
+    {
+      id: 'mn-fluid',
+      scenario: 'water-hg',
+      ask: 'Swap the mercury gauge fluid for water (13.5× lighter) at the same tank pressure. Does the rise h₂ grow or shrink?',
+      apply(s) { s.f2 = 'water'; },
+      watch: [{ id: 'h2', label: 'vertical rise h₂', get: (c) => c.h2 }],
+      mode: 'dir',
+      expect: { h2: 'bigger' },
+      why: 'Balancing the same pressure with a much lighter liquid demands a 13.5× taller column.',
+    },
+    {
+      id: 'mn-neg',
+      scenario: 'vacuum',
+      ask: 'Deepen the vacuum from −10 kPa to −20 kPa. Does the mercury dip further below the datum?',
+      apply(s) { s.pKpa = -20; },
+      watch: [{ id: 'h2', label: 'dip below datum', get: (c) => -c.h2 }],
+      mode: 'dir',
+      expect: { h2: 'bigger' },
+      why: 'Lower tank pressure pulls the mercury twice as far down on the open side, from 7.5 cm to 15.1 cm below the datum.',
+    },
+  ],
   gate: [
     {
       id: 'ga-deeper',

@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Pressure on walls and in moving tanks</title>
+<title>Hydrostatics, gates, and buoyancy</title>
 </head>
 <body>
 <header class="top">
   <div class="eyebrow">EML 3015 · Fluids · Unit 2 · Cleynen, Fluid Dynamics for Engineers, ch. 4</div>
-  <h1>Pressure on walls and in moving tanks</h1>
-  <p class="lede">How big the force of a liquid on a flat wall is, where it acts, and why a liquid that accelerates with its tank tilts its surface the way it does.</p>
+  <h1>Hydrostatics, gates, and buoyancy</h1>
+  <p class="lede">How pressure builds with depth, how U-tubes and inclined manometers measure it, where the resultant force hits a submerged gate, why a wide barge floats upright even when G sits above B, and how liquid tilts inside a moving tank.</p>
   <div class="legend">
     <span><i style="background:var(--field)"></i>Worked example</span>
     <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
@@ -16,148 +16,262 @@
     <span><i style="background:var(--ok)"></i>Key idea</span>
   </div>
   <nav class="toc" aria-label="Contents">
-    <h3>Part I · Walls</h3>
-    <a href="#s1"><span>1</span>The force on a flat gate</a>
-    <a href="#s2"><span>2</span>Where the force acts</a>
-    <h3>Part II · Moving tanks</h3>
-    <a href="#s3"><span>3</span>A tank that accelerates</a>
-    <a href="#s4"><span>4</span>A tank that spins</a>
+    <h3>Part I · Pressure and manometers</h3>
+    <a href="#s1"><span>1</span>Hydrostatic pressure and manometers</a>
+    <h3>Part II · Submerged walls</h3>
+    <a href="#s2"><span>2</span>The force on a flat gate</a>
+    <a href="#s3"><span>3</span>Where the force acts</a>
     <h3>Part III · Floating</h3>
-    <a href="#s6"><span>5</span>Buoyancy and floating stability</a>
+    <a href="#s4"><span>4</span>Buoyancy and floating stability</a>
+    <h3>Part IV · Moving tanks</h3>
+    <a href="#s5"><span>5</span>A tank that accelerates</a>
+    <a href="#s6"><span>6</span>A tank that spins</a>
     <h3>Reference</h3>
-    <a href="#s5"><span>6</span>Formula sheet</a>
+    <a href="#s7"><span>7</span>Formula sheet</a>
   </nav>
 </header>
 <main>
 
 <div class="part">
   <div class="eyebrow">Part I</div>
-  <h2>Walls</h2>
+  <h2>Pressure and manometers</h2>
 </div>
 
 <section class="topic" id="s1">
-<h2><span class="n">1</span>The force on a flat gate</h2>
-<p>In a still liquid the gauge pressure grows with depth, \(p = \rho g h\). On a flat gate each strip feels the pressure at its own depth. Adding the strips gives a force equal to the pressure at the gate's centroid times its area.</p>
+<h2><span class="n">1</span>Hydrostatic pressure and manometers</h2>
+<p class="lead-in">Why does the pressure at the bottom of a thin glass straw equal the pressure at the bottom of a swimming pool of the same depth?</p>
+<p>At rest, there is no shear stress. Pressure acts equally in every direction and changes only with vertical depth: moving down by \(h\) adds the weight per unit area \(\rho g h\) of the fluid column above. Container shape plays no role.</p>
+<figure class="fig"><svg viewBox="0 0 360 165" role="img" aria-label="A tank connected to an inclined manometer tube with equal-pressure datum dashed.">
+  <circle cx="72" cy="56" r="24" fill="var(--blue, #5b9cf6)" fill-opacity="0.25" stroke="var(--text, #e8eaf0)" stroke-width="1.8"/>
+  <text x="72" y="60" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="10">p_tank</text>
+  <polyline points="96,56 128,56 128,136 184,136 184,96 296,42" fill="none" stroke="var(--text, #e8eaf0)" stroke-width="2"/>
+  <polyline points="128,96 128,136 184,136 184,96 266,56.5" fill="none" stroke="var(--copper, #d97b4c)" stroke-width="6"/>
+  <line x1="112" y1="96" x2="290" y2="96" stroke="var(--teal, #39b9a6)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="108" y="99" fill="var(--teal, #39b9a6)" text-anchor="end" font-size="9">datum</text>
+  <text x="144" y="76" fill="var(--blue, #5b9cf6)" text-anchor="start" font-size="10">h₁</text>
+  <line x1="266" y1="56.5" x2="266" y2="96" stroke="var(--gold, #e5b84b)" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="274" y="80" fill="var(--gold, #e5b84b)" text-anchor="start" font-size="10">h₂</text>
+  <text x="220" y="64" fill="var(--copper, #d97b4c)" text-anchor="middle" font-size="10">L₂ = h₂/sin θ</text>
+  <text x="228" y="112" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">θ</text>
+</svg><figcaption>Walk from the tank down \(h_1\), jump horizontally across the continuous gauge fluid, then rise \(h_2\) to atmospheric pressure.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Measure \(y\) along the gate's plane from the line where that plane meets the surface. A strip at \(y\) is at depth \(y\sin\theta\), so</p>
+<p>In a static fluid, \(\nabla p = \rho \mathbf{g}\). For constant density \(\rho\) and vertical downward coordinate \(h\),</p>
 \[
-F = \int \rho g\, y \sin\theta\; dA = \rho g \sin\theta \int y\, dA = \rho g\, y_c \sin\theta\, A = \rho g\, h_c A.
+p_2 = p_1 + \rho g h.
 \]
-<p>The integral \(\int y\,dA\) is \(y_c A\) by the definition of the centroid.</p>
+<p>Walking through a U-tube from a tank at gauge pressure \(p_{\text{tank}}\) down \(h_1\) in fluid 1, across the bottom of fluid 2 (same elevation, same continuous liquid), and up \(h_2\) to open air (\(p_{\text{atm}} = 0\) gauge):</p>
+\[
+p_{\text{tank}} + \rho_1 g h_1 - \rho_2 g h_2 = 0 \implies h_2 = \frac{p_{\text{tank}} + \rho_1 g h_1}{\rho_2 g}.
+\]
+<p>If the open leg tilts at angle \(\theta\) above the horizontal, the meniscus reads a slant length \(L_2 = h_2/\sin\theta\), amplifying tiny pressure differences.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · a gate 3 m down</span>
-<p>A vertical gate 2 m tall and 1 m wide holds back water, \(\rho = 998\) kg/m³, with its top edge 3 m below the surface. Its centroid is at \(h_c = 3 + 1 = 4\) m, so \(F = 998 \times 9.81 \times 4 \times 2 = 78.3\) kN.</p>
+<div class="box ex"><span class="tag">Worked example · water tank with a mercury U-tube</span>
+<p>A water tank sits at 15 kPa gauge pressure, with the mercury interface \(h_1 = 0.25\) m below the tap. Find the vertical mercury rise \(h_2\).</p>
+<ol>
+<li><b>Add the water leg.</b> \(p_{\text{int}} = 15000 + 998(9.81)(0.25) = 17,448\text{ Pa}\).</li>
+<li><b>Balance with mercury (\(\rho_2 = 13534\) kg/m³).</b> \(h_2 = 17448/(13534\times 9.81) = 0.1314\text{ m} = 13.1\text{ cm}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · inclined oil manometer at 30°</span>
+<p>An air duct at 0.8 kPa connects to an oil manometer (\(\rho_2 = 860\) kg/m³, \(\rho_1 = 1.2\) kg/m³, \(h_1 = 0.05\) m) tilted at \(\theta = 30^\circ\).</p>
+<ol>
+<li><b>Interface pressure.</b> \(p_{\text{int}} = 800 + 1.2(9.81)(0.05) = 800.6\text{ Pa}\).</li>
+<li><b>Vertical rise.</b> \(h_2 = 800.6/(860\times 9.81) = 0.0949\text{ m} = 9.49\text{ cm}\).</li>
+<li><b>Slant reading.</b> \(L_2 = 0.0949/\sin 30^\circ = 0.190\text{ m} = 19.0\text{ cm}\), twice as easy to read.</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Using the depth of the top or bottom edge. The pressure at the centroid is the gate's average pressure only because the pressure grows in a straight line with depth.</p>
+<p>Jumping horizontally across two <em>different</em> fluids at the same height, or multiplying by \(L_2\) instead of the vertical height \(h_2 = L_2\sin\theta\) in \(\rho g h\).</p>
 </div>
-<div class="box key"><span class="tag">Key idea</span>
-<p>The force depends on depth, not on how much liquid is behind the gate. A thin slot of water 4 m deep pushes as hard as a lake 4 m deep.</p>
-</div>
-</section>
-
-<section class="topic" id="s2">
-<h2><span class="n">2</span>Where the force acts</h2>
-<p>The lower part of a gate feels more pressure than the upper part, so the force acts below the centroid. Where exactly is set by taking moments about the surface line.</p>
-<div class="box why"><span class="tag">Derivation</span>
-\[
-F\, y_{cp} = \int y\, p\, dA = \rho g \sin\theta \int y^2\, dA = \rho g \sin\theta\,(I_{xc} + y_c^2 A),
-\]
-<p>and dividing by \(F = \rho g \sin\theta\, y_c A\) gives \(y_{cp} = y_c + I_{xc}/(y_c A)\). For a rectangle \(I_{xc} = bL^3/12\), so the force acts \(L^2/(12 y_c)\) below the centroid, along the gate.</p>
-</div>
-<div class="box ex"><span class="tag">Worked example · where the gate's force acts</span>
-<p>For the gate 3 m down, \(y_c = 4\) m and \(L = 2\) m, so \(y_{cp} = 4 + 4/48 = 4.08\) m. The force acts 8 cm below the centroid. Hinged at its top edge, the gate needs \(F (y_{cp} - 3)/2 = 42.4\) kN at its bottom edge to stay shut.</p>
-</div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Placing the force two thirds of the way down every time. That holds only when the top edge is at the surface, where the pressure rises from zero in a triangle. Lower the gate and the force moves toward the centroid.</p>
-</div>
-<div class="box key"><span class="tag">Key idea</span>
-<p>Deep down the pressure on a gate is nearly even, and the force acts close to the centroid. Near the surface the load leans on the bottom edge.</p>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Assumes incompressible liquids, negligible capillary rise inside the manometer bore, and steady static conditions without gas compressibility.</p>
 </div>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part II</div>
-  <h2>Moving tanks</h2>
+  <h2>Submerged walls</h2>
 </div>
 
-<section class="topic" id="s3">
-<h2><span class="n">3</span>A tank that accelerates</h2>
-<p>Once a liquid has settled and moves with its tank, no layer slides over another, so there is no shear. Pressure alone must push each parcel along with the tank and hold it up against gravity.</p>
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The force on a flat gate</h2>
+<p class="lead-in">Pressure climbs linearly down a dam gate, from low at the top to high at the bottom. What single force replaces that wedge of pressure?</p>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Newton's second law on a small block of liquid, with only pressure and weight acting, gives</p>
+<p>Measure \(y\) downward along the gate's tilted plane from the water surface. At distance \(y\), the depth is \(h = y\sin\theta\) and gauge pressure is \(p = \rho g y\sin\theta\). Integrating over area \(A\):</p>
 \[
--\nabla p + \rho\,\mathbf g = \rho\,\mathbf a \quad\Longrightarrow\quad \nabla p = \rho\,(\mathbf g - \mathbf a).
+F = \int_A \rho g y\sin\theta\,dA = \rho g \sin\theta \int_A y\,dA = \rho g h_c A,
 \]
-<p>Isobars lie square to \(\mathbf g - \mathbf a\). The free surface is one of them, so for a forward acceleration \(a_x\) and an upward one \(a_z\) it tilts by \(\tan\theta = a_x/(g + a_z)\).</p>
+<p>where \(h_c = y_c\sin\theta\) is the vertical depth of the gate's centroid.</p>
 </div>
-<div class="box ex"><span class="tag">Worked example · water in a truck</span>
-<p>A tank 1 m long holds water 0.45 m deep. The truck speeds up at 3 m/s². The surface tilts by \(\arctan(3/9.81) = 17.0°\) and pivots about the middle, so the back wall rises \((3/9.81)(0.5) = 15.3\) cm. The floor pressure at the back is \(998 \times 9.81 \times 0.603 = 5.90\) kPa.</p>
+<div class="box ex"><span class="tag">Worked example · a gate 3 m down</span>
+<p>A vertical rectangular gate 2 m tall and 1 m wide holds water, top edge 3 m below the surface.</p>
+<ol>
+<li><b>Find centroid depth.</b> \(h_c = 3 + 2/2 = 4.0\text{ m}\).</li>
+<li><b>Compute area.</b> \(A = 2\times 1 = 2.0\text{ m}^2\).</li>
+<li><b>Multiply by \(\rho g h_c\).</b> \(F = 998(9.81)(4.0)(2.0) = 78.32\text{ kN}\).</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Expecting the water to pile up at the front, as if thrown forward. The tank pushes the water forward, and only higher pressure at the back can do that. The water climbs the back wall.</p>
-</div>
-<div class="box key"><span class="tag">Key idea</span>
-<p>Speed does nothing. A tank at a steady 25 m/s keeps a level surface; only acceleration tilts it.</p>
+<p>Using the depth of the top edge or bottom edge instead of the centroid, or forgetting that pressure depends on vertical depth \(y\sin\theta\), not slant length \(y\).</p>
 </div>
 </section>
 
-<section class="topic" id="s4">
-<h2><span class="n">4</span>A tank that spins</h2>
-<p>Spin a round tank until the liquid turns with it. Each parcel now moves in a circle, and its acceleration points to the axis with size \(\omega^2 r\).</p>
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Where the force acts</h2>
+<p class="lead-in">Why must the bottom latch of a top-hinged gate carry more than half of the water's total push?</p>
+<figure class="fig"><svg viewBox="0 0 360 165" role="img" aria-label="A submerged vertical gate with a trapezoidal pressure prism showing centroid above center of pressure.">
+  <rect x="112" y="26" width="210" height="118" fill="var(--blue, #5b9cf6)" fill-opacity="0.14"/>
+  <line x1="112" y1="26" x2="322" y2="26" stroke="var(--blue, #5b9cf6)" stroke-width="1.6"/>
+  <text x="290" y="20" fill="var(--blue, #5b9cf6)" text-anchor="end" font-size="10">free surface</text>
+  <line x1="112" y1="54" x2="112" y2="128" stroke="var(--gold, #e5b84b)" stroke-width="4.5"/>
+  <polygon points="112,54 156,54 226,128 112,128" fill="var(--teal, #39b9a6)" fill-opacity="0.22" stroke="var(--teal, #39b9a6)" stroke-width="1.2"/>
+  <circle cx="112" cy="91" r="4" fill="var(--text-muted, #9aa3b2)"/>
+  <text x="98" y="94" fill="var(--text-muted, #9aa3b2)" text-anchor="end" font-size="10">centroid C</text>
+  <circle cx="112" cy="100" r="4" fill="var(--red, #e0635d)"/>
+  <line x1="192" y1="100" x2="118" y2="100" stroke="var(--red, #e0635d)" stroke-width="2"/>
+  <polygon points="115,100 125,95 125,105" fill="var(--red, #e0635d)"/>
+  <text x="200" y="103" fill="var(--red, #e0635d)" text-anchor="start" font-size="10">F at y_cp</text>
+  <text x="112" y="148" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">y_cp &gt; y_c always</text>
+</svg><figcaption>The bottom half of the gate carries more pressure than the top half, pulling the resultant \(F\) below the centroid \(C\).</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>In the radial direction \(\partial p/\partial r = \rho\,\omega^2 r\), and vertically \(\partial p/\partial z = -\rho g\). Along the surface \(dp = 0\), so</p>
+<p>Equating moments about the waterline intersection gives the <b>center of pressure</b> \(y_{cp}\) along the gate's plane:</p>
 \[
-\frac{dz}{dr} = \frac{\omega^2 r}{g} \quad\Longrightarrow\quad z = \frac{\omega^2 r^2}{2g} + C.
+y_{cp} F = \int_A y p\,dA = \rho g\sin\theta \int_A y^2\,dA = \rho g\sin\theta\,(I_{xc} + y_c^2 A).
 \]
-<p>No liquid is added, so the rest level sits halfway between centre and rim: the centre drops \(\omega^2R^2/(4g)\) and the rim rises the same.</p>
+<p>Dividing by \(F = \rho g y_c A\sin\theta\):</p>
+\[
+y_{cp} = y_c + \frac{I_{xc}}{y_c A}, \qquad \text{rectangle: } \frac{I_{xc}}{A} = \frac{L^2}{12}.
+\]
 </div>
-<div class="box ex"><span class="tag">Worked example · water spun at 6 rad/s</span>
-<p>A tank of radius 0.3 m holds water 0.45 m deep. At 6 rad/s the surface climbs \(36 \times 0.09/(2 \times 9.81) = 16.5\) cm from centre to rim, so the centre drops 8.26 cm. The floor pressure at the rim is \(998 \times 9.81 \times 0.533 = 5.21\) kPa.</p>
+<div class="box ex"><span class="tag">Worked example · where the gate's force acts</span>
+<p>For the vertical 2 m by 1 m gate with top edge 3 m down (\(y_c = 4.0\) m, \(F = 78.32\) kN), hinged at its top edge:</p>
+<ol>
+<li><b>Center of pressure.</b> \(y_{cp} = 4.0 + 2^2/(12\times 4.0) = 4.083\text{ m}\), which is 8.3 cm below the centroid.</li>
+<li><b>Moments about the top hinge (\(y = 3\) m).</b> Lever arm is \(4.083 - 3 = 1.083\) m.</li>
+<li><b>Bottom latch force.</b> \(F_{\text{hold}} = 78.32\times 1.083 / 2.0 = 42.4\text{ kN}\), 54% of the total load.</li>
+</ol>
 </div>
-<div class="box fix"><span class="tag">Common mistake</span>
-<p>Taking the whole climb \(\omega^2R^2/(2g)\) as the drop at the centre. The same water fills the tank, so the centre falls half the climb and the rim rises the other half.</p>
-</div>
-<div class="box out"><span class="tag">What the model leaves out</span>
-<p>The liquid has settled and turns or moves with the tank. Sloshing on the way there, waves and surface tension at the walls are left out.</p>
+<div class="box key"><span class="tag">Key idea</span>
+<p>The deeper a gate sits, the larger \(y_c\) becomes and the smaller the gap \(I_{xc}/(y_c A)\) shrinks. Very deep down, pressure is nearly uniform across the gate.</p>
 </div>
 </section>
 
 <div class="part">
   <div class="eyebrow">Part III</div>
-  <h2>Floating</h2>
+  <h2>Buoyancy and stability</h2>
 </div>
 
-<section class="topic" id="s6">
-<h2><span class="n">5</span>Buoyancy and floating stability</h2>
-<p>A floating body displaces its own weight of liquid, and the buoyancy acts through the centroid of the displaced volume, B. Whether it floats upright depends on how B moves when it heels.</p>
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Buoyancy and floating stability</h2>
+<p class="lead-in">Most cargo ships sit with their center of gravity \(G\) well above their center of buoyancy \(B\). Why don't they immediately flip upside down?</p>
+<figure class="fig"><svg viewBox="0 0 360 165" role="img" aria-label="A heeled barge showing center of gravity G, shifted center of buoyancy B, and metacenter M above G.">
+  <rect x="20" y="92" width="320" height="58" fill="var(--blue, #5b9cf6)" fill-opacity="0.14"/>
+  <line x1="20" y1="92" x2="340" y2="92" stroke="var(--blue, #5b9cf6)" stroke-width="1.5"/>
+  <g transform="rotate(-14 180 96)">
+    <rect x="112" y="64" width="136" height="56" fill="none" stroke="var(--text, #e8eaf0)" stroke-width="2"/>
+    <line x1="180" y1="120" x2="180" y2="20" stroke="var(--text-muted, #9aa3b2)" stroke-width="1" stroke-dasharray="3 3"/>
+    <circle cx="180" cy="78" r="4" fill="var(--red, #e0635d)"/>
+    <text x="190" y="81" fill="var(--red, #e0635d)" text-anchor="start" font-size="10">G</text>
+    <circle cx="180" cy="36" r="4.5" fill="var(--gold, #e5b84b)"/>
+    <text x="168" y="39" fill="var(--gold, #e5b84b)" text-anchor="end" font-size="10">M</text>
+  </g>
+  <circle cx="164" cy="108" r="4" fill="var(--blue, #5b9cf6)"/>
+  <line x1="164" y1="108" x2="164" y2="30" stroke="var(--blue, #5b9cf6)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="154" y="116" fill="var(--blue, #5b9cf6)" text-anchor="end" font-size="10">B'</text>
+  <text x="275" y="140" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">M above G: rights itself</text>
+</svg><figcaption>When the hull rolls, the submerged wedge shifts buoyancy to \(B'\). The upward line crosses the hull centerline at the metacenter \(M\).</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Heeled through a small angle, a wedge of volume moves from the high side to the low side and B shifts toward the low side. The vertical through the new B crosses the centre line at the metacentre M, a height</p>
+<p>Archimedes' principle sets buoyant force equal to displaced fluid weight: \(F_B = \rho g V_{\text{sub}}\). When a hull heels by a small angle \(\phi\), the waterplane rotates and shifts the center of buoyancy sideways so its vertical line meets the centerline at the <b>metacenter</b> \(M\):</p>
 \[
-\overline{BM} = \frac{I_\text{wp}}{V_\text{sub}}
+BM = \frac{I_{wp}}{V_{\text{sub}}}, \qquad GM = KB + BM - KG.
 \]
-<p>above B, with \(I_\text{wp}\) the waterplane's second moment about its long axis. For a box of width \(b\) at draft \(d\), \(\overline{BM} = b^2/12d\). It rights itself if \(\overline{GM} = \overline{KB} + \overline{BM} - \overline{KG} > 0\).</p>
+<p>For a rectangular barge of beam \(b\), length \(L\), and draft \(d\), \(I_{wp} = L b^3/12\) and \(V_{\text{sub}} = L b d\), giving \(BM = b^2/(12d)\). The hull is upright-stable whenever \(GM &gt; 0\) (\(M\) above \(G\)).</p>
 </div>
 <div class="box ex"><span class="tag">Worked example · a wide barge</span>
-<p>A box 4 m wide, 6 m long, of 12 t floats at \(d = 12\,000/(1000 \times 4 \times 6) = 0.5\) m. \(\overline{KB} = 0.25\) m and \(\overline{BM} = 16/6 = 2.67\) m. With \(\overline{KG} = 1.5\) m, \(\overline{GM} = 1.42\) m: stable, though G is 1.25 m above B.</p>
+<p>A 12 t box barge (6 m long, 4 m wide) floats in fresh water with \(KG = 1.5\) m.</p>
+<ol>
+<li><b>Draft.</b> \(V_{\text{sub}} = 12000/1000 = 12\text{ m}^3\), so \(d = 12/(6\times 4) = 0.50\text{ m}\).</li>
+<li><b>KB and BM.</b> \(KB = d/2 = 0.25\text{ m}\), \(BM = 4^2/(12\times 0.50) = 2.67\text{ m}\).</li>
+<li><b>Metacentric height.</b> \(GM = 0.25 + 2.67 - 1.50 = +1.42\text{ m}\). Strongly stable even though \(G\) sits 1.25 m above \(B\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · a narrow barge capsizes</span>
+<p>Keep the same 12 t hull but narrow it to \(b = 1.5\) m with \(KG = 1.0\) m.</p>
+<ol>
+<li><b>Draft rises.</b> \(d = 12/(6\times 1.5) = 1.333\text{ m}\), so \(KB = 0.667\text{ m}\).</li>
+<li><b>BM collapses.</b> \(BM = 1.5^2/(12\times 1.333) = 0.141\text{ m}\).</li>
+<li><b>Check GM.</b> \(GM = 0.667 + 0.141 - 1.00 = -0.192\text{ m} &lt; 0\): it capsizes.</li>
+</ol>
 </div>
 <div class="box fix"><span class="tag">Common mistake</span>
-<p>Thinking a body floats upright only if G is below B. Ships float with G well above B; what matters is that the metacentre M is above G.</p>
+<p>Claiming a floating body is stable only if \(G\) sits below \(B\). That rule applies only to completely submerged bodies like submarines, whose waterplane area is zero (\(BM = 0\)).</p>
 </div>
 </section>
 
+<div class="part">
+  <div class="eyebrow">Part IV</div>
+  <h2>Moving tanks</h2>
+</div>
+
 <section class="topic" id="s5">
-<h2><span class="n">6</span>Formula sheet</h2>
+<h2><span class="n">5</span>A tank that accelerates</h2>
+<p class="lead-in">Why does water slosh up the back wall when a truck pulls away from a stoplight, and hold a steady tilt once the acceleration settles?</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>When liquid moves as one rigid body with no internal shear, Newton's second law gives \(\nabla p = \rho(\mathbf{g} - \mathbf{a})\). Every surface of constant pressure (including the free surface) lies perpendicular to \(\mathbf{g} - \mathbf{a}\):</p>
 \[
-F = \rho g\, h_c A, \qquad y_{cp} = y_c + \frac{I_{xc}}{y_c A}, \qquad I_{xc} = \frac{bL^3}{12},
+\frac{dz}{dx} = -\frac{a_x}{g + a_z}, \qquad \tan\theta = \frac{a_x}{g + a_z}.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · water in a truck</span>
+<p>A 1 m open tank holds water 0.45 m deep and accelerates forward at \(a_x = 3\) m/s² (\(a_z = 0\)).</p>
+<ol>
+<li><b>Tilt angle.</b> \(\tan\theta = 3/9.81 = 0.3058 \implies \theta = 17.0^\circ\).</li>
+<li><b>Back-wall rise.</b> Pivoting about the middle, \(\Delta z = 0.5\times 0.3058 = 0.153\text{ m} = 15.3\text{ cm}\).</li>
+<li><b>Floor pressure at the back.</b> \(p = 998(9.81)(0.45 + 0.153) = 5.90\text{ kPa}\).</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Thinking forward acceleration pushes the surface <em>down</em> at the back, or multiplying slope by the full tank length \(L\) instead of half the length \(L/2\).</p>
+</div>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>A tank that spins</h2>
+<p class="lead-in">Why does stirring a cup of coffee carve out a curved dip at the middle while piling liquid up along the rim?</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>In steady solid-body rotation at angular speed \(\omega\), every fluid particle accelerates inward at \(-\omega^2 r\). Thus \(\partial p/\partial r = \rho \omega^2 r\) and \(\partial p/\partial z = -\rho g\), giving paraboloid isobars:</p>
+\[
+z(r) = z_0 + \frac{\omega^2 r^2}{2g}.
+\]
+<p>Because total volume inside a closed cylinder is unchanged, the centerline drops half the total climb \(\Delta z_{\text{tot}} = \omega^2 R^2/(2g)\) and the rim rises half.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · water spun at 6 rad/s</span>
+<p>A round tank of radius \(R = 0.3\) m holds water 0.45 m deep and rotates solidly at \(\omega = 6\) rad/s.</p>
+<ol>
+<li><b>Total climb, center to rim.</b> \(\omega^2 R^2/(2g) = (36\times 0.09)/(19.62) = 0.1651\text{ m} = 16.5\text{ cm}\).</li>
+<li><b>Drop at center / rise at rim.</b> Half each: \(8.26\text{ cm}\).</li>
+<li><b>Rim floor pressure.</b> \(p = 998(9.81)(0.45 + 0.0826) = 5.21\text{ kPa}\).</li>
+</ol>
+</div>
+<div class="box out"><span class="tag">What the model leaves out</span>
+<p>Assumes steady solid-body motion after startup transients die out. Real sloshing excites free-surface waves, and if \(\Delta z\) exceeds the wall height or reaches the tank floor, the symmetry assumption breaks down.</p>
+</div>
+</section>
+
+<section class="topic" id="s7">
+<h2><span class="n">7</span>Formula sheet</h2>
+\[
+p_2 = p_1 + \rho g h, \qquad p_{\text{tank}} + \rho_1 g h_1 = \rho_2 g h_2, \qquad L_2 = \frac{h_2}{\sin\theta}.
 \]
 \[
-\nabla p = \rho\,(\mathbf g - \mathbf a), \qquad \tan\theta = \frac{a_x}{g + a_z}, \qquad z = \frac{\omega^2 r^2}{2g} + C.
+F = \rho g h_c A, \qquad y_{cp} = y_c + \frac{I_{xc}}{y_c A}, \qquad BM = \frac{I_{wp}}{V_{\text{sub}}}, \qquad GM = KB + BM - KG.
 \]
-\[ F_B = \rho g V_\text{sub}, \qquad \overline{BM} = \frac{I_\text{wp}}{V_\text{sub}}, \qquad \overline{GM} = \overline{KB} + \overline{BM} - \overline{KG} > 0. \]
+\[
+\tan\theta = \frac{a_x}{g + a_z}, \qquad z(r) = z_0 + \frac{\omega^2 r^2}{2g}.
+\]
 </section>
 
 </main>
-<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 4 (Effects of pressure).</footer>
+<footer>Our own notes, written for Flux. Read alongside Cleynen, Fluid Dynamics for Engineers, chapter 4 (Effects of pressure). Reference densities from standard handbook tables (Wikipedia: Density; Engineering ToolBox).</footer>
 </body>
 </html>

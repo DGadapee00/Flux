@@ -1,9 +1,10 @@
 /**
- * Unit 2 coaching: traps (the wrong value a named mistake gives) and their fixes, per template.
- * Folded into the bank by src/problems/index.js.
+ * Unit 2 coaching: traps and fixes, per template.
  */
-import { LIQUIDS } from '@flux/subjects/mechanics/pressure-fields.js';
+import { LIQUIDS, gateForce } from '@flux/subjects/mechanics/pressure-fields.js';
+import { manometerBalance, multiFluidColumn } from '@flux/subjects/mechanics/eml3015-manometer.js';
 import { G } from '../kit.js';
+import { BARGE } from '@flux/subjects/mechanics/floating.js';
 import { barGM } from '../bank/u2.js';
 
 const rho = ($) => (LIQUIDS[$.fluid] || LIQUIDS.water).rho;
@@ -57,6 +58,68 @@ export default {
       gm: [
         [($) => barGM($, 'nokb'), 'Measure from the keel: GM = KB + BM − KG, with KB = d/2.'],
         [($) => barGM($, 'edge'), 'The waterplane rolls about its centre line: I = Lb³/12, not Lb³/3.'],
+      ],
+    },
+  },
+  'u2.9.utube-mercury': {
+    traps: {
+      h2: [
+        [($) => (($.pKpa * 1000) / (13534 * G)) * 100, 'Add the water leg ρ₁gh₁ before dividing by ρ₂g.'],
+        [($) => (($.pKpa * 1000 - 998 * G * $.h1) / (13534 * G)) * 100, 'Walking down the water leg increases pressure, so add ρ₁gh₁ instead of subtracting.'],
+      ],
+    },
+  },
+  'u2.10.inclined-oil': {
+    traps: {
+      L2: [
+        [($) => manometerBalance({ pGauge: Number($.pKpa) * 1000, rho1: 1.2, h1: 0.05, rho2: 860, thetaDeg: Number($.theta) }).h2 * 100, 'That is the vertical height h₂. Divide by sin θ to get slant reading L₂.'],
+        [($) => manometerBalance({ pGauge: Number($.pKpa) * 1000, rho1: 1.2, h1: 0.05, rho2: 860, thetaDeg: Number($.theta) }).h2 * Math.sin((Number($.theta) * Math.PI) / 180) * 100, 'Divide by sin θ rather than multiplying: tilting stretches the column.'],
+      ],
+    },
+  },
+  'u2.11.stacked-fluids': {
+    traps: {
+      pBot: [
+        [($) => (multiFluidColumn([{ rho: 860, h: $.hOil }, { rho: 998, h: $.hWater }, { rho: 13534, h: 0.4 }], 101325).pBottom - 101325) / 1000, 'That is gauge pressure. Add atmospheric pressure (101.325 kPa) for absolute pressure.'],
+        [($) => (101325 + 998 * G * ($.hOil + $.hWater + 0.4)) / 1000, 'Each layer has its own density; do not treat the whole column as water.'],
+      ],
+    },
+  },
+  'u2.13.gate-hinge-moment': {
+    traps: {
+      hold: [
+        [($) => gateForce({ rho: 998, d: $.d, L: Number($.L), b: 1, theta: 90, g: G }).F / 2000, 'Half the force acts at the latch only if pressure were uniform. Because y_cp is below the centroid, the latch takes over half.'],
+        [($) => gateForce({ rho: 998, d: $.d, L: Number($.L), b: 1, theta: 90, g: G }).F / 1000, 'That is the total force; take moments about the top hinge to find the bottom latch share.'],
+      ],
+    },
+  },
+  'u2.14.surface-gate-third': {
+    traps: {
+      hcp: [
+        [($) => 0.5 * $.L, 'That is the centroid. For a triangular pressure load starting at the surface, the force acts at 2/3 L.'],
+        [($) => (1 / 3) * $.L, 'Measured from the surface downward it is 2/3 L (it is 1/3 L above the bottom).'],
+      ],
+    },
+  },
+  'u2.15.max-kg': {
+    traps: {
+      kgMax: [
+        [($) => {
+          const d = BARGE.m / (BARGE.rho * Number($.b) * BARGE.L);
+          return (Number($.b) ** 2) / (12 * d);
+        }, 'That is BM alone. Add KB = d/2 to get KM = KG_max.'],
+        [($) => {
+          const d = BARGE.m / (BARGE.rho * Number($.b) * BARGE.L);
+          return d / 2;
+        }, 'That is KB, the limit only for a submerged body with no waterplane area.'],
+      ],
+    },
+  },
+  'u2.16.lift-tilt': {
+    traps: {
+      deg: [
+        [($) => (Math.atan(Number($.ax) / G) * 180) / Math.PI, 'Include upward acceleration in effective gravity: g_eff = g + a_z.'],
+        [($) => (Math.atan(Number($.ax) / (G - Number($.az))) * 180) / Math.PI, 'Upward acceleration adds to g rather than subtracting.'],
       ],
     },
   },

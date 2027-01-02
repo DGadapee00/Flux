@@ -1,185 +1,140 @@
 import { fig } from '../ui/format.js';
 import { cells, kv } from '../ui/shared.js';
-import { C, alpha, arrow, begin, label, line, poly, sceneIn, seg } from './diagram.js';
-import { defineLab } from './define2d.js';
-import { bindSlider, slider } from './widgets.js';
+import { C, alpha, arrow, label, line, poly, sceneIn, seg } from './diagram.js';
+import { drawHandle, flatLab } from './flat.js';
+import { clamp } from './widgets.js';
 import { LIQUIDS, rigidSurface, rigidSurfaceByVolume } from '@flux/subjects/mechanics/pressure-fields.js';
 
 /**
- * Accelerating tank: an open tank of liquid that accelerates in a straight line or spins, with the
- * liquid moving as one body.
- *
- * Shows that the free surface is an isobar, square to g − a: it tilts back by a_x/(g + a_z) when the
- * tank speeds up, and hollows into a paraboloid when it spins. The closed form places the surface by
- * symmetry (packages/subjects/src/mechanics/pressure-fields.js). The second method finds it by
- * bisection on a numerically integrated volume. `gap` is the larger difference at the two walls, as a
- * share of the rest depth.
+ * Accelerating tank: liquid moving as one body under straight acceleration or steady spin.
+ * Drag the water surface handle to tilt (ax) or hollow out the vortex (omega).
  */
-const LEN = 1; // tank length for straight motion (m)
-const RADIUS = 0.3; // tank radius for a spin (m)
-const H0 = 0.45; // rest depth (m)
-const HEIGHT = 0.9; // wall height (m)
+const LEN = 1;
+const RADIUS = 0.3;
+const H0 = 0.45;
+const HEIGHT = 0.9;
 
 const SCENARIOS = [
-  { id: 'rest', name: 'At rest', mode: 'linear', ax: 0, az: 0, omega: 0 },
-  { id: 'truck', name: 'Truck pulling away, 3 m/s²', mode: 'linear', ax: 3, az: 0, omega: 0 },
-  { id: 'brake', name: 'Braking hard, 5 m/s²', mode: 'linear', ax: -5, az: 0, omega: 0 },
-  { id: 'lift', name: 'Pulling away in a rising lift', mode: 'linear', ax: 3, az: 3, omega: 0 },
-  { id: 'spin', name: 'Spinning at 4 rad/s', mode: 'spin', ax: 0, az: 0, omega: 4 },
+  { id: 'rest', name: 'At rest', mode: 'linear', fluid: 'water', ax: 0, az: 0, omega: 0 },
+  { id: 'truck', name: 'Truck pulling away, 3 m/s²', mode: 'linear', fluid: 'water', ax: 3, az: 0, omega: 0 },
+  { id: 'brake', name: 'Braking hard, 5 m/s²', mode: 'linear', fluid: 'water', ax: -5, az: 0, omega: 0 },
+  { id: 'lift', name: 'Pulling away in a rising lift', mode: 'linear', fluid: 'water', ax: 3, az: 3, omega: 0 },
+  { id: 'spin', name: 'Spinning at 4 rad/s', mode: 'spin', fluid: 'water', ax: 0, az: 0, omega: 4 },
 ];
-
-function apply(id, state) {
-  const sc = SCENARIOS.find((s) => s.id === id) || SCENARIOS[0];
-  Object.assign(state, { scenarioId: sc.id, fluid: 'water', mode: sc.mode, ax: sc.ax, az: sc.az, omega: sc.omega });
-}
 
 function spec(state) {
   const f = LIQUIDS[state.fluid] || LIQUIDS.water;
   return { mode: state.mode, len: state.mode === 'spin' ? RADIUS : LEN, h0: H0, ax: state.ax, az: state.az, omega: state.omega, rho: f.rho };
 }
 
-export default defineLab({
+export default flatLab({
   id: 'rigid-tank',
   exam: 'u2',
   title: 'Accelerating tank',
-  hint: 'Speed the tank up: the water climbs the back wall. Spin it: the middle drops as much as the rim rises.',
+  hint: 'Drag the gold handle on the water surface to change acceleration or spin speed.',
   gapLimit: 1e-6,
   scenarios: SCENARIOS,
-  defaultState() {
-    const s = {};
-    apply('truck', s);
-    return s;
-  },
-  applyScenario: apply,
+  selects: [
+    { key: 'mode', label: 'Motion', options: [['linear', 'Straight line'], ['spin', 'Spin about the axis']] },
+    { key: 'fluid', label: 'Liquid', options: Object.values(LIQUIDS).map((f) => [f.id, f.name]) },
+  ],
+  sliders: [
+    { key: 'ax', label: 'forward aₓ (m/s²)', min: -5, max: 5, step: 0.1 },
+    { key: 'az', label: 'upward a_z (m/s²)', min: -3, max: 3, step: 0.1 },
+    { key: 'omega', label: 'spin ω (rad/s)', min: 0, max: 10, step: 0.1 },
+  ],
+  tiny: 'Tank 1 m long (linear) or 0.3 m radius (spin). Liquid 0.45 m deep at rest. Drag the surface handle.',
   sweep: (state) => (state.mode === 'spin' ? { key: 'omega', lo: 0, hi: 10 } : { key: 'ax', lo: -5, hi: 5 }),
-  controls() {
-    return `
-      <label class="field"><span>Motion</span><select id="rt-mode"><option value="linear">Straight line</option><option value="spin">Spin about the axis</option></select></label>
-      <label class="field"><span>Liquid</span><select id="rt-fluid">${Object.values(LIQUIDS).map((f) => `<option value="${f.id}">${f.name}</option>`).join('')}</select></label>
-      ${slider('rt-ax', 'forward acceleration aₓ (m/s²)', 3, -5, 5, 0.1)}
-      ${slider('rt-az', 'upward acceleration a_z (m/s²)', 0, -3, 3, 0.1)}
-      ${slider('rt-w', 'spin ω (rad/s)', 0, 0, 10, 0.1)}
-      <p class="tiny">Tank 1 m long, or 0.3 m in radius when it spins. Liquid 0.45 m deep at rest. Forward acceleration applies to straight motion, spin to the round tank.</p>`;
-  },
-  bind(api) {
-    for (const [id, key] of [['rt-mode', 'mode'], ['rt-fluid', 'fluid']]) {
-      document.getElementById(id)?.addEventListener('change', (e) => {
-        api.slice()[key] = e.target.value;
-        api.bump();
-      });
-    }
-    bindSlider('rt-ax', (s, v) => { s.ax = v; }, api);
-    bindSlider('rt-az', (s, v) => { s.az = v; }, api);
-    bindSlider('rt-w', (s, v) => { s.omega = v; }, api);
-  },
-  syncControls(state) {
-    for (const [id, val] of [['rt-mode', state.mode], ['rt-fluid', state.fluid]]) {
-      const el = document.getElementById(id);
-      if (el) el.value = val;
-    }
-    for (const [id, val] of [['rt-ax', state.ax], ['rt-az', state.az], ['rt-w', state.omega]]) {
-      const el = document.getElementById(id);
-      if (el && document.activeElement !== el) el.value = String(val);
-    }
-  },
   compute(state) {
     const p = spec(state);
     const s = rigidSurface(p);
     const v = rigidSurfaceByVolume(p);
     const gap = Math.max(Math.abs(v.inner - s.inner), Math.abs(v.outer - s.outer)) / H0;
-    const spills = Math.max(s.inner, s.outer) > HEIGHT;
-    const dry = Math.min(s.inner, s.outer) < 0;
-    return { ...s, rho: p.rho, len: p.len, mode: state.mode, back: s.inner, front: s.outer, gap, spills, dry, h0: H0 };
+    return { ...s, rho: p.rho, len: p.len, mode: state.mode, back: s.inner, front: s.outer, gap, spills: Math.max(s.inner, s.outer) > HEIGHT, dry: Math.min(s.inner, s.outer) < 0, h0: H0 };
   },
-  draw(canvas, state, c) {
-    const B = begin(canvas);
-    const spin = c.mode === 'spin';
-    const x0 = spin ? -RADIUS : 0;
-    const x1 = spin ? RADIUS : LEN;
-    const P = sceneIn(B, B.free, { x0: x0 - 0.22, x1: x1 + 0.22, y0: -0.08, y1: HEIGHT + 0.16 }, 22);
-    const zAt = (x) => c.z(spin ? Math.abs(x) : x);
-    const surf = [];
-    for (let i = 0; i <= 60; i++) {
-      const x = x0 + (i / 60) * (x1 - x0);
-      surf.push([x, Math.min(HEIGHT, Math.max(0, zAt(x)))]);
-    }
-    poly(P, [[x0, 0], ...surf, [x1, 0]], { fill: alpha(C.blue, 0.2), stroke: null });
-    // Isobars: the surface shifted down by equal steps of pressure.
-    for (let k = 1; k <= 4; k++) {
-      const dz = k * 0.1;
-      const iso = surf.map(([x, z]) => [x, z - dz]).filter(([, z]) => z > 0.005);
-      if (iso.length > 1) line(P, iso, { color: alpha(C.blue, 0.45), width: 1, dash: [4, 4] });
-    }
-    line(P, surf, { color: C.blue, width: 2.5 });
-    seg(P, [x0, H0], [x1, H0], { color: alpha(C.muted, 0.6), width: 1, dash: [3, 5] });
-    label(P, 'rest level', [x1, H0], { color: C.muted, align: 'left', dx: 6 });
-    poly(P, [[x0, HEIGHT], [x0, 0], [x1, 0], [x1, HEIGHT]], { stroke: C.muted, width: 3 });
-    if (spin) {
-      seg(P, [0, -0.04], [0, HEIGHT + 0.06], { color: alpha(C.gold, 0.7), width: 1, dash: [6, 4] });
-      label(P, `ω = ${fig(state.omega)} rad/s`, [0, HEIGHT + 0.1], { color: C.gold });
-    } else {
-      if (Math.abs(state.ax) > 0.05) {
-        arrow(P, [LEN / 2, HEIGHT + 0.09], state.ax > 0 ? 0 : Math.PI, 24 + 8 * Math.abs(state.ax), { color: C.pink });
-        label(P, 'a', [LEN / 2, HEIGHT + 0.09], { color: C.pink, dy: -12 });
+  draw(B, state, c, { blind, hold }) {
+    const spin = state.mode === 'spin';
+    const xHalf = spin ? RADIUS : LEN / 2;
+    const S = sceneIn(B, B.free, { x0: -xHalf * 1.38, x1: xHalf * 1.38, y0: -0.14, y1: HEIGHT * 1.2 }, 22);
+
+    // Tank walls
+    seg(S, [-xHalf, HEIGHT], [-xHalf, 0], { color: C.text, width: 2.5 });
+    seg(S, [-xHalf, 0], [xHalf, 0], { color: C.text, width: 2.5 });
+    seg(S, [xHalf, 0], [xHalf, HEIGHT], { color: C.text, width: 2.5 });
+    // Rest depth dashed
+    seg(S, [-xHalf, H0], [xHalf, H0], { color: alpha(C.muted, 0.5), width: 1, dash: [4, 4] });
+
+    if (!blind) {
+      const pts = [];
+      const N = 40;
+      for (let i = 0; i <= N; i++) {
+        const x = -xHalf + (2 * xHalf * i) / N;
+        const z = spin ? c.inner + ((c.outer - c.inner) * (x * x)) / (RADIUS * RADIUS) : c.inner + ((c.outer - c.inner) * (x + xHalf)) / LEN;
+        pts.push([x, clamp(z, 0, HEIGHT * 1.05)]);
       }
-      label(P, 'back', [0, -0.05], { color: C.muted });
-      label(P, 'front', [LEN, -0.05], { color: C.muted });
-      // Effective gravity g − a, square to the surface.
-      const gx = -state.ax;
-      const gz = -(9.81 + state.az);
-      arrow(P, [LEN / 2, c.z(LEN / 2) - 0.03], Math.atan2(gz, gx), 50, { color: C.gold, width: 2 });
-      label(P, 'g − a', [LEN / 2, c.z(LEN / 2) - 0.2], { color: C.gold, dx: 14 });
+      poly(S, [[-xHalf, 0], ...pts, [xHalf, 0]], { fill: alpha(C.blue, 0.28), stroke: null });
+      line(S, pts, { color: C.blue, width: 2.5 });
+
+      const hxVal = spin ? xHalf * 0.92 : -xHalf * 0.92;
+      const hzVal = clamp(spin ? c.inner + (c.outer - c.inner) * 0.85 : c.inner + (c.outer - c.inner) * 0.04, 0.05, HEIGHT);
+      const hx = S.X(hxVal);
+      const hy = S.Y(hzVal);
+      drawHandle(S.ctx, hx, hy, C.gold, 7);
+      hold(hx, hy, (st, px, py) => {
+        const zTarget = clamp(S.Y.invert(py), 0.05, HEIGHT);
+        if (st.mode === 'spin') {
+          const dZ = Math.max(0, (zTarget - H0) * 2);
+          st.omega = Math.round(clamp(Math.sqrt((2 * 9.81 * dZ) / (RADIUS * RADIUS)), 0, 10) / 0.1) * 0.1;
+        } else {
+          const slope = (zTarget - H0) / (LEN / 2);
+          st.ax = Math.round(clamp(slope * (9.81 + st.az), -5, 5) / 0.1) * 0.1;
+        }
+      });
+
+      if (spin) {
+        seg(S, [0, 0], [0, HEIGHT * 1.02], { color: alpha(C.gold, 0.5), width: 1, dash: [3, 3] });
+        label(S, `ω = ${fig(state.omega)} rad/s`, [0, HEIGHT * 1.06], { color: C.gold });
+        label(S, `dip ${fig(c.rise * 100)} cm`, [xHalf * 0.55, H0 + 0.08], { color: C.blue });
+      } else {
+        label(S, `tilt ${fig(c.angle)}°`, [0, HEIGHT * 1.03], { color: C.gold });
+        if (Math.abs(state.ax) > 0.1) {
+          arrow(S, [-0.15, -0.08], [state.ax > 0 ? 0.2 : -0.2, -0.08], { color: C.gold, width: 2 });
+        }
+      }
+    } else {
+      label(S, spin ? `ω = ${fig(state.omega)} rad/s` : `aₓ = ${fig(state.ax)} m/s²`, [0, H0 + 0.1], { color: alpha(C.text, 0.7) });
     }
   },
-  law: () => [String.raw`\nabla p = \rho\,(\mathbf g - \mathbf a)`, String.raw`\tan\theta = \frac{a_x}{g + a_z},\qquad z = \frac{\omega^2 r^2}{2(g + a_z)} + C`],
-  liveRows(state, c) {
-    const rows = c.mode === 'spin'
-      ? [kv('centre level', `${fig(c.inner)} m`), kv('rim level', `${fig(c.outer)} m`), kv('rim rise $\\omega^2R^2/4g_e$', `${fig(c.rise * 100)} cm`)]
-      : [kv('tilt $\\theta$', `${fig(c.angle)}°`), kv('level at the back', `${fig(c.back)} m`), kv('level at the front', `${fig(c.front)} m`)];
-    return [
-      kv('effective gravity $g + a_z$', `${fig(c.ge)} m/s²`),
-      ...rows,
-      kv(c.mode === 'spin' ? 'floor pressure, centre' : 'floor pressure, back', `${fig(c.pInner / 1000)} kPa`),
-      kv(c.mode === 'spin' ? 'floor pressure, rim' : 'floor pressure, front', `${fig(c.pOuter / 1000)} kPa`),
-      kv('symmetry against volume balance', `${fig(c.gap * 100)}% of depth`),
-    ].join('');
+  law() {
+    return [String.raw`\nabla p = \rho(\mathbf{g} - \mathbf{a})`, String.raw`\tan\theta = \frac{a_x}{g + a_z}, \quad z(r) = z_0 + \frac{\omega^2 r^2}{2g}`];
   },
-  readout(state, c) {
-    if (c.mode === 'spin') {
-      return cells([
-        ['centre drops', `${fig(c.rise * 100)} cm`],
-        ['rim rises', `${fig(c.rise * 100)} cm`],
-        ['floor, centre', `${fig(c.pInner / 1000)} kPa`],
-        ['floor, rim', `${fig(c.pOuter / 1000)} kPa`],
-      ]);
-    }
+  liveRows(s, c) {
     return cells([
-      ['surface tilt', `${fig(c.angle)}°`],
-      ['back wall level', `${fig(c.back)} m`],
-      ['front wall level', `${fig(c.front)} m`],
-      ['floor, back', `${fig(c.pInner / 1000)} kPa`],
+      ['mode', s.mode],
+      ['tilt / rise', s.mode === 'spin' ? `${fig(c.rise * 100)} cm` : `${fig(c.angle)}°`],
+      ['back / axis', `${fig(c.inner)} m`],
+      ['front / rim', `${fig(c.outer)} m`],
+      ['p_max', `${fig(Math.max(c.pInner, c.pOuter) / 1000)} kPa`],
+      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  coach(state, c) {
-    const leavesOut = String.raw`<b>What the course model leaves out.</b> The liquid has settled and moves with the tank, so nothing shears. Sloshing while it settles, waves, and surface tension at the walls are not modelled.`;
-    let title = 'The surface is square to g − a';
-    let body = String.raw`Every isobar, the free surface included, lies square to the effective gravity $\mathbf g - \mathbf a$. Here that tilts the surface by ${fig(c.angle)}°.`;
-    if (c.mode === 'spin') {
-      title = 'A spinning liquid hollows out';
-      body = String.raw`Pressure must rise outward to pull each parcel round the circle, so the surface climbs as $r^2$. The rim rises ${fig(c.rise * 100)} cm and the centre drops the same, because no liquid is added.`;
-    } else if (state.ax > 0.05) {
-      title = 'It piles at the back';
-      body = String.raw`The tank speeds up forward, so the liquid needs a push forward. That push is higher pressure at the back: the surface climbs the back wall to ${fig(c.back)} m and drops at the front to ${fig(c.front)} m.`;
-    } else if (state.ax < -0.05) {
-      title = 'Braking piles it at the front';
-      body = String.raw`Slowing down is acceleration backward, so the liquid needs a push backward: the surface climbs the front wall to ${fig(c.front)} m.`;
-    } else if (Math.abs(state.ax) <= 0.05) {
-      title = 'Level at rest, and in steady motion';
-      body = String.raw`With no forward acceleration the surface is level, at rest or at any steady speed. Vertical acceleration changes the floor pressure, ${fig(c.pInner / 1000)} kPa, but not the level.`;
-    }
-    if (c.spills) body += ' At this rate the liquid would spill over the wall.';
-    if (c.dry) body += ' At this rate the floor would show through.';
-    return { title, body: `${body} ${leavesOut}` };
+  readout(s, c) {
+    return [
+      kv('Surface tilt', s.mode === 'spin' ? 'paraboloid' : `${fig(c.angle)}°`),
+      kv('Back / centre depth', `${fig(c.inner)} m`),
+      kv('Front / rim depth', `${fig(c.outer)} m`),
+      kv('Bottom pressure (back / centre)', `${fig(c.pInner / 1000)} kPa`),
+      kv('Bottom pressure (front / rim)', `${fig(c.pOuter / 1000)} kPa`),
+      kv('Spills over 0.9 m wall?', c.spills ? 'yes' : 'no'),
+      kv('Symmetry vs volume integral gap', `${fig(c.gap)}`),
+    ].join('');
   },
-  app: false,
+  coach(s, c) {
+    return {
+      title: s.mode === 'spin' ? 'Solid-body rotation' : 'Linear acceleration',
+      body: s.mode === 'spin'
+        ? `Centripetal push raises pressure outward as ½ρω²r², hollowing the free surface into a paraboloid with dip ${fig(c.rise * 100)} cm.`
+        : `The surface tilts back at tan θ = aₓ/(g + a_z), giving θ = ${fig(c.angle)}° so higher pressure at the back accelerates the fluid forward.`,
+    };
+  },
 });

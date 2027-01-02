@@ -16,10 +16,10 @@ export const EXAMS = [
   {
     id: 'u2',
     n: 2,
-    title: 'Pressure on walls and in moving tanks',
-    chapters: '4',
+    title: 'Hydrostatics, gates, and buoyancy',
+    chapters: '2.1–2.4',
     date: 'Unit 2',
-    labs: ['gate', 'rigid-tank', 'float'],
+    labs: ['manometer', 'gate', 'float', 'rigid-tank'],
     coming: [],
   },
   {
@@ -36,6 +36,7 @@ export const EXAMS = [
 export const LAB_META = {
   viscosity: { id: 'viscosity', exam: 'u1', title: 'Viscosity' },
   viscometer: { id: 'viscometer', exam: 'u1', title: 'Viscometer & rheology' },
+  manometer: { id: 'manometer', exam: 'u2', title: 'Manometer' },
   gate: { id: 'gate', exam: 'u2', title: 'Gate' },
   'rigid-tank': { id: 'rigid-tank', exam: 'u2', title: 'Accelerating tank' },
   nozzle: { id: 'nozzle', exam: 'u3', title: 'Nozzle' },
@@ -58,6 +59,10 @@ export const CHAPTER_TITLES = {
   1.2: 'Momentum diffusion',
   1.3: 'Rotating viscometers and rheology',
   1.4: 'Surface tension and capillarity',
+  2.1: 'Hydrostatic pressure and manometers',
+  2.2: 'Forces on submerged gates',
+  2.3: 'Buoyancy and stability',
+  2.4: 'Rigid-body acceleration and spin',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',

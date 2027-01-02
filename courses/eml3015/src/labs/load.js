@@ -5,6 +5,7 @@ import { PREDICTIONS } from './predictions.js';
 const loaders = {
   viscosity: () => import('./viscosity.js'),
   viscometer: () => import('./viscometer.js'),
+  manometer: () => import('./manometer.js'),
   gate: () => import('./gate.js'),
   'rigid-tank': () => import('./rigid-tank.js'),
   nozzle: () => import('./nozzle.js'),
