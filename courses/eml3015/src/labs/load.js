@@ -18,6 +18,7 @@ const loaders = {
   pipe: () => import('./pipe.js'),
   headloss: () => import('./headloss.js'),
   network: () => import('./network.js'),
+  pump: () => import('./pump.js'),
   'pi-groups': () => import('./pi-groups.js'),
   model: () => import('./model.js'),
   layer: () => import('./layer.js'),

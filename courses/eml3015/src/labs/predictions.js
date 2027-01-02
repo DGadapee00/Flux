@@ -577,6 +577,38 @@ export const PREDICTIONS = {
       why: 'Laminar flow slides past the wall in smooth layers; the bumps sit in fluid that is barely moving, so f = 64/Re whatever the roughness.',
     },
   ],
+  pump: [
+    {
+      id: 'pm-lift',
+      scenario: 'normal',
+      ask: 'Raise the static lift Δz from 10 m to 24 m with the same pump and pipe. Does the operating flow rate rise or fall?',
+      apply(s) { s.dz = 24; },
+      watch: [{ id: 'Q', label: 'operating flow rate', get: (c) => c.Q }],
+      mode: 'dir',
+      expect: { Q: 'smaller' },
+      why: 'A steeper static lift shifts the system curve upward, intersecting the falling pump curve at a lower flow (from 14.2 L/s down to 9.6 L/s).',
+    },
+    {
+      id: 'pm-stall',
+      scenario: 'normal',
+      ask: 'Lower the pump shut-off head H₀ from 36 m to 20 m while static lift stays 24 m. Does the pump stall?',
+      apply(s) { s.H0 = 20; s.dz = 24; },
+      watch: [{ id: 'st', label: 'stalled?', get: (c) => c.stalled, mode: 'bool' }],
+      mode: 'bool',
+      expect: { st: true },
+      why: 'With H₀ < Δz, the pump cannot develop enough pressure even at zero flow, so delivery stops.',
+    },
+    {
+      id: 'pm-cav',
+      scenario: 'normal',
+      ask: 'Lift the pump suction from 2 m to 6.5 m above the sump. Does NPSHa drop below 3 m (cavitation risk)?',
+      apply(s) { s.zSuction = 6.5; },
+      watch: [{ id: 'cav', label: 'cavitation risk?', get: (c) => c.cavitating, mode: 'bool' }],
+      mode: 'bool',
+      expect: { cav: true },
+      why: 'Higher suction lift and losses cut NPSHa from 7.31 m down to 2.11 m, allowing water to flash into bubbles at the impeller eye.',
+    },
+  ],
   capillary: [
     {
       id: 'cp-half',

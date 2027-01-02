@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Internal pipe flow and pumps</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EML 3015 · Fluids · Unit 6 · Internal flow, losses, networks, and pumps</div>
+  <h1>Internal pipe flow and pumps</h1>
+  <p class="lede">Why doubling a pipe radius carries sixteen times more laminar oil, why rough walls change turbulent loss while laminar flow ignores them, why opening a tap starves an upstairs shower, and how a pump settles at the intersection with its system curve.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Single pipes</h3>
+    <a href="#s1"><span>1</span>Laminar Poiseuille flow</a>
+    <a href="#s2"><span>2</span>Darcy-Weisbach head loss and Colebrook</a>
+    <h3>Part II · Systems and machines</h3>
+    <a href="#s3"><span>3</span>Parallel pipes and networks</a>
+    <a href="#s4"><span>4</span>Pump curves, operating point, and NPSHa</a>
+    <h3>Reference</h3>
+    <a href="#s5"><span>5</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Single pipes</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Laminar Poiseuille flow</h2>
+<p class="lead-in">If you double the radius of a clogged oil line at the same pressure drop, how much more flow do you get?</p>
+<p>Sixteen times more. Fully developed laminar flow has zero acceleration, so the driving pressure drop balances viscous shear layer by layer. Peak speed scales as \(R^2\), and the cross-sectional area adds another \(R^2\).</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>For steady, incompressible, fully developed flow in a round pipe of radius \(R\) and length \(L\) under pressure drop \(\Delta p\):</p>
+\[
+\frac{\mu}{r}\frac{d}{dr}\!\left(r\frac{du}{dr}\right) = -\frac{\Delta p}{L} \implies u(r) = \frac{\Delta p}{4\mu L}(R^2 - r^2).
+\]
+<p>Integrating \(2\pi r u(r)\,dr\) from \(0\) to \(R\) gives the <b>Hagen-Poiseuille law</b>:</p>
+\[
+Q = \frac{\pi R^4 \Delta p}{8\mu L} = \frac{\pi D^4 \Delta p}{128\mu L}, \qquad u_{\max} = 2V, \qquad \tau_w = \frac{R\Delta p}{2L}.
+\]
+<p>Between two wide parallel plates separated by gap \(h\), the flow rate per unit width is \(q = \Delta p\,h^3 / (12\mu L)\). Both laws break down once Reynolds number \(\mathrm{Re} = \rho V D / \mu\) climbs past about 2300.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · olive oil in a 4 mm tube</span>
+<p>Olive oil (\(\mu = 0.0562\) Pa·s) flows through a tube of radius \(R = 2\) mm and length \(L = 1.0\) m under \(\Delta p = 10\) kPa.</p>
+<ol>
+<li><b>Flow rate.</b> \(Q = \pi(0.002)^4(10{,}000)/(8 \cdot 0.0562 \cdot 1.0) = 1.118\text{ mL/s}\).</li>
+<li><b>Peak speed.</b> \(u_{\max} = \Delta p R^2 / (4\mu L) = 0.178\text{ m/s}\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · doubling the radius</span>
+<p>Keep the same oil, pressure drop, and length, and double radius from \(2\) mm to \(4\) mm.</p>
+<ol>
+<li><b>Apply \(R^4\) scaling.</b> \(Q = 1.118 \times 2^4 = 17.89\text{ mL/s}\).</li>
+<li><b>Wall stress doubles.</b> \(\tau_w = R\Delta p / (2L)\) climbs from 10 Pa to 20 Pa.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Plugging diameter \(D\) into the radius formula \(\pi R^4\Delta p/(8\mu L)\), which overpredicts flow by a factor of \(2^4 = 16\).</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Darcy-Weisbach head loss and Colebrook</h2>
+<p class="lead-in">Why does rough steel pipe waste extra head with fast water, yet lose no extra head with slow oil?</p>
+<p>In laminar flow, fluid slides in smooth sheets and wall bumps sit buried inside slow boundary layers. In turbulent flow, eddies reach the wall and shed drag off every bump.</p>
+<figure class="fig"><svg viewBox="0 0 360 135" role="img" aria-label="Log-log sketch comparing head loss versus flow rate for laminar oil, smooth turbulent water, and rough turbulent water.">
+  <line x1="48" y1="16" x2="48" y2="106" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="48" y1="106" x2="338" y2="106" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="58" y1="96" x2="155" y2="68" stroke="var(--teal, #39b9a6)" stroke-width="2.2"/>
+  <line x1="155" y1="68" x2="328" y2="22" stroke="var(--gold, #e5b84b)" stroke-width="2.2"/>
+  <line x1="155" y1="74" x2="328" y2="42" stroke="var(--blue, #5b9cf6)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="102" y="70" fill="var(--teal, #39b9a6)" font-size="9">laminar (∝ Q)</text>
+  <text x="232" y="34" fill="var(--gold, #e5b84b)" font-size="9">rough (∝ Q²)</text>
+  <text x="235" y="72" fill="var(--blue, #5b9cf6)" font-size="9">smooth</text>
+  <text x="193" y="124" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">flow rate Q (log scale)</text>
+</svg><figcaption>Slope doubles from 1 (laminar, \(h_L \propto Q\)) to 2 (rough turbulent, \(h_L \propto Q^2\)).</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>The <b>Darcy-Weisbach equation</b> covers both regimes, plus minor losses \(\Sigma K_L\) from valves, elbows, and exits:</p>
+\[
+h_L = \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{2g}.
+\]
+<p>For laminar flow (\(\mathrm{Re} < 2300\)), \(f = 64/\mathrm{Re}\), which reduces identically to Poiseuille. For turbulent flow, the implicit <b>Colebrook equation</b> relates \(f\) to \(\mathrm{Re}\) and relative roughness \(\varepsilon/D\):</p>
+\[
+\frac{1}{\sqrt{f}} = -2\log_{10}\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\mathrm{Re}\sqrt{f}}\right).
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · laminar oil in 5 cm steel</span>
+<p>Oil flows at \(Q = 1\) L/s through \(L = 10\) m of \(D = 5\) cm steel (\(\varepsilon = 0.045\) mm).</p>
+<ol>
+<li><b>Check regime.</b> \(\mathrm{Re} = 255 < 2300\), so flow is laminar.</li>
+<li><b>Compute loss.</b> \(f = 64/255 = 0.251\), giving \(h_L = 0.665\) m regardless of wall roughness.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · rough water pipe</span>
+<p>Water flows at \(Q = 2\) L/s through \(L = 10\) m of \(D = 5\) cm pipe with heavy roughness \(\varepsilon = 1\) mm.</p>
+<ol>
+<li><b>Turbulent regime.</b> \(\mathrm{Re} = 50{,}930\), \(\varepsilon/D = 0.02\).</li>
+<li><b>Colebrook friction factor.</b> \(f = 0.0494\), giving \(h_L = 0.522\) m, over twice the smooth-steel loss of 0.251 m.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using the Fanning friction factor \(f_F = 16/\mathrm{Re}\) inside the Darcy-Weisbach formula, which underpredicts head loss by a factor of four.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Systems and machines</h2>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Parallel pipes and networks</h2>
+<p class="lead-in">Why does opening a downstairs tap drop pressure in an upstairs shower connected to the same pump?</p>
+<p>The extra flow rides through the shared trunk pipe, increasing trunk head loss and dropping the pressure head available at the tee junction feeding the shower.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Two rules govern every pipe network:</p>
+<ol>
+<li><b>Series pipes:</b> same flow rate, add head losses (\(Q_1 = Q_2\), \(h_L = h_{L1} + h_{L2}\)).</li>
+<li><b>Parallel pipes:</b> add flow rates, match head losses (\(Q = Q_A + Q_B\), \(h_{L,A} = h_{L,B}\)).</li>
+</ol>
+<p>For equal friction factor \(f\), \(h_L \propto LQ^2/D^5\), so parallel branches split flow by</p>
+\[
+\frac{Q_A}{Q_B} = \sqrt{\frac{D_A^5 / L_A}{D_B^5 / L_B}},
+\]
+<p>not by cross-sectional area \(D^2\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · shower running alone</span>
+<p>With the downstairs tap shut, the pump feeds branch A (15 mm × 10 m) and short bypass B (10 mm × 2 m) in parallel.</p>
+<ol>
+<li><b>Total flow.</b> Pump balances system at \(Q_s = 0.785\) L/s.</li>
+<li><b>Branch split.</b> Even though A holds 69% of total area, shorter bypass B takes 45%, leaving A with 54.7%.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · opening the downstairs tap</span>
+<p>Open the downstairs tap halfway on the same junction.</p>
+<ol>
+<li><b>Trunk loss climbs.</b> Total pump flow increases to 1.079 L/s, dropping junction head from 26.0 m down to 9.85 m.</li>
+<li><b>Shower starves.</b> Shower flow plunges from 0.785 L/s to 0.328 L/s.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Splitting parallel pipe flow in proportion to area \(D^2\). Length and the fifth power of diameter govern equal head loss.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Pump curves, operating point, and NPSHa</h2>
+<p class="lead-in">Why does a centrifugal pump deliver less water when raised higher above a sump, and why can it suddenly rattle with cavitation?</p>
+<p>A pump settles where its falling head curve intersects the rising system curve. On the suction side, if absolute pressure falls to vapor pressure, bubbles boil inside the impeller eye and implode violently on the vanes.</p>
+<figure class="fig"><svg viewBox="0 0 360 135" role="img" aria-label="Falling pump head curve intersecting rising system curve at the operating point dot.">
+  <line x1="48" y1="14" x2="48" y2="106" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="48" y1="106" x2="338" y2="106" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <path d="M 48 24 Q 200 28 310 98" fill="none" stroke="var(--gold, #e5b84b)" stroke-width="2.2"/>
+  <path d="M 48 76 Q 210 72 310 18" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2.2"/>
+  <circle cx="218" cy="52" r="4.5" fill="var(--red, #e0635d)"/>
+  <text x="64" y="21" fill="var(--gold, #e5b84b)" font-size="9">pump H_p(Q)</text>
+  <text x="278" y="24" fill="var(--teal, #39b9a6)" text-anchor="end" font-size="9">system H_s(Q)</text>
+  <text x="228" y="56" fill="var(--red, #e0635d)" font-size="9">operating point</text>
+  <text x="193" y="124" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">flow rate Q</text>
+</svg><figcaption>The pump runs strictly where \(H_p(Q) = H_s(Q)\). Raising static lift \(\Delta z\) shifts the system curve up and cuts \(Q\).</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Equate pump head to required system head (static elevation \(\Delta z\) plus major and minor losses):</p>
+\[
+H_p(Q) = H_0 - KQ^2 = \Delta z + \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{2g}.
+\]
+<p>If \(\Delta z \ge H_0\), flow stalls at \(Q = 0\). Fluid power delivered is \(\dot{W}_f = \rho g Q H\); shaft brake power is \(\dot{W}_b = \dot{W}_f / \eta\). On the suction side, avoid cavitation by ensuring</p>
+\[
+\mathrm{NPSH}_a = \frac{p_{\text{atm}} - p_v}{\rho g} - z_s - h_{L,s} > \mathrm{NPSH}_r.
+\]
+</div>
+<div class="box ex"><span class="tag">Worked example · normal pump delivery</span>
+<p>A pump (\(H_0 = 36\) m, \(K = 45{,}000\text{ s}^2/\text{m}^5\)) lifts water \(\Delta z = 10\) m through \(120\) m of \(8\) cm pipe (\(\varepsilon = 0.15\) mm, \(\Sigma K_L = 6\)).</p>
+<ol>
+<li><b>Solve intersection.</b> Bisection and secant agree at \(Q = 14.15\) L/s, \(H = 26.99\) m.</li>
+<li><b>Loss split and power.</b> Major loss is 14.56 m, minor loss 2.43 m. Fluid power is 3.74 kW (5.19 kW shaft power at \(\eta = 72\%\)).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · suction cavitation risk</span>
+<p>Mount the same pump \(z_s = 6.5\) m above the sump with suction head loss \(h_{L,s} = 1.5\) m.</p>
+<ol>
+<li><b>Atmospheric margin.</b> \((101{,}325 - 2340)/(998 \cdot 9.81) = 10.11\) m.</li>
+<li><b>Available NPSH.</b> \(\mathrm{NPSH}_a = 10.11 - 6.5 - 1.5 = 2.11\) m, below a typical 3 m requirement: lower the pump or widen the suction line.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using static elevation \(\Delta z\) alone to estimate pump power, ignoring friction and minor losses, or forgetting to divide fluid power by pump efficiency \(\eta\).</p>
+</div>
+<div class="box ok"><span class="tag">What the model leaves out</span>
+<p>Real pumps vary efficiency \(\eta(Q)\) along the curve around a best-efficiency point (BEP), and water hammer transients occur when valves snap shut abruptly.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Formula sheet</h2>
+<table>
+  <tr><th>Relation</th><th>Expression</th><th>Notes</th></tr>
+  <tr><td>Hagen-Poiseuille (pipe)</td><td>\(Q = \pi R^4\Delta p / (8\mu L)\)</td><td>Laminar, \(\mathrm{Re} < 2300\)</td></tr>
+  <tr><td>Hagen-Poiseuille (slot)</td><td>\(q = \Delta p\,h^3 / (12\mu L)\)</td><td>Per unit width</td></tr>
+  <tr><td>Darcy-Weisbach</td><td>\(h_L = (f L/D + \Sigma K_L) V^2/(2g)\)</td><td>Major + minor losses</td></tr>
+  <tr><td>Laminar friction</td><td>\(f = 64/\mathrm{Re}\)</td><td>Independent of \(\varepsilon/D\)</td></tr>
+  <tr><td>Parallel split</td><td>\(Q_A/Q_B = \sqrt{(D_A^5/L_A)/(D_B^5/L_B)}\)</td><td>Equal \(f\), equal \(h_L\)</td></tr>
+  <tr><td>Pump power</td><td>\(\dot{W}_b = \rho g Q H / \eta\)</td><td>Fluid power over efficiency</td></tr>
+  <tr><td>NPSHa</td><td>\((p_{\text{atm}} - p_v)/(\rho g) - z_s - h_{L,s}\)</td><td>Keep above NPSHr</td></tr>
+</table>
+<p class="tiny">Sources opened and read: O. Cleynen, <a href="https://fluids.cleynen.org/">Fluid Dynamics for Engineers</a> (internal pipe flow, head losses, and turbomachinery); L. F. Moody (1944), friction-factor chart relation via Colebrook-White.</p>
+</section>
+
+</main>
+</body>
+</html>
