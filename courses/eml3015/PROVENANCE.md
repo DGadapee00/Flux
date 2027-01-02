@@ -1,34 +1,26 @@
 # Provenance
 
-EML 3015 Fluids lives in this folder. There is no earlier repo to snapshot. The course is written
-here, unit by unit. Units 1 to 3 are in.
+EML 3015 Fluids lives in this folder. All 8 units (`u1` through `u8`), 25 labs, 152 problem
+templates, and 8 unit note sets are original Flux prose, diagrams, derivations, and code.
 
-## Textbook
+## Sources cited (opened and verified HTTP 200)
 
-| Book | Licence | Used for |
+| Source | License / Access | Used for |
 |---|---|---|
-| Olivier Cleynen, *Fluid Dynamics for Engineers*, 2021 (fluidmech.ninja) | CC BY-SA, stated on the book's site | the course order, cited by chapter |
+| Olivier Cleynen, *Fluid Dynamics for Engineers*, 2021 ([fluidmech.ninja](https://fluidmech.ninja/)) | CC BY-SA, stated on site | Course sequence and chapter citations (`src/data/textbook.js`) |
+| NASA Glenn, [Beginner's Guide to Aeronautics: What is Lift?](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/what-is-lift/) | US public domain | Airfoil lift and induced drag concepts (Unit 7) |
+| NASA Glenn, [Isentropic Flow & Normal Shocks](https://www.grc.nasa.gov/www/k-12/airplane/isentrop.html) | US public domain | Gas dynamics relations and choking concepts (Unit 8) |
 
-Nothing is copied from the book: no prose, figures, tables, worked examples or problems. Flux
-writes its own text. The book appears only as citations, chapter numbers and titles, all in one
-map, `src/data/textbook.js`.
+No prose, figures, tables, worked examples, or problem statements are copied from any textbook or
+website. Prior versions of `catalog.js`, `u1-viscosity.html`, `u2-pressure.html`, `u3-flow.html`,
+`bank/u3.js`, `coaching/u3.js`, `setups/u3.js`, `README.md`, and `PROVENANCE.md` are archived in
+`docs/history/eml3015-2027-01/`.
 
-## Property data
+## Property data and verification
 
-Viscosity and density of water, mercury, glycerol, olive oil and air are in
-`packages/subjects/src/mechanics/couette.js`, from Wikipedia's List of viscosities and Density
-pages, read on 6 November 2026.
+Standard liquid and gas properties (water, mercury, glycerol, olive oil, air) come from
+`packages/subjects/src/mechanics/couette.js` and round handbook constants documented inside each
+module. Every new model module under `packages/subjects/src/mechanics/eml3015-*.js` is tested by an
+independent second method in `packages/subjects/test/eml3015-*.test.js`.
 
-## What course material is here
-
-Unit 1 is viscosity and shear. The lab is plane Couette flow started from rest. The series solution
-is our own derivation, and the second method is an explicit finite-difference march of the same
-equation.
-
-Unit 2 is pressure: a rectangular gate (closed form against a slice sum) and a liquid moving as
-one body (surface by symmetry against a volume balance). Unit 3 is following the flow: a
-one-dimensional nozzle (closed-form particle path against RK4 tracking) and a free vortex in a
-bend (closed form against Simpson's rule). All are our own derivations. Liquid densities are round
-handbook values.
-
-No UNF syllabus or course pack was used.
+No UNF syllabus, student data, or course pack was used.

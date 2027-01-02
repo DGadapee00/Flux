@@ -9,6 +9,10 @@ const RATIO = { gentle: 2, medium: 4, sharp: 6 };
 export default {
   'u3.1.exit-acceleration': {
     traps: {
+      u: [
+        [($) => $.u0, 'That is the inlet speed. Continuity speeds water up as area shrinks.'],
+        [($) => $.u0 / RATIO[$.shape], 'Invert the area ratio: u_exit = u₀ (A_in / A_exit).'],
+      ],
       a: [
         [($) => (RATIO[$.shape] * (RATIO[$.shape] - 1) * $.u0) / $.L, 'That is ∂u/∂x alone. Multiply by u at the exit.'],
         [($) => (RATIO[$.shape] * (RATIO[$.shape] - 1) * $.u0 * $.u0) / $.L, 'Use the exit speed, not the inlet speed.'],

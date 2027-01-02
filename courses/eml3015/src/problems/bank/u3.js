@@ -47,16 +47,19 @@ export default [
     topics: ['material-derivative'],
     principles: ['material-derivative'],
     vars: { shape: shape(), u0: range(0.75, 2, 0.25, 'm/s'), L: range(0.2, 1, 0.1, 'm') },
-    text: (T) => String.raw`Water enters a nozzle ${T.L} long at a steady ${T.u0}. Along the nozzle ${T.shape}, falling in a straight line, so \(u = u_0/(1 - c\,x/L)\) with \(c = 1 - A_\text{exit}/A_\text{in}\). Find the acceleration of a water particle as it leaves.`,
-    parts: [num('a', ($) => exit($).accel, 'm/s²', { label: 'acceleration at the exit' })],
+    text: (T) => String.raw`Water enters a nozzle ${T.L} long at a steady ${T.u0}. Along the nozzle ${T.shape}, falling in a straight line, so \(u = u_0/(1 - c\,x/L)\) with \(c = 1 - A_\text{exit}/A_\text{in}\). Find (a) the exit speed (m/s) and (b) the acceleration of a water particle as it leaves (m/s²).`,
+    parts: [
+      num('u', ($) => exit($).u, 'm/s', { label: 'exit speed' }),
+      num('a', ($) => exit($).accel, 'm/s²', { label: 'acceleration at the exit' }),
+    ],
     level: 2,
     hints: ['The flow is steady, so only the convective part $u\\,\\partial u/\\partial x$ is left.', 'Differentiate: $\\partial u/\\partial x = u\\,c/(L(1 - c\\,x/L))$. Evaluate both at the exit.'],
     steps: ($, sig) => {
       const e = exit($);
       return [String.raw`At the exit $u = ${sig(e.u)}$ m/s and $\partial u/\partial x = ${sig(e.accel / e.u)}$ s⁻¹, so $Du/Dt = ${sig(e.accel)}$ m/s².`];
     },
-    sim: { scenario: 'steady', setup: nozzleSetup, read: (c) => ({ a: c.accel }) },
-    cases: [kase('The notes’ example: 4 to 1, 1 m/s, 0.5 m', { shape: 'medium', u0: 1, L: 0.5 }, { a: 96 })],
+    sim: { scenario: 'steady', setup: nozzleSetup, read: (c) => ({ u: c.u, a: c.accel }) },
+    cases: [kase('The notes’ example: 4 to 1, 1 m/s, 0.5 m', { shape: 'medium', u0: 1, L: 0.5 }, { u: 4, a: 96 })],
   }),
 
   problem({

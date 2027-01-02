@@ -112,3 +112,27 @@ test('upgraded lab drag handles mutate state inside slider bounds', async () => 
     }
   }
 });
+
+test('every unit meets course completeness standards', async () => {
+  const { EXAMS } = await import('../src/data/catalog.js');
+  const { PROBLEMS } = await import('../src/problems/index.js');
+  const ids = new Set();
+  for (const p of PROBLEMS) {
+    assert.ok(!ids.has(p.id), `duplicate problem id ${p.id}`);
+    ids.add(p.id);
+    assert.ok(p.level >= 1 && p.level <= 3, `${p.id} invalid level ${p.level}`);
+    assert.ok((p.hints || []).length >= 2, `${p.id} needs at least 2 hints`);
+  }
+  assert.equal(EXAMS.length, 8);
+  for (const ex of EXAMS) {
+    const tpls = PROBLEMS.filter((p) => p.exam === ex.id);
+    const conc = tpls.filter((p) => p.parts.every((pt) => pt.kind === 'choice' || pt.kind === 'self')).length;
+    const multi = tpls.filter((p) => p.parts.length >= 2).length;
+    const l3 = tpls.filter((p) => p.level === 3).length;
+    assert.ok(tpls.length >= 18, `${ex.id}: ${tpls.length} problems < 18`);
+    assert.ok(conc / tpls.length >= 0.25, `${ex.id}: conceptual ${conc}/${tpls.length} < 25%`);
+    assert.ok(multi / tpls.length >= 1 / 3, `${ex.id}: multi-part ${multi}/${tpls.length} < 1/3`);
+    assert.ok(l3 >= 4, `${ex.id}: level 3 count ${l3} < 4`);
+  }
+});
+
