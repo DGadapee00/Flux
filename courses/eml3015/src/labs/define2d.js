@@ -1,9 +1,9 @@
 import { defineLab as checkLab } from '@flux/core';
 
 /**
- * A 2D lab: the application labs are drawings and charts on the shell's plot stage, not three.js
- * scenes. `compute(state)` is pure and returns every number the panels show; `draw(canvas, state,
- * result)` paints. The scene hooks main.js calls on every lab are no-ops here.
+ * A 2D lab: drawings and charts on the shell's plot stage, not three.js scenes.
+ * `compute(state)` is pure and returns every number the panels show; `draw(canvas, state, result, opts)`
+ * paints. Labs built with `flatLab` also expose `hand` for direct pointer dragging and honor `opts.blind`.
  */
 export function defineLab(spec) {
   return checkLab({
@@ -34,6 +34,7 @@ export function defineLab(spec) {
     coach: () => ({ title: '', body: '' }),
     plot: () => null,
     pointer: null,
+    hand: null,
     app: true,
     ...spec,
     kind: 'plot2d',

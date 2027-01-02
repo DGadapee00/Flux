@@ -10,7 +10,7 @@ import { ANSWER_LAYER } from '@flux/core/scene3d/manim.js';
 import * as THREE from 'three';
 import { examById, examForLab } from './data/catalog.js';
 import { sceneScale, setFrame, workPlane } from './engine/frame.js';
-import { createChargePointer } from './engine/pointer.js';
+import { createPlotPointer } from './engine/pointer.js';
 import { neighborExam, parseHash, problemQuery, writeHash } from './engine/router.js';
 import { createViewPool } from './engine/views.js';
 import { loadExamLabs, loadLab } from './labs/load.js';
@@ -326,14 +326,11 @@ const hud = createHUD({
   },
 });
 
-const pointer = createChargePointer({
-  camera,
-  controls,
-  canvas,
-  getState: publicState,
-  getPool: () => pool,
-  getHandle: () => app.handles[app.labId],
+const pointer = createPlotPointer({
+  plot: stage.plot,
   getLab: () => app.lab,
+  slice,
+  blind: () => practiceBlind || workFirst,
   bump: () => {
     app.dirty = true;
     practice?.noteEdit();
@@ -447,7 +444,7 @@ function drawStage(changed) {
   }
   const relayout = layoutChanged(performance.now());
   if (changed || relayout || stageKind !== lab.id) {
-    stage.show(lab, slice());
+    stage.show(lab, slice(), undefined, { blind: practiceBlind || workFirst });
     stageKind = lab.id;
   }
 }

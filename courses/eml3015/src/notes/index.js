@@ -1,30 +1,34 @@
 /**
- * Notes, one set per unit, in PHY 2049's structure (courses/phy2049/src/notes/content/).
- * Math is \( \) and \[ \]. A dollar sign is not a delimiter in the notes files.
+ * Notes registry for EML 3015 Fluids.
+ * Math in notes HTML is \( \) and \[ \]. A dollar sign is not a delimiter in notes files.
  */
 import u1 from './units/u1.js';
 import u2 from './units/u2.js';
 import u3 from './units/u3.js';
 
-/** One file per unit in ./units/, so each unit's sections change without touching the others. */
 export const NOTES = { u1, u2, u3 };
 
 export const notesForExam = (examId) => NOTES[examId] || null;
 
 export const allNotes = () => Object.values(NOTES);
 
-/** The section a practice problem draws on, by shared topics, then by lab. */
+/**
+ * The section a practice problem opens. Scoped strictly to NOTES[tpl.exam] so moved or new
+ * problems never link back to another unit's notes.
+ */
 export function sectionForProblem(tpl) {
+  const set = NOTES[tpl.exam];
+  if (!set) return null;
+  const named = set.sections.find((s) => s.problems?.includes(tpl.id));
+  if (named) return { set, section: named };
+  const inCh = set.sections.filter((s) => s.ch.includes(tpl.ch));
+  const pool = inCh.length ? inCh : set.sections.filter((s) => s.ch.length);
+  if (!pool.length) return null;
   const topics = new Set(tpl.topics || []);
-  for (const set of allNotes()) {
-    const named = set.sections.find((s) => s.problems?.includes(tpl.id));
-    if (named) return { set, section: named };
-    const inCh = set.sections.filter((s) => s.ch.includes(tpl.ch));
-    if (!inCh.length) continue;
-    const score = (s) => 10 * (s.topics || []).filter((t) => topics.has(t)).length + (s.lab && s.lab === tpl.lab ? 1 : 0);
-    const best = inCh.reduce((a, s) => (score(s) > score(a) ? s : a), inCh[0]);
-    return { set, section: best };
-  }
-  return null;
+  const principles = new Set(tpl.principles || []);
+  const score = (s) =>
+    10 * (s.topics || []).filter((t) => topics.has(t) || principles.has(t)).length +
+    (s.lab && s.lab === tpl.lab ? 2 : 0);
+  const best = pool.reduce((a, s) => (score(s) > score(a) ? s : a), pool[0]);
+  return { set, section: best };
 }
-
