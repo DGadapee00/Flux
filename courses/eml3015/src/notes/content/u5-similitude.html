@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dimensional analysis and similitude</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EML 3015 · Fluids · Unit 5 · Dimensional analysis and model testing</div>
+  <h1>Dimensional analysis and similitude</h1>
+  <p class="lede">How Buckingham’s Pi theorem shrinks a five-variable drag experiment into a single universal curve, why a wind tunnel works for airliners, and why a towing tank can never match both Reynolds and Froude numbers at once.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Dimensionless groups</h3>
+    <a href="#s1"><span>1</span>Buckingham Pi and dimensional collapse</a>
+    <h3>Part II · Scale testing</h3>
+    <a href="#s2"><span>2</span>Dynamic similitude and model scaling</a>
+    <h3>Reference</h3>
+    <a href="#s3"><span>3</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Dimensionless groups</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Buckingham Pi and dimensional collapse</h2>
+<p class="lead-in">If drag on a sphere depends on force, density, speed, diameter, and viscosity, do you need to test every combination of fluid and size separately?</p>
+<p>No. Physics cannot depend on the unit system you choose. Grouping variables into dimensionless ratios collapses dozens of separate force curves onto one master line.</p>
+<figure class="fig"><svg viewBox="0 0 360 155" role="img" aria-label="Two side-by-side panels: on the left, three separate force-vs-speed curves for water, oil, and air; on the right, all data points collapse onto one C_D versus Re curve.">
+  <rect x="14" y="14" width="146" height="114" fill="none" stroke="var(--text-muted, #9aa3b2)" stroke-width="1"/>
+  <path d="M 28 112 Q 80 100 144 36" fill="none" stroke="var(--blue, #5b9cf6)" stroke-width="2"/>
+  <path d="M 28 106 Q 90 88 144 58" fill="none" stroke="var(--gold, #e5b84b)" stroke-width="2"/>
+  <path d="M 28 122 Q 95 118 144 96" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2"/>
+  <text x="87" y="28" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="10">Raw F(V): 3 fluids</text>
+  <text x="87" y="142" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="9">separate curves</text>
+  <line x1="168" y1="71" x2="192" y2="71" stroke="var(--text, #e8eaf0)" stroke-width="1.6"/>
+  <polygon points="192,71 186,67 186,75" fill="var(--text, #e8eaf0)"/>
+  <rect x="200" y="14" width="146" height="114" fill="none" stroke="var(--text-muted, #9aa3b2)" stroke-width="1"/>
+  <path d="M 212 30 Q 248 92 334 94" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2.4"/>
+  <circle cx="228" cy="54" r="3" fill="var(--gold, #e5b84b)"/>
+  <circle cx="264" cy="83" r="3" fill="var(--blue, #5b9cf6)"/>
+  <circle cx="304" cy="92" r="3" fill="var(--teal, #39b9a6)"/>
+  <text x="273" y="28" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="10">C_D(Re): 1 curve</text>
+  <text x="273" y="142" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="9">collapsed data</text>
+</svg><figcaption>Dimensional analysis replaces separate curves for water, oil, and air with a single relationship between \(\Pi_1 = C_D\) and \(\Pi_2 = \mathrm{Re}\).</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Suppose a physical law links \(n\) dimensional variables expressed with \(r\) independent base dimensions (such as mass \(M\), length \(L\), and time \(T\)). The <b>Buckingham Pi theorem</b> guarantees the law can be rewritten with</p>
+\[
+k = n - r
+\]
+<p>independent dimensionless groups \(\Pi_1 = f(\Pi_2, \ldots, \Pi_k)\). To build them with the <b>method of repeating variables</b>:</p>
+<ol>
+<li>List all \(n\) variables and their \([M, L, T]\) exponents.</li>
+<li>Pick \(r\) repeating variables that together contain all \(r\) dimensions and cannot form a \(\Pi\) group on their own. For fluid problems, \(\rho, V, D\) is the standard trio.</li>
+<li>Combine each remaining variable with powers of the repeating trio and solve the three exponent equations so every dimension cancels to zero.</li>
+</ol>
+<p>For smooth sphere drag, \((F_D, \rho, V, D, \mu)\) gives \(n = 5\), \(r = 3\), so \(k = 2\): drag coefficient \(C_D = F_D/(\tfrac12\rho V^2 A)\) and Reynolds number \(\mathrm{Re} = \rho V D / \mu\). Adding pipe wall roughness \(\varepsilon\) raises \(n\) to 6 and adds a third group \(\varepsilon/D\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · sphere drag in water</span>
+<p>A 5 cm smooth sphere moves at 1.0 m/s in water (\(\rho = 998\) kg/m³, \(\mu = 1.002 \times 10^{-3}\) Pa·s).</p>
+<ol>
+<li><b>Compute \(\mathrm{Re}\).</b> \(\mathrm{Re} = (998)(1.0)(0.05)/(1.002 \times 10^{-3}) = 49{,}800\).</li>
+<li><b>Read the master curve.</b> At this subcritical Reynolds number, the correlation gives \(C_D = 0.455\).</li>
+<li><b>Recover force.</b> With \(A = \pi D^2/4 = 1.96 \times 10^{-3}\) m², \(F_D = \tfrac12 (0.455)(998)(1.0)^2 A = 0.446\) N.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · large ball in air</span>
+<p>A 20 cm smooth ball moves at 5.01 m/s in air (\(\rho = 1.2\) kg/m³, \(\mu = 1.81 \times 10^{-5}\) Pa·s).</p>
+<ol>
+<li><b>Compute \(\mathrm{Re}\).</b> \(\mathrm{Re} = (1.2)(5.01)(0.20)/(1.81 \times 10^{-5}) = 66{,}500\).</li>
+<li><b>Compare with water.</b> Because \(\mathrm{Re}\) lands on the same plateau, \(C_D = 0.451\) even though air is 830 times lighter than water.</li>
+<li><b>Recover force.</b> \(F_D = \tfrac12 (0.451)(1.2)(5.01)^2 (\pi \cdot 0.20^2/4) = 0.213\) N.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · small bead in oil</span>
+<p>A 2 cm bead moves at 1.58 m/s in light oil (\(\rho = 860\) kg/m³, \(\mu = 0.032\) Pa·s).</p>
+<ol>
+<li><b>Compute \(\mathrm{Re}\).</b> \(\mathrm{Re} = (860)(1.58)(0.02)/0.032 = 852\).</li>
+<li><b>Check the drag curve.</b> At \(\mathrm{Re} = 852\), viscous and inertial effects both act, giving \(C_D = 0.464\).</li>
+<li><b>Find force.</b> \(F_D = 0.157\) N, sitting on the same dimensionless curve as water and air.</li>
+</ol>
+</div>
+<div class="box ok"><span class="tag">Key idea</span>
+<p>Common named dimensionless groups encode force ratios: \(\mathrm{Re} = \rho VL/\mu\) (inertia / viscosity), \(\mathrm{Fr} = V/\sqrt{gL}\) (inertia / gravity), \(\mathrm{We} = \rho V^2 L/\sigma\) (inertia / surface tension), \(\mathrm{St} = fL/V\) (unsteady / convective), and \(\mathrm{Ma} = V/c\) (flow speed / sound speed).</p>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Choosing repeating variables that include the dependent output (such as \(F_D\)) or choosing a set like \((\mu, \rho, \nu)\) that already forms a dimensionless ratio \(\nu\rho/\mu = 1\). Such a set cannot span the three independent dimensions.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Scale testing</h2>
+</div>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Dynamic similitude and model scaling</h2>
+<p class="lead-in">Why do naval architects tow small ship models far slower than the real ship, while wind-tunnel tests of submarines demand impossibly fast flows?</p>
+<p>A scale model of length ratio \(\lambda = L_m/L_p = 1/N\) reproduces the full-size flow pattern when every governing \(\Pi\) group matches between model (m) and prototype (p). Which group governs depends on the dominant physics.</p>
+<figure class="fig"><svg viewBox="0 0 360 135" role="img" aria-label="Full-size ship hull with waves compared to a small scale model hull making geometrically similar waves.">
+  <line x1="20" y1="48" x2="340" y2="48" stroke="var(--blue, #5b9cf6)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="40,48 220,48 205,68 56,68" fill="var(--blue, #5b9cf6)" fill-opacity="0.35" stroke="var(--blue, #5b9cf6)" stroke-width="1.8"/>
+  <text x="130" y="38" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="10">Prototype: L_p, V_p</text>
+  <path d="M 220 48 Q 238 38 256 48 T 292 48 T 328 48" fill="none" stroke="var(--blue, #5b9cf6)" stroke-width="1.6"/>
+  <line x1="20" y1="100" x2="340" y2="100" stroke="var(--gold, #e5b84b)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <polygon points="40,100 94,100 89,108 45,108" fill="var(--gold, #e5b84b)" fill-opacity="0.4" stroke="var(--gold, #e5b84b)" stroke-width="1.8"/>
+  <text x="68" y="91" fill="var(--text, #e8eaf0)" text-anchor="middle" font-size="10">Model: L_m = λ L_p</text>
+  <path d="M 94 100 Q 100 96 106 100 T 118 100 T 130 100" fill="none" stroke="var(--gold, #e5b84b)" stroke-width="1.6"/>
+  <text x="235" y="106" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="9">Match Fr → V_m = V_p √λ</text>
+</svg><figcaption>Matching Froude number produces geometrically similar wave patterns around the ship and its scale model.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>For a surface ship making gravity waves, match \(\mathrm{Fr} = V/\sqrt{gL}\) with identical gravity \(g\):</p>
+\[
+\frac{V_m}{\sqrt{g L_m}} = \frac{V_p}{\sqrt{g L_p}} \implies V_m = V_p \sqrt{\lambda}.
+\]
+<p>For a deeply submerged submarine or closed-duct flow without a free surface, match \(\mathrm{Re} = VL/\nu\):</p>
+\[
+\frac{V_m L_m}{\nu_m} = \frac{V_p L_p}{\nu_p} \implies V_m = V_p \frac{1}{\lambda}\frac{\nu_m}{\nu_p}.
+\]
+<p>Trying to match <em>both</em> \(\mathrm{Fr}\) and \(\mathrm{Re}\) at once substitutes \(V_m = V_p\sqrt{\lambda}\) into the Reynolds equation:</p>
+\[
+\frac{\mathrm{Re}_m}{\mathrm{Re}_p} = \lambda^{3/2} \frac{\nu_p}{\nu_m} = 1 \implies \nu_m = \nu_p \lambda^{3/2}.
+\]
+<p>No real liquid is thin enough to achieve \(\lambda^{3/2}\) at typical model scales.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · 1/25 ship model in water</span>
+<p>A 100 m ship cruises at \(V_p = 10\) m/s in water (\(\nu_p = 1.00 \times 10^{-6}\) m²/s). Test a 1/25 scale model (\(\lambda = 1/25\)) in water.</p>
+<ol>
+<li><b>Match Froude number.</b> \(V_m = 10\sqrt{1/25} = 2.0\) m/s.</li>
+<li><b>Check Reynolds mismatch.</b> \(\mathrm{Re}_m / \mathrm{Re}_p = (1/25)^{3/2} = 1/125 = 0.0080\).</li>
+<li><b>Ideal test fluid.</b> Matching both would require \(\nu_m = 8.01 \times 10^{-9}\) m²/s, about 14 times thinner than mercury.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · same ship model in mercury</span>
+<p>Run the exact same 1/25 ship model in mercury (\(\nu_m = 1.13 \times 10^{-7}\) m²/s).</p>
+<ol>
+<li><b>Froude speed stays unchanged.</b> \(\mathrm{Fr}\) does not contain density or viscosity, so \(V_m = 2.0\) m/s.</li>
+<li><b>Reynolds ratio improves.</b> \(\mathrm{Re}_m/\mathrm{Re}_p = (1/125)(1.00\times 10^{-6}/1.13\times 10^{-7}) = 0.0711\), still 14 times too low.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · submerged submarine model</span>
+<p>An 80 m submarine cruises deep underwater at 8 m/s. Test a 1/20 scale model in water.</p>
+<ol>
+<li><b>No free surface.</b> Only \(\mathrm{Re}\) matters, so \(V_m = V_p / \lambda = 8 \times 20 = 160\) m/s.</li>
+<li><b>Check Reynolds ratio.</b> \(\mathrm{Re}_m / \mathrm{Re}_p = 1.0\), achieving exact similarity, though 160 m/s in water would cavitate. Real tests use pressurized wind tunnels or accept Reynolds extrapolation.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Scaling Froude speed linearly as \(V_m = V_p \lambda\) instead of \(V_p\sqrt{\lambda}\), or assuming that matching one dimensionless group automatically matches drag force when density and area change. Force scales via \(F_p / F_m = (\rho_p/\rho_m)(V_p/V_m)^2(L_p/L_m)^2\).</p>
+</div>
+<div class="box ok"><span class="tag">What the model leaves out</span>
+<p>Real towing tanks split ship resistance into wave drag (scaled by \(\mathrm{Fr}\)) and skin-friction drag (computed from flat-plate \(\mathrm{Re}\) correlations). This lab also neglects surface tension (\(\mathrm{We}\)), compressibility (\(\mathrm{Ma}\)), and cavitation (\(\sigma_c\)).</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Formula sheet</h2>
+<table>
+  <tr><th>Relation</th><th>Expression</th><th>When it applies</th></tr>
+  <tr><td>Buckingham Pi count</td><td>\(k = n - r\)</td><td>\(n\) variables, \(r\) independent dimensions</td></tr>
+  <tr><td>Reynolds number</td><td>\(\mathrm{Re} = \rho V D / \mu = VD/\nu\)</td><td>Inertia vs viscosity</td></tr>
+  <tr><td>Froude number</td><td>\(\mathrm{Fr} = V / \sqrt{gL}\)</td><td>Free-surface gravity waves</td></tr>
+  <tr><td>Weber number</td><td>\(\mathrm{We} = \rho V^2 D / \sigma\)</td><td>Drops, jets, capillary ripples</td></tr>
+  <tr><td>Strouhal number</td><td>\(\mathrm{St} = f D / V\)</td><td>Periodic vortex shedding</td></tr>
+  <tr><td>Froude model speed</td><td>\(V_m = V_p\sqrt{\lambda}\)</td><td>\(\lambda = L_m/L_p\), same \(g\)</td></tr>
+  <tr><td>Reynolds model speed</td><td>\(V_m = V_p (\nu_m/\nu_p)/\lambda\)</td><td>Submerged or closed-duct flow</td></tr>
+  <tr><td>Force scaling</td><td>\(F_p/F_m = (\rho_p/\rho_m)(V_p/V_m)^2/\lambda^2\)</td><td>Matched dimensionless coefficients</td></tr>
+</table>
+<p class="tiny">Sources opened and read: F. M. White, <em>Fluid Mechanics</em> (dimensional analysis chapter overview); O. Cleynen, <a href="https://fluids.cleynen.org/">Fluid Dynamics for Engineers</a> (similitude & dimensionless scaling).</p>
+</section>
+
+</main>
+</body>
+</html>

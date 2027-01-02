@@ -40,6 +40,15 @@ export const EXAMS = [
     labs: ['bend', 'bernoulli', 'flowmeter'],
     coming: [],
   },
+  {
+    id: 'u5',
+    n: 5,
+    title: 'Dimensional analysis and similitude',
+    chapters: '5.1–5.2',
+    date: 'Unit 5',
+    labs: ['pi-groups', 'model'],
+    coming: [],
+  },
 ];
 
 export const LAB_META = {
@@ -58,7 +67,8 @@ export const LAB_META = {
   pipe: { id: 'pipe', exam: 'u3', title: 'Pipe' },
   headloss: { id: 'headloss', exam: 'u3', title: 'Head loss' },
   network: { id: 'network', exam: 'u3', title: 'Network' },
-  model: { id: 'model', exam: 'u3', title: 'Model' },
+  'pi-groups': { id: 'pi-groups', exam: 'u5', title: 'Buckingham Pi' },
+  model: { id: 'model', exam: 'u5', title: 'Model' },
   layer: { id: 'layer', exam: 'u3', title: 'Boundary layer' },
   capillary: { id: 'capillary', exam: 'u1', title: 'Capillary' },
   float: { id: 'float', exam: 'u2', title: 'Floating' },
@@ -81,6 +91,8 @@ export const CHAPTER_TITLES = {
   4.1: 'Euler across curved streamlines',
   4.2: 'Bernoulli, EGL/HGL, and cavitation',
   4.3: 'Flow measurement',
+  5.1: 'Buckingham Pi and dimensional collapse',
+  5.2: 'Dynamic similitude and model scaling',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',
