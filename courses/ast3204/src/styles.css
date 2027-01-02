@@ -35,12 +35,6 @@ body.plot-lab #hint-plane {
 }
 .nt-doc td:first-child { width: 30%; }
 
-/* One course in the group so far, so on a phone the course picker gives its row to the picture. */
-@media (max-width: 720px) {
-  #track-row {
-    display: none;
-  }
-}
 #lab-controls .slider-num {
   flex: 0 0 84px;
   width: 84px;

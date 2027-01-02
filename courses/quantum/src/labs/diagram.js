@@ -7,6 +7,19 @@ import { C, alpha, setup } from '@flux/core/plot2d/plot.js';
 
 export { C, alpha };
 
+/** Every label drawn since the picture was last cleared, as boxes. The layout check reads them. */
+export const TEXTS = [];
+/** Draws text, kept inside the canvas from side to side, and records where it went. */
+export function say(ctx, text, x, y) {
+  const m = ctx.measureText(text);
+  const at = ctx.textAlign === 'right' || ctx.textAlign === 'end' ? 1 : ctx.textAlign === 'center' ? 0.5 : 0;
+  const wide = ctx.canvas.clientWidth || 360;
+  const left = Math.min(Math.max(x - at * m.width, 3), Math.max(3, wide - m.width - 3));
+  ctx.fillText(text, left + at * m.width, y);
+  const top = ctx.textBaseline === 'top' ? y : ctx.textBaseline === 'middle' ? y - 5 : y - 10;
+  TEXTS.push([text, Math.round(left), Math.round(top), Math.round(left + m.width), Math.round(top + 10)]);
+}
+
 const FONT = "11px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const FONT_AXIS = "italic 12px Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
@@ -81,6 +94,8 @@ function axisMap(lo, hi, p0, p1, log) {
 export function begin(canvas) {
   const { ctx, w, h } = setup(canvas);
   const free = freeRect(w, h);
+  TEXTS.length = 0;
+  if (typeof window !== 'undefined') window.__texts = TEXTS;
   ctx.save();
   ctx.fillStyle = alpha(C.bg, 0.55);
   ctx.fillRect(free.x0, free.y0, free.x1 - free.x0, free.y1 - free.y0);
@@ -111,62 +126,6 @@ export function plotIn(B, rect, x, y, pad = { left: 52, right: 14, top: 26, bott
   const X = axisMap(x.lo, x.hi, box.x0, box.x1, !!x.log);
   const Y = axisMap(y.lo, y.hi, box.y1, box.y0, !!y.log);
   return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y };
-}
-
-/**
- * A drawing inside `rect`, one scale for both axes so shapes keep their proportions.
- * `bounds` is { x0, x1, y0, y1 } in model units, y up.
- */
-export function sceneIn(B, rect, bounds, pad = 18) {
-  const box = { x0: rect.x0 + pad, x1: rect.x1 - pad, y0: rect.y0 + pad, y1: rect.y1 - pad };
-  const k = Math.min((box.x1 - box.x0) / (bounds.x1 - bounds.x0), (box.y1 - box.y0) / (bounds.y1 - bounds.y0));
-  const cx = (box.x0 + box.x1) / 2;
-  const cy = (box.y0 + box.y1) / 2;
-  const mx = (bounds.x0 + bounds.x1) / 2;
-  const my = (bounds.y0 + bounds.y1) / 2;
-  const X = (v) => cx + (v - mx) * k;
-  const Y = (v) => cy - (v - my) * k;
-  return { ctx: B.ctx, w: B.w, h: B.h, free: rect, box, X, Y, k };
-}
-
-/** Size the canvas and lay out one chart in the whole free rectangle. */
-export function layout(canvas, x, y, pad) {
-  const B = begin(canvas);
-  return plotIn(B, B.free, x, y, pad);
-}
-
-/** A filled and stroked polygon through model points. */
-export function poly(P, pts, { fill = null, stroke = C.text, width = 1.5, dash = null } = {}) {
-  const { ctx, X, Y } = P;
-  ctx.save();
-  ctx.beginPath();
-  pts.forEach(([x, y], i) => (i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))));
-  ctx.closePath();
-  if (fill) {
-    ctx.fillStyle = fill;
-    ctx.fill();
-  }
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = width;
-    ctx.setLineDash(dash || []);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-/** A straight segment between two model points, in pixels' width. */
-export function seg(P, a, b, { color = C.text, width = 2, dash = null } = {}) {
-  const { ctx, X, Y } = P;
-  ctx.save();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = width;
-  ctx.setLineDash(dash || []);
-  ctx.beginPath();
-  ctx.moveTo(X(a[0]), Y(a[1]));
-  ctx.lineTo(X(b[0]), Y(b[1]));
-  ctx.stroke();
-  ctx.restore();
 }
 
 /** An arrow of `len` pixels from a model point, along the angle `ang` (radians, y up). */
@@ -206,7 +165,7 @@ export function label(P, text, at, { color = C.muted, dx = 0, dy = 0, align = 'c
   ctx.fillStyle = color;
   ctx.textAlign = align;
   ctx.textBaseline = base;
-  ctx.fillText(text, X(at[0]) + dx, Y(at[1]) + dy);
+  say(ctx, text, X(at[0]) + dx, Y(at[1]) + dy);
   ctx.restore();
 }
 
@@ -245,11 +204,11 @@ export function fmtTick(v) {
 }
 
 /** Grid, axes and tick labels. */
-export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTick } = {}) {
+export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTick, yTicks = true, xTicks = true } = {}) {
   const { ctx, box, X, Y } = P;
   ctx.font = FONT;
   ctx.lineWidth = 1;
-  for (const v of tickValues(Y, 5)) {
+  for (const v of yTicks === false ? [] : tickValues(Y, Math.max(2, Math.min(5, Math.floor((box.y1 - box.y0) / 34))))) {
     const py = Y(v);
     ctx.strokeStyle = C.grid;
     ctx.beginPath();
@@ -259,9 +218,9 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
     ctx.fillStyle = C.dim;
     ctx.textAlign = 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(yFmt(v), box.x0 - 5, py);
+    say(ctx, yFmt(v), box.x0 - 5, py);
   }
-  const xt = tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
+  const xt = xTicks === false ? [] : tickValues(X, Math.max(3, Math.floor((box.x1 - box.x0) / 70)));
   for (const v of xt) {
     const px = X(v);
     ctx.strokeStyle = C.grid;
@@ -272,7 +231,7 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
     ctx.fillStyle = C.dim;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillText(xFmt(v), px, box.y1 + 6);
+    say(ctx, xFmt(v), px, box.y1 + 6);
   }
   ctx.strokeStyle = C.axis;
   ctx.beginPath();
@@ -284,10 +243,10 @@ export function axes(P, { xLabel = '', yLabel = '', xFmt = fmtTick, yFmt = fmtTi
   ctx.fillStyle = C.muted;
   ctx.textAlign = 'right';
   ctx.textBaseline = 'top';
-  ctx.fillText(xLabel, box.x1, box.y1 + 22);
+  say(ctx, xLabel, box.x1, box.y1 + 22);
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
-  ctx.fillText(yLabel, box.x0 - 40, box.y0 - 8);
+  say(ctx, yLabel, box.x0 - 40, box.y0 - 8);
 }
 
 /** A polyline through [x, y] points; null breaks it. Points outside the box are clipped. */
@@ -364,5 +323,5 @@ export function note(P, text, x, y, { color = C.muted, dx = 6, dy = -6, align = 
   if (align === 'left') px = Math.min(px, box.x1 - wText - 2);
   if (align === 'right') px = Math.max(px, box.x0 + wText + 2);
   const py = Math.min(Math.max(Y(y) + dy, box.y0 + 10), box.y1 - 4);
-  ctx.fillText(text, px, py);
+  say(ctx, text, px, py);
 }

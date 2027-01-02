@@ -9,6 +9,7 @@ export function applyProblem(lab, slice, inst) {
   const list = scenarioList(lab);
   const id = sim.scenario ?? list[0]?.id;
   if (id != null && lab.applyScenario) lab.applyScenario(id, slice);
+  if (slice.show) slice.show.play = false;
   const note = sim.setup ? sim.setup(slice, inst.$) : '';
   slice.problemId = inst.tpl.id;
   slice.dirty = true;

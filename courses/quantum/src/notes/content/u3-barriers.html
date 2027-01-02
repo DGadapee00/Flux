@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Barriers and scattering</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">QNT · Quantum Physics · Unit 3</div>
+  <h1>Barriers and scattering</h1>
+  <p class="lede">Throw a ball at a wall and it comes back. Send a wave at one and part of it goes through. This unit finds how much, and shows how a microscope uses it to see atoms.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1"><span>1</span>Current and steps</a>
+    <a href="#s2"><span>2</span>The barrier</a>
+    <a href="#s3"><span>3</span>Echoes and resonance</a>
+    <a href="#s4"><span>4</span>Thick barriers</a>
+    <a href="#s5"><span>5</span>Packets that collide</a>
+    <a href="#s6"><span>6</span>What the model leaves out</a>
+  </nav>
+</header>
+<main>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Current and steps</h2>
+<p class="lead-in">Light striking a window is partly reflected, though glass lets light through. Does an electron do the same at the edge of a metal?</p>
+<p>A steady beam is a wave \(Ae^{ikx}\). Its density is \(|A|^2\) everywhere, and it moves at \(\hbar k/m\). So the number of electrons that pass each second is their product.</p>
+<div class="box key"><span class="tag">Key idea · Current</span>
+\[
+j=\frac{\hbar}{m}\,\mathrm{Im}\left(\psi^*\frac{d\psi}{dx}\right)
+\]
+<p>For \(\psi=Ae^{ikx}\) this is \(|A|^2\hbar k/m\). A real \(\psi\) carries no current. In a steady beam \(j\) is the same at every \(x\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Chance is not lost on the way</span>
+<p>Take the time derivative of \(\psi^*\psi\) and put in the Schrödinger equation. The terms with \(V\) cancel. What is left is a slope:</p>
+\[
+\frac{\partial|\psi|^2}{\partial t}=-\frac{\partial j}{\partial x}
+\]
+<p>If the density stands still, \(j\) cannot change from place to place. What comes in must go out.</p>
+</div>
+<p>Now let the potential jump from 0 to \(V\) at \(x=0\), with \(E\) above it. The wave number is \(k\) before the step and \(q\) after it. On the left there is an incoming wave and a reflected one, \(e^{ikx}+re^{-ikx}\). On the right there is only \(te^{iqx}\).</p>
+<div class="box key"><span class="tag">Key idea · What a step turns back</span>
+\[
+r=\frac{k-q}{k+q},\qquad t=\frac{2k}{k+q}
+\]
+\[
+R=\left(\frac{k-q}{k+q}\right)^2,\qquad T=\frac{4kq}{(k+q)^2}
+\]
+<p>\(R\) and \(T\) are shares of the current, and \(R+T=1\).</p>
+</div>
+<div class="box why"><span class="tag">Derivation · Two conditions, two unknowns</span>
+<p>\(\psi\) is continuous at 0: \(1+r=t\). Its slope is too: \(k(1-r)=qt\). Solve the pair. Then \(T\) is the current on the right over the incoming one: \(T=(q/k)\,t^2\).</p>
+</div>
+<figure class="fig"><!-- fig:step --><svg viewBox="0 0 360 170" role="img" aria-label="A wave runs from the left onto a raised floor and continues with a longer wavelength."><rect x="180" y="110" width="170" height="40" fill="var(--gold)" opacity="0.2"/><path d="M10,150L180,150L180,110L350,110" stroke="var(--gold)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M10,40.1L10.8,40.3L11.7,40.7L12.6,41.2L13.4,41.8L14.3,42.6L15.1,43.5L15.9,44.6L16.8,45.7L17.6,47L18.5,48.3L19.4,49.8L20.2,51.3L21.1,52.9L21.9,54.5L22.8,56.2L23.6,57.9L24.5,59.6L25.3,61.3L26.1,63L27,64.7L27.8,66.3L28.7,68L29.6,69.5L30.4,71L31.3,72.4L32.1,73.7L33,74.9L33.8,76L34.6,76.9L35.5,77.8L36.4,78.5L37.2,79.1L38,79.5L38.9,79.8L39.8,80L40.6,80L41.5,79.8L42.3,79.5L43.1,79.1L44,78.5L44.9,77.8L45.7,77L46.5,76L47.4,74.9L48.3,73.7L49.1,72.4L49.9,71L50.8,69.6L51.6,68L52.5,66.4L53.4,64.8L54.2,63.1L55.1,61.4L55.9,59.6L56.8,57.9L57.6,56.2L58.4,54.6L59.3,52.9L60.1,51.3L61,49.8L61.9,48.4L62.7,47L63.5,45.8L64.4,44.6L65.3,43.6L66.1,42.7L67,41.9L67.8,41.2L68.7,40.7L69.5,40.3L70.3,40.1L71.2,40L72,40.1L72.9,40.3L73.8,40.6L74.6,41.1L75.5,41.8L76.3,42.5L77.2,43.4L78,44.5L78.9,45.6L79.7,46.9L80.5,48.2L81.4,49.6L82.3,51.1L83.1,52.7L84,54.3L84.8,56L85.7,57.7L86.5,59.4L87.4,61.1L88.2,62.8L89,64.5L89.9,66.2L90.8,67.8L91.6,69.3L92.5,70.8L93.3,72.2L94.2,73.5L95,74.8L95.8,75.9L96.7,76.8L97.5,77.7L98.4,78.4L99.3,79L100.1,79.5L101,79.8L101.8,80L102.7,80L103.5,79.9L104.4,79.6L105.2,79.2L106,78.6L106.9,77.9L107.7,77.1L108.6,76.1L109.4,75L110.3,73.8L111.1,72.6L112,71.2L112.8,69.7L113.7,68.2L114.5,66.6L115.4,64.9L116.3,63.2L117.1,61.5L118,59.8L118.8,58.1L119.7,56.4L120.5,54.7L121.4,53.1L122.2,51.5L123.1,50L123.9,48.5L124.8,47.2L125.6,45.9L126.5,44.7L127.3,43.7L128.1,42.7L129,41.9L129.8,41.3L130.7,40.7L131.6,40.3L132.4,40.1L133.3,40L134.1,40.1L134.9,40.2L135.8,40.6L136.7,41.1L137.5,41.7L138.3,42.5L139.2,43.3L140.1,44.4L140.9,45.5L141.8,46.7L142.6,48.1L143.5,49.5L144.3,51L145.2,52.5L146,54.2L146.8,55.8L147.7,57.5L148.5,59.2L149.4,60.9L150.3,62.7L151.1,64.4L151.9,66L152.8,67.6L153.7,69.2L154.5,70.7L155.3,72.1L156.2,73.4L157.1,74.6L157.9,75.8L158.8,76.8L159.6,77.6L160.4,78.4L161.3,79L162.2,79.5L163,79.8L163.8,80L164.7,80L165.6,79.9L166.4,79.6L167.3,79.2L168.1,78.7L169,78L169.8,77.2L170.7,76.2L171.5,75.2L172.3,74L173.2,72.7L174,71.3L174.9,69.9L175.8,68.3L176.6,66.7L177.4,65.1L178.3,63.4L179.2,61.7L180,60" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M180,60L180.8,58.7L181.7,57.3L182.6,56L183.4,54.7L184.3,53.4L185.1,52.2L185.9,50.9L186.8,49.7L187.7,48.5L188.5,47.3L189.3,46.2L190.2,45.1L191.1,44.1L191.9,43.1L192.8,42.2L193.6,41.3L194.4,40.4L195.3,39.7L196.2,39L197,38.3L197.8,37.7L198.7,37.2L199.6,36.7L200.4,36.4L201.3,36L202.1,35.8L202.9,35.6L203.8,35.5L204.7,35.5L205.5,35.5L206.3,35.7L207.2,35.8L208.1,36.1L208.9,36.4L209.8,36.8L210.6,37.3L211.4,37.8L212.3,38.4L213.2,39.1L214,39.8L214.8,40.6L215.7,41.4L216.6,42.3L217.4,43.3L218.3,44.3L219.1,45.3L219.9,46.4L220.8,47.5L221.7,48.7L222.5,49.9L223.3,51.1L224.2,52.4L225.1,53.7L225.9,55L226.8,56.3L227.6,57.6L228.4,58.9L229.3,60.2L230.2,61.6L231,62.9L231.8,64.2L232.7,65.5L233.6,66.8L234.4,68.1L235.3,69.3L236.1,70.5L236.9,71.7L237.8,72.9L238.7,74L239.5,75.1L240.3,76.1L241.2,77.1L242.1,78L242.9,78.9L243.8,79.7L244.6,80.5L245.4,81.2L246.3,81.8L247.2,82.4L248,82.9L248.9,83.3L249.7,83.7L250.6,84L251.4,84.2L252.3,84.4L253.1,84.5L253.9,84.5L254.8,84.4L255.7,84.3L256.5,84.1L257.4,83.8L258.2,83.5L259.1,83.1L259.9,82.6L260.8,82.1L261.6,81.5L262.4,80.8L263.3,80L264.1,79.3L265,78.4L265.9,77.5L266.7,76.5L267.6,75.5L268.4,74.5L269.3,73.4L270.1,72.2L270.9,71.1L271.8,69.9L272.6,68.6L273.5,67.4L274.4,66.1L275.2,64.8L276.1,63.5L276.9,62.2L277.8,60.8L278.6,59.5L279.4,58.2L280.3,56.9L281.1,55.5L282,54.2L282.9,53L283.7,51.7L284.6,50.4L285.4,49.2L286.3,48.1L287.1,46.9L287.9,45.8L288.8,44.7L289.6,43.7L290.5,42.8L291.4,41.8L292.2,41L293.1,40.2L293.9,39.4L294.8,38.7L295.6,38.1L296.4,37.5L297.3,37L298.1,36.6L299,36.2L299.9,35.9L300.7,35.7L301.6,35.6L302.4,35.5L303.3,35.5L304.1,35.6L304.9,35.7L305.8,35.9L306.6,36.2L307.5,36.6L308.4,37L309.2,37.5L310.1,38L310.9,38.7L311.8,39.3L312.6,40.1L313.5,40.9L314.3,41.8L315.1,42.7L316,43.6L316.9,44.7L317.7,45.7L318.5,46.8L319.4,48L320.3,49.1L321.1,50.3L321.9,51.6L322.8,52.8L323.6,54.1L324.5,55.4L325.4,56.7L326.2,58.1L327.1,59.4L327.9,60.7L328.8,62.1L329.6,63.4L330.4,64.7L331.3,66L332.1,67.3L333,68.5L333.9,69.8L334.7,71L335.6,72.2L336.4,73.3L337.3,74.4L338.1,75.4L339,76.5L339.8,77.4L340.6,78.3L341.5,79.2L342.4,80L343.2,80.7L344,81.4L344.9,82L345.8,82.6L346.6,83.1L347.4,83.5L348.3,83.8L349.1,84.1L350,84.3" stroke="var(--blue)" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M50,20L102.8,20" stroke="var(--text)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="110,20 101,24.1 101,15.9" fill="var(--text)"/><text x="40" y="25" fill="var(--text)" text-anchor="end">in</text><path d="M110,104L67.2,104" stroke="var(--pink, #d147bd)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="60,104 69,100 69,108" fill="var(--pink, #d147bd)"/><text x="118" y="109" fill="var(--pink, #d147bd)" text-anchor="start">5% back</text><path d="M230,20L282.8,20" stroke="var(--text)" stroke-width="2" fill="none" stroke-linejoin="round"/><polygon points="290,20 281,24.1 281,15.9" fill="var(--text)"/><text x="300" y="25" fill="var(--text)" text-anchor="start">on</text></svg><!-- /fig --><figcaption>A wave meets a step up. Past it the wavelength is longer. Part of the wave is turned back.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Over a step</span>
+<p>Electrons of 5 eV meet a step 3 eV high. What share is turned back?</p>
+<ol>
+<li><b>Before.</b> \(k=\sqrt{5/0.0381}=11.46\) nm⁻¹.</li>
+<li><b>After.</b> \(q=\sqrt{2/0.0381}=7.245\) nm⁻¹.</li>
+<li><b>Share back.</b> \(R=(4.21/18.70)^2=0.0507\).</li>
+</ol>
+<p>Every one of these electrons has energy to spare, and still 5% come back.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · Falling off a cliff</span>
+<p>Now 1 eV electrons meet a drop of 10 eV, as when they fall into a metal. What share is turned back?</p>
+<ol>
+<li><b>Before and after.</b> \(k=5.123\) nm⁻¹, and \(q=\sqrt{11/0.0381}=16.99\) nm⁻¹.</li>
+<li><b>Share back.</b> \(R=(-11.87/22.11)^2=0.288\).</li>
+</ol>
+<p>A ball never bounces off a cliff edge from above. The wave does, because what matters is how much \(k\) changes, and not the sign.</p>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · T is not the size of the wave squared</span>
+<p>At the step in the first example \(t=1.225\), so \(t^2=1.50\). That is not a chance above 1. The wave past the step is taller but slower. Include the speeds and \(T=0.949\).</p>
+</div>
+<p>If \(E\) is below the step, \(q\) becomes \(i\kappa\). Then \(|r|=1\): everything comes back. The wave still reaches about \(1/\kappa\) into the step.</p>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>The barrier</h2>
+<p class="lead-in">Make the step end. If the far side comes before the wave has died away, what then?</p>
+<p>Inside a barrier of height \(V\) and width \(w\) the wave is a mix of \(e^{\kappa x}\) and \(e^{-\kappa x}\). At the far edge it is small but not zero. From there on it is free again and runs on as \(te^{ikx}\). This is <b>tunneling</b>.</p>
+<div class="box key"><span class="tag">Key idea · The chance to pass</span>
+<p>For \(E\lt V\), with \(\kappa=\sqrt{2m(V-E)}/\hbar\):</p>
+\[
+\frac1T=1+\frac{V^2\sinh^2\kappa w}{4E(V-E)}
+\]
+<p>For \(E>V\), with \(q=\sqrt{2m(E-V)}/\hbar\):</p>
+\[
+\frac1T=1+\frac{V^2\sin^2qw}{4E(E-V)}
+\]
+</div>
+<div class="box why"><span class="tag">Derivation · Where it comes from</span>
+<p>Ask that \(\psi\) and its slope join at both edges. That gives four equations for the reflected wave, the two parts inside, and the wave that leaves. Work from the far edge back. There \(\psi=t\) and \(\psi'=ikt\), so at a distance \(u\) inside the far edge</p>
+\[
+\psi=t\left(\cosh\kappa u-\frac{ik}{\kappa}\sinh\kappa u\right)
+\]
+<p>Join this at \(u=w\) to \(e^{ikx}+re^{-ikx}\) and solve for \(1/|t|^2\). With \(k^2\) and \(\kappa^2\) in terms of \(E\) and \(V\) it is the formula above.</p>
+</div>
+<figure class="fig"><!-- fig:wall --><svg viewBox="0 0 360 150" role="img" aria-label="A tall wave on the left, falling inside a shaded barrier, and a small wave on the right."><rect x="172" y="10" width="34" height="130" fill="var(--gold)" opacity="0.35"/><path d="M10,75L350,75" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-linejoin="round"/><path d="M10,101.5L10.8,105.4L11.7,109.1L12.6,112.5L13.4,115.6L14.3,118.4L15.1,120.9L15.9,123L16.8,124.7L17.6,126.1L18.5,127.1L19.4,127.6L20.2,127.8L21.1,127.5L21.9,126.9L22.8,125.8L23.6,124.4L24.5,122.5L25.3,120.3L26.1,117.8L27,114.9L27.8,111.7L28.7,108.3L29.6,104.5L30.4,100.6L31.3,96.4L32.1,92.1L33,87.6L33.8,83.1L34.6,78.5L35.5,73.8L36.4,69.2L37.2,64.6L38,60.1L38.9,55.7L39.8,51.5L40.6,47.4L41.5,43.6L42.3,40L43.1,36.6L44,33.6L44.9,30.9L45.7,28.5L46.5,26.5L47.4,24.9L48.3,23.6L49.1,22.7L49.9,22.3L50.8,22.2L51.6,22.6L52.5,23.4L53.4,24.5L54.2,26.1L55.1,28L55.9,30.3L56.8,32.9L57.6,35.9L58.4,39.2L59.3,42.7L60.1,46.5L61,50.5L61.9,54.7L62.7,59.1L63.5,63.6L64.4,68.1L65.3,72.8L66.1,77.4L67,82L67.8,86.6L68.7,91.1L69.5,95.4L70.3,99.6L71.2,103.6L72,107.4L72.9,110.9L73.8,114.2L74.6,117.2L75.5,119.8L76.3,122.1L77.2,124L78,125.5L78.9,126.7L79.7,127.4L80.5,127.8L81.4,127.7L82.3,127.2L83.1,126.4L84,125.1L84.8,123.4L85.7,121.4L86.5,119L87.4,116.3L88.2,113.2L89,109.9L89.9,106.3L90.8,102.4L91.6,98.4L92.5,94.1L93.3,89.7L94.2,85.2L95,80.6L95.8,76L96.7,71.4L97.5,66.7L98.4,62.2L99.3,57.7L100.1,53.4L101,49.3L101.8,45.3L102.7,41.6L103.5,38.2L104.4,35L105.2,32.1L106,29.6L106.9,27.4L107.7,25.6L108.6,24.1L109.4,23.1L110.3,22.4L111.1,22.2L112,22.4L112.8,23L113.7,23.9L114.5,25.3L115.4,27.1L116.3,29.2L117.1,31.7L118,34.5L118.8,37.6L119.7,41.1L120.5,44.7L121.4,48.6L122.2,52.8L123.1,57.1L123.9,61.5L124.8,66L125.6,70.6L126.5,75.3L127.3,79.9L128.1,84.5L129,89L129.8,93.4L130.7,97.7L131.6,101.8L132.4,105.7L133.3,109.3L134.1,112.7L134.9,115.8L135.8,118.6L136.7,121.1L137.5,123.1L138.3,124.9L139.2,126.2L140.1,127.1L140.9,127.7L141.8,127.8L142.6,127.5L143.5,126.8L144.3,125.7L145.2,124.2L146,122.4L146.8,120.2L147.7,117.6L148.5,114.7L149.4,111.5L150.3,108L151.1,104.2L151.9,100.3L152.8,96.1L153.7,91.8L154.5,87.3L155.3,82.8L156.2,78.1L157.1,73.5L157.9,68.9L158.8,64.3L159.6,59.8L160.4,55.4L161.3,51.2L162.2,47.1L163,43.3L163.8,39.7L164.7,36.4L165.6,33.4L166.4,30.7L167.3,28.4L168.1,26.4L169,24.7L169.8,23.5L170.7,22.7L171.5,22.3L172.3,22.3L173.2,22.6L174,23.4L174.9,24.6L175.8,26.2L176.6,28.1L177.4,30L178.3,31.8L179.2,33.5L180,35.1L180.8,36.7L181.7,38.3L182.5,39.8L183.4,41.2L184.2,42.6L185.1,43.9L185.9,45.2L186.8,46.4L187.6,47.6L188.5,48.7L189.3,49.8L190.2,50.9L191,51.9L191.9,52.9L192.8,53.9L193.6,54.8L194.4,55.7L195.3,56.6L196.2,57.4L197,58.2L197.8,59L198.7,59.8L199.6,60.5L200.4,61.2L201.3,61.9L202.1,62.6L202.9,63.2L203.8,63.8L204.7,64.5L205.5,65.1L206.3,65.6L207.2,66.2L208.1,66.8L208.9,67.3L209.8,67.8L210.6,68.4L211.5,69.1L212.3,69.8L213.2,70.5L214,71.2L214.9,72L215.7,72.8L216.6,73.6L217.4,74.5L218.3,75.3L219.1,76.2L220,77L220.8,77.8L221.7,78.6L222.5,79.4L223.3,80.1L224.2,80.8L225,81.4L225.9,82L226.7,82.6L227.6,83L228.4,83.5L229.3,83.8L230.1,84.1L231,84.3L231.8,84.5L232.7,84.5L233.5,84.5L234.4,84.5L235.3,84.3L236.1,84.1L236.9,83.8L237.8,83.5L238.7,83L239.5,82.5L240.3,82L241.2,81.4L242.1,80.8L242.9,80.1L243.8,79.3L244.6,78.6L245.4,77.8L246.3,77L247.2,76.1L248,75.3L248.8,74.4L249.7,73.6L250.6,72.8L251.4,72L252.3,71.2L253.1,70.4L254,69.7L254.8,69L255.7,68.4L256.5,67.8L257.4,67.3L258.2,66.8L259.1,66.4L259.9,66.1L260.8,65.8L261.6,65.6L262.5,65.5L263.3,65.4L264.1,65.5L265,65.6L265.9,65.7L266.7,66L267.6,66.3L268.4,66.7L269.3,67.1L270.1,67.6L270.9,68.2L271.8,68.8L272.6,69.4L273.5,70.1L274.3,70.9L275.2,71.6L276.1,72.4L276.9,73.3L277.8,74.1L278.6,74.9L279.4,75.8L280.3,76.6L281.1,77.4L282,78.2L282.9,79L283.7,79.8L284.6,80.5L285.4,81.1L286.3,81.8L287.1,82.3L287.9,82.8L288.8,83.3L289.6,83.7L290.5,84L291.4,84.2L292.2,84.4L293.1,84.5L293.9,84.6L294.8,84.5L295.6,84.4L296.4,84.2L297.3,84L298.2,83.6L299,83.2L299.9,82.8L300.7,82.3L301.6,81.7L302.4,81.1L303.3,80.4L304.1,79.7L304.9,78.9L305.8,78.1L306.7,77.3L307.5,76.5L308.3,75.7L309.2,74.8L310.1,74L310.9,73.2L311.8,72.4L312.6,71.6L313.4,70.8L314.3,70L315.1,69.4L316,68.7L316.8,68.1L317.7,67.5L318.6,67L319.4,66.6L320.3,66.2L321.1,65.9L321.9,65.7L322.8,65.5L323.6,65.5L324.5,65.4L325.4,65.5L326.2,65.6L327.1,65.8L327.9,66.1L328.8,66.5L329.6,66.9L330.4,67.4L331.3,67.9L332.1,68.5L333,69.1L333.9,69.8L334.7,70.5L335.6,71.3L336.4,72.1L337.3,72.9L338.1,73.7L338.9,74.5L339.8,75.4L340.7,76.2L341.5,77.1L342.4,77.9L343.2,78.7L344.1,79.4L344.9,80.1L345.8,80.8L346.6,81.5L347.4,82.1L348.3,82.6L349.2,83.1L350,83.5" stroke="var(--blue)" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg><!-- /fig --><figcaption>Real part of a wave that tunnels. It dies down inside the barrier. What leaves is smaller and has the same wavelength.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · Through two atoms of barrier</span>
+<p>Electrons of 5 eV meet a barrier 6 eV high and 0.2 nm thick. What share gets through?</p>
+<ol>
+<li><b>Decay.</b> \(\kappa=\sqrt{1/0.0381}=5.123\) nm⁻¹, so \(\kappa w=1.025\).</li>
+<li><b>Square of sinh.</b> \(\sinh1.025=1.214\), and its square is 1.473.</li>
+<li><b>Put it in.</b> \(\dfrac{36\times1.473}{4\times5\times1}=2.651\).</li>
+<li><b>Share.</b> \(T=1/3.651=0.274\).</li>
+</ol>
+</div>
+<div class="box mistake"><span class="tag">Common mistake · Tunneling costs no energy</span>
+<p>The electrons that come out have the same 5 eV, and the same wavelength, as before. There are fewer of them. None has been slowed down.</p>
+</div>
+</section>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Echoes and resonance</h2>
+<p class="lead-in">Slow electrons pass through xenon gas as if the atoms were hardly there. How can an atom vanish?</p>
+<p>Look at the formula for \(E>V\). When \(qw=\pi\), or \(2\pi\), or any whole number of \(\pi\), the sine is zero and \(T=1\).</p>
+<div class="box key"><span class="tag">Key idea · Echoes that cancel</span>
+<p>Waves turned back at the two edges cancel when a whole number of half waves fits across:</p>
+\[
+qw=n\pi
+\]
+<p>Then nothing is reflected. It holds for a well as it does for a barrier.</p>
+</div>
+<p>The first edge of a step up and the second edge, a step down, reflect with opposite signs. Add a round trip of one whole wavelength, \(2w\), and the two echoes cancel. A thin coating on a camera lens works in the same way with light.</p>
+<p>For xenon atoms the clear passage comes near 1 eV. It is called the <b>Ramsauer–Townsend effect</b>. An atom pulls on the electron, so it acts as a well.</p>
+<figure class="fig"><!-- fig:echo --><svg viewBox="0 0 360 190" role="img" aria-label="A curve that is near zero below the top of the barrier and then rises to one, dips, and touches one again."><path d="M40,20L40,150L350,150" stroke="var(--text-muted)" stroke-width="1.4" fill="none" stroke-linejoin="round"/><path d="M40,30L350,30" stroke="var(--text-muted)" stroke-width="1" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M156.3,20L156.3,150" stroke="var(--gold)" stroke-width="1.5" fill="none" stroke-dasharray="4 4" stroke-linejoin="round"/><path d="M40,150L41,150L42.1,150L43.1,150L44.1,150L45.2,150L46.2,150L47.2,150L48.3,150L49.3,150L50.3,150L51.4,150L52.4,150L53.4,150L54.5,150L55.5,150L56.5,150L57.6,150L58.6,150L59.6,150L60.7,150L61.7,150L62.7,150L63.8,150L64.8,150L65.8,150L66.9,150L67.9,150L68.9,150L70,150L71,150L72,150L73.1,150L74.1,150L75.1,150L76.2,150L77.2,150L78.2,150L79.3,150L80.3,150L81.3,150L82.4,150L83.4,150L84.4,150L85.5,150L86.5,150L87.5,150L88.6,150L89.6,150L90.6,150L91.7,150L92.7,150L93.7,149.9L94.8,149.9L95.8,149.9L96.8,149.9L97.9,149.9L98.9,149.9L99.9,149.9L101,149.9L102,149.9L103,149.9L104.1,149.9L105.1,149.9L106.1,149.9L107.2,149.9L108.2,149.8L109.2,149.8L110.3,149.8L111.3,149.8L112.3,149.8L113.4,149.8L114.4,149.7L115.4,149.7L116.5,149.7L117.5,149.7L118.5,149.6L119.6,149.6L120.6,149.6L121.6,149.5L122.7,149.5L123.7,149.5L124.7,149.4L125.8,149.4L126.8,149.3L127.8,149.2L128.9,149.2L129.9,149.1L130.9,149L132,148.9L133,148.8L134,148.7L135.1,148.6L136.1,148.4L137.1,148.3L138.2,148.1L139.2,147.9L140.2,147.7L141.3,147.5L142.3,147.2L143.3,146.9L144.4,146.6L145.4,146.2L146.4,145.8L147.5,145.3L148.5,144.8L149.5,144.2L150.6,143.6L151.6,142.8L152.6,142L153.7,141.1L154.7,140L155.7,138.8L156.8,137.5L157.8,135.9L158.8,134.2L159.9,132.2L160.9,130L161.9,127.5L163,124.7L164,121.5L165,118L166.1,114L167.1,109.6L168.1,104.8L169.2,99.5L170.2,93.8L171.2,87.7L172.3,81.3L173.3,74.8L174.3,68.1L175.4,61.6L176.4,55.4L177.4,49.6L178.5,44.4L179.5,40L180.5,36.3L181.6,33.6L182.6,31.6L183.6,30.5L184.7,30L185.7,30.2L186.7,30.8L187.8,31.9L188.8,33.3L189.8,34.9L190.9,36.6L191.9,38.4L192.9,40.2L194,42L195,43.7L196,45.4L197.1,47L198.1,48.4L199.1,49.8L200.2,51.1L201.2,52.3L202.2,53.3L203.3,54.2L204.3,55.1L205.3,55.8L206.4,56.4L207.4,57L208.4,57.4L209.5,57.7L210.5,58L211.5,58.2L212.6,58.3L213.6,58.3L214.6,58.3L215.7,58.2L216.7,58L217.7,57.8L218.8,57.5L219.8,57.1L220.8,56.7L221.9,56.3L222.9,55.8L223.9,55.3L225,54.7L226,54.1L227,53.5L228.1,52.8L229.1,52.2L230.1,51.4L231.2,50.7L232.2,50L233.2,49.2L234.3,48.4L235.3,47.6L236.3,46.8L237.4,46L238.4,45.2L239.4,44.4L240.5,43.6L241.5,42.8L242.5,42.1L243.6,41.3L244.6,40.5L245.6,39.8L246.7,39.1L247.7,38.4L248.7,37.7L249.8,37L250.8,36.4L251.8,35.8L252.9,35.2L253.9,34.6L254.9,34.1L256,33.6L257,33.2L258,32.7L259.1,32.3L260.1,32L261.1,31.7L262.2,31.4L263.2,31.1L264.2,30.8L265.3,30.6L266.3,30.5L267.3,30.3L268.4,30.2L269.4,30.1L270.4,30.1L271.5,30L272.5,30L273.5,30L274.6,30L275.6,30.1L276.6,30.2L277.7,30.3L278.7,30.4L279.7,30.5L280.8,30.6L281.8,30.8L282.8,30.9L283.9,31.1L284.9,31.3L285.9,31.5L287,31.7L288,31.9L289,32.1L290.1,32.3L291.1,32.5L292.1,32.7L293.2,32.9L294.2,33.1L295.2,33.3L296.3,33.6L297.3,33.8L298.3,34L299.4,34.2L300.4,34.4L301.4,34.6L302.5,34.8L303.5,35L304.5,35.1L305.6,35.3L306.6,35.5L307.6,35.7L308.7,35.8L309.7,36L310.7,36.1L311.8,36.2L312.8,36.4L313.8,36.5L314.9,36.6L315.9,36.7L316.9,36.8L318,36.9L319,37L320,37L321.1,37.1L322.1,37.1L323.1,37.2L324.2,37.2L325.2,37.3L326.2,37.3L327.3,37.3L328.3,37.3L329.3,37.3L330.4,37.3L331.4,37.3L332.4,37.3L333.5,37.2L334.5,37.2L335.5,37.2L336.6,37.1L337.6,37.1L338.6,37L339.7,36.9L340.7,36.9L341.7,36.8L342.8,36.7L343.8,36.6L344.8,36.5L345.9,36.4L346.9,36.3L347.9,36.2L349,36.1L350,36" stroke="var(--green)" stroke-width="2.4" fill="none" stroke-linejoin="round"/><text x="32" y="35" fill="var(--text)" text-anchor="end">1</text><text x="32" y="154" fill="var(--text)" text-anchor="end">0</text><text x="148" y="110" fill="var(--gold)" text-anchor="end">top of the barrier</text><text x="350" y="172" fill="var(--text)" text-anchor="end">energy, 0 to 16 eV</text><text x="40" y="12" fill="var(--text)" text-anchor="start">chance to pass</text></svg><!-- /fig --><figcaption>The chance to pass a barrier against energy. It climbs through the top and then touches 1 each time another half wave fits.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · The first clear passage</span>
+<p>A barrier is 6 eV high and 0.5 nm thick. At what energy does everything pass?</p>
+<ol>
+<li><b>One half wave.</b> \(q=\pi/0.5=6.283\) nm⁻¹.</li>
+<li><b>Energy above the top.</b> \(0.0381\times6.283^2=1.504\) eV.</li>
+<li><b>Energy.</b> \(E=6+1.50=7.50\) eV.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · An atom that vanishes</span>
+<p>Model an atom as a well 8 eV deep. How wide must it be for 1 eV electrons to pass without a trace?</p>
+<ol>
+<li><b>Inside.</b> The electron has \(1+8=9\) eV there: \(q=\sqrt{9/0.0381}=15.37\) nm⁻¹.</li>
+<li><b>Width.</b> \(w=\pi/15.37=0.204\) nm.</li>
+</ol>
+<p>That is about the size of an atom. At other energies some electrons are turned aside.</p>
+</div>
+<h3>The thinnest barrier</h3>
+<p>For a spike \(\alpha\,\delta(x)\) the kink rule of Unit 2 gives one clean result:</p>
+\[
+T=\frac{1}{1+\beta^2},\qquad \beta=\frac{m\alpha}{\hbar^2k}
+\]
+<p>Only \(\alpha^2\) appears. An attractive spike turns back as many as a repulsive one.</p>
+<div class="box mistake"><span class="tag">Common mistake · More energy is not always more passage</span>
+<p>A little above the top, \(T\) climbs to 1 and then falls again before the next clear passage. Faster electrons may pass less often.</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Thick barriers</h2>
+<p class="lead-in">A microscope sees single atoms by feeling a current of a billionth of an ampere. Why is that current so touchy?</p>
+<p>When \(\kappa w\) is more than about 2, \(\sinh\kappa w\approx\tfrac12e^{\kappa w}\). The 1 in the formula no longer counts.</p>
+<div class="box key"><span class="tag">Key idea · The rule for thick walls</span>
+\[
+T\approx16\,\frac EV\left(1-\frac EV\right)e^{-2\kappa w}
+\]
+<p>The exponential decides. Every extra \(1/2\kappa\) of width costs a factor of \(e\).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · A real wall</span>
+<p>Electrons of 5 eV meet a barrier 9.5 eV high and 0.5 nm wide. What share passes?</p>
+<ol>
+<li><b>Decay.</b> \(\kappa=\sqrt{4.5/0.0381}=10.87\) nm⁻¹, so \(2\kappa w=10.87\).</li>
+<li><b>Front factor.</b> \(16\times0.526\times0.474=3.99\).</li>
+<li><b>Share.</b> \(3.99\times e^{-10.87}=7.6\times10^{-5}\), or 1 in 13,000.</li>
+</ol>
+</div>
+<p>In a <b>scanning tunneling microscope</b> a sharp tip hangs half a nanometre over a surface. The gap is the barrier. Its height above the electrons is the work function \(\phi\), which is 4 to 6 eV for most metals. So \(\kappa=\sqrt{2m\phi}/\hbar\).</p>
+<figure class="fig"><!-- fig:tip --><svg viewBox="0 0 360 200" role="img" aria-label="A tip made of atoms in rows that narrow to one atom, above a row of surface atoms."><g opacity="0.6"><circle cx="48" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="92" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="136" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="180" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="224" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="268" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="312" cy="172" r="21" stroke="var(--gold)" stroke-width="1" fill="var(--gold)"/></g><g opacity="0.6"><circle cx="180" cy="96" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><g opacity="0.6"><circle cx="158" cy="58" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><g opacity="0.6"><circle cx="202" cy="58" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><g opacity="0.6"><circle cx="136" cy="20" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><g opacity="0.6"><circle cx="180" cy="20" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><g opacity="0.6"><circle cx="224" cy="20" r="21" stroke="var(--text)" stroke-width="1" fill="var(--text-muted)"/></g><path d="M180,120L180,149" stroke="var(--blue)" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M158,84L160,149" stroke="var(--blue)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><path d="M202,84L200,149" stroke="var(--blue)" stroke-width="1" fill="none" stroke-dasharray="3 3" stroke-linejoin="round"/><text x="226" y="139" fill="var(--text)" text-anchor="start">0.5 nm</text></svg><!-- /fig --><figcaption>The tip of a tunneling microscope. Nearly all the current runs through its last atom.</figcaption></figure>
+<div class="box ex"><span class="tag">Worked example · One tenth of a nanometre</span>
+<p>A tip is over a metal with \(\phi=4.5\) eV. By what factor does the current fall when the tip rises by 0.1 nm? And by 0.01 nm?</p>
+<ol>
+<li><b>Decay.</b> \(\kappa=10.87\) nm⁻¹.</li>
+<li><b>For 0.1 nm.</b> \(e^{2\times10.87\times0.1}=e^{2.17}=8.8\).</li>
+<li><b>For 0.01 nm.</b> \(e^{0.217}=1.24\).</li>
+</ol>
+<p>A change of a hundredth of a nanometre moves the current by a quarter. That is why single atoms show.</p>
+</div>
+<p>Over this metal:</p>
+<table>
+<tr><th>The tip rises by</th><th>The current falls by a factor of</th></tr>
+<tr><td>0.01 nm</td><td>1.24</td></tr>
+<tr><td>0.05 nm</td><td>2.96</td></tr>
+<tr><td>0.1 nm</td><td>8.79</td></tr>
+<tr><td>0.2 nm</td><td>77.3</td></tr>
+</table>
+<p>The atom at the end of the tip is closer than the others by 0.2 nm or so. It carries almost all the current, so a tip need not be perfect to be sharp.</p>
+<div class="box mistake"><span class="tag">Common mistake · Half the width is not twice the current</span>
+<p>The width stands in an exponent. With \(2\kappa w=10.9\), half the width gives about 230 times the current.</p>
+</div>
+</section>
+
+<section class="topic" id="s5">
+<h2><span class="n">5</span>Packets that collide</h2>
+<p class="lead-in">A beam is spread over all space. A real electron arrives. What does one electron do at a barrier?</p>
+<p>Send a packet. Most of its waves have energies near the mean. Each passes with its own chance, so the share that gets through is an average over the packet:</p>
+<div class="box key"><span class="tag">Key idea · A packet averages over its waves</span>
+\[
+P=\int|\phi(k)|^2\,T(k)\,dk
+\]
+<p>\(|\phi(k)|^2\) is the packet's density in wave number, from Unit 1. The total chance stays 1 throughout.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · An even split</span>
+<p>A packet of mean energy 5 eV and spread 1 nm meets a barrier 6 eV high and 0.15 nm thick. What share passes?</p>
+<ol>
+<li><b>At the mean energy.</b> \(\kappa w=0.768\), \(\sinh^2=0.715\), so \(1/T=1+36\times0.715/20=2.29\) and \(T=0.437\).</li>
+<li><b>Spread of energies.</b> \(\Delta k=0.5\) nm⁻¹ against \(k=11.5\), so the energy spreads by about 9% either way.</li>
+<li><b>Average.</b> \(T\) is nearly a straight line over that range. The average is 0.437 too.</li>
+</ol>
+<p>The lab carries the wave across step by step and finds 0.43.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · When the average matters</span>
+<p>Now a packet of 7 eV, again 1 nm wide, against a barrier 5 eV high and 0.4 nm wide. A beam of exactly 7 eV passes 97% of the time. Why does the packet pass only 91%?</p>
+<ol>
+<li><b>Where the beam sits.</b> \(q=\sqrt{2/0.0381}=7.25\) nm⁻¹ and \(qw=2.90\), close to \(\pi\). That is the clear passage.</li>
+<li><b>What the packet holds.</b> Its energies run from about 6.5 to 7.5 eV. The slower ones are off the peak and pass less often.</li>
+<li><b>Average.</b> The lab gives 0.91.</li>
+</ol>
+</div>
+<figure class="fig"><!-- fig:split --><svg viewBox="0 0 360 176" role="img" aria-label="Above, one hump left of a barrier. Below, two smaller humps, one on each side."><rect x="177" y="12" width="6" height="58" fill="var(--gold)" opacity="0.7"/><path d="M10,70L10,70L11.7,70L13.4,70L15.1,70L16.8,70L18.5,70L20.2,70L21.9,70L23.6,70L25.3,70L27,70L28.7,70L30.4,70L32.1,70L33.8,70L35.5,69.9L37.2,69.9L38.9,69.9L40.6,69.9L42.3,69.8L44,69.7L45.7,69.7L47.4,69.5L49.1,69.4L50.8,69.2L52.5,69L54.2,68.7L55.9,68.4L57.6,68L59.3,67.5L61,66.9L62.7,66.2L64.4,65.3L66.1,64.4L67.8,63.3L69.5,62.1L71.2,60.6L72.9,59.1L74.6,57.4L76.3,55.5L78,53.5L79.7,51.3L81.4,49.1L83.1,46.8L84.8,44.4L86.5,42L88.2,39.6L89.9,37.3L91.6,35.1L93.3,33L95,31.2L96.7,29.5L98.4,28.2L100.1,27.1L101.8,26.4L103.5,26.1L105.2,26L106.9,26.4L108.6,27.1L110.3,28.1L112,29.4L113.7,31L115.4,32.8L117.1,34.8L118.8,37L120.5,39.3L122.2,41.7L123.9,44.1L125.6,46.5L127.3,48.8L129,51.1L130.7,53.3L132.4,55.3L134.1,57.2L135.8,58.9L137.5,60.5L139.2,61.9L140.9,63.2L142.6,64.3L144.3,65.3L146,66.1L147.7,66.8L149.4,67.4L151.1,67.9L152.8,68.3L154.5,68.7L156.2,69L157.9,69.2L159.6,69.4L161.3,69.5L163,69.6L164.7,69.7L166.4,69.8L168.1,69.8L169.8,69.9L171.5,69.9L173.2,69.9L174.9,70L176.6,70L178.3,70L180,70L181.7,70L183.4,70L185.1,70L186.8,70L188.5,70L190.2,70L191.9,70L193.6,70L195.3,70L197,70L198.7,70L200.4,70L202.1,70L203.8,70L205.5,70L207.2,70L208.9,70L210.6,70L212.3,70L214,70L215.7,70L217.4,70L219.1,70L220.8,70L222.5,70L224.2,70L225.9,70L227.6,70L229.3,70L231,70L232.7,70L234.4,70L236.1,70L237.8,70L239.5,70L241.2,70L242.9,70L244.6,70L246.3,70L248,70L249.7,70L251.4,70L253.1,70L254.8,70L256.5,70L258.2,70L259.9,70L261.6,70L263.3,70L265,70L266.7,70L268.4,70L270.1,70L271.8,70L273.5,70L275.2,70L276.9,70L278.6,70L280.3,70L282,70L283.7,70L285.4,70L287.1,70L288.8,70L290.5,70L292.2,70L293.9,70L295.6,70L297.3,70L299,70L300.7,70L302.4,70L304.1,70L305.8,70L307.5,70L309.2,70L310.9,70L312.6,70L314.3,70L316,70L317.7,70L319.4,70L321.1,70L322.8,70L324.5,70L326.2,70L327.9,70L329.6,70L331.3,70L333,70L334.7,70L336.4,70L338.1,70L339.8,70L341.5,70L343.2,70L344.9,70L346.6,70L348.3,70L350,70L350,70Z" fill="var(--green)" opacity="0.4"/><path d="M10,70L11.7,70L13.4,70L15.1,70L16.8,70L18.5,70L20.2,70L21.9,70L23.6,70L25.3,70L27,70L28.7,70L30.4,70L32.1,70L33.8,70L35.5,69.9L37.2,69.9L38.9,69.9L40.6,69.9L42.3,69.8L44,69.7L45.7,69.7L47.4,69.5L49.1,69.4L50.8,69.2L52.5,69L54.2,68.7L55.9,68.4L57.6,68L59.3,67.5L61,66.9L62.7,66.2L64.4,65.3L66.1,64.4L67.8,63.3L69.5,62.1L71.2,60.6L72.9,59.1L74.6,57.4L76.3,55.5L78,53.5L79.7,51.3L81.4,49.1L83.1,46.8L84.8,44.4L86.5,42L88.2,39.6L89.9,37.3L91.6,35.1L93.3,33L95,31.2L96.7,29.5L98.4,28.2L100.1,27.1L101.8,26.4L103.5,26.1L105.2,26L106.9,26.4L108.6,27.1L110.3,28.1L112,29.4L113.7,31L115.4,32.8L117.1,34.8L118.8,37L120.5,39.3L122.2,41.7L123.9,44.1L125.6,46.5L127.3,48.8L129,51.1L130.7,53.3L132.4,55.3L134.1,57.2L135.8,58.9L137.5,60.5L139.2,61.9L140.9,63.2L142.6,64.3L144.3,65.3L146,66.1L147.7,66.8L149.4,67.4L151.1,67.9L152.8,68.3L154.5,68.7L156.2,69L157.9,69.2L159.6,69.4L161.3,69.5L163,69.6L164.7,69.7L166.4,69.8L168.1,69.8L169.8,69.9L171.5,69.9L173.2,69.9L174.9,70L176.6,70L178.3,70L180,70L181.7,70L183.4,70L185.1,70L186.8,70L188.5,70L190.2,70L191.9,70L193.6,70L195.3,70L197,70L198.7,70L200.4,70L202.1,70L203.8,70L205.5,70L207.2,70L208.9,70L210.6,70L212.3,70L214,70L215.7,70L217.4,70L219.1,70L220.8,70L222.5,70L224.2,70L225.9,70L227.6,70L229.3,70L231,70L232.7,70L234.4,70L236.1,70L237.8,70L239.5,70L241.2,70L242.9,70L244.6,70L246.3,70L248,70L249.7,70L251.4,70L253.1,70L254.8,70L256.5,70L258.2,70L259.9,70L261.6,70L263.3,70L265,70L266.7,70L268.4,70L270.1,70L271.8,70L273.5,70L275.2,70L276.9,70L278.6,70L280.3,70L282,70L283.7,70L285.4,70L287.1,70L288.8,70L290.5,70L292.2,70L293.9,70L295.6,70L297.3,70L299,70L300.7,70L302.4,70L304.1,70L305.8,70L307.5,70L309.2,70L310.9,70L312.6,70L314.3,70L316,70L317.7,70L319.4,70L321.1,70L322.8,70L324.5,70L326.2,70L327.9,70L329.6,70L331.3,70L333,70L334.7,70L336.4,70L338.1,70L339.8,70L341.5,70L343.2,70L344.9,70L346.6,70L348.3,70L350,70" stroke="var(--green)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="14" y="24" fill="var(--text)" text-anchor="start">before</text><rect x="177" y="98" width="6" height="58" fill="var(--gold)" opacity="0.7"/><path d="M10,156L10,156L11.7,156L13.4,156L15.1,156L16.8,156L18.5,156L20.2,155.9L21.9,155.9L23.6,155.9L25.3,155.9L27,155.9L28.7,155.8L30.4,155.8L32.1,155.7L33.8,155.7L35.5,155.6L37.2,155.5L38.9,155.5L40.6,155.3L42.3,155.2L44,155.1L45.7,154.9L47.4,154.7L49.1,154.5L50.8,154.2L52.5,153.9L54.2,153.6L55.9,153.3L57.6,152.9L59.3,152.4L61,152L62.7,151.4L64.4,150.9L66.1,150.3L67.8,149.6L69.5,149L71.2,148.3L72.9,147.5L74.6,146.7L76.3,146L78,145.2L79.7,144.3L81.4,143.5L83.1,142.7L84.8,141.9L86.5,141.2L88.2,140.4L89.9,139.8L91.6,139.1L93.3,138.5L95,138L96.7,137.6L98.4,137.2L100.1,136.9L101.8,136.8L103.5,136.7L105.2,136.6L106.9,136.7L108.6,136.9L110.3,137.2L112,137.5L113.7,138L115.4,138.5L117.1,139L118.8,139.7L120.5,140.4L122.2,141.1L123.9,141.9L125.6,142.6L127.3,143.4L129,144.3L130.7,145.1L132.4,145.9L134.1,146.7L135.8,147.4L137.5,148.2L139.2,148.9L140.9,149.6L142.6,150.2L144.3,150.8L146,151.4L147.7,151.9L149.4,152.4L151.1,152.8L152.8,153.2L154.5,153.6L156.2,153.9L157.9,154.2L159.6,154.4L161.3,154.7L163,154.9L164.7,155L166.4,155.2L168.1,155.3L169.8,155.4L171.5,155.5L173.2,155.6L174.9,155.6L176.6,155.7L178.3,155.7L180,155.7L181.7,155.7L183.4,155.7L185.1,155.7L186.8,155.6L188.5,155.6L190.2,155.5L191.9,155.4L193.6,155.4L195.3,155.2L197,155.1L198.7,155L200.4,154.8L202.1,154.6L203.8,154.4L205.5,154.1L207.2,153.8L208.9,153.5L210.6,153.2L212.3,152.8L214,152.4L215.7,152L217.4,151.5L219.1,151L220.8,150.5L222.5,150L224.2,149.4L225.9,148.8L227.6,148.2L229.3,147.6L231,146.9L232.7,146.3L234.4,145.7L236.1,145.1L237.8,144.5L239.5,143.9L241.2,143.4L242.9,142.9L244.6,142.5L246.3,142.1L248,141.7L249.7,141.5L251.4,141.3L253.1,141.1L254.8,141L256.5,141.1L258.2,141.1L259.9,141.3L261.6,141.5L263.3,141.8L265,142.1L266.7,142.5L268.4,143L270.1,143.4L271.8,144L273.5,144.5L275.2,145.1L276.9,145.7L278.6,146.4L280.3,147L282,147.6L283.7,148.2L285.4,148.9L287.1,149.4L288.8,150L290.5,150.6L292.2,151.1L293.9,151.6L295.6,152L297.3,152.5L299,152.9L300.7,153.2L302.4,153.6L304.1,153.9L305.8,154.2L307.5,154.4L309.2,154.6L310.9,154.8L312.6,155L314.3,155.1L316,155.3L317.7,155.4L319.4,155.5L321.1,155.6L322.8,155.6L324.5,155.7L326.2,155.8L327.9,155.8L329.6,155.8L331.3,155.9L333,155.9L334.7,155.9L336.4,155.9L338.1,155.9L339.8,156L341.5,156L343.2,156L344.9,156L346.6,156L348.3,156L350,156L350,156Z" fill="var(--green)" opacity="0.4"/><path d="M10,156L11.7,156L13.4,156L15.1,156L16.8,156L18.5,156L20.2,155.9L21.9,155.9L23.6,155.9L25.3,155.9L27,155.9L28.7,155.8L30.4,155.8L32.1,155.7L33.8,155.7L35.5,155.6L37.2,155.5L38.9,155.5L40.6,155.3L42.3,155.2L44,155.1L45.7,154.9L47.4,154.7L49.1,154.5L50.8,154.2L52.5,153.9L54.2,153.6L55.9,153.3L57.6,152.9L59.3,152.4L61,152L62.7,151.4L64.4,150.9L66.1,150.3L67.8,149.6L69.5,149L71.2,148.3L72.9,147.5L74.6,146.7L76.3,146L78,145.2L79.7,144.3L81.4,143.5L83.1,142.7L84.8,141.9L86.5,141.2L88.2,140.4L89.9,139.8L91.6,139.1L93.3,138.5L95,138L96.7,137.6L98.4,137.2L100.1,136.9L101.8,136.8L103.5,136.7L105.2,136.6L106.9,136.7L108.6,136.9L110.3,137.2L112,137.5L113.7,138L115.4,138.5L117.1,139L118.8,139.7L120.5,140.4L122.2,141.1L123.9,141.9L125.6,142.6L127.3,143.4L129,144.3L130.7,145.1L132.4,145.9L134.1,146.7L135.8,147.4L137.5,148.2L139.2,148.9L140.9,149.6L142.6,150.2L144.3,150.8L146,151.4L147.7,151.9L149.4,152.4L151.1,152.8L152.8,153.2L154.5,153.6L156.2,153.9L157.9,154.2L159.6,154.4L161.3,154.7L163,154.9L164.7,155L166.4,155.2L168.1,155.3L169.8,155.4L171.5,155.5L173.2,155.6L174.9,155.6L176.6,155.7L178.3,155.7L180,155.7L181.7,155.7L183.4,155.7L185.1,155.7L186.8,155.6L188.5,155.6L190.2,155.5L191.9,155.4L193.6,155.4L195.3,155.2L197,155.1L198.7,155L200.4,154.8L202.1,154.6L203.8,154.4L205.5,154.1L207.2,153.8L208.9,153.5L210.6,153.2L212.3,152.8L214,152.4L215.7,152L217.4,151.5L219.1,151L220.8,150.5L222.5,150L224.2,149.4L225.9,148.8L227.6,148.2L229.3,147.6L231,146.9L232.7,146.3L234.4,145.7L236.1,145.1L237.8,144.5L239.5,143.9L241.2,143.4L242.9,142.9L244.6,142.5L246.3,142.1L248,141.7L249.7,141.5L251.4,141.3L253.1,141.1L254.8,141L256.5,141.1L258.2,141.1L259.9,141.3L261.6,141.5L263.3,141.8L265,142.1L266.7,142.5L268.4,143L270.1,143.4L271.8,144L273.5,144.5L275.2,145.1L276.9,145.7L278.6,146.4L280.3,147L282,147.6L283.7,148.2L285.4,148.9L287.1,149.4L288.8,150L290.5,150.6L292.2,151.1L293.9,151.6L295.6,152L297.3,152.5L299,152.9L300.7,153.2L302.4,153.6L304.1,153.9L305.8,154.2L307.5,154.4L309.2,154.6L310.9,154.8L312.6,155L314.3,155.1L316,155.3L317.7,155.4L319.4,155.5L321.1,155.6L322.8,155.6L324.5,155.7L326.2,155.8L327.9,155.8L329.6,155.8L331.3,155.9L333,155.9L334.7,155.9L336.4,155.9L338.1,155.9L339.8,156L341.5,156L343.2,156L344.9,156L346.6,156L348.3,156L350,156" stroke="var(--green)" stroke-width="2" fill="none" stroke-linejoin="round"/><text x="14" y="110" fill="var(--text)" text-anchor="start">after</text></svg><!-- /fig --><figcaption>One packet before the barrier, and two parts after it. The areas give the chances.</figcaption></figure>
+<div class="box mistake"><span class="tag">Common mistake · The electron does not split</span>
+<p>The wave splits. A detector on the far side clicks for a whole electron, or not at all. Half an electron has never been caught.</p>
+</div>
+<p>Once it has clicked on the far side, the chance on the near side is zero. Nothing flew across. What changed is the description that fits the result.</p>
+</section>
+
+<section class="topic" id="s6">
+<h2><span class="n">6</span>What the model leaves out</h2>
+<ul>
+<li><b>Square walls.</b> Real barriers slope. Unit 7 adds thin slices one after another and gets the rule for any shape.</li>
+<li><b>Other electrons.</b> In a metal the electrons fill levels, and only those with an empty place on the far side can cross.</li>
+<li><b>Three dimensions.</b> An atom scatters to all sides. A line can say how often something is turned back, and not at what angle.</li>
+<li><b>Losing energy.</b> In a real barrier an electron may shake the atoms and lose some energy. We left that out.</li>
+</ul>
+<p>Next is Unit 4. It starts again with a system that has only two outcomes.</p>
+<h3>Sources</h3>
+<p>All read on 1 January 2027. The words, pictures and problems here are our own.</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Scanning_tunneling_microscope" target="_blank" rel="noopener">Wikipedia, Scanning tunneling microscope</a>: gaps of 0.4 to 0.7 nm, work functions, and the tenfold fall for 0.1 nm.</li>
+<li><a href="https://en.wikipedia.org/wiki/Ramsauer%E2%80%93Townsend_effect" target="_blank" rel="noopener">Wikipedia, Ramsauer–Townsend effect</a>: the clear passage in xenon near 1 eV, and the well that models it.</li>
+<li><a href="https://en.wikipedia.org/wiki/Rectangular_potential_barrier" target="_blank" rel="noopener">Wikipedia, Rectangular potential barrier</a>: the formulas above and below the top.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
