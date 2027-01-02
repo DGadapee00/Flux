@@ -87,7 +87,7 @@ Q = \frac{\pi R^4 \Delta p}{8\mu L} = \frac{\pi D^4 \Delta p}{128\mu L}, \qquad 
 \[
 h_L = \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{2g}.
 \]
-<p>For laminar flow (\(\mathrm{Re} < 2300\)), \(f = 64/\mathrm{Re}\), which reduces identically to Poiseuille. For turbulent flow, the implicit <b>Colebrook equation</b> relates \(f\) to \(\mathrm{Re}\) and relative roughness \(\varepsilon/D\):</p>
+<p>For laminar flow (\(\mathrm{Re} &lt; 2300\)), \(f = 64/\mathrm{Re}\), which reduces identically to Poiseuille. For turbulent flow, the implicit <b>Colebrook equation</b> relates \(f\) to \(\mathrm{Re}\) and relative roughness \(\varepsilon/D\):</p>
 \[
 \frac{1}{\sqrt{f}} = -2\log_{10}\!\left(\frac{\varepsilon/D}{3.7} + \frac{2.51}{\mathrm{Re}\sqrt{f}}\right).
 \]
@@ -95,7 +95,7 @@ h_L = \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{2g}.
 <div class="box ex"><span class="tag">Worked example · laminar oil in 5 cm steel</span>
 <p>Oil flows at \(Q = 1\) L/s through \(L = 10\) m of \(D = 5\) cm steel (\(\varepsilon = 0.045\) mm).</p>
 <ol>
-<li><b>Check regime.</b> \(\mathrm{Re} = 255 < 2300\), so flow is laminar.</li>
+<li><b>Check regime.</b> \(\mathrm{Re} = 255 &lt; 2300\), so flow is laminar.</li>
 <li><b>Compute loss.</b> \(f = 64/255 = 0.251\), giving \(h_L = 0.665\) m regardless of wall roughness.</li>
 </ol>
 </div>
@@ -202,7 +202,7 @@ H_p(Q) = H_0 - KQ^2 = \Delta z + \left(f\frac{L}{D} + \sum K_L\right)\frac{V^2}{
 <h2><span class="n">5</span>Formula sheet</h2>
 <table>
   <tr><th>Relation</th><th>Expression</th><th>Notes</th></tr>
-  <tr><td>Hagen-Poiseuille (pipe)</td><td>\(Q = \pi R^4\Delta p / (8\mu L)\)</td><td>Laminar, \(\mathrm{Re} < 2300\)</td></tr>
+  <tr><td>Hagen-Poiseuille (pipe)</td><td>\(Q = \pi R^4\Delta p / (8\mu L)\)</td><td>Laminar, \(\mathrm{Re} &lt; 2300\)</td></tr>
   <tr><td>Hagen-Poiseuille (slot)</td><td>\(q = \Delta p\,h^3 / (12\mu L)\)</td><td>Per unit width</td></tr>
   <tr><td>Darcy-Weisbach</td><td>\(h_L = (f L/D + \Sigma K_L) V^2/(2g)\)</td><td>Major + minor losses</td></tr>
   <tr><td>Laminar friction</td><td>\(f = 64/\mathrm{Re}\)</td><td>Independent of \(\varepsilon/D\)</td></tr>

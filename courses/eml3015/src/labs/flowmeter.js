@@ -84,17 +84,15 @@ export default flatLab({
   law() {
     return [String.raw`Q = C_d A_2 \sqrt{\frac{2\Delta p}{\rho(1 - \beta^4)}}`, String.raw`V_{\text{pitot}} = C_d\sqrt{\frac{2\Delta p}{\rho}}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['C_d', `${fig(c.cd)}`],
       ['Δp', `${fig(c.dp / 1000)} kPa`],
-      ['V₁', `${fig(c.V1)} m/s`],
       ['V₂', `${fig(c.V2)} m/s`],
       ['h_loss', `${fig(c.lossPermanent)} m`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Meter', `${METER_DEFAULTS[c.type].name} (C_d = ${c.cd})`),
       kv('Pressure drop Δp', `${fig(c.dp / 1000)} kPa`),

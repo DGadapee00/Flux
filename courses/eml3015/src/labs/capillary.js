@@ -96,17 +96,15 @@ export default flatLab({
   law() {
     return [String.raw`h = \frac{2\sigma\cos\theta}{\rho g r}`, String.raw`\Delta p = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right)`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['liquid', c.L.name],
       ['r', `${fig(s.rmm)} mm`],
       ['h', `${fig(c.hmm)} mm`],
-      ['θ', `${c.L.theta}°`],
       ['Δp drop', `${fig(c.dp)} Pa`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     const dir = c.hmm >= 0 ? 'rises' : 'sinks';
     return [
       kv('Liquid', `${c.L.name} (σ = ${c.L.sigma} N/m, ρ = ${c.L.rho} kg/m³)`),

@@ -75,17 +75,15 @@ export default flatLab({
   law() {
     return [String.raw`L = \tfrac12 C_L \rho V^2 S = \rho V \Gamma b`, String.raw`C_D = C_{D0} + \frac{C_L^2}{\pi e \mathrm{AR}}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
-      ['status', c.stalled ? 'stalled' : 'attached'],
       ['C_L', fig(c.CL)],
-      ['C_D (C_D0+C_Di)', `${fig(c.CD)}`],
+      ['C_D', fig(c.CD)],
       ['L / D', fig(c.LoverD)],
       ['lift', `${fig(c.lift / 1000)} kN`],
-      ['drag', `${fig(c.drag)} N`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Profile', c.profileName),
       kv('Lift coefficient C_L', fig(c.CL)),

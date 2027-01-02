@@ -104,17 +104,15 @@ export default flatLab({
       String.raw`\tau = \tau_0 + K\,\dot\gamma^{\,n}, \qquad \mu_{\text{app}} = \frac{\tau}{\dot\gamma}`,
     ];
   },
-  liveRows(state, c) {
+  readout(state, c) {
     return cells([
       ['μ_app', `${fig(c.rheo.muApp)} Pa·s`],
       ['τ_wall', `${fig(c.tauWall)} Pa`],
       ['T exact', `${fig(c.torqueExact * 1000)} mN·m`],
-      ['T approx', `${fig(c.torqueApprox * 1000)} mN·m`],
       ['Re_gap', `${fig(c.ReGap)}`],
-      ['Power', `${fig(c.powerW)} W`],
     ]);
   },
-  readout(state, c) {
+  liveRows(state, c) {
     const diffPct = (Math.abs(c.torqueApprox - c.torqueExact) / Math.max(1e-12, c.torqueExact)) * 100;
     return [
       kv('Fluid model', `${c.fluid.name} (n = ${c.fluid.n})`),

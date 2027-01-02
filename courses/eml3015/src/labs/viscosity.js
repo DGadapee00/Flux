@@ -105,17 +105,15 @@ export default flatLab({
       String.raw`\frac{\partial u}{\partial t} = \nu \frac{\partial^2 u}{\partial y^2}, \quad \nu = \frac{\mu}{\rho}`,
     ];
   },
-  liveRows(state, c) {
+  readout(state, c) {
     return cells([
       ['μ', `${fig(c.mu)} Pa·s`],
-      ['ρ', `${fig(c.rho)} kg/m³`],
-      ['ν', `${fig(c.nu)} m²/s`],
       ['steady τ', `${fig(c.tau)} Pa`],
       ['now τ', `${fig(c.tauNow)} Pa`],
       ['t₁ (1%)', `${fig(c.t1)} s`],
     ]);
   },
-  readout(state, c) {
+  liveRows(state, c) {
     return [
       kv('Fluid', c.fluid.name),
       kv('Steady shear stress μU/h', `${fig(c.tau)} Pa`),

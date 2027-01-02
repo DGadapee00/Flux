@@ -94,17 +94,15 @@ export default flatLab({
   law() {
     return [String.raw`\frac{dB_{\text{sys}}}{dt} = \frac{\partial}{\partial t}\int_{CV}\rho b\,dV + \int_{CS}\rho b(\mathbf{v}\cdot\mathbf{n})\,dA`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['store ∂/∂t', `${fig(c.boxRate)} ${c.unit}`],
       ['flux out−in', `${fig(c.outflow)} ${c.unit}`],
       ['system sum', `${fig(c.sysRate)} ${c.unit}`],
-      ['u_in', `${fig(c.uIn)} m/s`],
       ['u_out', `${fig(c.uOut)} m/s`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Unsteady storage inside CV', `${fig(c.boxRate)} ${c.unit}`),
       kv('Net outflow across CS', `${fig(c.outflow)} ${c.unit}`),

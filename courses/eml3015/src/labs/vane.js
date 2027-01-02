@@ -78,17 +78,15 @@ export default flatLab({
   law() {
     return [String.raw`F_x = \rho A (V - U)^2 (1 - \cos\theta)`, String.raw`P = F_x U`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['ṁ rel', `${fig(c.mdot)} kg/s`],
       ['w = V−U', `${fig(c.p.V - c.p.U)} m/s`],
       ['F_x', `${fig(c.Fx)} N`],
       ['Power', `${fig(c.power)} W`],
-      ['U/V', `${fig(s.u)}`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Relative jet speed V − U', `${fig(c.p.V - c.p.U)} m/s`),
       kv('Mass flow meeting vane', `${fig(c.mdot)} kg/s`),

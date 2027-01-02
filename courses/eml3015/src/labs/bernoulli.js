@@ -84,18 +84,16 @@ export default flatLab({
   law() {
     return [String.raw`z + \frac{p}{\rho g} + \frac{v^2}{2g} = \text{const} = \text{EGL}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     const [, s2] = c.stations;
     return cells([
       ['EGL', `${fig(c.H0)} m`],
       ['v₂', `${fig(s2.v)} m/s`],
-      ['v₂²/2g', `${fig(s2.vHead)} m`],
       ['p₂ abs', `${fig(s2.pAbs / 1000)} kPa`],
       ['status', c.cavitating ? 'cavitates' : 'liquid'],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     const [s1, s2] = c.stations;
     return [
       kv('Inlet speed v₁', `${fig(s1.v)} m/s`),

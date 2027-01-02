@@ -91,17 +91,15 @@ export default flatLab({
   law() {
     return [String.raw`BM = \frac{I_{wp}}{V_{\text{sub}}}`, String.raw`GM = KB + BM - KG`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['draft', `${fig(c.d)} m`],
-      ['KB', `${fig(c.KB)} m`],
-      ['BM', `${fig(c.BM)} m`],
       ['KM', `${fig(c.KM)} m`],
       ['GM', `${fig(c.GM)} m`],
       ['state', c.stable ? 'stable' : 'capsizes'],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Mass / water density', `${BARGE.m / 1000} t in ${BARGE.rho} kg/m³`),
       kv('Draft d', `${fig(c.d)} m`),

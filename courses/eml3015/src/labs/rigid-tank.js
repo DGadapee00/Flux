@@ -108,17 +108,15 @@ export default flatLab({
   law() {
     return [String.raw`\nabla p = \rho(\mathbf{g} - \mathbf{a})`, String.raw`\tan\theta = \frac{a_x}{g + a_z}, \quad z(r) = z_0 + \frac{\omega^2 r^2}{2g}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['mode', s.mode],
       ['tilt / rise', s.mode === 'spin' ? `${fig(c.rise * 100)} cm` : `${fig(c.angle)}°`],
-      ['back / axis', `${fig(c.inner)} m`],
       ['front / rim', `${fig(c.outer)} m`],
       ['p_max', `${fig(Math.max(c.pInner, c.pOuter) / 1000)} kPa`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Surface tilt', s.mode === 'spin' ? 'paraboloid' : `${fig(c.angle)}°`),
       kv('Back / centre depth', `${fig(c.inner)} m`),

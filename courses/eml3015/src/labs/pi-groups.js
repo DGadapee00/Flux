@@ -79,7 +79,7 @@ export default flatLab({
     { key: 'Dcm', label: 'length scale D or L (cm)', min: 1, max: 25, step: 1 },
     { key: 'logV', label: 'speed log₁₀(V in m/s)', min: -0.7, max: 1.3, step: 0.05 },
   ],
-  tiny: 'Left: raw dimensional response vs speed V for three fluids. Right: collapsed dimensionless master curve.',
+  tiny: 'Raw dimensional response for three fluids alongside the collapsed dimensionless master curve.',
   sweep: () => ({ key: 'Dcm', lo: 1, hi: 25 }),
   compute(state) {
     const D = state.Dcm / 100;
@@ -97,33 +97,38 @@ export default flatLab({
   },
   draw(B, state, c, { blind, hold }) {
     const ui = CASE_UI[state.caseId] || CASE_UI['sphere-drag'];
-    const [left, right] = split(B.free, 0.48);
-    const cols = { water: C.blue, air: C.teal, oil: C.gold };
-    const curves = Object.keys(PI_FLUIDS).map((id) => ({ id, ...collapseData({ caseId: state.caseId, fluid: id, D: state.Dcm / 100 }) }));
-    const PL = plotIn(B, left, { lo: 0.2, hi: 20, log: true }, { lo: ui.rawLo, hi: ui.rawHi, log: true }, { left: 48, right: 10, top: 20, bottom: 34 });
-    axes(PL, {
-      xLabel: 'V (m/s)',
-      yLabel: ui.rawLabel,
-      xFmt: (v) => (v === 0.2 || v === 1 || v === 10 ? String(v) : ''),
-      yFmt: (v) => {
-        const e = Math.round(Math.log10(v));
-        const loE = Math.round(Math.log10(ui.rawLo));
-        const hiE = Math.round(Math.log10(ui.rawHi));
-        const midE = Math.round((loE + hiE) / 2);
-        return e === loE || e === midE || e === hiE ? `10^${e}` : '';
-      },
-    });
-    if (!blind) {
-      for (const cv of curves) {
-        const pts = cv.raw.map((p) => [clamp(p.V, 0.2, 20), clamp(p.F, ui.rawLo, ui.rawHi)]);
-        line(PL, pts, { color: cols[cv.id], width: cv.id === state.fluid ? 2.5 : 1.3 });
+    const W = B.free.x1 - B.free.x0;
+    const H = B.free.y1 - B.free.y0;
+    const both = W >= 420 && H >= 340;
+    const [left, right] = both ? split(B.free, 0.48) : [null, B.free];
+    if (both) {
+      const cols = { water: C.blue, air: C.teal, oil: C.gold };
+      const curves = Object.keys(PI_FLUIDS).map((id) => ({ id, ...collapseData({ caseId: state.caseId, fluid: id, D: state.Dcm / 100 }) }));
+      const PL = plotIn(B, left, { lo: 0.2, hi: 20, log: true }, { lo: ui.rawLo, hi: ui.rawHi, log: true }, { left: 48, right: 12, top: 20, bottom: 34 });
+      axes(PL, {
+        xLabel: 'V (m/s)',
+        yLabel: ui.rawLabel,
+        xFmt: (v) => (v === 0.2 || v === 1 || v === 10 ? String(v) : ''),
+        yFmt: (v) => {
+          const e = Math.round(Math.log10(v));
+          const loE = Math.round(Math.log10(ui.rawLo));
+          const hiE = Math.round(Math.log10(ui.rawHi));
+          const midE = Math.round((loE + hiE) / 2);
+          return e === loE || e === midE || e === hiE ? `10^${e}` : '';
+        },
+      });
+      if (!blind) {
+        for (const cv of curves) {
+          const pts = cv.raw.map((p) => [clamp(p.V, 0.2, 20), clamp(p.F, ui.rawLo, ui.rawHi)]);
+          line(PL, pts, { color: cols[cv.id], width: cv.id === state.fluid ? 2.5 : 1.3 });
+        }
+        dot(PL, clamp(c.V, 0.2, 20), clamp(c.F, ui.rawLo, ui.rawHi), { color: C.gold, r: 5 });
+      } else {
+        label(PL, 'raw curves', [2, Math.sqrt(ui.rawLo * ui.rawHi)], { color: alpha(C.text, 0.5) });
       }
-      dot(PL, clamp(c.V, 0.2, 20), clamp(c.F, ui.rawLo, ui.rawHi), { color: C.gold, r: 5 });
-    } else {
-      label(PL, 'raw curves', [2, Math.sqrt(ui.rawLo * ui.rawHi)], { color: alpha(C.text, 0.5) });
     }
 
-    const PR = plotIn(B, right, { lo: ui.xLo, hi: ui.xHi, log: ui.xLog }, { lo: ui.yLo, hi: ui.yHi, log: ui.yLog }, { left: 46, right: 12, top: 20, bottom: 34 });
+    const PR = plotIn(B, right, { lo: ui.xLo, hi: ui.xHi, log: ui.xLog }, { lo: ui.yLo, hi: ui.yHi, log: ui.yLog }, { left: 48, right: 14, top: 20, bottom: 34 });
     axes(PR, {
       xLabel: ui.xLabel,
       yLabel: ui.yLabel,
@@ -156,18 +161,16 @@ export default flatLab({
   law(state) {
     return (CASE_UI[state.caseId] || CASE_UI['sphere-drag']).law;
   },
-  liveRows(s, c) {
+  readout(s, c) {
     const ui = CASE_UI[s.caseId] || CASE_UI['sphere-drag'];
     return cells([
-      ['n vars', `${c.spec.n}`],
-      ['r dims', `${c.spec.r}`],
       ['Π groups', `${c.numGroups}`],
-      [ui.xLabel, ui.xLog ? `${c.xVal.toExponential(2)}` : `${fig(c.xVal)}`],
+      [ui.xLabel, ui.xLog ? `${c.xVal.toExponential(1)}` : `${fig(c.xVal)}`],
       [ui.groupName, `${fig(c.Cd)}`],
-      ['gap', `${fig(c.gap)}`],
+      ['n, r', `${c.spec.n}, ${c.spec.r}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     const ui = CASE_UI[s.caseId] || CASE_UI['sphere-drag'];
     return [
       kv('System', c.spec.name),

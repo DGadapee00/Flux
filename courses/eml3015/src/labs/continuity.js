@@ -80,17 +80,15 @@ export default flatLab({
   law() {
     return [String.raw`\frac{\partial \rho}{\partial t} + \nabla\cdot(\rho \mathbf{v}) = 0`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['in', `${fig(c.in)} kg/(s·m)`],
       ['out', `${fig(c.out)} kg/(s·m)`],
       ['net out', `${fig(c.net)} kg/(s·m)`],
       ['dρ/dt', `${fig(c.dRhoDt)} kg/(m³·s)`],
-      ['ρ', `${fig(c.rho)} kg/m³`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Mass flow in', `${fig(c.in)} kg/(s·m)`),
       kv('Mass flow out', `${fig(c.out)} kg/(s·m)`),

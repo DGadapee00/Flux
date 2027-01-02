@@ -86,17 +86,15 @@ export default flatLab({
   law() {
     return [String.raw`a = \frac{Du}{Dt} = \frac{\partial u}{\partial t} + u\,\frac{\partial u}{\partial x}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['u', `${fig(c.u)} m/s`],
       ['local', `${fig(c.local)} m/s²`],
       ['conv', `${fig(c.convective)} m/s²`],
       ['total a', `${fig(c.accel)} m/s²`],
-      ['transit T', `${fig(c.T)} s`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Speed u at probe', `${fig(c.u)} m/s`),
       kv('Local acceleration ∂u/∂t', `${fig(c.local)} m/s²`),

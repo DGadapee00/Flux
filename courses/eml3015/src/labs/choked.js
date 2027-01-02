@@ -59,9 +59,9 @@ export default flatLab({
       });
       label(P, c.regime, [state.backRatio, c.massRatio], {
         color: c.choked ? C.red : C.gold,
-        align: state.backRatio > 0.5 ? 'right' : 'left',
-        dx: state.backRatio > 0.5 ? -10 : 10,
-        dy: -12,
+        align: state.backRatio > 0.45 ? 'right' : 'left',
+        dx: state.backRatio > 0.45 ? -10 : 10,
+        dy: 16,
       });
     } else {
       label(P, 'choking curve hidden', [0.5, 0.6], { color: alpha(C.text, 0.5) });
@@ -70,17 +70,15 @@ export default flatLab({
   law() {
     return [String.raw`\frac{p^*}{p_0} = \left(\frac{2}{\gamma+1}\right)^{\frac{\gamma}{\gamma-1}} = 0.528`, String.raw`\frac{A}{A^*} = \frac{1}{M}\left[\frac{2}{\gamma+1}\left(1+\frac{\gamma-1}{2}M^2\right)\right]^{\frac{\gamma+1}{2(\gamma-1)}}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['regime', c.regime],
-      ['choked?', c.choked ? 'yes (M_t = 1)' : 'no'],
-      ['M_exit', fig(c.Mexit)],
-      ['ṁ / ṁ*', fig(c.massRatio)],
-      ['p_design/p₀', fig(c.pDesign)],
-      ['p_shock/p₀', fig(c.pExitShock)],
+      ['choked', c.choked ? 'yes' : 'no'],
+      ['M_e', fig(c.Mexit)],
+      ['ṁ/ṁ*', fig(c.massRatio)],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Flow regime', c.regime),
       kv('Throat Mach / choked', `${fig(c.Mthroat)} / ${c.choked ? 'yes' : 'no'}`),

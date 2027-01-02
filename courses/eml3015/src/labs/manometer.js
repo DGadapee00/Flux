@@ -116,17 +116,15 @@ export default flatLab({
       String.raw`L_2 = \frac{h_2}{\sin\theta}`,
     ];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['p_tank', `${fig(s.pKpa)} kPa`],
-      ['p_int', `${fig(c.pInterface / 1000)} kPa`],
       ['h₂', `${fig(c.h2 * 100)} cm`],
       ['L₂', `${fig(c.L2 * 100)} cm`],
       ['amp', `${fig(c.ampFactor)}×`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Tank fluid', `${c.F1.name} (${c.F1.rho} kg/m³)`),
       kv('Gauge fluid', `${c.F2.name} (${c.F2.rho} kg/m³)`),

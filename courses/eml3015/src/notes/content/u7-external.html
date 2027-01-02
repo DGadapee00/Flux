@@ -45,7 +45,7 @@
   <text x="180" y="114" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">x along plate (grows as √x)</text>
 </svg><figcaption>The Blasius boundary layer thickens as \(\sqrt{x}\). Both \(\delta^*\) and momentum thickness \(\theta\) share the same scaling.</figcaption></figure>
 <div class="box why"><span class="tag">Derivation</span>
-<p>Solving the similarity Blasius equation \(f''' + \tfrac12 f f'' = 0\) yields the three thicknesses and average friction coefficient for laminar flow (\(\mathrm{Re}_x = Ux/\nu < 5\times 10^5\)):</p>
+<p>Solving the similarity Blasius equation \(f''' + \tfrac12 f f'' = 0\) yields the three thicknesses and average friction coefficient for laminar flow (\(\mathrm{Re}_x = Ux/\nu &lt; 5\times 10^5\)):</p>
 \[
 \delta = \frac{4.91\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \delta^* = \frac{1.72\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \theta = \frac{0.664\,x}{\sqrt{\mathrm{Re}_x}}, \qquad C_f = \frac{1.328}{\sqrt{\mathrm{Re}_L}}.
 \]
@@ -54,7 +54,7 @@
 <div class="box ex"><span class="tag">Worked example · air at 5 m/s along a 1 m plate</span>
 <p>Air (\(\nu = 1.54\times 10^{-5}\) m²/s) flows at 5 m/s along a smooth 1 m flat plate.</p>
 <ol>
-<li><b>Check transition.</b> \(\mathrm{Re}_L = 3.25\times 10^5 < 5\times 10^5\): the whole plate is laminar.</li>
+<li><b>Check transition.</b> \(\mathrm{Re}_L = 3.25\times 10^5 &lt; 5\times 10^5\): the whole plate is laminar.</li>
 <li><b>Compute thicknesses.</b> \(\delta = 8.61\) mm, \(\delta^* = 3.02\) mm, and \(\theta = 1.16\) mm at \(x = 1\) m.</li>
 </ol>
 </div>
@@ -150,7 +150,7 @@ L = \tfrac12 C_L \rho V^2 S = \rho V \Gamma b, \qquad C_D = C_{D0} + \frac{C_L^2
 <h2><span class="n">4</span>Formula sheet</h2>
 <table>
   <tr><th>Relation</th><th>Expression</th><th>Notes</th></tr>
-  <tr><td>Laminar \(\delta, \delta^*, \theta\)</td><td>\((4.91, 1.72, 0.664) x / \sqrt{\mathrm{Re}_x}\)</td><td>\(\mathrm{Re}_x < 5\times 10^5\)</td></tr>
+  <tr><td>Laminar \(\delta, \delta^*, \theta\)</td><td>\((4.91, 1.72, 0.664) x / \sqrt{\mathrm{Re}_x}\)</td><td>\(\mathrm{Re}_x &lt; 5\times 10^5\)</td></tr>
   <tr><td>Average skin friction</td><td>\(C_f = 1.328/\sqrt{\mathrm{Re}_L}\)</td><td>One side, laminar</td></tr>
   <tr><td>Drag force</td><td>\(F_D = \tfrac12 C_D \rho V^2 A\)</td><td>Frontal area \(A\)</td></tr>
   <tr><td>Lift & Kutta-Joukowski</td><td>\(L = \tfrac12 C_L \rho V^2 S = \rho V \Gamma b\)</td><td>Planform area \(S\)</td></tr>

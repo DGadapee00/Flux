@@ -67,17 +67,15 @@ export default flatLab({
   law() {
     return [String.raw`E = y + \frac{q^2}{2gy^2}, \quad y_c = \left(\frac{q^2}{g}\right)^{1/3}`, String.raw`\frac{y_2}{y_1} = \frac{1}{2}\!\left(\sqrt{1 + 8\mathrm{Fr}_1^2} - 1\right)`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['regime', c.regime],
       ['Fr', fig(c.Fr)],
       ['y_c', `${fig(c.yc)} m`],
       ['E', `${fig(c.E)} m`],
-      ['y₂ (jump)', c.jump.possible ? `${fig(c.jump.y2)} m` : 'none'],
-      ['ΔE loss', c.jump.possible ? `${fig(c.jump.dE)} m` : '0 m'],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Regime', c.regime),
       kv('Froude number Fr', fig(c.Fr)),

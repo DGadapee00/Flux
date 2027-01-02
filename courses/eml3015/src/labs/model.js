@@ -78,17 +78,15 @@ export default flatLab({
   law() {
     return [String.raw`\mathrm{Fr} = \frac{V}{\sqrt{gL}}`, String.raw`\mathrm{Re} = \frac{VL}{\nu}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['mode', s.mode === 'surface' ? 'match Fr' : 'match Re'],
       ['V_m', `${fig(c.Vm)} m/s`],
       ['Re_m', `${sci(c.ReM)}`],
-      ['Re_p', `${sci(c.ReP)}`],
       ['ν needed', `${sci(c.nuNeeded)} m²/s`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Test mode', s.mode === 'surface' ? 'Surface ship (Froude)' : 'Submerged (Reynolds)'),
       kv('Required model speed V_m', `${fig(c.Vm)} m/s`),

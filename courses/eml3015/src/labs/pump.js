@@ -89,19 +89,17 @@ export default flatLab({
     }
   },
   law() {
-    return [String.raw`H_p(Q) = H_0 - K Q^2 = \Delta z + \left(f\frac{L}{D} + \Sigma K_L\right)\frac{V^2}{2g}`, String.raw`\mathrm{NPSH}_a = \frac{p_{\text{atm}} - p_v}{\rho g} - z_s - h_{L,s}`];
+    return [String.raw`H_p(Q) = H_0 - K Q^2`, String.raw`H_s(Q) = \Delta z + \left(f\frac{L}{D} + \Sigma K_L\right)\frac{V^2}{2g}`, String.raw`\mathrm{NPSH}_a = \frac{p_{\text{atm}} - p_v}{\rho g} - z_s - h_{L,s}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
-      ['status', c.stalled ? 'stalled' : c.cavitating ? 'cavitation risk' : 'ok'],
       ['flow Q', `${fig(c.Q * 1000)} L/s`],
       ['head H', `${fig(c.H)} m`],
-      ['major / minor', `${fig(c.major)} / ${fig(c.minor)} m`],
-      ['fluid power', `${fig(c.powerW / 1000)} kW`],
+      ['power', `${fig(c.powerW / 1000)} kW`],
       ['NPSHa', `${fig(c.NPSHa)} m`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Operating flow Q', c.stalled ? '0 L/s (stalled)' : `${fig(c.Q * 1000)} L/s`),
       kv('Operating head H', `${fig(c.H)} m`),

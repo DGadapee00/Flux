@@ -109,17 +109,15 @@ export default flatLab({
   law() {
     return [String.raw`F = \rho g h_c A`, String.raw`y_{cp} = y_c + \frac{I_c}{y_c A}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['F', `${fig(c.F / 1000)} kN`],
       ['h_c', `${fig(c.depthC)} m`],
       ['y_cp − y_c', `${fig((c.ycp - c.yc) * 100)} cm`],
       ['hold', `${fig(c.hold / 1000)} kN`],
-      ['θ', `${s.theta}°`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Liquid', `${c.fluid.name} (ρ = ${c.rho} kg/m³)`),
       kv('Resultant force F', `${fig(c.F / 1000)} kN`),

@@ -93,17 +93,15 @@ export default flatLab({
   law() {
     return [String.raw`\frac{\partial p}{\partial r} = \frac{\rho u^2}{r}`];
   },
-  liveRows(s, c) {
+  readout(s, c) {
     return cells([
       ['u_in', `${fig(c.uIn)} m/s`],
       ['u_out', `${fig(c.uOut)} m/s`],
       ['Δp', `${fig(c.dp / 1000)} kPa`],
       ['ρV²w/R', `${fig(c.estimate / 1000)} kPa`],
-      ['R', `${fig(s.R)} m`],
-      ['gap', `${fig(c.gap)}`],
     ]);
   },
-  readout(s, c) {
+  liveRows(s, c) {
     return [
       kv('Inner wall speed', `${fig(c.uIn)} m/s`),
       kv('Outer wall speed', `${fig(c.uOut)} m/s`),
