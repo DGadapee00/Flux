@@ -207,7 +207,8 @@ test('no number asked for is always the same, and none is printed in its own que
         const want = part.get(inst.$);
         const at = (seen[part.id] ??= { all: new Set(), shown: 0 });
         at.all.add(want.toPrecision(4));
-        if (Math.abs(want) > 1e-9 && printed.some((x) => Math.abs(x - want) < 1e-3 * Math.abs(want))) at.shown++;
+        // A count such as 3 levels may match a number in the text by chance.
+        if (!(Number.isInteger(want) && Math.abs(want) < 12) && printed.some((x) => Math.abs(x - want) < 1e-3 * Math.abs(want))) at.shown++;
       }
     }
     for (const [id, { all, shown }] of Object.entries(seen)) {

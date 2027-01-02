@@ -264,11 +264,11 @@ export default [
   base('18', '7.5', 'fine', {
     title: 'How far does it shift?', level: 2,
     vars: { n: range(1, 4, 1), jj: choice([1, '1/2'], [3, '3/2'], [5, '5/2']), Z: choice([1, 'hydrogen'], [2, 'a helium ion with one electron (Z = 2)'], [3, 'a lithium ion with one electron (Z = 3)']) },
-    valid: ($) => ($.jj + 1) / 2 <= $.n && ($.n > 1 || $.Z > 1),
+    valid: ($) => ($.jj + 1) / 2 <= $.n && $.n !== $.Z,
     text: (T, $) => `Take the level n = ${T.n}, j = ${T.jj} of ${T.Z}. What is its energy before fine structure? By how much does fine structure shift it? Use −13.6 eV for the lowest level of hydrogen and ΔE = E_n (α²Z²/n²)(n/(j + ½) − ¾), with α = 1/137.04.`,
     derive: ($) => { const j = $.jj / 2; const E = (-RYDBERG * $.Z ** 2) / $.n ** 2; return { j, E, d: fine($.n, j, $.Z) * 1e6 }; },
     parts: [
-      num('E', ($) => $.E, 'eV', { label: 'plain level', traps: [[($) => -RYDBERG / $.n ** 2, 'The levels go as Z².'], [($) => (-RYDBERG * $.Z ** 2) / $.n, 'n enters squared.']] }),
+      num('E', ($) => $.E, 'eV', { label: 'plain level', traps: [[($) => ($.Z === 1 ? -RYDBERG : -RYDBERG / $.n ** 2), 'The level is −13.6 Z²/n² eV. Both numbers count.'], [($) => (-RYDBERG * $.Z ** 2) / $.n, 'n enters squared.']] }),
       num('d', ($) => $.d, 'µeV', { label: 'shift', traps: [[($) => ($.E * 1e6 * (ALPHA * $.Z) ** 2 * ($.n / ($.j + 0.5))) / $.n ** 2, 'Take away the ¾.'], [($) => -$.d, 'Every one of these shifts is downward.']] }),
     ],
     hints: ['α² = 5.325 × 10⁻⁵.', 'The bracket for j = ½ is n − ¾, for j = 3/2 it is n/2 − ¾.'],

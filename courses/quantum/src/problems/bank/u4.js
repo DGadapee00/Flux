@@ -132,19 +132,19 @@ export default [
   base('9', '4.3', 'operator', {
     title: 'What a meter can read', level: 3,
     vars: { a: range(1, 6, 1), b: range(1, 6, 1), sign: choice(['same', 'the same'], ['opp', 'opposite']) },
-    text: (T, $) => `An observable of a two-state system has the table [[${$.a}, ${$.b}], [${$.b}, ${$.sign === 'same' ? $.a : `−${$.a}`}]], in electron volts: its two diagonal numbers are ${T.sign} in sign. Find the two values a meter can read. Then find the average reading in the state |+⟩, the first of the two basis states.`,
-    derive: ($) => ($.sign === 'same' ? { hi: $.a + $.b, lo: $.a - $.b } : { hi: sqrt($.a ** 2 + $.b ** 2), lo: -sqrt($.a ** 2 + $.b ** 2) }),
+    text: (T, $) => `An observable of a two-state system has the table [[${$.a}, ${$.b}], [${$.b}, ${$.sign === 'same' ? $.a : `−${$.a}`}]], in electron volts: its two diagonal numbers are ${T.sign} in sign. Find the two values a meter can read. Then find the average reading in the state (2|+⟩ − |−⟩)/√5, where |+⟩ is the first basis state.`,
+    derive: ($) => { const D = $.sign === 'same' ? $.a : -$.a; const r = sqrt($.a ** 2 + $.b ** 2); return { ...($.sign === 'same' ? { hi: $.a + $.b, lo: $.a - $.b } : { hi: r, lo: -r }), D, m: 0.8 * $.a + 0.2 * D - 0.8 * $.b }; },
     parts: [
       num('hi', ($) => $.hi, 'eV', { label: 'higher value', traps: [[($) => $.a, 'The diagonal gives the values only when the other two numbers are zero.'], [($) => $.a ** 2 + $.b ** 2, 'Solve (A − λ)(D − λ) = b².']] }),
       num('lo', ($) => $.lo, 'eV', { label: 'lower value', traps: [[($) => ($.sign === 'same' ? $.a : -$.a), 'That is a diagonal number, not an eigenvalue.'], [($) => -$.hi - 1, 'The two values add up to the sum of the diagonal.']] }),
-      num('m', ($) => $.a, 'eV', { label: 'average in |+⟩', traps: [[($) => $.hi, '|+⟩ is not the state that surely gives the higher value.'], [($) => $.a + $.b, '⟨+|A|+⟩ is the first number in the first row.']] }),
+      num('m', ($) => $.m, 'eV', { label: 'average in that state', traps: [[($) => 0.8 * $.a + 0.2 * $.D, 'The numbers off the diagonal count too. Each brings the product of the two amplitudes.'], [($) => 0.8 * $.a + 0.2 * $.D + 0.8 * $.b, 'The amplitudes have opposite signs, so their product is negative.']] }),
     ],
-    hints: ['λ is an eigenvalue when (A − λ)(D − λ) − b² = 0.', 'The sum of the two values equals the sum of the diagonal. Use it as a check.', 'The average in the first basis state is the first diagonal number.'],
-    steps: ($) => [$.sign === 'same' ? String.raw`$(${$.a}-\lambda)^2 = ${$.b}^2$, so $\lambda = ${$.a}\pm${$.b}$` : String.raw`$-(${$.a}^2-\lambda^2) = ${$.b}^2$, so $\lambda = \pm\sqrt{${$.a ** 2}+${$.b ** 2}} = \pm${n3($.hi)}$`, String.raw`The values are $${n3($.hi)}$ and $${n3($.lo)}$ eV.`, String.raw`$\langle+|\hat A|+\rangle = ${$.a}$ eV`],
+    hints: ['λ is an eigenvalue when (A − λ)(D − λ) − b² = 0.', 'The sum of the two values equals the sum of the diagonal. Use it as a check.', 'With amplitudes a and b the average is a²A + b²D + 2ab × (the number off the diagonal).'],
+    steps: ($) => [$.sign === 'same' ? String.raw`$(${$.a}-\lambda)^2 = ${$.b}^2$, so $\lambda = ${$.a}\pm${$.b}$` : String.raw`$-(${$.a}^2-\lambda^2) = ${$.b}^2$, so $\lambda = \pm\sqrt{${$.a ** 2}+${$.b ** 2}} = \pm${n3($.hi)}$`, String.raw`The values are $${n3($.hi)}$ and $${n3($.lo)}$ eV.`, String.raw`Chances 0.8 and 0.2, and twice the product of the amplitudes is $-0.8$. So $0.8\times${$.a} + 0.2\times(${$.D}) - 0.8\times${$.b} = ${n3($.m)}$ eV.`],
     // Turn through every real state: the average is greatest and least at the eigenvalues.
-    second: ($) => { const D = $.sign === 'same' ? $.a : -$.a; const f = (g) => $.a * cos(g) ** 2 + D * sin(g) ** 2 + 2 * $.b * sin(g) * cos(g); let [hi, lo] = [-1e9, 1e9]; for (let i = 0; i < 20000; i++) { const v = f((i / 20000) * PI); hi = Math.max(hi, v); lo = Math.min(lo, v); } return { hi, lo: abs(lo) < 1e-6 ? 0 : lo, m: f(0) }; },
-    valid: ($) => $.sign === 'opp' || $.a !== $.b,
-    cases: byHand({ a: 3, b: 4, sign: 'opp' }, { hi: 5, lo: -5, m: 3 }),
+    second: ($) => { const D = $.sign === 'same' ? $.a : -$.a; const f = (g) => $.a * cos(g) ** 2 + D * sin(g) ** 2 + 2 * $.b * sin(g) * cos(g); let [hi, lo] = [-1e9, 1e9]; for (let i = 0; i < 20000; i++) { const v = f((i / 20000) * PI); hi = Math.max(hi, v); lo = Math.min(lo, v); } return { hi, lo: abs(lo) < 1e-6 ? 0 : lo, m: f(-Math.atan(0.5)) }; },
+    valid: ($) => ($.sign === 'opp' || $.a !== $.b) && abs($.m) > 0.1,
+    cases: byHand({ a: 3, b: 4, sign: 'opp' }, { hi: 5, lo: -5, m: -1.4 }),
   }),
   base('10', '4.3', 'operator', {
     title: 'Operators that can share', kind: 'conceptual', level: 2,

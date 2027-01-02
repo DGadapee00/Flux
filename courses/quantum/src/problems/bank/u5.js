@@ -178,6 +178,7 @@ export default [
   base('12', '5.4', 'hydrogen', {
     title: 'Set it free', lab: 'orbital',
     vars: { Z: choice([1, 'a hydrogen atom, with Z = 1'], [2, 'a helium ion with one electron, with Z = 2'], [3, 'a lithium ion with one electron, with Z = 3']), n: range(1, 4, 1) },
+    valid: ($) => $.n !== $.Z,
     text: (T) => `The electron of ${T.Z}, is in the level n = ${T.n}. What is its energy? What is the longest wavelength that can set it free? The lowest level of hydrogen is at −13.6 eV. ${LIGHT}`,
     derive: ($) => ({ E: bohrEnergy($.n, $.Z) }),
     parts: [
@@ -248,8 +249,8 @@ export default [
   }),
   base('17', '5.5', 'shells', {
     title: 'Inside a sphere', lab: 'orbital', level: 2,
-    vars: { Z: choice([1, 'a hydrogen atom'], [2, 'a helium ion with one electron (Z = 2)']), r: range(0.02, 0.2, 0.01, 'nm') },
-    valid: ($) => abs($.r - BOHR / $.Z) > 0.004 && $.Z * $.r < 0.26,
+    vars: { Z: choice([2, 'a helium ion with one electron (Z = 2)'], [3, 'a lithium ion with one electron (Z = 3)']), r: range(0.02, 0.2, 0.01, 'nm') },
+    valid: ($) => abs($.r - BOHR / $.Z) > 0.004 && $.Z * $.r < 0.26 && $.Z * $.r > 0.03,
     text: (T) => `The electron of ${T.Z} is in its lowest state. At what distance from the nucleus is it most likely to be? What is the chance of finding it within ${T.r} nm of the nucleus? ${A0}`,
     derive: ($) => { const s = ($.Z * $.r) / BOHR; return { s, P: 1 - exp(-2 * s) * (1 + 2 * s + 2 * s * s) }; },
     parts: [
@@ -260,7 +261,7 @@ export default [
     steps: ($) => [String.raw`$r = a_0/Z = ${n3(BOHR / $.Z)}$ nm`, String.raw`$s = ${$.Z}\times${$.r}/0.0529 = ${n3($.s)}$`, String.raw`$1-e^{-${n3(2 * $.s)}}(1+${n3(2 * $.s)}+${n3(2 * $.s ** 2)}) = ${n3($.P)}$`],
     sim: { scenario: 'base', setup(s, $) { s.Z = $.Z; s.r = $.r; }, read: (c) => ({ peak: c.peak, P: c.P }) },
     second: ($) => ({ peak: peak(1, 0, $.Z), P: inside(1, 0, $.Z, $.r) }),
-    cases: byHand({ Z: 1, r: 0.1 }, { peak: 0.0529, P: 0.728 }),
+    cases: byHand({ Z: 2, r: 0.05 }, { peak: 0.02645, P: 0.728 }),
   }),
   base('18', '5.5', 'shells', {
     title: 'Round states', lab: 'orbital', level: 2,
