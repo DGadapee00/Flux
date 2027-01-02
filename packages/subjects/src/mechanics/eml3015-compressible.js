@@ -75,37 +75,60 @@ export function nozzleFlow({ backRatio = 0.45, areaExitRatio = 2.0, gamma = 1.4 
   const pExitShock = pDesign * shockExit.p2OverP1;
 
   if (backRatio >= pSubCrit) {
-    // Subsonic throughout, unchoked
+    // Subsonic throughout, unchoked: solve true Mthroat from A_t/A* = (A_e/A*) / (A_e/A_t).
     const pRatio = Math.min(0.9999, Math.max(pSubCrit, backRatio));
     const Me = Math.sqrt((2 / (gamma - 1)) * (pRatio ** (-(gamma - 1) / gamma) - 1));
-    const backCheck = isentropicRatios(Me, gamma).pOverP0;
+    const AeOverAstar = isentropicRatios(Me, gamma).AoverAstar;
+    const AtOverAstar = Math.max(1, AeOverAstar / areaExitRatio);
+    const Mthroat = machFromAreaRatio(AtOverAstar, 'subsonic', gamma);
+    const massRatio = AtOverAstar > 0 ? 1 / AtOverAstar : 1;
+    // Second method: verify throat mass flux equals exit mass flux (rho * V * A).
+    const flux = (M, A) => A * M * (1 + 0.5 * (gamma - 1) * M * M) ** (-(gamma + 1) / (2 * (gamma - 1)));
+    const fT = flux(Mthroat, 1);
+    const fE = flux(Me, areaExitRatio);
     return {
       regime: 'subsonic',
       choked: false,
       Mexit: Me,
-      Mthroat: Math.min(1, Me),
+      Mthroat,
       pSubCrit,
       pExitShock,
       pDesign,
-      massRatio: isentropicRatios(Me, gamma).AoverAstar > 0 ? areaExitRatio / isentropicRatios(Me, gamma).AoverAstar : 1,
+      massRatio,
       p0Loss: 1,
-      gap: Math.abs(backCheck - pRatio),
+      gap: Math.abs(fT - fE) / Math.max(1e-9, fE),
     };
   }
   if (backRatio > pExitShock) {
-    // Choked at throat, normal shock inside diverging section (simplified exact exit stagnation pressure ratio check)
-    const Acheck = isentropicRatios(Msup, gamma).AoverAstar;
+    // Choked at throat (A_t = A_1*), normal shock stands at upstream Mach M_s in [1, M_sup].
+    // Bisect M_s so that exit static pressure after subsonic expansion from shock to A_e matches backRatio.
+    const peAtShock = (Ms) => {
+      const sh = normalShock(Ms, gamma);
+      const AeOverA2star = areaExitRatio * sh.p02OverP01;
+      const Me = machFromAreaRatio(Math.max(1, AeOverA2star), 'subsonic', gamma);
+      const peOverP02 = isentropicRatios(Me, gamma).pOverP0;
+      return { peOverP01: peOverP02 * sh.p02OverP01, Me, p0Loss: sh.p02OverP01, shockMach: Ms };
+    };
+    let lo = 1.0001;
+    let hi = Msup;
+    for (let i = 0; i < 80; i += 1) {
+      const mid = 0.5 * (lo + hi);
+      if (peAtShock(mid).peOverP01 > backRatio) lo = mid;
+      else hi = mid;
+    }
+    const sol = peAtShock(0.5 * (lo + hi));
     return {
       regime: 'shock-inside',
       choked: true,
-      Mexit: shockExit.M2,
+      Mexit: sol.Me,
       Mthroat: 1,
+      shockMach: sol.shockMach,
       pSubCrit,
       pExitShock,
       pDesign,
       massRatio: 1,
-      p0Loss: shockExit.p02OverP01,
-      gap: Math.abs(Acheck - areaExitRatio) / areaExitRatio,
+      p0Loss: sol.p0Loss,
+      gap: Math.abs(sol.peOverP01 - backRatio) / Math.max(1e-9, backRatio),
     };
   }
   // Overexpanded / design / underexpanded supersonic exit (choked)

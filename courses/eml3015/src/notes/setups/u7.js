@@ -10,6 +10,6 @@ export default {
   ],
   s3: [
     { tag: 'cambered wing at cruise', lab: 'airfoil', scenario: 'cruise', read: (c) => ({ 'C_L': [c.CL, 0.522], 'L/D': [c.LoverD, 24.0] }) },
-    { tag: 'stalled cambered wing', lab: 'airfoil', scenario: 'stall', read: (c) => ({ 'drag (N)': [c.drag, 3812], 'L/D': [c.LoverD, 3.61] }) },
+    { tag: 'stalled cambered wing', lab: 'airfoil', scenario: 'stall', read: (c) => ({ 'drag (N)': [c.drag, 3685], 'L/D': [c.LoverD, 3.41] }) },
   ],
 };

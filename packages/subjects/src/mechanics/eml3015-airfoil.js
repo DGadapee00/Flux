@@ -1,5 +1,5 @@
 /**
- * Airfoil lift, induced drag, parasitic drag, stall, and Kutta-Joukowski circulation check.
+ * Airfoil lift, induced drag, parasitic drag, stall, and circulation-integral cross-check.
  * Pure functions, no DOM.
  */
 export const AIRFOIL_PROFILES = Object.freeze({
@@ -9,7 +9,7 @@ export const AIRFOIL_PROFILES = Object.freeze({
 });
 
 /**
- * Compute lift, drag, L/D, circulation Γ, and Kutta-Joukowski cross-check gap for a finite wing.
+ * Compute lift, drag, L/D, circulation Γ, and numerical vortex-sheet circulation check.
  * Finite-wing lift slope: a = a_2d / (1 + a_2d / (π e AR)) with a_2d = 2π.
  */
 export function airfoilPerformance({
@@ -36,11 +36,11 @@ export function airfoilPerformance({
   if (alphaDeg > pf.stallDeg) {
     const over = alphaDeg - pf.stallDeg;
     const peak = Math.min(pf.CLmax, slope * stallRad);
-    CL = Math.max(0.35, peak * Math.exp(-0.075 * over) + 0.15 * Math.sin((2 * alphaDeg * Math.PI) / 180));
+    CL = Math.max(0.35, peak * Math.exp(-0.075 * over));
     CDsep = 0.045 * over + 0.0025 * over * over;
   } else if (alphaDeg < -pf.stallDeg) {
     const over = -pf.stallDeg - alphaDeg;
-    const peak = Math.max(-pf.CLmax, slope * ((-pf.stallDeg - pf.a0Deg) * Math.PI / 180));
+    const peak = Math.max(-pf.CLmax, slope * (((-pf.stallDeg - pf.a0Deg) * Math.PI) / 180));
     CL = Math.min(-0.35, peak * Math.exp(-0.075 * over));
     CDsep = 0.045 * over + 0.0025 * over * over;
   } else {
@@ -53,9 +53,20 @@ export function airfoilPerformance({
   const q = 0.5 * rho * V * V;
   const lift = q * S * CL;
   const drag = q * S * CD;
-  // Second method: Kutta-Joukowski theorem L = ρ V Γ b where Γ = ½ V c CL
   const gamma = 0.5 * V * chord * CL;
-  const liftKJ = rho * V * gamma * span;
+
+  // Second method: numerical Glauert vortex-sheet integration over chord theta in [0, pi]:
+  // gamma(theta) = (2/pi) * Gamma * (1 + cos(theta)) / sin(theta); integral over x = c/2 (1 - cos theta) dx = c/2 sin(theta) dtheta
+  const N = 200;
+  const dTheta = Math.PI / N;
+  let gammaInt = 0;
+  for (let i = 0; i < N; i += 1) {
+    const theta = (i + 0.5) * dTheta;
+    const sheet = ((2 * gamma) / (Math.PI * chord)) * ((1 + Math.cos(theta)) / Math.sin(theta));
+    const dx = 0.5 * chord * Math.sin(theta) * dTheta;
+    gammaInt += sheet * dx;
+  }
+  const liftKJ = rho * V * gammaInt * span;
   const gap = Math.abs(liftKJ - lift) / Math.max(1e-6, Math.abs(lift) + 1);
   const LoverD = CD > 0 ? CL / CD : 0;
 

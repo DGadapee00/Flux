@@ -137,7 +137,7 @@ export default {
     traps: {
       M2: [
         [($) => normalShock($.M1, 1.4).M2 ** 2, 'Take the square root to get M₂.'],
-        [($) => 1 / $.M1, 'M₂ is not simply 1/M₁; use the normal shock formula.'],
+        [($) => 1 / $.M1, 'M₂ is not 1/M₁; use the normal shock formula.'],
       ],
       pRatio: [
         [($) => 1 + (2 / 2.4) * ($.M1 * $.M1 - 1), 'Include γ = 1.4 in the numerator: 2γ/(γ+1).'],

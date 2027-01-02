@@ -22,15 +22,24 @@ export function channelFlow({ q = 2.5, y = 0.6, b = 3, n = 0.014, slope = 0.002 
   const yc = (q * q / G) ** (1 / 3);
   const Ec = 1.5 * yc;
   const E = specificEnergy(y, q);
-  const Echeck = y + (V * V) / (2 * G);
+  // Second method: bisect finite-difference dE/dy = 0 to locate critical depth ycNum independently.
+  const dEdy = (yy) => (specificEnergy(yy + 1e-6, q) - specificEnergy(yy - 1e-6, q)) / 2e-6;
+  let lo = 0.01;
+  let hi = Math.max(5, yc * 3);
+  for (let i = 0; i < 60; i += 1) {
+    const mid = 0.5 * (lo + hi);
+    if (dEdy(mid) < 0) lo = mid;
+    else hi = mid;
+  }
+  const ycNum = 0.5 * (lo + hi);
   // Manning equation in SI units: Q = (1/n) A R_h^(2/3) S0^(1/2)
   const A = b * y;
   const P = b + 2 * y;
   const Rh = A / P;
   const Qmanning = (1 / n) * A * Rh ** (2 / 3) * Math.sqrt(Math.max(0, slope));
   const regime = Math.abs(Fr - 1) < 0.03 ? 'critical' : Fr > 1 ? 'supercritical' : 'subcritical';
-  const gap = Math.abs(Echeck - E) / Math.max(1e-9, E);
-  return { q, y, b, n, slope, V, Fr, yc, Ec, E, Rh, Qmanning, regime, gap };
+  const gap = Math.abs(ycNum - yc) / Math.max(1e-9, yc);
+  return { q, y, b, n, slope, V, Fr, yc, ycNum, Ec, E, Rh, Qmanning, regime, gap };
 }
 
 /**

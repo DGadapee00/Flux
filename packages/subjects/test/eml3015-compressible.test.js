@@ -23,8 +23,15 @@ test('nozzleFlow resolves choked, subsonic, and shock-in-nozzle back-pressure re
   const sub = nozzleFlow({ backRatio: 0.96, areaExitRatio: 2.0, gamma: 1.4 });
   assert.equal(sub.choked, false);
   assert.equal(sub.regime, 'subsonic');
+  assert.ok(sub.Mthroat > sub.Mexit + 0.2, `expected Mthroat > Mexit, got ${sub.Mthroat} vs ${sub.Mexit}`);
+  assert.ok(sub.gap < 1e-6);
 
-  const choked = nozzleFlow({ backRatio: 0.45, areaExitRatio: 2.0, gamma: 1.4 });
-  assert.equal(choked.choked, true);
-  assert.ok(choked.gap < 1e-5, `nozzle gap: ${choked.gap}`);
+  const s1 = nozzleFlow({ backRatio: 0.90, areaExitRatio: 2.0, gamma: 1.4 });
+  const s2 = nozzleFlow({ backRatio: 0.60, areaExitRatio: 2.0, gamma: 1.4 });
+  assert.equal(s1.choked, true);
+  assert.equal(s1.regime, 'shock-inside');
+  assert.equal(s2.regime, 'shock-inside');
+  assert.ok(s2.Mexit > s1.Mexit, 'lower back pressure pushes shock downstream and raises exit Mach');
+  assert.ok(s2.p0Loss < s1.p0Loss, 'stronger shock causes larger stagnation pressure drop');
+  assert.ok(s1.gap < 1e-6 && s2.gap < 1e-6);
 });

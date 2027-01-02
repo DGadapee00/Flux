@@ -6,8 +6,8 @@ import { clamp } from './widgets.js';
 import { PI_CASES, PI_FLUIDS, collapseData } from '@flux/subjects/mechanics/eml3015-pi.js';
 
 /**
- * Buckingham Pi: watch separate raw drag curves for water, air, and oil collapse onto one
- * dimensionless C_D(Re) curve. Drag the gold marker along the collapsed curve.
+ * Buckingham Pi: watch separate raw curves for water, air, and oil collapse onto one
+ * dimensionless master curve for sphere drag, pipe pressure drop, or ship wave resistance.
  */
 const SCENARIOS = [
   { id: 'sphere', name: 'Sphere drag: collapse to C_D(Re)', caseId: 'sphere-drag', fluid: 'water', Dcm: 5, logV: 0 },
@@ -16,11 +16,59 @@ const SCENARIOS = [
   { id: 'pipe', name: 'Pipe drop Pi groups (n=6, r=3)', caseId: 'pipe-drop', fluid: 'water', Dcm: 5, logV: 0.3 },
 ];
 
+const CASE_UI = {
+  'sphere-drag': {
+    rawLabel: 'F (N)',
+    rawLo: 1e-4,
+    rawHi: 1e4,
+    xLabel: 'Re',
+    xLo: 10,
+    xHi: 1e6,
+    xLog: true,
+    yLabel: 'C_D',
+    yLo: 0.1,
+    yHi: 10,
+    yLog: true,
+    groupName: 'C_D',
+    law: [String.raw`k = n - r`, String.raw`C_D = f(\mathrm{Re}), \quad \mathrm{Re} = \frac{\rho V D}{\mu}`],
+  },
+  'pipe-drop': {
+    rawLabel: 'Δp/L (Pa/m)',
+    rawLo: 1e-1,
+    rawHi: 1e6,
+    xLabel: 'Re',
+    xLo: 10,
+    xHi: 1e6,
+    xLog: true,
+    yLabel: 'f',
+    yLo: 0.01,
+    yHi: 10,
+    yLog: true,
+    groupName: 'f',
+    law: [String.raw`k = n - r = 3`, String.raw`f = f(\mathrm{Re}, \varepsilon/D)`],
+  },
+  'wave-hull': {
+    rawLabel: 'R (N)',
+    rawLo: 1e-5,
+    rawHi: 1e2,
+    xLabel: 'Fr',
+    xLo: 0.1,
+    xHi: 4,
+    xLog: false,
+    yLabel: 'C_w',
+    yLo: 0,
+    yHi: 0.02,
+    yLog: false,
+    groupName: 'C_w',
+    law: [String.raw`k = n - r = 3`, String.raw`C_w = f(\mathrm{Fr}, \mathrm{Re})`],
+  },
+};
+
 export default flatLab({
   id: 'pi-groups',
   exam: 'u5',
   title: 'Buckingham Pi',
-  hint: 'Drag the gold dot along the collapsed curve: changing fluid or size splits raw forces wide apart, yet leaves C_D(Re) on one line.',
+  hint: 'Drag the gold dot along the collapsed curve: changing fluid or size splits raw curves apart, yet leaves the dimensionless Π curve on one line.',
   gapLimit: 1e-6,
   scenarios: SCENARIOS,
   selects: [
@@ -28,86 +76,113 @@ export default flatLab({
     { key: 'fluid', label: 'Highlighted fluid', options: Object.values(PI_FLUIDS).map((f) => [f.id, f.name]) },
   ],
   sliders: [
-    { key: 'Dcm', label: 'diameter D (cm)', min: 1, max: 25, step: 1 },
+    { key: 'Dcm', label: 'length scale D or L (cm)', min: 1, max: 25, step: 1 },
     { key: 'logV', label: 'speed log₁₀(V in m/s)', min: -0.7, max: 1.3, step: 0.05 },
   ],
-  tiny: 'Left: raw drag force F(V) for three fluids (different scales). Right: collapsed dimensionless C_D(Re).',
+  tiny: 'Left: raw dimensional response vs speed V for three fluids. Right: collapsed dimensionless master curve.',
   sweep: () => ({ key: 'Dcm', lo: 1, hi: 25 }),
   compute(state) {
     const D = state.Dcm / 100;
     const V = 10 ** state.logV;
     const data = collapseData({ caseId: state.caseId, fluid: state.fluid, D });
     const Re = (data.fluid.rho * V * D) / data.fluid.mu;
-    const Cd = data.master(Re);
-    const F = 0.5 * Cd * data.fluid.rho * V * V * ((Math.PI * D * D) / 4);
-    return { ...data, V, Re, Cd, F, numGroups: data.spec.n - data.spec.r };
+    const Fr = V / Math.sqrt(9.80665 * D);
+    const xVal = state.caseId === 'wave-hull' ? Fr : Re;
+    const Cd = data.master(xVal);
+    let F;
+    if (state.caseId === 'pipe-drop') F = (Cd * 0.5 * data.fluid.rho * V * V) / D;
+    else if (state.caseId === 'wave-hull') F = Cd * data.fluid.rho * V * V * D * D;
+    else F = 0.5 * Cd * data.fluid.rho * V * V * ((Math.PI * D * D) / 4);
+    return { ...data, V, Re, Fr, xVal, Cd, F, numGroups: data.spec.n - data.spec.r };
   },
   draw(B, state, c, { blind, hold }) {
+    const ui = CASE_UI[state.caseId] || CASE_UI['sphere-drag'];
     const [left, right] = split(B.free, 0.48);
-    // Left: raw dimensional F(V) for all 3 fluids
     const cols = { water: C.blue, air: C.teal, oil: C.gold };
     const curves = Object.keys(PI_FLUIDS).map((id) => ({ id, ...collapseData({ caseId: state.caseId, fluid: id, D: state.Dcm / 100 }) }));
-    const PL = plotIn(B, left, { lo: 0.2, hi: 20, log: true }, { lo: 1e-4, hi: 1e4, log: true }, { left: 48, right: 10, top: 20, bottom: 34 });
-    axes(PL, { xLabel: 'V (m/s)', yLabel: 'F (N)', xFmt: (v) => (v === 0.2 || v === 1 || v === 10 ? String(v) : ''), yFmt: (v) => { const e = Math.round(Math.log10(v)); return e === -4 || e === 0 || e === 4 ? `10^${e}` : ''; } });
+    const PL = plotIn(B, left, { lo: 0.2, hi: 20, log: true }, { lo: ui.rawLo, hi: ui.rawHi, log: true }, { left: 48, right: 10, top: 20, bottom: 34 });
+    axes(PL, {
+      xLabel: 'V (m/s)',
+      yLabel: ui.rawLabel,
+      xFmt: (v) => (v === 0.2 || v === 1 || v === 10 ? String(v) : ''),
+      yFmt: (v) => {
+        const e = Math.round(Math.log10(v));
+        const loE = Math.round(Math.log10(ui.rawLo));
+        const hiE = Math.round(Math.log10(ui.rawHi));
+        const midE = Math.round((loE + hiE) / 2);
+        return e === loE || e === midE || e === hiE ? `10^${e}` : '';
+      },
+    });
     if (!blind) {
       for (const cv of curves) {
-        const pts = cv.raw.map((p) => [clamp(p.V, 0.2, 20), clamp(p.F, 1e-4, 1e4)]);
+        const pts = cv.raw.map((p) => [clamp(p.V, 0.2, 20), clamp(p.F, ui.rawLo, ui.rawHi)]);
         line(PL, pts, { color: cols[cv.id], width: cv.id === state.fluid ? 2.5 : 1.3 });
       }
-      dot(PL, clamp(c.V, 0.2, 20), clamp(c.F, 1e-4, 1e4), { color: C.gold, r: 5 });
+      dot(PL, clamp(c.V, 0.2, 20), clamp(c.F, ui.rawLo, ui.rawHi), { color: C.gold, r: 5 });
     } else {
-      label(PL, 'raw curves', [2, 1], { color: alpha(C.text, 0.5) });
+      label(PL, 'raw curves', [2, Math.sqrt(ui.rawLo * ui.rawHi)], { color: alpha(C.text, 0.5) });
     }
 
-    // Right: collapsed C_D(Re) curve with draggable dot
-    const PR = plotIn(B, right, { lo: 10, hi: 1e6, log: true }, { lo: 0.1, hi: 10, log: true }, { left: 44, right: 12, top: 20, bottom: 34 });
-    axes(PR, { xLabel: 'Re', yLabel: 'C_D', xFmt: (v) => `10^${Math.round(Math.log10(v))}`, yFmt: (v) => (v === 0.1 || v === 1 || v === 10 ? String(v) : '') });
+    const PR = plotIn(B, right, { lo: ui.xLo, hi: ui.xHi, log: ui.xLog }, { lo: ui.yLo, hi: ui.yHi, log: ui.yLog }, { left: 46, right: 12, top: 20, bottom: 34 });
+    axes(PR, {
+      xLabel: ui.xLabel,
+      yLabel: ui.yLabel,
+      xFmt: (v) => (ui.xLog ? (Math.round(Math.log10(v)) % 2 === 1 ? `10^${Math.round(Math.log10(v))}` : '') : String(v)),
+      yFmt: (v) => {
+        if (ui.yLog) return v === ui.yLo || v === 1 || v === ui.yHi || (v === 0.1 && ui.yLo <= 0.1) ? String(v) : '';
+        return v === 0 || v === 0.01 || v === 0.02 ? v.toFixed(2) : '';
+      },
+    });
     if (!blind) {
-      const res = Array.from({ length: 48 }, (_, i) => 10 ** (1 + (5 * i) / 47));
-      line(PR, res.map((re) => [re, clamp(c.master(re), 0.1, 10)]), { color: C.teal, width: 2.5 });
-      const rx = clamp(c.Re, 10, 1e6);
-      const ry = clamp(c.Cd, 0.1, 10);
+      const xs = Array.from({ length: 48 }, (_, i) => (ui.xLog ? 10 ** (Math.log10(ui.xLo) + ((Math.log10(ui.xHi) - Math.log10(ui.xLo)) * i) / 47) : ui.xLo + ((ui.xHi - ui.xLo) * i) / 47));
+      line(PR, xs.map((x) => [x, clamp(c.master(x), ui.yLo, ui.yHi)]), { color: C.teal, width: 2.5 });
+      const rx = clamp(c.xVal, ui.xLo, ui.xHi);
+      const ry = clamp(c.Cd, ui.yLo, ui.yHi);
       dot(PR, rx, ry, { color: C.gold, r: 6, ring: C.text });
       const hx = PR.X(rx);
       const hy = PR.Y(ry);
       drawHandle(PR.ctx, hx, hy, C.gold, 7);
       hold(hx, hy, (st, px) => {
-        const reTarget = clamp(PR.X.invert(px), 10, 1e6);
-        const vTarget = (reTarget * c.fluid.mu) / (c.fluid.rho * (st.Dcm / 100));
+        const target = clamp(PR.X.invert(px), ui.xLo, ui.xHi);
+        const D = st.Dcm / 100;
+        const vTarget = st.caseId === 'wave-hull' ? target * Math.sqrt(9.80665 * D) : (target * c.fluid.mu) / (c.fluid.rho * D);
         st.logV = Math.round(clamp(Math.log10(Math.max(0.2, vTarget)), -0.7, 1.3) / 0.05) * 0.05;
       });
-      label(PR, `${c.numGroups} Π groups`, [1e4, 5], { color: C.teal });
+      label(PR, `${c.numGroups} Π groups`, [ui.xLog ? 10 ** (Math.log10(ui.xLo) + 0.65 * (Math.log10(ui.xHi) - Math.log10(ui.xLo))) : 2.5, ui.yLog ? ui.yHi * 0.45 : ui.yHi * 0.85], { color: C.teal });
     } else {
-      label(PR, `${c.numGroups} groups`, [1e3, 1], { color: alpha(C.text, 0.5) });
+      label(PR, `${c.numGroups} groups`, [ui.xLog ? Math.sqrt(ui.xLo * ui.xHi) : 2, ui.yLog ? Math.sqrt(ui.yLo * ui.yHi) : ui.yHi * 0.5], { color: alpha(C.text, 0.5) });
     }
   },
-  law() {
-    return [String.raw`k = n - r`, String.raw`C_D = f(\mathrm{Re}), \quad \mathrm{Re} = \frac{\rho V D}{\mu}`];
+  law(state) {
+    return (CASE_UI[state.caseId] || CASE_UI['sphere-drag']).law;
   },
   liveRows(s, c) {
+    const ui = CASE_UI[s.caseId] || CASE_UI['sphere-drag'];
     return cells([
       ['n vars', `${c.spec.n}`],
       ['r dims', `${c.spec.r}`],
       ['Π groups', `${c.numGroups}`],
-      ['Re', `${c.Re.toExponential(2)}`],
-      ['C_D', `${fig(c.Cd)}`],
+      [ui.xLabel, ui.xLog ? `${c.xVal.toExponential(2)}` : `${fig(c.xVal)}`],
+      [ui.groupName, `${fig(c.Cd)}`],
       ['gap', `${fig(c.gap)}`],
     ]);
   },
   readout(s, c) {
+    const ui = CASE_UI[s.caseId] || CASE_UI['sphere-drag'];
     return [
       kv('System', c.spec.name),
       kv('Dimensionless groups', c.spec.piGroups.map((g) => g.name).join(' · ')),
       kv('Speed V', `${fig(c.V)} m/s`),
-      kv('Reynolds number Re', `${c.Re.toExponential(3)}`),
-      kv('Drag coefficient C_D', `${fig(c.Cd)}`),
-      kv('Dimension residual & round-trip gap', `${fig(c.gap)}`),
+      kv(`${ui.xLabel}`, ui.xLog ? `${c.xVal.toExponential(3)}` : `${fig(c.xVal)}`),
+      kv(`Dimensionless output ${ui.groupName}`, `${fig(c.Cd)}`),
+      kv('Dimension residual & scaling gap', `${fig(c.gap)}`),
     ].join('');
   },
   coach(s, c) {
+    const ui = CASE_UI[s.caseId] || CASE_UI['sphere-drag'];
     return {
       title: `${c.spec.n} variables in ${c.spec.r} dimensions make ${c.numGroups} Π groups`,
-      body: `Water, air, and oil trace completely different force curves on the left, yet every single point lands on the one dimensionless C_D(Re) line on the right.`,
+      body: `Water, air, and oil trace different raw curves on the left, yet every point collapses onto the single ${ui.groupName}(${ui.xLabel}) master curve on the right.`,
     };
   },
 });

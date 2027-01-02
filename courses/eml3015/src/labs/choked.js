@@ -21,7 +21,7 @@ export default flatLab({
   id: 'choked',
   exam: 'u8',
   title: 'CD nozzle & shocks',
-  hint: 'Drag the gold dot left to lower back pressure p_b/p₀. Past 0.937 the throat chokes at M = 1 and mass flow freezes.',
+  hint: 'Drag the gold dot left to lower back pressure p_b/p₀. Past the dashed choke line the throat locks at M = 1 and mass flow freezes.',
   gapLimit: 1e-5,
   scenarios: SCENARIOS,
   sliders: [

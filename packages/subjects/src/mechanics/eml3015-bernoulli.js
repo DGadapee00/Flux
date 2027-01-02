@@ -74,11 +74,18 @@ export function flowMeter({ type = 'venturi', D = 0.1, beta = 0.5, Q = 0.015, rh
   const beta4 = beta ** 4;
   const Qfactor = cd * A2 * Math.sqrt(1 / (1 - beta4));
   const dp = 0.5 * rho * (Q / Qfactor) ** 2;
-  // Round-trip recovery from dp
-  const Qcheck = Qfactor * Math.sqrt((2 * dp) / rho);
+  // Second method: numerical integration of Euler dp = rho * v dv / Cd^2 from V1 to V2 over 100 steps.
+  let dpInt = 0;
+  const N = 100;
+  for (let i = 0; i < N; i += 1) {
+    const va = V1 + ((V2 - V1) * i) / N;
+    const vb = V1 + ((V2 - V1) * (i + 1)) / N;
+    dpInt += (rho * 0.5 * (va + vb) * (vb - va)) / (cd * cd);
+  }
+  const Qcheck = Qfactor * Math.sqrt((2 * dpInt) / rho);
   // Permanent loss as fraction of differential head dp/(rho g) (orifice Borda-Carnot inspired default)
   const lossFrac = type === 'orifice' ? 1 - beta * beta : m.lossFrac;
   const lossPermanent = lossFrac * (dp / (rho * g));
-  const gap = Math.abs(Qcheck - Q) / Math.max(1e-12, Math.abs(Q));
-  return { type: m.id, cd, D, beta, A1, A2, V1, V2, dp, lossPermanent, lossRatio: lossFrac, Qcheck, gap };
+  const gap = Math.abs(dpInt - dp) / Math.max(1, dp);
+  return { type: m.id, cd, D, beta, A1, A2, V1, V2, dp, dpInt, lossPermanent, lossRatio: lossFrac, Qcheck, gap };
 }

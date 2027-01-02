@@ -14,6 +14,6 @@ export default {
   ],
   s4: [
     { tag: 'normal pump delivery', lab: 'pump', scenario: 'normal', read: (c) => ({ 'Q (L/s)': [c.Q * 1000, 14.15], 'H (m)': [c.H, 26.99] }) },
-    { tag: 'suction cavitation risk', lab: 'pump', scenario: 'cavitate', read: (c) => ({ 'NPSHa (m)': [c.NPSHa, 2.11] }) },
+    { tag: 'suction cavitation risk', lab: 'pump', scenario: 'cavitate', read: (c) => ({ 'NPSHa (m)': [c.NPSHa, 2.14] }) },
   ],
 };

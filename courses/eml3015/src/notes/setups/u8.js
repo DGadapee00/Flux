@@ -7,7 +7,7 @@ export default {
   ],
   s2: [
     { tag: 'subsonic unchoked nozzle', lab: 'choked', scenario: 'subsonic', read: (c) => ({ 'M_exit': [c.Mexit, 0.242], 'pSubCrit': [c.pSubCrit, 0.937] }) },
-    { tag: 'shock inside diverging nozzle', lab: 'choked', scenario: 'shock', read: (c) => ({ 'M_exit': [c.Mexit, 0.547], 'pExitShock': [c.pExitShock, 0.513] }) },
+    { tag: 'shock inside diverging nozzle', lab: 'choked', scenario: 'shock', read: (c) => ({ 'M_exit': [c.Mexit, 0.396], 'pExitShock': [c.pExitShock, 0.513] }) },
     { tag: 'design supersonic expansion', lab: 'choked', scenario: 'design', read: (c) => ({ 'M_exit': [c.Mexit, 2.197], 'pDesign': [c.pDesign, 0.094] }) },
   ],
 };

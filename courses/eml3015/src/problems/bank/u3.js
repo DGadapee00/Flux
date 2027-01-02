@@ -47,7 +47,7 @@ export default [
     topics: ['material-derivative'],
     principles: ['material-derivative'],
     vars: { shape: shape(), u0: range(0.75, 2, 0.25, 'm/s'), L: range(0.2, 1, 0.1, 'm') },
-    text: (T) => String.raw`Water enters a nozzle ${T.L} long at a steady ${T.u0}. Along the nozzle ${T.shape}, falling in a straight line, so \(u = u_0/(1 - c\,x/L)\) with \(c = 1 - A_\text{exit}/A_\text{in}\). Find (a) the exit speed (m/s) and (b) the acceleration of a water particle as it leaves (m/s²).`,
+    text: (T) => String.raw`Water enters a nozzle ${T.L} long at a steady ${T.u0}. Along the nozzle ${T.shape}, shrinking linearly, so $u = u_0/(1 - c\,x/L)$ with $c = 1 - A_\text{exit}/A_\text{in}$. Find (a) the exit speed (m/s) and (b) the acceleration of a water particle as it leaves (m/s²).`,
     parts: [
       num('u', ($) => exit($).u, 'm/s', { label: 'exit speed' }),
       num('a', ($) => exit($).accel, 'm/s²', { label: 'acceleration at the exit' }),

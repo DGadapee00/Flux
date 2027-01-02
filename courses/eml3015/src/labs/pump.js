@@ -37,7 +37,7 @@ export default flatLab({
   tiny: 'Water (ρ = 998 kg/m³), L = 120 m, ε = 0.15 mm, pump curve H_p = H₀ − 45,000 Q² (SI).',
   sweep: () => ({ key: 'dz', lo: 0, hi: 35 }),
   compute(state) {
-    const hLossSuction = state.zSuction > 5 ? 1.5 : 0.8;
+    const hLossSuction = 0.5 + 0.15 * state.zSuction;
     return operatingPoint({
       H0: state.H0,
       Kpump: KPUMP,

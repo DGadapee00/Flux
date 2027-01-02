@@ -606,7 +606,7 @@ export const PREDICTIONS = {
       watch: [{ id: 'cav', label: 'cavitation risk?', get: (c) => c.cavitating, mode: 'bool' }],
       mode: 'bool',
       expect: { cav: true },
-      why: 'Higher suction lift and losses cut NPSHa from 7.31 m down to 2.11 m, allowing water to flash into bubbles at the impeller eye.',
+      why: 'Higher suction lift and losses cut NPSHa from 7.31 m down to 2.14 m, allowing water to flash into bubbles at the impeller eye.',
     },
   ],
   capillary: [
@@ -696,7 +696,7 @@ export const PREDICTIONS = {
       watch: [{ id: 'ld', label: 'lift-to-drag ratio L/D', get: (c) => c.LoverD }],
       mode: 'dir',
       expect: { ld: 'smaller' },
-      why: 'Separated flow spikes drag from 256 N to 3812 N, crashing L/D from 24 down to 3.6.',
+      why: 'Separated flow spikes drag from 256 N to 3685 N, crashing L/D from 24 down to 3.4.',
     },
     {
       id: 'af-ar',
