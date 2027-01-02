@@ -11,7 +11,7 @@ const HC = 1239.84;
 const UNIT = PI ** 2 * KE;
 const BOX = 'For an electron π²ħ²/2m = 0.376 eV·nm².';
 const LIGHT = 'Use hc = 1240 eV·nm.';
-const METAL = { na: [0.968, 22.99, 1, 'sodium'], ag: [10.5, 107.9, 1, 'silver'], cu: [8.94, 63.55, 1, 'copper'], al: [2.7, 26.98, 3, 'aluminium'] };
+const METAL = { na: [0.968, 22.99, 1, 'sodium'], ag: [10.5, 107.9, 1, 'silver'], cu: [8.94, 63.55, 1, 'copper'], al: [2.7, 26.98, 3, 'aluminum'] };
 const ION = { He: [2, 24.6, 'helium atom'], Li: [3, 75.6, 'lithium ion with two electrons left'], Be: [4, 153.9, 'beryllium ion with two electrons left'], B: [5, 259.4, 'boron ion with two electrons left'], C: [6, 392.1, 'carbon ion with two electrons left'] };
 
 export default [
@@ -68,9 +68,9 @@ export default [
   }),
   base('4', '6.2', 'diagonal', {
     title: 'How far apart?', lab: 'exchange', level: 3,
-    vars: { ab: choice(['12', '1 and 2'], ['23', '2 and 3'], ['34', '3 and 4'], ['13', '1 and 3']), sign: choice([-1, 'two electrons with the same spin'], [1, 'two identical bosons']), L: range(0.5, 3, 0.25, 'nm') },
-    text: (T, $) => { const [a, b] = [...$.ab].map(Number); return `Levels ${T.ab} of a box ${T.L} nm long hold ${T.sign}, one in each. In this box ⟨x²⟩ is ${n3((1 / 3 - 1 / (2 * a * a * PI ** 2)) * $.L ** 2)} nm² in the lower level and ${n3((1 / 3 - 1 / (2 * b * b * PI ** 2)) * $.L ** 2)} nm² in the upper. The cross term x_ab is ${$.x ? `−${n3(-$.x)}` : '0'} nm. What would the root mean square distance be if the two could be told apart? What is it for this pair?`; },
-    derive: ($) => { const [a, b] = [...$.ab].map(Number); const x = (b - a) % 2 ? (-8 * $.L * a * b) / (PI * PI * (b * b - a * a) ** 2) : 0; const q = $.L ** 2 * (2 / 3 - 1 / (2 * a * a * PI ** 2) - 1 / (2 * b * b * PI ** 2) - 0.5); return { a, b, x, q }; },
+    vars: { ab: choice(['12', '1 and 2'], ['23', '2 and 3'], ['34', '3 and 4']), sign: choice([-1, 'two electrons with the same spin'], [1, 'two identical bosons']), L: range(0.5, 3, 0.25, 'nm') },
+    text: (T, $) => { const [a, b] = [...$.ab].map(Number); return `Levels ${T.ab} of a box ${T.L} nm long hold ${T.sign}, one in each. In this box ⟨x²⟩ is ${n3((1 / 3 - 1 / (2 * a * a * PI ** 2)) * $.L ** 2)} nm² in the lower level and ${n3((1 / 3 - 1 / (2 * b * b * PI ** 2)) * $.L ** 2)} nm² in the upper. The cross term x_ab is −${n3(-$.x)} nm. What would the root mean square distance be if the two could be told apart? What is it for this pair?`; },
+    derive: ($) => { const [a, b] = [...$.ab].map(Number); const x = (-8 * $.L * a * b) / (PI * PI * (b * b - a * a) ** 2); const q = $.L ** 2 * (2 / 3 - 1 / (2 * a * a * PI ** 2) - 1 / (2 * b * b * PI ** 2) - 0.5); return { a, b, x, q }; },
     parts: [
       num('plain', ($) => sqrt($.q), 'nm', { label: 'if told apart', traps: [[($) => $.q, 'Take the root.'], [($) => sqrt($.q + $.L ** 2 / 2), 'Take away 2⟨x⟩⟨x⟩. Each average is half the length.']] }),
       num('d', ($) => sqrt($.q - 2 * $.sign * $.x ** 2), 'nm', { label: 'this pair', traps: [[($) => sqrt($.q + 2 * $.sign * $.x ** 2), 'Same-spin electrons keep apart. Bosons come closer.'], [($) => sqrt($.q - $.sign * $.x ** 2), 'The term is 2x_ab².']] }),
@@ -141,7 +141,7 @@ export default [
   }),
   base('9', '6.3', 'pauli', {
     title: 'The top of the sea', level: 2,
-    vars: { n: range(10, 180, 5), who: choice(['metal', 'A metal'], ['hot', 'A heavily doped crystal layer, treated as free electrons,']) },
+    vars: { n: range(10, 180, 5), who: choice(['metal', 'A metal'], ['soft', 'A soft metal like potassium']) },
     text: (T) => `${T.who} has ${T.n} free electrons in each nm³. What is the energy of the highest filled level at absolute zero? How fast does an electron at the top move? Use ħ²/2m = 0.0381 eV·nm². An electron’s rest energy is 511 000 eV, and c = 3.00 × 10⁸ m/s.`,
     valid: ($) => $.who === 'metal' || $.n <= 20,
     derive: ($) => { const E = fermi($.n); return { E, v: 299792458 * sqrt((2 * E) / 510999) }; },
@@ -158,7 +158,7 @@ export default [
   }),
   base('10', '6.3', 'pauli', {
     title: 'From a table to the Fermi energy', level: 3,
-    vars: { m: choice(['na', 'Sodium'], ['ag', 'Silver'], ['cu', 'Copper'], ['al', 'Aluminium']), cm: range(1, 4, 1, 'cm³') },
+    vars: { m: choice(['na', 'Sodium'], ['ag', 'Silver'], ['cu', 'Copper'], ['al', 'Aluminum']), cm: range(1, 4, 1, 'cm³') },
     text: (T, $) => { const [rho, A, z] = METAL[$.m]; return `${T.m} has a density of ${rho} g/cm³ and an atomic weight of ${A} g/mol. Each atom gives ${z === 1 ? 'one free electron' : 'three free electrons'}. How many free electrons are there in each cubic nanometre of a piece of ${T.cm} cm³? What is the Fermi energy? Use 6.022 × 10²³ atoms per mole, 1 cm³ = 10²¹ nm³ and ħ²/2m = 0.0381 eV·nm².`; },
     derive: ($) => { const [rho, A, z] = METAL[$.m]; const n = (rho / A) * 602.214 * z; return { rho, A, z, n, E: fermi(n) }; },
     parts: [
@@ -248,7 +248,7 @@ export default [
     text: (T) => `Pairs of spins leave a source in the singlet state. The two magnets stand ${T.th}° apart. Write +1 for up and −1 for down. What is the average of the product of the two results? In ${T.N} pairs, about how often do both sides give the same result?`,
     parts: [
       num('E', ($) => -cos($.th * R), '', { label: 'average product', traps: [[($) => cos($.th * R), 'At 0° the two are always opposite, so the average there is −1.'], [($) => -(cos(($.th * R) / 2) ** 2), 'Subtract the chance of opposite results from the chance of equal ones.']] }),
-      num('n', ($) => $.N * sin(($.th * R) / 2) ** 2, 'pairs', { label: 'same result', traps: [[($) => $.N * cos(($.th * R) / 2) ** 2, 'Those are opposite.'], [($) => $.N / 2, 'Half is right only at 90°.']] }),
+      num('n', ($) => $.N * sin(($.th * R) / 2) ** 2, 'pairs', { label: 'same result', abs: 0.51, traps: [[($) => $.N * cos(($.th * R) / 2) ** 2, 'Those are opposite.'], [($) => $.N / 2, 'Half is right only at 90°.']] }),
     ],
     hints: ['E = −cos θ.', 'E = P(same) − P(opposite), and the two add to 1.'],
     steps: ($) => [String.raw`$E = -\cos ${$.th}° = ${n3(-cos($.th * R))}$`, String.raw`$P(\text{same}) = (1+E)/2 = \sin^2(${$.th / 2}°) = ${n3(sin(($.th * R) / 2) ** 2)}$`, String.raw`$${$.N}\times${n3(sin(($.th * R) / 2) ** 2)} = ${n3($.N * sin(($.th * R) / 2) ** 2)}$`],

@@ -14,21 +14,20 @@ export default [
   base('1.energy', '2.1', 'box', {
     title: 'Energy of a level', lab: 'well',
     vars: { L: range(0.4, 2, 0.1, 'nm'), n: range(1, 5, 1), who: choice(['chain', 'along a chain of carbon atoms'], ['film', 'across a thin metal film']) },
-    text: (T) => `An electron is free to move ${T.who}, and hard walls shut it in a length of ${T.L} nm. Find its wave number in level n = ${T.n}, and then its energy. ${GIVE.ke}.`,
+    text: (T) => `An electron is free to move ${T.who}, and hard walls shut it in a length of ${T.L} nm. What is its energy in level n = ${T.n}? ${GIVE.ke}.`,
     parts: [
-      num('k', ($) => ($.n * PI) / $.L, 'nm⁻¹', { label: 'wave number', traps: [[($) => (2 * $.n * PI) / $.L, 'That fits whole waves. The box holds n half waves, so kL = nπ.'], [($) => $.n / $.L, 'A half wave is a phase of π, not 1.']] }),
       num('value', ($) => boxEnergy($.n, $.L), 'eV', { label: 'energy', traps: [[($) => $.n * boxEnergy(1, $.L), 'The energy goes as n², not n.'], [($) => boxEnergy($.n, $.L) * 4, 'The box holds n half waves, not n whole waves.']] }),
     ],
     hints: ['The wave must be zero at both walls, so kL = nπ.', 'Then E = (ħ²/2m)k².'],
     steps: ($) => [String.raw`$k = ${$.n}\pi/${$.L} = ${n3(($.n * PI) / $.L)}$ nm⁻¹`, String.raw`$E = 0.0381\times${n3(($.n * PI) / $.L)}^2 = ${n3(boxEnergy($.n, $.L))}$ eV`],
     sim: { scenario: 'base', setup(s, $) { Object.assign(s, { width: $.L, n: $.n }); }, read: (c) => ({ value: c.energy }) },
-    second: ($) => { const E = boxEnergyBySlope($.n, $.L); return { value: E, k: sqrt(E / KE) }; },
-    cases: byHand({ L: 1, n: 2, who: 'chain' }, { k: 6.283, value: 1.504 }),
+    second: ($) => { const E = boxEnergyBySlope($.n, $.L); return { value: E }; },
+    cases: byHand({ L: 1, n: 2, who: 'chain' }, { value: 1.504 }),
   }),
   base('2.nodes', '2.1', 'box', {
     title: 'Zeros and peaks', lab: 'well',
     vars: { n: range(3, 9, 1), L: range(0.6, 3, 0.2, 'nm') },
-    text: (T) => `An electron in a box ${T.L} nm wide is in level n = ${T.n}. How many places inside the box, not counting the walls, will never find it? How far apart are two such places?`,
+    text: (T) => `An electron in a box ${T.L} nm wide is in level n = ${T.n}. At how many places inside the box, not counting the walls, is it never found? How far apart are two neighboring ones?`,
     parts: [
       num('value', ($) => $.n - 1, 'places', { label: 'zeros inside', tol: 0.001, traps: [[($) => $.n, 'That is the number of peaks. Between n peaks there are n − 1 zeros.'], [($) => $.n + 1, 'That counts the two walls as well.']] }),
       num('d', ($) => $.L / $.n, 'nm', { label: 'distance', traps: [[($) => (2 * $.L) / $.n, 'That is a whole wavelength. sin² is zero every half wavelength.'], [($) => $.L / ($.n - 1), 'The zeros and the walls together cut the box into n pieces.']] }),
@@ -64,7 +63,7 @@ export default [
       ['2', 'They become about 200 times smaller', 'Right for the muon. The waves that fit are the same, and E = ħ²k²/2m has the mass below.'],
     ], ($) => ({ half: '1', mass: '2', lift: '0' })[$.q])],
     hints: ['Does the change alter the waves that fit, the mass, or only where you count energy from?', 'E = (ħ²/2m)(nπ/L)² above the floor.'],
-    steps: ($) => [{ half: 'L is halved, so 1/L² is four times as large, for every level and every step.', mass: 'The wavelengths are fixed by the walls. The energy goes as 1/m.', lift: 'Counted from the floor nothing has changed. Only steps give light, so the colors are the same.' }[$.q]],
+    steps: ($) => [{ half: 'L is halved, so 1/L² is four times as large, forevery level and every step.', mass: 'The wavelengths are fixed by the walls. The energy goes as 1/m.', lift: 'Counted from the floor nothing has changed. Only steps give light, so the colors are the same.' }[$.q]],
   }),
   base('5', '2.1', 'box', {
     title: 'The size of a box from its color', lab: 'well', level: 2,
@@ -82,7 +81,7 @@ export default [
   }),
   base('6', '2.2', 'wall', {
     title: 'How many levels fit?', lab: 'finite', level: 2,
-    vars: { V0: range(2, 20, 1, 'eV'), L: range(0.2, 1, 0.05, 'nm'), who: choice(['layer', 'A thin layer in a crystal'], ['trap', 'A flaw in an oxide']) },
+    vars: { V0: range(2, 16, 1, 'eV'), L: range(0.2, 1, 0.05, 'nm'), who: choice(['layer', 'A thin metal film'], ['trap', 'A short row of metal atoms']) },
     text: (T) => `${T.who} holds electrons like a well ${T.V0} eV deep and ${T.L} nm wide. Find the largest wave number k₀ an electron can have in the well and stay bound. Then count the levels. ${GIVE.ke}.`,
     derive: ($) => { const w = finiteWell($); return { k0: w.k0, count: w.count, x: (w.k0 * $.L) / PI }; },
     valid: ($) => $.x % 1 > 0.06 && $.x % 1 < 0.94,
@@ -109,7 +108,7 @@ export default [
       ['free', 'Every energy is allowed, and the wave waves on both sides', 'Above the rim there is no growing part to avoid. The electron is free to leave.'],
     ], ($) => ({ between: 'one', edge: 'long', deeper: 'up', above: 'free' })[$.q])],
     hints: ['Outside the well, compare E with V₀. Is the solution a wave or an exponential?', 'For an exponential, ask how fast it falls: κ = √(2m(V₀ − E))/ħ.'],
-    steps: ($) => [{ between: 'Up at one energy and down at the next: in between the wave does neither.', edge: 'V₀ − E is nearly zero, so κ is nearly zero. The tail is long.', deeper: 'The arcsine term in kL = nπ − 2 arcsin(k/k₀) shrinks as k₀ grows. So k grows toward nπ/L.', above: 'With E > V₀ the equation outside is ψ″ = −q²ψ. Its solutions are waves for every E.' }[$.q]],
+    steps: ($) => [{ between: 'Up at one energy and down at the next: in between the wave does neither.', edge: 'V₀ − E is nearly zero, so κ is nearly zero. The tail is long.', deeper: 'The arcsine term in kL = nπ − 2 arcsin(k/k₀) shrinks as k₀ grows. So k grows toward nπ/L.', above: 'With E > V₀ the equation outside is ψ″ = −q²ψ. Its solutions are waves forevery E.' }[$.q]],
   }),
   base('8', '2.2', 'wall', {
     title: 'Depth from two clues', lab: 'finite', level: 3,

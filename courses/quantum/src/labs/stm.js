@@ -46,7 +46,7 @@ export default makeLab({
   gapLimit: 1e-3,
   grip,
   predictions: [
-    { id: 'stm-up', scenario: 'base', ask: 'Lift the tip by 0.1 nm, less than the size of one atom. By what factor does the current change?', apply(s) { s.z = 0.6; }, watch: [{ id: 'I', label: 'The current', get: (c) => c.I }], mode: 'factor', factors: [0.8, 0.5, 0.123], expect: { I: 0.123 }, why: 'The current goes as e^(−2κz), and κ is about 11 per nanometre. So 0.1 nm costs a factor near e^2.2, about nine. The neighbours help a little, so here it is eight.' },
+    { id: 'stm-up', scenario: 'base', ask: 'Lift the tip by 0.1 nm, less than the size of one atom. By what factor does the current change?', apply(s) { s.z = 0.6; }, watch: [{ id: 'I', label: 'The current', get: (c) => c.I }], mode: 'factor', factors: [0.8, 0.5, 0.123], expect: { I: 0.123 }, why: 'The current goes as e^(−2κz), and κ is about 11 per nanometre. So 0.1 nm costs a factor near e^2.2, about nine. The neighbors help a little, so here it is eight.' },
     { id: 'stm-phi', scenario: 'base', ask: 'Use a metal that lets its electrons go more easily, with a work function of 2.5 eV in place of 4.5 eV. Is the current more or less touchy about height?', apply(s) { s.phi = 2.5; }, watch: [{ id: 'f', label: 'The factor per 0.1 nm', get: (c) => c.per }], mode: 'dir', expect: { f: 'smaller' }, why: 'The barrier is lower, so κ is smaller and the wave reaches farther. Height matters less.' },
   ],
   draw(canvas, s, c, { blind = false } = {}) {

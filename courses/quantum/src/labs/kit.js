@@ -133,7 +133,7 @@ export const samples = (f, a, b, n = 240) => Array.from({ length: n + 1 }, (_, i
 const still = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Makes a lab. `sliders` and `scenarios` are data: each scenario holds a value for every key. `clock`
+ * Makes a lab. `sliders` and `scenarios` are data: each scenario holds a value forevery key. `clock`
  * gives a lab that moves its time key, end and rate. `live` and `read` return [name, value] rows.
  * `verify(state)` is the second method: the largest relative gap it finds. The tests run it.
  */

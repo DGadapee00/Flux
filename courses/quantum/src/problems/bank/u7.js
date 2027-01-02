@@ -144,7 +144,7 @@ export default [
     cases: byHand({ a: 1, d: 0.6, v: 0.4 }, { hi: 1.8, lo: 0.8 }),
   }),
   base('10', '7.3', 'linked', {
-    title: 'Hydrogen in a field',
+    title: 'One electron in an electric field',
     vars: { F: range(1, 20, 1), Z: choice([1, 'hydrogen'], [2, 'a helium ion with one electron (Z = 2)']) },
     text: (T, $) => `An electric field of ${T.F} × 10⁶ V/m acts on ${T.Z} in its level n = 2. It links 2s and 2p (m = 0), which share one energy, with v = 3eFa₀/Z, and a₀ = 5.29 × 10⁻¹¹ m. How large is v? How far apart do the two new levels lie?`,
     derive: ($) => ({ v: (3 * $.F * 1e6 * BOHR * 1e-9) / $.Z }),
@@ -191,7 +191,7 @@ export default [
   base('13', '7.4', 'slices', {
     title: 'Pulled through a triangle', lab: 'alpha', level: 2,
     vars: { phi: range(2, 5.5, 0.25, 'eV'), F: range(3, 10, 0.5, 'V/nm'), who: choice(['metal', 'Electrons in a metal tip'], ['chip', 'Electrons in the gate of a chip']) },
-    valid: ($) => { const G = fieldExponent($.phi, $.F); return G > 4 && G < 32; },
+    valid: ($) => { const G = fieldExponent($.phi, $.F); return G > 4 && G < 32 && ($.who === 'metal' || $.phi < 3.6); },
     text: (T) => `${T.who} need ${T.phi} eV to get out. A field of ${T.F} V/nm bends the wall into a triangle. How thick is the wall where they go through? What is the exponent G? Take the electron’s own mass, with √(2m)/ħ = 5.123 per nm for each √eV.`,
     derive: ($) => ({ d: $.phi / $.F, G: fieldExponent($.phi, $.F) }),
     parts: [
@@ -264,7 +264,7 @@ export default [
   base('18', '7.5', 'fine', {
     title: 'How far does it shift?', level: 2,
     vars: { n: range(1, 4, 1), jj: choice([1, '1/2'], [3, '3/2'], [5, '5/2']), Z: choice([1, 'hydrogen'], [2, 'a helium ion with one electron (Z = 2)'], [3, 'a lithium ion with one electron (Z = 3)']) },
-    valid: ($) => ($.jj + 1) / 2 <= $.n,
+    valid: ($) => ($.jj + 1) / 2 <= $.n && ($.n > 1 || $.Z > 1),
     text: (T, $) => `Take the level n = ${T.n}, j = ${T.jj} of ${T.Z}. What is its energy before fine structure? By how much does fine structure shift it? Use −13.6 eV for the lowest level of hydrogen and ΔE = E_n (α²Z²/n²)(n/(j + ½) − ¾), with α = 1/137.04.`,
     derive: ($) => { const j = $.jj / 2; const E = (-RYDBERG * $.Z ** 2) / $.n ** 2; return { j, E, d: fine($.n, j, $.Z) * 1e6 }; },
     parts: [

@@ -15,17 +15,16 @@ function rk4Walk(rate, w) { let y = [1]; for (let i = 0; i < 400; i++) y = rk4((
 export default [
   base('5', '3.1', 'edge', {
     title: 'Current in a beam',
-    vars: { E: range(1, 20, 1, 'eV'), n: range(1, 9, 1), ask: choice(['gun', 'An electron gun'], ['ring', 'A heated wire and a grid']) },
-    text: (T) => `${T.ask} sends out a steady beam of electrons of ${T.E} eV. On average there are ${T.n} electrons in each millimetre of the beam. Find their speed, and how many pass a point each second. ${GIVE.ke}, and $\\hbar/m = 0.1158$ nm²/fs.`,
+    vars: { E: range(1, 20, 1, 'eV'), n: range(2, 9, 1), ask: choice(['gun', 'An electron gun'], ['ring', 'A heated wire and a grid']) },
+    text: (T) => `${T.ask} sends out a steady beam of electrons of ${T.E} eV. On average there are ${T.n} electrons in each millimetre of the beam. How many pass a point each second? ${GIVE.ke}, and $\\hbar/m = 0.1158$ nm²/fs.`,
     derive: ($) => ({ v: speed(waveNumber($.E)) }),
     parts: [
-      num('v', ($) => $.v, 'nm/fs', { label: 'speed', traps: [[($) => $.v / 2, 'ħk/2m is the speed of the ripples. The electrons move at ħk/m.'], [($) => waveNumber($.E), 'That is the wave number. Multiply by ħ/m.']] }),
-      num('j', ($) => $.n * 1000 * $.v * 1e6, 'per second', { label: 'electrons each second', traps: [[($) => ($.n * 1000) / ($.v * 1e6), 'The current is density times speed.'], [($) => $.n * $.v * 1e6, 'Turn the density into a count per metre, or the speed into millimetres per second.']] }),
+      num('value', ($) => $.n * 1000 * $.v * 1e6, 'per second', { label: 'electrons each second', traps: [[($) => $.n * 500 * $.v * 1e6, 'ħk/2m is the speed of the ripples. The electrons move at ħk/m.'], [($) => $.n * $.v * 1e6, 'Turn the density into a count per metre, or the speed into millimetres per second.']] }),
     ],
     hints: ['k = √(E/(ħ²/2m)), and v = (ħ/m)k.', 'Count per length, times length per second. 1 nm/fs is 10⁶ m/s.'],
     steps: ($) => [String.raw`$k = \sqrt{${$.E}/0.0381} = ${n3(waveNumber($.E))}$ nm⁻¹`, String.raw`$v = 0.1158\times${n3(waveNumber($.E))} = ${n3($.v)}$ nm/fs $= ${n3($.v * 1e6)}$ m/s`, String.raw`$j = ${$.n * 1000}\text{ per m}\times${n3($.v * 1e6)}\text{ m/s} = ${n3($.n * 1e9 * $.v)}$ per second`],
-    second: ($) => { const v = sqrt((2 * $.E * 1.602176634e-19) / 9.1093837139e-31); return { v: v / 1e6, j: $.n * 1000 * v }; },
-    cases: byHand({ E: 5, n: 2, ask: 'gun' }, { v: 1.326, j: 2.65e9 }),
+    second: ($) => { const v = sqrt((2 * $.E * 1.602176634e-19) / 9.1093837139e-31); return { value: $.n * 1000 * v }; },
+    cases: byHand({ E: 5, n: 2, ask: 'gun' }, { value: 2.65e9 }),
   }),
   base('6', '3.1', 'edge', {
     title: 'Turned back by a step',
@@ -181,7 +180,7 @@ export default [
   base('12', '3.4', 'thick', {
     title: 'Read the height from the current', lab: 'stm', level: 2,
     vars: { phi: range(3, 6, 0.1, 'eV'), f: range(2, 50, 1), way: choice(['up', 'falls'], ['down', 'grows']) },
-    text: (T) => `The tip of a tunnelling microscope is held at a fixed height while it moves sideways. The work function is ${T.phi} eV. The current ${T.way} by a factor of ${T.f}. Find κ in the gap, and by how much the surface has come closer or moved away, in picometres. ${GIVE.ke}.`,
+    text: (T) => `The tip of a tunneling microscope is held at a fixed height while it moves sideways. The work function is ${T.phi} eV. The current ${T.way} by a factor of ${T.f}. Find κ in the gap, and by how much the surface has come closer or moved away, in picometres. ${GIVE.ke}.`,
     parts: [
       num('k', ($) => workKappa($.phi), 'nm⁻¹', { label: 'κ', traps: [[($) => $.phi / KE, 'Take the root.'], [($) => 2 * workKappa($.phi), 'That is 2κ, the rate for the current. The question is for κ of the wave.']] }),
       num('d', ($) => (1000 * log($.f)) / (2 * workKappa($.phi)), 'pm', { label: 'change in distance', traps: [[($) => (1000 * log($.f)) / workKappa($.phi), 'The current goes as the wave squared, e^(−2κd).'], [($) => (1000 * Math.log10($.f)) / (2 * workKappa($.phi)), 'Use the natural logarithm.']] }),
@@ -194,12 +193,12 @@ export default [
   base('13', '3.4', 'thick', {
     title: 'What the tip feels', kind: 'conceptual', lab: 'stm',
     vars: {},
-    text: () => 'A tunnelling microscope scans a clean metal. Tick every true statement.',
+    text: () => 'A tunneling microscope scans a clean metal. Tick every true statement.',
     parts: [ticks('a', 'true statements', [
       ['exp', 'Halving the gap raises the current far more than twofold', 'True. The gap stands in an exponent.'],
       ['last', 'Nearly all the current runs through the one atom at the end of the tip', 'True. An atom 0.2 nm farther back gives almost a hundred times less.'],
       ['phi', 'A metal with a lower work function gives a slower fall of the current with height', 'True. κ goes as the root of φ.'],
-      ['touch', 'The tip must touch the surface for a current to flow', 'False. The electrons cross the empty gap by tunnelling. Touching would spoil the tip.'],
+      ['touch', 'The tip must touch the surface for a current to flow', 'False. The electrons cross the empty gap by tunneling. Touching would spoil the tip.'],
       ['light', 'It sees atoms because its light has a short wavelength', 'False. It uses no light. It feels a current.'],
     ], ['exp', 'last', 'phi'])],
     hints: ['I goes as e^(−2κz), with κ near 11 nm⁻¹ for most metals.', 'Compare an atom at z with one at z + 0.2 nm.'],
@@ -250,13 +249,13 @@ export default [
   base('17', '3.5', 'share', {
     title: 'A beam of two energies', level: 3,
     vars: { a: range(2, 5, 0.5, 'eV'), d: range(0.5, 1.5, 0.5, 'eV'), f: range(20, 80, 10, '%'), w: range(0.1, 0.3, 0.05, 'nm'), q: choice(['gun', 'An electron source'], ['tip', 'A heated tip']) },
-    text: (T, $) => `${T.q} gives each electron a wave that is a mix of two energies: a chance of ${T.f}% for ${T.a} eV and the rest for ${$.a + $.d} eV, which is ${T.d} eV more. It meets a barrier 8 eV high and ${T.w} nm thick. What is the chance to pass? And what fraction of those that pass have the higher energy? ${GIVE.ke}.`,
+    text: (T, $) => `${T.q} gives each electron a wave that is a mix of two energies: a chance of ${T.f}% for ${T.a} eV and the rest for ${$.a + $.d} eV, which is ${T.d} eV more. It meets a barrier 8 eV high and ${T.w} nm thick. Use the full barrier formula. What is the chance to pass? And what fraction of those that pass have the higher energy? ${GIVE.ke}.`,
     derive: ($) => { const [A, B] = [transmission({ E: $.a, V: 8, w: $.w }), transmission({ E: $.a + $.d, V: 8, w: $.w })]; const p = $.f / 100; const P = p * A + (1 - p) * B; return { A, B, p, P }; },
     parts: [
       num('P', ($) => $.P, '', { label: 'chance to pass', traps: [[($) => ($.A + $.B) / 2, 'Weigh each energy by its chance.'], [($) => $.B, 'That is the chance at the higher energy alone.']] }),
       num('h', ($) => ((1 - $.p) * $.B) / $.P, '', { label: 'fraction with the higher energy', traps: [[($) => 1 - $.p, 'That is the fraction that arrives. The barrier lets the faster ones pass more often.'], [($) => $.B / ($.A + $.B), 'Weigh each by how many arrive.']] }),
     ],
-    hints: ['Find T for each energy, with κ from 8 eV minus that energy.', 'P = p₁T₁ + p₂T₂.', 'Of those that pass, the faster ones are p₂T₂ out of P.'],
+    hints: ['Find T for each energy E: 1/T = 1 + V² sinh²(κw)/(4E(V − E)), with κ from 8 eV minus E.', 'P = p₁T₁ + p₂T₂.', 'Of those that pass, the faster ones are p₂T₂ out of P.'],
     steps: ($) => [String.raw`$T_1 = ${n3($.A)}$ at ${$.a} eV, and $T_2 = ${n3($.B)}$ at ${$.a + $.d} eV`, String.raw`$P = ${n3($.p)}\times${n3($.A)} + ${n3(1 - $.p)}\times${n3($.B)} = ${n3($.P)}$`, String.raw`$${n3((1 - $.p) * $.B)}/${n3($.P)} = ${n3(((1 - $.p) * $.B) / $.P)}$`],
     second: ($) => { const t = (E) => transmissionByShot({ E, V: 8, w: $.w }).T; const [x, y] = [$.p * t($.a), (1 - $.p) * t($.a + $.d)]; return { P: x + y, h: y / (x + y) }; },
     cases: byHand({ a: 4, d: 1, f: 50, w: 0.2, q: 'gun' }, { P: 0.0834, h: 0.614 }),

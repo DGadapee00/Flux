@@ -36,7 +36,7 @@ export default [
     text: (T) => `A tiny crystal is a cube with sides of ${T.L} nm. An electron in it acts as if its mass were ${T.m} of the free mass. How far apart are its two lowest levels? What wavelength lifts it from one to the other? For a free electron π²ħ²/2m = 0.376 eV·nm². ${LIGHT}`,
     derive: ($) => ({ E: (3 * UNIT) / $.m / $.L ** 2 }),
     parts: [
-      num('E', ($) => $.E, 'eV', { label: 'step', traps: [[($) => $.E * $.m, 'A lighter particle has more energy. Divide by 0.07, or whatever the mass is.'], [($) => 2 * $.E, 'That is the energy of the second level. Subtract the first.']] }),
+      num('E', ($) => $.E, 'eV', { label: 'step', traps: [[($) => $.E * $.m, 'A lighter particle has more energy. Divide by the mass ratio. Do not multiply.'], [($) => 2 * $.E, 'That is the energy of the second level. Subtract the first.']] }),
       num('lam', ($) => HC / $.E, 'nm', { label: 'wavelength', traps: [[($) => HC / (2 * $.E), 'The photon pays for the step, not for the whole of the second level.'], [($) => HC / ($.E * $.m), 'The mass in the crystal belongs in the energy.']] }),
     ],
     hints: ['The lowest levels have n² sums 3 and 6.', 'λ = hc/ΔE.'],
@@ -197,7 +197,7 @@ export default [
     derive: ($) => { const hi = $.lo + $.up; return { hi, E: bohrEnergy(hi, $.Z) - bohrEnergy($.lo, $.Z) }; },
     parts: [
       num('E', ($) => $.E, 'eV', { label: 'photon energy', traps: [[($) => -bohrEnergy($.lo, $.Z), 'That would free the electron. Subtract the upper level.'], [($) => (RYDBERG * $.Z ** 2) / ($.hi - $.lo) ** 2, 'Take 1/n² for each level, then subtract.']] }),
-      num('lam', ($) => HC / $.E, 'nm', { label: 'wavelength', traps: [[($) => -HC / bohrEnergy($.lo, $.Z), 'Use the difference between the levels.'], [($) => (HC / $.E) * ($.Z === 2 ? 4 : 2), 'Check the charge: the levels go as Z².']] }),
+      num('lam', ($) => HC / $.E, 'nm', { label: 'wavelength', traps: [[($) => -HC / bohrEnergy($.lo, $.Z), 'Use the difference between the levels.'], [($) => (HC / $.E) * ($.Z === 2 ? 4 : 0.25), 'Check the charge: the levels go as Z².']] }),
     ],
     hints: ['ΔE = 13.6 Z² (1/n₁² − 1/n₂²) eV.', 'λ = hc/ΔE.'],
     steps: ($) => [String.raw`$\Delta E = 13.6\times${$.Z ** 2}\left(\frac1{${$.lo ** 2}}-\frac1{${$.hi ** 2}}\right) = ${n3($.E)}$ eV`, String.raw`$\lambda = 1240/${n3($.E)} = ${n3(HC / $.E)}$ nm`],
@@ -292,7 +292,9 @@ export default [
   }),
   base('20', '5.5', 'shells', {
     title: 'An electron in the nucleus', level: 3,
-    vars: { Z: choice([1, 'hydrogen atom (Z = 1)'], [2, 'helium ion with one electron (Z = 2)'], [6, 'carbon ion with one electron (Z = 6)']), rn: range(1, 3, 0.1, 'fm') },
+    vars: { Z: choice([1, 'hydrogen atom (Z = 1)'], [2, 'helium ion with one electron (Z = 2)'], [6, 'carbon ion with one electron (Z = 6)']), rn: range(0.8, 3.2, 0.1, 'fm') },
+    // Near the measured sizes of these nuclei.
+    valid: ($) => { const [lo, hi] = { 1: [0.8, 1.2], 2: [1.6, 2.2], 6: [2.4, 3.2] }[$.Z]; return $.rn > lo - 0.01 && $.rn < hi + 0.01; },
     text: (T) => `Treat the nucleus of a ${T.Z} as a ball of radius ${T.rn} fm. The electron is in the lowest state. What is the chance that it is inside the nucleus? What is the chance if it is in 2s? ${A0} At the nucleus the 2s density is one eighth of the 1s density.`,
     derive: ($) => { const s = ($.Z * $.rn * 1e-6) / BOHR; return { s, P: (4 / 3) * s ** 3 }; },
     parts: [

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import test from 'node:test';
 import { outcomes, run } from '@flux/shells/engineering/predict.js';
 import { mathProse } from '@flux/shells/engineering/shared.js';
+import { alphaDecay, touching } from '@flux/subjects/physics/qm-approx.js';
 import katex from 'katex';
 import { CHAPTER_ORDER, EXAMS, LAB_META } from '../src/data/catalog.js';
 import { courseHash, parseRoute } from '../src/engine/router.js';
@@ -186,6 +187,45 @@ async function checkProblem(p) {
   }
   for (const [key, n] of Object.entries(missed)) assert.ok(n <= seeds / 2, `${p.id} ${key} lands on the answer in ${n} of ${seeds} versions`);
 }
+
+test('the first problem of a unit is one number, called value, so that a first try is recorded', () => {
+  for (const { id } of EXAMS.slice(0, 4)) {
+    const chapters = CHAPTER_ORDER.filter((c) => c.startsWith(id.slice(1)));
+    const first = PROBLEMS.find((p) => p.exam === id && p.ch === chapters[0]);
+    assert.deepEqual(first.parts.map((x) => [x.id, x.kind]), [['value', 'numeric']], first.id);
+  }
+});
+
+test('no number asked for is always the same, and none is printed in its own question', () => {
+  const bad = [];
+  for (const p of PROBLEMS) {
+    const seen = {};
+    for (let seed = 0; seed < 40; seed++) {
+      const inst = instance(p, seed);
+      const printed = (render(inst).text.replace(/−/g, '-').match(/-?\d+(\.\d+)?%?/g) || []).map((x) => (x.endsWith('%') ? Number(x.slice(0, -1)) / 100 : Number(x)));
+      for (const part of numeric(p)) {
+        const want = part.get(inst.$);
+        const at = (seen[part.id] ??= { all: new Set(), shown: 0 });
+        at.all.add(want.toPrecision(4));
+        if (Math.abs(want) > 1e-9 && printed.some((x) => Math.abs(x - want) < 1e-3 * Math.abs(want))) at.shown++;
+      }
+    }
+    for (const [id, { all, shown }] of Object.entries(seen)) {
+      if (all.size < 2) bad.push(`${p.id} ${id} never varies`);
+      if (shown > 8) bad.push(`${p.id} ${id} is printed in ${shown} of 40 versions`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('the half-lives in the notes are the ones the model gives', () => {
+  const html = read(NOTES.u7);
+  const day = 86400;
+  for (const [row, Zd, A, Q, said] of [['Uranium-238', 90, 234, 4.27, 4.6e9 * 365.25 * day], ['Uranium-234', 90, 230, 4.86, 155e3 * 365.25 * day], ['Polonium-212', 82, 208, 8.95, 65e-9], ['Polonium-210', 82, 206, 5.41, 3.3 * day]]) {
+    assert.ok(html.includes(`<td>${row}, ${Q} MeV</td>`), row);
+    near(alphaDecay({ Q, Zd, A, R: touching(A) }).half, said, 0.03, row);
+  }
+});
 
 test('most problems vary in what is asked, and not only in their numbers', () => {
   const varied = PROBLEMS.filter((p) => p.variety || Object.values(p.vars).some((v) => v.type === 'choice' && v.options.some((o) => typeof o.value !== 'number')));

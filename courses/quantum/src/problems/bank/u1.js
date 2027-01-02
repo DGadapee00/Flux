@@ -12,23 +12,18 @@ export default [
   base('5', '1.1', 'born', {
     title: 'Make the total chance one',
     vars: { L: range(0.2, 3, 0.1, 'nm'), shape: choice(['flat', 'the same value A everywhere in the region'], ['sine', 'A sin(πx/L), half a wave that is zero at both ends']) },
-    text: (T) => `An electron is somewhere between x = 0 and x = L, with L = ${T.L} nm. Inside, ψ is ${T.shape}. Outside it is zero. Find A, and say what unit it has.`,
+    text: (T) => `An electron is somewhere between x = 0 and x = L, with L = ${T.L} nm. Inside, ψ is ${T.shape}. Outside it is zero. Find A.`,
     parts: [
-      num('A', ($) => sqrt(($.shape === 'flat' ? 1 : 2) / $.L), '1/√nm', { label: 'A', traps: [[($) => ($.shape === 'flat' ? 1 : 2) / $.L, 'That is A². Take the square root.'], [($) => sqrt(($.shape === 'flat' ? 2 : 1) / $.L), 'The average of sin² over half a wave is 1/2. The average of a constant is the constant.']] }),
-      pick('u', 'why that unit?', [
-        ['area', '|ψ|² times a length must be a plain number, so |ψ|² is a chance per nanometre', 'Yes. So ψ goes as one over the square root of a length.'],
-        ['amp', 'ψ is a displacement, and A is its height', 'Nothing is displaced. ψ is not a shape in space that you could measure with a ruler.'],
-        ['none', 'It should have no unit, since a probability has none', 'The probability is |ψ|² times a width. |ψ|² alone must carry one over length.'],
-      ], 'area'),
+      num('value', ($) => sqrt(($.shape === 'flat' ? 1 : 2) / $.L), '1/√nm', { label: 'A', traps: [[($) => ($.shape === 'flat' ? 1 : 2) / $.L, 'That is A². Take the square root.'], [($) => sqrt(($.shape === 'flat' ? 2 : 1) / $.L), 'The average of sin² over half a wave is 1/2. The average of a constant is the constant.']] }),
     ],
     hints: ['Write the total chance: A² times the integral of the shape squared, set to 1.', 'For the constant the integral is L. For sin² over half a wave it is L/2.'],
-    steps: ($) => [$.shape === 'flat' ? String.raw`$\int_0^L A^2\,dx = A^2L = 1$` : String.raw`$\int_0^L A^2\sin^2(\pi x/L)\,dx = A^2L/2 = 1$`, String.raw`$A = \sqrt{${$.shape === 'flat' ? 1 : 2}/${$.L}} = ${n3(sqrt(($.shape === 'flat' ? 1 : 2) / $.L))}$ per square root of a nanometre.`],
-    second: ($) => ({ A: 1 / sqrt(simpson((x) => ($.shape === 'flat' ? 1 : Math.sin((PI * x) / $.L) ** 2), 0, $.L, 400)) }),
-    cases: byHand({ L: 0.5, shape: 'sine' }, { A: 2, u: 'area' }),
+    steps: ($) => [$.shape === 'flat' ? String.raw`$\int_0^L A^2\,dx = A^2L = 1$` : String.raw`$\int_0^L A^2\sin^2(\pi x/L)\,dx = A^2L/2 = 1$`, String.raw`$A = \sqrt{${$.shape === 'flat' ? 1 : 2}/${$.L}} = ${n3(sqrt(($.shape === 'flat' ? 1 : 2) / $.L))}$ per square root of a nanometre.`, '|ψ|² times a length is a plain number. So |ψ|² is a chance per nanometre, and ψ goes as one over the root of a length.'],
+    second: ($) => ({ value: 1 / sqrt(simpson((x) => ($.shape === 'flat' ? 1 : Math.sin((PI * x) / $.L) ** 2), 0, $.L, 400)) }),
+    cases: byHand({ L: 0.5, shape: 'sine' }, { value: 2 }),
   }),
   base('6', '1.1', 'born', {
     title: 'Could this be a wave function?', kind: 'conceptual', level: 2,
-    vars: { f: choice(['edge', 'zero for x below 0, and then e^(−x/d) from x = 0 on, with a jump at 0'], ['grow', 'e^(+x/d) for every x, growing to the right'], ['bell', 'e^(−x²/d²) for every x'], ['plane', 'e^(ikx) for every x']) },
+    vars: { f: choice(['edge', 'zero for x below 0, and then e^(−x/d) from x = 0 on, with a jump at 0'], ['grow', 'e^(+x/d) forevery x, growing to the right'], ['bell', 'e^(−x²/d²) forevery x'], ['plane', 'e^(ikx) forevery x']) },
     text: (T) => `A friend proposes this ψ for a free electron, up to a constant in front: ${T.f}. The length d is 0.3 nm. Is it allowed?`,
     parts: [pick('a', 'the verdict', [
       ['yes', 'Allowed: it has no jump, and its total area under |ψ|² is finite', 'That is the bell. A constant in front can then make the area 1.'],
@@ -42,10 +37,11 @@ export default [
   base('7', '1.1', 'born', {
     title: 'The chance in a window', lab: 'chance', level: 2,
     vars: { shape: choice(['one', '√2 sin(πx)'], ['two', '√2 sin(2πx)']), a: range(0.05, 0.6, 0.05, 'nm'), w: range(0.05, 0.3, 0.05) },
+    valid: ($) => chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P > 0.02,
     text: (T, $) => `An electron lives between x = 0 and 1 nm. Its wave function there is ψ = ${T.shape}, with x in nm. What is the chance of finding it between ${T.a} nm and ${Number(($.a + $.w).toFixed(2))} nm? Then say how many of 500 runs should find it there.`,
     parts: [
       num('P', ($) => chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P, '', { label: 'the chance', traps: [[($) => $.w, 'That would be right if the chance were spread evenly. Here it follows sin².'], [($) => SHAPES[$.shape].psi($.a + $.w / 2) ** 2, 'That is the height of |ψ|² in the middle. Multiply by a width.']] }),
-      num('N', ($) => 500 * chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P, 'runs', { label: 'runs out of 500', traps: [[($) => 500 * $.w, 'That spreads the runs evenly over the region.'], [($) => chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P, 'That is the chance for one run.']] }),
+      num('N', ($) => 500 * chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P, 'runs', { label: 'runs out of 500', abs: 0.51, traps: [[($) => 500 * $.w, 'That spreads the runs evenly over the region.'], [($) => chance({ shape: $.shape, a: $.a, b: $.a + $.w }).P, 'That is the chance for one run.']] }),
     ],
     hints: ['Integrate 2 sin² over the window. Use sin²u = (1 − cos 2u)/2.', 'For n humps, the integral from 0 to x is x − sin(2πnx)/(2πn).'],
     steps: ($) => { const n = $.shape === 'one' ? 1 : 2; const S = SHAPES[$.shape]; const b = $.a + $.w; return [String.raw`The chance to the left of $x$ is $x - \frac{\sin(${2 * n}\pi x)}{${2 * n}\pi}$.`, String.raw`At ${n3(b)} nm it is $${n3(S.upTo(b))}$. At ${n3($.a)} nm it is $${n3(S.upTo($.a))}$.`, String.raw`$P = ${n3(S.upTo(b) - S.upTo($.a))}$. Of 500 runs, about ${Math.round(500 * (S.upTo(b) - S.upTo($.a)))}.`]; },
@@ -139,7 +135,7 @@ export default [
     text: (T) => `Here is all you know at one moment: ${T.f}. What is the mean momentum?`,
     parts: [pick('a', 'the mean momentum', [
       ['zero', 'Zero. The slope of a real ψ gives as much to the left as to the right', 'For a real ψ the average of −iħψ dψ/dx would be imaginary. An average momentum is real, so it must be zero.'],
-      ['right', 'To the right, ħk', 'The phase winds forward as x grows. Each ripple is a step of momentum ħk to the right.'],
+      ['right', 'To the right, ħk', 'The phase winds forward as x grows. So p̂ gives +ħk.'],
       ['left', 'To the left, ħk in size', 'The phase winds the other way, so p̂ gives −ħk.'],
     ], ($) => ({ real: 'zero', plane: 'right', minus: 'left' })[$.f])],
     hints: ['Momentum lives in the phase of ψ, not in its size.', 'Apply −iħ d/dx to the factor e^(±ikx).'],
