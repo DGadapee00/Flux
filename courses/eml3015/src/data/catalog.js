@@ -58,6 +58,15 @@ export const EXAMS = [
     labs: ['pipe', 'headloss', 'network', 'pump'],
     coming: [],
   },
+  {
+    id: 'u7',
+    n: 7,
+    title: 'Boundary layers, drag, and lift',
+    chapters: '7.1–7.3',
+    date: 'Unit 7',
+    labs: ['layer', 'drag', 'airfoil'],
+    coming: [],
+  },
 ];
 
 export const LAB_META = {
@@ -79,10 +88,11 @@ export const LAB_META = {
   pump: { id: 'pump', exam: 'u6', title: 'Pump & system' },
   'pi-groups': { id: 'pi-groups', exam: 'u5', title: 'Buckingham Pi' },
   model: { id: 'model', exam: 'u5', title: 'Model' },
-  layer: { id: 'layer', exam: 'u3', title: 'Boundary layer' },
+  layer: { id: 'layer', exam: 'u7', title: 'Boundary layer' },
   capillary: { id: 'capillary', exam: 'u1', title: 'Capillary' },
   float: { id: 'float', exam: 'u2', title: 'Floating' },
-  drag: { id: 'drag', exam: 'u3', title: 'Drag' },
+  drag: { id: 'drag', exam: 'u7', title: 'Drag' },
+  airfoil: { id: 'airfoil', exam: 'u7', title: 'Airfoil & lift' },
 };
 
 export const CHAPTER_TITLES = {
@@ -107,6 +117,9 @@ export const CHAPTER_TITLES = {
   6.2: 'Darcy-Weisbach head loss and Colebrook',
   6.3: 'Parallel pipes and networks',
   6.4: 'Pump curves, operating point, and NPSHa',
+  7.1: 'Flat-plate boundary layers',
+  7.2: 'Bluff-body drag and the drag crisis',
+  7.3: 'Airfoil lift, induced drag, and stall',
   4: 'Effects of pressure',
   5: 'Effects of shear',
   6: 'Prediction of fluid flows',

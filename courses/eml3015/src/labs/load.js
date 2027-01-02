@@ -25,6 +25,7 @@ const loaders = {
   capillary: () => import('./capillary.js'),
   float: () => import('./float.js'),
   drag: () => import('./drag.js'),
+  airfoil: () => import('./airfoil.js'),
 };
 
 const labs = createLabLoader(loaders);

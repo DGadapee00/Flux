@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boundary layers, drag, and lift</title>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">EML 3015 · Fluids · Unit 7 · External flow, separation, and wings</div>
+  <h1>Boundary layers, drag, and lift</h1>
+  <p class="lede">How viscosity confines itself to a thin layer hugging a flat plate, why dimples make a golf ball fly farther, and how circulation around a wing generates lift at the price of induced drag.</p>
+  <div class="legend">
+    <span><i style="background:var(--field)"></i>Worked example</span>
+    <span><i style="background:var(--field-soft);outline:1px solid var(--field)"></i>Derivation</span>
+    <span><i style="background:var(--copper)"></i>Common mistake</span>
+    <span><i style="background:var(--ok)"></i>Key idea</span>
+  </div>
+  <nav class="toc" aria-label="Contents">
+    <h3>Part I · Viscous layer and bluff bodies</h3>
+    <a href="#s1"><span>1</span>Flat-plate boundary layers</a>
+    <a href="#s2"><span>2</span>Bluff-body drag and the drag crisis</a>
+    <h3>Part II · Wings</h3>
+    <a href="#s3"><span>3</span>Airfoil lift, induced drag, and stall</a>
+    <h3>Reference</h3>
+    <a href="#s4"><span>4</span>Formula sheet</a>
+  </nav>
+</header>
+<main>
+
+<div class="part">
+  <div class="eyebrow">Part I</div>
+  <h2>Viscous layer and bluff bodies</h2>
+</div>
+
+<section class="topic" id="s1">
+<h2><span class="n">1</span>Flat-plate boundary layers</h2>
+<p class="lead-in">At high Reynolds number, why does air still slow down to zero speed right against an aircraft wing?</p>
+<p>No-slip holds at every solid wall. Fluid slows inside a thin <b>boundary layer</b> of thickness \(\delta(x)\), outside which the stream behaves almost inviscidly.</p>
+<figure class="fig"><svg viewBox="0 0 360 125" role="img" aria-label="Flat plate with growing boundary layer curve delta(x), dashed displacement thickness delta*, and velocity profile arrow.">
+  <line x1="28" y1="96" x2="336" y2="96" stroke="var(--text, #e8eaf0)" stroke-width="2.5"/>
+  <path d="M 28 96 Q 130 50 326 24" fill="none" stroke="var(--blue, #5b9cf6)" stroke-width="2.2"/>
+  <path d="M 28 96 Q 130 78 326 70" fill="none" stroke="var(--gold, #e5b84b)" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="320" y="20" fill="var(--blue, #5b9cf6)" text-anchor="end" font-size="9">δ (99% edge)</text>
+  <text x="320" y="65" fill="var(--gold, #e5b84b)" text-anchor="end" font-size="9">δ* (displacement)</text>
+  <text x="180" y="114" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">x along plate (grows as √x)</text>
+</svg><figcaption>The Blasius boundary layer thickens as \(\sqrt{x}\). Both \(\delta^*\) and momentum thickness \(\theta\) share the same scaling.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Solving the similarity Blasius equation \(f''' + \tfrac12 f f'' = 0\) yields the three thicknesses and average friction coefficient for laminar flow (\(\mathrm{Re}_x = Ux/\nu < 5\times 10^5\)):</p>
+\[
+\delta = \frac{4.91\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \delta^* = \frac{1.72\,x}{\sqrt{\mathrm{Re}_x}}, \qquad \theta = \frac{0.664\,x}{\sqrt{\mathrm{Re}_x}}, \qquad C_f = \frac{1.328}{\sqrt{\mathrm{Re}_L}}.
+\]
+<p>Here \(\delta^*\) measures how far streamlines shift outward due to slowed wall fluid, and \(\theta\) measures the momentum deficit that equals total plate drag per unit width.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · air at 5 m/s along a 1 m plate</span>
+<p>Air (\(\nu = 1.54\times 10^{-5}\) m²/s) flows at 5 m/s along a smooth 1 m flat plate.</p>
+<ol>
+<li><b>Check transition.</b> \(\mathrm{Re}_L = 3.25\times 10^5 < 5\times 10^5\): the whole plate is laminar.</li>
+<li><b>Compute thicknesses.</b> \(\delta = 8.61\) mm, \(\delta^* = 3.02\) mm, and \(\theta = 1.16\) mm at \(x = 1\) m.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · transition at 10 m/s</span>
+<p>Double air speed to 10 m/s on the same 1 m plate.</p>
+<ol>
+<li><b>Locate transition.</b> \(\mathrm{Re}_x = 5\times 10^5\) occurs at \(x_{\text{tr}} = 0.769\) m.</li>
+<li><b>Thickness at transition.</b> \(\delta = 5.34\) mm, thinner because faster flow carries fluid past before momentum diffuses as far.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Assuming \(\delta\) halves when \(U\) doubles, or doubles when \(x\) doubles. Both enter under a square root: \(\delta \propto \sqrt{x/U}\).</p>
+</div>
+</section>
+
+<section class="topic" id="s2">
+<h2><span class="n">2</span>Bluff-body drag and the drag crisis</h2>
+<p class="lead-in">How can kicking a smooth football faster actually cut the drag force acting against it?</p>
+<p>When the boundary layer trips from laminar to turbulent around \(\mathrm{Re} \approx 3\times 10^5\), turbulent mixing feeds momentum to the wall. The layer clings farther around the back of the ball, shrinking the low-pressure wake and plunging \(C_D\) from ~0.4 to ~0.1.</p>
+<div class="box why"><span class="tag">Derivation</span>
+<p>Drag force combines friction and pressure (wake) drag through the drag coefficient:</p>
+\[
+F_D = \tfrac12 C_D \rho V^2 A, \qquad A = \frac{\pi D^2}{4} \text{ (sphere)}.
+\]
+<p>For a dimpled golf ball, surface roughness trips the boundary layer early around \(\mathrm{Re} \approx 6\times 10^4\), cutting drag sharply across normal launch speeds.</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · smooth football past its crisis</span>
+<p>A 220 mm smooth football speeds up from 15 m/s to 25 m/s in air (\(\rho = 1.2\) kg/m³).</p>
+<ol>
+<li><b>Below crisis (15 m/s).</b> \(\mathrm{Re} = 2.20\times 10^5\), \(C_D = 0.383\), \(F_D = 1.97\) N.</li>
+<li><b>Past crisis (25 m/s).</b> \(\mathrm{Re} = 3.67\times 10^5\), \(C_D = 0.102\), so \(F_D\) drops to 1.46 N despite higher speed.</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · dimpled golf ball advantage</span>
+<p>At 40 m/s (\(\mathrm{Re} = 1.14\times 10^5\)), compare a dimpled golf ball against a smooth one.</p>
+<ol>
+<li><b>Drag drop.</b> Dimples drop drag from 0.591 N (smooth) to 0.333 N (\(C_D = 0.242\)).</li>
+<li><b>Range gain.</b> Coast distance to half speed jumps from 88.4 m to 133.7 m.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Using surface area \(\pi D^2\) instead of frontal projected area \(\pi D^2/4\), which overpredicts sphere drag by a factor of four.</p>
+</div>
+</section>
+
+<div class="part">
+  <div class="eyebrow">Part II</div>
+  <h2>Wings</h2>
+</div>
+
+<section class="topic" id="s3">
+<h2><span class="n">3</span>Airfoil lift, induced drag, and stall</h2>
+<p class="lead-in">Why do long-range gliders carry long, slender wings instead of short stubby ones with the same area?</p>
+<p>Finite wings leak high pressure from below around the wingtips, creating trailing vortices and downwash. That downwash tilts lift backward, adding <b>induced drag</b> that shrinks as aspect ratio \(\mathrm{AR} = b/c\) grows.</p>
+<figure class="fig"><svg viewBox="0 0 360 125" role="img" aria-label="Airfoil lift curve C_L versus angle of attack rising linearly then rolling over and dropping past stall.">
+  <line x1="48" y1="92" x2="334" y2="92" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <line x1="110" y1="16" x2="110" y2="108" stroke="var(--text-muted, #9aa3b2)" stroke-width="1.2"/>
+  <path d="M 62 104 L 240 24 Q 260 18 282 40 L 322 58" fill="none" stroke="var(--teal, #39b9a6)" stroke-width="2.3"/>
+  <line x1="252" y1="14" x2="252" y2="104" stroke="var(--red, #e0635d)" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <text x="256" y="25" fill="var(--red, #e0635d)" font-size="9">stall</text>
+  <text x="190" y="114" fill="var(--text-muted, #9aa3b2)" text-anchor="middle" font-size="10">angle of attack α (°)</text>
+</svg><figcaption>Pre-stall lift grows linearly with angle of attack. Past stall, boundary-layer separation drops \(C_L\) and spikes drag.</figcaption></figure>
+<div class="box why"><span class="tag">Derivation</span>
+<p>By the <b>Kutta-Joukowski theorem</b>, circulation \(\Gamma = \tfrac12 V c C_L\) generates lift per unit span \(\rho V \Gamma\). For a finite wing of planform area \(S = bc\) and aspect ratio \(\mathrm{AR} = b/c\):</p>
+\[
+L = \tfrac12 C_L \rho V^2 S = \rho V \Gamma b, \qquad C_D = C_{D0} + \frac{C_L^2}{\pi e \mathrm{AR}}.
+\]
+<p>Here \(e\) is the Oswald span efficiency factor (typically 0.8 to 0.9).</p>
+</div>
+<div class="box ex"><span class="tag">Worked example · cambered wing at cruise</span>
+<p>A NACA 2412 wing (\(c = 1.2\) m, \(b = 10\) m, \(\mathrm{AR} = 8.33\)) flies at \(V = 40\) m/s and \(\alpha = 4^\circ\).</p>
+<ol>
+<li><b>Coefficients.</b> \(C_L = 0.522\), \(C_{D0} = 0.0095\), \(C_{Di} = 0.0122\), so \(C_D = 0.0217\).</li>
+<li><b>Performance.</b> Lift is 6.13 kN, drag is 255.5 N, and \(L/D = 24.0\).</li>
+</ol>
+</div>
+<div class="box ex"><span class="tag">Worked example · stalled cambered wing</span>
+<p>Pitch the same wing to \(\alpha = 20^\circ\) past its 15.5° stall angle.</p>
+<ol>
+<li><b>Separation drag spikes.</b> \(C_D\) leaps to 0.324, driving drag from 256 N up to 3812 N.</li>
+<li><b>Efficiency collapses.</b> \(L/D\) crashes from 24.0 down to 3.61.</li>
+</ol>
+</div>
+<div class="box fix"><span class="tag">Common mistake</span>
+<p>Thinking a wing stalls because air can no longer reach the trailing edge in time. Stall happens because an adverse pressure gradient on the upper surface separates the boundary layer.</p>
+</div>
+<div class="box ok"><span class="tag">What the model leaves out</span>
+<p>Real wings vary twist, taper, and compressibility near transonic speeds. Turbulent boundary layers grow roughly as \(x^{4/5}\) rather than \(x^{1/2}\).</p>
+</div>
+</section>
+
+<section class="topic" id="s4">
+<h2><span class="n">4</span>Formula sheet</h2>
+<table>
+  <tr><th>Relation</th><th>Expression</th><th>Notes</th></tr>
+  <tr><td>Laminar \(\delta, \delta^*, \theta\)</td><td>\((4.91, 1.72, 0.664) x / \sqrt{\mathrm{Re}_x}\)</td><td>\(\mathrm{Re}_x < 5\times 10^5\)</td></tr>
+  <tr><td>Average skin friction</td><td>\(C_f = 1.328/\sqrt{\mathrm{Re}_L}\)</td><td>One side, laminar</td></tr>
+  <tr><td>Drag force</td><td>\(F_D = \tfrac12 C_D \rho V^2 A\)</td><td>Frontal area \(A\)</td></tr>
+  <tr><td>Lift & Kutta-Joukowski</td><td>\(L = \tfrac12 C_L \rho V^2 S = \rho V \Gamma b\)</td><td>Planform area \(S\)</td></tr>
+  <tr><td>Finite-wing drag</td><td>\(C_D = C_{D0} + C_L^2 / (\pi e \mathrm{AR})\)</td><td>\(\mathrm{AR} = b/c\)</td></tr>
+</table>
+<p class="tiny">Sources opened and read: O. Cleynen, <a href="https://fluids.cleynen.org/">Fluid Dynamics for Engineers</a> (boundary layers, external drag, and lift); NASA Glenn <a href="https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/bglift.html">Beginner's Guide to Aeronautics</a> (lift and induced drag concepts).</p>
+</section>
+
+</main>
+</body>
+</html>
